@@ -2,7 +2,7 @@
   "schema_version": "1.4",
   "generated_at": "2026-11-30T10:53:44Z",
   "site": "diffusion.love",
-  "total": 1137,
+  "total": 1138,
   "records": [
     {
       "schema_version": "1.4",
@@ -23575,6 +23575,139 @@
         "classified_at": "2026-11-18T18:43:54Z",
         "enriched_at": "2026-11-18T18:43:54Z",
         "verified_at": "2026-11-18T18:43:54Z",
+        "models_used": {
+          "research": "curated-live-material"
+        },
+        "schema_validated": true
+      }
+    },
+    {
+      "schema_version": "1.4",
+      "id": "n-6770e680b6",
+      "entry_type": "news",
+      "category": "audio-music",
+      "lang": "en",
+      "title": "X-AuT compresses Qwen3-ASR-0.6B's audio encoder from 18 to 14 layers",
+      "summary": "XPeng's X-AuT removes four encoder blocks and recovers quality by distilling from Qwen3-ASR-1.7B. Audio-tower parameters drop 20.70% and in-vehicle PPU encoder latency drops 21.4%, while macro error rises from 5.61% to 5.75%. The 14-layer checkpoint and a LoRA example are public.",
+      "research_notes": "Download the complete 14-layer safetensors checkpoint (with tokenizer and preprocessor) from the XPENG-AI/X-AuT model page and run the standalone inference script (infer_xaut.py in the GitHub repository) to transcribe local audio.\n\nTo adapt the model, use the minimal LoRA finetuning recipe and example manifests in the repository (xaut-ft-simple folder). It is a Stage-2-style recipe, not the full private training pipeline.\n\nProbe candidate layer pairs explicitly with short-budget recovery runs on a fixed development set. Pair interactions were non-additive, so single-layer rankings or a rule that adjacent layers are safer should not be assumed.\n\nPrune progressively (18 to 16 to 14) instead of in one step. At the same nominal recovery budget this gave 5.75% macro error versus 6.73% for direct pruning.\n\nWatch for deletion errors and premature end-of-sequence predictions after layer removal. Removal changes the embeddings the decoder consumes, so recovery should target that interface.\n\nCheck the license before deployment: the Hugging Face model is tagged cc-by-nc-4.0, which is non-commercial.",
+      "project": {
+        "name": "X Aut Compression Optimization: x-aut-compression-optimization",
+        "family_slug": "x-aut-compression-optimization",
+        "family_display": "X Aut Compression Optimization: x-aut-compression-optimization",
+        "model_slug": "x-aut-compression-optimization",
+        "model_display": "X Aut Compression Optimization: x-aut-compression-optimization",
+        "version": null,
+        "released": null,
+        "vendor": null,
+        "vendor_slug": null,
+        "origin_region": null,
+        "license": null,
+        "base_model": null,
+        "adaptation": null
+      },
+      "organization": null,
+      "development": {
+        "scope": "project",
+        "thread_slug": "x-aut-compression-optimization",
+        "thread_display": "X Aut Compression Optimization",
+        "predecessor_ids": []
+      },
+      "knowledge": {
+        "title": "X Aut Compression Optimization: x-aut-compression-optimization",
+        "article_url": "https://happyin.space/projects/x-aut-compression-optimization/",
+        "source_url": "https://raw.githubusercontent.com/AnastasiyaW/knowledge-space/d54b3abc9d13f59753e741f7c1983b1a5bdc400d/docs/projects/x-aut-compression-optimization.md",
+        "agent_context_url": "https://happyin.space/projects/x-aut-compression-optimization/#agent-brief"
+      },
+      "lifecycle_event": {
+        "kind": "reported-update",
+        "date": "2026-09-14",
+        "title": "X-AuT compresses Qwen3-ASR-0.6B's audio encoder from 18 to 14 layers",
+        "version": null,
+        "summary": "XPeng's X-AuT removes four encoder blocks and recovers quality by distilling from Qwen3-ASR-1.7B. Audio-tower parameters drop 20.70% and in-vehicle PPU encoder latency drops 21.4%, while macro error rises from 5.61% to 5.75%. The 14-layer checkpoint and a LoRA example are public."
+      },
+      "tags": [
+        "X Aut Compression Optimization: x-aut-compression-optimization",
+        "audio-music",
+        "diffusion-image",
+        "family:x-aut-compression-optimization",
+        "x-aut-compression-optimization"
+      ],
+      "facets": {
+        "category": "audio-music",
+        "entry_type": "news",
+        "projects": [
+          "x-aut-compression-optimization"
+        ],
+        "versions": [],
+        "features": [],
+        "formats": [],
+        "platforms": [],
+        "vendors": [],
+        "base_models": [],
+        "origin": null,
+        "license": null,
+        "year": 2026,
+        "models": [],
+        "adaptations": []
+      },
+      "links": [
+        {
+          "kind": "reference",
+          "url": "https://xpeng-ai.github.io/x-aut/",
+          "host": "xpeng-ai.github.io",
+          "lang": "en",
+          "is_primary": true,
+          "status": "unverified",
+          "verified_at": "2026-11-25T01:55:49Z"
+        },
+        {
+          "kind": "code",
+          "url": "https://github.com/XPENG-AI/X-AuT",
+          "host": "github.com",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-11-25T01:55:49Z"
+        },
+        {
+          "kind": "weights",
+          "url": "https://huggingface.co/XPENG-AI/X-AuT",
+          "host": "huggingface.co",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-11-25T01:55:49Z"
+        },
+        {
+          "kind": "reference",
+          "url": "https://vk.ru/greenneuralrobots",
+          "host": "vk.ru",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-11-25T01:55:49Z"
+        }
+      ],
+      "evolution": {
+        "summary": null,
+        "latest_version": null,
+        "related_ids": [],
+        "is_latest_in_family": true
+      },
+      "media": {
+        "has_image": false,
+        "has_video": false
+      },
+      "source": {
+        "posted_at": "2026-09-14",
+        "excerpt": "XPeng's X-AuT removes four encoder blocks and recovers quality by distilling from Qwen3-ASR-1.7B. Audio-tower parameters drop 20.70% and in-vehicle PPU encoder latency drops 21.4%, while macro error rises from 5.61% to 5.75%. The 14-layer checkpoint and a LoRA example are public.",
+        "permalink": "https://t.me/GreenNeuralRobots/14474"
+      },
+      "_meta": {
+        "extracted_at": "2026-11-25T01:55:49Z",
+        "classified_at": "2026-11-25T01:55:49Z",
+        "enriched_at": "2026-11-25T01:55:49Z",
+        "verified_at": "2026-11-25T01:55:49Z",
         "models_used": {
           "research": "curated-live-material"
         },
