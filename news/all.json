@@ -2,7 +2,7 @@
   "schema_version": "1.4",
   "generated_at": "2026-11-30T17:15:06Z",
   "site": "diffusion.love",
-  "total": 1207,
+  "total": 1208,
   "records": [
     {
       "schema_version": "1.4",
@@ -31230,6 +31230,129 @@
         "classified_at": "2026-10-19T19:01:44Z",
         "enriched_at": "2026-10-19T19:01:44Z",
         "verified_at": "2026-10-19T19:01:44Z",
+        "models_used": {
+          "research": "curated-live-material"
+        },
+        "schema_validated": true
+      }
+    },
+    {
+      "schema_version": "1.4",
+      "id": "n-f5383f6970",
+      "entry_type": "news",
+      "category": "tools-frontend",
+      "lang": "en",
+      "title": "NVIDIA RTX VFX Nodes for ComfyUI add local upscaling, frame generation, and HDR conversion",
+      "summary": "The ComfyUI extension provides RTX Video Super Resolution, Frame Generation, and HDR nodes for local RTX workflows; the documented Super Resolution limit is 4× scaling or 8192-pixel target dimensions.",
+      "research_notes": "Install the extension from ComfyUI Manager, then restart ComfyUI; alternatively clone it under `ComfyUI/custom_nodes` and install `requirements.txt` with ComfyUI's own Python interpreter.\n\nFor upscaling, connect an IMAGE batch to RTX Video Super Resolution, choose the resize method and quality mode, then send `upscaled_images` to a save or downstream node.\n\nFor frame interpolation, supply at least two ordered frames to RTX Video Frame Generation and encode multiplier-mode output at the source frame rate multiplied by the selected multiplier to preserve duration.\n\nFor SDR-to-HDR conversion, send decoded frames through RTX Video HDR and configure the downstream encoder or image tool to interpret the result as BT.2020/HLG or BT.2020/PQ rather than SDR.\n\nUse the documented finishing order—Super Resolution, then Frame Generation, then HDR—when all three effects are required.\n\nFor long HDR jobs, process frames in chunks and join the results to limit memory use.\n\nDo not treat HDR node output as ordinary SDR/sRGB data: preserve the selected HDR transfer function in the downstream encoder.\n\nFor multi-GPU work involving different NvVFX effect types, one practitioner recommends phased processing—finish one effect type, close it, then run the next—because GPU selection is reported as SDK-global.",
+      "project": {
+        "name": "NVIDIA RTX VFX Nodes for ComfyUI: nvidia-rtx-vfx-nodes-comfyui-releases",
+        "family_slug": "nvidia-rtx-vfx-nodes-comfyui",
+        "family_display": "NVIDIA RTX VFX Nodes for ComfyUI: nvidia-rtx-vfx-nodes-comfyui-releases",
+        "model_slug": "nvidia-rtx-vfx-nodes-comfyui",
+        "model_display": "NVIDIA RTX VFX Nodes for ComfyUI: nvidia-rtx-vfx-nodes-comfyui-releases",
+        "version": null,
+        "released": null,
+        "vendor": null,
+        "vendor_slug": null,
+        "origin_region": null,
+        "license": null,
+        "base_model": null,
+        "adaptation": null
+      },
+      "organization": null,
+      "development": {
+        "scope": "project",
+        "thread_slug": "nvidia-rtx-vfx-nodes-comfyui-releases",
+        "thread_display": "Nvidia Rtx Vfx Nodes Comfyui Releases",
+        "predecessor_ids": []
+      },
+      "knowledge": {
+        "title": "NVIDIA RTX VFX Nodes for ComfyUI: nvidia-rtx-vfx-nodes-comfyui-releases",
+        "article_url": "https://happyin.space/projects/nvidia-rtx-vfx-nodes-comfyui/",
+        "source_url": "https://raw.githubusercontent.com/AnastasiyaW/knowledge-space/60b5d45654cfae7fd8d899b22bc2bdcc5886a5d2/docs/projects/nvidia-rtx-vfx-nodes-comfyui.md",
+        "agent_context_url": "https://happyin.space/projects/nvidia-rtx-vfx-nodes-comfyui/#agent-brief"
+      },
+      "lifecycle_event": {
+        "kind": "reported-update",
+        "date": "2026-10-14",
+        "title": "NVIDIA RTX VFX Nodes for ComfyUI add local upscaling, frame generation, and HDR conversion",
+        "version": null,
+        "summary": "The ComfyUI extension provides RTX Video Super Resolution, Frame Generation, and HDR nodes for local RTX workflows; the documented Super Resolution limit is 4× scaling or 8192-pixel target dimensions."
+      },
+      "tags": [
+        "NVIDIA RTX VFX Nodes for ComfyUI: nvidia-rtx-vfx-nodes-comfyui-releases",
+        "family:nvidia-rtx-vfx-nodes-comfyui",
+        "nvidia-rtx-vfx-nodes-comfyui",
+        "nvidia-rtx-vfx-nodes-comfyui-releases",
+        "tools-frontend"
+      ],
+      "facets": {
+        "category": "tools-frontend",
+        "entry_type": "news",
+        "projects": [
+          "nvidia-rtx-vfx-nodes-comfyui"
+        ],
+        "versions": [],
+        "features": [],
+        "formats": [],
+        "platforms": [],
+        "vendors": [],
+        "base_models": [],
+        "origin": null,
+        "license": null,
+        "year": 2026,
+        "models": [],
+        "adaptations": []
+      },
+      "links": [
+        {
+          "kind": "code",
+          "url": "https://github.com/Comfy-Org/ComfyUI_Nvidia_VFX_Nodes",
+          "host": "github.com",
+          "lang": "en",
+          "is_primary": true,
+          "status": "unverified",
+          "verified_at": "2026-11-28T10:27:29Z"
+        },
+        {
+          "kind": "reference",
+          "url": "https://blog.comfy.org/p/nvidia-vfx-nodes-for-video-upscaling",
+          "host": "blog.comfy.org",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-11-28T10:27:29Z"
+        },
+        {
+          "kind": "code",
+          "url": "https://github.com/Comfy-Org/ComfyUI_Nvidia_VFX_Nodes/issues/28",
+          "host": "github.com",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-11-28T10:27:29Z"
+        }
+      ],
+      "evolution": {
+        "summary": null,
+        "latest_version": null,
+        "related_ids": [],
+        "is_latest_in_family": true
+      },
+      "media": {
+        "has_image": false,
+        "has_video": false
+      },
+      "source": {
+        "posted_at": "2026-10-14",
+        "excerpt": "The ComfyUI extension provides RTX Video Super Resolution, Frame Generation, and HDR nodes for local RTX workflows; the documented Super Resolution limit is 4× scaling or 8192-pixel target dimensions."
+      },
+      "_meta": {
+        "extracted_at": "2026-11-28T10:27:29Z",
+        "classified_at": "2026-11-28T10:27:29Z",
+        "enriched_at": "2026-11-28T10:27:29Z",
+        "verified_at": "2026-11-28T10:27:29Z",
         "models_used": {
           "research": "curated-live-material"
         },
