@@ -1,0 +1,106 @@
+{
+ "schema_version": "1.4",
+ "id": "n-e975d94bea",
+ "entry_type": "news",
+ "category": "diffusion-image",
+ "lang": "en",
+ "title": "Disaggregated quantization splits prefill and decode across different quantizations",
+ "summary": "Researchers released an NVFP4 prefill checkpoint for Qwen3.8-27B that streams from SSD and pairs with 1–2-bit GGUF decoders. The model card says the released kernels give roughly a 1.3x speedup and that the prefiller recovers about half of the accuracy lost to aggressive quantization.",
+ "research_notes": "Use a Blackwell consumer GPU (GB10, sm_121, or RTX 50-series, sm_120). Clone the fork with `git clone https://github.com/IST-DASLab/disaggregated-llama.cpp.git llama.cpp && cd llama.cpp`.\n\nBuild with CUDA: `cmake -B build -DLLAMA_BUILD_BORINGSSL=ON -DGGML_CUDA=ON -DCMAKE_BUILD_TYPE=Release` then `cmake --build build -j`.\n\nStart the server with a decoder and the prefill repo: `./build/bin/llama-server -ngl 99 -hf unsloth/Qwen3.8-27B-GGUF:IQ1_S --odp-blocks ISTA-DASLab/Qwen3.8-27B-disaggregated-NVFP4-prefill`. Both halves download from the Hub, and the prefill variant is chosen from the decoder. For a local decoder, replace `-hf ...` with `-m path/to/decoder.gguf`.\n\nPair each prefiller variant with the decoder GGUF it was trained against, because each prefiller complements one specific decode checkpoint. Check the server log line 'odp: prefill variant ...' to confirm which variant was picked.\n\nLeave the micro-batch (-ub) alone. It is raised to 8192 so the checkpoint streams once per batch, and a lower batch means more SSD loads.\n\nFor benchmarking, pass `-cram 0 -ctxcp 0`. Otherwise the server splits prompts to snapshot recurrent state, and each split re-streams the full checkpoint from SSD.\n\nIf you pin a CUDA architecture, use 120a or 121a. Plain 120/121 or the 120f family target fail to assemble the block-scaled FP4 MMA.",
+ "project": {
+  "name": "Qwen3.8 NVFP4 prefiller (disaggregated quantization): qwen3-8-nvfp4-prefiller-disaggregated-quantization",
+  "family_slug": "qwen3-8-nvfp4-prefiller",
+  "family_display": "Qwen3.8 NVFP4 prefiller (disaggregated quantization): qwen3-8-nvfp4-prefiller-disaggregated-quantization",
+  "model_slug": "qwen3-8-nvfp4-prefiller",
+  "model_display": "Qwen3.8 NVFP4 prefiller (disaggregated quantization): qwen3-8-nvfp4-prefiller-disaggregated-quantization",
+  "version": null,
+  "released": null,
+  "vendor": null,
+  "vendor_slug": null,
+  "origin_region": null,
+  "license": null,
+  "base_model": null,
+  "adaptation": null
+ },
+ "organization": null,
+ "development": {
+  "scope": "project",
+  "thread_slug": "qwen3-8-nvfp4-prefiller-disaggregated-quantization",
+  "thread_display": "Qwen3 8 Nvfp4 Prefiller Disaggregated Quantization",
+  "predecessor_ids": []
+ },
+ "knowledge": {
+  "title": "Qwen3.8 NVFP4 prefiller (disaggregated quantization): qwen3-8-nvfp4-prefiller-disaggregated-quantization",
+  "article_url": "https://happyin.space/projects/qwen3-8-nvfp4-prefiller/",
+  "source_url": "https://raw.githubusercontent.com/AnastasiyaW/knowledge-space/f95fe05e47cb3d3f6bd4070653e4fce3d9ca5c42/docs/projects/qwen3-8-nvfp4-prefiller.md",
+  "agent_context_url": "https://happyin.space/projects/qwen3-8-nvfp4-prefiller/#agent-brief"
+ },
+ "lifecycle_event": {
+  "kind": "reported-update",
+  "date": "2026-09-30",
+  "title": "Disaggregated quantization splits prefill and decode across different quantizations",
+  "version": null,
+  "summary": "Researchers released an NVFP4 prefill checkpoint for Qwen3.8-27B that streams from SSD and pairs with 1–2-bit GGUF decoders. The model card says the released kernels give roughly a 1.3x speedup and that the prefiller recovers about half of the accuracy lost to aggressive quantization."
+ },
+ "tags": [
+  "Qwen3.8 NVFP4 prefiller (disaggregated quantization): qwen3-8-nvfp4-prefiller-disaggregated-quantization",
+  "diffusion-image",
+  "family:qwen3-8-nvfp4-prefiller",
+  "qwen3-8-nvfp4-prefiller",
+  "qwen3-8-nvfp4-prefiller-disaggregated-quantization"
+ ],
+ "facets": {
+  "category": "diffusion-image",
+  "entry_type": "news",
+  "projects": [
+   "qwen3-8-nvfp4-prefiller"
+  ],
+  "versions": [],
+  "features": [],
+  "formats": [],
+  "platforms": [],
+  "vendors": [],
+  "base_models": [],
+  "origin": null,
+  "license": null,
+  "year": 2026,
+  "models": [],
+  "adaptations": []
+ },
+ "links": [
+  {
+   "kind": "weights",
+   "url": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-NVFP4-prefiller",
+   "host": "huggingface.co",
+   "lang": "en",
+   "is_primary": true,
+   "status": "unverified",
+   "verified_at": "2026-11-25T04:11:25Z"
+  }
+ ],
+ "evolution": {
+  "summary": null,
+  "latest_version": null,
+  "related_ids": [],
+  "is_latest_in_family": true
+ },
+ "media": {
+  "has_image": false,
+  "has_video": false
+ },
+ "source": {
+  "posted_at": "2026-09-30",
+  "excerpt": "Researchers released an NVFP4 prefill checkpoint for Qwen3.8-27B that streams from SSD and pairs with 1–2-bit GGUF decoders. The model card says the released kernels give roughly a 1.3x speedup and that the prefiller recovers about half of the accuracy lost to aggressive quantization.",
+  "permalink": "https://t.me/GreenNeuralRobots/14843"
+ },
+ "_meta": {
+  "extracted_at": "2026-11-25T04:11:25Z",
+  "classified_at": "2026-11-25T04:11:25Z",
+  "enriched_at": "2026-11-25T04:11:25Z",
+  "verified_at": "2026-11-25T04:11:25Z",
+  "models_used": {
+   "research": "curated-live-material"
+  },
+  "schema_validated": true
+ }
+}

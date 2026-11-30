@@ -1,0 +1,116 @@
+{
+ "schema_version": "1.4",
+ "id": "n-e010b3ff51",
+ "entry_type": "news",
+ "category": "animation-motion",
+ "lang": "en",
+ "title": "Manga2Animate agentic manga-to-animation pipeline released as open source",
+ "summary": "Manga2Animate is a multi-agent pipeline that turns manga pages into animation through script, storyboard and video stages, with a reviewer agent checking each stage against the source panels. Code is open on GitHub and evaluation data is published, including a 37-person user study and a pairwise storyboard comparison across 13 criteria.",
+ "research_notes": "Create the environment with conda (python 3.12) and run pip install -r requirements.txt.\n\nSet up Gemini access through Vertex AI (gcloud auth application-default login) or a plain GEMINI_API_KEY. Copy .env.example to .env and fill in credentials. Only the video models you use need a key: ARK_API_KEY for seedance, MINIMAX_API_KEY for minimax-api, DASHSCOPE_API_KEY for wan, plus IMGBB_API_KEY for image hosting with seedance or wan.\n\nPrepare each case as a folder target/<case>/ containing manga_page.jpg (or manga_page1.jpg, manga_page2.jpg... in reading order) and a character reference sheet ref.png. Alternatively, put one image per character in a characters/ folder.\n\nRun the three stages in order. Stage 1 crops pages into panels in reading order (python src/croppanels.py -t <case>) and extracts the transcript. Stage 2 runs script and storyboard refinement (src/run_all.py). Stage 3 generates the video (src/create_video.py).\n\nWork through the script and storyboard before generating video, and have a reviewer check each stage against the source panels. The project page shows that a candidate script can describe one panel precisely and misread the next, so the Script Reviewer picks the best parts clip by clip across three candidates.\n\nProvide a character reference image, since it is used to write identity-defining character descriptions that keep characters and style consistent. Use the per-character images option if one sheet does not cover all characters.",
+ "project": {
+  "name": "Manga2Animate: manga2animate-release",
+  "family_slug": "manga2animate",
+  "family_display": "Manga2Animate: manga2animate-release",
+  "model_slug": "manga2animate",
+  "model_display": "Manga2Animate: manga2animate-release",
+  "version": null,
+  "released": null,
+  "vendor": null,
+  "vendor_slug": null,
+  "origin_region": null,
+  "license": null,
+  "base_model": null,
+  "adaptation": null
+ },
+ "organization": null,
+ "development": {
+  "scope": "project",
+  "thread_slug": "manga2animate-release",
+  "thread_display": "Manga2Animate Release",
+  "predecessor_ids": []
+ },
+ "knowledge": {
+  "title": "Manga2Animate: manga2animate-release",
+  "article_url": "https://happyin.space/projects/manga2animate/",
+  "source_url": "https://raw.githubusercontent.com/AnastasiyaW/knowledge-space/d1470250e0e2c03317e165011bda0f08ce66b563/docs/projects/manga2animate.md",
+  "agent_context_url": "https://happyin.space/projects/manga2animate/#agent-brief"
+ },
+ "lifecycle_event": {
+  "kind": "reported-update",
+  "date": "2026-10-21",
+  "title": "Manga2Animate agentic manga-to-animation pipeline released as open source",
+  "version": null,
+  "summary": "Manga2Animate is a multi-agent pipeline that turns manga pages into animation through script, storyboard and video stages, with a reviewer agent checking each stage against the source panels. Code is open on GitHub and evaluation data is published, including a 37-person user study and a pairwise storyboard comparison across 13 criteria."
+ },
+ "tags": [
+  "Manga2Animate: manga2animate-release",
+  "animation-motion",
+  "family:manga2animate",
+  "llm",
+  "manga2animate",
+  "manga2animate-release"
+ ],
+ "facets": {
+  "category": "animation-motion",
+  "entry_type": "news",
+  "projects": [
+   "manga2animate"
+  ],
+  "versions": [],
+  "features": [],
+  "formats": [],
+  "platforms": [],
+  "vendors": [],
+  "base_models": [],
+  "origin": null,
+  "license": null,
+  "year": 2026,
+  "models": [],
+  "adaptations": []
+ },
+ "links": [
+  {
+   "kind": "reference",
+   "url": "https://annchenn.github.io/Manga2Animate/",
+   "host": "annchenn.github.io",
+   "lang": "en",
+   "is_primary": true,
+   "status": "unverified",
+   "verified_at": "2026-11-28T10:22:05Z"
+  },
+  {
+   "kind": "code",
+   "url": "https://github.com/annchenn/Manga2Animate",
+   "host": "github.com",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-11-28T10:22:05Z"
+  }
+ ],
+ "evolution": {
+  "summary": null,
+  "latest_version": null,
+  "related_ids": [],
+  "is_latest_in_family": true
+ },
+ "media": {
+  "has_image": false,
+  "has_video": false
+ },
+ "source": {
+  "posted_at": "2026-10-21",
+  "excerpt": "Manga2Animate is a multi-agent pipeline that turns manga pages into animation through script, storyboard and video stages, with a reviewer agent checking each stage against the source panels. Code is open on GitHub and evaluation data is published, including a 37-person user study and a pairwise storyboard comparison across 13 criteria.",
+  "permalink": "https://t.me/GreenNeuralRobots/15248"
+ },
+ "_meta": {
+  "extracted_at": "2026-11-28T10:22:05Z",
+  "classified_at": "2026-11-28T10:22:05Z",
+  "enriched_at": "2026-11-28T10:22:05Z",
+  "verified_at": "2026-11-28T10:22:05Z",
+  "models_used": {
+   "research": "curated-live-material"
+  },
+  "schema_validated": true
+ }
+}
