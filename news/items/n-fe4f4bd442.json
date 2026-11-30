@@ -1,0 +1,127 @@
+{
+ "schema_version": "1.4",
+ "id": "n-fe4f4bd442",
+ "entry_type": "news",
+ "category": "misc",
+ "lang": "en",
+ "title": "Critical OpenJDK AVX-512 Base64 Vulnerability Affects Major Java Services",
+ "summary": "The flaw affects OpenJDK 17.0.6+ on x86-64 CPUs with AVX-512 VBMI, exposing applications like Keycloak and Jenkins to heap corruption; mitigations include disabling Base64 intrinsics.",
+ "research_notes": "Verify CPU architecture and instruction set support to determine if host hardware supports AVX-512 VBMI extensions.\n\nInspect runtime OpenJDK versions across environments for affected releases including 17.0.6+, 21, 25, and 27.\n\nDeploy official vendor security update packages addressing CVE-2026-114938 to patch the HotSpot Base64 decoder intrinsic.\n\nAdd the startup flag -XX:-UseBASE64Intrinsics to JVM arguments to disable the vulnerable assembly decoding path if immediate patching is not possible.\n\nApply vendor runtime patch releases as the primary fix to preserve optimized Base64 performance without leaving intrinsics permanently disabled.\n\nUse -XX:-UseBASE64Intrinsics as an immediate operational stopgap across unpatched container fleets exposed to untrusted Base64 payloads.\n\nAudit public network ingress points such as authentication gateways, SAML endpoints, and reverse proxies handling unauthenticated Base64 tokens.",
+ "project": {
+  "name": "Openjdk: openjdk-java4shell-vulnerability",
+  "family_slug": "openjdk",
+  "family_display": "Openjdk: openjdk-java4shell-vulnerability",
+  "model_slug": "openjdk",
+  "model_display": "Openjdk: openjdk-java4shell-vulnerability",
+  "version": null,
+  "released": null,
+  "vendor": null,
+  "vendor_slug": null,
+  "origin_region": null,
+  "license": null,
+  "base_model": null,
+  "adaptation": null
+ },
+ "organization": null,
+ "development": {
+  "scope": "project",
+  "thread_slug": "openjdk-java4shell-vulnerability",
+  "thread_display": "Openjdk Java4Shell Vulnerability",
+  "predecessor_ids": []
+ },
+ "knowledge": {
+  "title": "Openjdk: openjdk-java4shell-vulnerability",
+  "article_url": "https://happyin.space/projects/openjdk/",
+  "source_url": "https://raw.githubusercontent.com/AnastasiyaW/knowledge-space/43192233d5bd2e32486078232030eca81862c1a7/docs/projects/openjdk.md",
+  "agent_context_url": "https://happyin.space/projects/openjdk/#agent-brief"
+ },
+ "lifecycle_event": {
+  "kind": "reported-update",
+  "date": "2026-11-18",
+  "title": "Critical OpenJDK AVX-512 Base64 Vulnerability Affects Major Java Services",
+  "version": null,
+  "summary": "The flaw affects OpenJDK 17.0.6+ on x86-64 CPUs with AVX-512 VBMI, exposing applications like Keycloak and Jenkins to heap corruption; mitigations include disabling Base64 intrinsics."
+ },
+ "tags": [
+  "Openjdk: openjdk-java4shell-vulnerability",
+  "family:openjdk",
+  "misc",
+  "openjdk",
+  "openjdk-java4shell-vulnerability"
+ ],
+ "facets": {
+  "category": "misc",
+  "entry_type": "news",
+  "projects": [
+   "openjdk"
+  ],
+  "versions": [],
+  "features": [],
+  "formats": [],
+  "platforms": [],
+  "vendors": [],
+  "base_models": [],
+  "origin": null,
+  "license": null,
+  "year": 2026,
+  "models": [],
+  "adaptations": []
+ },
+ "links": [
+  {
+   "kind": "reference",
+   "url": "https://calif.io/java4shell",
+   "host": "calif.io",
+   "lang": "en",
+   "is_primary": true,
+   "status": "unverified",
+   "verified_at": "2026-11-23T08:20:27Z"
+  },
+  {
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=-EOYmL4UKvs",
+   "host": "youtube.com",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-11-23T08:20:27Z"
+  },
+  {
+   "kind": "reference",
+   "url": "https://ru.wikipedia.org/wiki/Log4Shell",
+   "host": "ru.wikipedia.org",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-11-23T08:20:27Z"
+  }
+ ],
+ "evolution": {
+  "summary": null,
+  "latest_version": null,
+  "related_ids": [
+   "n-436409d46d",
+   "n-519faa055d",
+   "n-8e391015e8"
+  ],
+  "is_latest_in_family": true
+ },
+ "media": {
+  "has_image": false,
+  "has_video": false
+ },
+ "source": {
+  "posted_at": "2026-11-18",
+  "excerpt": "The flaw affects OpenJDK 17.0.6+ on x86-64 CPUs with AVX-512 VBMI, exposing applications like Keycloak and Jenkins to heap corruption; mitigations include disabling Base64 intrinsics."
+ },
+ "_meta": {
+  "extracted_at": "2026-11-23T08:20:27Z",
+  "classified_at": "2026-11-23T08:20:27Z",
+  "enriched_at": "2026-11-23T08:20:27Z",
+  "verified_at": "2026-11-23T08:20:27Z",
+  "models_used": {
+   "research": "curated-live-material"
+  },
+  "schema_validated": true
+ }
+}
