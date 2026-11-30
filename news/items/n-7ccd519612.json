@@ -1,0 +1,205 @@
+{
+ "schema_version": "1.4",
+ "id": "n-7ccd519612",
+ "entry_type": "news",
+ "category": "diffusion-image",
+ "lang": "en",
+ "title": "Qwen Image 2.1 ecosystem adds few-step, control, and prompt-workflow components",
+ "summary": "Public model cards document separate Qwen Image 2.1 integrations: 5- and 8-step Pruna ComfyUI LoRAs, a 4-NFE Fun acceleration LoRA, an eight-condition ControlNet-Union branch, and a ComfyUI prompt-enhancement node. These are modular ecosystem components, not one verified upstream model release.",
+ "research_notes": "For a few-step ComfyUI workflow, install recent native Qwen Image 2.1 support, place the base transformer, text encoder, and VAE in the listed model folders, add one Pruna adapter to the LoRA folder, then load its matching workflow JSON.\n\nFor the Viggle Turbo LoRA in Diffusers, load Qwen/Qwen-Image-2.1, load the specified LoRA weights and scheduler, then use its supplied six-step sigma sequence with CFG 1.0.\n\nFor accelerated text-to-image or editing, keep the Fun PDD helper scripts with the prediction scripts, then run the text-to-image or editing entry point; VideoX-Fun is the alternative supported path.\n\nFor structural control, download the base Qwen Image 2.1 model and the Fun ControlNet-Union checkpoint into the documented VideoX-Fun model folders, select a control image, configure the supplied control script, and run text-to-image control or image inpainting.\n\nFor prompt rewriting in ComfyUI, install the Prompt Enhancer MTP custom node through ComfyUI Manager or by cloning it under custom_nodes, restart ComfyUI, load the text-to-image or image-editing preset, and connect its rewritten prompt to the image workflow.\n\nUse one Pruna adapter at a time and preserve its exact matching sigma schedule; start with the 8-step adapter when image quality matters more than the smallest step count.\n\nTreat acceleration LoRAs as quality-speed trade-offs: the Fun 4-NFE card warns that dense small text can become less legible and some edits can look blurrier or darker than teacher outputs.\n\nKeep the Prompt Enhancer reasoning mode enabled and use the official presets unless deliberately replacing their system prompt; the node documents reduced answer-format reliability without reasoning.\n\nFor Viggle Turbo, use six steps and CFG 1.0 as specified, and test the base model when small dense text or complex multi-reference edits are important.",
+ "project": {
+  "name": "Qwen Image 2.1: qwen-image-21-development",
+  "family_slug": "qwen-image-21",
+  "family_display": "Qwen Image 2.1: qwen-image-21-development",
+  "model_slug": "qwen-image-21",
+  "model_display": "Qwen Image 2.1: qwen-image-21-development",
+  "version": null,
+  "released": null,
+  "vendor": null,
+  "vendor_slug": null,
+  "origin_region": null,
+  "license": null,
+  "base_model": null,
+  "adaptation": null
+ },
+ "organization": null,
+ "development": {
+  "scope": "project",
+  "thread_slug": "qwen-image-21-development",
+  "thread_display": "Qwen Image 21 Development",
+  "predecessor_ids": []
+ },
+ "knowledge": {
+  "title": "Qwen Image 2.1: qwen-image-21-development",
+  "article_url": "https://happyin.space/projects/qwen-image-21/",
+  "source_url": "https://raw.githubusercontent.com/AnastasiyaW/knowledge-space/551eaca10c9f690dd7262c41a42399316ddbf48e/docs/projects/qwen-image-21.md",
+  "agent_context_url": "https://happyin.space/projects/qwen-image-21/#agent-brief"
+ },
+ "lifecycle_event": {
+  "kind": "reported-update",
+  "date": "2026-09-25",
+  "title": "Qwen Image 2.1 ecosystem adds few-step, control, and prompt-workflow components",
+  "version": null,
+  "summary": "Public model cards document separate Qwen Image 2.1 integrations: 5- and 8-step Pruna ComfyUI LoRAs, a 4-NFE Fun acceleration LoRA, an eight-condition ControlNet-Union branch, and a ComfyUI prompt-enhancement node. These are modular ecosystem components, not one verified upstream model release."
+ },
+ "tags": [
+  "Qwen Image 2.1: qwen-image-21-development",
+  "diffusion-image",
+  "family:qwen-image-21",
+  "qwen-image-21",
+  "qwen-image-21-development",
+  "tools-frontend"
+ ],
+ "facets": {
+  "category": "diffusion-image",
+  "entry_type": "news",
+  "projects": [
+   "qwen-image-21"
+  ],
+  "versions": [],
+  "features": [],
+  "formats": [],
+  "platforms": [],
+  "vendors": [],
+  "base_models": [],
+  "origin": null,
+  "license": null,
+  "year": 2026,
+  "models": [],
+  "adaptations": []
+ },
+ "links": [
+  {
+   "kind": "weights",
+   "url": "https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo",
+   "host": "huggingface.co",
+   "lang": "en",
+   "is_primary": true,
+   "status": "unverified",
+   "verified_at": "2026-11-28T10:22:10Z"
+  },
+  {
+   "kind": "weights",
+   "url": "https://huggingface.co/NidAll/pruna-image-2.1-comfyui-loras",
+   "host": "huggingface.co",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-11-28T10:22:10Z"
+  },
+  {
+   "kind": "weights",
+   "url": "https://huggingface.co/pottokao/Qwen-Image-2.1-PE-I2I-Heretic-GGUF",
+   "host": "huggingface.co",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-11-28T10:22:10Z"
+  },
+  {
+   "kind": "weights",
+   "url": "https://huggingface.co/pottokao/Qwen-Image-2.1-PE-T2I-Heretic-GGUF",
+   "host": "huggingface.co",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-11-28T10:22:10Z"
+  },
+  {
+   "kind": "code",
+   "url": "https://github.com/mozophe/ComfyUI-Qwen-Image-2.1-PromptEnhancer-MTP",
+   "host": "github.com",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-11-28T10:22:10Z"
+  },
+  {
+   "kind": "code",
+   "url": "https://github.com/tngklp/ComfyUI-Prompt-Studio",
+   "host": "github.com",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-11-28T10:22:10Z"
+  },
+  {
+   "kind": "weights",
+   "url": "https://huggingface.co/alibaba-pai/Qwen-Image-2.1-Fun-Controlnet-Union",
+   "host": "huggingface.co",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-11-28T10:22:10Z"
+  },
+  {
+   "kind": "weights",
+   "url": "https://huggingface.co/alibaba-pai/Qwen-Image-2.1-Fun-Acc-LoRAs",
+   "host": "huggingface.co",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-11-28T10:22:10Z"
+  },
+  {
+   "kind": "reference",
+   "url": "https://comfyuimodels.com/zh/qwen-image-2-1/install",
+   "host": "comfyuimodels.com",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-11-28T10:22:10Z"
+  },
+  {
+   "kind": "code",
+   "url": "https://github.com/xiaowuapple-pixel/ComfyUI-Prompt-Enhancer/blob/main/README.md",
+   "host": "github.com",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-11-28T10:22:10Z"
+  },
+  {
+   "kind": "reference",
+   "url": "https://www.reddit.com/r/StableDiffusion/comments/1wq3lga/qwen_image_21_experimentation_results/",
+   "host": "reddit.com",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-11-28T10:22:10Z"
+  },
+  {
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=JNLbghoDCuc",
+   "host": "youtube.com",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-11-28T10:22:10Z"
+  }
+ ],
+ "evolution": {
+  "summary": null,
+  "latest_version": null,
+  "related_ids": [],
+  "is_latest_in_family": true
+ },
+ "media": {
+  "has_image": false,
+  "has_video": false
+ },
+ "source": {
+  "posted_at": "2026-09-25",
+  "excerpt": "Public model cards document separate Qwen Image 2.1 integrations: 5- and 8-step Pruna ComfyUI LoRAs, a 4-NFE Fun acceleration LoRA, an eight-condition ControlNet-Union branch, and a ComfyUI prompt-enhancement node. These are modular ecosystem components, not one verified upstream model release."
+ },
+ "_meta": {
+  "extracted_at": "2026-11-28T10:22:10Z",
+  "classified_at": "2026-11-28T10:22:10Z",
+  "enriched_at": "2026-11-28T10:22:10Z",
+  "verified_at": "2026-11-28T10:22:10Z",
+  "models_used": {
+   "research": "curated-live-material"
+  },
+  "schema_validated": true
+ }
+}
