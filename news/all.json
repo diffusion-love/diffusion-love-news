@@ -1,8 +1,8 @@
 {
   "schema_version": "1.4",
-  "generated_at": "2026-11-25T00:44:53Z",
+  "generated_at": "2026-11-25T00:50:10Z",
   "site": "diffusion.love",
-  "total": 1095,
+  "total": 1096,
   "records": [
     {
       "schema_version": "1.4",
@@ -14148,6 +14148,112 @@
         "classified_at": "2026-11-14T17:29:41Z",
         "enriched_at": "2026-11-14T17:29:41Z",
         "verified_at": "2026-11-14T17:29:41Z",
+        "models_used": {
+          "research": "curated-live-material"
+        },
+        "schema_validated": true
+      }
+    },
+    {
+      "schema_version": "1.4",
+      "id": "n-17da91c67f",
+      "entry_type": "news",
+      "category": "misc",
+      "lang": "en",
+      "title": "AgiBot Research presents Rollback, world-model RL without a value model",
+      "summary": "Rollback restores saved world-model states, branches into alternative action chunks, and uses MCTS and sibling-branch comparisons to produce action-level labels without a value model. On a dual-arm Genie-02 robot it beat the strongest baseline by 10.67 to 11.85 points on Jenga, Ball Tossing and Tabletop Curling.",
+      "research_notes": "Start from a base policy trained on teleoperation data (the page uses π0.5). Collect real trajectories and keep the saved world-model states for their decision points.\n\nRun experience-backtracking search: restore saved world-model states from real and simulated attempts, try other action chunks, and let MCTS put more budget on decisions where different actions lead to different outcomes.\n\nCompare the outcomes of sibling branches that start from the same state, and use the comparisons as action-level labels for policy improvement, with no value model.\n\nKeep collecting real data while the policy trains and use it to fine-tune the world model (GE-Sim 2.0), so later searches run on a more accurate simulator.\n\nKeep updating the world model with newly collected real data while the policy trains. The authors report lower open-loop error (19.52 to 12.96) and a higher Ball Tossing success rate (26.67% to 40.00%) than with a frozen world model.\n\nWhen comparing against prior methods, run them on the same world model and the same starting policy. The authors reimplemented RISE on GE-Sim 2.0 so the gap reflects backtracking search and tree-structured supervision.",
+      "project": {
+        "name": "Rollback world-model RL (GE-Sim 2.0): rollback-world-model-rl-research",
+        "family_slug": "rollback-world-model-rl",
+        "family_display": "Rollback world-model RL (GE-Sim 2.0): rollback-world-model-rl-research",
+        "model_slug": "rollback-world-model-rl",
+        "model_display": "Rollback world-model RL (GE-Sim 2.0): rollback-world-model-rl-research",
+        "version": null,
+        "released": null,
+        "vendor": null,
+        "vendor_slug": null,
+        "origin_region": null,
+        "license": null,
+        "base_model": null,
+        "adaptation": null
+      },
+      "organization": null,
+      "development": {
+        "scope": "project",
+        "thread_slug": "rollback-world-model-rl-research",
+        "thread_display": "Rollback World Model Rl Research",
+        "predecessor_ids": []
+      },
+      "knowledge": {
+        "title": "Rollback world-model RL (GE-Sim 2.0): rollback-world-model-rl-research",
+        "article_url": "https://happyin.space/projects/rollback-world-model-rl/",
+        "source_url": "https://raw.githubusercontent.com/AnastasiyaW/knowledge-space/d8adc9dd346cf1522bc921ac813a58899cd00eb1/docs/projects/rollback-world-model-rl.md",
+        "agent_context_url": "https://happyin.space/projects/rollback-world-model-rl/#agent-brief"
+      },
+      "lifecycle_event": {
+        "kind": "reported-update",
+        "date": "2026-11-01",
+        "title": "AgiBot Research presents Rollback, world-model RL without a value model",
+        "version": null,
+        "summary": "Rollback restores saved world-model states, branches into alternative action chunks, and uses MCTS and sibling-branch comparisons to produce action-level labels without a value model. On a dual-arm Genie-02 robot it beat the strongest baseline by 10.67 to 11.85 points on Jenga, Ball Tossing and Tabletop Curling."
+      },
+      "tags": [
+        "Rollback world-model RL (GE-Sim 2.0): rollback-world-model-rl-research",
+        "family:rollback-world-model-rl",
+        "misc",
+        "rollback-world-model-rl",
+        "rollback-world-model-rl-research"
+      ],
+      "facets": {
+        "category": "misc",
+        "entry_type": "news",
+        "projects": [
+          "rollback-world-model-rl"
+        ],
+        "versions": [],
+        "features": [],
+        "formats": [],
+        "platforms": [],
+        "vendors": [],
+        "base_models": [],
+        "origin": null,
+        "license": null,
+        "year": 2026,
+        "models": [],
+        "adaptations": []
+      },
+      "links": [
+        {
+          "kind": "reference",
+          "url": "https://rollback-wm.github.io/",
+          "host": "rollback-wm.github.io",
+          "lang": "en",
+          "is_primary": true,
+          "status": "unverified",
+          "verified_at": "2026-11-25T00:50:10Z"
+        }
+      ],
+      "evolution": {
+        "summary": null,
+        "latest_version": null,
+        "related_ids": [],
+        "is_latest_in_family": true
+      },
+      "media": {
+        "has_image": false,
+        "has_video": false
+      },
+      "source": {
+        "posted_at": "2026-11-01",
+        "excerpt": "Rollback restores saved world-model states, branches into alternative action chunks, and uses MCTS and sibling-branch comparisons to produce action-level labels without a value model. On a dual-arm Genie-02 robot it beat the strongest baseline by 10.67 to 11.85 points on Jenga, Ball Tossing and Tabletop Curling.",
+        "permalink": "https://t.me/GreenNeuralRobots/15444"
+      },
+      "_meta": {
+        "extracted_at": "2026-11-25T00:50:10Z",
+        "classified_at": "2026-11-25T00:50:10Z",
+        "enriched_at": "2026-11-25T00:50:10Z",
+        "verified_at": "2026-11-25T00:50:10Z",
         "models_used": {
           "research": "curated-live-material"
         },
