@@ -1,8 +1,8 @@
 {
   "schema_version": "1.4",
-  "generated_at": "2026-11-29T23:49:11Z",
+  "generated_at": "2026-11-30T09:45:28Z",
   "site": "diffusion.love",
-  "total": 1664,
+  "total": 1669,
   "records": [
     {
       "schema_version": "1.4",
@@ -1213,6 +1213,120 @@
     },
     {
       "schema_version": "1.4",
+      "id": "n-a57edcab7a",
+      "entry_type": "news",
+      "category": "misc",
+      "lang": "en",
+      "title": "Plato’s Key reports factual-recall transfer between base language models",
+      "summary": "Plato’s Key maps and swaps hidden states between frozen base language models using a fitted rotation and scale. The reported work tests factual recall; chat models, reasoning, and production knowledge transfer remain unverified.",
+      "research_notes": "Treat it as an experimental workflow on accessible frozen base models: define a donor and recipient plus factual prompts that both answer correctly.\n\nCollect paired hidden states at the last subject token, center them, and fit an orthogonal Procrustes rotation with a global scale on the shared recalled facts.\n\nUse held-out validation facts to select donor and recipient layers by transfer accuracy, then rotate and inject the donor state at the chosen recipient layer.\n\nEvaluate on held-out factual-recall facts by measuring whether the recipient produces the donor-associated answer after the swap.\n\nSelect swap layers with measured transfer accuracy on validation data; geometric nearest-neighbor similarity selected much weaker layers in the reported experiment.\n\nPreserve the recipient representation scale when fitting the mapping; the experiment found scale handling material to performance.\n\nLimit conclusions to factual recall in base models until post-trained models, multi-hop reasoning, larger models, and other modalities are tested.",
+      "project": {
+        "name": "Plato's Key: platos-key-internal-representation-transfer",
+        "family_slug": "platos-key",
+        "family_display": "Plato's Key: platos-key-internal-representation-transfer",
+        "model_slug": "platos-key",
+        "model_display": "Plato's Key: platos-key-internal-representation-transfer",
+        "version": null,
+        "released": null,
+        "vendor": null,
+        "vendor_slug": null,
+        "origin_region": null,
+        "license": null,
+        "base_model": null,
+        "adaptation": null
+      },
+      "organization": null,
+      "development": {
+        "scope": "project",
+        "thread_slug": "platos-key-internal-representation-transfer",
+        "thread_display": "Platos Key Internal Representation Transfer",
+        "predecessor_ids": []
+      },
+      "knowledge": {
+        "title": "Plato's Key: platos-key-internal-representation-transfer",
+        "article_url": "https://happyin.space/projects/platos-key/",
+        "source_url": "https://raw.githubusercontent.com/AnastasiyaW/knowledge-space/e6563d6f3e177571406c501115a1340b11c2ca3e/docs/projects/platos-key.md",
+        "agent_context_url": "https://happyin.space/projects/platos-key/#agent-brief"
+      },
+      "lifecycle_event": {
+        "kind": "reported-update",
+        "date": "2026-11-28",
+        "title": "Plato’s Key reports factual-recall transfer between base language models",
+        "version": null,
+        "summary": "Plato’s Key maps and swaps hidden states between frozen base language models using a fitted rotation and scale. The reported work tests factual recall; chat models, reasoning, and production knowledge transfer remain unverified."
+      },
+      "tags": [
+        "Plato's Key: platos-key-internal-representation-transfer",
+        "family:platos-key",
+        "misc",
+        "platos-key",
+        "platos-key-internal-representation-transfer"
+      ],
+      "facets": {
+        "category": "misc",
+        "entry_type": "news",
+        "projects": [
+          "platos-key"
+        ],
+        "versions": [],
+        "features": [],
+        "formats": [],
+        "platforms": [],
+        "vendors": [],
+        "base_models": [],
+        "origin": null,
+        "license": null,
+        "year": 2026,
+        "models": [],
+        "adaptations": []
+      },
+      "links": [
+        {
+          "kind": "reference",
+          "url": "https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key",
+          "host": "hazyresearch.stanford.edu",
+          "lang": "en",
+          "is_primary": true,
+          "status": "unverified",
+          "verified_at": "2026-11-30T09:45:28Z"
+        },
+        {
+          "kind": "reference",
+          "url": "https://www.reddit.com/r/accelerate/comments/1y7jyvr/this_is_a_bigger_deal_than_people_realise_if_llm/",
+          "host": "reddit.com",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-11-30T09:45:28Z"
+        }
+      ],
+      "evolution": {
+        "summary": null,
+        "latest_version": null,
+        "related_ids": [],
+        "is_latest_in_family": true
+      },
+      "media": {
+        "has_image": false,
+        "has_video": false
+      },
+      "source": {
+        "posted_at": "2026-11-28",
+        "excerpt": "Plato’s Key maps and swaps hidden states between frozen base language models using a fitted rotation and scale. The reported work tests factual recall; chat models, reasoning, and production knowledge transfer remain unverified."
+      },
+      "_meta": {
+        "extracted_at": "2026-11-30T09:45:28Z",
+        "classified_at": "2026-11-30T09:45:28Z",
+        "enriched_at": "2026-11-30T09:45:28Z",
+        "verified_at": "2026-11-30T09:45:28Z",
+        "models_used": {
+          "research": "curated-live-material"
+        },
+        "schema_validated": true
+      }
+    },
+    {
+      "schema_version": "1.4",
       "id": "n-9342ba6567",
       "entry_type": "news",
       "category": "diffusion-video",
@@ -1835,6 +1949,399 @@
     },
     {
       "schema_version": "1.4",
+      "id": "n-3fd0bc4fd7",
+      "entry_type": "news",
+      "category": "misc",
+      "lang": "en",
+      "title": "Mamba state-space GPU kernel paper documents H100 prefill results",
+      "summary": "A NeurIPS 2026 paper describes CuTe-DSL state-space kernels for Mamba-2 and Mamba-3 and reports up to 4.1× faster Mamba-2 prefill than the official Triton baseline on H100.",
+      "research_notes": "Install the upstream package from source when using Mamba-3; use the CUDA build opt-in only when the NVIDIA GPU and CUDA prerequisites are met.\n\nInstantiate the documented Mamba2 or Mamba3 module on CUDA, then benchmark the intended model, dtype, sequence length and GPU before replacing an existing path.\n\nTreat the reported 4.1× result as Mamba-2 prefill performance on H100 against the official Triton baseline, not as a general end-to-end deployment guarantee.\n\nFor recurrent-dynamics instability in the upstream models, try a framework that retains main parameters in fp32 before changing other settings.",
+      "project": {
+        "name": "Mamba: mamba-gpu-kernel-optimization",
+        "family_slug": "mamba",
+        "family_display": "Mamba: mamba-gpu-kernel-optimization",
+        "model_slug": "mamba",
+        "model_display": "Mamba: mamba-gpu-kernel-optimization",
+        "version": null,
+        "released": null,
+        "vendor": null,
+        "vendor_slug": null,
+        "origin_region": null,
+        "license": null,
+        "base_model": null,
+        "adaptation": null
+      },
+      "organization": null,
+      "development": {
+        "scope": "project",
+        "thread_slug": "mamba-gpu-kernel-optimization",
+        "thread_display": "Mamba Gpu Kernel Optimization",
+        "predecessor_ids": []
+      },
+      "knowledge": {
+        "title": "Mamba: mamba-gpu-kernel-optimization",
+        "article_url": "https://happyin.space/projects/mamba/",
+        "source_url": "https://raw.githubusercontent.com/AnastasiyaW/knowledge-space/eeba146d1b3b44b30826a8e6e1151ff04d0a1e36/docs/projects/mamba.md",
+        "agent_context_url": "https://happyin.space/projects/mamba/#agent-brief"
+      },
+      "lifecycle_event": {
+        "kind": "reported-update",
+        "date": "2026-11-28",
+        "title": "Mamba state-space GPU kernel paper documents H100 prefill results",
+        "version": null,
+        "summary": "A NeurIPS 2026 paper describes CuTe-DSL state-space kernels for Mamba-2 and Mamba-3 and reports up to 4.1× faster Mamba-2 prefill than the official Triton baseline on H100."
+      },
+      "tags": [
+        "Mamba: mamba-gpu-kernel-optimization",
+        "family:mamba",
+        "mamba",
+        "mamba-gpu-kernel-optimization",
+        "misc"
+      ],
+      "facets": {
+        "category": "misc",
+        "entry_type": "news",
+        "projects": [
+          "mamba"
+        ],
+        "versions": [],
+        "features": [],
+        "formats": [],
+        "platforms": [],
+        "vendors": [],
+        "base_models": [],
+        "origin": null,
+        "license": null,
+        "year": 2026,
+        "models": [],
+        "adaptations": []
+      },
+      "links": [
+        {
+          "kind": "reference",
+          "url": "https://openreview.net/forum?id=m6QBIQ5qCZ",
+          "host": "openreview.net",
+          "lang": "en",
+          "is_primary": true,
+          "status": "unverified",
+          "verified_at": "2026-11-30T09:33:29Z"
+        },
+        {
+          "kind": "reference",
+          "url": "https://arxiviq.substack.com/p/gpu-hierarchy-meets-structured-matrices",
+          "host": "arxiviq.substack.com",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-11-30T09:33:29Z"
+        },
+        {
+          "kind": "code",
+          "url": "https://github.com/state-spaces/mamba",
+          "host": "github.com",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-11-30T09:33:29Z"
+        },
+        {
+          "kind": "reference",
+          "url": "https://blog.ai.princeton.edu/2026/11/12/princeton-university-at-neurips-2026/",
+          "host": "blog.ai.princeton.edu",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-11-30T09:33:29Z"
+        },
+        {
+          "kind": "reference",
+          "url": "https://dao-lab.ai/",
+          "host": "dao-lab.ai",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-11-30T09:33:29Z"
+        },
+        {
+          "kind": "reference",
+          "url": "https://lacuna.tiptreesystems.com/work/gpu-hierarchy-meets-structured-matrices-fast-algorithms",
+          "host": "lacuna.tiptreesystems.com",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-11-30T09:33:29Z"
+        },
+        {
+          "kind": "reference",
+          "url": "https://www.paperdigest.org/paper/?paper_id=nips-149931-2026-10-10",
+          "host": "paperdigest.org",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-11-30T09:33:29Z"
+        }
+      ],
+      "evolution": {
+        "summary": null,
+        "latest_version": null,
+        "related_ids": [],
+        "is_latest_in_family": true
+      },
+      "media": {
+        "has_image": false,
+        "has_video": false
+      },
+      "source": {
+        "posted_at": "2026-11-28",
+        "excerpt": "A NeurIPS 2026 paper describes CuTe-DSL state-space kernels for Mamba-2 and Mamba-3 and reports up to 4.1× faster Mamba-2 prefill than the official Triton baseline on H100."
+      },
+      "_meta": {
+        "extracted_at": "2026-11-30T09:33:29Z",
+        "classified_at": "2026-11-30T09:33:29Z",
+        "enriched_at": "2026-11-30T09:33:29Z",
+        "verified_at": "2026-11-30T09:33:29Z",
+        "models_used": {
+          "research": "curated-live-material"
+        },
+        "schema_validated": true
+      }
+    },
+    {
+      "schema_version": "1.4",
+      "id": "n-28a6c13749",
+      "entry_type": "news",
+      "category": "tools-frontend",
+      "lang": "en",
+      "title": "GigaAgent announces proactive workflows and staged access",
+      "summary": "GigaAgent announces proactive calendar support, MCP-connected services and background multi-step work; important actions require permission and access is staged.",
+      "research_notes": "Open gigaagent.ru and request access; applications are individually reviewed and access is staged.\n\nAfter access is granted, connect available services through MCP and state a goal in ordinary language for a multi-step task.\n\nReview and approve important actions when the agent requests permission.",
+      "project": {
+        "name": "Gigaagent: gigaagent-presentation-aij-2026",
+        "family_slug": "gigaagent",
+        "family_display": "Gigaagent: gigaagent-presentation-aij-2026",
+        "model_slug": "gigaagent",
+        "model_display": "Gigaagent: gigaagent-presentation-aij-2026",
+        "version": null,
+        "released": null,
+        "vendor": null,
+        "vendor_slug": null,
+        "origin_region": null,
+        "license": null,
+        "base_model": null,
+        "adaptation": null
+      },
+      "organization": null,
+      "development": {
+        "scope": "project",
+        "thread_slug": "gigaagent-presentation-aij-2026",
+        "thread_display": "Gigaagent Presentation Aij 2026",
+        "predecessor_ids": []
+      },
+      "knowledge": {
+        "title": "Gigaagent: gigaagent-presentation-aij-2026",
+        "article_url": "https://happyin.space/projects/gigaagent/",
+        "source_url": "https://raw.githubusercontent.com/AnastasiyaW/knowledge-space/ced7bcf56e44e73799fc378172ed1440437246c3/docs/projects/gigaagent.md",
+        "agent_context_url": "https://happyin.space/projects/gigaagent/#agent-brief"
+      },
+      "lifecycle_event": {
+        "kind": "reported-update",
+        "date": "2026-11-28",
+        "title": "GigaAgent announces proactive workflows and staged access",
+        "version": null,
+        "summary": "GigaAgent announces proactive calendar support, MCP-connected services and background multi-step work; important actions require permission and access is staged."
+      },
+      "tags": [
+        "Gigaagent: gigaagent-presentation-aij-2026",
+        "family:gigaagent",
+        "gigaagent",
+        "gigaagent-presentation-aij-2026",
+        "tools-frontend"
+      ],
+      "facets": {
+        "category": "tools-frontend",
+        "entry_type": "news",
+        "projects": [
+          "gigaagent"
+        ],
+        "versions": [],
+        "features": [],
+        "formats": [],
+        "platforms": [],
+        "vendors": [],
+        "base_models": [],
+        "origin": null,
+        "license": null,
+        "year": 2026,
+        "models": [],
+        "adaptations": []
+      },
+      "links": [
+        {
+          "kind": "reference",
+          "url": "https://aij.ru/program?concreteDate=2026-11-28&streamId=84",
+          "host": "aij.ru",
+          "lang": "en",
+          "is_primary": true,
+          "status": "unverified",
+          "verified_at": "2026-11-30T09:41:06Z"
+        },
+        {
+          "kind": "weights",
+          "url": "https://huggingface.co/occ-ai/OCC-4B",
+          "host": "huggingface.co",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-11-30T09:41:06Z"
+        }
+      ],
+      "evolution": {
+        "summary": null,
+        "latest_version": null,
+        "related_ids": [
+          "n-08fe9709f8",
+          "n-1cd4595cce"
+        ],
+        "is_latest_in_family": true
+      },
+      "media": {
+        "has_image": false,
+        "has_video": false
+      },
+      "source": {
+        "posted_at": "2026-11-28",
+        "excerpt": "GigaAgent announces proactive calendar support, MCP-connected services and background multi-step work; important actions require permission and access is staged."
+      },
+      "_meta": {
+        "extracted_at": "2026-11-30T09:41:06Z",
+        "classified_at": "2026-11-30T09:41:06Z",
+        "enriched_at": "2026-11-30T09:41:06Z",
+        "verified_at": "2026-11-30T09:41:06Z",
+        "models_used": {
+          "research": "curated-live-material"
+        },
+        "schema_validated": true
+      }
+    },
+    {
+      "schema_version": "1.4",
+      "id": "n-1cd4595cce",
+      "entry_type": "news",
+      "category": "misc",
+      "lang": "en",
+      "title": "GigaAgent reports testing AIRI’s OCC-4B model",
+      "summary": "GigaAgent reports a test with AIRI’s OCC-4B; the model card documents the model but does not independently validate the reported gains.",
+      "research_notes": "Open gigaagent.ru and request access; applications are individually reviewed and access is staged.\n\nAfter access is granted, connect available services through MCP and state a goal in ordinary language for a multi-step task.\n\nReview and approve important actions when the agent requests permission.",
+      "project": {
+        "name": "Gigaagent: gigaagent-presentation-aij-2026",
+        "family_slug": "gigaagent",
+        "family_display": "Gigaagent: gigaagent-presentation-aij-2026",
+        "model_slug": "gigaagent",
+        "model_display": "Gigaagent: gigaagent-presentation-aij-2026",
+        "version": null,
+        "released": null,
+        "vendor": null,
+        "vendor_slug": null,
+        "origin_region": null,
+        "license": null,
+        "base_model": null,
+        "adaptation": null
+      },
+      "organization": null,
+      "development": {
+        "scope": "project",
+        "thread_slug": "gigaagent-presentation-aij-2026",
+        "thread_display": "Gigaagent Presentation Aij 2026",
+        "predecessor_ids": []
+      },
+      "knowledge": {
+        "title": "Gigaagent: gigaagent-presentation-aij-2026",
+        "article_url": "https://happyin.space/projects/gigaagent/",
+        "source_url": "https://raw.githubusercontent.com/AnastasiyaW/knowledge-space/ced7bcf56e44e73799fc378172ed1440437246c3/docs/projects/gigaagent.md",
+        "agent_context_url": "https://happyin.space/projects/gigaagent/#agent-brief"
+      },
+      "lifecycle_event": {
+        "kind": "reported-update",
+        "date": "2026-11-28",
+        "title": "GigaAgent reports testing AIRI’s OCC-4B model",
+        "version": null,
+        "summary": "GigaAgent reports a test with AIRI’s OCC-4B; the model card documents the model but does not independently validate the reported gains."
+      },
+      "tags": [
+        "Gigaagent: gigaagent-presentation-aij-2026",
+        "family:gigaagent",
+        "gigaagent",
+        "gigaagent-presentation-aij-2026",
+        "misc"
+      ],
+      "facets": {
+        "category": "misc",
+        "entry_type": "news",
+        "projects": [
+          "gigaagent"
+        ],
+        "versions": [],
+        "features": [],
+        "formats": [],
+        "platforms": [],
+        "vendors": [],
+        "base_models": [],
+        "origin": null,
+        "license": null,
+        "year": 2026,
+        "models": [],
+        "adaptations": []
+      },
+      "links": [
+        {
+          "kind": "reference",
+          "url": "https://aij.ru/program?concreteDate=2026-11-28&streamId=84",
+          "host": "aij.ru",
+          "lang": "en",
+          "is_primary": true,
+          "status": "unverified",
+          "verified_at": "2026-11-30T09:41:06Z"
+        },
+        {
+          "kind": "weights",
+          "url": "https://huggingface.co/occ-ai/OCC-4B",
+          "host": "huggingface.co",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-11-30T09:41:06Z"
+        }
+      ],
+      "evolution": {
+        "summary": null,
+        "latest_version": null,
+        "related_ids": [
+          "n-08fe9709f8",
+          "n-28a6c13749"
+        ],
+        "is_latest_in_family": false
+      },
+      "media": {
+        "has_image": false,
+        "has_video": false
+      },
+      "source": {
+        "posted_at": "2026-11-28",
+        "excerpt": "GigaAgent reports a test with AIRI’s OCC-4B; the model card documents the model but does not independently validate the reported gains."
+      },
+      "_meta": {
+        "extracted_at": "2026-11-30T09:41:06Z",
+        "classified_at": "2026-11-30T09:41:06Z",
+        "enriched_at": "2026-11-30T09:41:06Z",
+        "verified_at": "2026-11-30T09:41:06Z",
+        "models_used": {
+          "research": "curated-live-material"
+        },
+        "schema_validated": true
+      }
+    },
+    {
+      "schema_version": "1.4",
       "id": "n-09c692d16f",
       "entry_type": "news",
       "category": "misc",
@@ -1954,6 +2461,123 @@
         "classified_at": "2026-11-29T20:00:59Z",
         "enriched_at": "2026-11-29T20:00:59Z",
         "verified_at": "2026-11-29T20:00:59Z",
+        "models_used": {
+          "research": "curated-live-material"
+        },
+        "schema_validated": true
+      }
+    },
+    {
+      "schema_version": "1.4",
+      "id": "n-08fe9709f8",
+      "entry_type": "news",
+      "category": "misc",
+      "lang": "en",
+      "title": "GigaAgent is listed in the AI Journey R&D stream",
+      "summary": "GigaAgent appears in the AI Journey programme as an R&D-stream presentation.",
+      "research_notes": "Open gigaagent.ru and request access; applications are individually reviewed and access is staged.\n\nAfter access is granted, connect available services through MCP and state a goal in ordinary language for a multi-step task.\n\nReview and approve important actions when the agent requests permission.",
+      "project": {
+        "name": "Gigaagent: gigaagent-presentation-aij-2026",
+        "family_slug": "gigaagent",
+        "family_display": "Gigaagent: gigaagent-presentation-aij-2026",
+        "model_slug": "gigaagent",
+        "model_display": "Gigaagent: gigaagent-presentation-aij-2026",
+        "version": null,
+        "released": null,
+        "vendor": null,
+        "vendor_slug": null,
+        "origin_region": null,
+        "license": null,
+        "base_model": null,
+        "adaptation": null
+      },
+      "organization": null,
+      "development": {
+        "scope": "project",
+        "thread_slug": "gigaagent-presentation-aij-2026",
+        "thread_display": "Gigaagent Presentation Aij 2026",
+        "predecessor_ids": []
+      },
+      "knowledge": {
+        "title": "Gigaagent: gigaagent-presentation-aij-2026",
+        "article_url": "https://happyin.space/projects/gigaagent/",
+        "source_url": "https://raw.githubusercontent.com/AnastasiyaW/knowledge-space/ced7bcf56e44e73799fc378172ed1440437246c3/docs/projects/gigaagent.md",
+        "agent_context_url": "https://happyin.space/projects/gigaagent/#agent-brief"
+      },
+      "lifecycle_event": {
+        "kind": "reported-update",
+        "date": "2026-11-28",
+        "title": "GigaAgent is listed in the AI Journey R&D stream",
+        "version": null,
+        "summary": "GigaAgent appears in the AI Journey programme as an R&D-stream presentation."
+      },
+      "tags": [
+        "Gigaagent: gigaagent-presentation-aij-2026",
+        "family:gigaagent",
+        "gigaagent",
+        "gigaagent-presentation-aij-2026",
+        "misc"
+      ],
+      "facets": {
+        "category": "misc",
+        "entry_type": "news",
+        "projects": [
+          "gigaagent"
+        ],
+        "versions": [],
+        "features": [],
+        "formats": [],
+        "platforms": [],
+        "vendors": [],
+        "base_models": [],
+        "origin": null,
+        "license": null,
+        "year": 2026,
+        "models": [],
+        "adaptations": []
+      },
+      "links": [
+        {
+          "kind": "reference",
+          "url": "https://aij.ru/program?concreteDate=2026-11-28&streamId=84",
+          "host": "aij.ru",
+          "lang": "en",
+          "is_primary": true,
+          "status": "unverified",
+          "verified_at": "2026-11-30T09:41:06Z"
+        },
+        {
+          "kind": "weights",
+          "url": "https://huggingface.co/occ-ai/OCC-4B",
+          "host": "huggingface.co",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-11-30T09:41:06Z"
+        }
+      ],
+      "evolution": {
+        "summary": null,
+        "latest_version": null,
+        "related_ids": [
+          "n-1cd4595cce",
+          "n-28a6c13749"
+        ],
+        "is_latest_in_family": false
+      },
+      "media": {
+        "has_image": false,
+        "has_video": false
+      },
+      "source": {
+        "posted_at": "2026-11-28",
+        "excerpt": "GigaAgent appears in the AI Journey programme as an R&D-stream presentation."
+      },
+      "_meta": {
+        "extracted_at": "2026-11-30T09:41:06Z",
+        "classified_at": "2026-11-30T09:41:06Z",
+        "enriched_at": "2026-11-30T09:41:06Z",
+        "verified_at": "2026-11-30T09:41:06Z",
         "models_used": {
           "research": "curated-live-material"
         },
