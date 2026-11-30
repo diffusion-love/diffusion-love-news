@@ -1,0 +1,114 @@
+{
+ "schema_version": "1.4",
+ "id": "n-a8b97f5feb",
+ "entry_type": "news",
+ "category": "tools-frontend",
+ "lang": "en",
+ "title": "Compile-by-Training turns text descriptions into small local neural functions",
+ "summary": "The PAW (Program-as-Weights) project released Compile by Training, an MIT-licensed compiler. It uses teacher-generated examples to finetune a shared 0.6B interpreter and produces a reusable .paw function that runs locally. The code and a playground are public, and an accompanying paper is slated for EMNLP 2026 System Demonstrations.",
+ "research_notes": "Prerequisites: Python 3.10+, uv, and an OpenAI API key (export OPENAI_API_KEY=...). The default recipe targets an accelerator with about 40 GB of available memory.\n\nCompile a description into a program, for example: uv run compile.py \"Classify sentiment. Return only positive, negative, or neutral.\" -o sentiment.paw. The script saves the .paw file, installs it in the local PAW cache and prints its program ID.\n\nInstall the runtime with pip install programasweights --extra-index-url https://pypi.programasweights.com/simple/, then load the program with paw.function(\"<program-id>\") and call it on an input string.\n\nOptionally customize the recipe with flags such as --teacher gpt-5.4-mini=800, --steps, --batch-size, --micro-batch-size and --learning-rate. Use --print-config to see the defaults.\n\nOn devices with less memory than the roughly 40 GB the default recipe assumes, lower --micro-batch-size or enable --gradient-checkpointing.\n\nWrite the specification as an explicit input-to-output function, including the exact output format (for example 'Return only positive, negative, or neutral'), as the repository's own example does.\n\nRerun the same specification and recipe freely: mapper assets and completed teacher synthesis are cached, so finished work is reused. Setting PAW_API_KEY is optional and raises the hosted compile limits.",
+ "project": {
+  "name": "Compile By Training: compile-by-training",
+  "family_slug": "compile-by-training",
+  "family_display": "Compile By Training: compile-by-training",
+  "model_slug": "compile-by-training",
+  "model_display": "Compile By Training: compile-by-training",
+  "version": null,
+  "released": null,
+  "vendor": null,
+  "vendor_slug": null,
+  "origin_region": null,
+  "license": null,
+  "base_model": null,
+  "adaptation": null
+ },
+ "organization": null,
+ "development": {
+  "scope": "project",
+  "thread_slug": "compile-by-training",
+  "thread_display": "Compile By Training",
+  "predecessor_ids": []
+ },
+ "knowledge": {
+  "title": "Compile By Training: compile-by-training",
+  "article_url": "https://happyin.space/projects/compile-by-training/",
+  "source_url": "https://raw.githubusercontent.com/AnastasiyaW/knowledge-space/ed6ba09b92c66e4567d5921e245fa9abbaf784d6/docs/projects/compile-by-training.md",
+  "agent_context_url": "https://happyin.space/projects/compile-by-training/#agent-brief"
+ },
+ "lifecycle_event": {
+  "kind": "reported-update",
+  "date": "2026-09-05",
+  "title": "Compile-by-Training turns text descriptions into small local neural functions",
+  "version": null,
+  "summary": "The PAW (Program-as-Weights) project released Compile by Training, an MIT-licensed compiler. It uses teacher-generated examples to finetune a shared 0.6B interpreter and produces a reusable .paw function that runs locally. The code and a playground are public, and an accompanying paper is slated for EMNLP 2026 System Demonstrations."
+ },
+ "tags": [
+  "Compile By Training: compile-by-training",
+  "compile-by-training",
+  "family:compile-by-training",
+  "tools-frontend"
+ ],
+ "facets": {
+  "category": "tools-frontend",
+  "entry_type": "news",
+  "projects": [
+   "compile-by-training"
+  ],
+  "versions": [],
+  "features": [],
+  "formats": [],
+  "platforms": [],
+  "vendors": [],
+  "base_models": [],
+  "origin": null,
+  "license": null,
+  "year": 2026,
+  "models": [],
+  "adaptations": []
+ },
+ "links": [
+  {
+   "kind": "code",
+   "url": "https://github.com/programasweights/compile-by-training",
+   "host": "github.com",
+   "lang": "en",
+   "is_primary": true,
+   "status": "unverified",
+   "verified_at": "2026-11-25T01:08:13Z"
+  },
+  {
+   "kind": "reference",
+   "url": "https://programasweights.com/playground?compiler=paw-ft-bs48",
+   "host": "programasweights.com",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-11-25T01:08:13Z"
+  }
+ ],
+ "evolution": {
+  "summary": null,
+  "latest_version": null,
+  "related_ids": [],
+  "is_latest_in_family": true
+ },
+ "media": {
+  "has_image": false,
+  "has_video": false
+ },
+ "source": {
+  "posted_at": "2026-09-05",
+  "excerpt": "The PAW (Program-as-Weights) project released Compile by Training, an MIT-licensed compiler. It uses teacher-generated examples to finetune a shared 0.6B interpreter and produces a reusable .paw function that runs locally. The code and a playground are public, and an accompanying paper is slated for EMNLP 2026 System Demonstrations.",
+  "permalink": "https://t.me/GreenNeuralRobots/14321"
+ },
+ "_meta": {
+  "extracted_at": "2026-11-25T01:08:13Z",
+  "classified_at": "2026-11-25T01:08:13Z",
+  "enriched_at": "2026-11-25T01:08:13Z",
+  "verified_at": "2026-11-25T01:08:13Z",
+  "models_used": {
+   "research": "curated-live-material"
+  },
+  "schema_validated": true
+ }
+}

@@ -1,0 +1,126 @@
+{
+ "schema_version": "1.4",
+ "id": "n-40ab0f9401",
+ "entry_type": "news",
+ "category": "misc",
+ "lang": "en",
+ "title": "PixelMatte validates VAE-free alpha matting on 7B and 8B parameter models",
+ "summary": "PixelMatte applies single-pass pixel diffusion to trimap-guided matting across 7B and 8B foundation backbones to preserve fine hair and translucent boundaries, with official repositories pending release.",
+ "research_notes": "Supply an RGB input image alongside a corresponding user- or model-generated trimap specifying definite foreground, background, and unknown transition zones.\n\nConcatenate the RGB channels, trimap mask, and initial noisy alpha into a unified spatial token tensor aligned for the native patch embedding of the pixel diffusion transformer.\n\nExecute a single forward pass through the pixel diffusion transformer backbone to predict the alpha matte without iterative sampling loops.\n\nProcess the predicted matte through the LayerShift module to calibrate regional opacity and the High-Pass Refiner to restore high-frequency boundary details.\n\nDeploy pixel-space diffusion rather than latent diffusion models (LDMs) when matting fine details such as hair strands and transparent fabrics to avoid irreversible VAE compression artifacts.\n\nEnsure trimaps clearly define definite foreground and background regions so the LayerShift calibration module can accurately estimate and normalize regional opacity.\n\nUtilize single-forward-pass inference instead of multi-step diffusion sampling to minimize computational latency in production image processing workflows.",
+ "project": {
+  "name": "Pixelmatte: pixelmatte-pixel-space-matting-release",
+  "family_slug": "pixelmatte",
+  "family_display": "Pixelmatte: pixelmatte-pixel-space-matting-release",
+  "model_slug": "pixelmatte",
+  "model_display": "Pixelmatte: pixelmatte-pixel-space-matting-release",
+  "version": null,
+  "released": null,
+  "vendor": null,
+  "vendor_slug": null,
+  "origin_region": null,
+  "license": null,
+  "base_model": null,
+  "adaptation": null
+ },
+ "organization": null,
+ "development": {
+  "scope": "project",
+  "thread_slug": "pixelmatte-pixel-space-matting-release",
+  "thread_display": "Pixelmatte Pixel Space Matting Release",
+  "predecessor_ids": []
+ },
+ "knowledge": {
+  "title": "Pixelmatte: pixelmatte-pixel-space-matting-release",
+  "article_url": "https://happyin.space/projects/pixelmatte/",
+  "source_url": "https://raw.githubusercontent.com/AnastasiyaW/knowledge-space/2a3d704413ca471092a5c7e4e8f79ad6d50e9d00/docs/projects/pixelmatte.md",
+  "agent_context_url": "https://happyin.space/projects/pixelmatte/#agent-brief"
+ },
+ "lifecycle_event": {
+  "kind": "reported-update",
+  "date": "2026-11-26",
+  "title": "PixelMatte validates VAE-free alpha matting on 7B and 8B parameter models",
+  "version": null,
+  "summary": "PixelMatte applies single-pass pixel diffusion to trimap-guided matting across 7B and 8B foundation backbones to preserve fine hair and translucent boundaries, with official repositories pending release."
+ },
+ "tags": [
+  "Pixelmatte: pixelmatte-pixel-space-matting-release",
+  "family:pixelmatte",
+  "misc",
+  "pixelmatte",
+  "pixelmatte-pixel-space-matting-release"
+ ],
+ "facets": {
+  "category": "misc",
+  "entry_type": "news",
+  "projects": [
+   "pixelmatte"
+  ],
+  "versions": [],
+  "features": [],
+  "formats": [],
+  "platforms": [],
+  "vendors": [],
+  "base_models": [],
+  "origin": null,
+  "license": null,
+  "year": 2026,
+  "models": [],
+  "adaptations": []
+ },
+ "links": [
+  {
+   "kind": "paper",
+   "url": "https://arxiv.org/abs/2611.34929",
+   "host": "arxiv.org",
+   "lang": "en",
+   "is_primary": true,
+   "status": "unverified",
+   "verified_at": "2026-11-27T22:59:48Z"
+  },
+  {
+   "kind": "weights",
+   "url": "https://huggingface.co/papers/2611.34929",
+   "host": "huggingface.co",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-11-27T22:59:48Z"
+  },
+  {
+   "kind": "reference",
+   "url": "https://white-yc.github.io/pixelmatte/",
+   "host": "white-yc.github.io",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-11-27T22:59:48Z"
+  }
+ ],
+ "evolution": {
+  "summary": null,
+  "latest_version": null,
+  "related_ids": [
+   "n-089fab868e",
+   "n-2f0676e3c5"
+  ],
+  "is_latest_in_family": true
+ },
+ "media": {
+  "has_image": false,
+  "has_video": false
+ },
+ "source": {
+  "posted_at": "2026-11-26",
+  "excerpt": "PixelMatte applies single-pass pixel diffusion to trimap-guided matting across 7B and 8B foundation backbones to preserve fine hair and translucent boundaries, with official repositories pending release."
+ },
+ "_meta": {
+  "extracted_at": "2026-11-27T22:59:48Z",
+  "classified_at": "2026-11-27T22:59:48Z",
+  "enriched_at": "2026-11-27T22:59:48Z",
+  "verified_at": "2026-11-27T22:59:48Z",
+  "models_used": {
+   "research": "curated-live-material"
+  },
+  "schema_validated": true
+ }
+}

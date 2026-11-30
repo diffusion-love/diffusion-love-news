@@ -1,0 +1,124 @@
+{
+ "schema_version": "1.4",
+ "id": "n-873fb04299",
+ "entry_type": "news",
+ "category": "3d",
+ "lang": "en",
+ "title": "Surflo 3D surface reconstruction weights and code released",
+ "summary": "The authors released the code and weights for Surflo, a model that builds a 3D surface and mesh from a few unposed photos. The code is on GitHub and the checkpoint is on Hugging Face, both for non-commercial use only.",
+ "research_notes": "Clone the repository with submodules (git clone git@github.com:Anttwo/Surflo.git --recursive). Create the conda environment for your CUDA family (cu118, cu121 or cu124) with install/environment-cu118.yml. Run pip install -e \".[demo,texture,train]\". Then run install/activate_cuda.sh and install/build_extensions.sh --all, and check with install/verify_install.py.\n\nIn Python, load the checkpoint with Surflo.from_checkpoint(\"checkpoint_200.pt\", device=\"cuda\"). Call surflo.encode(image_folder, n_images=16) to get the 128x512 global state. Then call scene.reconstruct(mode=\"guided\", num_query_points=100000, ...) and save with save_ply. Optionally call scene.extract_mesh, color_mesh and save_mesh to get a mesh.\n\nAlternatively, run the command line: python scripts/infer.py mode=guided guided=default ckpt=/path/to/checkpoint_200.pt source.image_folder=/path/to/images num_query_points=100000 output_dir=outputs/surflo.\n\nUse guided=default as the recommended quality/time trade-off (about 47 s and 14 GiB on an H100 with 16 views and 100k points). Use plain mode for a fast, deterministic run without rendering (about 8 s, 8.5 GiB). guided=long (about 95 s) does not improve on default.\n\nPrefer conda for installation because it gives a self-contained environment with its own nvcc, so nothing on the system has to match. The uv route needs a system CUDA toolkit of 11.8, 12.1 or 12.4.\n\nSupply landscape images where possible. The model is trained on landscape images only, so portrait images are automatically rotated 90°. If the first view is portrait, the output point cloud or mesh comes out in that rotated frame.\n\nTreat the checkpoint and code as non-commercial research artifacts (CC BY-NC 4.0 weights, Gaussian-Splatting License code) and do not use them in commercial products.",
+ "project": {
+  "name": "Surflo 3D Surface Reconstruction: surflo-3d-surface-reconstruction",
+  "family_slug": "surflo-3d-surface-reconstruction",
+  "family_display": "Surflo 3D Surface Reconstruction: surflo-3d-surface-reconstruction",
+  "model_slug": "surflo-3d-surface-reconstruction",
+  "model_display": "Surflo 3D Surface Reconstruction: surflo-3d-surface-reconstruction",
+  "version": null,
+  "released": null,
+  "vendor": null,
+  "vendor_slug": null,
+  "origin_region": null,
+  "license": null,
+  "base_model": null,
+  "adaptation": null
+ },
+ "organization": null,
+ "development": {
+  "scope": "project",
+  "thread_slug": "surflo-3d-surface-reconstruction",
+  "thread_display": "Surflo 3D Surface Reconstruction",
+  "predecessor_ids": []
+ },
+ "knowledge": {
+  "title": "Surflo 3D Surface Reconstruction: surflo-3d-surface-reconstruction",
+  "article_url": "https://happyin.space/projects/surflo-3d-surface-reconstruction/",
+  "source_url": "https://raw.githubusercontent.com/AnastasiyaW/knowledge-space/b7452b656dc65ac8cbd0d43414ff8d8165e5314b/docs/projects/surflo-3d-surface-reconstruction.md",
+  "agent_context_url": "https://happyin.space/projects/surflo-3d-surface-reconstruction/#agent-brief"
+ },
+ "lifecycle_event": {
+  "kind": "reported-update",
+  "date": "2026-09-10",
+  "title": "Surflo 3D surface reconstruction weights and code released",
+  "version": null,
+  "summary": "The authors released the code and weights for Surflo, a model that builds a 3D surface and mesh from a few unposed photos. The code is on GitHub and the checkpoint is on Hugging Face, both for non-commercial use only."
+ },
+ "tags": [
+  "3d",
+  "Surflo 3D Surface Reconstruction: surflo-3d-surface-reconstruction",
+  "diffusion-image",
+  "family:surflo-3d-surface-reconstruction",
+  "surflo-3d-surface-reconstruction"
+ ],
+ "facets": {
+  "category": "3d",
+  "entry_type": "news",
+  "projects": [
+   "surflo-3d-surface-reconstruction"
+  ],
+  "versions": [],
+  "features": [],
+  "formats": [],
+  "platforms": [],
+  "vendors": [],
+  "base_models": [],
+  "origin": null,
+  "license": null,
+  "year": 2026,
+  "models": [],
+  "adaptations": []
+ },
+ "links": [
+  {
+   "kind": "code",
+   "url": "https://github.com/Anttwo/Surflo",
+   "host": "github.com",
+   "lang": "en",
+   "is_primary": true,
+   "status": "unverified",
+   "verified_at": "2026-11-25T01:24:23Z"
+  },
+  {
+   "kind": "weights",
+   "url": "https://huggingface.co/AntoineGuedon/Surflo-v0",
+   "host": "huggingface.co",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-11-25T01:24:23Z"
+  },
+  {
+   "kind": "reference",
+   "url": "https://vk.ru/greenneuralrobots",
+   "host": "vk.ru",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-11-25T01:24:23Z"
+  }
+ ],
+ "evolution": {
+  "summary": null,
+  "latest_version": null,
+  "related_ids": [],
+  "is_latest_in_family": true
+ },
+ "media": {
+  "has_image": false,
+  "has_video": false
+ },
+ "source": {
+  "posted_at": "2026-09-10",
+  "excerpt": "The authors released the code and weights for Surflo, a model that builds a 3D surface and mesh from a few unposed photos. The code is on GitHub and the checkpoint is on Hugging Face, both for non-commercial use only.",
+  "permalink": "https://t.me/GreenNeuralRobots/14400"
+ },
+ "_meta": {
+  "extracted_at": "2026-11-25T01:24:23Z",
+  "classified_at": "2026-11-25T01:24:23Z",
+  "enriched_at": "2026-11-25T01:24:23Z",
+  "verified_at": "2026-11-25T01:24:23Z",
+  "models_used": {
+   "research": "curated-live-material"
+  },
+  "schema_validated": true
+ }
+}
