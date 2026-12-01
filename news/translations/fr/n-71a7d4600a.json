@@ -1,0 +1,11 @@
+{
+ "id": "n-71a7d4600a",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Partez d'un modèle de vision-langage de base et utilisez ses échecs pour proposer des entrées d'échafaudage, telles que des procédures ou des vues d'image plus fines.\n\nNe conservez une entrée qu'après que son gain se soit généralisé selon le test d'acceptation leave-one-benchmark-out du projet, sur des questions de validation disjointes.\n\nPour chaque entrée acceptée, faites fonctionner le modèle échafaudé comme enseignant et le modèle à requête d'origine comme élève ; dérivez les signaux ReGap et ajustez une édition ReKey, puis déployez le checkpoint édité sans l'entrée dans la requête.\n\nValidez chaque entrée d'échafaudage candidate sur des questions disjointes de celles utilisées pour la créer, et testez les entrées générales en laissant un benchmark de côté.\n\nGardez les éditions individuellement attribuables et évaluez le checkpoint exporté sur des données held-out plutôt que de supposer qu'un gain d'échafaudage se transfère aux poids.",
+ "source_sha256": "a8dd967b9730a6773826b9e63a45e2b7ce6964094d223fe87ba11f486734d81c",
+ "summary": "BaseRSI décrit une méthode de recherche qui fait évoluer l'échafaudage de prompts et de vues visuelles, puis transfère le comportement accepté dans les poids du modèle au moyen d'éditions fondées sur la passe avant. Les auteurs rapportent des résultats sur dix benchmarks de raisonnement visuel ; l'implémentation publique est un dépôt de recherche.",
+ "title": "BaseRSI présente une internalisation de harnais sans entraînement pour les modèles de vision-langage",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

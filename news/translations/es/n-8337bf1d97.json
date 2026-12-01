@@ -1,0 +1,11 @@
+{
+ "id": "n-8337bf1d97",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Elija el modo Client cuando la aplicación deba ejecutar sus propios agentes o su propio flujo de trabajo de negocio; elija el modo Responses cuando QwenCloud deba invocar el modelo de backend configurado. Defina las herramientas de negocio mediante function calling.\n\nAbra una sesión WebSocket contra el endpoint `/api-ws/v1/live` de Singapur o Pekín con `model=qwen-audio-3.1-live` y una clave API de DashScope en un encabezado Bearer.\n\nEnvíe `session.update`, espere `session.updated` y, a continuación, transmita audio PCM mono de 16 kHz y 16 bits codificado en Base64 mediante `session.input_audio.append`; decodifique los deltas de audio PCM mono de 24 kHz y 16 bits que se devuelven.\n\nUse el modelo para conversaciones en tiempo real que requieran delegación de tareas, en lugar de considerarlo la opción predeterminada para el chat de voz ordinario de bajo coste.\n\nMigre las integraciones de `/api-ws/v1/realtime` a `/api-ws/v1/live`; la ruta antigua sigue disponible, pero ya no recibe mantenimiento.\n\nFinalice explícitamente o evite las sesiones inactivas, porque el silencio y el tiempo de inactividad se facturan como duración de la sesión, con un mínimo de tres segundos por conexión.\n\nReserve Qwen-Audio-3.1-Live para conversaciones de voz con delegación de tareas; la guía de selección de modelos de QwenCloud lo distingue de sus modelos Realtime para conversaciones ordinarias de asistentes de voz y de atención al cliente.",
+ "source_sha256": "39b755bbd4ab8c706930bcb7c73cd1fddedecd1a72e9526c243e518d7a9b17e1",
+ "summary": "QwenCloud documenta `qwen-audio-3.1-live` como el modelo asociado al endpoint del servicio y selecciona el modelo de voz de primera línea tras la conexión mediante `session.update`. La documentación pública del modelo no publica resultados de benchmarks.",
+ "title": "Qwen-Audio-3.1-Live utiliza un modelo de voz de primera línea seleccionado por sesión",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

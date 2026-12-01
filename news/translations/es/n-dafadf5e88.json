@@ -1,0 +1,11 @@
+{
+ "id": "n-dafadf5e88",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Elige el modo Client cuando la aplicación deba ejecutar sus propios agentes o su flujo de trabajo de negocio; elige el modo Responses cuando QwenCloud deba invocar el modelo backend configurado. Define las herramientas de negocio mediante function calling.\n\nAbre una sesión WebSocket contra el endpoint `/api-ws/v1/live` de Singapur o Pekín con `model=qwen-audio-3.1-live` y una clave de API de DashScope con Bearer.\n\nEnvía `session.update`, espera `session.updated` y, a continuación, transmite audio PCM mono de 16 bits y 16 kHz codificado en Base64 mediante `session.input_audio.append`; decodifica los deltas de audio PCM mono de 16 bits y 24 kHz que se devuelven.\n\nUsa el modelo para conversaciones en tiempo real que requieran delegación de tareas, en lugar de tratarlo como la opción predeterminada para el chat de voz ordinario de bajo coste.\n\nMigra las integraciones de `/api-ws/v1/realtime` a `/api-ws/v1/live`; la ruta antigua sigue disponible, pero ya no se mantiene.\n\nFinaliza explícitamente las sesiones inactivas o evita que se produzcan, porque el silencio y el tiempo de inactividad se facturan como duración de sesión, con un mínimo de tres segundos por conexión.\n\nReserva Qwen-Audio-3.1-Live para conversaciones de voz con delegación de tareas; la guía de selección de modelos de QwenCloud lo distingue de sus modelos Realtime para conversaciones ordinarias de asistentes de voz y de atención al cliente.",
+ "source_sha256": "31ac34a22a096652c6e55c374c5b87eaae201cf9a4541bd4d4321cbebc2f5cb5",
+ "summary": "La visión general de la API Realtime de QwenCloud indica que Qwen-Audio-3.1-Live admite acceso mediante WebSocket, WebRTC y AOQ.",
+ "title": "Qwen-Audio-3.1-Live admite tres métodos de acceso en tiempo real",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

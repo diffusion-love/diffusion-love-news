@@ -1,0 +1,11 @@
+{
+ "id": "n-a592791de2",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "从官方渠道下载剪枝版 Transformer 以及 FLUX.1 的 `ae.safetensors` VAE，然后分别放入 ComfyUI 的 diffusion-model 和 VAE 目录。\n\n根据所用平台安装与 PyTorch 或 Apple MLX 对应的自定义节点集，重启 ComfyUI，然后加载随附的工作流。\n\n选择 ×1、×2 或 ×4；creativity 初始设为 4，当保留输入内容比增加纹理更重要时，将其调低。\n\n当需要与官方模型输出完全一致时，请使用官方模型：剪枝模型可能会在细节几乎无法分辨的区域生成不同的精细纹理。\n\nint8 文件仅应在较新版本的 ComfyUI 环境中使用，以获得其设计的速度优势；在不支持的硬件上，它仍能保留显存优势，但运行速度可能与完整文件相当。\n\n若需 ×8，请串联一次 ×4 处理和一次 ×2 处理，而不是期望原生的 ×8 模式。",
+ "source_sha256": "532468c7e0912ef947a3bb44e529e79396644cdd440961fb168929fee72af0a9",
+ "summary": "本次发布提供了一个剪枝后的本地图像增强与 ×2/×4 超分辨率模型，并附带 ComfyUI 工作流；标准的官方模型加载器无法加载其更窄的模块。",
+ "title": "Kandinsky-ImageSR-2.0-Prune-2.7B 发布",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

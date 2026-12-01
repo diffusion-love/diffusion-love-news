@@ -1,0 +1,11 @@
+{
+ "id": "n-dafadf5e88",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "当应用需要运行自身的智能体或业务工作流时，选择 Client 模式；当希望 QwenCloud 调用已配置的后端模型时，选择 Responses 模式。通过 function calling 定义业务工具。\n\n在新加坡或北京的 `/api-ws/v1/live` 端点上建立 WebSocket 会话，使用 `model=qwen-audio-3.1-live` 并携带 Bearer DashScope API 密钥。\n\n发送 `session.update`，等待 `session.updated`，然后通过 `session.input_audio.append` 流式发送 Base64 编码的 16 kHz、16 位单声道 PCM 音频；解码返回的 24 kHz、16 位单声道 PCM 音频增量数据。\n\n该模型适用于需要任务委派的实时对话，而不应将其作为普通低成本语音聊天的默认选择。\n\n请将集成从 `/api-ws/v1/realtime` 迁移到 `/api-ws/v1/live`；旧路由仍可用，但已不再维护。\n\n应主动结束或避免空闲会话，因为静默和空闲时间都计入可计费的会话时长，且每个连接的最低计费时长为 3 秒。\n\nQwen-Audio-3.1-Live 应仅用于需要任务委派的语音对话；QwenCloud 的模型选择指南将其与用于普通语音助手和客服对话的 Realtime 模型区分开来。",
+ "source_sha256": "31ac34a22a096652c6e55c374c5b87eaae201cf9a4541bd4d4321cbebc2f5cb5",
+ "summary": "QwenCloud 的 Realtime API 概览列出 Qwen-Audio-3.1-Live 支持 WebSocket、WebRTC 和 AOQ 三种接入方式。",
+ "title": "Qwen-Audio-3.1-Live 支持三种实时接入方式",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}
