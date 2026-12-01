@@ -2,7 +2,7 @@
   "schema_version": "1.4",
   "generated_at": "2026-12-01T20:58:25Z",
   "site": "diffusion.love",
-  "total": 1302,
+  "total": 1306,
   "records": [
     {
       "schema_version": "1.4",
@@ -42681,6 +42681,159 @@
     },
     {
       "schema_version": "1.4",
+      "id": "n-ce73989cf2",
+      "entry_type": "news",
+      "category": "misc",
+      "lang": "en",
+      "title": "Qwen3.8-LiveTranslate realtime API release",
+      "summary": "Qwen3.8-LiveTranslate is available as `qwen3.8-livetranslate-flash-realtime` for WebSocket-based audio and optional image-assisted translation.",
+      "research_notes": "Create a QwenCloud/Model Studio workspace and keep its long-term API key on the application server.\n\nOpen a regional WebSocket connection using model ID `qwen3.8-livetranslate-flash-realtime`, then wait for `session.created` before sending `session.update`.\n\nSet the target language and `output_modalities`; for audio-only use audio input, and enable audio-plus-video only when visual context is needed.\n\nStream audio with `input_audio_buffer.append`, consume `response.text.delta` or `response.audio_transcript.delta` in order, and decode audio chunks when speech output is enabled.\n\nAfter the final audio, send `session.finish` and keep the connection open until `session.finished` arrives.\n\nKeep long-term API keys on the server; do not embed them in a browser or mobile application.\n\nWait for `session.updated` before sending media, and treat server events rather than a successful connection as the completion signal.\n\nUse the 3.8-specific event schema rather than reusing Qwen3.5 or Omni request fields; the documented field names differ.\n\nFor the 3.8 default PCM path, provide 16 kHz input and play translated audio as 24 kHz PCM; use headphones in microphone demos to avoid feeding translated speech back into the input.\n\nUse a small, curated hotword list for fixed terminology; the guide recommends no more than 1,000 hotwords.",
+      "project": {
+        "name": "Qwen3.8-LiveTranslate: qwen3-8-livetranslate",
+        "family_slug": "qwen3-8-livetranslate",
+        "family_display": "Qwen3.8-LiveTranslate: qwen3-8-livetranslate",
+        "model_slug": "qwen3-8-livetranslate",
+        "model_display": "Qwen3.8-LiveTranslate: qwen3-8-livetranslate",
+        "version": null,
+        "released": null,
+        "vendor": null,
+        "vendor_slug": null,
+        "origin_region": null,
+        "license": null,
+        "base_model": null,
+        "adaptation": null
+      },
+      "organization": null,
+      "development": {
+        "scope": "project",
+        "thread_slug": "qwen3-8-livetranslate",
+        "thread_display": "Qwen3 8 Livetranslate",
+        "predecessor_ids": []
+      },
+      "knowledge": {
+        "title": "Qwen3.8-LiveTranslate: qwen3-8-livetranslate",
+        "article_url": "https://happyin.space/projects/qwen3-8-livetranslate/",
+        "source_url": "https://raw.githubusercontent.com/AnastasiyaW/knowledge-space/8bcdbc1dbccd7914f11ee114481d224fd8ce0fbd/docs/projects/qwen3-8-livetranslate.md",
+        "agent_context_url": "https://happyin.space/projects/qwen3-8-livetranslate/#agent-brief"
+      },
+      "lifecycle_event": {
+        "kind": "reported-update",
+        "date": "2026-09-22",
+        "title": "Qwen3.8-LiveTranslate realtime API release",
+        "version": null,
+        "summary": "Qwen3.8-LiveTranslate is available as `qwen3.8-livetranslate-flash-realtime` for WebSocket-based audio and optional image-assisted translation."
+      },
+      "tags": [
+        "Qwen3.8-LiveTranslate: qwen3-8-livetranslate",
+        "family:qwen3-8-livetranslate",
+        "misc",
+        "qwen3-8-livetranslate"
+      ],
+      "facets": {
+        "category": "misc",
+        "entry_type": "news",
+        "projects": [
+          "qwen3-8-livetranslate"
+        ],
+        "versions": [],
+        "features": [],
+        "formats": [],
+        "platforms": [],
+        "vendors": [],
+        "base_models": [],
+        "origin": null,
+        "license": null,
+        "year": 2026,
+        "models": [],
+        "adaptations": []
+      },
+      "links": [
+        {
+          "kind": "reference",
+          "url": "https://qwen.ai/blog?id=qwen3.8-livetranslate",
+          "host": "qwen.ai",
+          "lang": "en",
+          "is_primary": true,
+          "status": "unverified",
+          "verified_at": "2026-11-25T19:10:30Z"
+        },
+        {
+          "kind": "reference",
+          "url": "https://docs.bailian.console.aliyun.com/zh/model-studio/qwen3-5-livetranslate-flash-realtime",
+          "host": "docs.bailian.console.aliyun.com",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-11-25T19:10:30Z"
+        },
+        {
+          "kind": "reference",
+          "url": "https://docs.qwencloud.com/api-reference/speech-translation/livetranslate-realtime/websocket-access",
+          "host": "docs.qwencloud.com",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-11-25T19:10:30Z"
+        },
+        {
+          "kind": "reference",
+          "url": "https://docs.qwencloud.com/developer-guides/speech/realtime-translation",
+          "host": "docs.qwencloud.com",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-11-25T19:10:30Z"
+        },
+        {
+          "kind": "reference",
+          "url": "https://help.aliyun.cn/zh/model-studio/livetranslate-realtime-websocket-access",
+          "host": "help.aliyun.cn",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-11-25T19:10:30Z"
+        },
+        {
+          "kind": "reference",
+          "url": "https://www.aliyun.com/product/news/30919",
+          "host": "aliyun.com",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-11-25T19:10:30Z"
+        }
+      ],
+      "evolution": {
+        "summary": null,
+        "latest_version": null,
+        "related_ids": [
+          "n-2b9701d8ea",
+          "n-8234a5f861",
+          "n-affaded3ec"
+        ],
+        "is_latest_in_family": true
+      },
+      "media": {
+        "has_image": false,
+        "has_video": false
+      },
+      "source": {
+        "posted_at": "2026-09-22",
+        "excerpt": "Qwen3.8-LiveTranslate is available as `qwen3.8-livetranslate-flash-realtime` for WebSocket-based audio and optional image-assisted translation."
+      },
+      "_meta": {
+        "extracted_at": "2026-11-25T19:10:30Z",
+        "classified_at": "2026-11-25T19:10:30Z",
+        "enriched_at": "2026-11-25T19:10:30Z",
+        "verified_at": "2026-11-25T19:10:30Z",
+        "models_used": {
+          "research": "curated-live-material"
+        },
+        "schema_validated": true
+      }
+    },
+    {
+      "schema_version": "1.4",
       "id": "n-b10724aa47",
       "entry_type": "news",
       "category": "misc",
@@ -46489,6 +46642,465 @@
         "classified_at": "2026-11-25T21:18:43Z",
         "enriched_at": "2026-11-25T21:18:43Z",
         "verified_at": "2026-11-25T21:18:43Z",
+        "models_used": {
+          "research": "curated-live-material"
+        },
+        "schema_validated": true
+      }
+    },
+    {
+      "schema_version": "1.4",
+      "id": "n-affaded3ec",
+      "entry_type": "news",
+      "category": "misc",
+      "lang": "en",
+      "title": "Qwen3.8-LiveTranslate real-time interpretation release",
+      "summary": "Qwen3.8-LiveTranslate provides speaker separation, bilingual text-and-speech translation, and optional visual context through the QwenCloud realtime API.",
+      "research_notes": "Create a QwenCloud/Model Studio workspace and keep its long-term API key on the application server.\n\nOpen a regional WebSocket connection using model ID `qwen3.8-livetranslate-flash-realtime`, then wait for `session.created` before sending `session.update`.\n\nSet the target language and `output_modalities`; for audio-only use audio input, and enable audio-plus-video only when visual context is needed.\n\nStream audio with `input_audio_buffer.append`, consume `response.text.delta` or `response.audio_transcript.delta` in order, and decode audio chunks when speech output is enabled.\n\nAfter the final audio, send `session.finish` and keep the connection open until `session.finished` arrives.\n\nKeep long-term API keys on the server; do not embed them in a browser or mobile application.\n\nWait for `session.updated` before sending media, and treat server events rather than a successful connection as the completion signal.\n\nUse the 3.8-specific event schema rather than reusing Qwen3.5 or Omni request fields; the documented field names differ.\n\nFor the 3.8 default PCM path, provide 16 kHz input and play translated audio as 24 kHz PCM; use headphones in microphone demos to avoid feeding translated speech back into the input.\n\nUse a small, curated hotword list for fixed terminology; the guide recommends no more than 1,000 hotwords.",
+      "project": {
+        "name": "Qwen3.8-LiveTranslate: qwen3-8-livetranslate",
+        "family_slug": "qwen3-8-livetranslate",
+        "family_display": "Qwen3.8-LiveTranslate: qwen3-8-livetranslate",
+        "model_slug": "qwen3-8-livetranslate",
+        "model_display": "Qwen3.8-LiveTranslate: qwen3-8-livetranslate",
+        "version": null,
+        "released": null,
+        "vendor": null,
+        "vendor_slug": null,
+        "origin_region": null,
+        "license": null,
+        "base_model": null,
+        "adaptation": null
+      },
+      "organization": null,
+      "development": {
+        "scope": "project",
+        "thread_slug": "qwen3-8-livetranslate",
+        "thread_display": "Qwen3 8 Livetranslate",
+        "predecessor_ids": []
+      },
+      "knowledge": {
+        "title": "Qwen3.8-LiveTranslate: qwen3-8-livetranslate",
+        "article_url": "https://happyin.space/projects/qwen3-8-livetranslate/",
+        "source_url": "https://raw.githubusercontent.com/AnastasiyaW/knowledge-space/8bcdbc1dbccd7914f11ee114481d224fd8ce0fbd/docs/projects/qwen3-8-livetranslate.md",
+        "agent_context_url": "https://happyin.space/projects/qwen3-8-livetranslate/#agent-brief"
+      },
+      "lifecycle_event": {
+        "kind": "reported-update",
+        "date": "2026-09-20",
+        "title": "Qwen3.8-LiveTranslate real-time interpretation release",
+        "version": null,
+        "summary": "Qwen3.8-LiveTranslate provides speaker separation, bilingual text-and-speech translation, and optional visual context through the QwenCloud realtime API."
+      },
+      "tags": [
+        "Qwen3.8-LiveTranslate: qwen3-8-livetranslate",
+        "family:qwen3-8-livetranslate",
+        "misc",
+        "qwen3-8-livetranslate"
+      ],
+      "facets": {
+        "category": "misc",
+        "entry_type": "news",
+        "projects": [
+          "qwen3-8-livetranslate"
+        ],
+        "versions": [],
+        "features": [],
+        "formats": [],
+        "platforms": [],
+        "vendors": [],
+        "base_models": [],
+        "origin": null,
+        "license": null,
+        "year": 2026,
+        "models": [],
+        "adaptations": []
+      },
+      "links": [
+        {
+          "kind": "reference",
+          "url": "https://qwen.ai/blog?id=qwen3.8-livetranslate",
+          "host": "qwen.ai",
+          "lang": "en",
+          "is_primary": true,
+          "status": "unverified",
+          "verified_at": "2026-11-25T19:10:30Z"
+        },
+        {
+          "kind": "reference",
+          "url": "https://docs.bailian.console.aliyun.com/zh/model-studio/qwen3-5-livetranslate-flash-realtime",
+          "host": "docs.bailian.console.aliyun.com",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-11-25T19:10:30Z"
+        },
+        {
+          "kind": "reference",
+          "url": "https://docs.qwencloud.com/api-reference/speech-translation/livetranslate-realtime/websocket-access",
+          "host": "docs.qwencloud.com",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-11-25T19:10:30Z"
+        },
+        {
+          "kind": "reference",
+          "url": "https://docs.qwencloud.com/developer-guides/speech/realtime-translation",
+          "host": "docs.qwencloud.com",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-11-25T19:10:30Z"
+        },
+        {
+          "kind": "reference",
+          "url": "https://help.aliyun.cn/zh/model-studio/livetranslate-realtime-websocket-access",
+          "host": "help.aliyun.cn",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-11-25T19:10:30Z"
+        },
+        {
+          "kind": "reference",
+          "url": "https://www.aliyun.com/product/news/30919",
+          "host": "aliyun.com",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-11-25T19:10:30Z"
+        }
+      ],
+      "evolution": {
+        "summary": null,
+        "latest_version": null,
+        "related_ids": [
+          "n-2b9701d8ea",
+          "n-8234a5f861",
+          "n-ce73989cf2"
+        ],
+        "is_latest_in_family": false
+      },
+      "media": {
+        "has_image": false,
+        "has_video": false
+      },
+      "source": {
+        "posted_at": "2026-09-20",
+        "excerpt": "Qwen3.8-LiveTranslate provides speaker separation, bilingual text-and-speech translation, and optional visual context through the QwenCloud realtime API."
+      },
+      "_meta": {
+        "extracted_at": "2026-11-25T19:10:30Z",
+        "classified_at": "2026-11-25T19:10:30Z",
+        "enriched_at": "2026-11-25T19:10:30Z",
+        "verified_at": "2026-11-25T19:10:30Z",
+        "models_used": {
+          "research": "curated-live-material"
+        },
+        "schema_validated": true
+      }
+    },
+    {
+      "schema_version": "1.4",
+      "id": "n-8234a5f861",
+      "entry_type": "news",
+      "category": "misc",
+      "lang": "en",
+      "title": "Qwen3.8-LiveTranslate adds voice-preserving interpretation",
+      "summary": "Qwen3.8-LiveTranslate supports speaker-aware translation and source-voice cloning for translated speech; spoken output is limited to 29 languages.",
+      "research_notes": "Create a QwenCloud/Model Studio workspace and keep its long-term API key on the application server.\n\nOpen a regional WebSocket connection using model ID `qwen3.8-livetranslate-flash-realtime`, then wait for `session.created` before sending `session.update`.\n\nSet the target language and `output_modalities`; for audio-only use audio input, and enable audio-plus-video only when visual context is needed.\n\nStream audio with `input_audio_buffer.append`, consume `response.text.delta` or `response.audio_transcript.delta` in order, and decode audio chunks when speech output is enabled.\n\nAfter the final audio, send `session.finish` and keep the connection open until `session.finished` arrives.\n\nKeep long-term API keys on the server; do not embed them in a browser or mobile application.\n\nWait for `session.updated` before sending media, and treat server events rather than a successful connection as the completion signal.\n\nUse the 3.8-specific event schema rather than reusing Qwen3.5 or Omni request fields; the documented field names differ.\n\nFor the 3.8 default PCM path, provide 16 kHz input and play translated audio as 24 kHz PCM; use headphones in microphone demos to avoid feeding translated speech back into the input.\n\nUse a small, curated hotword list for fixed terminology; the guide recommends no more than 1,000 hotwords.",
+      "project": {
+        "name": "Qwen3.8-LiveTranslate: qwen3-8-livetranslate",
+        "family_slug": "qwen3-8-livetranslate",
+        "family_display": "Qwen3.8-LiveTranslate: qwen3-8-livetranslate",
+        "model_slug": "qwen3-8-livetranslate",
+        "model_display": "Qwen3.8-LiveTranslate: qwen3-8-livetranslate",
+        "version": null,
+        "released": null,
+        "vendor": null,
+        "vendor_slug": null,
+        "origin_region": null,
+        "license": null,
+        "base_model": null,
+        "adaptation": null
+      },
+      "organization": null,
+      "development": {
+        "scope": "project",
+        "thread_slug": "qwen3-8-livetranslate",
+        "thread_display": "Qwen3 8 Livetranslate",
+        "predecessor_ids": []
+      },
+      "knowledge": {
+        "title": "Qwen3.8-LiveTranslate: qwen3-8-livetranslate",
+        "article_url": "https://happyin.space/projects/qwen3-8-livetranslate/",
+        "source_url": "https://raw.githubusercontent.com/AnastasiyaW/knowledge-space/8bcdbc1dbccd7914f11ee114481d224fd8ce0fbd/docs/projects/qwen3-8-livetranslate.md",
+        "agent_context_url": "https://happyin.space/projects/qwen3-8-livetranslate/#agent-brief"
+      },
+      "lifecycle_event": {
+        "kind": "reported-update",
+        "date": "2026-09-20",
+        "title": "Qwen3.8-LiveTranslate adds voice-preserving interpretation",
+        "version": null,
+        "summary": "Qwen3.8-LiveTranslate supports speaker-aware translation and source-voice cloning for translated speech; spoken output is limited to 29 languages."
+      },
+      "tags": [
+        "Qwen3.8-LiveTranslate: qwen3-8-livetranslate",
+        "family:qwen3-8-livetranslate",
+        "misc",
+        "qwen3-8-livetranslate"
+      ],
+      "facets": {
+        "category": "misc",
+        "entry_type": "news",
+        "projects": [
+          "qwen3-8-livetranslate"
+        ],
+        "versions": [],
+        "features": [],
+        "formats": [],
+        "platforms": [],
+        "vendors": [],
+        "base_models": [],
+        "origin": null,
+        "license": null,
+        "year": 2026,
+        "models": [],
+        "adaptations": []
+      },
+      "links": [
+        {
+          "kind": "reference",
+          "url": "https://qwen.ai/blog?id=qwen3.8-livetranslate",
+          "host": "qwen.ai",
+          "lang": "en",
+          "is_primary": true,
+          "status": "unverified",
+          "verified_at": "2026-11-25T19:10:30Z"
+        },
+        {
+          "kind": "reference",
+          "url": "https://docs.bailian.console.aliyun.com/zh/model-studio/qwen3-5-livetranslate-flash-realtime",
+          "host": "docs.bailian.console.aliyun.com",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-11-25T19:10:30Z"
+        },
+        {
+          "kind": "reference",
+          "url": "https://docs.qwencloud.com/api-reference/speech-translation/livetranslate-realtime/websocket-access",
+          "host": "docs.qwencloud.com",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-11-25T19:10:30Z"
+        },
+        {
+          "kind": "reference",
+          "url": "https://docs.qwencloud.com/developer-guides/speech/realtime-translation",
+          "host": "docs.qwencloud.com",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-11-25T19:10:30Z"
+        },
+        {
+          "kind": "reference",
+          "url": "https://help.aliyun.cn/zh/model-studio/livetranslate-realtime-websocket-access",
+          "host": "help.aliyun.cn",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-11-25T19:10:30Z"
+        },
+        {
+          "kind": "reference",
+          "url": "https://www.aliyun.com/product/news/30919",
+          "host": "aliyun.com",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-11-25T19:10:30Z"
+        }
+      ],
+      "evolution": {
+        "summary": null,
+        "latest_version": null,
+        "related_ids": [
+          "n-2b9701d8ea",
+          "n-affaded3ec",
+          "n-ce73989cf2"
+        ],
+        "is_latest_in_family": false
+      },
+      "media": {
+        "has_image": false,
+        "has_video": false
+      },
+      "source": {
+        "posted_at": "2026-09-20",
+        "excerpt": "Qwen3.8-LiveTranslate supports speaker-aware translation and source-voice cloning for translated speech; spoken output is limited to 29 languages."
+      },
+      "_meta": {
+        "extracted_at": "2026-11-25T19:10:30Z",
+        "classified_at": "2026-11-25T19:10:30Z",
+        "enriched_at": "2026-11-25T19:10:30Z",
+        "verified_at": "2026-11-25T19:10:30Z",
+        "models_used": {
+          "research": "curated-live-material"
+        },
+        "schema_validated": true
+      }
+    },
+    {
+      "schema_version": "1.4",
+      "id": "n-2b9701d8ea",
+      "entry_type": "news",
+      "category": "misc",
+      "lang": "en",
+      "title": "Qwen3.8-LiveTranslate availability reported",
+      "summary": "Qwen3.8-LiveTranslate is a hosted real-time interpretation model with 60 input languages and speech output in 29 languages.",
+      "research_notes": "Create a QwenCloud/Model Studio workspace and keep its long-term API key on the application server.\n\nOpen a regional WebSocket connection using model ID `qwen3.8-livetranslate-flash-realtime`, then wait for `session.created` before sending `session.update`.\n\nSet the target language and `output_modalities`; for audio-only use audio input, and enable audio-plus-video only when visual context is needed.\n\nStream audio with `input_audio_buffer.append`, consume `response.text.delta` or `response.audio_transcript.delta` in order, and decode audio chunks when speech output is enabled.\n\nAfter the final audio, send `session.finish` and keep the connection open until `session.finished` arrives.\n\nKeep long-term API keys on the server; do not embed them in a browser or mobile application.\n\nWait for `session.updated` before sending media, and treat server events rather than a successful connection as the completion signal.\n\nUse the 3.8-specific event schema rather than reusing Qwen3.5 or Omni request fields; the documented field names differ.\n\nFor the 3.8 default PCM path, provide 16 kHz input and play translated audio as 24 kHz PCM; use headphones in microphone demos to avoid feeding translated speech back into the input.\n\nUse a small, curated hotword list for fixed terminology; the guide recommends no more than 1,000 hotwords.",
+      "project": {
+        "name": "Qwen3.8-LiveTranslate: qwen3-8-livetranslate",
+        "family_slug": "qwen3-8-livetranslate",
+        "family_display": "Qwen3.8-LiveTranslate: qwen3-8-livetranslate",
+        "model_slug": "qwen3-8-livetranslate",
+        "model_display": "Qwen3.8-LiveTranslate: qwen3-8-livetranslate",
+        "version": null,
+        "released": null,
+        "vendor": null,
+        "vendor_slug": null,
+        "origin_region": null,
+        "license": null,
+        "base_model": null,
+        "adaptation": null
+      },
+      "organization": null,
+      "development": {
+        "scope": "project",
+        "thread_slug": "qwen3-8-livetranslate",
+        "thread_display": "Qwen3 8 Livetranslate",
+        "predecessor_ids": []
+      },
+      "knowledge": {
+        "title": "Qwen3.8-LiveTranslate: qwen3-8-livetranslate",
+        "article_url": "https://happyin.space/projects/qwen3-8-livetranslate/",
+        "source_url": "https://raw.githubusercontent.com/AnastasiyaW/knowledge-space/8bcdbc1dbccd7914f11ee114481d224fd8ce0fbd/docs/projects/qwen3-8-livetranslate.md",
+        "agent_context_url": "https://happyin.space/projects/qwen3-8-livetranslate/#agent-brief"
+      },
+      "lifecycle_event": {
+        "kind": "reported-update",
+        "date": "2026-09-20",
+        "title": "Qwen3.8-LiveTranslate availability reported",
+        "version": null,
+        "summary": "Qwen3.8-LiveTranslate is a hosted real-time interpretation model with 60 input languages and speech output in 29 languages."
+      },
+      "tags": [
+        "Qwen3.8-LiveTranslate: qwen3-8-livetranslate",
+        "family:qwen3-8-livetranslate",
+        "misc",
+        "qwen3-8-livetranslate"
+      ],
+      "facets": {
+        "category": "misc",
+        "entry_type": "news",
+        "projects": [
+          "qwen3-8-livetranslate"
+        ],
+        "versions": [],
+        "features": [],
+        "formats": [],
+        "platforms": [],
+        "vendors": [],
+        "base_models": [],
+        "origin": null,
+        "license": null,
+        "year": 2026,
+        "models": [],
+        "adaptations": []
+      },
+      "links": [
+        {
+          "kind": "reference",
+          "url": "https://docs.bailian.console.aliyun.com/zh/model-studio/qwen3-5-livetranslate-flash-realtime",
+          "host": "docs.bailian.console.aliyun.com",
+          "lang": "en",
+          "is_primary": true,
+          "status": "unverified",
+          "verified_at": "2026-11-25T19:10:30Z"
+        },
+        {
+          "kind": "reference",
+          "url": "https://docs.qwencloud.com/api-reference/speech-translation/livetranslate-realtime/websocket-access",
+          "host": "docs.qwencloud.com",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-11-25T19:10:30Z"
+        },
+        {
+          "kind": "reference",
+          "url": "https://docs.qwencloud.com/developer-guides/speech/realtime-translation",
+          "host": "docs.qwencloud.com",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-11-25T19:10:30Z"
+        },
+        {
+          "kind": "reference",
+          "url": "https://help.aliyun.cn/zh/model-studio/livetranslate-realtime-websocket-access",
+          "host": "help.aliyun.cn",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-11-25T19:10:30Z"
+        },
+        {
+          "kind": "reference",
+          "url": "https://qwen.ai/blog?id=qwen3.8-livetranslate",
+          "host": "qwen.ai",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-11-25T19:10:30Z"
+        },
+        {
+          "kind": "reference",
+          "url": "https://www.aliyun.com/product/news/30919",
+          "host": "aliyun.com",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-11-25T19:10:30Z"
+        }
+      ],
+      "evolution": {
+        "summary": null,
+        "latest_version": null,
+        "related_ids": [
+          "n-8234a5f861",
+          "n-affaded3ec",
+          "n-ce73989cf2"
+        ],
+        "is_latest_in_family": false
+      },
+      "media": {
+        "has_image": false,
+        "has_video": false
+      },
+      "source": {
+        "posted_at": "2026-09-20",
+        "excerpt": "Qwen3.8-LiveTranslate is a hosted real-time interpretation model with 60 input languages and speech output in 29 languages."
+      },
+      "_meta": {
+        "extracted_at": "2026-11-25T19:10:30Z",
+        "classified_at": "2026-11-25T19:10:30Z",
+        "enriched_at": "2026-11-25T19:10:30Z",
+        "verified_at": "2026-11-25T19:10:30Z",
         "models_used": {
           "research": "curated-live-material"
         },
