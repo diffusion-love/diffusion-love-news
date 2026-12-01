@@ -2,7 +2,7 @@
   "schema_version": "1.4",
   "generated_at": "2026-12-01T21:06:34Z",
   "site": "diffusion.love",
-  "total": 1318,
+  "total": 1319,
   "records": [
     {
       "schema_version": "1.4",
@@ -49764,6 +49764,120 @@
         "classified_at": "2026-11-18T19:25:27Z",
         "enriched_at": "2026-11-18T19:25:27Z",
         "verified_at": "2026-11-18T19:25:27Z",
+        "models_used": {
+          "research": "curated-live-material"
+        },
+        "schema_validated": true
+      }
+    },
+    {
+      "schema_version": "1.4",
+      "id": "n-eeaac394a0",
+      "entry_type": "news",
+      "category": "audio-music",
+      "lang": "en",
+      "title": "YuE2 music model now runs from GGUF in audio.cpp with lower VRAM",
+      "summary": "audio.cpp added YuE2-3B support with Q8_0 and Q4_0 GGUF weights. In the project's RTX 5090 test, peak VRAM fell from about 12.5 GB (BF16) to about 8.9 GB (Q8_0) and 7.8 GB (Q4_0).",
+      "research_notes": "Download the Yue2-3B GGUF repository from Hugging Face and build audio.cpp. Run audiocpp_cli with --task gen --family yue2 --model <YUE2_GGUF> --backend cuda, and pass the style and lyrics via --request-option and --text.\n\nTo use the lower-VRAM Q4_0 weights, add --session-option yue2.model_gguf=yue2-3b-q4_0.gguf and --session-option yue2.vae_gguf=yue2-vae-f16.gguf. For Q8_0, use yue2-3b-q8_0.gguf with the same F16 VAE.\n\nPair the quantized main model (Q8_0 or Q4_0) with the F16 VAE to get the measured VRAM savings. The model card compares quantized outputs against BF16 using the same prompts and seeds, so listen to those comparison files before choosing a quantization.\n\nCheck the license before commercial use. The model card lists the GGUF repository as cc-by-nc-4.0 and points to the upstream license.",
+      "project": {
+        "name": "YuE2 GGUF audio model: yu-e2-gguf-integration",
+        "family_slug": "yu-e2-gguf-integration",
+        "family_display": "YuE2 GGUF audio model: yu-e2-gguf-integration",
+        "model_slug": "yu-e2-gguf-integration",
+        "model_display": "YuE2 GGUF audio model: yu-e2-gguf-integration",
+        "version": null,
+        "released": null,
+        "vendor": null,
+        "vendor_slug": null,
+        "origin_region": null,
+        "license": null,
+        "base_model": null,
+        "adaptation": null
+      },
+      "organization": null,
+      "development": {
+        "scope": "project",
+        "thread_slug": "yu-e2-gguf-integration",
+        "thread_display": "Yu E2 Gguf Integration",
+        "predecessor_ids": []
+      },
+      "knowledge": {
+        "title": "YuE2 GGUF audio model: yu-e2-gguf-integration",
+        "article_url": "https://happyin.space/projects/yu-e2-gguf-integration/",
+        "source_url": "https://raw.githubusercontent.com/AnastasiyaW/knowledge-space/dc92cb6249fd3970edf51c76d516891a5121cb02/docs/projects/yu-e2-gguf-integration.md",
+        "agent_context_url": "https://happyin.space/projects/yu-e2-gguf-integration/#agent-brief"
+      },
+      "lifecycle_event": {
+        "kind": "reported-update",
+        "date": "2026-09-13",
+        "title": "YuE2 music model now runs from GGUF in audio.cpp with lower VRAM",
+        "version": null,
+        "summary": "audio.cpp added YuE2-3B support with Q8_0 and Q4_0 GGUF weights. In the project's RTX 5090 test, peak VRAM fell from about 12.5 GB (BF16) to about 8.9 GB (Q8_0) and 7.8 GB (Q4_0)."
+      },
+      "tags": [
+        "YuE2 GGUF audio model: yu-e2-gguf-integration",
+        "audio-music",
+        "family:yu-e2-gguf-integration",
+        "yu-e2-gguf-integration"
+      ],
+      "facets": {
+        "category": "audio-music",
+        "entry_type": "news",
+        "projects": [
+          "yu-e2-gguf-integration"
+        ],
+        "versions": [],
+        "features": [],
+        "formats": [],
+        "platforms": [],
+        "vendors": [],
+        "base_models": [],
+        "origin": null,
+        "license": null,
+        "year": 2026,
+        "models": [],
+        "adaptations": []
+      },
+      "links": [
+        {
+          "kind": "code",
+          "url": "https://github.com/0xShug0/audio.cpp/tree/dev",
+          "host": "github.com",
+          "lang": "en",
+          "is_primary": true,
+          "status": "unverified",
+          "verified_at": "2026-11-25T03:16:00Z"
+        },
+        {
+          "kind": "weights",
+          "url": "https://huggingface.co/audio-cpp/Yue2-3B-GGUF",
+          "host": "huggingface.co",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-11-25T03:16:00Z"
+        }
+      ],
+      "evolution": {
+        "summary": null,
+        "latest_version": null,
+        "related_ids": [],
+        "is_latest_in_family": true
+      },
+      "media": {
+        "has_image": false,
+        "has_video": false
+      },
+      "source": {
+        "posted_at": "2026-09-13",
+        "excerpt": "audio.cpp added YuE2-3B support with Q8_0 and Q4_0 GGUF weights. In the project's RTX 5090 test, peak VRAM fell from about 12.5 GB (BF16) to about 8.9 GB (Q8_0) and 7.8 GB (Q4_0).",
+        "permalink": "https://t.me/GreenNeuralRobots/14468"
+      },
+      "_meta": {
+        "extracted_at": "2026-11-25T03:16:00Z",
+        "classified_at": "2026-11-25T03:16:00Z",
+        "enriched_at": "2026-11-25T03:16:00Z",
+        "verified_at": "2026-11-25T03:16:00Z",
         "models_used": {
           "research": "curated-live-material"
         },
