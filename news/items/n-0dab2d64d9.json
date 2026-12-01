@@ -1,0 +1,182 @@
+{
+ "schema_version": "1.4",
+ "id": "n-0dab2d64d9",
+ "entry_type": "news",
+ "category": "misc",
+ "lang": "en",
+ "title": "Qwen-Audio-3.1-Live adds hosted task-aware voice sessions",
+ "summary": "QwenCloud documents Qwen-Audio-3.1-Live as a full-duplex voice service that can continue conversation while an application or backend model handles work. Frontend instructions and function configuration are limited to 65,536 tokens.",
+ "research_notes": "Choose Client mode when the application must run its own agents or business workflow; choose Responses mode when QwenCloud should invoke the configured backend model. Define business tools through function calling.\n\nOpen a WebSocket session against the Singapore or Beijing `/api-ws/v1/live` endpoint with `model=qwen-audio-3.1-live` and a Bearer DashScope API key.\n\nSend `session.update`, wait for `session.updated`, then stream Base64-encoded 16 kHz, 16-bit mono PCM through `session.input_audio.append`; decode returned 24 kHz, 16-bit mono PCM audio deltas.\n\nUse the model for real-time conversations that require task delegation, rather than treating it as the default choice for ordinary low-cost voice chat.\n\nMigrate integrations from `/api-ws/v1/realtime` to `/api-ws/v1/live`; the old route remains available but is no longer maintained.\n\nExplicitly end or avoid idle sessions because silence and idle time are billable session duration, with a three-second minimum per connection.\n\nReserve Qwen-Audio-3.1-Live for voice conversations with task delegation; QwenCloud’s model-selection guide distinguishes it from its Realtime models for ordinary voice-assistant and customer-service conversations.",
+ "project": {
+  "name": "Qwen-Audio-3.1-Live: qwen-audio-3-1-live-release",
+  "family_slug": "qwen-audio-3-1-live",
+  "family_display": "Qwen-Audio-3.1-Live: qwen-audio-3-1-live-release",
+  "model_slug": "qwen-audio-3-1-live",
+  "model_display": "Qwen-Audio-3.1-Live: qwen-audio-3-1-live-release",
+  "version": null,
+  "released": null,
+  "vendor": null,
+  "vendor_slug": null,
+  "origin_region": null,
+  "license": null,
+  "base_model": null,
+  "adaptation": null
+ },
+ "organization": null,
+ "development": {
+  "scope": "project",
+  "thread_slug": "qwen-audio-3-1-live-release",
+  "thread_display": "Qwen Audio 3 1 Live Release",
+  "predecessor_ids": []
+ },
+ "knowledge": {
+  "title": "Qwen-Audio-3.1-Live: qwen-audio-3-1-live-release",
+  "article_url": "https://happyin.space/projects/qwen-audio-3-1-live/",
+  "source_url": "https://raw.githubusercontent.com/AnastasiyaW/knowledge-space/d076ab62e9bd932a05b8e8e2d59ad038ae123531/docs/projects/qwen-audio-3-1-live.md",
+  "agent_context_url": "https://happyin.space/projects/qwen-audio-3-1-live/#agent-brief"
+ },
+ "lifecycle_event": {
+  "kind": "reported-update",
+  "date": "2026-11-30",
+  "title": "Qwen-Audio-3.1-Live adds hosted task-aware voice sessions",
+  "version": null,
+  "summary": "QwenCloud documents Qwen-Audio-3.1-Live as a full-duplex voice service that can continue conversation while an application or backend model handles work. Frontend instructions and function configuration are limited to 65,536 tokens."
+ },
+ "tags": [
+  "Qwen-Audio-3.1-Live: qwen-audio-3-1-live-release",
+  "family:qwen-audio-3-1-live",
+  "misc",
+  "qwen-audio-3-1-live",
+  "qwen-audio-3-1-live-release"
+ ],
+ "facets": {
+  "category": "misc",
+  "entry_type": "news",
+  "projects": [
+   "qwen-audio-3-1-live"
+  ],
+  "versions": [],
+  "features": [],
+  "formats": [],
+  "platforms": [],
+  "vendors": [],
+  "base_models": [],
+  "origin": null,
+  "license": null,
+  "year": 2026,
+  "models": [],
+  "adaptations": []
+ },
+ "links": [
+  {
+   "kind": "reference",
+   "url": "https://www.qwencloud.com/models/qwen-audio-3.1-live?region=ap-southeast-1",
+   "host": "qwencloud.com",
+   "lang": "en",
+   "is_primary": true,
+   "status": "unverified",
+   "verified_at": "2026-12-01T00:13:21Z"
+  },
+  {
+   "kind": "reference",
+   "url": "https://docs.qwencloud.com/api-reference/qwen-audio-live/websocket-access",
+   "host": "docs.qwencloud.com",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-12-01T00:13:21Z"
+  },
+  {
+   "kind": "reference",
+   "url": "https://docs.qwencloud.com/api-reference/realtime-api/overview",
+   "host": "docs.qwencloud.com",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-12-01T00:13:21Z"
+  },
+  {
+   "kind": "reference",
+   "url": "https://docs.qwencloud.com/developer-guides/speech/qwen-audio-live",
+   "host": "docs.qwencloud.com",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-12-01T00:13:21Z"
+  },
+  {
+   "kind": "reference",
+   "url": "https://docs.qwencloud.com/developer-guides/speech/s2s-models",
+   "host": "docs.qwencloud.com",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-12-01T00:13:21Z"
+  },
+  {
+   "kind": "reference",
+   "url": "https://docs.qwencloud.com/models/qwen-audio-3-1-live",
+   "host": "docs.qwencloud.com",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-12-01T00:13:21Z"
+  },
+  {
+   "kind": "reference",
+   "url": "https://platform.qianwenai.com/docs/changelog/models",
+   "host": "platform.qianwenai.com",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-12-01T00:13:21Z"
+  },
+  {
+   "kind": "reference",
+   "url": "https://platform.qianwenai.com/docs/models/qwen-audio-3-1-live",
+   "host": "platform.qianwenai.com",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-12-01T00:13:21Z"
+  },
+  {
+   "kind": "reference",
+   "url": "https://www.qwencloud.com/models/qwen-audio-3.1-live",
+   "host": "qwencloud.com",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-12-01T00:13:21Z"
+  }
+ ],
+ "evolution": {
+  "summary": null,
+  "latest_version": null,
+  "related_ids": [
+   "n-012413c9c3",
+   "n-8337bf1d97",
+   "n-dafadf5e88",
+   "n-ff91310f4d"
+  ],
+  "is_latest_in_family": false
+ },
+ "media": {
+  "has_image": false,
+  "has_video": false
+ },
+ "source": {
+  "posted_at": "2026-11-30",
+  "excerpt": "QwenCloud documents Qwen-Audio-3.1-Live as a full-duplex voice service that can continue conversation while an application or backend model handles work. Frontend instructions and function configuration are limited to 65,536 tokens."
+ },
+ "_meta": {
+  "extracted_at": "2026-12-01T00:13:21Z",
+  "classified_at": "2026-12-01T00:13:21Z",
+  "enriched_at": "2026-12-01T00:13:21Z",
+  "verified_at": "2026-12-01T00:13:21Z",
+  "models_used": {
+   "research": "curated-live-material"
+  },
+  "schema_validated": true
+ }
+}
