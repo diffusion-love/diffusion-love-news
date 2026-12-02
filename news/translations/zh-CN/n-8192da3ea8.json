@@ -1,0 +1,11 @@
+{
+ "id": "n-8192da3ea8",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "使用 Transformers 加载已发布的 image-text-to-text 检查点，将图像和文本内容放入类似聊天的消息中，应用处理器模板，然后生成回复。\n\n若要自托管兼容 OpenAI 的端点，请使用 vLLM 或 SGLang 部署该检查点，并发送图文混合的 chat completions 请求。\n\n若要复现研究流程，而不只是运行检查点，请使用公开仓库中的外层循环验收流程及其 ReGap/ReKey 实现。\n\n仅当某个候选 harness 条目在去掉任意一个基准测试后，其提升仍然显著时，才保留该条目；这是本次发布所声明的验收规则。\n\n在评估 harness 内化时，应在原始请求上使用编辑后的检查点，因为保留 harness 会构成不同的推理设置。\n\n在目标图像、提示词和任务分布上复现之前，应将报告的准确率提升视为作者报告的研究结果。",
+ "source_sha256": "09e1cf898d9e47bb0e5c36a8731f4c977c023cdedc391a2735bf3c9a0f5e47b1",
+ "summary": "BaseRSI 发布了一种方法的代码和检查点，该方法将已接受的视觉推理脚手架改动转化为局部权重编辑，使编辑后的模型无需在上下文中保留脚手架即可回答原始请求。",
+ "title": "BaseRSI 发布免训练的 VLM harness 内化方法",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

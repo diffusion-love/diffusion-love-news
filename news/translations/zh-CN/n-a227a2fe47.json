@@ -2,10 +2,10 @@
  "id": "n-a227a2fe47",
  "lang": "zh-CN",
  "model": "claude-haiku-5-5",
- "research_notes": "将 formal-math 克隆到隔离环境并固定 commit：构建会下载 Lean 和 Mathlib，并以当前用户的权限执行 tactics 和 macros。\n\n进行基础验证时，在 lattices 目录中执行 `lake exe cache get`、`lake build` 和 `lake env lean scripts/PrintAxioms.lean`；需要提前预留约 12 GB 内存、21 GB 磁盘空间，以及在 12 个核心上运行一个多小时的时间。\n\n进行独立的完整验证时，请在 Linux 中运行 Comparator，并将打印出的陈述与 `docs/departures.md` 对照，因为有几处表述弱于文章正文，或者并未被形式化。\n\n请根据自己的部署参数评估结果：幂次 n 的增长会带来渐近加速，但实际的 ML-KEM 和 ML-DSA 保持 n=256，改变的是秩 k。\n\n在前沿模型开发流程中，应区分 14 天的内部 capability 工作禁令与法律拟议的 60–90 天等待期；safety、alignment 和 security 工作则有单独的例外。\n\n应继续推进向后量子密码学的迁移，并在应用所支持的范围内选择最高的安全等级：新的攻击成本远高于现有已不实用的已知攻击。\n\n应组合基于不同数学基础的方案，并保持密码学灵活性，使单个算法可以替换，而无需彻底重构系统。\n\n应在隔离环境中检查形式化产物，并人工确认 Lean 定义与打印出的陈述相符；构建成功并不能证明所选形式化的正确性。\n\n应使用 Git 保护 benchmark 和 measurement 脚本，以只读 diff 的方式审查拟议的修改，并防止研究型智能体悄无声息地改动测量链路。\n\n在进行更大规模的训练或内部部署之前，应将已记录的风险报告用作关卡，并将其提交给独立评估人员。",
+ "research_notes": "将 formal-math 克隆到隔离环境并固定 commit：构建过程会下载 Lean 和 Mathlib，并以当前用户的权限执行 tactic 和 macro。\n\n进行基础验证时，在 lattices 目录中运行 `lake exe cache get`、`lake build` 和 `lake env lean scripts/PrintAxioms.lean`；需提前预留约 12 GB 内存、21 GB 磁盘空间，并在 12 个核心上运行一个多小时。\n\n进行独立的完整验证时，请在 Linux 中运行 Comparator，并将打印出的陈述与 `docs/departures.md` 对照，因为有几种表述弱于文章正文，或未被形式化。\n\n请结合自身部署参数评估结果：次数 n 的增长会带来渐近加速，但实际的 ML-KEM 和 ML-DSA 保持 n=256，改变的是秩 k。\n\n在前沿模型开发流程中，应区分为期 14 天的内部能力相关工作禁令与法律草案拟规定的 60–90 天等待期；safety、alignment 和 security 工作有单独的例外。\n\n继续推进向后量子密码迁移，并选择应用所支持的最高安全等级：新的攻击代价远高于已不切实际的已知攻击。\n\n将基于不同数学基础的方案组合使用，并保持密码学灵活性，使单个算法可以替换，而无需彻底重构系统。\n\n在隔离环境中验证形式化产物，并人工确认 Lean 定义与印刷陈述相符；成功构建并不能证明所选形式化的正确性。\n\n用 Git 保护 benchmark 和 measurement 脚本，将拟议修改作为只读 diff 审查，并防止研究型智能体悄无声息地改动测量回路。\n\n在进行更大规模训练或内部部署之前，以已记录的风险报告作为放行关口（gate），并将其提交给独立评估人员。",
  "source_sha256": "50ed3d7dbac49ab69d10d7de4870ed08662cece9921d65c7959601b48480ea38",
- "summary": "该结果属于量子渐近理论范畴，目前并未提供实际的攻击方法。所引用的来源并未证实有关 OpenAI 禁止内部开展密码学任务的报道。",
- "title": "未发布的 Claude 模型发现了格问题的理论改进",
+ "summary": "该结果属于量子渐近分析领域，目前不构成实际攻击。所引用的来源并未证实有关 OpenAI 内部禁止密码学相关任务的报道。",
+ "title": "未公开的 Claude 模型发现格的理论改进",
  "translated_at": "2026-12-02",
  "translation": "machine"
 }
