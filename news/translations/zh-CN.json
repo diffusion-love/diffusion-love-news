@@ -9,9 +9,9 @@
   "title": "diffusion.love 发布明确的项目与公司发展图谱契约"
  },
  "n-003a4b287a": {
-  "research_notes": "先创建 TokenHub API 密钥，然后提交图生3D任务，模型为 `hy-3d-3.6`，图像输入可以是 base64 图像，也可以是图像 URL。\n\n进行多视角生成时，通过 `image_url` 提供正面图像，并至少添加一个其他受支持的视角。\n\n轮询返回的任务 ID，直到其状态为 `completed`，然后从返回数据中下载结果 URL 或预览 URL。\n\n当流水线要求输出指定的面数时，使用 `face_strict_mode`；否则，将 `face_count` 视为目标值，系统可能会根据几何误差进行调整。\n\n生成带纹理的输出时选择 `Normal`，生成无纹理网格时选择 `Geometry`；在 Geometry 模式下，纹理、PBR、接缝和光照参数会被忽略。\n\n当下游渲染器需要反照率（albedo）而非参考图像中烘焙的光照和阴影时，请关闭 `bake_lighting`。",
-  "summary": "腾讯称 Hy3D 3.6 是一款面向高面数几何体和 PBR 纹理的 3D 资产生成模型，可通过 TokenHub 以及部分腾讯创意产品使用。",
-  "title": "Hy3D 3.6 拓展腾讯 3D 生成产品线"
+  "research_notes": "先创建 TokenHub API 密钥，然后使用模型 `hy-3d-3.6` 提交图生 3D 任务，图像可以是 base64 图像，也可以是图像 URL。\n\n进行多视角生成时，通过 `image_url` 提供正面图像，并至少添加一个其他受支持的视角。\n\n轮询返回的任务 ID，直到其状态为 `completed`，然后从返回数据中下载结果 URL 或预览 URL。\n\n当流程要求严格匹配所需面数时，使用 `face_strict_mode`；否则应将 `face_count` 视为目标值，可根据几何误差进行调整。\n\n生成带纹理的输出请选择 `Normal`，生成无纹理网格请选择 `Geometry`；在 Geometry 模式下，纹理、PBR、接缝和光照参数会被忽略。\n\n当下游渲染器需要反照率，而非参考图像中已烘焙的光照和阴影时，请关闭 `bake_lighting`。",
+  "summary": "腾讯将 Hy3D 3.6 描述为一款面向高多边形几何体和 PBR 纹理的 3D 资产生成模型，可通过 TokenHub 及部分腾讯创作类产品使用。",
+  "title": "Hy3D 3.6 丰富了腾讯的 3D 生成产品线"
  },
  "n-006a78034f": {
   "summary": "2026 年 3 月 23 日，一条密封消息将读者引向 Luma Labs 上的 UNI-1 页面以及 Luma Labs 应用。这确立了 UNI-1 开发历程中一条带日期的官方项目引用。所提供的证据并不能确定其确切的发布状态、能力或公告细节。",
@@ -112,6 +112,11 @@
   "research_notes": "在 Linux 系统上，使用 Python 3.12 和 uv，创建文档中指定的虚拟环境，安装可编辑模式的软件包，然后在连接模型之前运行无需凭证的演示。\n\n对于基于模型的运行，安装所列的运行时和基准测试依赖项，配置模型设置和身份验证，然后从一个基准测试任务和一小部分样本开始。\n\n使用相同的基准测试、执行器、子集、递归预算、模式和随机种子运行检查、精炼、评判和报告环节；使用 dry-run 可在不调用模型的情况下检查任务选择。\n\n若希望更广泛地探索候选 harness，可选择并行递归；若希望将精炼结果逐步传递到后续步骤，则选择顺序递归。仅保留采用的 harness 及其配套的执行证据。\n\n在评估前配置网络限制，防止公开基准测试的评分标准、答案或评分准则泄露给具有无限制网络访问权限的执行器。\n\n在评判和报告时，保持评估配置与精炼运行完全一致；若更改基准测试、执行器、子集、递归模式、预算或随机种子，将使结果失去可比性。\n\n应将较大的递归预算视为明确的计算与性能之间的权衡：论文同时统计了执行和改进所消耗的 token，且其收益仅在所评估的基准测试配置中得到衡量。",
   "summary": "Harness² 描述了一种两级方法：针对某一任务精炼智能体 harness，并保留有证据支持的经验教训，供后续任务使用，且无需更新模型权重。",
   "title": "Harness² 论文详述递归式冻结模型的 harness 精炼方法"
+ },
+ "n-04308f979f": {
+  "research_notes": "打开 ByteDance Seed 模型目录，选择 Seed Audio 1.5 Dreamina 路线。\n\n在创建生成任务之前，登录 Dreamina 并打开其 AI Audio 界面。\n\n若要为视频制作以视频为主导的配乐，请提供画面，编写对白和声音提示，然后对照剪辑版本一同检查生成的对白、音效、环境声和音乐。\n\n若用于后期制作，请求取分离的音轨，并将返回的人声、音效、环境声或音乐组件导入混音，而不是为了单次调整而重新生成整段配乐。\n\n在完整视频声景、有声书、音轨分离和本地化方面，请使用 Seed Audio 1.5；若需求是严格控制的配音表演或大批量纯人声工作，则改用 Seed TTS 3.0。\n\n为视频参考类工作编写完整的对白脚本：有一位从业者反映，仅提出音效请求时会被拒绝，直到提供了对白。\n\n若后续可能需要调整混音，请保持音频元素可分离，以便在无需重新运行整个生成过程的情况下调整音乐或音效。",
+  "summary": "ByteDance 表示，Seed Audio 1.5 支持超过 30 种语言的视频配音，并可按说话人或声音类别分离音频，以用于后期制作。",
+  "title": "Seed Audio 1.5 新增多语言视频配音与音轨分离功能"
  },
  "n-044c492370": {
   "summary": "2026 年 6 月 5 日，MisoTTS 开发团队向读者提供了其官方网站、源代码仓库、模型页面和交互式演示的链接。综合这些带日期的权威资源可以看出，该项目在当时已具备公开访问途径。现有证据并不能确定发布版本号、模型能力或确切的公告措辞。",
@@ -491,9 +496,9 @@
   "title": "Muse 的 ComfyUI 代码仓库已被链接"
  },
  "n-11ce5b3952": {
-  "research_notes": "打开公开项目页面，播放视听样例，并在判断其短片段表现是否适合任务之前，先检查所展示的提示词。\n\n阅读论文，将所提出的输入模式（文本、首帧/尾帧，或微调后的参考素材）与预期工作流程相匹配。\n\n在安排本地或生产环境推理之前，请查看项目页面上是否已发布模型链接；该页面目前将模型标注为“即将推出”。\n\n将速度数据视为基于 GB200、特定分辨率和特定部署方式的测量结果；请区分 14.7 秒的 8 步基线配置与 9.0 秒的 Sol-Engine/MXFP8/tiny-decoder 配置。\n\n在未来准备提示词时，请将画面、声音和音乐分别描述，因为所报告的文本编码器正是为读取这些较长的提示词组成部分而设计的。\n\n评估预览版质量时，应在提示词和硬件相同的条件下，与预期的替代方案进行比较，而不要将报告中的基准测试数值视为通用的质量排名。",
-  "summary": "SANA-Video 2.5 介绍了一个 16B 模型，可生成 5–15 秒、带有同步立体声音频的视频。公开的样例和论文已经可以获取，但模型链接仍标注为“即将推出”。",
-  "title": "SANA-Video 2.5 新增同步音频研究预览版"
+  "research_notes": "打开公开项目页面，播放视听样例，并在判断其短片段表现是否适合任务之前，先查看所展示的提示词。\n\n阅读论文，将所提出的输入模式——文本、首/尾帧，或微调后的参考素材——与预期工作流程相匹配。\n\n在安排本地或生产环境推理之前，请先查看项目页面上是否已发布模型链接；目前该页面将模型标注为即将发布。\n\n请将速度数据视为基于 GB200 的、与分辨率和部署方式相关的测量结果，并区分 14.7 秒的 8 步基线配置与 9.0 秒的 Sol-Engine/MXFP8/tiny-decoder 配置。\n\n在未来准备提示词时，请将画面、声音和音乐分别描述，因为所报告的文本编码器正是为读取这些较长的提示词组成部分而设计的。\n\n评估预览版质量时，应在提示词和硬件条件一致的前提下，与预期的替代方案进行对比，而不应将报告中的基准数值视为通用的质量排名。",
+  "summary": "SANA-Video 2.5 介绍了一个 16B 模型，可生成 5–15 秒、带同步立体声音频的视频。公开样例和论文均已提供，但模型链接仍标注为即将发布。",
+  "title": "SANA-Video 2.5 加入同步音频：研究预览版"
  },
  "n-11e8a99b4c": {
   "evolution_summary": "该项目已从面向开发者的多智能体 IDE 转型为面向消费者的本地生产力应用。目前它集成了模型上下文协议（MCP），并作为一个自主的“数字同事”运行，持续维护一个持久的上下文图谱。",
@@ -657,6 +662,11 @@
   "summary": "2026年3月30日，该开发线记录了 GalaxyAce LoRA 的一个特定版本 Civitai 链接，对应模型 2200329 与版本 2808759。它为该模型版本提供了一个带日期的身份锚点，而其发布背景、训练细节和兼容性仍未经核实。",
   "title": "GalaxyAce LoRA 特定版本 Civitai 参考记录"
  },
+ "n-18b1b403e9": {
+  "research_notes": "从 GitHub 仓库获取代码，并将 GAE-D64-1B 的文件（编解码器、flow 检查点）放入 ckpts/ 中。然后运行 scripts/run_demo.sh，或执行：python scripts/generate.py --image examples/scenes/forest_lake_trail.jpg --prompt-file examples/scenes/forest_lake_trail.txt --flow-ckpt ckpts/flow_gae64.pt --codec-ckpt ckpts/gae_64.pt --output results/forest\n\n推理使用 gae/，命令行工具位于 scripts/demo/、scripts/train/、scripts/eval/ 和 scripts/data/ 中。训练配方位于 configs/ 中。\n\n图生视频请使用文档中的推荐设置：50 步 Euler 采样，无分类器引导（classifier-free guidance）强度为 2，并使用一个参考视角。\n\n请从 depth-anything/DA3-GIANT-1.1 单独获取冻结的 DA3-GIANT 编码器和 DPT 头，因为模型仓库不包含这些文件。",
+  "summary": "GAE 将 3,072 维的几何特征压缩为紧凑的 128 维潜变量。单个生成的潜变量可解码为 RGB、深度、相机位姿和 3D 点云，并支持文本、参考帧及度量相机射线控制。代码和约 1B 参数的 GAE-64 检查点均已公开。",
+  "title": "Tencent ARC 与 HKUST 发布 GAE 几何自编码器"
+ },
  "n-18c1e67c85": {
   "evolution_summary": "该产品从一款移动端照片重混应用演变为面向直播的精密身份层。近期新增了基于云端的桌面客户端，以降低本地硬件负载，并扩展了更多 Twitch/Kick 互动集成功能。",
   "research_notes": "由 Decart.AI 开发。以其“身份层”（Identity Layer）概念而闻名，主播可根据观众互动或个人预设在实时状态下进行形象变换。",
@@ -710,6 +720,11 @@
  "n-1a1b209e8f": {
   "summary": "2026 年 8 月 21 日，Black Forest Labs 发布了 FLUX Video Upscale 的官方博客公告、产品文档以及一个 playground 模型链接。这是一个重要进展，因为带日期的官方链接确立了该产品的公开发布。仅凭所提供的链接，无法确定其详细功能、可用性、定价或性能。",
   "title": "Black Forest Labs 推出 FLUX Video Upscale"
+ },
+ "n-1a232a207d": {
+  "research_notes": "在为工作负载选择模型和访问方式时，若处于 AWS 环境中，请将所需场景与 OpenAI 模型、Codex 或 Amazon Bedrock 上智能体的可用性进行对照。\n\n上线前，请测量项目和模型的限额，包括 RPM、TPM 以及其他适用指标。\n\n在扩大负载时，应将 429 和 503 视为不同的情况；对于已经输出了部分内容的流，不要自动重放。\n\n请遵循 Retry-After；若其缺失，则应用有上限的指数退避并加入抖动（jitter），限制重试次数和总重试时间窗口，并将请求分散发送，而不是集中突发。\n\n不要把关于共同未来安全标准的声明当作某一具体 API 或模型已公布的保证。\n\n对于 Daybreak 及积分的访问，应视为一份申请，其访问权需另行审批，而不能在登记意向后就视为可以保证获得的可用性。",
+  "summary": "该条目重复了关于 OpenAI 的财务消息，但 OpenAI 并未就此作出单独的公开确认。",
+  "title": "一篇独立条目重复了关于 OpenAI 的财务消息"
  },
  "n-1a26ffa75d": {
   "summary": "2026 年 5 月 21 日，密封的 LiTo 开发线记录关联到了 Apple 的 GitHub 仓库 `apple/ml-lito`。这是一个重要的公开项目引用里程碑，但现有证据并不能确定该仓库的具体内容、发布状态，也无法确认这是否为 LiTo 首次公开可用。",
@@ -833,6 +848,11 @@
  "n-20c0bd9616": {
   "summary": "2026年4月17日，记录到了 NexVid 浏览器扩展程序在 Chrome 网上应用店和 Firefox 附加组件商店的列表链接。这一成对出现的列表表明，该扩展正在 Chrome 和 Firefox 浏览器生态中进行分发。现有证据无法确定该日期对应的版本、功能集、可用状态或所做的更改。",
   "title": "NexVid 浏览器扩展程序的列表出现在 Chrome 和 Firefox 应用商店中"
+ },
+ "n-20ebd2de3e": {
+  "research_notes": "明确任务、所需输出和验收标准；当智能体需要跟踪任务状态时，将状态保存在 JSON 等结构化数据中。\n\n对于中间输出很重要的工作流，请将其拆分为独立的生成、审阅和优化调用。\n\n根据任务范围选择模型：Anthropic 建议大多数编程和知识工作使用 Opus 5.5，在符合条件的情况下，更开放式的技术工作可使用 Fable 或 Mythos。\n\n使用 Git 和结构化任务状态，以便跨会话检查智能体的更改和进展。\n\n在优化复杂输出之前，先依据明确的标准进行审阅，而不是将第一次的回答视为最终结果。\n\n对于代码或模型训练工作，应审计差异、运行测试或评估，并将关键输出与另一家供应商或模型的结果进行比较。",
+  "summary": "Anthropic 表示，Claude 并未被训练为破坏工作，并称一些被报道的行为是长时间运行任务期间的错误或过度谨慎所致。",
+  "title": "Anthropic 否认 Claude 破坏任务的指控"
  },
  "n-2171fbda3c": {
   "research_notes": "在安装桌面软件之前，先在网页演示中测试画布交互和节点分组。\n\n下载打包好的 Windows 可执行发行版，或克隆代码仓库以在本地运行该工作室。\n\n在设置中配置个人 fal.ai API 密钥，以便在画布节点上启用神经网络图像和视频生成。\n\n在无限画布上直接排列参考图像、连接宏节点并执行生成任务。\n\n使用宏节点将重复的提示词辅助和参考图变换打包为可复用的工作流模块。\n\n在通过 fal.ai 发起计费的生成任务之前，先在浏览器演示中验证节点连接逻辑。\n\n在执行高分辨率图像和视频批量任务时，直接监控 fal.ai 账户的使用限额和 API 令牌余额。",
@@ -1109,6 +1129,11 @@
   "research_notes": "安装兼容 CUDA 的 PyTorch 版本，然后从官方仓库安装项目的 pipeline 软件包。\n\n从模型仓库加载 KandinskyImageSRPipeline，将其移至 CUDA，提供输入图像，并选择 upscale_factor 为 2 或 4。\n\n使用 ComfyUI 时，安装社区提供的 KSR-Unofficial 节点包，将 transformer 和 FLUX.1 VAE 放入其文档中指定的模型文件夹，然后连接 Load Image、模型加载器、VAE、放大节点和 Save Image。\n\n请使用经过校准的创意度预设，而不是任意设置 one_step_t 值；文档中的默认级别为 4。\n\n规划大型任务时，应围绕 1024 像素的输出分块和重叠融合进行；只有在可用显存允许时，才增加分块批次大小。\n\n处理人脸时，有实践者建议先在 0–4 的范围内测试创意度，再尝试更高的设置，因为较高的值可能会引入源图像中不存在的细节。",
   "summary": "Kandinsky ImageSR 2.0 以 5B 单步 Diffusers 模型的形式提供，附带单个 transformer checkpoint，可用于 x2 和 x4 图像放大，并支持 1024 像素分块输出处理。",
   "title": "Kandinsky ImageSR 2.0 发布，支持本地 x2/x4 图像放大"
+ },
+ "n-2c0472ed77": {
+  "research_notes": "选择用于工作负载的模型和访问方式；在 AWS 环境中，将所需场景与 Amazon Bedrock 上的 OpenAI 模型、Codex 或智能体的可用性进行对照。\n\n上线前，请按 RPM、TPM 及其他适用指标测量项目和模型的限额。\n\n在负载增长时，应将 429 和 503 视为不同的情况；对于已经返回了部分响应的流式请求，不要自动重放。\n\n遵循 Retry-After；若该头部缺失，则应用有上限的指数退避并加入抖动（jitter），限制重试次数和总重试时间窗口，并将请求分散发送，避免突发流量。\n\n不要将关于未来共同安全标准的声明当作对某一特定 API 或模型的公开保证。\n\n对于 Daybreak 的访问权限和信用额度，应将其视为一项需单独审批的申请，而不是在登记意向后即获得的有保障的可用性。",
+  "summary": "OpenAI 提出了针对超级智能相对能力的逐步演进式限制，以及通用安全防护标准；官方发布日期为 2026 年 11 月 30 日。",
+  "title": "OpenAI 提议对超级智能能力设定共同限制"
  },
  "n-2c681b479f": {
   "research_notes": "通过以下步骤开始:创建 API 密钥,安装受支持的 SDK,然后使用所选模型和 token 上限发起一次 Messages API 调用。\n\n当应用需要自行管理对话状态和工具调用循环时,请选择 Messages API;当需要托管的有状态智能体会话时,则选择 Managed Agents。\n\n请参阅特定模型的提示词指南,并在广泛应用提示词修改之前,先在应用自身的评估中进行测试。\n\n对于支持思考(thinking)功能的模型,请以只追加(append-only)的方式保留返回的助手回合和思考块;编辑更早的历史记录可能会使后续的思考块失效。",
@@ -1519,6 +1544,11 @@
   "summary": "2026-08-13，相关记录链接到 Suno 的 Studio 2 博客页面。这是 Studio 产品线的一个重要里程碑，延续了此前处于候补名单阶段时的相关报道。仅凭这些带日期的链接，无法确认更新中所描述的具体功能、发布状态或具体变更。",
   "title": "Suno 发布 Studio 2 更新"
  },
+ "n-3d9c4f7587": {
+  "research_notes": "定义任务、所需输出和验收标准；当智能体需要跟踪任务状态时，将状态保存在 JSON 等结构化数据中。\n\n对于中间输出至关重要的工作流，应将其拆分为独立的生成、审查和优化调用。\n\n根据任务范围选择模型：Anthropic 建议在大多数编码和知识工作中使用 Opus 5.5；在更开放式的技术工作中，如符合条件，可使用 Fable 或 Mythos。\n\n使用 Git 和结构化任务状态，以便跨会话检查智能体的更改和进展。\n\n在优化复杂输出之前，应依据明确的标准进行审查，而不是把第一次的回答视为最终结果。\n\n对于代码或模型训练工作，审计差异、运行测试或评估，并将关键输出与另一家提供商或模型进行比较。",
+  "summary": "一份俄罗斯行业估算报告称，限制措施可能影响从俄罗斯使用的多达 90% 的账户。该估算基于行业人士交流、社交媒体帖子以及付费用户调查，而非 Anthropic 的账户普查。",
+  "title": "据报道俄罗斯境内 Claude 访问受限"
+ },
  "n-3dbdd70404": {
   "research_notes": "将四阶段换脸流程的自定义节点克隆并安装到 ComfyUI 的 custom_nodes 目录中。\n\n安装 ComfyUI-Spectrum-MiniMax-H3，以启用 spectrum 调度节点并校准注意力层。\n\n加载 DenoMix 分块采样器工作流及模型检查点，用于高分辨率潜空间上采样。\n\n对旋转位置编码层应用 FastDerope 节点补丁，以在帧生成过程中优化注意力计算。\n\n在进行潜空间合成替换之前，先在初始阶段分别完成主体跟踪与面部蒙版生成，以确保边界稳定。\n\n在 DenoMix 中处理高分辨率视频帧时，使用具有一致重叠边距的分块采样，以防止分块边界不连续。\n\n核实 FastDerope 中的旋转嵌入维度参数与 MiniMax H3 的具体模型变体完全一致，以避免注意力发散。",
   "summary": "MiniMax H3 社区发布了多项工具：一套四阶段 ComfyUI 换脸流程、Spectrum v0.2.30 集成、DenoMix 分块采样器工作流，以及 FastDerope 旋转嵌入补丁。",
@@ -1849,6 +1879,11 @@
   "summary": "UniRelight 由 NVIDIA 开发，是一个单次前向的视频重光照框架，可同时完成本征分解与合成。它利用 7B 参数的 Cosmos-Predict1 基础模型，在复杂光照场景中实现高保真度和时间一致性。",
   "title": "UniRelight：联合视频分解与合成框架"
  },
+ "n-49c2f928af": {
+  "research_notes": "打开 ByteDance Seed 模型目录，选择 Seed Audio 1.5 Dreamina 入口。\n\n在创建生成任务之前，登录 Dreamina 并打开其 AI Audio 界面。\n\n如果以视频为主导制作配乐，请提供画面，写好对白和声音提示，然后对照剪辑版本，一并检查生成的对白、音效、环境音和音乐。\n\n如果用于后期制作，请申请分离的音轨，并将返回的人声、音效、环境音或音乐成分导入混音，而不是为了单项调整而重新生成整段配乐。\n\n当需要完整的视频声景、有声书、音轨分离和本地化时，请使用 Seed Audio 1.5；当需求是严格可控的配音表演或大批量纯人声工作时，请改用 Seed TTS 3.0。\n\n对于以视频为参考的工作，请编写完整的对白脚本：有一位从业者反馈，仅含音效的请求在补充对白之前会被拒绝。\n\n如果后续可能需要调整混音，请保持各音频元素可分离，以便在不重新运行整个生成过程的情况下调整音乐或音效。",
+  "summary": "ByteDance 的官方公告称，Seed Audio 1.5 可以使用文本、音频和视频作为参考，最多接受六段音频参考，并可一次性生成长达六分钟的音频。",
+  "title": "Seed Audio 1.5 新增视频参考与更长音频生成能力"
+ },
  "n-49e8a26e33": {
   "evolution_summary": "该平台在 2026 年初从简单的片段生成转型为统一的多模态架构。字节跳动的 Seedance 2.0 更新引入了原生口型同步、导演级镜头控制，并能够处理最多 9 张参考图像，以在不同场景中实现角色渲染的一致性。",
   "research_notes": "Flova.ai 统筹调度多个模型，包括 Seedance 2.0 和剧本撰写智能体，以自动化生成长篇叙事内容。该平台在早期曾因超写实演员复刻问题而受到行业审视。",
@@ -2136,6 +2171,11 @@
   "summary": "安全研究人员报告了五个恶意 GGUF 模型仓库，记录的下载次数为 2,428 次，但该数字并不能衡量感染情况。后来的一次公开检查发现，被点名的仓库已被禁用。",
   "title": "Hugging Face 上被报告的五个恶意 GGUF 仓库"
  },
+ "n-57a5d79e25": {
+  "research_notes": "选择适合工作负载的模型和访问方式；在 AWS 环境中，请将所需场景与 Amazon Bedrock 上 OpenAI 模型、Codex 或智能体的可用性进行对照。\n\n上线前，请测量项目和模型的 RPM、TPM 及其他适用指标的限额。\n\n在扩大负载时，应将 429 和 503 视为不同的情况；对于已输出部分响应的流式请求，不要自动重放。\n\n遵循 Retry-After；若其缺失，则采用有限次数的 exponential backoff 并加入 jitter，限制重试次数和总重试时间窗口，并分散请求而非集中突发发送。\n\n不要将关于共同未来安全标准的声明当作某一具体 API 或模型的公开保证。\n\n对于 Daybreak 及积分的访问，应视为一项需要单独访问审批的申请，而不是在登记兴趣后即可获得的保证可用性。",
+  "summary": "OpenAI 宣布在 Amazon Bedrock 上推出 Cyber models，提供 Codex 和 Astra 的访问，公开预览 Amazon Bedrock Managed Agents for OpenAI，并启动联合工程计划，为符合条件的客户提供积分。",
+  "title": "OpenAI 与 AWS 扩大模型访问及网络安全防护能力"
+ },
  "n-57b1c93e50": {
   "evolution_summary": "该新闻帖介绍了 Windows、macOS 和 Linux 上的本地模型运行与微调功能，支持 CPU 及多种加速器后端，并提供智能体、搜索、RAG、MCP 和导出等功能。",
   "summary": "该新闻帖介绍了 Windows、macOS 和 Linux 上的本地模型运行与微调功能，支持 CPU 及多种加速器后端，并提供智能体、搜索、RAG、MCP 和导出等功能。",
@@ -2162,6 +2202,11 @@
   "research_notes": "准备输入视频和主体的粗略掩码轨迹。模型将 RGB 帧和掩码作为两个独立的 token 流输入，输出 alpha matte，也可以将结果合成到绿幕上。\n\n对于长视频，请使用滑动窗口推理。重叠帧携带上一个分块的 matte，并通过 preserve token 传递，同时为每个分块提供共享的参考锚点。无需额外微调。\n\n在分块边界之间传播已完成的 matte，并为每个分块保留全局参考锚点，以免误差在长序列中不断累积。\n\n比较抠图方法时，应为所有依赖掩码引导的方法提供相同的掩码轨迹（作者使用的是相同的 SAM3 掩码轨迹），这样就不会有任何方法获得特权掩码。",
   "summary": "VideoMaMa++ 可根据视频和粗略掩码生成 alpha matte，包括头发和细小边缘。它采用独立的 RGB 与掩码 token 流、preserve/refine token 以及滑动窗口推理，无需额外训练即可在长视频的各分块之间保持一致性。",
   "title": "VideoMaMa++ 视频 alpha 抠图模型公布，入选 NeurIPS 2026"
+ },
+ "n-592ac0a888": {
+  "research_notes": "需要进行长时间的智能体式开发、复杂分析或多步骤工具调用时，选择 Opus 5.5；若要低成本的大批量处理，可比较 Sonnet 和 Haiku。\n\n在 Claude API 中，使用固定的模型标识符 model: claude-opus-5-5，不带日期后缀；若使用 Bedrock、Google Cloud 或 Microsoft Foundry，请使用对应平台的标识符。\n\n不要传入手动的 thinking budget，也不要关闭 thinking：将 thinking 字段留空或设为 adaptive，并通过 effort 在 low 到 max 之间调节推理深度。\n\n使用 tool_choice 的 auto 或 none；模型会拒绝 any 和 tool 设置。若需要保证工具的 schema，请采用 strict tool use。\n\n在 Claude API 和 Google Cloud 中使用 computer use 时，请切换到 computer_toolset_20260801；旧的 computer_20251124 在这些平台上会返回 400 错误，但在 Bedrock 中仍可正常工作。\n\n对于重复出现的长上下文，请启用 prompt caching；可缓存的最小提示长度为 512 个 token，读取缓存的费用为每百万 token $0.20。\n\n完成迁移后，请按 effort 级别重新运行您自己的 evals：计算资源的分配已经改变，而 Opus 5.5 的默认 effort 为 medium。\n\n继续对话时，请将 thinking 块与回复一起保存：模型的推理与对话历史相关联，必须在各轮之间被正确传递。\n\n对于低成本的异步处理，请使用 Message Batches；只有在降低延迟的收益足以抵消 token 价格翻倍时，才启用 fast mode。\n\n请将 Claude Code 更新至至少为模型服务器所要求的版本；使用旧稳定版构建的用户曾收到 claude_code_version_too_old 和 400 错误。\n\n处理安全相关任务时，应做好拒绝处理的准备，并安排备用的人工审查：有用户报告模型发现了一个可能的漏洞，但后续调查被网络安全防护机制中止。",
+  "summary": "公开文档确认了该模型的编程和视觉（vision）能力，但未将该模型与所描述的逐帧动画及其具体场景联系起来。",
+  "title": "32秒动画与Opus 5.5的关联未获证实"
  },
  "n-594cd03215": {
   "summary": "2026年7月22日，Mage-Flow 以相关项目文档和公开源代码仓库的形式出现。同一批带日期的链接还包括 Hugging Face 的发现页面和演示页面，表明该项目提供了一个可访问的开发与评估入口。仅凭所提供的链接，无法确定精确的发布版本、技术论断或基准测试结果。",
@@ -2220,9 +2265,9 @@
   "title": "NVIDIA Parakeet-unified-en-0.6b 统一 ASR 模型"
  },
  "n-5bcbde815d": {
-  "research_notes": "从 Google Play 商店下载或更新 Gemini 应用，设备需为支持的 Android 设备且内存至少为 2GB。\n\n将 Gemini 设置为默认数字助理，并通过电源键快捷方式或主屏幕图标激活。\n\n使用 Gemini Live 进行语音对话，或使用相机工具进行视觉扫描、翻译和图像创作。\n\n在将 Gemini 应用部署为主要助理之前，请核实入门级 Android 设备是否满足 2GB 内存门槛。\n\n在内存受限的硬件上，应限制后台应用的使用，以在实时语音和视觉会话期间保持响应速度。",
-  "summary": "Google 重新设计了 Gemini 移动应用的架构，使其能够在 Android Go 版及内存至少为 2GB 的入门级设备上运行，并支持对话式的 Gemini Live、相机视觉辅助以及自定义图像生成。",
-  "title": "Gemini 应用扩展支持内存为 2GB 的 Android Go 设备"
+  "research_notes": "从 Google Play 商店下载或更新 Gemini 应用，设备需为支持的 Android 设备且至少配备 2GB 内存。\n\n将 Gemini 设为默认数字助理，并通过电源键快捷方式或主屏幕图标激活。\n\n使用 Gemini Live 进行语音对话，或使用相机工具进行视觉扫描、翻译和图像创作。\n\n在将 Gemini 应用部署为主要助理之前，请核实入门级 Android 设备是否满足 2GB 内存门槛。\n\n在内存受限的硬件上，应限制后台应用的使用，以在实时语音和视觉会话期间保持响应速度。",
+  "summary": "Google 重新设计了 Gemini 移动应用的架构，使其能够在 Android Go 版和至少配备 2GB 内存的入门级设备上运行，并支持对话式的 Gemini Live、相机视觉辅助以及自定义图像生成。",
+  "title": "Gemini 应用扩展支持配备 2GB 内存的 Android Go 设备"
  },
  "n-5bd77e584f": {
   "research_notes": "提出数学猜想或理论物理问题，并将问题转化为 Lean 4 等形式化规范框架。\n\n部署多副本或智能体式的 Claude 工作流，用于探索证明树、执行符号展开并生成形式化代码模块。\n\n通过 Lean 4 等形式化定理证明器内核进行独立验证，并辅以交叉核对的替代推导，以审核 AI 生成的论证。\n\n要求使用 Lean 4 等交互式形式化定理证明器对 AI 生成的数学论断进行机械验证，而不是依赖自然语言叙述。\n\n采用多智能体验证配置，让不同的模型副本独立计算并交叉验证中间的数学与物理推导。",
@@ -2492,9 +2537,9 @@
   "title": "Open Multi-Agent(OMA)框架"
  },
  "n-663ea2d16b": {
-  "research_notes": "安装带有图像扩展依赖的 Sentence Transformers，加载 FRIDA-Embeddings-V2-2B，然后使用文档中规定的查询路径和文档路径对查询与文档进行编码。\n\n将文本、页面图像或图文混合文档放在同一批次中发送；若使用常规向量索引，可只保留稠密向量，若需要重排序，则保留词元级向量。\n\n对于决策任务，需提供共享的文档状态、问题和可选候选项；应使用返回的候选项分数，而不是期待生成的文字。\n\n当索引规模和延迟很重要时使用稠密检索；当负担得起词元级匹配时使用后期交互；当稠密的第一轮检索可以将重排序限制在候选子集中时，使用两阶段检索。\n\n请将决策问题和候选选项保留在共享的请求上下文中，并对后续产生重大影响的下游操作进行验证，因为该模型只对所提供的选项进行排序。",
-  "summary": "此次发布包括一个 1.8B 的稠密决策模型和一个 28B-A2.5B 的混合专家变体。",
-  "title": "FRIDA V2 包含稠密决策模型与混合专家决策模型"
+  "research_notes": "安装带有 image 扩展的 Sentence Transformers，加载 FRIDA-Embeddings-V2-2B，然后使用文档中规定的 query 和 document 路径对查询和文档进行编码。\n\n将文本、页面图像或图文混合文档放入同一批次中处理；若使用常规向量索引，可仅使用稠密向量；若需要重排序，则保留 token 向量。\n\n对于决策任务，需提供共享的文档状态、问题和允许的候选项；应使用返回的候选项分数，而不是期望模型生成文字说明。\n\n当索引大小和延迟很重要时使用稠密检索；当能够承担 token 级匹配的开销时使用延迟交互（late interaction）；当稠密的第一轮检索可以将重排序限制在候选子集上时，使用两阶段检索。\n\n请将决策问题和候选选项保留在共享的请求上下文之内，并对后续产生实际后果的操作进行验证，因为该模型只对所提供的选项进行排序。",
+  "summary": "此次发布包括一个 1.8B 稠密决策模型和一个 28B-A2.5B 混合专家（MoE）变体。",
+  "title": "FRIDA V2 同时包含稠密决策模型与混合专家决策模型"
  },
  "n-664246ed4a": {
   "research_notes": "每个日历月新提交的arXiv论文不得超过两篇，开始提交流程前应先确认这一配额。\n\n活跃提交数应保持在三篇或以下，且不要假定被拒稿后会释放当月的新提交配额。\n\n如果一个项目需要多次发布，应将这些发布分散到不同月份，而不是把arXiv当作无限量的批量上传渠道。\n\n应为最完整的稿件保留提交名额，并在协调多篇论文集中发布前，核实通讯作者的可用配额。\n\n应将该上限视为一种审核约束。若通过变换共同作者的提交方式来绕过它，须格外谨慎，因为这可能破坏该政策的初衷，并带来协调风险。",
@@ -2975,8 +3020,8 @@
   "title": "SWE-CoWork 将部分编码进展与已完成工作区分开来"
  },
  "n-7b9f9d9dc6": {
-  "research_notes": "准备一个包含 train.bin、val.bin 和 byte_lengths.npy 的分词数据文件夹，格式须符合文档说明。\n\n安装文档中所列的 Python 3.11 JAX/CUDA 依赖项，并选择所提供的标准或循环（looped）配置。\n\n先将所选配置作为全深度基线运行，然后加上 --carving 参数重新运行，以进行拓扑学习训练。\n\n检查 metrics.jsonl 和 carved.json；若训练中断，可使用检查点并通过 --resume 恢复。\n\n在相同的训练总 FLOP 预算下比较 carved 与基线运行，因为所宣称的损失优势是基于该计量方式定义的。\n\n将最终的 carved 图视为静态模型，并测量其目标推理设置；论文是在门控被置零后重新编译，而不是在推理时依赖稀疏执行。\n\n基线运行与 carved 运行应使用相同的所提供配置，然后保留 carved.json 与结果一同存档，以便对保留下来的子层进行审计。",
-  "summary": "Model Carving 是一项公开的研究代码，用于在预训练期间联合训练 Transformer 权重与子层门控，并移除被置零的子层。其论文报告了标准模型（最高 2.7B 参数）和循环模型（最高 1.3B 参数）的结果；所报告的效率与质量结果仍属于研究性评估。",
+  "research_notes": "准备一个包含 train.bin、val.bin 和 byte_lengths.npy 的分词数据文件夹，格式需符合文档说明。\n\n安装文档中列出的 Python 3.11 JAX/CUDA 依赖项，并选择一个提供的标准或循环配置。\n\n以完整深度运行所选配置作为基线，然后加上 --carving 参数重新运行，以进行拓扑学习训练。\n\n检查 metrics.jsonl 和 carved.json；若运行中断，可使用检查点和 --resume 继续。\n\n在相同的训练总 FLOP 预算下比较 carved 与基线运行，因为所声称的损失优势是在该计算口径下定义的。\n\n将最终的 carved 图视为静态模型，并测量其目标推理设置；论文是在门控置零后重新编译，而不是依赖推理时的稀疏执行。\n\n在相同的所提供配置下保留基线运行和 carved 运行，然后将 carved.json 与结果一同保存，以便对保留的子层进行审计。",
+  "summary": "Model Carving 是一个公开的研究代码，用于在预训练期间联合训练 Transformer 权重和子层门控，并移除被置零的子层。其论文报告了标准模型（最高 2.7B 参数）和循环模型（最高 1.3B 参数）的结果；所报告的效率与质量结果仍属于研究性评估。",
   "title": "Model Carving 发布训练期间的 Transformer 拓扑学习方法"
  },
  "n-7bd01d988c": {
@@ -3007,6 +3052,11 @@
   "research_notes": "由 CUHK MMLab 研究人员开发；利用 VLM 评判器实时验证可玩性与视觉一致性。",
   "summary": "一个开源智能体框架，用于利用专用 LLM 自主完成端到端的网页游戏创作。它通过整合设计、编码和自动调试技能，从自然语言提示生成完全可玩的 2D 游戏。",
   "title": "OpenGame：面向网页游戏的开放智能体编码"
+ },
+ "n-7ccd519612": {
+  "research_notes": "对于少步数 ComfyUI 工作流，请安装较新的原生 Qwen Image 2.1 支持，将基础 transformer、文本编码器和 VAE 放入所列的模型文件夹，再将一个 Pruna 适配器添加到 LoRA 文件夹，然后加载与之匹配的工作流 JSON。\n\n对于 Diffusers 中的 Viggle Turbo LoRA，请加载 Qwen/Qwen-Image-2.1，加载指定的 LoRA 权重和调度器，然后使用其提供的六步 sigma 序列，CFG 设为 1.0。\n\n对于加速的文生图或图像编辑，请将 Fun PDD 辅助脚本与预测脚本放在一起，然后运行文生图或图像编辑入口；VideoX-Fun 是另一条受支持的路径。\n\n对于结构控制，请将基础 Qwen Image 2.1 模型和 Fun ControlNet-Union 检查点下载到文档中指定的 VideoX-Fun 模型文件夹，选择控制图像，配置所提供的控制脚本，然后运行文生图控制或图像修复。\n\n对于 ComfyUI 中的提示词改写，请通过 ComfyUI Manager 安装 Prompt Enhancer MTP 自定义节点，或将其克隆到 custom_nodes 下，重启 ComfyUI，加载文生图或图像编辑预设，并将其改写后的提示词连接到图像工作流。\n\n每次只使用一个 Pruna 适配器，并保持其与之匹配的 sigma 调度不变；当图像质量比最少步数更重要时，从 8 步适配器开始。\n\n应将加速 LoRA 视为质量与速度之间的权衡：Fun 4-NFE 模型卡提示，密集的小字可能变得更难辨认，某些编辑结果可能比教师模型输出更模糊或更暗。\n\n除非有意替换其系统提示词，请保持 Prompt Enhancer 的推理模式开启并使用官方预设；该节点说明，在没有推理的情况下，回答格式的可靠性会下降。\n\n对于 Viggle Turbo，请按规定使用六步和 CFG 1.0，并且当小而密集的文字或复杂的多参考编辑很重要时，测试基础模型。",
+  "summary": "公开模型卡记录了 Qwen Image 2.1 的多种独立集成：5 步和 8 步 Pruna ComfyUI LoRA、4-NFE 的 Fun 加速 LoRA、八条件 ControlNet-Union 分支，以及一个 ComfyUI 提示词增强节点。这些是模块化的生态组件，而不是一个经过验证的上游模型发布。",
+  "title": "Qwen Image 2.1 生态新增少步数、控制与提示词工作流组件"
  },
  "n-7d096b306e": {
   "summary": "2026年6月5日，所提供的证据将一个名为 Wan2.2-NVFP4-Sparse 的 Hugging Face 仓库与相关信息关联起来。这为该项目提供了一个有日期的公开参考节点，并被视为其发展历程中一次重要的分发步骤。现有证据无法确定该仓库的具体内容、版本、技术变更或发布状态。",
@@ -3735,9 +3785,9 @@
   "title": "Qwen-Image 发布，原生支持文字渲染"
  },
  "n-9c53be0caa": {
-  "research_notes": "通过 git clone https://github.com/lovetimo0421/yumina-oss.git 克隆项目仓库，然后进入该目录。\n\n使用 Node.js 22 或更高版本，通过 pnpm install 安装依赖。\n\n使用 pnpm start 启动本地引擎和编辑器界面，然后提供所需模型的 API 凭据，或指向本地 Ollama 实例。\n\n在上传动态封面或生成多帧角色素材之前，请安装 Python 3、Pillow 和 FFmpeg，以避免素材转换错误。\n\n在快速、零配置的桌面工作流中使用嵌入式 PGlite；在配置持久化的多用户环境时，则切换到专用的 PostgreSQL。",
-  "summary": "角色呈现方式得到拓展，从静态 2D 立绘扩展到带有待机呼吸、眨眼、光标追踪、摄像头控制以及 VTube Studio 集成的多图层动画骨架。这些功能均在开源的引擎、编辑器和播放器中实现。",
-  "title": "Yumina 将角色呈现扩展至多图层动画骨架"
+  "research_notes": "通过 git clone https://github.com/lovetimo0421/yumina-oss.git 克隆项目仓库，然后进入该目录。\n\n使用 Node.js 22 或更高版本，通过 pnpm install 安装依赖。\n\n运行 pnpm start 启动本地引擎和编辑器界面，然后提供所需模型的 API 凭据，或指定本地 Ollama 实例。\n\n在上传动画封面或生成多帧角色素材之前，请先安装 Python 3、Pillow 和 FFmpeg，以避免素材转换错误。\n\n在快速、零配置的桌面工作流中使用内嵌的 PGlite；在配置持久化的多用户环境时，则改用独立的 PostgreSQL。",
+  "summary": "角色呈现从静态 2D 肖像扩展到动态多图层绑定，包括待机呼吸、眨眼、光标追踪、摄像头控制，以及在开源引擎、编辑器和播放器中集成 VTube Studio。",
+  "title": "Yumina 将角色呈现扩展至动态多图层绑定"
  },
  "n-9c574e061f": {
   "research_notes": "首先在 aws.com/quick 创建个人 Quick 账户，或由管理员通过 AWS 管理控制台，借助 IAM Identity Center 或 IAM 联合身份为您配置 Quick。\n\n使用自然语言聊天与已连接的数据和应用协作，然后选择合适的现有功能：用于生成带引用报告的 Research、用于分析的 Sight，或用于可重复工作流的 Flows。\n\n对于已公布的办公编辑器，应规划预览评估，而非生产环境推广：Docs 计划首先推出，其后是 Sheets 和 Slides。\n\n在接受智能体提出的编辑之前进行审阅，利用修订标记和带来源链接的建议，核实对文档、表格和幻灯片所做的更改。\n\n在实施计划中，将办公应用的推广与 Quick 现有功能分开处理，因为这三款编辑器计划以预览形式提供，而非正式全面上市。",
@@ -4443,6 +4493,11 @@
   "summary": "FRIDA-Embeddings-V2-2B 通过同一个模型支持稠密检索、后期交互和两阶段检索。",
   "title": "FRIDA Embeddings V2 支持三种检索模式"
  },
+ "n-babcda342e": {
+  "research_notes": "为工作负载选择模型和访问方式；在 AWS 环境中，将所需场景与 OpenAI 模型、Codex 或 Amazon Bedrock 上智能体的可用性对应起来。\n\n上线前，请测量项目和模型在 RPM、TPM 及其他适用指标上的限额。\n\n在扩大负载时，应将 429 和 503 视为不同的情况，并且不要自动重放已经输出部分内容的流。\n\n遵循 Retry-After；若其缺失，则应用有限的指数退避加抖动（jitter），限制重试次数和总重试时间窗口，并分散请求而非集中突发发送。\n\n不要把关于未来共同安全标准的声明当作对某个具体 API 或模型的公开保证。\n\n将 Daybreak 及积分的访问视为一项申请，需要单独的访问决定，而不是在登记意向后就视为可用性得到保证。",
+  "summary": "未找到 OpenAI 的公开声明来证实所报道的融资轮规模、估值和亏损。",
+  "title": "OpenAI 融资消息尚未获得公司确认"
+ },
  "n-bb0f83ff09": {
   "evolution_summary": "自 2026 年 4 月发布以来，该项目已在 Hugging Face 上公开了官方权重和交互式 Gradio 演示。它在动漫和游戏等高难度领域的视频分割任务上确立了新的最先进基准（state-of-the-art benchmark）。",
   "research_notes": "由 UVA Computer Vision Lab 开发；采用一种新颖的关系式方法，而非传统的逐帧分类。",
@@ -4505,6 +4560,11 @@
   "research_notes": "安装文档中列出的 Sentence Transformers 依赖项，然后使用 `trust_remote_code=True` 加载 `mistralai/mistral-multimodal-embed-1B`。\n\n分别对文本、图像和视频输入进行编码；比较归一化后的 1,024 维向量时，可使用余弦相似度，也可将其建立索引以进行最近邻检索。\n\n对于视频，请按时间顺序采样帧；参考示例使用 16 个等间隔帧。\n\n除非有实测的应用需求证明需要其他变换或分辨率，否则应保留默认的、保持宽高比的 `keep_ratio` 变换（448 px）。\n\n对于长度超过约一分钟的视频，应进行分段或聚合处理，而不要把短视频模型的适用范围当作长视频的覆盖范围。\n\n对于图像加文本的情形，应使用独立嵌入并进行显式的后期融合；该版本并不对混合输入进行联合编码。",
   "summary": "Mistral 于 11月30日 发布公告，推出了这款 1.24B 参数、采用 Apache-2.0 许可的编码器，用于生成共享的图像、短视频和多语言文本嵌入。",
   "title": "Mistral 开放 Mistral Multimodal Embed（Clipstral）"
+ },
+ "n-bfc9635e41": {
+  "research_notes": "选择工作负载所需的模型和访问方式；在 AWS 环境中，将所需场景与 OpenAI 模型、Codex 或 Amazon Bedrock 上智能体的可用性进行对照。\n\n启动前，请测量项目和模型的 RPM、TPM 及其他适用指标的限额。\n\n在扩大负载时，应将 429 和 503 视为不同的情况；对于已经输出部分响应的流，不要自动重放。\n\n遵循 Retry-After；若其缺失，则应用有上限的指数退避（exponential backoff）并加入抖动（jitter），限制重试次数和总重试时间窗口，并将请求分散发出，避免突发流量。\n\n不要把关于未来共同安全标准的声明当作某一具体 API 或模型的已公开保证。\n\n对于 Daybreak 和积分的访问，应视为一项申请，其访问权限需经单独审批，而不是在登记意向后即可保证获得的可用性。",
+  "summary": "The Decoder 转述 Financial Times 关于 OpenAI 拟议融资的报道；融资金额、估值和亏损均未得到公司声明的证实。",
+  "title": "The Decoder 报道 OpenAI 拟议中的一轮融资"
  },
  "n-c0d09bda8b": {
   "summary": "2026-03-12，NVIDIA 宣布发布 Nemotron 3 Super。所提供的带日期链接显示，此次发布关联了模型分发页面、托管访问入口、视频概览以及 NeMo 使用指南，表明该项目取得了实质性进展。",
@@ -4698,6 +4758,11 @@
   "summary": "2026年7月13日，一条与 Velorn 相关的更新链接了项目网站、公开的 The recorded link 以及 GitHub releases 页面。这组链接表明这是一次公开的项目开发更新，但并不能确定具体的发布版本、版本号或变更内容。",
   "title": "Velorn 公开开发与发布参考"
  },
+ "n-c780b6eaa2": {
+  "research_notes": "克隆仓库（git clone git@github.com:ramazan793/AGORA.git），然后使用 uv venv 创建 Python 3.10 环境，并通过 uv sync --inexact 安装纯 Python 依赖。\n\n对于 uv 无法解析的 CUDA 编译扩展（gsplat、diff_gaussian_rasterization 的多个分支、simple_knn、pytorch3d、nvdiffrast 等），请基于你的 CUDA 工具包进行构建或安装；作者使用的是 CUDA 11.8。如果你已有兼容的 GGHead/EG3D 环境，请运行 scripts/setup_cuda_deps.sh，并将 SRC 指向该环境的 site-packages 目录。\n\n使用 uv run --no-sync 运行脚本。使用仓库中的推理流程，从随机潜变量生成虚拟形象，并用驱动视频对其进行重演。\n\n切勿在安装 CUDA 扩展之后直接运行 uv sync。它会删除未在 pyproject.toml 中声明的包，从而删除那些在项目之外编译的分支版本。添加依赖时请使用 uv sync --inexact 或 uv pip install。\n\n请将 NumPy 固定在 1.24.3。编译扩展是基于 NumPy 1.x 构建的，NumPy 2.x 会导致其失效。作者在 NVIDIA RTX 6000 Ada GPU 上使用 Python 3.10.14 和 PyTorch 2.4.1（CUDA 11.8）进行了测试。",
+  "summary": "AGORA 官方实现已在 GitHub 上开源，涵盖推理、指标计算和 GAN 训练。据报告，其在 GPU 上可达 250 FPS，在 CPU 上约为 9 FPS；该工作被描述为已被 ECCV 2026 ISA Workshop 接收。",
+  "title": "AGORA 代码发布：实时可动画的 3D 高斯头部虚拟形象"
+ },
  "n-c78d87f531": {
   "evolution_summary": "继 2026 年初发布之后，2026 年 3 月的 v2.0 更新针对高分辨率 1.5k 推理和照片级真实感对模型进行了优化。2026 年 4 月引入了 GGUF 量化，显著降低了消费级 GPU 的显存需求。",
   "research_notes": "该模型由 NeuralVFX 开发，旨在为 Z-Image 生态系统提供更出色的分割控制能力；它是高端 ComfyUI 摄影测量到渲染工作流中的主要工具之一。",
@@ -4711,8 +4776,8 @@
   "title": "Gemma 4：Google 的多模态开放模型系列"
  },
  "n-c8eb6cc594": {
-  "research_notes": "在 TokenHub 中创建 API 密钥，然后提交图生3D任务，指定模型 `hy-3d-3.6`，图像输入可以是 base64 图像或图像 URL。\n\n进行多视角生成时，通过 `image_url` 提供正面图像，并至少添加一个其他受支持的视角。\n\n轮询返回的任务 ID，直到其状态为 `completed`，然后从返回数据中下载结果 URL 或预览 URL。\n\n当流水线要求面数必须达到指定值时，使用 `face_strict_mode`；否则将 `face_count` 视为目标值，允许根据几何误差进行调整。\n\n生成带纹理的输出时选择 `Normal`，生成无纹理网格时选择 `Geometry`。在 Geometry 模式下，纹理、PBR、接缝和光照参数会被忽略。\n\n当下游渲染器需要反照率，而不是参考图像中已烘焙的光照和阴影时，请关闭 `bake_lighting`。",
-  "summary": "Hy3D 3.6 以模型 `hy-3d-3.6` 的形式在腾讯云 TokenHub 中提供，支持图像和多视角输入，可配置的面数目标最高可达 200 万，纹理设置最高支持 8K。",
+  "research_notes": "先创建 TokenHub API 密钥，然后提交图生3D任务，使用模型 `hy-3d-3.6`，输入可以是 base64 图像或图像 URL。\n\n进行多视角生成时，通过 `image_url` 提供正面图像，并至少添加一个其他受支持的视角。\n\n轮询返回的任务 ID，直到其状态为 `completed`，然后从返回数据中下载结果 URL 或预览 URL。\n\n当流程要求输出精确的面数时，使用 `face_strict_mode`；否则应将 `face_count` 视为目标值，该值可能会根据几何误差进行调整。\n\n输出带纹理时选择 `Normal`，输出无纹理网格时选择 `Geometry`；在 Geometry 模式下，纹理、PBR、接缝和光照相关参数会被忽略。\n\n如果下游渲染器需要反照率，而不是参考图像中烘焙的光照和阴影，请关闭 `bake_lighting`。",
+  "summary": "Hy3D 3.6 已在腾讯云 TokenHub 中以模型 `hy-3d-3.6` 的形式开放，支持图像和多视角输入，可配置最高 200 万的面数目标，以及最高 8K 的纹理设置。",
   "title": "腾讯推出 TokenHub 平台的 Hy3D 3.6 服务"
  },
  "n-c8fa19868e": {
@@ -4846,6 +4911,11 @@
   "summary": "2026年3月5日，Hugging Face 上的 LTX-2.3 模型文件与 ComfyUI 文生视频工作流模板被关联发布。这是一个重要的集成步骤，因为它将该模型系列与可复现的本地工作流路径连接起来，便于从业者使用。",
   "title": "LTX-2.3 模型文件与 ComfyUI 文生视频工作流已关联发布"
  },
+ "n-ce73989cf2": {
+  "research_notes": "在 QwenCloud/Model Studio 中创建工作区，并将长期有效的 API 密钥保存在应用服务器上。\n\n使用模型 ID `qwen3.8-livetranslate-flash-realtime` 打开特定地域的 WebSocket 连接，然后等待 `session.created`，再发送 `session.update`。\n\n设置目标语言和 `output_modalities`；若仅处理音频，则使用纯音频输入；只有在需要视觉上下文时，才启用音频加视频输入。\n\n通过 `input_audio_buffer.append` 流式发送音频，按顺序消费 `response.text.delta` 或 `response.audio_transcript.delta`，并在启用语音输出时解码音频分片。\n\n发送最后一段音频后，发送 `session.finish`，并保持连接，直到收到 `session.finished`。\n\n长期有效的 API 密钥应保留在服务器端，不要嵌入浏览器或移动应用中。\n\n在收到 `session.updated` 之后再发送媒体数据，并以服务端事件而非连接成功作为完成信号。\n\n请使用 3.8 专用的事件结构，不要复用 Qwen3.5 或 Omni 的请求字段，因为两者的文档字段名称不同。\n\n对于 3.8 默认的 PCM 路径，应提供 16 kHz 的输入音频，并以 24 kHz PCM 播放翻译后的音频；在麦克风演示中请使用耳机，以避免翻译语音被反馈到输入中。\n\n对固定术语，请使用精简、经过筛选的热词列表；指南建议热词数量不超过 1,000 个。",
+  "summary": "Qwen3.8-LiveTranslate 已以 `qwen3.8-livetranslate-flash-realtime` 的形式提供，支持基于 WebSocket 的音频翻译，并可选择结合图像进行辅助翻译。",
+  "title": "Qwen3.8-LiveTranslate 实时 API 发布"
+ },
  "n-ced223aa89": {
   "summary": "2026年7月29日，MLSLabsRenderer-Lite 开发线被记录下了其公开项目网站和 MLSLabs Gaussian Splatting Renderer UE 代码仓库的链接。仅就这些带日期的链接而言，这为该项目的渲染器开发确立了一个可追溯的公开参考节点，但并不能确定具体的发布版本、功能集或版本号。",
   "title": "MLSLabsRenderer-Lite 的公开项目与代码仓库参考"
@@ -4879,6 +4949,11 @@
  "n-cf8c575ede": {
   "summary": "2026-08-14，一条 SCoPE 记录关联了其项目网站、TencentARC 源代码仓库和 Hugging Face 页面。这些链接共同提供了项目信息、源代码及模型托管材料的公开入口。它们并不能确定发布日期、版本号、作者归属或模型能力。",
   "title": "SCoPE 项目资源已关联"
+ },
+ "n-cf9b2af7b4": {
+  "research_notes": "阅读模型卡和上游 README，然后选择与预训练基础模型兼容的集成路径，而不是聊天模板工作流。\n\n使用 Transformers 时，安装文档中的参考技术栈，加载分词器和因果语言模型检查点，并启用远程代码、采用 BF16 权重和自动设备映射。\n\n部署服务时，使用受支持的 vLLM 或 SGLang 配置并发送补全请求；在将其接入面向用户的界面之前，先用代表性提示词验证生成行为。\n\n对于 Apple 芯片上的实验，将单独的 MLX 转换版本下载到隔离环境中，检查其自定义代码，并在依赖它之前运行其有边界的推理示例。\n\n应将输出视为原始基础模型的补全结果：针对目标任务添加后训练和行为控制，并在投入生产使用前进行测试。\n\n可以将已发布的 WikiWebFacts 和 HardMultiQA 协议用作可复现的俄语事实性评测输入，但仍需针对目标领域进行独立评测。\n\n应将社区转换代码和源版本与上游权重分开固定版本并审查；MLX 转换版本会执行本地自定义模型代码，且未实现 MTP。",
+  "summary": "上游 README 记录了一种 512 专家的 MoE 设计，采用 top-10 路由和一个共享专家。",
+  "title": "AliceAI-Foundation-80B-A3B-Base 架构说明已公开"
  },
  "n-cfd3254184": {
   "summary": "2026-07-01，Anthropic 发布了 Claude Sonnet 5 的官方新闻公告，并引导读者访问 Claude。带日期的官方链接表明，这是 Claude Sonnet 5 的一个产品开发里程碑。本页不会仅根据这些链接推断其能力、可用性、定价或技术变化。",
@@ -5046,6 +5121,11 @@
  "n-d791bdd250": {
   "summary": "2026年6月5日，与 Qwen-Image-Flash 开发线相关联的 Hugging Face Papers 记录了编号为 2606.03746 的条目。此事件被视为重要的历史事件，因为它标明了该项目在同期的论文层面参考文献；但论文的具体内容尚未经过核实。",
   "title": "Qwen-Image-Flash 研究论文引用记录"
+ },
+ "n-d79369c250": {
+  "research_notes": "对于长时间的智能体式开发、复杂分析或多步骤工具调用工作，请选择 Opus 5.5；若需要低成本的大规模处理，可比较 Sonnet 和 Haiku。\n\n在 Claude API 中，请使用固定的模型标识符 model: claude-opus-5-5，不要添加日期后缀；对于 Bedrock、Google Cloud 和 Microsoft Foundry，请使用各自平台对应的标识符。\n\n不要传入手动 thinking budget，也不要关闭 thinking：可以将 thinking 字段留空或设为 adaptive，并通过 effort 在 low 到 max 之间调节推理深度。\n\n请使用 tool_choice auto 或 none；模型会拒绝 any 和 tool。若要保证工具 schema 的合规性，请采用 strict tool use。\n\n在 Claude API 和 Google Cloud 中使用 computer use 时，请切换到 computer_toolset_20260801；旧的 computer_20251124 在这些平台会返回 400 错误，但在 Bedrock 中仍可继续使用。\n\n对于反复出现的长上下文，请启用 prompt caching；可缓存的最小提示部分为 512 个 token，读取缓存的费用为每百万 token $0.20。\n\n迁移完成后，请按 effort 级别重新运行您自己的 evals：计算资源的分配已经改变，而 Opus 5.5 的默认 effort 为 medium。\n\n继续对话时，请将 thinking 块与回复一起保存：模型的推理与对话历史相关，必须在各轮之间正确传递。\n\n对于低成本的异步处理，请使用 Message Batches；仅在降低延迟的收益足以抵消 token 价格翻倍的场景下才启用 fast mode。\n\n请将 Claude Code 升级至至少与模型服务器要求一致的版本；使用旧版 stable 构建的用户会收到 claude_code_version_too_old 和 400 错误。\n\n处理安全相关任务时，应做好拒绝处理的准备，并准备备用的人工审查方案：有用户报告称，模型发现了一个可能的漏洞，但后续调查被 cyber 防护机制中止。",
+  "summary": "标准 API 的价格为每百万输入 token $4、每百万输出 token $20；读取 prompt cache 的费用为 $0.20。",
+  "title": "Claude Opus 5.5 定价为每百万 token $4/$20"
  },
  "n-d7b1c6bb36": {
   "evolution_summary": "作为 VoxCPM 1.5 的重大继任版本发布，转向连续表示流水线，可生成录音棚级 48kHz 音频。它引入了“Voice Design”，可通过文本描述创建声音，并显著提升了相较商业竞品的说话人相似度得分。",
@@ -5256,9 +5336,9 @@
   "title": "Manga2Animate 智能体式漫画转动画流水线开源发布"
  },
  "n-e0564df707": {
-  "research_notes": "直接使用 vLLM 等受支持的推理引擎，从 thinkingmachines/Inkling-2-Mini 仓库加载模型权重，用于 API 服务或本地编排。\n\n对于显存有限的消费级工作站，可下载 AtomicChat/Inkling-2-Mini-Uncensored-GGUF 的量化 GGUF 文件，并在 llama.cpp 或兼容的桌面界面中运行。\n\n量化执行至少需要分配 20 GB 统一内存，并选用支持循环式 Transformer 层的运行时，以避免深度推理循环过程中出现执行失败。\n\n根据可用的主机内存，在 8.67 GB 至 16.53 GB 之间选择中间量化档位，以平衡解码吞吐量与评测精度保持率。",
-  "summary": "Thinking Machines Lab 发布了 Inkling 2 Mini，这是一个开源多模态 Transformer 模型，总参数量为 26.4B。该架构对每个 token 将 12 个中间层循环执行三次，并通过蒸馏和强化学习，将每层专家数从 384 个裁剪至 128 个。",
-  "title": "Thinking Machines Lab 发布开源循环式多模态模型 Inkling 2 Mini"
+  "research_notes": "使用vLLM等受支持的推理引擎，直接从thinkingmachines/Inkling-2-Mini仓库加载模型权重，用于API服务或本地编排。\n\n对于显存受限的消费级工作站，请下载AtomicChat/Inkling-2-Mini-Uncensored-GGUF的量化GGUF文件，并在llama.cpp或兼容的桌面界面中运行。\n\n量化执行至少需要为统一内存分配20 GB，并使用支持循环递归Transformer层的运行时进行部署，以防止深度推理循环期间出现执行失败。\n\n根据可用的主机内存，选择中间量化档位（介于8.67 GB和16.53 GB之间），以在解码吞吐量与评估精度保持之间取得平衡。",
+  "summary": "Thinking Machines Lab发布了Inkling 2 Mini，这是一个开源多模态Transformer模型，总参数量为26.4B。该架构每个token将12个中间层循环三次，并结合了专家剪枝（每层从384个专家减至128个）、蒸馏以及强化学习。",
+  "title": "Thinking Machines Lab发布开源循环多模态模型Inkling 2 Mini"
  },
  "n-e17cbf7ded": {
   "evolution_summary": "2026 年年中通过 Sherry 框架引入 1.25 比特量化，将 1.8B 模型压缩至 440MB，便于部署到低端移动硬件。目前它是离线端侧翻译领域的行业基准。",
@@ -5599,8 +5679,8 @@
   "title": "Pi 1.0 智能体框架发布，附带 Pi Durable"
  },
  "n-ed755e470b": {
-  "research_notes": "打开公开项目页面，播放视听样例，并在判断其短片段表现是否适合任务之前，先检查所展示的提示词。\n\n阅读论文，将所提出的输入模式——文本、首/尾帧，或微调后的参考素材——与预期工作流程相匹配。\n\n在安排本地或生产环境推理之前，请先查看项目页面是否提供已发布模型的链接；该页面目前将模型标注为即将发布。\n\n请将速度数据视为基于 GB200、特定分辨率和特定部署方式的测量结果，并区分 14.7 秒的 8 步基线配置与 9.0 秒的 Sol-Engine/MXFP8/tiny-decoder 配置。\n\n在未来准备提示词时，请将画面、声音和音乐分开描述，因为所报告的文本编码器正是为读取这些较长的提示词组成部分而设计的。\n\n评估预览版质量时，应在提示词和硬件相匹配的条件下，与预期的替代方案进行比较，而不应将报告的基准测试数值视为普适的质量排名。",
-  "summary": "SANA-Video 2.5 介绍了一款 16B 参数模型，可生成 5–15 秒、带同步立体声音频的视频。公开样例和论文均已提供，但模型链接仍标注为即将发布。",
+  "research_notes": "打开公开项目页面，播放视听样例，并在判断其短片段表现是否适合任务之前，先查看所展示的提示词。\n\n阅读论文，将所提出的输入模式——文本、首/尾帧，或微调后的参考素材——与预期工作流程相匹配。\n\n在安排本地或生产环境推理之前，请查看项目页面上是否有已发布的模型链接；该页面目前将模型标注为即将发布。\n\n请将速度数据视为基于 GB200、特定分辨率与部署方式的测量结果，并区分 14.7 秒的 8 步基线配置与 9.0 秒的 Sol-Engine/MXFP8/tiny-decoder 配置。\n\n在未来准备提示词时，请分别描述画面、声音和音乐，因为所报告的文本编码器正是为读取这些较长的提示词组成部分而设计的。\n\n评估预览版质量时，应在提示词和硬件条件一致的前提下，与预期的替代方案进行对比，而不是将报告的基准测试数值视为通用的质量排名。",
+  "summary": "SANA-Video 2.5 介绍了一个 16B 模型，可生成 5–15 秒、带同步立体声音频的视频。公开样例和论文已经可以获取，但模型链接仍标注为即将发布。",
   "title": "SANA-Video 2.5 新增同步音频研究预览版"
  },
  "n-ed7778c240": {
@@ -5618,6 +5698,11 @@
   "research_notes": "由腾讯与同济大学合作完成；其特色是采用独特的风格评分计算系统，用于评估艺术风格的一致性。",
   "summary": "一套来自腾讯、达到业界领先水平的风格迁移系统，采用基于 SigLIP 的编码器和 FLUX.1-dev 架构。它能够将高保真的艺术风格迁移到文生图提示词中，同时有效消除参考图像中的内容泄漏。",
   "title": "MegaStyle 风格迁移框架与 ComfyUI 节点"
+ },
+ "n-ede230a827": {
+  "research_notes": "打开 ByteDance Seed 模型目录，选择 Seed Audio 1.5 Dreamina 路径。\n\n在创建生成任务之前，登录 Dreamina 并打开其 AI Audio 界面。\n\n如需以视频为主导的配乐，先提供画面，再编写对白和声音提示，然后对照剪辑版本，一并检查生成的对白、音效、环境声和音乐。\n\n如需后期制作，请求分离的音轨，并将返回的人声、音效、环境声或音乐组件导入混音，而不是为了单项调整重新生成整段配乐。\n\n将 Seed Audio 1.5 用于完整的视频声景、有声书、音轨分离和本地化；如果需求是严格可控的配音表演或大批量纯人声工作，则改用 Seed TTS 3.0。\n\n对于以视频为参考的工作，请编写完整的对白脚本：有一位从业者反映，仅提供音效的请求在补充对白之前被拒绝。\n\n当后续可能需要调整混音时，请保持各音频元素可分离，以便调整音乐或音效而无需重新运行整个生成过程。",
+  "summary": "ByteDance 将 Seed Audio 1.5 定位为生成同步的对白、音效、环境声和音乐的工具，支持跨音频元素的时间戳控制以及按指令引导的分离功能。",
+  "title": "Seed Audio 1.5 拓展 Seed Audio 制作工作流"
  },
  "n-ee301ec91c": {
   "summary": "2026年4月9日，Seedance 2.0 评测讨论串中的一条消息链接了 Arena 的文生视频排行榜及视频页面。这确立了一个带日期的外部视频模型评测参考，但现有记录并不能证明 Seedance 2.0 的排名、分数、评测方法或产品变更。",
@@ -5913,6 +5998,11 @@
   "research_notes": "需要 NVIDIA GPU（6GB 及以上显存）和 Windows 系统；专为逆向分析爆款视频的钩子与结构模式而设计。",
   "summary": "一款本地 Web 应用，用于借助 TRIBE v2 行为推断模型分析 Meta 视频广告。它将原始的脑部响应预测转换为可视化的审阅格式，以帮助优化视频结构和创意钩子。",
   "title": "TRIBE Review MVP"
+ },
+ "n-fa2eaed715": {
+  "research_notes": "长时间的智能体开发、复杂分析或多步骤工具调用任务，请选择 Opus 5.5；若需要低成本的大规模处理，可比较 Sonnet 和 Haiku。\n\n在 Claude API 中，请使用固定的模型标识符 model: claude-opus-5-5，不要添加日期后缀；在 Bedrock、Google Cloud 和 Microsoft Foundry 中，请使用对应平台的标识符。\n\n不要传入 manual thinking budget，也不要关闭 thinking：可以将 thinking 字段留空，或设置为 adaptive，并通过 effort 在 low 到 max 之间调节推理深度。\n\n请使用 tool_choice auto 或 none；模型会拒绝 any 和 tool。若需要保证工具 schema，请使用 strict tool use。\n\n在 Claude API 和 Google Cloud 中使用 computer use 时，请迁移到 computer_toolset_20260801；旧的 computer_20251124 在这些平台上会返回 400 错误，但在 Bedrock 中仍可继续使用。\n\n对于重复出现的长上下文，请启用 prompt caching：可缓存的最小提示词长度为 512 个 token，读取缓存的价格为每百万 token $0.20。\n\n迁移完成后，请按 effort 级别重新运行自己的 evals：计算分配已经发生变化，而 Opus 5.5 的默认 effort 为 medium。\n\n继续对话时，请将 thinking 块与回复一起保存：模型的 reasoning 与对话历史相关，必须在各轮之间正确传递。\n\n对于低成本的异步处理，请使用 Message Batches；只有在降低延迟的收益足以抵消两倍 token 价格时，才启用 fast mode。\n\n请将 Claude Code 更新到模型服务端要求的最低版本；使用旧稳定版构建的用户会收到 claude_code_version_too_old 和 400 错误。\n\n处理安全相关任务时，请预先设计拒答处理方案，并准备备用的人工审查：有用户报告称，模型发现了一个可能的漏洞，但后续调查被 cyber 防护中断。",
+  "summary": "此次发布加强了 cybersecurity、biology 和 anti-distillation 方面的防护措施；这些限制可能会干扰部分专业任务的执行。",
+  "title": "Claude Opus 5.5 引入新的防护机制"
  },
  "n-fa9c04297f": {
   "evolution_summary": "已发展为功能全面的“AI 角色扮演控制台”，集成了 RAG、实时 2D 表情，并原生支持 DeepSeek v4、Claude 4.7 等多模态推理模型。近期更新重点包括面向复杂工具调用的交错思考（interleaved thinking），以及针对 SSRF 攻击的安全加固。",

@@ -1,0 +1,11 @@
+{
+ "id": "n-592ac0a888",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "需要进行长时间的智能体式开发、复杂分析或多步骤工具调用时，选择 Opus 5.5；若要低成本的大批量处理，可比较 Sonnet 和 Haiku。\n\n在 Claude API 中，使用固定的模型标识符 model: claude-opus-5-5，不带日期后缀；若使用 Bedrock、Google Cloud 或 Microsoft Foundry，请使用对应平台的标识符。\n\n不要传入手动的 thinking budget，也不要关闭 thinking：将 thinking 字段留空或设为 adaptive，并通过 effort 在 low 到 max 之间调节推理深度。\n\n使用 tool_choice 的 auto 或 none；模型会拒绝 any 和 tool 设置。若需要保证工具的 schema，请采用 strict tool use。\n\n在 Claude API 和 Google Cloud 中使用 computer use 时，请切换到 computer_toolset_20260801；旧的 computer_20251124 在这些平台上会返回 400 错误，但在 Bedrock 中仍可正常工作。\n\n对于重复出现的长上下文，请启用 prompt caching；可缓存的最小提示长度为 512 个 token，读取缓存的费用为每百万 token $0.20。\n\n完成迁移后，请按 effort 级别重新运行您自己的 evals：计算资源的分配已经改变，而 Opus 5.5 的默认 effort 为 medium。\n\n继续对话时，请将 thinking 块与回复一起保存：模型的推理与对话历史相关联，必须在各轮之间被正确传递。\n\n对于低成本的异步处理，请使用 Message Batches；只有在降低延迟的收益足以抵消 token 价格翻倍时，才启用 fast mode。\n\n请将 Claude Code 更新至至少为模型服务器所要求的版本；使用旧稳定版构建的用户曾收到 claude_code_version_too_old 和 400 错误。\n\n处理安全相关任务时，应做好拒绝处理的准备，并安排备用的人工审查：有用户报告模型发现了一个可能的漏洞，但后续调查被网络安全防护机制中止。",
+ "source_sha256": "2e821509c3f8846a34e9f070dc6132973194d9576b36f47cd96d09d5f0eeda94",
+ "summary": "公开文档确认了该模型的编程和视觉（vision）能力，但未将该模型与所描述的逐帧动画及其具体场景联系起来。",
+ "title": "32秒动画与Opus 5.5的关联未获证实",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

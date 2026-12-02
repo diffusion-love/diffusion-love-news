@@ -1,0 +1,11 @@
+{
+ "id": "n-18b1b403e9",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "从 GitHub 仓库获取代码，并将 GAE-D64-1B 的文件（编解码器、flow 检查点）放入 ckpts/ 中。然后运行 scripts/run_demo.sh，或执行：python scripts/generate.py --image examples/scenes/forest_lake_trail.jpg --prompt-file examples/scenes/forest_lake_trail.txt --flow-ckpt ckpts/flow_gae64.pt --codec-ckpt ckpts/gae_64.pt --output results/forest\n\n推理使用 gae/，命令行工具位于 scripts/demo/、scripts/train/、scripts/eval/ 和 scripts/data/ 中。训练配方位于 configs/ 中。\n\n图生视频请使用文档中的推荐设置：50 步 Euler 采样，无分类器引导（classifier-free guidance）强度为 2，并使用一个参考视角。\n\n请从 depth-anything/DA3-GIANT-1.1 单独获取冻结的 DA3-GIANT 编码器和 DPT 头，因为模型仓库不包含这些文件。",
+ "source_sha256": "26cf8732e3a785f2e5e7857ae5d4d2ae53f92208d53f982ad54a8347d3b3a4b8",
+ "summary": "GAE 将 3,072 维的几何特征压缩为紧凑的 128 维潜变量。单个生成的潜变量可解码为 RGB、深度、相机位姿和 3D 点云，并支持文本、参考帧及度量相机射线控制。代码和约 1B 参数的 GAE-64 检查点均已公开。",
+ "title": "Tencent ARC 与 HKUST 发布 GAE 几何自编码器",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-ce73989cf2",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Cree un espacio de trabajo en QwenCloud/Model Studio y mantenga su clave de API de larga duración en el servidor de la aplicación.\n\nAbra una conexión WebSocket regional con el ID de modelo `qwen3.8-livetranslate-flash-realtime` y espere a recibir `session.created` antes de enviar `session.update`.\n\nDefina el idioma de destino y `output_modalities`; para solo audio, use entrada de audio, y active audio más vídeo únicamente cuando se necesite contexto visual.\n\nTransmita audio con `input_audio_buffer.append`, consuma `response.text.delta` o `response.audio_transcript.delta` en orden y decodifique los fragmentos de audio cuando la salida de voz esté habilitada.\n\nTras el último audio, envíe `session.finish` y mantenga la conexión abierta hasta que llegue `session.finished`.\n\nMantenga las claves de API de larga duración en el servidor; no las incluya en aplicaciones de navegador ni móviles.\n\nEspere a `session.updated` antes de enviar contenido multimedia, y considere como señal de finalización los eventos del servidor, no una conexión exitosa.\n\nUse el esquema de eventos específico de 3.8 en lugar de reutilizar los campos de solicitud de Qwen3.5 u Omni; los nombres de campo documentados son distintos.\n\nPara la ruta PCM predeterminada de 3.8, proporcione entrada a 16 kHz y reproduzca el audio traducido como PCM a 24 kHz; en las demostraciones con micrófono, use auriculares para evitar que la voz traducida vuelva a entrar como entrada.\n\nUse una lista pequeña y seleccionada de hotwords para la terminología fija; la guía recomienda no más de 1.000 hotwords.",
+ "source_sha256": "b937de67c7362645f532c042f47faf9321b8b0f2c508454a4421e6d2e869b35c",
+ "summary": "Qwen3.8-LiveTranslate está disponible como `qwen3.8-livetranslate-flash-realtime` para la traducción en tiempo real basada en WebSocket de audio, con asistencia opcional de imágenes.",
+ "title": "Publicación de la API en tiempo real de Qwen3.8-LiveTranslate",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

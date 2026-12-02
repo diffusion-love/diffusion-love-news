@@ -1,0 +1,11 @@
+{
+ "id": "n-cf9b2af7b4",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Lea la tarjeta del modelo y el README de origen, y seleccione una ruta de integración compatible con un modelo base preentrenado en lugar de un flujo de trabajo con plantilla de chat.\n\nPara Transformers, instale la pila de referencia documentada, cargue el tokenizador y el checkpoint de modelo de lenguaje causal con código remoto habilitado, pesos en BF16 y un mapa de dispositivos automático.\n\nPara el despliegue, utilice una configuración compatible de vLLM o SGLang y envíe solicitudes de completado; valide el comportamiento de generación con prompts representativos antes de añadir una interfaz orientada al usuario.\n\nPara experimentos en equipos con chip de Apple, descargue la conversión MLX por separado en un entorno aislado, inspeccione su código personalizado y ejecute su ejemplo de inferencia acotado antes de depender de ella.\n\nTrate la salida como completados brutos de un modelo base: añada controles de post-entrenamiento y de comportamiento para la tarea objetivo, y pruébelos antes de su uso en producción.\n\nUtilice los protocolos publicados WikiWebFacts y HardMultiQA como entradas reproducibles de evaluación factual en ruso, pero añada una evaluación independiente para el dominio previsto.\n\nFije la versión y revise por separado el código de conversión de la comunidad y la revisión del código fuente, independientemente de los pesos de origen; la conversión MLX ejecuta código de modelo personalizado local y no implementa MTP.",
+ "source_sha256": "d2b5c41ca3e3a653a7c2753b3504f151eeeedfc7630e88df079facd12ded6612",
+ "summary": "El README de origen documenta un diseño MoE de 512 expertos con enrutamiento a los 10 expertos principales y un experto compartido.",
+ "title": "Arquitectura de AliceAI-Foundation-80B-A3B-Base documentada",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-18b1b403e9",
+ "lang": "ko",
+ "model": "claude-haiku-5-5",
+ "research_notes": "GitHub 저장소에서 코드를 받은 뒤 GAE-D64-1B 파일(코덱, 플로우 체크포인트)을 ckpts/에 넣으십시오. 그런 다음 scripts/run_demo.sh를 실행하거나, 다음 명령을 실행하십시오: python scripts/generate.py --image examples/scenes/forest_lake_trail.jpg --prompt-file examples/scenes/forest_lake_trail.txt --flow-ckpt ckpts/flow_gae64.pt --codec-ckpt ckpts/gae_64.pt --output results/forest\n\n추론에는 gae/를 사용하고, 명령줄 도구는 scripts/demo/, scripts/train/, scripts/eval/, scripts/data/를 사용하십시오. 레시피는 configs/에 있습니다.\n\n이미지-투-비디오의 경우 문서에 명시된 설정, 즉 Euler 스텝 50회, classifier-free guidance 2, 참조 뷰 1개를 사용하십시오.\n\n모델 저장소에는 고정된(frozen) DA3-GIANT 인코더와 DPT 헤드가 포함되어 있지 않으므로, depth-anything/DA3-GIANT-1.1에서 별도로 받아 오십시오.",
+ "source_sha256": "26cf8732e3a785f2e5e7857ae5d4d2ae53f92208d53f982ad54a8347d3b3a4b8",
+ "summary": "GAE는 3,072차원의 기하 특징을 128차원의 컴팩트한 잠재 표현(latent)으로 압축합니다. 생성된 하나의 잠재 표현은 RGB, 깊이, 카메라 포즈, 3D 포인트 클라우드로 디코딩되며, 텍스트, 참조 프레임, 메트릭 카메라 광선(camera-ray) 제어를 지원합니다. 코드와 약 1B 파라미터 규모의 GAE-64 체크포인트가 공개되었습니다.",
+ "title": "Tencent ARC와 HKUST, GAE 기하 오토인코더 공개",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

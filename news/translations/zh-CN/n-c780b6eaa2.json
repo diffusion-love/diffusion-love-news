@@ -1,0 +1,11 @@
+{
+ "id": "n-c780b6eaa2",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "克隆仓库（git clone git@github.com:ramazan793/AGORA.git），然后使用 uv venv 创建 Python 3.10 环境，并通过 uv sync --inexact 安装纯 Python 依赖。\n\n对于 uv 无法解析的 CUDA 编译扩展（gsplat、diff_gaussian_rasterization 的多个分支、simple_knn、pytorch3d、nvdiffrast 等），请基于你的 CUDA 工具包进行构建或安装；作者使用的是 CUDA 11.8。如果你已有兼容的 GGHead/EG3D 环境，请运行 scripts/setup_cuda_deps.sh，并将 SRC 指向该环境的 site-packages 目录。\n\n使用 uv run --no-sync 运行脚本。使用仓库中的推理流程，从随机潜变量生成虚拟形象，并用驱动视频对其进行重演。\n\n切勿在安装 CUDA 扩展之后直接运行 uv sync。它会删除未在 pyproject.toml 中声明的包，从而删除那些在项目之外编译的分支版本。添加依赖时请使用 uv sync --inexact 或 uv pip install。\n\n请将 NumPy 固定在 1.24.3。编译扩展是基于 NumPy 1.x 构建的，NumPy 2.x 会导致其失效。作者在 NVIDIA RTX 6000 Ada GPU 上使用 Python 3.10.14 和 PyTorch 2.4.1（CUDA 11.8）进行了测试。",
+ "source_sha256": "8efb4c6c6b8b863ddc5802847871de5868b8a97dad50ae533cea1455b87b33cf",
+ "summary": "AGORA 官方实现已在 GitHub 上开源，涵盖推理、指标计算和 GAN 训练。据报告，其在 GPU 上可达 250 FPS，在 CPU 上约为 9 FPS；该工作被描述为已被 ECCV 2026 ISA Workshop 接收。",
+ "title": "AGORA 代码发布：实时可动画的 3D 高斯头部虚拟形象",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

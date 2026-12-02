@@ -1,0 +1,11 @@
+{
+ "id": "n-c780b6eaa2",
+ "lang": "ru",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Клонируйте репозиторий (git clone git@github.com:ramazan793/AGORA.git), затем создайте окружение Python 3.10 командой uv venv и установите чисто Python-зависимости командой uv sync --inexact.\n\nСоберите или установите CUDA-расширения, которые uv не разрешает (gsplat, форки diff_gaussian_rasterization, simple_knn, pytorch3d, nvdiffrast и другие), под ваш CUDA toolkit; авторы использовали CUDA 11.8. Если у вас уже есть совместимое окружение GGHead/EG3D, запустите scripts/setup_cuda_deps.sh, указав в SRC путь к его site-packages.\n\nЗапускайте скрипты командой uv run --no-sync. Используйте путь инференса из репозитория, чтобы сгенерировать аватар из случайного латентного вектора и переанимировать его по управляющему видео.\n\nНикогда не запускайте голый uv sync после установки CUDA-расширений. Он удаляет пакеты, не объявленные в pyproject.toml, и стёр бы собранные вне менеджера пакетов форки. При добавлении зависимости используйте uv sync --inexact или uv pip install.\n\nОставьте NumPy на закреплённой версии 1.24.3. Скомпилированные расширения собраны против NumPy 1.x, а NumPy 2.x их ломает. Авторы тестировали с Python 3.10.14 и PyTorch 2.4.1 (CUDA 11.8) на GPU NVIDIA RTX 6000 Ada.",
+ "source_sha256": "8efb4c6c6b8b863ddc5802847871de5868b8a97dad50ae533cea1455b87b33cf",
+ "summary": "Официальная реализация AGORA опубликована на GitHub и включает инференс, расчёт метрик и обучение GAN. Заявлено 250 FPS на GPU и около 9 FPS на CPU; работа описана как принятая на ECCV 2026 ISA Workshop.",
+ "title": "Опубликован код AGORA: анимируемые 3D-аватары головы на основе 3D Gaussian в реальном времени",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

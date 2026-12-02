@@ -1,0 +1,11 @@
+{
+ "id": "n-18b1b403e9",
+ "lang": "ru",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Получите код из репозитория GitHub и поместите файлы GAE-D64-1B (кодек, чекпойнт flow) в ckpts/. Затем запустите scripts/run_demo.sh или выполните: python scripts/generate.py --image examples/scenes/forest_lake_trail.jpg --prompt-file examples/scenes/forest_lake_trail.txt --flow-ckpt ckpts/flow_gae64.pt --codec-ckpt ckpts/gae_64.pt --output results/forest\n\nДля инференса используйте gae/, а для инструментов командной строки — scripts/demo/, scripts/train/, scripts/eval/ и scripts/data/. Рецепты находятся в configs/.\n\nДля image-to-video используйте документированные настройки: 50 шагов Эйлера и classifier-free guidance 2 с одним опорным видом.\n\nЗамороженные энкодер DA3-GIANT и DPT-голову загрузите отдельно из depth-anything/DA3-GIANT-1.1, так как репозиторий модели их не включает.",
+ "source_sha256": "26cf8732e3a785f2e5e7857ae5d4d2ae53f92208d53f982ad54a8347d3b3a4b8",
+ "summary": "GAE сжимает 3,072-мерные признаки геометрии в компактное 128-мерное латентное пространство. Один сгенерированный латент декодируется в RGB, глубину, позы камеры и 3D-облака точек, с управлением текстом, опорным кадром и метрическими лучами камеры. Код и ~1B-параметровый чекпойнт GAE-64 опубликованы в открытом доступе.",
+ "title": "Tencent ARC и HKUST представили геометрический автоэнкодер GAE",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}
