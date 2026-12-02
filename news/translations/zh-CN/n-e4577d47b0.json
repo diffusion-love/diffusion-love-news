@@ -1,0 +1,11 @@
+{
+ "id": "n-e4577d47b0",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "选择一个骨干模型并为其创建独立的虚拟环境;在仓库根目录安装相应的依赖项及该软件包。\n\n下载与之匹配的已发布 ExLoRA 检查点。对于 FLUX.2-Klein,首次使用前需接受受限基础模型的许可协议,并在 Hugging Face 上完成身份验证。\n\n运行 scripts/infer.py,输入源图像 A、编辑后的源图像 A-prime、目标图像 B,以及按顺序排列的编辑文本描述;检查生成的抑制子集网格。\n\n每个骨干模型都应保留独立环境,因为它们的 diffusers 和 transformers 依赖要求不同。\n\n对于 FLUX.2-Klein,应尽量使用 3:4 的竖版输入:已发布的工作流会将输入缩放至 384x512,且不保留纵横比。\n\n检查输出中是否存在被排除编辑的泄漏以及保留编辑效果较弱的情况;权重说明卡将这两项列为已知局限,并将本次发布限定于非商业研究用途。",
+ "source_sha256": "b4adb387c2f20447efa5aa258fdbf2f7533ab0c3bc35a816c856559d8e64e65e",
+ "summary": "Selective Image Analogy 公开了代码和演示,用于将一对前后图像中选定的编辑迁移到目标图像上。",
+ "title": "Selective Image Analogy 发布选择性编辑的代码与演示",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

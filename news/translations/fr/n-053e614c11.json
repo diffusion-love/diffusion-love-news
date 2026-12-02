@@ -1,0 +1,11 @@
+{
+ "id": "n-053e614c11",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Choisissez un checkpoint adapté à la cible de déploiement : 1.8B ou 7B pour les déploiements plus modestes, ou 30B-A3B lorsque le checkpoint MoE convient ; n'utilisez la variante FP8 ou GGUF fournie qu'avec un runtime compatible.\n\nConstruisez un prompt dédié à la traduction uniquement, avec les noms complets des langues source et cible, puis passez-le par le chat template du tokenizer ; le projet indique qu'il n'existe aucun system prompt par défaut.\n\nExécutez le modèle localement avec Transformers, servez le checkpoint 30B-A3B via vLLM ou SGLang, ou chargez un checkpoint GGUF avec llama.cpp.\n\nPour les intégrations TokenHub auparavant adressées à la série Hy-MT2, conservez le paramètre de modèle existant pendant la migration documentée du backend, ou sélectionnez le paramètre hy-mt3 pris en charge.\n\nFormulez les instructions de traduction de manière explicite : demandez uniquement la traduction, nommez les langues en toutes lettres, et utilisez les modèles fournis pour la terminologie, le style, les délimiteurs, les données structurées ou le contexte de fond lorsque ces contraintes comptent.\n\nRespectez la limite de contexte publiée de 8,192 jetons ainsi que les paramètres de génération recommandés, qui diffèrent entre les modèles 1.8B/7B et 30B-A3B.\n\nConsidérez les gains de benchmark annoncés comme des résultats du fournisseur : évaluez le modèle sur les paires de langues, les formats et les coûts d'erreur du déploiement visé avant de remplacer un traducteur existant.",
+ "source_sha256": "b3ae2536a24815b6b8f7a54eccb8189d1698208eec60c2940000aa32dae7be99",
+ "summary": "Hy-MT3 propose des checkpoints de traduction multilingue de 1.8B, 7B et 30B-A3B. Le modèle 30B-A3B est un modèle à mélange d'experts (MoE) avec 3B de paramètres activés ; les gains de qualité annoncés proviennent de l'évaluation menée par Tencent elle-même.",
+ "title": "Les modèles de traduction Hy-MT3 sont publiés en trois tailles",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

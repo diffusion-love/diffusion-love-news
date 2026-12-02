@@ -1,0 +1,11 @@
+{
+ "id": "n-0dab2d64d9",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Elija el modo Client cuando la aplicación deba ejecutar sus propios agentes o su flujo de trabajo de negocio; elija el modo Responses cuando QwenCloud deba invocar el modelo de backend configurado. Defina las herramientas de negocio mediante function calling.\n\nAbra una sesión WebSocket contra el endpoint `/api-ws/v1/live` de Singapur o Pekín, con `model=qwen-audio-3.1-live` y una API key de DashScope como Bearer.\n\nEnvíe `session.update`, espere `session.updated` y, a continuación, transmita PCM mono de 16 bits a 16 kHz codificado en Base64 mediante `session.input_audio.append`; decodifique los fragmentos de audio PCM mono de 16 bits a 24 kHz que se devuelven.\n\nUse el modelo para conversaciones en tiempo real que requieran delegación de tareas, en lugar de tratarlo como la opción predeterminada para una conversación de voz ordinaria y de bajo coste.\n\nMigre las integraciones de `/api-ws/v1/realtime` a `/api-ws/v1/live`; la ruta anterior sigue disponible, pero ya no recibe mantenimiento.\n\nCierre explícitamente las sesiones inactivas o evite que se produzcan, ya que el silencio y el tiempo de inactividad se facturan como duración de la sesión, con un mínimo de tres segundos por conexión.\n\nReserve Qwen-Audio-3.1-Live para conversaciones de voz con delegación de tareas; la guía de selección de modelos de QwenCloud lo distingue de sus modelos Realtime para conversaciones ordinarias de asistentes de voz y de atención al cliente.",
+ "source_sha256": "1eb3cfa385e91f060391ca5d59c142dda4f4b98e92f7a34b83ae2db4e7874875",
+ "summary": "QwenCloud documenta Qwen-Audio-3.1-Live como un servicio de voz full-duplex que puede seguir la conversación mientras una aplicación o un modelo de backend gestiona el trabajo. Las instrucciones de frontend y la configuración de funciones están limitadas a 65.536 tokens.",
+ "title": "Qwen-Audio-3.1-Live añade sesiones de voz alojadas con conciencia de tareas",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

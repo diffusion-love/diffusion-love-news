@@ -1,0 +1,11 @@
+{
+ "id": "n-eba3bfa85a",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "安装兼容 CUDA 的 PyTorch 版本，然后从官方仓库安装项目的流水线包。\n\n从模型仓库加载 KandinskyImageSRPipeline，将其移至 CUDA，提供输入图像，并选择 upscale_factor 为 2 或 4。\n\n对于 ComfyUI，请安装社区维护的 KSR-Unofficial 节点包，将 transformer 和 FLUX.1 VAE 放入其文档中指定的模型文件夹，然后连接 Load Image、模型加载器、VAE、放大节点和 Save Image。\n\n请使用经过校准的创造力预设，而不是任意设置 one_step_t 值；文档中的默认级别为 4。\n\n规划大型任务时，应以 1024 像素的输出分块和重叠融合为基础；仅在可用显存允许时才增大分块批量大小。\n\n处理人脸时，有实践者建议先在 0–4 范围内测试创造力参数，再尝试更高的设置，因为较高的值可能会引入源图像中不存在的细节。",
+ "source_sha256": "bd042a711524c62d9f535bc993dcb40b4af53eb31deb00b39dc4b21c15eee260",
+ "summary": "Kandinsky ImageSR 2.0 为 x2 和 x4 本地图像放大提供经过校准的 0–8 级创造力设置，并附带文档化的默认值和分块输出融合功能。",
+ "title": "Kandinsky ImageSR 2.0 为分块图像放大新增经过校准的创造力控制功能",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-2bf40e40cc",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Installez une version de PyTorch compatible CUDA, puis installez le paquet du pipeline du projet depuis le dépôt officiel.\n\nChargez KandinskyImageSRPipeline depuis le dépôt du modèle, placez-le sur CUDA, fournissez une image d'entrée et sélectionnez upscale_factor 2 ou 4.\n\nPour ComfyUI, installez le paquet de nœuds communautaire KSR-Unofficial, placez le transformeur et le VAE de FLUX.1 dans les dossiers de modèles documentés, puis connectez Load Image, le chargeur de modèle, le VAE, le nœud d'upscale et Save Image.\n\nUtilisez un préréglage de créativité calibré plutôt qu'une valeur one_step_t arbitraire ; le niveau 4 est la valeur par défaut documentée.\n\nPlanifiez les grands traitements autour de tuiles de sortie de 1024 pixels avec fusion par recouvrement ; n'augmentez la taille de lot des tuiles que si la VRAM disponible le permet.\n\nPour les visages, un praticien recommande de tester la créativité dans la plage 0–4 avant des réglages plus élevés, car des valeurs plus hautes peuvent introduire des détails absents de la source.",
+ "source_sha256": "5f9d32521cefd25cc874db489f3a0334c7a7fdd2d6fe2f4e4d5910a1b3aa3120",
+ "summary": "Kandinsky ImageSR 2.0 est disponible sous forme de modèle Diffusers en une étape de 5B avec un seul checkpoint de transformeur pour l'upscale x2 et x4 d'images en local, avec traitement de sortie par tuiles de 1024 pixels.",
+ "title": "Kandinsky ImageSR 2.0 publié pour l'upscale d'images x2/x4 en local",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

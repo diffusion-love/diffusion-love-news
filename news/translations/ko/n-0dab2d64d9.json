@@ -1,0 +1,11 @@
+{
+ "id": "n-0dab2d64d9",
+ "lang": "ko",
+ "model": "claude-haiku-5-5",
+ "research_notes": "애플리케이션이 자체 에이전트나 비즈니스 워크플로를 직접 실행해야 할 때는 Client 모드를, QwenCloud가 설정된 백엔드 모델을 호출하도록 하려면 Responses 모드를 선택하십시오. 비즈니스 도구는 function calling으로 정의합니다.\n\nBearer DashScope API 키와 `model=qwen-audio-3.1-live` 파라미터를 사용해 싱가포르 또는 베이징의 `/api-ws/v1/live` 엔드포인트에 WebSocket 세션을 여십시오.\n\n`session.update`를 전송하고 `session.updated`를 기다린 다음, `session.input_audio.append`를 통해 Base64로 인코딩된 16 kHz, 16비트 모노 PCM을 스트리밍합니다. 반환되는 24 kHz, 16비트 모노 PCM 오디오 델타는 디코딩하십시오.\n\n이 모델은 작업 위임이 필요한 실시간 대화에 사용하고, 일반적인 저비용 음성 대화의 기본 선택으로 취급하지 마십시오.\n\n연동 코드는 `/api-ws/v1/realtime`에서 `/api-ws/v1/live`로 마이그레이션하십시오. 기존 경로는 계속 사용할 수 있지만 더 이상 유지보수되지 않습니다.\n\n무음과 유휴 시간도 과금되는 세션 시간에 포함되며 연결당 최소 3초가 청구되므로, 유휴 세션은 명시적으로 종료하거나 만들지 않도록 하십시오.\n\nQwen-Audio-3.1-Live는 작업 위임이 포함된 음성 대화에만 사용하십시오. QwenCloud의 모델 선택 가이드는 일반적인 음성 어시스턴트 및 고객 서비스 대화용 Realtime 모델과 이 모델을 구분하고 있습니다.",
+ "source_sha256": "1eb3cfa385e91f060391ca5d59c142dda4f4b98e92f7a34b83ae2db4e7874875",
+ "summary": "QwenCloud는 Qwen-Audio-3.1-Live를 애플리케이션이나 백엔드 모델이 작업을 처리하는 동안에도 대화를 계속할 수 있는 풀듀플렉스 음성 서비스로 문서화하고 있습니다. 프론트엔드 지시문과 함수 설정은 65,536토큰으로 제한됩니다.",
+ "title": "Qwen-Audio-3.1-Live, 호스팅형 작업 인식 음성 세션 추가",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

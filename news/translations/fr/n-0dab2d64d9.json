@@ -1,0 +1,11 @@
+{
+ "id": "n-0dab2d64d9",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Choisissez le mode Client lorsque l'application doit exécuter ses propres agents ou son propre flux métier ; choisissez le mode Responses lorsque QwenCloud doit invoquer le modèle backend configuré. Définissez les outils métier via l'appel de fonctions (function calling).\n\nOuvrez une session WebSocket vers le point de terminaison `/api-ws/v1/live` de Singapour ou de Pékin avec `model=qwen-audio-3.1-live` et une clé API DashScope au format Bearer.\n\nEnvoyez `session.update`, attendez `session.updated`, puis diffusez du PCM mono 16 bits à 16 kHz encodé en Base64 via `session.input_audio.append` ; décodez les deltas audio PCM mono 16 bits à 24 kHz renvoyés.\n\nUtilisez ce modèle pour les conversations en temps réel nécessitant une délégation de tâches, plutôt que comme choix par défaut pour une simple discussion vocale peu coûteuse.\n\nMigrez les intégrations de `/api-ws/v1/realtime` vers `/api-ws/v1/live` ; l'ancienne route reste disponible mais n'est plus maintenue.\n\nTerminez explicitement les sessions inactives ou évitez-les, car le silence et le temps d'inactivité sont facturés comme durée de session, avec un minimum de trois secondes par connexion.\n\nRéservez Qwen-Audio-3.1-Live aux conversations vocales avec délégation de tâches ; le guide de sélection de modèles de QwenCloud le distingue de ses modèles Realtime destinés aux conversations ordinaires d'assistant vocal et de service client.",
+ "source_sha256": "1eb3cfa385e91f060391ca5d59c142dda4f4b98e92f7a34b83ae2db4e7874875",
+ "summary": "QwenCloud présente Qwen-Audio-3.1-Live comme un service vocal full-duplex capable de poursuivre la conversation pendant qu'une application ou un modèle backend traite des tâches. Les instructions frontend et la configuration des fonctions sont limitées à 65 536 tokens.",
+ "title": "Qwen-Audio-3.1-Live ajoute des sessions vocales hébergées et sensibles aux tâches",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

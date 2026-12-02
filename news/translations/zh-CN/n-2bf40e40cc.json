@@ -1,0 +1,11 @@
+{
+ "id": "n-2bf40e40cc",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "安装兼容 CUDA 的 PyTorch 版本，然后从官方仓库安装项目的 pipeline 软件包。\n\n从模型仓库加载 KandinskyImageSRPipeline，将其移至 CUDA，提供输入图像，并选择 upscale_factor 为 2 或 4。\n\n使用 ComfyUI 时，安装社区提供的 KSR-Unofficial 节点包，将 transformer 和 FLUX.1 VAE 放入其文档中指定的模型文件夹，然后连接 Load Image、模型加载器、VAE、放大节点和 Save Image。\n\n请使用经过校准的创意度预设，而不是任意设置 one_step_t 值；文档中的默认级别为 4。\n\n规划大型任务时，应围绕 1024 像素的输出分块和重叠融合进行；只有在可用显存允许时，才增加分块批次大小。\n\n处理人脸时，有实践者建议先在 0–4 的范围内测试创意度，再尝试更高的设置，因为较高的值可能会引入源图像中不存在的细节。",
+ "source_sha256": "5f9d32521cefd25cc874db489f3a0334c7a7fdd2d6fe2f4e4d5910a1b3aa3120",
+ "summary": "Kandinsky ImageSR 2.0 以 5B 单步 Diffusers 模型的形式提供，附带单个 transformer checkpoint，可用于 x2 和 x4 图像放大，并支持 1024 像素分块输出处理。",
+ "title": "Kandinsky ImageSR 2.0 发布，支持本地 x2/x4 图像放大",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

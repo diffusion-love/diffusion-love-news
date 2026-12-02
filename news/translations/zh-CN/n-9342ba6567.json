@@ -1,0 +1,11 @@
+{
+ "id": "n-9342ba6567",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "将 ComfyUI 节点包克隆到 ComfyUI/custom_nodes 中，然后将包内的 safetensors 权重下载到 ComfyUI/models 中。\n\n打开提供的图像或视频工作流，并选择对应的 Kandinsky SR 权重。\n\n若要直接进行 Video SR 2.0 推理，请使用 2、2.25 或 4 倍缩放，并显式将 num_inference_steps 设置为 2。\n\n对于 ImageSR 2.0，请选择 ×1、×2 或 ×4，并从文档中的默认创造力等级 4 开始，再根据输入内容进行调整。\n\n将 Video SR 2.0 设置为恰好两步推理：其检查点是为每个图块两次模型求值而蒸馏的，而流水线默认值为四步。\n\n应将 ImageSR 的创造力等级视为保真度控制参数；有从业者建议在处理真实人脸时使用 0–4，因为较高的数值可能会添加源图像中不存在的面部细节。\n\n当需要保留超过 24 fps 的源帧时，请使用帧批量输入，因为该包的视频输入会将较高的帧率降至 24 fps。",
+ "source_sha256": "684aa2437b718bda4fed1937d27624dece27c217ebb1d7f8548676ca1a1fa499",
+ "summary": "该 ComfyUI 包为 Kandinsky ImageSR 2.0（×2/×4）和 Kandinsky 6.0 Video SR 2.0（×2/×2.25/×4）提供节点及打包权重。",
+ "title": "Kandinsky SR 包为 ComfyUI 新增图像与视频超分辨率功能",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}
