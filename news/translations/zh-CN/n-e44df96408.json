@@ -1,0 +1,11 @@
+{
+ "id": "n-e44df96408",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "在 Cerebras Cloud API 中创建密钥，并将其存储在 CEREBRAS_API_KEY 环境变量中。\n\n安装 Python 或 Node SDK，选择可用模型，然后发送 chat-completions 请求；文档同时提供直接的 HTTP 示例。\n\n对于运营方部署，可使用 Cerebras 解耦式（disaggregated）参考架构，并根据对预填充（prefill）和路由控制的需求，选择其端到端技术栈或仅解码（decode-only）SDK。\n\n在投入生产前，测试所选模型和账户限额；处理 429 响应，而不是假定配额固定不变。\n\n对于简短回复，优先使用同步响应；仅在较长输出且提前看到部分输出确有实际帮助时，才使用流式传输。\n\n应缓冲并渲染完整的流式数据块，而不是把每个 SSE 事件都当作一个 token 处理；频繁的逐块 UI 渲染可能成为客户端的性能瓶颈。",
+ "source_sha256": "2f84c7a64f20be127e62fe985e61d7624bfe1f4e8accdc1e96437d256892a0d7",
+ "summary": "两家公司宣布就解耦式推理达成为期多年的战略合作。其初始方案将用于提示处理的 NVIDIA GB300 NVL72 系统，与用于 token 生成的 Cerebras CS-3 系统配对，并由 NVIDIA Dynamo 进行协调。",
+ "title": "Cerebras 与 NVIDIA 宣布解耦式推理合作",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

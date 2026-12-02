@@ -1,0 +1,11 @@
+{
+ "id": "n-e44df96408",
+ "lang": "ko",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Cerebras Cloud API 키를 생성하고 이를 CEREBRAS_API_KEY 환경 변수에 저장합니다.\n\nPython 또는 Node SDK를 설치하고, 사용 가능한 모델을 선택한 뒤 chat-completions 요청을 보냅니다. 문서에는 직접 HTTP 예제도 제공되어 있습니다.\n\n운영자 배포의 경우 Cerebras 분산(disaggregated) 레퍼런스 아키텍처를 사용하고, 필요한 prefill 및 라우팅 제어 수준에 따라 엔드투엔드 스택 또는 decode 전용 SDK 중 하나를 선택합니다.\n\n프로덕션 배포 전에 선택한 모델과 계정 한도를 테스트하고, 고정된 쿼터를 가정하지 말고 429 응답을 처리합니다.\n\n짧은 응답에는 동기 응답을 우선 사용하고, 초기 부분 출력이 실질적으로 도움이 되는 긴 출력에만 스트리밍을 사용합니다.\n\nSSE 이벤트 하나를 토큰 하나로 취급하지 말고 스트리밍 청크를 모아서 버퍼링한 뒤 전체를 렌더링합니다. 청크마다 UI를 자주 렌더링하면 클라이언트 측 병목이 될 수 있습니다.",
+ "source_sha256": "2f84c7a64f20be127e62fe985e61d7624bfe1f4e8accdc1e96437d256892a0d7",
+ "summary": "두 회사는 분산 추론(disaggregated inference)에 관한 다년간의 전략적 협력을 발표했습니다. 초기 솔루션은 프롬프트 처리를 위한 NVIDIA GB300 NVL72 시스템과 토큰 생성을 위한 Cerebras CS-3 시스템을 결합하며, NVIDIA Dynamo가 이를 조율합니다.",
+ "title": "Cerebras와 NVIDIA, 분산 추론 협력 발표",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

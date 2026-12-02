@@ -1,0 +1,11 @@
+{
+ "id": "n-fdf46cac1f",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "下载平台安装包，或从源代码构建，然后将可执行文件放在可以从安装包根目录调用的位置。\n\n下载转换后的 h3 模型目录，并在未使用默认模型位置时通过 -m models/h3 传入该路径。\n\n确认 GPU 和驱动支持 Vulkan，为权重和流式权重的临时空间预留磁盘空间，然后在生成前估算目标输出所需的内存（RAM）和显存（VRAM）。\n\n使用提示词、分辨率、帧数和输出路径运行文本工作流；仅在相应工作流需要时添加关键帧或参考媒体。\n\n先从较小的文生视频模型子集开始，而不是下载完整文件夹；只有在需要相应工作流时，才添加 FL2VA 或 Ref2VA 文件。\n\n在进行大规模渲染前，使用 --estimate-memory 并明确指定 RAM 和 VRAM 预算；在对权重分页时，将 H3_WEIGHT_TMPDIR 设置为剩余空间达数十 GiB 的磁盘位置。\n\n调制库须与所选工作流和参考模态保持匹配；使用最新版本的可执行文件加载转换后的权重包。",
+ "source_sha256": "42d33d98f64571787a94da9d1d7df337508d5e78cecbdb8c496f0c7364633988",
+ "summary": "h3-ncnn-vulkan 提供了 MiniMax H3 的独立本地实现，支持基于文本、关键帧或多模态参考生成视频和立体声音频。",
+ "title": "MiniMax H3 获得基于 ncnn/Vulkan 的本地实现",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}
