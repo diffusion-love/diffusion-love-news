@@ -1,0 +1,11 @@
+{
+ "id": "n-d6c032368c",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Nehmen Sie auf dem Client-Gerät einige wenige Sprachwiederholungen der gewählten individuellen Wake-Phrase auf.\n\nExtrahieren Sie die akustischen Referenz-Zielembeddings aus der letzten Schicht des Streaming-Conformer-Encoders, ohne den Klassifikationsdecoder aufzurufen.\n\nFühren Sie die Streaming-Inferenzpipeline auf eingehenden Audio-Frames von 40 ms mit aktiviertem Key-Value-Cache aus, um die Ähnlichkeit zu den registrierten Embeddings in Echtzeit zu berechnen.\n\nNutzen Sie das Key-Value-Caching während der Streaming-Conformer-Inferenz, um quadratischen Self-Attention-Overhead auf stromsparenden Edge-CPUs zu vermeiden.\n\nBewerten Sie die Schwellenwerte des individuellen Keyword Spotters anhand umfangreicher Korpora mit Negativbeispielen und Protokollen von Fehlaktivierungen, um die Auslöseempfindlichkeit gegen Fehlalarme abzuwägen.",
+ "source_sha256": "e21663ec305c4066020b8ac3144de93ef62621ca92b4932e7a7e126a6eafacda",
+ "summary": "GigaEdge KWS ist eine Wake-Word-Erkennungsarchitektur für den Einsatz auf dem Gerät, die auf SberBoom 2.0- und SberBoom Track-Hardware bereitgestellt wird. Die Architektur führt Frame-Klassifikation Schritt für Schritt über Pseudo-Alignment durch, extrahiert Referenz-Embeddings direkt aus den letzten Encoder-Schichten und kalibriert sich anhand von 1,5 Millionen Audioaufnahmen mit Fehlauslösungen als Negativbeispielen, um Fehlalarme zu minimieren. Das Modell arbeitet lokal innerhalb der Speichergrenzen des Geräts und benötigt eine Offline-Registrierungsaufnahme. Damit wird eine personalisierte akustische Aktivierung auf handelsüblicher Smart-Hardware ermöglicht.",
+ "title": "Sber Developers stellt mit GigaEdge KWS eine Architektur für individuell anpassbare Keyword Spotter für Smart Speaker vor",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

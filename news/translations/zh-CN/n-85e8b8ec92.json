@@ -1,0 +1,11 @@
+{
+ "id": "n-85e8b8ec92",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "在客户端设备上录制一小组自定义唤醒词的语音重复样本。\n\n从Streaming Conformer编码器的最后一层提取参考目标声学嵌入，不调用分类解码器。\n\n对传入的40 ms音频帧运行流式推理流程，并启用键值缓存（key-value cache），以实时计算与已注册嵌入的相似度。\n\n在Streaming Conformer推理过程中使用键值缓存，以避免在低功耗边缘CPU上产生二次方的自注意力开销。\n\n将自定义关键词检测器的阈值与大规模负样本音频语料库及误触发日志进行基准测试，以在触发灵敏度与误报之间取得平衡。",
+ "source_sha256": "962f48905269c91e987afaf4cf5ff35eb0df15b3de3165cc2dfd5b7b669c4d8e",
+ "summary": "GigaEdge KWS是一种关键词检测模型，可在边缘设备上以用户自定义的唤醒词取代固定触发词。主要能力包括：通过带键值缓存的Streaming Conformer编码器以40 ms帧处理流式音频；从样本语音重复中提取目标嵌入，且不使用分类解码器；并直接在低功耗设备处理器上运行。该模型参数规模从600万到3000万不等，需要注册样本来配置目标嵌入。它无需传输私人音频，即可为智能音箱提供设备端个性化功能。",
+ "title": "GigaEdge KWS：基于Streaming Conformer的用户自定义唤醒词检测器",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

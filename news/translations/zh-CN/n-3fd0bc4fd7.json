@@ -1,0 +1,11 @@
+{
+ "id": "n-3fd0bc4fd7",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "使用 Mamba-3 时，请从源码安装上游包；仅当满足 NVIDIA GPU 和 CUDA 前提条件时，才选择启用 CUDA 构建。\n\n在 CUDA 上实例化文档中的 Mamba2 或 Mamba3 模块，然后先对目标模型、dtype、序列长度和 GPU 进行基准测试，再替换现有路径。\n\n应将报告中的 4.1× 结果理解为：在 H100 上相对官方 Triton 基线的 Mamba-2 prefill 性能，而不是普遍适用的端到端部署保证。\n\n对于上游模型中的循环动力学不稳定问题，在修改其他设置之前，可先尝试一个以 fp32 保存主参数的框架。",
+ "source_sha256": "b283ee5432468a0b07b682b0feabbb37bddbcb892c98ac3ccd871aeebc2d7a1a",
+ "summary": "一篇 NeurIPS 2026 论文介绍了面向 Mamba-2 和 Mamba-3 的 CuTe-DSL 状态空间内核，并报告称在 H100 上，Mamba-2 prefill 相比官方 Triton 基线最高可快 4.1×。",
+ "title": "Mamba 状态空间 GPU 内核论文记录了 H100 上的 prefill 结果",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

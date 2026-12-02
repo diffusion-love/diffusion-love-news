@@ -1,0 +1,11 @@
+{
+ "id": "n-d6c032368c",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Registre en el dispositivo cliente un pequeño conjunto de repeticiones de voz de la frase de activación personalizada elegida.\n\nExtraiga los embeddings acústicos de referencia del objetivo a partir de la última capa del codificador Streaming Conformer, sin invocar el decodificador de clasificación.\n\nEjecute la canalización de inferencia en streaming sobre tramas de audio entrantes de 40 ms, con caché de clave-valor habilitada, para calcular en tiempo real la similitud con los embeddings registrados.\n\nUtilice la caché de clave-valor durante la inferencia de Streaming Conformer para evitar la sobrecarga cuadrática de la autoatención en CPUs de borde de bajo consumo.\n\nEvalúe los umbrales del detector de palabras clave personalizado frente a amplios corpus de audio negativo y registros de activaciones falsas, para equilibrar la sensibilidad de disparo con las falsas alarmas.",
+ "source_sha256": "e21663ec305c4066020b8ac3144de93ef62621ca92b4932e7a7e126a6eafacda",
+ "summary": "GigaEdge KWS es una arquitectura de detección de palabra de activación en el dispositivo, desplegada en el hardware SberBoom 2.0 y SberBoom Track. Sus capacidades incluyen: realizar la clasificación de tramas paso a paso mediante pseudoalineación, extraer embeddings de referencia directamente de las últimas capas del codificador y calibrarse frente a 1,5 millones de grabaciones de audio negativo con disparos falsos para minimizar los falsos positivos. El modelo funciona localmente dentro de los límites de memoria del dispositivo y requiere audio de registro sin conexión. Permite la activación acústica personalizada en dispositivos inteligentes de consumo.",
+ "title": "Sber Developers presenta la arquitectura GigaEdge KWS de detección personalizada de palabras clave para altavoces inteligentes",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

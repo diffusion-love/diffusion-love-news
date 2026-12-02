@@ -1,0 +1,11 @@
+{
+ "id": "n-8725666ad0",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "选择托管的 Bedrock 推理或自托管。使用 Bedrock 时，请调用推理配置文件，例如 `global.amazon.ergo-1.0`，而不是基础模型 ID；不支持区域内推理。\n\n对于编程智能体客户端，授予 `bedrock:InvokeModel` 和 `bedrock:InvokeModelWithResponseStream` 权限，配置 Bedrock 承载令牌，并将推理强度设置为非 `none`，输出上限至少为 8,192 个 token。\n\n自托管时，下载有文档说明的精度变体，并通过 OpenAI 兼容的 chat-completions 端点，使用 vLLM 或 SGLang 部署 `Amazon-FMR/Ergo`。\n\n在重新分发或提供托管推理之前，请查看 Amazon Ergo Open-Weights License：2000万美元条件适用于模型即服务（MaaS）业务，内部使用和常规产品功能不在此限。\n\n自托管前请评估存储和服务容量：Amazon 列出的下载体积为 MXFP4 626 GB、MXFP8 1.17 TB、BF16 2.22 TB。\n\n在 SGLang 上进行长时间多轮智能体会话时，请使用前缀缓存复用系统提示词、工具定义和代码仓库上下文，而不是重复计算。",
+ "source_sha256": "b85793c91cddfcf9622bef05e8b3567f705231109a46bd454f5eb58e1360a6ce",
+ "summary": "亚马逊发布了 Ergo-1.0，这是一款面向智能体编程和长时间软件工作的开放权重混合专家（MoE）模型。该模型可通过 Bedrock 使用，权重也可下载；年合计收入超过 2000 万美元的托管模型服务提供商需要与亚马逊另行签订协议。",
+ "title": "亚马逊发布面向编程智能体的开放权重模型 Ergo",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

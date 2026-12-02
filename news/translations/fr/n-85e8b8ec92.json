@@ -1,0 +1,11 @@
+{
+ "id": "n-85e8b8ec92",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Enregistrer un petit ensemble de répétitions vocales de la phrase de réveil personnalisée choisie, directement sur l'appareil client.\n\nExtraire les embeddings acoustiques cibles de référence à partir de la couche finale de l'encodeur Streaming Conformer, sans appeler le décodeur de classification.\n\nExécuter le pipeline d'inférence en flux continu sur des trames audio de 40 ms entrantes, avec cache clé-valeur activé, pour calculer en temps réel la similarité avec les embeddings enregistrés lors de l'enrôlement.\n\nUtiliser la mise en cache clé-valeur pendant l'inférence du Streaming Conformer afin d'éviter le surcoût quadratique de l'auto-attention sur les CPU edge à faible consommation.\n\nÉvaluer les seuils du détecteur de mots-clés personnalisé sur de vastes corpus audio négatifs et des journaux de fausses activations, afin d'équilibrer la sensibilité au déclenchement et les fausses alarmes.",
+ "source_sha256": "962f48905269c91e987afaf4cf5ff35eb0df15b3de3165cc2dfd5b7b669c4d8e",
+ "summary": "GigaEdge KWS est un modèle de détection de mots-clés qui remplace les phrases de déclenchement fixes par des mots de réveil définis par l'utilisateur sur les appareils edge. Fonctionnalités : traitement de l'audio en flux continu via un encodeur Streaming Conformer avec cache clé-valeur sur des trames de 40 ms, extraction d'embeddings cibles à partir de répétitions vocales d'exemple sans le décodeur de classification, et exécution directement sur les processeurs à faible consommation des appareils. Le modèle évolue de 6 à 30 millions de paramètres et nécessite des échantillons d'enrôlement pour configurer les embeddings cibles. Il offre une personnalisation embarquée pour les enceintes intelligentes sans transmettre l'audio privé.",
+ "title": "GigaEdge KWS : détecteur de mot de réveil défini par l'utilisateur basé sur le Streaming Conformer",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

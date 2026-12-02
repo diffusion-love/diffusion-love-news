@@ -1,0 +1,11 @@
+{
+ "id": "n-8725666ad0",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Elija entre la inferencia gestionada de Bedrock o el autoalojamiento. Para Bedrock, invoque un perfil de inferencia como `global.amazon.ergo-1.0`, no el ID del modelo base; la inferencia dentro de la región no está soportada.\n\nPara un cliente de agente de programación, conceda `bedrock:InvokeModel` y `bedrock:InvokeModelWithResponseStream`, configure un token portador de Bedrock y establezca un nivel de esfuerzo de razonamiento distinto de `none` con un límite de salida de al menos 8,192 tokens.\n\nPara el autoalojamiento, descargue una variante de precisión documentada y sirva `Amazon-FMR/Ergo` con vLLM o SGLang a través de un endpoint de chat completions compatible con OpenAI.\n\nRevise la Amazon Ergo Open-Weights License antes de redistribuir o de ofrecer inferencia alojada: la condición de los $20 millones se aplica a un negocio de Model-as-a-Service, mientras que el uso interno y las funciones ordinarias de producto quedan excluidos.\n\nDimensione el almacenamiento y la capacidad de servicio antes de autoalojar: Amazon indica descargas de 626 GB para MXFP4, 1.17 TB para MXFP8 y 2.22 TB para BF16.\n\nPara sesiones largas de agentes con múltiples turnos en SGLang, use la caché de prefijos para reutilizar los prompts de sistema, las definiciones de herramientas y el contexto del repositorio en lugar de recalcularlos.",
+ "source_sha256": "b85793c91cddfcf9622bef05e8b3567f705231109a46bd454f5eb58e1360a6ce",
+ "summary": "Amazon ha publicado Ergo-1.0, un modelo de pesos abiertos de tipo mezcla de expertos (mixture-of-experts) orientado a la programación agéntica y al trabajo de software de larga duración. Está disponible a través de Bedrock y con pesos descargables; los proveedores de servicios de modelos alojados con más de $20 millones de ingresos agregados necesitan un acuerdo aparte con Amazon.",
+ "title": "Amazon publica el modelo Ergo de pesos abiertos para agentes de programación",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

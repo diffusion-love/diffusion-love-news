@@ -1,0 +1,11 @@
+{
+ "id": "n-3fd0bc4fd7",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Instala el paquete upstream desde el código fuente cuando uses Mamba-3; usa la compilación con CUDA de activación explícita (opt-in) solo cuando se cumplan los requisitos previos de la GPU NVIDIA y de CUDA.\n\nInstancia el módulo Mamba2 o Mamba3 documentado en CUDA y luego mide el rendimiento (benchmark) del modelo, dtype, longitud de secuencia y GPU previstos antes de reemplazar una ruta existente.\n\nInterpreta el resultado de 4.1× informado como el rendimiento de prefill de Mamba-2 en H100 frente a la línea base oficial de Triton, y no como una garantía general de despliegue de extremo a extremo.\n\nAnte la inestabilidad de la dinámica recurrente en los modelos upstream, prueba un framework que mantenga los parámetros principales en fp32 antes de modificar otros ajustes.",
+ "source_sha256": "b283ee5432468a0b07b682b0feabbb37bddbcb892c98ac3ccd871aeebc2d7a1a",
+ "summary": "Un artículo de NeurIPS 2026 describe kernels de espacio de estados en CuTe-DSL para Mamba-2 y Mamba-3 y reporta un prefill de Mamba-2 hasta 4.1× más rápido que la línea base oficial de Triton en H100.",
+ "title": "Artículo sobre kernels GPU de espacio de estados Mamba documenta resultados de prefill en H100",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

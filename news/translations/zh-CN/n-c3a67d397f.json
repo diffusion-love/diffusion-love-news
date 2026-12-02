@@ -1,0 +1,11 @@
+{
+ "id": "n-c3a67d397f",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "在 EC2 上部署配置了 NeuronLink 互连网络结构的 Trainium3 UltraServer 集群。\n\n使用原生 vLLM Neuron 后端集成部署混合专家（mixture-of-experts）模型，以绕过自定义服务封装层。\n\n配置宽专家并行（wide expert parallelism）和 FP4 压缩精度，以在 UltraServer 芯片间最大化吞吐量。\n\n面向高吞吐、多轮智能体（agentic）工作负载，适用于输入上下文较长且单 token 成本占主导的场景，并启用前缀缓存（prefix caching）。\n\n当 P90 首 token 时间（time-to-first-token）较为敏感时，需考虑非对称延迟特征，通过缓冲或预取请求加以应对。\n\n使用标准 vLLM 服务接口，以保持模型在 AWS 定制芯片与 GPU 环境之间的可移植性。",
+ "source_sha256": "d661ce3c4efea07ff0525a2e14cf232a81d1c77cf49238e11e63d5e14b3a04d2",
+ "summary": "SemiAnalysis 建模结果显示，在长上下文智能体工作负载上，按每芯片小时 1.05 美元计算，由 112 颗芯片组成的 Trainium3 集群相较 NVIDIA GB300 NVL72 具有 2.28 倍的每美元吞吐量优势，但同时在 P90 首 token 时间（time-to-first-token）延迟方面存在权衡。",
+ "title": "Trainium3 UltraServer 在 SemiAnalysis 模型中实现 2.28 倍推理每美元性能",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

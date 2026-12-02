@@ -1,0 +1,11 @@
+{
+ "id": "n-85e8b8ec92",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Registre en el dispositivo cliente un pequeño conjunto de repeticiones de voz de la frase de activación personalizada elegida.\n\nExtraiga los embeddings acústicos de referencia del objetivo a partir de la última capa del codificador Streaming Conformer, sin invocar el decodificador de clasificación.\n\nEjecute la canalización de inferencia en streaming sobre tramas de audio entrantes de 40 ms, con caché de clave-valor habilitada, para calcular en tiempo real la similitud con los embeddings registrados.\n\nUtilice caché de clave-valor durante la inferencia de Streaming Conformer para evitar la sobrecarga cuadrática de la autoatención en CPU de borde de bajo consumo.\n\nEvalúe los umbrales del detector de palabras clave personalizado frente a amplios corpus de audio negativo y registros de activaciones falsas, para equilibrar la sensibilidad de disparo con las falsas alarmas.",
+ "source_sha256": "962f48905269c91e987afaf4cf5ff35eb0df15b3de3165cc2dfd5b7b669c4d8e",
+ "summary": "GigaEdge KWS es un modelo de detección de palabras clave que sustituye las frases de activación fijas por palabras de activación definidas por el usuario en dispositivos de borde. Capacidades: procesa audio en streaming mediante un codificador Streaming Conformer con caché de clave-valor sobre tramas de 40 ms, extrae embeddings objetivo a partir de repeticiones de voz de muestra sin el decodificador de clasificación, y opera directamente en procesadores de dispositivos de bajo consumo. El modelo escala de 6 millones a 30 millones de parámetros y requiere muestras de registro para configurar los embeddings objetivo. Ofrece personalización en el dispositivo para altavoces inteligentes sin transmitir audio privado.",
+ "title": "GigaEdge KWS: detector de palabras de activación definidas por el usuario basado en Streaming Conformer",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

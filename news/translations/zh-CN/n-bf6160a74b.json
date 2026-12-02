@@ -1,0 +1,11 @@
+{
+ "id": "n-bf6160a74b",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "安装文档中列出的 Sentence Transformers 依赖项，然后使用 `trust_remote_code=True` 加载 `mistralai/mistral-multimodal-embed-1B`。\n\n分别对文本、图像和视频输入进行编码；比较归一化后的 1,024 维向量时，可使用余弦相似度，也可将其建立索引以进行最近邻检索。\n\n对于视频，请按时间顺序采样帧；参考示例使用 16 个等间隔帧。\n\n除非有实测的应用需求证明需要其他变换或分辨率，否则应保留默认的、保持宽高比的 `keep_ratio` 变换（448 px）。\n\n对于长度超过约一分钟的视频，应进行分段或聚合处理，而不要把短视频模型的适用范围当作长视频的覆盖范围。\n\n对于图像加文本的情形，应使用独立嵌入并进行显式的后期融合；该版本并不对混合输入进行联合编码。",
+ "source_sha256": "4bb891774e24c1faec86700f723e27a4760d78af300df925ef235a47d2998a41",
+ "summary": "Mistral 于 11月30日 发布公告，推出了这款 1.24B 参数、采用 Apache-2.0 许可的编码器，用于生成共享的图像、短视频和多语言文本嵌入。",
+ "title": "Mistral 开放 Mistral Multimodal Embed（Clipstral）",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

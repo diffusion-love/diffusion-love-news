@@ -1,0 +1,11 @@
+{
+ "id": "n-b9687610e4",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "克隆 PERF-GS 仓库，并安装 Python 前端及 SlangPy 运行时依赖项。\n\n根据 COLMAP 重建结果或合成相机集准备输入相机位姿和点云。\n\n根据可用的 NVIDIA 或 AMD GPU 硬件，将执行目标配置为 Vulkan 或 Direct3D 12。\n\n通过选择预设（如 Ultrafast、Balanced、Quality 或 Quality+）启动训练，以平衡重建时间与视觉保真度。\n\n在进行更高保真度的配置之前，使用带有蓝噪声像素采样的 Ultrafast 预设进行初始场景对齐和快速几何检查。\n\n加载稀疏 COLMAP 点云时，在初始化阶段启用立体三角测量，将初始集合扩充至最多 256,000 个高斯溅射点。\n\n在训练高分辨率场景时，依靠 bfloat16 Adam 优化器动量和系统内存图像流式传输，以尽量降低显存压力。",
+ "source_sha256": "06e2b7b1c78d19cac6145b17ae4a2a3becef53991c53de9843ae340569f1059f",
+ "summary": "Electronic Arts 发布了 PERF-GS 在 Mip-NeRF 360 场景上的基准评估结果，显示在 RTX 4090 上使用 Vulkan 进行单场景训练的时间为 10 至 22 秒，而在完整数据集上运行 Ultrafast 预设的耗时为 94.6 秒。",
+ "title": "Electronic Arts 发布 PERF-GS 在 Mip-NeRF 360 上的训练基准测试结果",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}
