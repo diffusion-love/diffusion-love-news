@@ -1,0 +1,11 @@
+{
+ "id": "n-e927098ee1",
+ "lang": "ko",
+ "model": "claude-haiku-5-5",
+ "research_notes": "formal-math를 격리된 환경에 클론하고 커밋을 고정하십시오. 빌드 과정에서 Lean과 Mathlib이 내려받아지고, tactics와 macros가 현재 사용자의 권한으로 실행됩니다.\n\n기본 검증을 위해 lattices 디렉터리에서 `lake exe cache get`, `lake build`, `lake env lean scripts/PrintAxioms.lean`을 실행하십시오. 미리 메모리 약 12GB, 디스크 21GB를 확보하고, 12코어 기준으로 1시간 이상을 준비해 두십시오.\n\n독립적인 전체 검증을 위해서는 Linux에서 Comparator를 실행하고, 출력된 진술을 `docs/departures.md`와 대조하십시오. 여러 진술이 논문 본문보다 약하거나 형식화되지 않았기 때문입니다.\n\n결과는 자신의 배포 환경의 매개변수에 맞춰 평가하십시오. 차수 n의 증가는 점근적 속도 향상을 가져오지만, 실제 ML-KEM과 ML-DSA는 n=256을 유지하고 랭크 k만 변경합니다.\n\nfrontier 개발 과정에서는 14일간의 내부 capability 작업 금지 기간과 법률이 제안하는 60–90일 대기 기간을 구분하십시오. safety, alignment, security 작업에는 별도의 예외가 적용됩니다.\n\n포스트양자 암호로의 전환을 계속하고, 애플리케이션이 지원하는 최고 보안 수준을 선택하십시오. 새로운 공격은 이미 비현실적인 기존 공격보다 훨씬 더 많은 비용이 듭니다.\n\n서로 다른 수학적 기반의 방식을 결합하고, 전체 시스템을 재구축하지 않고도 개별 알고리즘을 교체할 수 있도록 암호학적 유연성을 유지하십시오.\n\n형식 산출물은 격리된 환경에서 검증하고, Lean 정의가 게재된 진술과 일치하는지 수동으로 확인하십시오. 빌드 성공이 선택된 형식화의 정확성을 보장하지는 않습니다.\n\nbenchmark 및 measurement 스크립트는 Git 관리로 보호하고, 제안된 변경은 read-only diff로 검토하며, 연구 에이전트가 측정 체계를 몰래 바꾸지 못하게 하십시오.\n\n더 강력한 학습이나 내부 배포 전에는 문서화된 위험 보고서를 gate로 사용하고, 이를 독립 평가자에게 전달하십시오.",
+ "source_sha256": "010d2b90e7f4e874f0bace819a210c9be0efcf7ca6c2851ee992af111b0f703f",
+ "summary": "Anthropic은 방어 체계가 개선될 때까지 다음 pretraining, 일부 일반 공개 출시, 내부 배포를 지연시켰습니다. 회사는 또한 새로운 frontier 모델을 capability 연구에 사용하는 것을 14일간 금지했습니다.",
+ "title": "Anthropic, frontier 개발에 게이트와 일시 중단 도입",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}
