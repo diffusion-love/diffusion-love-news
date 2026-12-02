@@ -4,9 +4,9 @@
  "entry_type": "news",
  "category": "misc",
  "lang": "en",
- "title": "Claude Opus 5.5 поддерживает длительные агентные задачи",
- "summary": "Модель получила per-message effort, task budgets, инструменты, compaction, prompt caching и управление системными сообщениями внутри разговора.",
- "research_notes": "Выберите Opus 5.5 для длительной агентной разработки, сложного анализа или многошаговой работы с инструментами; для дешёвого массового потока сравните Sonnet и Haiku.\n\nВ Claude API укажите фиксированный идентификатор model: claude-opus-5-5 без суффикса даты; для Bedrock, Google Cloud и Microsoft Foundry используйте идентификатор соответствующей платформы.\n\nНе передавайте manual thinking budget и не отключайте thinking: оставьте поле thinking пустым либо задайте adaptive, а глубину регулируйте effort от low до max.\n\nИспользуйте tool_choice auto или none; принудительные any и tool модель отклоняет. Для гарантированной схемы инструмента применяйте strict tool use.\n\nДля computer use в Claude API и Google Cloud перейдите на computer_toolset_20260801; старый computer_20251124 там возвращает ошибку 400, хотя продолжает работать в Bedrock.\n\nДля повторяющихся длинных контекстов включите prompt caching; минимальная кэшируемая часть промпта — 512 токенов, чтение кэша стоит $0.20 за миллион токенов.\n\nПосле миграции заново прогоните собственные evals по уровням effort: распределение вычислений изменилось, а default effort у Opus 5.5 — medium.\n\nСохраняйте thinking-блоки вместе с ответами при продолжении разговора: reasoning модели связан с историей диалога и должен корректно передаваться между ходами.\n\nДля дешёвой асинхронной обработки используйте Message Batches, а fast mode включайте только там, где сокращение задержки оправдывает удвоенную цену токенов.\n\nОбновите Claude Code как минимум до версии, которую требует сервер модели; пользователи старых stable-сборок получали claude_code_version_too_old и ошибку 400.\n\nПри security-задачах закладывайте обработку отказов и резервный ручной review: пользователь сообщил, что модель обнаружила возможную уязвимость, но последующее расследование было остановлено cyber-защитой.",
+ "title": "Claude Opus 5.5 supports long-running agentic tasks",
+ "summary": "The model gained per-message effort, task budgets, tools, compaction, prompt caching, and control of system messages within a conversation.",
+ "research_notes": "Choose Opus 5.5 for long-running agentic development, complex analysis, or multi-step tool work; for cheap high-volume traffic, compare Sonnet and Haiku.\n\nIn the Claude API, specify the fixed model identifier claude-opus-5-5 without a date suffix; for Bedrock, Google Cloud, and Microsoft Foundry, use the identifier of the respective platform.\n\nDo not pass a manual thinking budget and do not disable thinking: leave the thinking field empty or set it to adaptive, and adjust depth with effort from low to max.\n\nUse tool_choice auto or none; forced any and tool are rejected by the model. For a guaranteed tool schema, apply strict tool use.\n\nFor computer use in the Claude API and Google Cloud, switch to computer_toolset_20260801; the old computer_20251124 returns a 400 error there, although it still works in Bedrock.\n\nFor repeated long contexts, enable prompt caching; the minimum cacheable part of a prompt is 512 tokens, and cache reads cost $0.20 per million tokens.\n\nAfter migration, rerun your own evals at each effort level: the distribution of compute has changed, and the default effort for Opus 5.5 is medium.\n\nKeep thinking blocks together with responses when continuing a conversation: the model's reasoning is tied to the dialogue history and must be passed correctly between turns.\n\nFor cheap asynchronous processing, use Message Batches; enable fast mode only where the latency reduction justifies the doubled token price.\n\nUpdate Claude Code at least to the version the model server requires; users on old stable builds received claude_code_version_too_old and a 400 error.\n\nFor security tasks, plan for refusal handling and a fallback manual review: a user reported that the model found a possible vulnerability, but the follow-up investigation was stopped by cyber safeguards.",
  "project": {
   "name": "Claude Opus 5.5: claude-opus-5-5",
   "family_slug": "claude-opus-5-5",
@@ -38,9 +38,9 @@
  "lifecycle_event": {
   "kind": "reported-update",
   "date": "2026-09-22",
-  "title": "Claude Opus 5.5 поддерживает длительные агентные задачи",
+  "title": "Claude Opus 5.5 supports long-running agentic tasks",
   "version": null,
-  "summary": "Модель получила per-message effort, task budgets, инструменты, compaction, prompt caching и управление системными сообщениями внутри разговора."
+  "summary": "The model gained per-message effort, task budgets, tools, compaction, prompt caching, and control of system messages within a conversation."
  },
  "tags": [
   "Claude Opus 5.5: claude-opus-5-5",
@@ -215,7 +215,7 @@
  },
  "source": {
   "posted_at": "2026-09-22",
-  "excerpt": "Модель получила per-message effort, task budgets, инструменты, compaction, prompt caching и управление системными сообщениями внутри разговора."
+  "excerpt": "The model gained per-message effort, task budgets, tools, compaction, prompt caching, and control of system messages within a conversation."
  },
  "_meta": {
   "extracted_at": "2026-11-25T17:36:16Z",
