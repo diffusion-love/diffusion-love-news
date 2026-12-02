@@ -1,0 +1,11 @@
+{
+ "id": "n-0b246da9f0",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "克隆代码仓库，并安装 PyTorch CPU 依赖以及 inference/requirements-gguf.txt 中列出的 GGUF 运行时依赖。\n\n使用 CMake 和随附的固定版本 llama.cpp 子模块编译原生 C++ 运行时库 libwepm_gguf，执行 python inference/build_gguf.py 即可完成编译。\n\n使用 Hugging Face CLI 下载量化检查点包，其中包含 language-Q4_K_M.gguf 和 multimodal-BF16.gguf。\n\n将模型目录赋值给 WEPM_MODEL 环境变量，然后执行随附的任务脚本，例如 examples/cpu/generation/run.sh。\n\n部署 Q4_K_M 语言量化格式并搭配 BF16 多模态权重，可将常驻内存限制在约 3.42 GB，同时不影响视觉投影器的计算稳定性。\n\n针对高吞吐移动端向量索引，可将 Matryoshka 嵌入动态截断为 256 或 512 等较低维度；完整的 2048 维向量则保留给精排阶段使用。\n\n利用多粒度视觉预算分配（MGVB），根据文本查询的复杂度，在粗粒度区域和细粒度区域之间动态分配视觉 token 预算。",
+ "source_sha256": "ec68d347c466931d92a11d8afcb4957e7195bd2a456d89cadf16d44877c0c386",
+ "summary": "腾讯微信发布了 WePocketModel 1.0 4B 的 GGUF 量化包，将 4 比特语言权重（约 3.42 GB）与 16 比特多模态权重拆分发布。此次发布还包含基于 llama.cpp 的原生 C++ 构建集成，无需云端连接即可在 CPU 上运行。",
+ "title": "WePocketModel 4B 发布拆分式 GGUF 包及 CPU 运行时",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

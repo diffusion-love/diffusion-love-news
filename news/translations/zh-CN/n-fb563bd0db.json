@@ -1,0 +1,11 @@
+{
+ "id": "n-fb563bd0db",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "使用 ComfyUI-Manager 或在终端中执行 comfy node install steppe 安装 ComfyUI-Steppe 扩展。\n\n将所选的检查点（steppe_wan_2_1_200M_1step.safetensors、steppe_wan_2_1_200M_base.safetensors 或 steppe_wan_2_1_20M_1step.safetensors）下载到 ComfyUI/models/latent_upscale_models 目录中。\n\n在 ComfyUI 中，将 Steppe Upscale Latent 节点直接插入 KSampler 输出的 latent 与 VAE Decode 节点之间。\n\n将缩放倍数设置为 2x；如需在解码到像素空间之前调整锐度，可调节高频特征（HFF）条件。\n\n在标准生成工作流中，将 steppe_wan_2_1_200M_1step.safetensors 作为默认模型，因为它能在单次前向步中达到与基础模型相当的生成保真度。\n\n在生成极高分辨率画布，或在严格显存限制下处理实时流式视频帧时，选择 steppe_wan_2_1_20M_1step.safetensors。\n\n串联两次连续的 2x latent 上采样过程，即可在不进行中间像素空间 VAE 编码与解码的情况下实现 4x 总上采样。",
+ "source_sha256": "bd421107208b5e6e5e02c5aa6827e286f5581c9b9846a9854cd9d11133889cdb",
+ "summary": "TensorForger 发布了 ComfyUI-Steppe，其提供的 Steppe Upscale Latent 节点可在 VAE 解码之前直接完成单次空间上采样和时间帧插值。",
+ "title": "ComfyUI-Steppe 集成已发布",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

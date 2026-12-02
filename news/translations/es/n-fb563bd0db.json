@@ -1,0 +1,11 @@
+{
+ "id": "n-fb563bd0db",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Instala la extensión ComfyUI-Steppe mediante ComfyUI-Manager o ejecutando comfy node install steppe en la terminal.\n\nDescarga el checkpoint elegido (steppe_wan_2_1_200M_1step.safetensors, steppe_wan_2_1_200M_base.safetensors o steppe_wan_2_1_20M_1step.safetensors) en ComfyUI/models/latent_upscale_models.\n\nInserta el nodo Steppe Upscale Latent en ComfyUI directamente entre la salida latente de KSampler y el nodo VAE Decode.\n\nConfigura el factor de escalado en 2x y ajusta el acondicionamiento de características de alta frecuencia (HFF) si se requiere ajuste de nitidez antes de decodificar al espacio de píxeles.\n\nUsa steppe_wan_2_1_200M_1step.safetensors como modelo predeterminado para los flujos de trabajo de generación estándar, ya que iguala la fidelidad de generación del modelo base en un único paso hacia adelante.\n\nSelecciona steppe_wan_2_1_20M_1step.safetensors cuando generes lienzos de resolución extremadamente alta o cuando proceses fotogramas de vídeo en streaming en tiempo real con límites estrictos de VRAM.\n\nEncadena dos pasadas consecutivas de escalado latente 2x para lograr un escalado total de 4x sin codificaciones y decodificaciones intermedias de VAE en el espacio de píxeles.",
+ "source_sha256": "bd421107208b5e6e5e02c5aa6827e286f5581c9b9846a9854cd9d11133889cdb",
+ "summary": "TensorForger publicó ComfyUI-Steppe, que proporciona el nodo Steppe Upscale Latent para el escalado espacial en una sola pasada y la interpolación temporal de fotogramas justo antes de la decodificación con VAE.",
+ "title": "Publicada la integración de ComfyUI-Steppe",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

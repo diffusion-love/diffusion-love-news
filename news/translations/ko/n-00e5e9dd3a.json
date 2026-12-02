@@ -1,0 +1,11 @@
+{
+ "id": "n-00e5e9dd3a",
+ "lang": "ko",
+ "model": "claude-haiku-5-5",
+ "research_notes": "ComfyUI-piFlow를 ComfyUI custom_nodes 디렉터리에 클론하거나 ComfyUI-Manager를 통해 설치하여 커스텀 노드를 설치하세요(ComfyUI v0.45.0 이상 필요).\n\nHugging Face에서 pi-H3 증류 어댑터(int8_convrot 최적화가 적용된 2단계 또는 4단계 DWD 체크포인트 등)를 다운로드하여 기본 MiniMax H3 모델 가중치와 함께 ComfyUI 모델 디렉터리에 배치하세요.\n\nComfyUI-piFlow/workflows/ 에 포함된 워크플로 템플릿(pi-H3.json 또는 pi-H3-DWD.json 등)을 ComfyUI 캔버스에 불러오세요.\n\n텍스트 프롬프트, 최대 768p 해상도, 선택적 첫 프레임 또는 마지막 프레임 이미지 조건을 설정한 다음, 2~4단계 샘플링을 실행하여 동기화된 오디오가 포함된 비디오를 생성하세요.\n\n또는 로컬 설정 없이 공식 Hugging Face Space를 사용하여 모델을 대화형으로 테스트할 수도 있습니다.\n\nDWD(Decoding Without a Decoder) 체크포인트 변형을 사용하면 비디오 VAE 디코딩 오버헤드를 없애고 최대 생성 속도를 얻을 수 있습니다.\n\nComfyUI 환경에 배포할 때는 int8_convrot 최적화 어댑터를 선택하면 768p 품질을 유지하면서 메모리 사용량을 줄일 수 있습니다.\n\nComfyUI-piFlow 워크플로를 실행하기 전에 ComfyUI를 v0.45.0 이상으로 업데이트하여 커스텀 노드 호환성 문제를 예방하세요.\n\n빠른 프로토타이핑과 초안 검토에는 2단계 샘플링을 사용하고, 더 높은 모션 일관성과 시간적 디테일이 필요할 때는 4단계 샘플링으로 전환하세요.",
+ "source_sha256": "d8013b030710ab3e4cc92e745809aaf834b16a17cc1c5766ae0ef2f3d6bc828e",
+ "summary": "Lakonik이 pi-H3를 공개했습니다. 이는 MiniMax H3를 증류하여 2~4단계 샘플링으로 동작하는 빠른 768p 비디오 생성기로 만든 오픈 프로젝트입니다. 이 아키텍처는 Decoding Without a Decoder(DWD)를 도입하여, 마지막 단계에서 픽셀을 직접 예측함으로써 비디오 VAE 디코딩을 우회합니다. 프로젝트는 Hugging Face의 어댑터 가중치, LakonLab의 코드, ComfyUI-piFlow의 커스텀 노드, 그리고 대화형 Hugging Face Space 데모를 제공합니다.",
+ "title": "Lakonik, 오픈 pi-H3 증류 비디오 모델 공개",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

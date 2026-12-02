@@ -1,0 +1,11 @@
+{
+ "id": "n-fb563bd0db",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Installieren Sie die Erweiterung ComfyUI-Steppe über den ComfyUI-Manager oder durch Ausführen von comfy node install steppe im Terminal.\n\nLaden Sie den gewählten Checkpoint (steppe_wan_2_1_200M_1step.safetensors, steppe_wan_2_1_200M_base.safetensors oder steppe_wan_2_1_20M_1step.safetensors) in ComfyUI/models/latent_upscale_models herunter.\n\nFügen Sie den Knoten Steppe Upscale Latent in ComfyUI direkt zwischen das Ausgabe-Latent des KSampler und den Knoten VAE Decode ein.\n\nStellen Sie den Skalierungsfaktor auf 2x ein und passen Sie die Konditionierung der hochfrequenten Merkmale (HFF) an, falls vor der Dekodierung in den Pixelraum eine Schärfeanpassung erforderlich ist.\n\nVerwenden Sie steppe_wan_2_1_200M_1step.safetensors als Standardmodell für gewöhnliche Generierungs-Workflows, da es die Generierungstreue des Basismodells in einem einzigen Forward-Schritt erreicht.\n\nWählen Sie steppe_wan_2_1_20M_1step.safetensors, wenn extrem hochauflösende Leinwände generiert werden oder wenn Echtzeit-Streaming-Videobilder unter strikten VRAM-Beschränkungen verarbeitet werden.\n\nVerketten Sie zwei aufeinanderfolgende 2x-Latent-Upscaling-Durchgänge, um insgesamt 4x-Hochskalierung zu erreichen, ohne zwischenzeitliche VAE-Kodierungen und -Dekodierungen im Pixelraum.",
+ "source_sha256": "bd421107208b5e6e5e02c5aa6827e286f5581c9b9846a9854cd9d11133889cdb",
+ "summary": "TensorForger hat ComfyUI-Steppe veröffentlicht, das den Knoten Steppe Upscale Latent für räumliches Upscaling in einem Durchgang und temporale Bildinterpolation direkt vor der VAE-Dekodierung bereitstellt.",
+ "title": "ComfyUI-Steppe-Integration veröffentlicht",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}
