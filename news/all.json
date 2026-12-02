@@ -1,8 +1,8 @@
 {
   "schema_version": "1.4",
-  "generated_at": "2026-12-02T14:21:58Z",
+  "generated_at": "2026-12-02T15:49:40Z",
   "site": "diffusion.love",
-  "total": 1416,
+  "total": 1417,
   "records": [
     {
       "schema_version": "1.4",
@@ -4248,6 +4248,174 @@
         "classified_at": "2026-12-02T12:09:58Z",
         "enriched_at": "2026-12-02T12:09:58Z",
         "verified_at": "2026-12-02T12:09:58Z",
+        "models_used": {
+          "research": "curated-live-material"
+        },
+        "schema_validated": true
+      }
+    },
+    {
+      "schema_version": "1.4",
+      "id": "n-9002cb70ac",
+      "entry_type": "news",
+      "category": "misc",
+      "lang": "en",
+      "title": "Mistral Multimodal Embed becomes available as Clipstral",
+      "summary": "Mistral’s Clipstral is an open-weight 1.24B model that creates shared vectors for images, video and multilingual text, intended for cross-modal retrieval and media indexing.",
+      "research_notes": "Load `mistralai/Mistral-Multimodal-Embed-1B` with the published custom code, tokenizer and image processor; the reference implementation requires `trust_remote_code=True`.\n\nEncode each text, image or video item separately, then store the normalized 1,024-dimensional vectors in a nearest-neighbour index and rank candidates by dot product, which is cosine similarity for the returned vectors.\n\nFor video, decode frames in chronological order and submit a clip; the reference example samples 16 evenly spaced frames before calling `get_video_features`.\n\nQuery the same index with text, an image or a video embedding for cross-modal retrieval; use the supplied demo or notebook as a local integration reference.\n\nKeep the default aspect-ratio-preserving preprocessing when source images differ in shape; use a list of tensors rather than forcing them into one stacked batch.\n\nPreserve video frame order and use a list of clips when clips have different frame counts or resolutions.\n\nTreat vendor benchmark claims as zero-shot results under its published 37-benchmark protocol, rather than as a blanket replacement claim for larger encoders.\n\nEvaluate the model on the intended retrieval corpus before production use; its published scope targets natural images and short videos rather than OCR-heavy documents or code.",
+      "project": {
+        "name": "Mistral Multimodal Embed: mistral-multimodal-embed-release",
+        "family_slug": "mistral-multimodal-embed",
+        "family_display": "Mistral Multimodal Embed: mistral-multimodal-embed-release",
+        "model_slug": "mistral-multimodal-embed",
+        "model_display": "Mistral Multimodal Embed: mistral-multimodal-embed-release",
+        "version": null,
+        "released": null,
+        "vendor": null,
+        "vendor_slug": null,
+        "origin_region": null,
+        "license": null,
+        "base_model": null,
+        "adaptation": null
+      },
+      "organization": null,
+      "development": {
+        "scope": "project",
+        "thread_slug": "mistral-multimodal-embed-release",
+        "thread_display": "Mistral Multimodal Embed Release",
+        "predecessor_ids": []
+      },
+      "knowledge": {
+        "title": "Mistral Multimodal Embed: mistral-multimodal-embed-release",
+        "article_url": "https://happyin.space/projects/mistral-multimodal-embed/",
+        "source_url": "https://raw.githubusercontent.com/AnastasiyaW/knowledge-space/004311f078670f09082c38ef85596f8cd8e88b9d/docs/projects/mistral-multimodal-embed.md",
+        "agent_context_url": "https://happyin.space/projects/mistral-multimodal-embed/#agent-brief"
+      },
+      "lifecycle_event": {
+        "kind": "reported-update",
+        "date": "2026-12-01",
+        "title": "Mistral Multimodal Embed becomes available as Clipstral",
+        "version": null,
+        "summary": "Mistral’s Clipstral is an open-weight 1.24B model that creates shared vectors for images, video and multilingual text, intended for cross-modal retrieval and media indexing."
+      },
+      "tags": [
+        "Mistral Multimodal Embed: mistral-multimodal-embed-release",
+        "family:mistral-multimodal-embed",
+        "misc",
+        "mistral-multimodal-embed",
+        "mistral-multimodal-embed-release"
+      ],
+      "facets": {
+        "category": "misc",
+        "entry_type": "news",
+        "projects": [
+          "mistral-multimodal-embed"
+        ],
+        "versions": [],
+        "features": [],
+        "formats": [],
+        "platforms": [],
+        "vendors": [],
+        "base_models": [],
+        "origin": null,
+        "license": null,
+        "year": 2026,
+        "models": [],
+        "adaptations": []
+      },
+      "links": [
+        {
+          "kind": "reference",
+          "url": "https://the-decoder.com/mistral-releases-its-first-open-multimodal-embedding-model-and-it-rivals-systems-six-times-its-size/",
+          "host": "the-decoder.com",
+          "lang": "en",
+          "is_primary": true,
+          "status": "unverified",
+          "verified_at": "2026-12-02T15:49:40Z"
+        },
+        {
+          "kind": "reference",
+          "url": "https://borowiecki.dev/pdf/2611.40240#page=7",
+          "host": "borowiecki.dev",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-12-02T15:49:40Z"
+        },
+        {
+          "kind": "code",
+          "url": "https://github.com/mistral/mistral-multimodal-embed",
+          "host": "github.com",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-12-02T15:49:40Z"
+        },
+        {
+          "kind": "weights",
+          "url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B",
+          "host": "huggingface.co",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-12-02T15:49:40Z"
+        },
+        {
+          "kind": "reference",
+          "url": "https://legal.mistral.ai/ai-governance/models/mistral-mutlimodal-embed/",
+          "host": "legal.mistral.ai",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-12-02T15:49:40Z"
+        },
+        {
+          "kind": "reference",
+          "url": "https://mistral.ai/news/mistral-multimodal-embed/",
+          "host": "mistral.ai",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-12-02T15:49:40Z"
+        },
+        {
+          "kind": "reference",
+          "url": "https://www.reddit.com/r/MistralAI/comments/1y9vpft/til_what_a_multimodal_embed_model_is/",
+          "host": "reddit.com",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-12-02T15:49:40Z"
+        },
+        {
+          "kind": "reference",
+          "url": "https://zhidaily.com/issues/2026-12-01/fa12e3aed886/",
+          "host": "zhidaily.com",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-12-02T15:49:40Z"
+        }
+      ],
+      "evolution": {
+        "summary": null,
+        "latest_version": null,
+        "related_ids": [],
+        "is_latest_in_family": true
+      },
+      "media": {
+        "has_image": false,
+        "has_video": false
+      },
+      "source": {
+        "posted_at": "2026-12-01",
+        "excerpt": "Mistral’s Clipstral is an open-weight 1.24B model that creates shared vectors for images, video and multilingual text, intended for cross-modal retrieval and media indexing."
+      },
+      "_meta": {
+        "extracted_at": "2026-12-02T15:49:40Z",
+        "classified_at": "2026-12-02T15:49:40Z",
+        "enriched_at": "2026-12-02T15:49:40Z",
+        "verified_at": "2026-12-02T15:49:40Z",
         "models_used": {
           "research": "curated-live-material"
         },
