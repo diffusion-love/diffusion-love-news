@@ -1,0 +1,11 @@
+{
+ "id": "n-2f0676e3c5",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Ein RGB-Eingabebild wird zusammen mit einer passenden, vom Nutzer oder Modell erzeugten Trimap bereitgestellt, die eindeutige Vordergrund-, Hintergrund- und unbekannte Übergangszonen festlegt.\n\nRGB-Kanäle, Trimap-Maske und initiales verrauschtes Alpha werden zu einem einheitlichen räumlichen Token-Tensor verkettet, der auf das native Patch-Embedding des Pixel-Diffusion-Transformers abgestimmt ist.\n\nEin einziger Vorwärtsdurchlauf durch das Backbone des Pixel-Diffusion-Transformers sagt das Alpha-Matte ohne iterative Sampling-Schleifen voraus.\n\nDas vorhergesagte Matte wird durch das LayerShift-Modul geleitet, um die regionale Opazität zu kalibrieren, und anschließend durch den High-Pass Refiner, der hochfrequente Randdetails wiederherstellt.\n\nSetzen Sie Diffusion im Pixelraum statt latenter Diffusionsmodelle (LDMs) ein, wenn feine Details wie Haarsträhnen und transparente Stoffe gematted werden, um irreversible VAE-Kompressionsartefakte zu vermeiden.\n\nStellen Sie sicher, dass Trimaps eindeutige Vordergrund- und Hintergrundregionen definieren, damit das LayerShift-Kalibrierungsmodul die regionale Opazität präzise schätzen und normalisieren kann.\n\nNutzen Sie Inferenz mit einem einzigen Vorwärtsdurchlauf statt mehrstufigem Diffusions-Sampling, um die Rechenlatenz in produktiven Bildverarbeitungsworkflows zu minimieren.",
+ "source_sha256": "02a0df0d8847a582777e339d13de39421c6ab6e5b274150b8273899d24e40626",
+ "summary": "PixelMatte kombiniert Pixel-Diffusion-Transformer mit LayerShift und High-Pass-Verfeinerung, um SAD- und Gradientenfehler gegenüber RenderMatte auf P3M-500-NP und AM-2K um 24 % bis 44 % zu senken.",
+ "title": "PixelMatte demonstriert Single-Pass-Diffusions-Matting in Benchmarks",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

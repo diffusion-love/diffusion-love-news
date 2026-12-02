@@ -1,0 +1,11 @@
+{
+ "id": "n-089fab868e",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "输入一张RGB图像，并附上由用户或模型生成的trimap，用以标明确定的前景、确定的背景以及未知的过渡区域。\n\n将RGB通道、trimap掩码和初始噪声alpha拼接为统一的空间token张量，使其与像素扩散Transformer的原生patch embedding对齐。\n\n对像素扩散Transformer主干网络执行一次前向传播，直接预测alpha matte，无需迭代采样循环。\n\n将预测的matte依次输入LayerShift模块以校准区域不透明度，并通过High-Pass Refiner恢复高频边界细节。\n\n在对发丝、透明织物等精细结构进行抠图时，采用像素空间扩散而非潜在扩散模型（LDM），以避免不可逆的VAE压缩伪影。\n\n确保trimap清晰界定确定的前景和背景区域，使LayerShift校准模块能够准确估计并归一化区域不透明度。\n\n采用单次前向传播推理而非多步扩散采样，以在生产环境的图像处理流程中尽量降低计算延迟。",
+ "source_sha256": "4bd55521ab604b9b25f9898381a4761fc19b99046210e336ea91f92af6e8b976",
+ "summary": "PixelMatte提出一种图像抠图方法，通过适配预训练的像素空间扩散Transformer来规避VAE重建伪影，代码将于后续公开。",
+ "title": "PixelMatte引入用于alpha matting的像素空间扩散架构",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

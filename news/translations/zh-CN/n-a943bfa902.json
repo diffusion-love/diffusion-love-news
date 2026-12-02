@@ -1,0 +1,11 @@
+{
+ "id": "n-a943bfa902",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "使用 open_clip 加载音频与文本特征提取流水线，并以预训练的 CLAP2 checkpoint 初始化多模态嵌入空间。\n\n对本地音乐库中的音频波形进行处理，通过可变长度音频编码器提取归一化音频嵌入，无需手动进行固定长度填充。\n\n将流派、情绪或乐器描述等自然语言搜索查询编码到共享嵌入空间中，并与预先计算的曲目向量计算点积相似度，返回排名靠前的结果。\n\n在目标音乐流派上，将推理延迟和检索准确率与专用的 LAION-CLAP 音乐 checkpoint 进行基准测试，然后再部署更大的 CLAP2 变体，因为较旧的专用权重可能带来更优的零样本精度。\n\n对于丰富的元数据标注和描述性字幕生成，应保留 TinyMU 等生成式音乐-语言架构，而不是将其用于大型音乐库的高吞吐向量相似度检索。",
+ "source_sha256": "2e00259d8eec027e80db3d95b00576ba4e8a0712a0ccda0fc379576a6beb3c7f",
+ "summary": "对 2,986 首音乐曲目进行的 165 条自然语言查询实证评估发现，较旧的 LAION-CLAP checkpoint 在准确率和推理速度上仍可与 CLAP2 相媲美。",
+ "title": "CLAP2 与 LAION-CLAP 文本到音乐检索基准测试",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

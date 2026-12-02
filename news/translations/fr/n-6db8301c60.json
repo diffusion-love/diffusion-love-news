@@ -1,0 +1,11 @@
+{
+ "id": "n-6db8301c60",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Clonez le dépôt et installez les dépendances PyTorch CPU ainsi que les prérequis du runtime GGUF à partir de inference/requirements-gguf.txt.\n\nCompilez la bibliothèque runtime native C++ (libwepm_gguf) avec CMake et le sous-module llama.cpp épinglé fourni, en exécutant python inference/build_gguf.py.\n\nTéléchargez le lot de checkpoints quantifiés contenant language-Q4_K_M.gguf et multimodal-BF16.gguf à l'aide de l'interface en ligne de commande Hugging Face.\n\nAffectez le répertoire du modèle à la variable d'environnement WEPM_MODEL et exécutez les scripts de tâches fournis, tels que examples/cpu/generation/run.sh.\n\nDéployez le format de quantification linguistique Q4_K_M associé aux poids multimodaux BF16 afin de limiter la mémoire résidente à environ 3,42 Go, sans déstabiliser les calculs du projecteur visuel.\n\nTronquez dynamiquement les embeddings Matryoshka à des dimensions inférieures, telles que 256 ou 512, pour les index vectoriels mobiles à haut débit, en réservant les vecteurs complets de 2048 dimensions aux étapes de reclassement précis.\n\nExploitez la Multi-Granularity Visual Budgeting (MGVB) pour allouer dynamiquement les budgets de tokens visuels entre les régions grossières et fines, en fonction de la complexité de la requête textuelle.",
+ "source_sha256": "010c1605f88b67ba87b104c626022edb95afdc303cbd6c904b3638fb6fc75837",
+ "summary": "Tencent WeChat AI a publié en open source WePocketModel, une famille de modèles multimodaux sous licence Apache 2.0, déclinée en tailles 2B et 4B et conçue pour les appareils en périphérie. L'architecture unifie la génération de texte, les embeddings Matryoshka dont les dimensions vont de 64 à 2048, et les sorties de décision structurées au sein d'un seul backbone, en s'appuyant sur une budgétisation visuelle multi-granularité pour éviter la dégradation liée à l'entraînement multitâche.",
+ "title": "Tencent WeChat open-source WePocketModel, une famille multimodale embarquée",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

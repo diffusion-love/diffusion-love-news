@@ -2,10 +2,10 @@
  "id": "n-7b9f9d9dc6",
  "lang": "ko",
  "model": "claude-haiku-5-5",
- "research_notes": "토큰화된 데이터를 문서에 명시된 형식(train.bin, val.bin, byte_lengths.npy)으로 담은 폴더를 준비하십시오.\n\n문서에 명시된 Python 3.11 JAX/CUDA 종속성을 설치하고, 제공된 표준 또는 루프(looped) 구성 중 하나를 선택하십시오.\n\n선택한 구성을 전체 깊이 기준선(baseline)으로 실행한 다음, --carving 옵션을 붙여 다시 실행하여 토폴로지 학습을 수행하십시오.\n\nmetrics.jsonl과 carved.json을 검토하십시오. 중단된 실행은 체크포인트와 --resume을 사용하여 재개할 수 있습니다.\n\n주장된 손실 이점은 이 회계 방식에 따라 정의되므로, carved 실행과 기준선 실행을 동일한 총 학습 FLOP 예산에서 비교하십시오.\n\n최종 carved 그래프는 정적 모델로 취급하고, 목표 추론 설정에서 측정하십시오. 논문은 게이트가 0으로 설정된 후 희소 실행에 의존하지 않고 재컴파일한다고 설명합니다.\n\n기준선 실행과 carved 실행을 동일한 제공 구성에서 유지한 다음, 유지된 서브레이어를 감사할 수 있도록 결과와 함께 carved.json을 보관하십시오.",
+ "research_notes": "토큰화된 데이터를 문서에 정의된 형식에 맞춰 train.bin, val.bin, byte_lengths.npy가 포함된 폴더로 준비합니다.\n\n문서에 명시된 Python 3.11 JAX/CUDA 의존성을 설치하고, 제공된 표준 또는 루프형(looped) 구성 중 하나를 선택합니다.\n\n선택한 구성을 전체 깊이 베이스라인으로 실행한 뒤, --carving 옵션을 붙여 다시 실행하여 토폴로지 학습을 진행합니다.\n\nmetrics.jsonl과 carved.json을 검토하고, 중단된 실행은 체크포인트와 --resume을 사용해 재개합니다.\n\n주장된 손실 우위가 해당 회계 방식에 따라 정의되어 있으므로, carved 실행과 베이스라인 실행을 동일한 총 학습 FLOP 예산에서 비교합니다.\n\n최종 carved 그래프는 정적 모델로 취급하고 목표 추론 설정에서 측정합니다. 논문은 게이트가 0으로 설정된 뒤 희소 실행에 의존하지 않고 재컴파일한다고 설명합니다.\n\n베이스라인 실행과 carved 실행은 동일한 제공 구성으로 유지하고, 유지된 서브레이어를 감사할 수 있도록 결과와 함께 carved.json을 보관합니다.",
  "source_sha256": "98b8f480f401d53bfc55db3f0b751f0b0a9f6f135cf74a6cd4c032ff156f90c2",
- "summary": "Model Carving은 Transformer 가중치와 서브레이어 게이트를 공동으로 학습하고, 사전 학습 중 0으로 설정된 서브레이어를 제거하는 공개 연구 코드입니다. 논문은 표준 모델은 2.7B 파라미터까지, 루프 모델은 1.3B 파라미터까지의 결과를 보고합니다. 보고된 효율성 및 품질 결과는 여전히 연구 차원의 평가입니다.",
- "title": "Model Carving, 학습 시점의 Transformer 토폴로지 학습 공개",
+ "summary": "Model Carving은 Transformer 가중치와 서브레이어 게이트를 함께 학습하고, 사전 학습 중에 0으로 설정된 서브레이어를 제거하는 공개 연구용 코드입니다. 논문은 표준 모델은 2.7B 파라미터까지, 루프형 모델은 1.3B 파라미터까지의 결과를 보고합니다. 보고된 효율성 및 품질 결과는 여전히 연구 단계의 평가입니다.",
+ "title": "Model Carving, 학습 시점 Transformer 토폴로지 학습을 공개",
  "translated_at": "2026-12-02",
  "translation": "machine"
 }

@@ -1,0 +1,11 @@
+{
+ "id": "n-089fab868e",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Stellen Sie ein RGB-Eingabebild zusammen mit einer passenden, vom Nutzer oder einem Modell erzeugten Trimap bereit, die eindeutige Vordergrund-, Hintergrund- und Übergangszonen (unbekannte Bereiche) festlegt.\n\nVerketten Sie die RGB-Kanäle, die Trimap-Maske und das initiale verrauschte Alpha zu einem einheitlichen räumlichen Token-Tensor, der auf die native Patch-Einbettung des Pixel-Diffusion-Transformers abgestimmt ist.\n\nFühren Sie einen einzigen Vorwärtsdurchlauf durch das Backbone des Pixel-Diffusion-Transformers aus, um das Alpha-Matte ohne iterative Sampling-Schleifen vorherzusagen.\n\nVerarbeiten Sie das vorhergesagte Matte durch das LayerShift-Modul, um die regionale Deckkraft zu kalibrieren, und durch den High-Pass Refiner, um die hochfrequenten Randdetails wiederherzustellen.\n\nSetzen Sie Pixel-Diffusion statt Latent-Diffusion-Modellen (LDMs) ein, wenn feine Details wie Haarsträhnen und transparente Stoffe gemattet werden, um irreversible VAE-Kompressionsartefakte zu vermeiden.\n\nStellen Sie sicher, dass die Trimaps die Vordergrund- und Hintergrundbereiche eindeutig definieren, damit das LayerShift-Kalibrierungsmodul die regionale Deckkraft genau schätzen und normalisieren kann.\n\nVerwenden Sie eine Inferenz mit einem einzigen Vorwärtsdurchlauf statt mehrstufiges Diffusions-Sampling, um die Rechenlatenz in produktiven Bildverarbeitungsworkflows zu minimieren.",
+ "source_sha256": "4bd55521ab604b9b25f9898381a4761fc19b99046210e336ea91f92af6e8b976",
+ "summary": "PixelMatte stellt eine Methode zum Image Matting vor, die vortrainierte Pixel-Diffusion-Transformer anpasst, um VAE-Rekonstruktionsartefakte zu umgehen; der Code wird angekündigt.",
+ "title": "PixelMatte führt eine Pixel-Diffusion-Architektur für das Alpha-Matting ein",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

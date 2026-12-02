@@ -1,0 +1,11 @@
+{
+ "id": "n-40ab0f9401",
+ "lang": "ko",
+ "model": "claude-haiku-5-5",
+ "research_notes": "RGB 입력 이미지와, 사용자 또는 모델이 생성한 trimap(확실한 전경, 확실한 배경, 불확실한 전환 영역을 지정하는 마스크)을 함께 입력합니다.\n\nRGB 채널, trimap 마스크, 초기 노이즈 alpha를 연결(concatenate)하여, 픽셀 디퓨전 트랜스포머의 네이티브 패치 임베딩에 맞춰 정렬된 통합 공간 토큰 텐서로 구성합니다.\n\n픽셀 디퓨전 트랜스포머 백본에 대해 단일 순전파(forward pass)를 수행하여, 반복적 샘플링 루프 없이 alpha matte를 예측합니다.\n\n예측된 matte를 LayerShift 모듈에 통과시켜 영역별 불투명도를 보정하고, High-Pass Refiner를 통해 고주파 경계 디테일을 복원합니다.\n\n머리카락 가닥이나 투명한 직물과 같은 미세한 디테일을 매팅할 때는 latent diffusion model(LDM) 대신 픽셀 공간 디퓨전을 사용하여, 되돌릴 수 없는 VAE 압축 아티팩트를 방지합니다.\n\nLayerShift 보정 모듈이 영역별 불투명도를 정확히 추정하고 정규화할 수 있도록, trimap이 확실한 전경 및 배경 영역을 명확하게 정의하도록 합니다.\n\n프로덕션 이미지 처리 워크플로에서 계산 지연 시간을 최소화하기 위해, 다단계 디퓨전 샘플링 대신 단일 순전파 추론을 활용합니다.",
+ "source_sha256": "58d9211bf6a64a0249297bc189111e8888a228165a5776076c360250036fa6fb",
+ "summary": "PixelMatte는 7B 및 8B 파라미터 파운데이션 백본에 걸쳐 단일 패스 픽셀 디퓨전을 trimap 기반 매팅에 적용하여, 미세한 머리카락과 반투명 경계를 보존합니다. 공식 저장소는 아직 공개되지 않았습니다.",
+ "title": "PixelMatte, 7B 및 8B 파라미터 모델에서 VAE 없는 alpha 매팅 검증",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}
