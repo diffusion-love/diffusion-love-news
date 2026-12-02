@@ -1,0 +1,11 @@
+{
+ "id": "n-d6c032368c",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "在客户端设备上录制一小组所选自定义唤醒词的语音重复样本。\n\n从Streaming Conformer编码器的最后一层提取参考目标声学嵌入，不调用分类解码器。\n\n对传入的40 ms音频帧运行流式推理流水线，并启用键值缓存（key-value cache），以实时计算与已注册嵌入的相似度。\n\n在Streaming Conformer推理过程中使用键值缓存，以避免在低功耗边缘CPU上产生二次方级的自注意力开销。\n\n将自定义关键词检测器的阈值与大规模负样本音频语料库及误触发日志进行基准测试，以在触发灵敏度与误报之间取得平衡。",
+ "source_sha256": "e21663ec305c4066020b8ac3144de93ef62621ca92b4932e7a7e126a6eafacda",
+ "summary": "GigaEdge KWS是一种设备端唤醒词检测架构，部署于SberBoom 2.0和SberBoom Track硬件上。其能力包括：通过伪对齐执行逐帧分步分类，直接从编码器最后几层提取参考嵌入，并利用150万条负样本误触发音频录音进行校准，以最大限度减少误报。该模型在设备内存限制内本地运行，且需要离线注册音频。它为消费级智能硬件实现了个性化的声学激活。",
+ "title": "Sber Developers推出用于智能音箱的GigaEdge KWS自定义检测器架构",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-c3a67d397f",
+ "lang": "ko",
+ "model": "claude-haiku-5-5",
+ "research_notes": "EC2 Trainium3 UltraServer 클러스터를 프로비저닝하고 NeuronLink 상호연결 패브릭으로 구성합니다.\n\n기본 vLLM Neuron 백엔드 통합을 사용해 mixture-of-experts 모델을 배포하여 커스텀 서빙 래퍼를 우회합니다.\n\nUltraServer 칩 전체에서 처리량을 극대화하기 위해 wide expert parallelism과 FP4 압축 정밀도를 구성합니다.\n\n토큰당 비용이 지배적인 경우, 대용량 입력 컨텍스트와 prefix caching을 활용하는 고처리량 멀티턴 에이전트 워크로드를 대상으로 합니다.\n\nP90 time-to-first-token이 민감한 경우, 요청을 버퍼링하거나 프리페치하여 비대칭 지연 프로파일을 고려합니다.\n\nAWS 커스텀 실리콘과 GPU 환경 간 모델 이식성을 유지하기 위해 표준 vLLM 서빙 인터페이스를 사용합니다.",
+ "source_sha256": "d661ce3c4efea07ff0525a2e14cf232a81d1c77cf49238e11e63d5e14b3a04d2",
+ "summary": "SemiAnalysis 모델링에 따르면, 112개 칩으로 구성된 Trainium3 클러스터는 칩-시간당 $1.05 기준으로 장문 컨텍스트 에이전트 워크로드에서 NVIDIA GB300 NVL72 대비 2.28배의 달러당 처리량 우위를 보였으며, 이와 함께 P90 time-to-first-token 지연 시간에서는 트레이드오프가 존재하는 것으로 보고되었습니다.",
+ "title": "Trainium3 UltraServer, SemiAnalysis 모델에서 추론 달러당 성능 2.28배 달성",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

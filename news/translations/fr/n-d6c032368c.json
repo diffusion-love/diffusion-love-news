@@ -1,0 +1,11 @@
+{
+ "id": "n-d6c032368c",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Enregistrez un petit ensemble de répétitions vocales de la phrase de réveil personnalisée choisie sur l'appareil client.\n\nExtrayez les embeddings acoustiques cibles de référence à partir de la couche finale de l'encodeur Streaming Conformer, sans invoquer le décodeur de classification.\n\nExécutez le pipeline d'inférence en flux continu sur des trames audio entrantes de 40 ms, avec le cache clé-valeur activé, afin de calculer en temps réel la similarité avec les embeddings enregistrés.\n\nUtilisez la mise en cache clé-valeur pendant l'inférence Streaming Conformer pour éviter le surcoût quadratique de l'auto-attention sur les processeurs edge à faible consommation.\n\nComparez les seuils du détecteur de mots-clés personnalisé à de vastes corpus audio négatifs et à des journaux de fausses activations, afin d'équilibrer la sensibilité au déclenchement et les fausses alarmes.",
+ "source_sha256": "e21663ec305c4066020b8ac3144de93ef62621ca92b4932e7a7e126a6eafacda",
+ "summary": "GigaEdge KWS est une architecture de détection de mot de réveil embarquée, déployée sur les appareils SberBoom 2.0 et SberBoom Track. Ses capacités comprennent la classification trame par trame étape par étape via un pseudo-alignement, l'extraction directe d'embeddings de référence à partir des couches finales de l'encodeur, et le calibrage sur 1,5 million d'enregistrements audio négatifs de fausses détections afin de minimiser les faux positifs. Le modèle fonctionne localement dans les limites de la mémoire de l'appareil et nécessite un audio d'enregistrement hors ligne. Il permet une activation acoustique personnalisée sur du matériel intelligent grand public.",
+ "title": "Sber Developers présente GigaEdge KWS, une architecture de détection de mots-clés personnalisée pour enceintes intelligentes",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}
