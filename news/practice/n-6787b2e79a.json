@@ -1,0 +1,6 @@
+{
+ "schema_version": "practice-note-v1",
+ "news_id": "n-6787b2e79a",
+ "title": "In practice",
+ "text": "T-Decision-1 is used as a classifier rather than a text generator: you describe the task, pass a list of 2 to 256 answer options, and the model returns the chosen option with calibrated probabilities from a single forward pass. Per the messages, the 0.8B model reaches about 112 requests per second on one H100 in BF16, while the 27B model reaches about 6 requests per second, so model size should be matched to throughput needs. The authors trained with CE plus Brier loss and report that plain SFT without reasoning beat GRPO-distilled training, so the reasoning-style pipeline is not needed to use the models. The benchmark numbers come from the team's own test suites and have not been independently verified."
+}
