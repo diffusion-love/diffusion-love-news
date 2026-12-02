@@ -1,0 +1,11 @@
+{
+ "id": "n-dd6e6e29d3",
+ "lang": "ko",
+ "model": "claude-haiku-5-5",
+ "research_notes": "ComfyUI-Manager를 사용하거나 터미널에서 comfy node install steppe 명령을 실행하여 ComfyUI-Steppe 확장을 설치합니다.\n\n원하는 체크포인트(steppe_wan_2_1_200M_1step.safetensors, steppe_wan_2_1_200M_base.safetensors 또는 steppe_wan_2_1_20M_1step.safetensors)를 ComfyUI/models/latent_upscale_models 폴더에 다운로드합니다.\n\nComfyUI에서 KSampler 출력 latent와 VAE Decode 노드 사이에 Steppe Upscale Latent 노드를 직접 삽입합니다.\n\n스케일링 계수를 2x로 설정하고, 픽셀 공간으로 디코딩하기 전에 선명도 조정이 필요하다면 고주파 특징(HFF) 컨디셔닝을 조정합니다.\n\n표준 생성 워크플로에서는 단일 순전파 단계만으로 기본 모델의 생성 충실도와 맞먹는 결과를 내므로 기본 모델로 steppe_wan_2_1_200M_1step.safetensors를 사용합니다.\n\n초고해상도 캔버스를 생성하거나 엄격한 VRAM 제한 아래에서 실시간 스트리밍 비디오 프레임을 처리할 때는 steppe_wan_2_1_20M_1step.safetensors를 선택합니다.\n\n중간에 픽셀 공간 VAE 인코딩과 디코딩을 거치지 않고 연속된 2x 잠재 공간 업스케일링 두 번을 연결하면 총 4x 업스케일링을 달성할 수 있습니다.",
+ "source_sha256": "bf6cfc0d4513a5b9570c19d599000027bda840650c9ad349ede59ab1000e269a",
+ "summary": "TensorForger가 Steppe-Wan2.1을 공개했습니다. 이 모델은 Wan 2.1 VAE 공간에서 직접 동작하는 생성형 2x 잠재 공간 업스케일러로, 222M 기본 모델, 222M 단일 단계 증류 모델, 19.5M 경량 모델 변형을 제공합니다.",
+ "title": "Steppe-Wan2.1 잠재 공간 업스케일러 공개",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

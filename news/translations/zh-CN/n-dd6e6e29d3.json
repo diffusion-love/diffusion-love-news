@@ -1,0 +1,11 @@
+{
+ "id": "n-dd6e6e29d3",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "使用 ComfyUI-Manager 或在终端中执行 comfy node install steppe 安装 ComfyUI-Steppe 扩展。\n\n将所选的检查点（steppe_wan_2_1_200M_1step.safetensors、steppe_wan_2_1_200M_base.safetensors 或 steppe_wan_2_1_20M_1step.safetensors）下载到 ComfyUI/models/latent_upscale_models 目录中。\n\n在 ComfyUI 中，将 Steppe Upscale Latent 节点直接插入 KSampler 输出潜变量与 VAE Decode 节点之间。\n\n将缩放倍数设置为 2x；如需在解码到像素空间之前调整锐度，则调节高频特征（HFF）条件。\n\n在标准生成工作流中，将 steppe_wan_2_1_200M_1step.safetensors 用作默认模型，因为它只需一次前向计算即可达到与基础模型相当的生成保真度。\n\n在生成极高分辨率画布，或在严格显存限制下处理实时流式视频帧时，选择 steppe_wan_2_1_20M_1step.safetensors。\n\n连续串联两次 2x 潜空间放大，即可实现 4x 的总放大倍数，且无需中间的像素空间 VAE 编码与解码。",
+ "source_sha256": "bf6cfc0d4513a5b9570c19d599000027bda840650c9ad349ede59ab1000e269a",
+ "summary": "TensorForger 发布了 Steppe-Wan2.1，这是一款生成式 2x 潜空间放大器，直接在 Wan 2.1 VAE 潜空间中工作，提供 222M 基础版、222M 单步蒸馏版和 19.5M 轻量版三种模型变体。",
+ "title": "Steppe-Wan2.1 潜空间放大器发布",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

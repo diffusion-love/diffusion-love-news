@@ -1,0 +1,11 @@
+{
+ "id": "n-083c904c6a",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "选择一个预训练的扩散或流模型作为教师，并配置随机学生网络，使其在目标时间步网格上匹配教师的后验均值。\n\n通过单次平移评估（在高斯损坏下计算教师条件后验均值），匹配指数倾斜样本均值来训练学生网络。\n\n部署训练好的学生网络，在训练所用的调度表上进行少步采样，无需针对特定步数预算重新训练。\n\n在 SDXL 和 FLUX.2 klein 4B 等架构上，使用四步采样轨迹，以平衡生成多样性与较低的 FID。\n\n依靠倾斜均值约束族直接监督条件分布，避免使用辅助的学生分数网络。",
+ "source_sha256": "ac27a75f5a1fd8de3576e8237766bf931baa14d1b0e2ea268ceeaea5cc398ec2",
+ "summary": "Posterior Matching Distillation（PMD）通过匹配指数倾斜后验均值，将扩散模型蒸馏为少步随机学生生成器，避免了反向 KL 导致的模式崩溃，并在 SDXL 和 FLUX.2 klein 4B 上取得了强劲的四步 FID 表现。",
+ "title": "NVIDIA 与弗吉尼亚理工大学发布用于少步扩散的 Posterior Matching Distillation",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

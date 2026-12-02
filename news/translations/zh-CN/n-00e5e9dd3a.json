@@ -1,0 +1,11 @@
+{
+ "id": "n-00e5e9dd3a",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "通过将 ComfyUI-piFlow 克隆到 ComfyUI 的 custom_nodes 目录中，或通过 ComfyUI-Manager 安装，即可安装自定义节点（需要 ComfyUI v0.45.0 或更高版本）。\n\n从 Hugging Face 下载 pi-H3 蒸馏适配器（例如采用 int8_convrot 优化的 2 步或 4 步 DWD 检查点），并将其与基础 MiniMax H3 模型权重一起放入 ComfyUI 的 models 目录中。\n\n将 ComfyUI-piFlow/workflows/ 中的捆绑工作流模板（例如 pi-H3.json 或 pi-H3-DWD.json）加载到 ComfyUI 画布中。\n\n配置文本提示词、最高 768p 的分辨率以及可选的首帧或尾帧图像条件，然后以 2 至 4 步执行采样，即可生成带同步音频的视频。\n\n此外，也可以无需本地部署，直接使用官方 Hugging Face Space 以交互方式测试该模型。\n\n使用 DWD（Decoding Without a Decoder，免解码器解码）检查点变体可以消除视频 VAE 解码开销，实现最高的生成速度。\n\n在 ComfyUI 环境中部署时，选择 int8_convrot 优化适配器可以降低内存占用，同时保持 768p 的保真度。\n\n在运行 ComfyUI-piFlow 工作流之前，请确保 ComfyUI 已更新至 v0.45.0 或更高版本，以避免自定义节点不兼容的问题。\n\n快速原型制作和草稿审阅使用 2 步采样；当需要更高的运动连贯性和时间细节时，则切换为 4 步采样。",
+ "source_sha256": "d8013b030710ab3e4cc92e745809aaf834b16a17cc1c5766ae0ef2f3d6bc828e",
+ "summary": "Lakonik 发布了 pi-H3，这是一个开源项目，将 MiniMax H3 蒸馏为一个快速的 768p 视频生成器，可在 2 至 4 个采样步内完成生成。该架构引入了 Decoding Without a Decoder（DWD），通过在最后一步直接预测像素来绕过视频 VAE 解码。项目提供了 Hugging Face 上的适配器权重、LakonLab 中的代码、ComfyUI-piFlow 中的自定义节点，以及交互式 Hugging Face Space 演示。",
+ "title": "Lakonik 发布开源蒸馏视频模型 pi-H3",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

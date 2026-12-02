@@ -1,0 +1,11 @@
+{
+ "id": "n-daece381ef",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Initialiser la compression à partir du modèle de base compact pré-entraîné et du dictionnaire de tokens.\n\nFaire passer le texte d'entrée dans le Transformer à 12 couches pour calculer les distributions de probabilité du token suivant.\n\nEncoder les distributions de probabilité prédites dans le flux binaire compressé à l'aide du codeur arithmétique.\n\nAppliquer une rétropropagation déterministe token par token en ligne pour mettre à jour les poids du réseau de manière synchrone pendant l'encodage et le décodage.\n\nFournir du matériel à forte capacité mémoire, avec au moins 74 Go de mémoire système disponible, afin de accueillir l'état du modèle en ligne pendant les exécutions de benchmark.\n\nMaintenir des opérations en virgule flottante déterministes entre les environnements de l'encodeur et du décodeur afin d'éviter la dérive des poids pendant la descente de gradient en ligne.",
+ "source_sha256": "a8002f54a7c068a7fb44ba6a7aa2a180fb80a6b661c2eb96221dc332610f655d",
+ "summary": "Tufa Labs a publié TufaZip, un compresseur de texte sans perte utilisant un Transformer de 163 millions de paramètres qui se met à jour en ligne pendant la compression. Associé à un codage arithmétique, il a compressé le benchmark enwik9 de 1 Go à 105,39 Mo en utilisant environ 74 Go de mémoire.",
+ "title": "Tufa Labs publie TufaZip, un compresseur de texte neuronal sans perte",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

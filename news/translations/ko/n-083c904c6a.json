@@ -1,0 +1,11 @@
+{
+ "id": "n-083c904c6a",
+ "lang": "ko",
+ "model": "claude-haiku-5-5",
+ "research_notes": "사전 학습된 디퓨전 또는 플로우 모델을 교사 모델로 선택하고, 확률적 학생 네트워크를 대상 타임스텝 격자 전반에서 교사 모델의 사후 평균(posterior mean)과 일치하도록 구성합니다.\n\n학생 네트워크는 가우시안 노이즈 손상 하에서 단일 이동 평가(single shifted evaluation)로 계산된 교사 모델의 조건부 사후 평균에 지수 기울기 샘플 평균(exponentially tilted sample average)을 맞추는 방식으로 학습합니다.\n\n학습된 학생 모델은 특정 스텝 예산에 맞춰 재학습하지 않고도 학습된 스케줄 전반에 걸쳐 소수 스텝 샘플링에 사용할 수 있습니다.\n\nSDXL과 FLUX.2 klein 4B 같은 아키텍처에서 생성 다양성과 낮은 FID의 균형을 위해 4단계 샘플링 궤적을 사용합니다.\n\n기울기 평균 제약(tilted mean constraints) 계열을 활용해 조건부 분포를 직접 감독하므로, 보조 학생 스코어 네트워크가 필요하지 않습니다.",
+ "source_sha256": "ac27a75f5a1fd8de3576e8237766bf931baa14d1b0e2ea268ceeaea5cc398ec2",
+ "summary": "Posterior Matching Distillation(PMD)은 지수 기울기 사후 평균을 맞추는 방식으로 디퓨전 모델을 소수 스텝 확률적 학생 생성기로 증류하며, 역방향 KL로 인한 모드 붕괴를 피하고 SDXL과 FLUX.2 klein 4B에서 4단계 FID 성능을 강하게 달성합니다.",
+ "title": "NVIDIA와 Virginia Tech, 소수 스텝 디퓨전을 위한 Posterior Matching Distillation 공개",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

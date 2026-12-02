@@ -1,0 +1,11 @@
+{
+ "id": "n-0b246da9f0",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Klonen Sie das Repository und installieren Sie die PyTorch-CPU-Abhängigkeiten zusammen mit den GGUF-Laufzeitanforderungen aus inference/requirements-gguf.txt.\n\nKompilieren Sie die native C++-Laufzeitbibliothek (libwepm_gguf) mit CMake und dem mitgelieferten, fest gepinnten llama.cpp-Submodul, indem Sie python inference/build_gguf.py ausführen.\n\nLaden Sie das quantisierte Checkpoint-Paket mit language-Q4_K_M.gguf und multimodal-BF16.gguf über die Hugging Face CLI herunter.\n\nWeisen Sie das Modellverzeichnis der Umgebungsvariable WEPM_MODEL zu und führen Sie die mitgelieferten Task-Skripte aus, etwa examples/cpu/generation/run.sh.\n\nSetzen Sie das Q4_K_M-Sprachquantisierungsformat zusammen mit BF16-multimodalen Gewichten ein, um den residenten Speicherbedarf auf etwa 3,42 GB zu begrenzen, ohne die Berechnungen des visuellen Projektors zu destabilisieren.\n\nKürzen Sie Matryoshka-Embeddings dynamisch auf niedrigere Dimensionen wie 256 oder 512 für hochdurchsatzfähige mobile Vektorindizes und reservieren Sie vollständige 2048-dimensionale Vektoren für präzise Re-Ranking-Stufen.\n\nNutzen Sie Multi-Granularity Visual Budgeting (MGVB), um visuelle Token-Budgets dynamisch auf grobe und feine Regionen zu verteilen, abhängig von der Komplexität der Textanfrage.",
+ "source_sha256": "ec68d347c466931d92a11d8afcb4957e7195bd2a456d89cadf16d44877c0c386",
+ "summary": "Tencent WeChat hat GGUF-Quantisierungspakete für WePocketModel 1.0 4B veröffentlicht, die 4-Bit-Sprachgewichte (~3,42 GB) von 16-Bit-multimodalen Gewichten trennen. Die Veröffentlichung umfasst eine native C++-Build-Integration auf Basis von llama.cpp, die CPU-Ausführung ohne Cloud-Anbindung ermöglicht.",
+ "title": "WePocketModel 4B veröffentlicht getrennte GGUF-Pakete und CPU-Laufzeitumgebung",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

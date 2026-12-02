@@ -1,0 +1,11 @@
+{
+ "id": "n-8c619bc303",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Installez comfyui-AGSoft via ComfyUI Manager ou en clonant le dépôt dans le répertoire ComfyUI/custom_nodes.\n\nConnectez une image d'entrée ou un lot d'images au nœud AGSoft Crop Face sur le canevas ComfyUI.\n\nConfigurez confidence_threshold, number_of_faces, scale_factor et aspect_ratio pour isoler la boîte englobante du visage cible.\n\nAcheminez l'image du visage recadré vers le traitement en aval et reliez les sorties crop_data et masque facial à Crop Stitch pour la composition.\n\nGardez divisible_by réglé sur 8 afin que les dimensions du visage recadré correspondent aux exigences standard des tenseurs du VAE et des modèles de diffusion.\n\nRéglez scale_factor sur 2.0 pour conserver les cheveux et le contexte environnant de la tête, plutôt que de recadrer strictement aux limites du visage.\n\nUtilisez edge_mode réglé sur shift_inside pour éviter les erreurs de découpage des coordonnées lorsque les visages se situent près des bords de l'image.",
+ "source_sha256": "f43a63f306c2eeda6d3ab455a5ec29c02976eb40118e8766a899036c9fc2ae3b",
+ "summary": "AGSoft a mis à jour son nœud Crop Face pour ComfyUI : ajout d'un masque en forme de visage à douceur réglable, mise en cache de la détection pour éviter de relancer RetinaFace lors des ajustements de paramètres, sortie crop_data pour Crop Stitch, tri, et gestion des bords de la zone.",
+ "title": "La mise à jour Crop Face d'AGSoft ajoute le masquage facial, un cache de détection et l'intégration à Crop Stitch",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-083c904c6a",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Wählen Sie ein vortrainiertes Diffusions- oder Flow-Modell als Teacher-Modell und konfigurieren Sie das stochastische Student-Netzwerk so, dass es die Posterior-Mittelwerte des Teachers über das Zielgitter der Zeitschritte hinweg trifft.\n\nTrainieren Sie den Student, indem Sie exponentiell gewichtete Stichprobenmittelwerte an die bedingten Posterior-Mittelwerte des Teachers angleichen, die über einzelne verschobene Auswertungen unter gaußscher Verrauschung berechnet werden.\n\nSetzen Sie den trainierten Student für das Few-Step-Sampling über den trainierten Zeitplan ein, ohne für bestimmte Schrittbudgets neu zu trainieren.\n\nVerwenden Sie Vier-Schritt-Sampling-Trajektorien, um generative Vielfalt und einen niedrigen FID-Wert in Einklang zu bringen, bei Architekturen wie SDXL und FLUX.2 klein 4B.\n\nNutzen Sie die Familie der tilted-mean-Nebenbedingungen, um die bedingte Verteilung direkt zu überwachen, und vermeiden Sie zusätzliche Score-Netzwerke des Student.",
+ "source_sha256": "ac27a75f5a1fd8de3576e8237766bf931baa14d1b0e2ea268ceeaea5cc398ec2",
+ "summary": "Posterior Matching Distillation (PMD) destilliert Diffusionsmodelle in stochastische Few-Step-Student-Generatoren, indem exponentiell gewichtete Posterior-Mittelwerte angeglichen werden. Dadurch wird ein Modenkollaps durch Reverse-KL vermieden, und es werden starke Vier-Schritt-FID-Werte auf SDXL und FLUX.2 klein 4B erreicht.",
+ "title": "NVIDIA und Virginia Tech veröffentlichen Posterior Matching Distillation für Few-Step-Diffusion",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

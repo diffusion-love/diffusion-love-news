@@ -1,0 +1,11 @@
+{
+ "id": "n-fb563bd0db",
+ "lang": "ko",
+ "model": "claude-haiku-5-5",
+ "research_notes": "ComfyUI-Manager를 사용하거나 터미널에서 comfy node install steppe 명령을 실행하여 ComfyUI-Steppe 확장을 설치합니다.\n\n원하는 체크포인트(steppe_wan_2_1_200M_1step.safetensors, steppe_wan_2_1_200M_base.safetensors 또는 steppe_wan_2_1_20M_1step.safetensors)를 ComfyUI/models/latent_upscale_models 폴더에 다운로드합니다.\n\nComfyUI에서 KSampler 출력 latent와 VAE Decode 노드 사이에 Steppe Upscale Latent 노드를 바로 삽입합니다.\n\n스케일링 팩터를 2x로 설정하고, 픽셀 공간으로 디코딩하기 전에 선명도 조정이 필요하면 고주파 특징(HFF) 컨디셔닝을 조정합니다.\n\n표준 생성 워크플로우의 기본 모델로는 steppe_wan_2_1_200M_1step.safetensors를 사용합니다. 단일 forward step에서 기본 모델의 생성 충실도와 일치하기 때문입니다.\n\n극고해상도 캔버스를 생성하거나 엄격한 VRAM 제한 하에서 실시간 스트리밍 비디오 프레임을 처리할 때는 steppe_wan_2_1_20M_1step.safetensors를 선택합니다.\n\n연속된 2x latent 업스케일링 두 번을 연결하면, 중간에 픽셀 공간의 VAE 인코딩과 디코딩 없이 총 4x 업스케일링을 달성할 수 있습니다.",
+ "source_sha256": "bd421107208b5e6e5e02c5aa6827e286f5581c9b9846a9854cd9d11133889cdb",
+ "summary": "TensorForger가 ComfyUI-Steppe를 공개했습니다. 이 확장은 VAE 디코딩 직전에 단일 패스 공간 업스케일링과 시간 프레임 보간을 수행하는 Steppe Upscale Latent 노드를 제공합니다.",
+ "title": "ComfyUI-Steppe 연동 공개",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

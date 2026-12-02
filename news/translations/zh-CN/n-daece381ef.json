@@ -1,0 +1,11 @@
+{
+ "id": "n-daece381ef",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "从预训练的紧凑型基础先验模型和词元词典初始化压缩。\n\n将输入文本流式送入12层 Transformer，以计算下一个词元的概率分布。\n\n使用算术编码器，将预测的概率分布编码进压缩比特流。\n\n在编码和解码过程中，对每个词元在线应用确定性反向传播，同步更新网络权重。\n\n基准测试运行期间，为容纳在线模型状态，请配置可用系统内存至少为 74 GB 的大内存硬件。\n\n在编码器和解码器环境中保持浮点运算的确定性，以防止在线梯度下降过程中权重漂移。",
+ "source_sha256": "a8002f54a7c068a7fb44ba6a7aa2a180fb80a6b661c2eb96221dc332610f655d",
+ "summary": "Tufa Labs 发布了 TufaZip，这是一款无损文本压缩器，采用 1.63 亿参数的 Transformer，并在压缩过程中在线更新。结合算术编码，它将 1 GB 的 enwik9 基准数据压缩至 105.39 MB，内存占用约为 74 GB。",
+ "title": "Tufa Labs 发布 TufaZip 神经无损文本压缩器",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

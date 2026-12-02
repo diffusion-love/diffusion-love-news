@@ -1,0 +1,11 @@
+{
+ "id": "n-daece381ef",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Die Kompression wird aus dem vortrainierten, kompakten Basismodell als Prior und dem Token-Wörterbuch initialisiert.\n\nDer Eingabetext wird durch den 12-Schicht-Transformer geleitet, um die Wahrscheinlichkeitsverteilungen für das nächste Token zu berechnen.\n\nDie vorhergesagten Wahrscheinlichkeitsverteilungen werden mithilfe des Arithmetik-Coders in den komprimierten Bitstrom kodiert.\n\nWährend der Kodierung und Dekodierung wird pro Token eine deterministische Backpropagation online angewendet, um die Netzwerkgewichte synchron zu aktualisieren.\n\nFür Benchmark-Läufe wird Hardware mit viel Arbeitsspeicher bereitgestellt, die mindestens 74 GB verfügbaren Systemspeicher bietet, um den Online-Modellzustand aufzunehmen.\n\nÜber Kodierer- und Dekodierer-Umgebungen hinweg müssen die Gleitkommaoperationen deterministisch bleiben, um während des Online-Gradientenabstiegs ein Abdriften der Gewichte zu verhindern.",
+ "source_sha256": "a8002f54a7c068a7fb44ba6a7aa2a180fb80a6b661c2eb96221dc332610f655d",
+ "summary": "Tufa Labs hat TufaZip veröffentlicht, einen verlustfreien neuronalen Textkompressor, der einen Transformer mit 163 Millionen Parametern verwendet, der sich während der Kompression online aktualisiert. In Kombination mit Arithmetik-Kodierung komprimierte er den 1 GB großen enwik9-Benchmark auf 105,39 MB und benötigte dabei etwa 74 GB Speicher.",
+ "title": "Tufa Labs veröffentlicht TufaZip, einen neuronalen verlustfreien Textkompressor",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

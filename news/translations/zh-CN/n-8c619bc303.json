@@ -1,0 +1,11 @@
+{
+ "id": "n-8c619bc303",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "通过 ComfyUI Manager 安装 comfyui-AGSoft，或将仓库克隆到 ComfyUI/custom_nodes 目录中。\n\n将输入图像或图像批次连接到 ComfyUI 画布上的 AGSoft Crop Face 节点。\n\n配置 confidence_threshold、number_of_faces、scale_factor 和 aspect_ratio，以隔离目标人脸的边界框。\n\n将裁剪后的人脸图像输入下游处理流程，并将 crop_data 和人脸蒙版输出连接到 Crop Stitch 进行合成。\n\n将 divisible_by 保持为 8，使裁剪后的人脸尺寸符合标准 VAE 和扩散模型的张量要求。\n\n将 scale_factor 设为 2.0，以保留周围的头发和头部上下文，而不是严格按面部边界裁剪。\n\n当人脸位于图像边缘附近时，使用 edge_mode 设为 shift_inside，以避免坐标裁剪错误。",
+ "source_sha256": "f43a63f306c2eeda6d3ab455a5ec29c02976eb40118e8766a899036c9fc2ae3b",
+ "summary": "AGSoft 更新了其 ComfyUI Crop Face 节点，新增可调柔和度的人脸形状蒙版、检测缓存（调整参数时避免重新运行 RetinaFace）、供 Crop Stitch 使用的 crop_data 输出、排序功能以及边界处理。",
+ "title": "AGSoft Crop Face 更新新增人脸蒙版、检测缓存与 Crop Stitch 集成",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}
