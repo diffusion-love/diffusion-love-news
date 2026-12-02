@@ -1,0 +1,11 @@
+{
+ "id": "n-40ab0f9401",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Fournissez une image RGB d'entrée accompagnée d'un trimap correspondant, généré par l'utilisateur ou par un modèle, qui délimite les zones de premier plan certain, d'arrière-plan certain et de transition inconnue.\n\nConcaténez les canaux RGB, le masque trimap et l'alpha bruité initial en un tenseur de tokens spatiaux unifié, aligné sur l'embedding de patchs natif du transformeur de diffusion dans l'espace pixel.\n\nExécutez une seule passe avant à travers le backbone du transformeur de diffusion dans l'espace pixel pour prédire le matte alpha, sans boucles d'échantillonnage itératives.\n\nTraitez le matte prédit par le module LayerShift pour calibrer l'opacité régionale, puis par le High-Pass Refiner pour restaurer les détails de frontière haute fréquence.\n\nUtilisez une diffusion dans l'espace pixel plutôt que des modèles de diffusion latente (LDM) lorsque vous détourez des détails fins tels que les mèches de cheveux et les tissus transparents, afin d'éviter les artefacts de compression irréversibles du VAE.\n\nVeillez à ce que les trimaps délimitent clairement les régions de premier plan et d'arrière-plan certaines, afin que le module de calibration LayerShift puisse estimer et normaliser précisément l'opacité régionale.\n\nPrivilégiez l'inférence en une seule passe avant plutôt que l'échantillonnage de diffusion en plusieurs étapes, afin de minimiser la latence de calcul dans les flux de traitement d'images en production.",
+ "source_sha256": "58d9211bf6a64a0249297bc189111e8888a228165a5776076c360250036fa6fb",
+ "summary": "PixelMatte applique une diffusion pixel en une seule passe au matting alpha guidé par trimap, sur les backbones de fondation de 7B et 8B paramètres, afin de préserver les cheveux fins et les frontières translucides ; les dépôts officiels doivent encore être publiés.",
+ "title": "PixelMatte valide le matting alpha sans VAE sur des modèles de 7B et 8B paramètres",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

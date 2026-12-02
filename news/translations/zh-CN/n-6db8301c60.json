@@ -1,0 +1,11 @@
+{
+ "id": "n-6db8301c60",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "克隆代码仓库，并从 inference/requirements-gguf.txt 安装 PyTorch CPU 依赖以及 GGUF 运行时所需的依赖项。\n\n使用 CMake 和随附的固定版本 llama.cpp 子模块编译原生 C++ 运行时库 (libwepm_gguf)，执行命令为 python inference/build_gguf.py。\n\n使用 Hugging Face CLI 下载包含 language-Q4_K_M.gguf 和 multimodal-BF16.gguf 的量化检查点包。\n\n将模型目录赋值给 WEPM_MODEL 环境变量，然后执行随附的任务脚本，例如 examples/cpu/generation/run.sh。\n\n采用 Q4_K_M 语言量化格式搭配 BF16 多模态权重，可将常驻内存限制在约 3.42 GB，同时不影响视觉投影器的计算稳定性。\n\n针对高吞吐移动端向量索引，动态地将 Matryoshka 嵌入截断至 256 或 512 等较低维度，同时为精确重排序阶段保留完整的 2048 维向量。\n\n利用多粒度视觉预算分配 (MGVB)，根据文本查询的复杂度，在粗粒度和细粒度区域之间动态分配视觉 token 预算。",
+ "source_sha256": "010c1605f88b67ba87b104c626022edb95afdc303cbd6c904b3638fb6fc75837",
+ "summary": "腾讯微信 AI 开源了 WePocketModel，这是一个采用 Apache 2.0 许可证的多模态模型系列，包含 2B 和 4B 两种规模，专为边缘设备设计。该架构在单一主干网络中统一了文本生成、可从 64 扩展到 2048 维的 Matryoshka 嵌入以及结构化决策输出，并借助多粒度视觉预算分配来避免多任务训练时的性能退化。",
+ "title": "腾讯微信开源 WePocketModel 端侧多模态模型系列",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

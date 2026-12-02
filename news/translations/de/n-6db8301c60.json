@@ -1,0 +1,11 @@
+{
+ "id": "n-6db8301c60",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Klonen Sie das Repository und installieren Sie die PyTorch-CPU-Abhängigkeiten zusammen mit den GGUF-Laufzeitanforderungen aus inference/requirements-gguf.txt.\n\nKompilieren Sie die native C++-Laufzeitbibliothek libwepm_gguf mit CMake und dem mitgelieferten, fest angehefteten llama.cpp-Submodul, indem Sie python inference/build_gguf.py ausführen.\n\nLaden Sie das quantisierte Checkpoint-Paket mit language-Q4_K_M.gguf und multimodal-BF16.gguf über die Hugging-Face-CLI herunter.\n\nWeisen Sie das Modellverzeichnis der Umgebungsvariablen WEPM_MODEL zu und führen Sie die mitgelieferten Task-Skripte aus, etwa examples/cpu/generation/run.sh.\n\nSetzen Sie das Q4_K_M-Sprachquantisierungsformat in Kombination mit BF16-Multimodalgewichten ein, um den residenten Speicherbedarf auf etwa 3,42 GB zu begrenzen, ohne die Berechnungen des visuellen Projektors zu destabilisieren.\n\nKürzen Sie Matryoshka-Embeddings dynamisch auf niedrigere Dimensionen wie 256 oder 512 für hochdurchsatzstarke mobile Vektorindizes und reservieren Sie die vollen 2048-dimensionalen Vektoren für die präzisen Re-Ranking-Stufen.\n\nNutzen Sie Multi-Granularity Visual Budgeting (MGVB), um visuelle Token-Budgets abhängig von der Komplexität der Textanfrage dynamisch auf grobe und feine Regionen zu verteilen.",
+ "source_sha256": "010c1605f88b67ba87b104c626022edb95afdc303cbd6c904b3638fb6fc75837",
+ "summary": "Tencents WeChat AI hat WePocketModel als Open Source veröffentlicht, eine multimodale Modellfamilie unter Apache-2.0-Lizenz in den Größen 2B und 4B, die für Edge-Geräte konzipiert ist. Die Architektur vereint Textgenerierung, Matryoshka-Embeddings mit einer Skalierung von 64 bis 2048 Dimensionen und strukturierte Entscheidungsausgaben in einem einzigen Backbone; Multi-Granularity Visual Budgeting verhindert dabei eine Verschlechterung beim Multi-Task-Training.",
+ "title": "Tencent WeChat stellt die On-Device-Multimodal-Familie WePocketModel als Open Source bereit",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

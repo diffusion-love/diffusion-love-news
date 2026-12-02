@@ -1,0 +1,11 @@
+{
+ "id": "n-d9526f31ba",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Lade die Pipeline zur Merkmalsextraktion für Audio und Text mit open_clip und dem vortrainierten CLAP2-Checkpoint, um den multimodalen Einbettungsraum zu initialisieren.\n\nExtrahiere normalisierte Audio-Einbettungen über die lokale Musikbibliothek, indem Audio-Wellenformen durch den Audio-Encoder mit variabler Länge verarbeitet werden, ohne manuelles Auffüllen auf feste Länge.\n\nKodiere natürlichsprachliche Suchanfragen wie Genre-, Stimmungs- oder Instrumentenbeschreibungen in den gemeinsamen Einbettungsraum und berechne die Skalarprodukt-Ähnlichkeit zu vorberechneten Track-Vektoren, um die am höchsten gerankten Ergebnisse zurückzugeben.\n\nMesse Inferenzlatenz und Retrieval-Genauigkeit für die Zielmusikgenres und vergleiche sie mit spezialisierten LAION-CLAP-Musik-Checkpoints, bevor größere CLAP2-Varianten eingesetzt werden, da ältere spezialisierte Gewichte eine überlegene Zero-Shot-Präzision liefern können.\n\nVorbehalten sind generative Music-Language-Architekturen wie TinyMU für umfangreiches Metadaten-Tagging und beschreibende Captioning-Aufgaben, nicht für den Hochdurchsatz-Vektorähnlichkeitssuche über große Musikbibliotheken.",
+ "source_sha256": "2a07302126c5db646184b4825b3b81a267fbe4aa972c13200b3fe7e995738f9a",
+ "summary": "Der Benchmark mit 2,986 gelabelten Tracks zeigte, dass kontrastive Modelle wie LAION-CLAP und CLAP2 eine schnellere Vektorsuche ermöglichen als generative Music-Language-Modelle wie TinyMU.",
+ "title": "Evaluation von CLAP2 und TinyMU für textbasiertes Musik-Retrieval",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-2f0676e3c5",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Suministre una imagen de entrada RGB junto con un trimap, generado por el usuario o por un modelo, que especifique las zonas de primer plano definido, de fondo definido y de transición desconocida.\n\nConcatene los canales RGB, la máscara de trimap y el alfa ruidoso inicial en un tensor de tokens espaciales unificado, alineado con el embedding de parches nativo del transformador de difusión en píxeles.\n\nEjecute un único pase directo a través del backbone del transformador de difusión en píxeles para predecir el matte alfa, sin bucles de muestreo iterativos.\n\nProcese el matte predicho con el módulo LayerShift para calibrar la opacidad regional, y con el High-Pass Refiner para restaurar los detalles de alta frecuencia de los bordes.\n\nUse difusión en el espacio de píxeles en lugar de modelos de difusión latente (LDMs) al hacer matting de detalles finos, como mechones de cabello y tejidos transparentes, para evitar los artefactos irreversibles de compresión del VAE.\n\nAsegúrese de que los trimaps definan claramente las regiones de primer plano y de fondo definidos, para que el módulo de calibración LayerShift pueda estimar y normalizar con precisión la opacidad regional.\n\nUtilice la inferencia de un único pase directo en lugar del muestreo de difusión en varios pasos, para minimizar la latencia computacional en los flujos de procesamiento de imágenes en producción.",
+ "source_sha256": "02a0df0d8847a582777e339d13de39421c6ab6e5b274150b8273899d24e40626",
+ "summary": "PixelMatte combina transformadores de difusión en píxeles con LayerShift y un refinamiento de paso alto para reducir los errores SAD y de gradiente entre un 24% y un 44% frente a RenderMatte en P3M-500-NP y AM-2K.",
+ "title": "PixelMatte demuestra benchmarks de matting por difusión en un solo paso",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

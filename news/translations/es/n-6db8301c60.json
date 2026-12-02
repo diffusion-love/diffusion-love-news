@@ -1,0 +1,11 @@
+{
+ "id": "n-6db8301c60",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Clona el repositorio e instala las dependencias de PyTorch para CPU junto con los requisitos del runtime GGUF indicados en inference/requirements-gguf.txt.\n\nCompila la biblioteca nativa en C++ del runtime (libwepm_gguf) con CMake y el submódulo llama.cpp fijado que se incluye en el proyecto, ejecutando python inference/build_gguf.py.\n\nDescarga el paquete de checkpoints cuantizados que contiene language-Q4_K_M.gguf y multimodal-BF16.gguf usando la Hugging Face CLI.\n\nAsigna el directorio del modelo a la variable de entorno WEPM_MODEL y ejecuta los scripts de tarea incluidos, como examples/cpu/generation/run.sh.\n\nDespliega el formato de cuantización Q4_K_M para el modelo de lenguaje junto con los pesos multimodales en BF16 para limitar la memoria residente a unos 3.42 GB sin desestabilizar los cálculos del proyector visual.\n\nTrunca dinámicamente los embeddings de Matryoshka a dimensiones más bajas, como 256 o 512, para índices vectoriales móviles de alto rendimiento, reservando los vectores completos de 2048 dimensiones para las etapas de re-ranking de precisión.\n\nAprovecha Multi-Granularity Visual Budgeting (MGVB) para asignar dinámicamente presupuestos de tokens visuales entre regiones gruesas y finas según la complejidad de la consulta de texto.",
+ "source_sha256": "010c1605f88b67ba87b104c626022edb95afdc303cbd6c904b3638fb6fc75837",
+ "summary": "Tencent WeChat AI ha publicado como código abierto WePocketModel, una familia de modelos multimodales con licencia Apache 2.0 en tamaños de 2B y 4B, diseñada para dispositivos de borde. La arquitectura unifica la generación de texto, los embeddings de Matryoshka con dimensiones que van de 64 a 2048 y las salidas de decisión estructuradas dentro de un único backbone, empleando un presupuesto visual de granularidad múltiple para evitar la degradación durante el entrenamiento multitarea.",
+ "title": "Tencent WeChat publica como código abierto la familia multimodal on-device WePocketModel",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

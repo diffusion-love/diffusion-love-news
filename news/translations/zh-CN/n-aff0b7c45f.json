@@ -1,0 +1,11 @@
+{
+ "id": "n-aff0b7c45f",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "在 EC2 上部署配置了 NeuronLink 互连架构的 Trainium3 UltraServer 集群。\n\n使用原生 vLLM Neuron 后端集成部署混合专家（Mixture-of-Experts）模型，以绕过自定义服务封装层。\n\n配置大规模专家并行和 FP4 压缩精度，以在 UltraServer 芯片间最大化吞吐量。\n\n面向高吞吐、多轮智能体工作负载，此类场景输入上下文较长，且单 token 成本占主导，因此启用前缀缓存。\n\n当 P90 首 token 时间（time-to-first-token）较为敏感时，需考虑非对称延迟特征，通过缓冲或预取请求加以应对。\n\n使用标准 vLLM 服务接口，以保持模型在 AWS 自研芯片与 GPU 环境之间的可移植性。",
+ "source_sha256": "180402aae7d3ca88da7b9c2908e89c0de78354e7b1d883541d2f3cc562215f50",
+ "summary": "AgentX 基准评测在 Trainium3 UltraServer 集群上评估了一个 744B 参数模型（FP4 精度），其中 vLLM Neuron 集成直接基于 NeuronLink-v4 和 NeuronSwitch-v1 架构运行。",
+ "title": "Amazon Trainium3 UltraServer 在 AgentX 上完成基准测试，采用 vLLM Neuron 后端",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

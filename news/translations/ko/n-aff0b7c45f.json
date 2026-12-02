@@ -1,0 +1,11 @@
+{
+ "id": "n-aff0b7c45f",
+ "lang": "ko",
+ "model": "claude-haiku-5-5",
+ "research_notes": "NeuronLink 상호연결 패브릭으로 구성된 EC2 Trainium3 UltraServer 클러스터를 프로비저닝합니다.\n\n사용자 정의 서빙 래퍼를 우회하기 위해 네이티브 vLLM Neuron 백엔드 통합을 사용하여 mixture-of-experts 모델을 배포합니다.\n\nUltraServer 칩 전반의 처리량을 극대화하기 위해 넓은 expert parallelism과 FP4 압축 정밀도를 구성합니다.\n\n토큰당 비용이 지배적인 경우, 광범위한 입력 컨텍스트와 prefix caching을 활용하는 고처리량 멀티턴 에이전트 워크로드를 대상으로 합니다.\n\nP90 time-to-first-token이 민감한 경우, 요청을 버퍼링하거나 프리페치하여 비대칭적인 지연 시간 프로파일을 고려합니다.\n\nAWS 자체 실리콘과 GPU 환경 간 모델 이식성을 유지하기 위해 표준 vLLM 서빙 인터페이스를 사용합니다.",
+ "source_sha256": "180402aae7d3ca88da7b9c2908e89c0de78354e7b1d883541d2f3cc562215f50",
+ "summary": "AgentX 벤치마크 평가에서는 Trainium3 UltraServer 클러스터에서 FP4 정밀도의 744B 파라미터 모델을 평가했으며, vLLM Neuron 통합은 NeuronLink-v4 및 NeuronSwitch-v1 패브릭을 통해 직접 동작했습니다.",
+ "title": "vLLM Neuron 백엔드를 적용한 Amazon Trainium3 UltraServer의 AgentX 벤치마크 결과",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

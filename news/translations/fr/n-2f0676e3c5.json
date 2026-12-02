@@ -1,0 +1,11 @@
+{
+ "id": "n-2f0676e3c5",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Fournissez une image RGB d'entrée accompagnée d'un trimap correspondant, généré par l'utilisateur ou par un modèle, qui délimite les zones de premier plan certain, d'arrière-plan certain et de transition inconnue.\n\nConcaténez les canaux RGB, le masque trimap et l'alpha bruité initial en un tenseur de tokens spatiaux unifié, aligné sur l'embedding de patchs natif du transformeur de diffusion dans l'espace pixel.\n\nExécutez une seule passe avant dans le backbone du transformeur de diffusion dans l'espace pixel pour prédire le matte alpha, sans boucles d'échantillonnage itératives.\n\nFaites passer le matte prédit dans le module LayerShift pour calibrer l'opacité régionale, puis dans le High-Pass Refiner pour restaurer les détails de bordure haute fréquence.\n\nUtilisez la diffusion dans l'espace pixel plutôt que les modèles de diffusion latente (LDM) lorsque vous détourez des détails fins tels que les mèches de cheveux et les tissus transparents, afin d'éviter les artefacts irréversibles de compression du VAE.\n\nVeillez à ce que les trimaps définissent clairement les régions de premier plan et d'arrière-plan certains, afin que le module de calibration LayerShift puisse estimer et normaliser précisément l'opacité régionale.\n\nPrivilégiez l'inférence en une seule passe avant plutôt que l'échantillonnage de diffusion en plusieurs étapes, afin de minimiser la latence de calcul dans les flux de traitement d'images en production.",
+ "source_sha256": "02a0df0d8847a582777e339d13de39421c6ab6e5b274150b8273899d24e40626",
+ "summary": "PixelMatte associe des transformeurs de diffusion dans l'espace pixel à LayerShift et à un affinage haute fréquence pour réduire les erreurs SAD et de gradient de 24 % à 44 % par rapport à RenderMatte sur P3M-500-NP et AM-2K.",
+ "title": "PixelMatte démontre des benchmarks de détourage par diffusion en une seule passe",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

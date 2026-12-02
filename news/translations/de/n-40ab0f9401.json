@@ -1,0 +1,11 @@
+{
+ "id": "n-40ab0f9401",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Stellen Sie ein RGB-Eingabebild zusammen mit einer entsprechenden, vom Nutzer oder vom Modell erzeugten Trimap bereit, die eindeutige Vordergrund- und Hintergrundbereiche sowie unbestimmte Übergangszonen festlegt.\n\nVerketten Sie die RGB-Kanäle, die Trimap-Maske und das anfängliche verrauschte Alpha zu einem einheitlichen räumlichen Token-Tensor, der auf das native Patch-Embedding des Pixel-Diffusion-Transformers abgestimmt ist.\n\nFühren Sie einen einzigen Vorwärtsdurchlauf durch das Backbone des Pixel-Diffusion-Transformers aus, um die Alpha-Matte ohne iterative Sampling-Schleifen vorherzusagen.\n\nVerarbeiten Sie die vorhergesagte Matte mit dem LayerShift-Modul, um die regionale Deckkraft zu kalibrieren, und mit dem High-Pass Refiner, um hochfrequente Randdetails wiederherzustellen.\n\nSetzen Sie Pixel-Diffusion statt Latent-Diffusion-Modellen (LDMs) ein, wenn feine Details wie Haarsträhnen und transparente Stoffe gematted werden, um irreversible VAE-Kompressionsartefakte zu vermeiden.\n\nStellen Sie sicher, dass die Trimaps eindeutige Vordergrund- und Hintergrundregionen definieren, damit das LayerShift-Kalibrierungsmodul die regionale Deckkraft genau schätzen und normalisieren kann.\n\nNutzen Sie Inferenz mit einem einzigen Vorwärtsdurchlauf statt mehrstufigem Diffusions-Sampling, um die Rechenlatenz in produktiven Bildverarbeitungs-Workflows zu minimieren.",
+ "source_sha256": "58d9211bf6a64a0249297bc189111e8888a228165a5776076c360250036fa6fb",
+ "summary": "PixelMatte wendet Pixel-Diffusion in einem einzigen Durchlauf auf Trimap-gesteuertes Matting über 7B- und 8B-Foundation-Backbones an, um feine Haare und transluzente Ränder zu erhalten; die offiziellen Repositories sind noch nicht veröffentlicht.",
+ "title": "PixelMatte validiert VAE-freies Alpha-Matting auf Modellen mit 7B und 8B Parametern",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

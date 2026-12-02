@@ -1,0 +1,11 @@
+{
+ "id": "n-089fab868e",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Fournissez une image RGB d'entrée accompagnée d'un trimap correspondant, généré par l'utilisateur ou par un modèle, qui délimite les zones certaines de premier plan et d'arrière-plan ainsi que les zones de transition inconnues.\n\nConcaténez les canaux RGB, le masque trimap et l'alpha bruité initial dans un tenseur de tokens spatiaux unifié, aligné sur l'embedding de patchs natif du transformeur de diffusion en espace pixel.\n\nExécutez une passe avant unique à travers le backbone du transformeur de diffusion en espace pixel pour prédire le matte alpha, sans boucles d'échantillonnage itératives.\n\nFaites passer le matte prédit par le module LayerShift pour calibrer l'opacité régionale, puis par le High-Pass Refiner pour restaurer les détails de bord haute fréquence.\n\nDéployez la diffusion en espace pixel plutôt que les modèles de diffusion latente (LDM) pour le matting de détails fins tels que les mèches de cheveux et les tissus transparents, afin d'éviter les artefacts irréversibles de compression du VAE.\n\nVeillez à ce que les trimaps définissent clairement les régions certaines de premier plan et d'arrière-plan, afin que le module de calibration LayerShift puisse estimer et normaliser avec précision l'opacité régionale.\n\nUtilisez une inférence en passe avant unique plutôt qu'un échantillonnage de diffusion en plusieurs étapes, afin de minimiser la latence de calcul dans les workflows de traitement d'images en production.",
+ "source_sha256": "4bd55521ab604b9b25f9898381a4761fc19b99046210e336ea91f92af6e8b976",
+ "summary": "PixelMatte présente une méthode de matting d'images qui adapte des transformeurs de diffusion en espace pixel pré-entraînés afin de contourner les artefacts de reconstruction du VAE, avec un code annoncé comme prochainement disponible.",
+ "title": "PixelMatte introduit une architecture de diffusion en espace pixel pour le matting alpha",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}
