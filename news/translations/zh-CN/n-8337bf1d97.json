@@ -1,0 +1,11 @@
+{
+ "id": "n-8337bf1d97",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "需要应用自行运行智能体或业务工作流时，选择 Client 模式；需要 QwenCloud 调用已配置的后端模型时，选择 Responses 模式。通过函数调用（function calling）定义业务工具。\n\n连接新加坡或北京地区的 `/api-ws/v1/live` 端点时，附带 `model=qwen-audio-3.1-live`，并使用 Bearer 形式的 DashScope API 密钥打开 WebSocket 会话。\n\n发送 `session.update`，等待 `session.updated`，然后通过 `session.input_audio.append` 以流式方式发送 Base64 编码的 16 kHz、16 位单声道 PCM 音频；解码返回的 24 kHz、16 位单声道 PCM 音频增量数据。\n\n该模型适用于需要任务委派的实时对话，而不应将其作为普通低成本语音聊天的默认选择。\n\n将集成从 `/api-ws/v1/realtime` 迁移到 `/api-ws/v1/live`；旧路由仍可使用，但已不再维护。\n\n应明确结束或避免空闲会话，因为静音和空闲时间均计入可计费的会话时长，且每个连接的最低计费时长为三秒。\n\nQwen-Audio-3.1-Live 仅用于带任务委派的语音对话；QwenCloud 的模型选型指南将其与 Realtime 系列模型区分开来，后者面向普通语音助手和客服对话。",
+ "source_sha256": "39b755bbd4ab8c706930bcb7c73cd1fddedecd1a72e9526c243e518d7a9b17e1",
+ "summary": "QwenCloud 文档将 `qwen-audio-3.1-live` 列为服务端点模型，并在连接建立后通过 `session.update` 选择前端语音模型。公开的模型文档未发布基准测试结果。",
+ "title": "Qwen-Audio-3.1-Live 通过会话选择前端语音模型",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

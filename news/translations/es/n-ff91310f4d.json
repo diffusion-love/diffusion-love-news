@@ -1,0 +1,11 @@
+{
+ "id": "n-ff91310f4d",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Elija el modo Client cuando la aplicación deba ejecutar sus propios agentes o su propio flujo de trabajo de negocio; elija el modo Responses cuando QwenCloud deba invocar el modelo de backend configurado. Defina las herramientas de negocio mediante function calling.\n\nAbra una sesión WebSocket contra el endpoint `/api-ws/v1/live` de Singapur o Pekín, con `model=qwen-audio-3.1-live` y una clave de API de DashScope como Bearer.\n\nEnvíe `session.update`, espere `session.updated` y, a continuación, transmita audio PCM mono de 16 bits y 16 kHz codificado en Base64 mediante `session.input_audio.append`; decodifique los fragmentos de audio PCM mono de 16 bits y 24 kHz que se devuelven.\n\nUse el modelo para conversaciones en tiempo real que requieran delegación de tareas, en lugar de considerarlo la opción predeterminada para el chat de voz ordinario de bajo coste.\n\nMigre las integraciones de `/api-ws/v1/realtime` a `/api-ws/v1/live`; la ruta antigua sigue disponible, pero ya no se mantiene.\n\nFinalice explícitamente las sesiones inactivas o evite que se produzcan, ya que el silencio y el tiempo de inactividad forman parte de la duración facturable de la sesión, con un mínimo de tres segundos por conexión.\n\nReserve Qwen-Audio-3.1-Live para conversaciones de voz con delegación de tareas; la guía de selección de modelos de QwenCloud lo distingue de sus modelos Realtime, destinados a conversaciones ordinarias de asistentes de voz y atención al cliente.",
+ "source_sha256": "6e0ec08649198e8919a5ceab59bb7f6a7e53a52016f0e23fecc0f85e36f6aab5",
+ "summary": "QwenCloud indica que Qwen-Audio-3.1-Live cuesta $0.000710 por segundo en Singapur, con un cargo mínimo de sesión de tres segundos y hasta cinco conexiones WebSocket simultáneas.",
+ "title": "Qwen-Audio-3.1-Live documenta la facturación por sesión y los límites de conexión",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

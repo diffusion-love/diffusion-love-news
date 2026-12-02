@@ -1,0 +1,11 @@
+{
+ "id": "n-8337bf1d97",
+ "lang": "ko",
+ "model": "claude-haiku-5-5",
+ "research_notes": "실행 주체가 자체 에이전트나 비즈니스 워크플로를 직접 운영해야 한다면 Client 모드를, QwenCloud가 설정된 백엔드 모델을 직접 호출하도록 하려면 Responses 모드를 선택하십시오. 비즈니스 도구는 function calling을 통해 정의하십시오.\n\nSingapore 또는 Beijing의 `/api-ws/v1/live` 엔드포인트에 `model=qwen-audio-3.1-live`와 Bearer DashScope API 키를 사용하여 WebSocket 세션을 여십시오.\n\n`session.update`를 전송하고 `session.updated`를 기다린 다음, Base64로 인코딩된 16 kHz, 16비트 모노 PCM을 `session.input_audio.append`로 스트리밍하십시오. 반환되는 24 kHz, 16비트 모노 PCM 오디오 델타는 디코딩하십시오.\n\n이 모델은 일반적인 저비용 음성 대화의 기본 선택지로 쓰기보다는, 작업 위임이 필요한 실시간 대화에 사용하십시오.\n\n통합 코드를 `/api-ws/v1/realtime`에서 `/api-ws/v1/live`로 마이그레이션하십시오. 기존 경로는 여전히 사용할 수 있지만 더 이상 유지 관리되지 않습니다.\n\n무음과 유휴 시간도 과금되는 세션 시간에 포함되며 연결당 최소 3초가 청구되므로, 유휴 세션은 명시적으로 종료하거나 만들지 않도록 하십시오.\n\nQwen-Audio-3.1-Live는 작업 위임이 포함된 음성 대화에 한정하여 사용하십시오. QwenCloud의 모델 선택 가이드는 일반적인 음성 어시스턴트 및 고객 서비스 대화용 Realtime 모델과 이 모델을 구분하고 있습니다.",
+ "source_sha256": "39b755bbd4ab8c706930bcb7c73cd1fddedecd1a72e9526c243e518d7a9b17e1",
+ "summary": "QwenCloud는 `qwen-audio-3.1-live`를 서비스 엔드포인트 모델로 문서화하고 있으며, 연결 후 `session.update`를 통해 프론트엔드 음성 모델을 선택합니다. 공개된 모델 문서에는 벤치마크 결과가 게시되어 있지 않습니다.",
+ "title": "Qwen-Audio-3.1-Live는 세션에서 선택되는 프론트엔드 음성 모델을 사용합니다",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-8337bf1d97",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Wählen Sie den Client-Modus, wenn die Anwendung eigene Agenten oder einen eigenen Geschäftsablauf ausführen muss; wählen Sie den Responses-Modus, wenn QwenCloud das konfigurierte Backend-Modell aufrufen soll. Definieren Sie Geschäftswerkzeuge über Function Calling.\n\nÖffnen Sie eine WebSocket-Sitzung mit dem `/api-ws/v1/live`-Endpunkt in Singapur oder Peking, mit `model=qwen-audio-3.1-live` und einem Bearer-DashScope-API-Schlüssel.\n\nSenden Sie `session.update`, warten Sie auf `session.updated` und streamen Sie anschließend Base64-kodiertes 16-kHz-, 16-Bit-Mono-PCM über `session.input_audio.append`; dekodieren Sie die zurückgelieferten 24-kHz-, 16-Bit-Mono-PCM-Audio-Deltas.\n\nVerwenden Sie das Modell für Echtzeitgespräche, die eine Aufgabendelegation erfordern, und nicht als Standardwahl für gewöhnliche, kostengünstige Sprachchats.\n\nMigrieren Sie Integrationen von `/api-ws/v1/realtime` zu `/api-ws/v1/live`; die alte Route bleibt verfügbar, wird aber nicht mehr gepflegt.\n\nBeenden Sie inaktive Sitzungen explizit oder vermeiden Sie sie, da Stille und Leerlaufzeit als abrechenbare Sitzungsdauer gelten, mit einer Mindestdauer von drei Sekunden pro Verbindung.\n\nReservieren Sie Qwen-Audio-3.1-Live für Sprachgespräche mit Aufgabendelegation; der Leitfaden zur Modellauswahl von QwenCloud unterscheidet es von seinen Realtime-Modellen für gewöhnliche Sprachassistenten- und Kundenservice-Gespräche.",
+ "source_sha256": "39b755bbd4ab8c706930bcb7c73cd1fddedecd1a72e9526c243e518d7a9b17e1",
+ "summary": "QwenCloud dokumentiert `qwen-audio-3.1-live` als das Modell des Dienst-Endpunkts und wählt das Frontend-Sprachmodell nach dem Verbindungsaufbau über `session.update` aus. Die öffentliche Modelldokumentation veröffentlicht keine Benchmark-Ergebnisse.",
+ "title": "Qwen-Audio-3.1-Live verwendet ein sitzungsabhängig gewähltes Frontend-Sprachmodell",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-71a7d4600a",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Man geht von einem Basis-Vision-Language-Modell aus und nutzt dessen Fehler, um Scaffold-Einträge vorzuschlagen, etwa Verfahren oder feinere Bildansichten.\n\nEin Eintrag wird nur beibehalten, wenn sein Gewinn im Akzeptanztest des Projekts mit jeweils ausgelassenem Benchmark (Leave-one-benchmark-out) auf disjunkten Validierungsfragen verallgemeinert.\n\nFür jeden akzeptierten Eintrag wird das scaffoldete Modell als Teacher und das Modell mit der ursprünglichen Anfrage als Student betrieben; daraus werden ReGap-Signale abgeleitet und eine ReKey-Bearbeitung angepasst. Anschließend wird der bearbeitete Checkpoint ohne den Eintrag in der Anfrage eingesetzt.\n\nJeder Kandidat für einen Scaffold-Eintrag wird auf Fragen validiert, die disjunkt zu denen sind, mit denen er erzeugt wurde; allgemeine Einträge werden mit jeweils ausgelassenem Benchmark getestet.\n\nBearbeitungen bleiben einzeln zuordenbar, und der exportierte Checkpoint wird auf zurückgehaltenen Daten evaluiert, statt anzunehmen, dass ein Scaffold-Gewinn sich auf die Gewichte überträgt.",
+ "source_sha256": "a8dd967b9730a6773826b9e63a45e2b7ce6964094d223fe87ba11f486734d81c",
+ "summary": "BaseRSI beschreibt eine Forschungsmethode, die Prompt- und visuelles Ansichts-Scaffolding weiterentwickelt und akzeptiertes Verhalten anschließend über Bearbeitungen auf Basis von Vorwärtsdurchläufen in die Modellgewichte überträgt. Die Autoren berichten Ergebnisse auf zehn Benchmarks für visuelles Schlussfolgern; die öffentliche Implementierung ist ein Forschungsrepositorium.",
+ "title": "BaseRSI stellt eine trainingsfreie Internalisierung von Harnesses für Vision-Language-Modelle vor",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

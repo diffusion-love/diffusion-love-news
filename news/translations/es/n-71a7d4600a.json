@@ -1,0 +1,11 @@
+{
+ "id": "n-71a7d4600a",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Parte de un modelo base de visión y lenguaje y utiliza sus fallos para proponer entradas de andamiaje, como procedimientos o vistas más finas de la imagen.\n\nConserva una entrada solo después de que su ganancia se generalice bajo la prueba de aceptación de dejar-un-benchmark-fuera del proyecto, con preguntas de validación disjuntas.\n\nPara cada entrada aceptada, ejecuta el modelo con andamiaje como profesor y el modelo con la solicitud original como estudiante; deriva las señales de ReGap y ajusta una edición ReKey, y luego despliega el checkpoint editado sin la entrada en la solicitud.\n\nValida cada entrada candidata de andamiaje con preguntas disjuntas de las que se usaron para crearla, y prueba las entradas generales con un benchmark retenido.\n\nMantén las ediciones individualmente atribuibles y evalúa el checkpoint exportado con datos held-out, en lugar de asumir que una ganancia del andamiaje se transfiere a los pesos.",
+ "source_sha256": "a8dd967b9730a6773826b9e63a45e2b7ce6964094d223fe87ba11f486734d81c",
+ "summary": "BaseRSI describe un método de investigación que hace evolucionar el andamiaje de prompts y de vistas visuales, y luego transfiere el comportamiento aceptado a los pesos del modelo mediante ediciones basadas en el paso hacia adelante (forward-pass). Los autores informan resultados en diez benchmarks de razonamiento visual; la implementación pública es un repositorio de investigación.",
+ "title": "BaseRSI presenta la internalización de arnés sin entrenamiento para modelos de visión y lenguaje",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

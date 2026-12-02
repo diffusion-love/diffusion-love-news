@@ -1,0 +1,11 @@
+{
+ "id": "n-87dac07631",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "先下载剪枝版 Transformer 以及 FLUX.1 的 `ae.safetensors` VAE，然后将它们分别放入 ComfyUI 的 diffusion-model 和 VAE 文件夹中。\n\n为 PyTorch 或 Apple MLX 安装对应的自定义节点集，重启 ComfyUI，然后加载随附的工作流。\n\n可选择 ×1、×2 或 ×4；建议从创造力 4 开始，当保留输入内容比增添纹理更重要时，将其调低。\n\n当需要与官方模型输出完全一致时，请使用官方模型：剪枝模型可能会在分辨率不足的区域合成不同的细微纹理。\n\n仅在使用较新版本的 ComfyUI 时才使用 int8 文件，以获得其预期的速度优势；在不支持的硬件上，它仍能保留内存优势，但运行速度可能与完整文件相当。\n\n对于 ×8，请串联一次 ×4 处理和一次 ×2 处理，而不是期望原生的 ×8 模式。",
+ "source_sha256": "053ef1628b5335b3a9504e59851283b6d422a34e7c18e2ae47bfb81efe3ce75b",
+ "summary": "这是一个由社区维护、采用 MIT 许可证的 Kandinsky ImageSR 2.0 衍生版本，新增剪枝 Transformer、自定义 ComfyUI 节点，以及 PyTorch 和 Apple MLX 工作流。",
+ "title": "Kandinsky-ImageSR-2.0-Prune-2.7B 发布",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

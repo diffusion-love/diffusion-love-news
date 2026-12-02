@@ -1,0 +1,11 @@
+{
+ "id": "n-c8eb6cc594",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "首先创建 TokenHub API 密钥，然后提交图生 3D 任务，模型为 `hy-3d-3.6`，输入可以是 base64 图像或图像 URL。\n\n进行多视图生成时，通过 `image_url` 提供正面图像，并至少添加一个其他受支持的视角。\n\n轮询返回的任务 ID，直到其状态为 `completed`，然后从返回数据中下载结果 URL 或预览 URL。\n\n当流程要求输出面数与请求值严格一致时，使用 `face_strict_mode`；否则，将 `face_count` 视为目标值，系统可能会因几何误差对其进行调整。\n\n带纹理输出选择 `Normal`，无纹理网格选择 `Geometry`；在 Geometry 模式下，纹理、PBR、接缝和光照参数会被忽略。\n\n当下游渲染器需要反照率（albedo），而不是参考图像中烘焙的光照和阴影时，请关闭 `bake_lighting`。",
+ "source_sha256": "25cfc51eab48e09d34e43025244dd471eee4bf1e7a248174704c99898e7b0daf",
+ "summary": "Hy3D 3.6 已以模型 `hy-3d-3.6` 的形式在腾讯云 TokenHub 上线，支持图像和多视图输入，可配置最高 200 万的面数目标，以及最高 8K 的纹理设置。",
+ "title": "腾讯通过 TokenHub 推出 Hy3D 3.6",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}
