@@ -1,0 +1,11 @@
+{
+ "id": "n-46b74a3df5",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Eine NVIDIA-GPU mit CUDA verwenden. Das Upstream-Projekt FlashVSR+ nennt als Voraussetzungen Linux, Python 3.10 sowie Conda oder eine venv und weist darauf hin, dass die Pipeline keine CPU-Inferenz unterstützt.\n\nFür das Upstream-Projekt eine Python-3.10-Umgebung anlegen, pip install -r requirements.txt ausführen und danach pip install -e . --no-deps. Das Flag --no-deps ist absichtlich gesetzt: Es verhindert, dass die Installation eine bestehende PyTorch/CUDA-Umgebung verändert.\n\nFür den gekachelten ComfyUI-Node den Branch spatial-tiling des Forks in den Ordner custom_nodes von ComfyUI klonen. Anschließend Kachelbreite, Kachelhöhe und Überlappung festlegen und einen Überblendungsmodus wählen (Kosinus, linear oder Gauß).\n\nDas Upstream-FlashVSR+ verlangt, dass Eingabehöhe und Eingabebreite jeweils durch 128 teilbar sind. Das bei der Wahl der Eingabegrößen berücksichtigen und prüfen, ob der gekachelte Node dieselbe Einschränkung hat.\n\nBei Videos mit starker Bewegung empfiehlt das Upstream-Projekt, --temporal-compression von dem Standardwert 4 auf 2 oder 1 zu senken, um die Details der Bewegung besser zu erhalten. Bei langen Videos liest und schreibt eine numerische Angabe für --decode-every das Video segmentweise, anstatt die gesamte Eingabe zu laden.\n\nDrittanbieter-Nodes als nicht verifiziert behandeln: Die Upstream-Autoren erklären, dass Community-Integrationen nicht offiziell getestet werden.",
+ "source_sha256": "805de8d394c181e58138dc2fad93f578b8e1a0f8a6ed15f7195db5671220de73",
+ "summary": "Ein Fork von FlashVSR+ für ComfyUI skaliert Videos hoch, indem Frames in sich überlappende Kacheln zerlegt werden, damit er auch für NVIDIA-GPUs mit geringem Speicher geeignet ist. Er bietet eine einstellbare Kachelgröße und Überlappung, drei Modi zum Überblenden der Kantenbereiche sowie Ausgänge für Frames, Audio und Bildrate.",
+ "title": "Gekachelter FlashVSR+-Fork für ComfyUI veröffentlicht",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

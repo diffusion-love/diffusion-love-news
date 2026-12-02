@@ -1,0 +1,11 @@
+{
+ "id": "n-797421393e",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "在安装 vLLM 之前，先选择支持加速器的安装方式，并创建独立的 Python 环境。\n\n离线场景下，通过 Python API 加载受支持的模型，并提交一批提示词。\n\n在线场景下，启动官方文档中的 OpenAI 兼容服务器，并使用对应的客户端 API 端点。\n\n部署时请固定发布版本的镜像或 wheel 包，而不是依赖未带版本号的制品。\n\n安装路径应与目标加速器匹配；vLLM 为 NVIDIA CUDA、AMD ROCm、Intel XPU、Apple Silicon、CPU 和插件分别提供了独立的安装路径。\n\n当启动延迟很重要时，可在较新的 NVIDIA GPU 上预先下载编译好的内核；否则 vLLM 可能会在启动期间下载并编译这些内核。\n\n对 runner、缓存和环境变量的改动应视为升级工作：v0.30.0 移除了此前已弃用的环境变量，并更改了若干服务接口。",
+ "source_sha256": "329c921a64123f4ea3d3ab9085209ea13bec9ea57e9c221b876a85fb79871ce4",
+ "summary": "该候选发布版本在 CUDA 12.x 构建镜像中跳过了 snapshot 运行时。",
+ "title": "vLLM v0.31.0rc1 修改 CUDA 12.x 镜像 CI",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

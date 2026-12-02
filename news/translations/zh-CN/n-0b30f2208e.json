@@ -1,0 +1,11 @@
+{
+ "id": "n-0b30f2208e",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "无需安装任何内容，即可通过项目页面和代码仓库中链接的托管演示来试用该模型。\n\n如需本地使用，请克隆代码仓库并创建 Python 3.10 的 conda 环境。为 CUDA 12.9 安装 PyTorch 2.8.0 和 torchvision 0.23.0，然后安装 torch_scatter 以及所列的其他依赖。将代码仓库的父目录添加到 PYTHONPATH 中。推理无需其他额外步骤。\n\n运行 demo.py 可对视频进行追踪并可视化结果（Rerun 3D 查看器、2D 叠加 MP4 视频，以及可选的 Weights & Biases 日志记录）。demo_hf.py 提供 Python API 和轻量级 CLI，可提取并保存追踪张量，且不依赖可视化相关组件。\n\n若有深度信息和相机位姿，请提供它们。否则，该工具会借助 VGGT-Ω 等前馈式 3D 重建模型即时估算。\n\n在快速、大位移运动以及重复或低纹理背景下，追踪效果可能会下降，因此在处理此类视频时请检查结果。\n\n仅在需要训练时，才构建可变形注意力的 CUDA 扩展。将 TORCH_CUDA_ARCH_LIST 设置为你的 GPU 架构，并将 CUDA_HOME 设置为与 Torch 构建版本匹配的工具包。",
+ "source_sha256": "447a8003708d2c2dd74e990efe2133f074ddad65e8a720bd4c503f09281a22fa",
+ "summary": "TrackEverything 可在 1000+ 帧的视频中，将所有可见点追踪为世界坐标系下持久的 3D 轨迹，并在每个时间窗口内进行静态/动态分类，同时在 3D 表示中去除重复点。在 TAPVid-3D 上，其 APD 比开源稠密 3D 追踪器高出 20% 以上，且所需 GPU 显存不足 40 GB。其代码现已发布在 GitHub 上。",
+ "title": "CMU 与 Meta 推出 TrackEverything：面向长视频的稠密 3D 追踪器",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-e975d94bea",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Usa una GPU de consumo Blackwell (GB10, sm_121, o de la serie RTX 50, sm_120). Clona el fork con `git clone https://github.com/IST-DASLab/disaggregated-llama.cpp.git llama.cpp && cd llama.cpp`.\n\nCompila con CUDA: `cmake -B build -DLLAMA_BUILD_BORINGSSL=ON -DGGML_CUDA=ON -DCMAKE_BUILD_TYPE=Release` y luego `cmake --build build -j`.\n\nInicia el servidor con un decodificador y el repositorio de prefill: `./build/bin/llama-server -ngl 99 -hf unsloth/Qwen3.8-27B-GGUF:IQ1_S --odp-blocks ISTA-DASLab/Qwen3.8-27B-disaggregated-NVFP4-prefill`. Ambas mitades se descargan desde el Hub, y la variante de prefill se elige a partir del decodificador. Para un decodificador local, sustituye `-hf ...` por `-m path/to/decoder.gguf`.\n\nEmpareja cada variante de prefiller con el GGUF de decodificador contra el que fue entrenada, porque cada prefiller complementa un checkpoint de decodificación concreto. Revisa la línea del log del servidor 'odp: prefill variant ...' para confirmar qué variante se seleccionó.\n\nNo modifiques el micro-lote (-ub). Se eleva a 8192 para que el checkpoint se transmita una vez por lote, y un lote menor implica más cargas desde SSD.\n\nPara hacer benchmarking, pasa `-cram 0 -ctxcp 0`. De lo contrario, el servidor divide los prompts para guardar el estado recurrente en snapshots, y cada división vuelve a transmitir el checkpoint completo desde SSD.\n\nSi fijas una arquitectura CUDA, usa 120a o 121a. Los targets 120/121 simples o la familia 120f fallan al ensamblar la MMA FP4 con escalado por bloques.",
+ "source_sha256": "a01e960f53458afd97218bfb3fa725f9fde160f722690d1b4afb04e61cedad00",
+ "summary": "Los investigadores publicaron un checkpoint de prefill en NVFP4 para Qwen3.8-27B que se transmite desde SSD y se empareja con decodificadores GGUF de 1–2 bits. La ficha del modelo indica que los kernels publicados ofrecen una aceleración de aproximadamente 1.3x y que el prefiller recupera aproximadamente la mitad de la precisión perdida por una cuantización agresiva.",
+ "title": "Cuantización desagregada reparte el prefill y la decodificación entre distintas cuantizaciones",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

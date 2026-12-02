@@ -1,0 +1,11 @@
+{
+ "id": "n-e975d94bea",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "使用 Blackwell 消费级 GPU（GB10，sm_121，或 RTX 50 系列，sm_120）。克隆该分支：`git clone https://github.com/IST-DASLab/disaggregated-llama.cpp.git llama.cpp && cd llama.cpp`。\n\n启用 CUDA 构建：`cmake -B build -DLLAMA_BUILD_BORINGSSL=ON -DGGML_CUDA=ON -DCMAKE_BUILD_TYPE=Release`，然后执行 `cmake --build build -j`。\n\n使用解码器和预填充仓库启动服务器：`./build/bin/llama-server -ngl 99 -hf unsloth/Qwen3.8-27B-GGUF:IQ1_S --odp-blocks ISTA-DASLab/Qwen3.8-27B-disaggregated-NVFP4-prefill`。两部分都从 Hub 下载，预填充变体由解码器决定。若使用本地解码器，请将 `-hf ...` 替换为 `-m path/to/decoder.gguf`。\n\n请将每个预填充器变体与其训练时所用的解码器 GGUF 配对，因为每个预填充器都只与一个特定的解码检查点互补。请检查服务器日志中的 'odp: prefill variant ...' 一行，以确认选中的是哪个变体。\n\n不要修改微批次大小（-ub）。它已被提高到 8192，使检查点在每个批次中只流式读取一次；批次更小则意味着更多的 SSD 加载。\n\n进行基准测试时，请传入 `-cram 0 -ctxcp 0`。否则服务器会拆分提示词以快照循环状态，而每次拆分都会从 SSD 重新流式读取完整检查点。\n\n如果需要指定 CUDA 架构，请使用 120a 或 121a。仅使用 120/121 或 120f 系列时，无法汇编分块缩放 FP4 MMA。",
+ "source_sha256": "a01e960f53458afd97218bfb3fa725f9fde160f722690d1b4afb04e61cedad00",
+ "summary": "研究人员发布了面向 Qwen3.8-27B 的 NVFP4 预填充检查点，该检查点可从 SSD 流式读取，并可与 1–2 比特的 GGUF 解码器配合使用。模型卡称，所发布的内核可带来约 1.3 倍的加速，并且预填充器能够恢复因激进量化而损失的约一半精度。",
+ "title": "解耦量化：将预填充与解码分置于不同的量化方案",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

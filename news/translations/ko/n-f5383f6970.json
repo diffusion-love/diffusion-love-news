@@ -1,0 +1,11 @@
+{
+ "id": "n-f5383f6970",
+ "lang": "ko",
+ "model": "claude-haiku-5-5",
+ "research_notes": "ComfyUI Manager에서 확장을 설치한 다음 ComfyUI를 재시작하십시오. 또는 `ComfyUI/custom_nodes` 아래에 저장소를 클론하고 ComfyUI 자체 Python 인터프리터로 `requirements.txt`를 설치할 수도 있습니다.\n\n업스케일링의 경우 IMAGE 배치를 RTX Video Super Resolution에 연결하고, 리사이즈 방식과 품질 모드를 선택한 다음, `upscaled_images`를 저장 노드나 하위 노드로 보내십시오.\n\n프레임 보간의 경우 RTX Video Frame Generation에 순서가 있는 프레임을 최소 두 장 이상 입력하고, 재생 시간을 보존하기 위해 멀티플라이어 모드 출력을 원본 프레임 레이트에 선택한 배수를 곱한 값으로 인코딩하십시오.\n\nSDR에서 HDR로의 변환의 경우 디코딩된 프레임을 RTX Video HDR에 통과시키고, 하위 인코더나 이미지 도구가 결과를 SDR이 아닌 BT.2020/HLG 또는 BT.2020/PQ로 해석하도록 설정하십시오.\n\n세 가지 효과가 모두 필요할 때는 문서에 명시된 마무리 순서, 즉 Super Resolution, Frame Generation, HDR 순서를 따르십시오.\n\n긴 HDR 작업의 경우 메모리 사용량을 제한하기 위해 프레임을 청크 단위로 처리한 뒤 결과를 결합하십시오.\n\nHDR 노드 출력을 일반 SDR/sRGB 데이터로 취급하지 마십시오. 하위 인코더에서 선택한 HDR 전달 함수를 유지해야 합니다.\n\n서로 다른 NvVFX 효과 유형을 사용하는 다중 GPU 작업의 경우, 한 실무자는 GPU 선택이 SDK 전역으로 보고되므로 단계별 처리를 권장합니다. 즉 한 효과 유형의 처리를 마친 후 닫고, 그다음 효과를 실행하는 방식입니다.",
+ "source_sha256": "fe5c20a3ed1deb7818bcdfefb357e0fb2595733889d1ad239f6d1d6dbc09e830",
+ "summary": "ComfyUI 확장은 로컬 RTX 워크플로를 위한 RTX Video Super Resolution, Frame Generation, HDR 노드를 제공하며, 문서에 명시된 Super Resolution 한도는 4× 배율 또는 8192픽셀 목표 크기입니다.",
+ "title": "NVIDIA RTX VFX 노드, ComfyUI용 로컬 업스케일링, 프레임 생성, HDR 변환 기능 추가",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

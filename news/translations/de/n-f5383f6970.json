@@ -1,0 +1,11 @@
+{
+ "id": "n-f5383f6970",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Installieren Sie die Erweiterung über den ComfyUI Manager und starten Sie ComfyUI anschließend neu. Alternativ klonen Sie sie nach `ComfyUI/custom_nodes` und installieren `requirements.txt` mit dem eigenen Python-Interpreter von ComfyUI.\n\nFür Upscaling verbinden Sie einen IMAGE-Batch mit RTX Video Super Resolution, wählen Resize-Methode und Qualitätsmodus und leiten dann `upscaled_images` an einen Speicher- oder nachgeschalteten Knoten weiter.\n\nFür Frame-Interpolation übergeben Sie mindestens zwei geordnete Frames an RTX Video Frame Generation und kodieren die Ausgabe im Multiplikator-Modus mit der Quell-Framerate, multipliziert mit dem gewählten Multiplikator, um die Dauer zu erhalten.\n\nFür die Umwandlung von SDR in HDR leiten Sie dekodierte Frames durch RTX Video HDR und konfigurieren den nachgeschalteten Encoder oder das Bildwerkzeug so, dass das Ergebnis als BT.2020/HLG bzw. BT.2020/PQ statt als SDR interpretiert wird.\n\nVerwenden Sie die dokumentierte Reihenfolge der Nachbearbeitung – Super Resolution, dann Frame Generation, dann HDR –, wenn alle drei Effekte benötigt werden.\n\nBei langen HDR-Jobs verarbeiten Sie Frames in Blöcken und fügen die Ergebnisse zusammen, um den Speicherbedarf zu begrenzen.\n\nBehandeln Sie die Ausgabe des HDR-Knotens nicht als gewöhnliche SDR/sRGB-Daten. Bewahren Sie die gewählte HDR-Transferfunktion im nachgeschalteten Encoder.\n\nBei Multi-GPU-Arbeit mit verschiedenen NvVFX-Effekttypen empfiehlt ein Praktiker eine phasenweise Verarbeitung: Einen Effekttyp abschließen, schließen und dann den nächsten ausführen. Der Grund ist, dass die GPU-Auswahl berichtetermaßen SDK-global ist.",
+ "source_sha256": "fe5c20a3ed1deb7818bcdfefb357e0fb2595733889d1ad239f6d1d6dbc09e830",
+ "summary": "Die ComfyUI-Erweiterung stellt Knoten für RTX Video Super Resolution, Frame Generation und HDR für lokale RTX-Workflows bereit. Das dokumentierte Limit für Super Resolution liegt bei 4×-Skalierung oder Zieldimensionen von 8192 Pixeln.",
+ "title": "NVIDIA RTX VFX-Knoten für ComfyUI ergänzen lokales Upscaling, Frame Generation und HDR-Konvertierung",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

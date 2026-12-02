@@ -1,0 +1,11 @@
+{
+ "id": "n-691847a798",
+ "lang": "ko",
+ "model": "claude-haiku-5-5",
+ "research_notes": "`pip install inworld-voice-isolation`로 패키지를 설치하세요. 가중치는 처음 사용할 때 다운로드됩니다.\n\n48 kHz 모노 녹음이라면 `voice-isolate input.wav clean.wav`를 실행하세요. 이 명령은 분리된 음성을 저장하며, 기본 설정에서는 별도의 배경 잔여 신호도 함께 저장합니다.\n\n스트리밍의 경우 `VoiceIsolator(..., mode=\"streaming\", lookahead_frames=2)`를 생성한 뒤, 20 ms 청크를 세션에 전달하고 입력이 끝나면 flush를 호출하세요.\n\n배포 전에 대표적인 어려운 녹음들을 기준선과 비교해 테스트하세요. 한 실무자는 매우 잡음이 많은 샘플에서 단어 환각(hallucination)이 나타났다고 보고했으며, 그 경우에는 Demucs를 선호했습니다.",
+ "source_sha256": "5849fa435119551d28f8e1f991ec8b6cc4f2b20d9754052d191ff0c9090f44f1",
+ "summary": "Voice Isolator는 전경 음성과 배경 오디오를 분리하기 위한 오프라인 및 인과적(causal) 스트리밍 체크포인트를 제공하는 Apache-2.0 라이선스의 48 kHz 패키지입니다. 오디오를 정제하지만, 녹음에서 빠진 세부 정보를 복원하지는 못합니다.",
+ "title": "Inworld, 오프라인 및 스트리밍 음성 잡음 제거용 오픈 Voice Isolator 공개",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

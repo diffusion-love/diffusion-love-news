@@ -1,0 +1,11 @@
+{
+ "id": "n-e975d94bea",
+ "lang": "ko",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Blackwell 소비자용 GPU(GB10, sm_121, 또는 RTX 50 시리즈, sm_120)를 사용하세요. `git clone https://github.com/IST-DASLab/disaggregated-llama.cpp.git llama.cpp && cd llama.cpp`로 포크를 클론합니다.\n\nCUDA로 빌드합니다: `cmake -B build -DLLAMA_BUILD_BORINGSSL=ON -DGGML_CUDA=ON -DCMAKE_BUILD_TYPE=Release`를 실행한 뒤 `cmake --build build -j`를 실행합니다.\n\n디코더와 prefill 저장소를 지정해 서버를 시작합니다: `./build/bin/llama-server -ngl 99 -hf unsloth/Qwen3.8-27B-GGUF:IQ1_S --odp-blocks ISTA-DASLab/Qwen3.8-27B-disaggregated-NVFP4-prefill`. 두 부분 모두 Hub에서 다운로드되며, prefill 변형은 디코더에 따라 선택됩니다. 로컬 디코더를 사용하는 경우 `-hf ...`를 `-m path/to/decoder.gguf`로 바꾸세요.\n\n각 prefiller 변형은 학습에 사용된 디코더 GGUF와 짝지어 사용하세요. 각 prefiller가 특정 decode 체크포인트를 보완하도록 설계되었기 때문입니다. 어떤 변형이 선택되었는지 확인하려면 서버 로그의 'odp: prefill variant ...' 줄을 확인하세요.\n\n마이크로 배치(-ub)는 그대로 두세요. 체크포인트가 배치당 한 번만 스트리밍되도록 8192로 올려 둔 것이며, 배치가 작을수록 SSD 로드가 늘어납니다.\n\n벤치마킹을 할 때는 `-cram 0 -ctxcp 0`을 지정하세요. 그렇지 않으면 서버가 재귀 상태를 스냅샷하기 위해 프롬프트를 나누고, 나눌 때마다 전체 체크포인트를 SSD에서 다시 스트리밍합니다.\n\nCUDA 아키텍처를 고정하려면 120a 또는 121a를 사용하세요. 일반 120/121이나 120f 계열을 지정하면 블록 스케일 FP4 MMA를 어셈블하지 못해 빌드가 실패합니다.",
+ "source_sha256": "a01e960f53458afd97218bfb3fa725f9fde160f722690d1b4afb04e61cedad00",
+ "summary": "연구진이 Qwen3.8-27B용 NVFP4 prefill 체크포인트를 공개했습니다. 이 체크포인트는 SSD에서 스트리밍되며 1~2비트 GGUF 디코더와 함께 사용할 수 있습니다. 모델 카드에 따르면 공개된 커널은 약 1.3배의 속도 향상을 제공하며, prefiller는 공격적인 양자화로 손실된 정확도의 약 절반을 회복합니다.",
+ "title": "분리형 양자화: prefill과 decode를 서로 다른 양자화로 분할",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

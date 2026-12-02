@@ -1,0 +1,11 @@
+{
+ "id": "n-519faa055d",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Prüfen Sie die CPU-Architektur und die Unterstützung des Befehlssatzes, um festzustellen, ob die Host-Hardware die AVX-512-VBMI-Erweiterungen unterstützt.\n\nPrüfen Sie die laufenden OpenJDK-Versionen in allen Umgebungen auf betroffene Releases, darunter 17.0.6+, 21, 25 und 27.\n\nSpielen Sie offizielle Sicherheitsupdate-Pakete des Herstellers aus, die CVE-2026-114938 adressieren und den HotSpot-Base64-Decoder-Intrinsic patchen.\n\nFügen Sie das Startup-Flag -XX:-UseBASE64Intrinsics zu den JVM-Argumenten hinzu, um den verwundbaren Assembler-Decodierpfad zu deaktivieren, falls ein sofortiges Patchen nicht möglich ist.\n\nSpielen Sie Patch-Releases des Laufzeitsystems des Herstellers als primäre Korrektur ein, um die optimierte Base64-Performance zu erhalten, ohne Intrinsics dauerhaft deaktiviert zu lassen.\n\nVerwenden Sie -XX:-UseBASE64Intrinsics als unmittelbare betriebliche Notmaßnahme über ungepatchte Container-Flotten, die nicht vertrauenswürdigen Base64-Payloads ausgesetzt sind.\n\nPrüfen Sie öffentlich erreichbare Netzwerk-Eingangspunkte wie Authentifizierungs-Gateways, SAML-Endpunkte und Reverse-Proxies, die nicht authentifizierte Base64-Token verarbeiten.",
+ "source_sha256": "06e6a9993bafa2148c4cb2fbbf2559ec25afce886ce659c56063887a1c04e668",
+ "summary": "Hinweise bestätigen, dass CVE-2026-114938 vor der Authentifizierung eine Remote-Code-Ausführung gegen Standarddienste ermöglicht, die Base64-Eingaben dekodieren; vorgelagerte Sicherheitspatches sind bereits veröffentlicht.",
+ "title": "Vorauthentifizierte RCE für die Base64-Intrinsic-Schwachstelle in OpenJDK demonstriert",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-0b30f2208e",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Probieren Sie das Modell ohne Installation aus, indem Sie die gehostete Demo nutzen, die von der Projektseite und dem Repository aus verlinkt ist.\n\nFür die lokale Nutzung klonen Sie das Repository und erstellen eine Python-3.10-Conda-Umgebung. Installieren Sie PyTorch 2.8.0 und torchvision 0.23.0 für CUDA 12.9, anschließend torch_scatter und die aufgeführten Abhängigkeiten. Fügen Sie das übergeordnete Verzeichnis des Repositorys zu PYTHONPATH hinzu. Für die Inferenz ist darüber hinaus nichts weiter nötig.\n\nFühren Sie demo.py aus, um ein Video zu tracken und die Ergebnisse zu visualisieren (Rerun-3D-Viewer, 2D-Overlay-MP4-Videos, optionales Logging mit Weights & Biases). Verwenden Sie demo_hf.py für eine Python-API und ein schlankes CLI, das Track-Tensoren extrahiert und speichert, ohne Visualisierungsabhängigkeiten.\n\nStellen Sie Tiefen und Kamerapositionen bereit, sofern verfügbar. Andernfalls schätzt das Tool diese on the fly mit feedforward-3D-Rekonstruktionsmodellen wie VGGT-Ω.\n\nRechnen Sie bei schnellen Bewegungen mit großen Verschiebungen sowie bei repetitiven oder texturarmen Hintergründen mit verschlechtertem Tracking, und überprüfen Sie die Ergebnisse bei solchem Material.\n\nNur wenn Sie trainieren möchten, bauen Sie die CUDA-Erweiterung für deformable Attention. Setzen Sie TORCH_CUDA_ARCH_LIST auf die Architekturen Ihrer GPUs und CUDA_HOME auf ein Toolkit, das zum Torch-Build passt.",
+ "source_sha256": "447a8003708d2c2dd74e990efe2133f074ddad65e8a720bd4c503f09281a22fa",
+ "summary": "TrackEverything verfolgt alle sichtbaren Punkte in Videos mit mehr als 1000 Frames als persistente 3D-Trajektorien in Weltkoordinaten, mit einer fensterweisen Klassifikation in statisch und dynamisch sowie einer Entfernung von Duplikaten in der 3D-Repräsentation. Laut Angaben übertrifft es auf TAPVid-3D die quelloffenen dichten 3D-Tracker um mehr als 20 % beim APD und benötigt dafür weniger als 40 GB GPU-Speicher. Der Code ist nun auf GitHub verfügbar.",
+ "title": "CMU und Meta stellen TrackEverything vor, einen dichten 3D-Tracker für lange Videos",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

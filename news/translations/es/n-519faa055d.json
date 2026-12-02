@@ -1,0 +1,11 @@
+{
+ "id": "n-519faa055d",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Verifique la arquitectura de la CPU y el soporte del conjunto de instrucciones para determinar si el hardware del host admite las extensiones AVX-512 VBMI.\n\nInspeccione las versiones de OpenJDK en tiempo de ejecución en todos los entornos para las versiones afectadas, incluidas 17.0.6+, 21, 25 y 27.\n\nDespliegue los paquetes oficiales de actualización de seguridad del proveedor que corrigen CVE-2026-114938 para parchear el intrinsic del decodificador Base64 de HotSpot.\n\nAñada el flag de arranque -XX:-UseBASE64Intrinsics a los argumentos de la JVM para deshabilitar la ruta de decodificación en ensamblador vulnerable si no es posible aplicar el parche de inmediato.\n\nAplique las versiones de parche del entorno de ejecución del proveedor como solución principal, para conservar el rendimiento optimizado de Base64 sin dejar los intrinsics deshabilitados de forma permanente.\n\nUtilice -XX:-UseBASE64Intrinsics como medida operativa provisional inmediata en las flotas de contenedores sin parchear que estén expuestas a cargas Base64 no confiables.\n\nAudite los puntos de entrada de red pública, como las pasarelas de autenticación, los endpoints SAML y los proxies inversos que procesan tokens Base64 no autenticados.",
+ "source_sha256": "06e6a9993bafa2148c4cb2fbbf2559ec25afce886ce659c56063887a1c04e668",
+ "summary": "Los avisos confirman que CVE-2026-114938 permite la ejecución remota de código previa a la autenticación contra servicios estándar que decodifican entradas Base64, y que se han publicado parches de seguridad del proyecto upstream.",
+ "title": "Ejecución remota de código previa a la autenticación demostrada en la vulnerabilidad de intrinsics de Base64 en OpenJDK",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

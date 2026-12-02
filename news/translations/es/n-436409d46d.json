@@ -1,0 +1,11 @@
+{
+ "id": "n-436409d46d",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Verifique la arquitectura de la CPU y el soporte del conjunto de instrucciones para determinar si el hardware del host admite las extensiones AVX-512 VBMI.\n\nInspeccione las versiones de OpenJDK en tiempo de ejecución en todos los entornos para las versiones afectadas, incluidas 17.0.6+, 21, 25 y 27.\n\nDespliegue los paquetes oficiales de actualización de seguridad del proveedor que corrigen CVE-2026-114938 para parchear el intrínseco del decodificador Base64 de HotSpot.\n\nAgregue el indicador de inicio -XX:-UseBASE64Intrinsics a los argumentos de la JVM para desactivar la ruta de decodificación en ensamblador vulnerable si no es posible parchear de inmediato.\n\nAplique las versiones de parche de tiempo de ejecución del proveedor como solución principal para preservar el rendimiento optimizado de Base64 sin dejar los intrínsecos desactivados de forma permanente.\n\nUse -XX:-UseBASE64Intrinsics como medida provisional operativa inmediata en las flotas de contenedores sin parchear expuestas a cargas Base64 no confiables.\n\nAudite los puntos de entrada de red pública, como las pasarelas de autenticación, los endpoints SAML y los proxies inversos que gestionan tokens Base64 no autenticados.",
+ "source_sha256": "008d7dd26a4cef225922cf2170c149b7308923e2a349f8cb1db8157114e8b40b",
+ "summary": "OpenJDK publica parches oficiales para el fallo del intrínseco Base64; los operadores que no puedan actualizar de inmediato pueden aplicar el indicador de tiempo de ejecución -XX:-UseBASE64Intrinsics.",
+ "title": "Parches del proveedor y soluciones alternativas en tiempo de ejecución publicados para el fallo Java4Shell",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

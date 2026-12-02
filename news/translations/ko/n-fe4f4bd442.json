@@ -1,0 +1,11 @@
+{
+ "id": "n-fe4f4bd442",
+ "lang": "ko",
+ "model": "claude-haiku-5-5",
+ "research_notes": "CPU 아키텍처와 명령어 집합 지원 여부를 확인하여 호스트 하드웨어가 AVX-512 VBMI 확장을 지원하는지 판단합니다.\n\n영향을 받는 릴리스인 17.0.6+, 21, 25, 27을 포함하여 각 환경에서 실행 중인 OpenJDK 런타임 버전을 점검합니다.\n\nCVE-2026-114938을 해결하여 HotSpot Base64 디코더 인트린직을 패치하는 공식 벤더 보안 업데이트 패키지를 배포합니다.\n\n즉시 패치가 불가능한 경우, JVM 인수에 시작 플래그 -XX:-UseBASE64Intrinsics를 추가하여 취약한 어셈블리 디코딩 경로를 비활성화합니다.\n\n최적화된 Base64 성능을 유지하고 인트린직을 영구적으로 비활성화된 상태로 두지 않으려면, 벤더의 런타임 패치 릴리스를 기본 해결책으로 적용합니다.\n\n신뢰할 수 없는 Base64 페이로드에 노출된 미패치 컨테이너 플릿에는 -XX:-UseBASE64Intrinsics를 즉각적인 운영상 임시 조치로 사용합니다.\n\n인증되지 않은 Base64 토큰을 처리하는 인증 게이트웨이, SAML 엔드포인트, 리버스 프록시 등 공용 네트워크 인그레스 지점을 감사합니다.",
+ "source_sha256": "0cce30c753fecec7e731597b6883ab66e49231dd832a609ff0b76c94ce14d953",
+ "summary": "이 결함은 AVX-512 VBMI를 지원하는 x86-64 CPU에서 동작하는 OpenJDK 17.0.6+에 영향을 미치며, Keycloak, Jenkins 같은 애플리케이션이 힙 손상에 노출됩니다. 완화 방안으로는 Base64 인트린직 비활성화가 포함됩니다.",
+ "title": "주요 Java 서비스에 영향을 미치는 치명적 OpenJDK AVX-512 Base64 취약점",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

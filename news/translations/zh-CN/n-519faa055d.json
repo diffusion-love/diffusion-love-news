@@ -1,0 +1,11 @@
+{
+ "id": "n-519faa055d",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "验证CPU架构和指令集支持，以确定主机硬件是否支持AVX-512 VBMI扩展。\n\n检查各环境中受影响版本（包括17.0.6+、21、25和27）的运行时OpenJDK版本。\n\n部署官方供应商安全更新包以修复CVE-2026-114938，修补HotSpot Base64解码器内联函数（intrinsic）。\n\n如果无法立即打补丁，请在JVM参数中添加启动标志 -XX:-UseBASE64Intrinsics，以禁用存在漏洞的汇编解码路径。\n\n将供应商运行时补丁版本作为主要修复方案，以在保留优化Base64性能的同时，避免内联函数被永久禁用。\n\n对于暴露于不可信Base64负载且未打补丁的容器集群，将 -XX:-UseBASE64Intrinsics 用作即时运维临时缓解措施。\n\n审计公共网络入口点，例如处理未经身份验证Base64令牌的身份验证网关、SAML端点和反向代理。",
+ "source_sha256": "06e6a9993bafa2148c4cb2fbbf2559ec25afce886ce659c56063887a1c04e668",
+ "summary": "安全公告证实，CVE-2026-114938允许攻击者针对解码Base64输入的标准服务实施预认证远程代码执行，且上游安全补丁已经发布。",
+ "title": "OpenJDK Base64内联函数漏洞的预认证RCE演示",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

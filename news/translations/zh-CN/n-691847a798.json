@@ -1,0 +1,11 @@
+{
+ "id": "n-691847a798",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "通过 `pip install inworld-voice-isolation` 安装该软件包；权重会在首次使用时下载。\n\n对于 48 kHz 单声道录音，运行 `voice-isolate input.wav clean.wav`；它会写出分离后的人声，并默认输出一个单独的背景残差文件。\n\n如需流式处理，创建 `VoiceIsolator(..., mode=\"streaming\", lookahead_frames=2)`，将 20 ms 音频块推送到会话中，并在音源结束后对会话执行 flush。\n\n部署前，请用有代表性的高难度录音与基线方案进行测试。有从业者反映，在一段噪声很大的样本上出现了词语幻觉，并在该情况下更倾向于使用 Demucs。",
+ "source_sha256": "5849fa435119551d28f8e1f991ec8b6cc4f2b20d9754052d191ff0c9090f44f1",
+ "summary": "Voice Isolator 是一款采用 Apache-2.0 许可证的 48 kHz 软件包，提供离线和因果流式两种检查点，用于将前景人声与背景音频分离。它能清理音频，但无法还原录音中缺失的细节。",
+ "title": "Inworld 发布开源 Voice Isolator，支持离线与流式语音降噪",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

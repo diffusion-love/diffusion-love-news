@@ -1,0 +1,11 @@
+{
+ "id": "n-46b74a3df5",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Utilice una GPU NVIDIA con CUDA. El proyecto original de FlashVSR+ enumera como requisitos Linux, Python 3.10 y Conda o un venv, e indica que la canalización no admite inferencia en CPU.\n\nPara el proyecto original, cree un entorno de Python 3.10, ejecute pip install -r requirements.txt y, después, pip install -e . --no-deps. El flag --no-deps es intencionado: evita que la instalación modifique un entorno de PyTorch/CUDA ya existente.\n\nPara el nodo tiled de ComfyUI, clone la rama spatial-tiling del fork en la carpeta custom_nodes de ComfyUI. Después, defina el ancho de tile, el alto de tile y el solapamiento, y elija un modo de mezcla (coseno, lineal o gaussiano).\n\nEl FlashVSR+ original exige que la altura y el ancho de entrada sean ambos divisibles entre 128. Compruébelo al elegir los tamaños de entrada y verifique si el nodo tiled tiene el mismo límite.\n\nPara vídeos con mucho movimiento, el proyecto original sugiere reducir --temporal-compression de su valor por defecto, 4, a 2 o 1 para conservar mejor el detalle del movimiento. Para vídeos largos, un valor numérico en --decode-every lee y escribe el vídeo por segmentos en lugar de cargar la entrada completa.\n\nTrate los nodos de terceros como no verificados: los autores del proyecto original indican que las integraciones de la comunidad no han sido probadas oficialmente.",
+ "source_sha256": "805de8d394c181e58138dc2fad93f578b8e1a0f8a6ed15f7195db5671220de73",
+ "summary": "Un fork de FlashVSR+ para ComfyUI escala vídeo dividiendo los fotogramas en teselas solapadas, para adaptarse a GPU NVIDIA con poca memoria. Ofrece tamaño de tesela y solapamiento ajustables, tres modos de mezcla en los bordes y salidas para fotogramas, audio y frecuencia de fotogramas.",
+ "title": "Publicado el fork con tiling de FlashVSR+ para ComfyUI",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

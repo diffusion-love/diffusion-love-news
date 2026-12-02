@@ -1,0 +1,11 @@
+{
+ "id": "n-fe4f4bd442",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Verifique la arquitectura de la CPU y el soporte del conjunto de instrucciones para determinar si el hardware del host admite las extensiones AVX-512 VBMI.\n\nInspeccione las versiones de OpenJDK en tiempo de ejecución en todos los entornos para las versiones afectadas, incluidas 17.0.6+, 21, 25 y 27.\n\nDespliegue los paquetes oficiales de actualización de seguridad del proveedor que corrigen CVE-2026-114938 para parchear el intrinsic del decodificador Base64 de HotSpot.\n\nAñada el flag de inicio -XX:-UseBASE64Intrinsics a los argumentos de la JVM para deshabilitar la ruta de decodificación en ensamblador vulnerable si no es posible aplicar el parche de inmediato.\n\nAplique las versiones de parche del runtime del proveedor como solución principal para preservar el rendimiento optimizado de Base64 sin dejar los intrinsics deshabilitados de forma permanente.\n\nUse -XX:-UseBASE64Intrinsics como medida operativa provisional e inmediata en las flotas de contenedores sin parchear expuestas a cargas Base64 no confiables.\n\nAudite los puntos de entrada de red pública, como las pasarelas de autenticación, los endpoints SAML y los proxies inversos que manejan tokens Base64 no autenticados.",
+ "source_sha256": "0cce30c753fecec7e731597b6883ab66e49231dd832a609ff0b76c94ce14d953",
+ "summary": "El fallo afecta a OpenJDK 17.0.6+ en CPUs x86-64 con AVX-512 VBMI, exponiendo aplicaciones como Keycloak y Jenkins a la corrupción del heap; las mitigaciones incluyen deshabilitar los intrinsics de Base64.",
+ "title": "Vulnerabilidad crítica en el Base64 de OpenJDK con AVX-512 que afecta a los principales servicios Java",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

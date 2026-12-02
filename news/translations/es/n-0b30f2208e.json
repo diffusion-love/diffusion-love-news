@@ -1,0 +1,11 @@
+{
+ "id": "n-0b30f2208e",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Pruebe el modelo sin instalar nada mediante la demo alojada enlazada desde la página del proyecto y el repositorio.\n\nPara el uso local, clone el repositorio y cree un entorno de conda con Python 3.10. Instale PyTorch 2.8.0 y torchvision 0.23.0 para CUDA 12.9, luego torch_scatter y las dependencias indicadas. Añada el directorio padre del repositorio a PYTHONPATH. La inferencia no requiere nada más.\n\nEjecute demo.py para rastrear un vídeo y visualizar los resultados (visor 3D de Rerun, vídeos MP4 con superposición 2D, registro opcional en Weights & Biases). Use demo_hf.py para disponer de una API de Python y una CLI ligera que extrae y guarda los tensores de trayectorias sin dependencias de visualización.\n\nProporcione la profundidad y las poses de cámara cuando estén disponibles. En caso contrario, la herramienta las estima sobre la marcha con modelos de reconstrucción 3D en pasada directa (feedforward), como VGGT-Ω.\n\nEspere un seguimiento degradado con movimientos rápidos y de gran desplazamiento, y en fondos repetitivos o de poca textura, y verifique los resultados en este tipo de material.\n\nSolo si va a entrenar, compile la extensión CUDA de atención deformable. Establezca TORCH_CUDA_ARCH_LIST con las arquitecturas de sus GPU y CUDA_HOME con un toolkit compatible con la compilación de Torch.",
+ "source_sha256": "447a8003708d2c2dd74e990efe2133f074ddad65e8a720bd4c503f09281a22fa",
+ "summary": "TrackEverything rastrea todos los puntos visibles en vídeos de más de 1000 fotogramas como trayectorias 3D persistentes en coordenadas del mundo, con una clasificación estática/dinámica por ventana y eliminación de duplicados en la representación 3D. Según informa, supera en más de un 20 % el APD de los rastreadores 3D densos de código abierto en TAPVid-3D con menos de 40 GB de memoria de GPU, y su código ya está disponible en GitHub.",
+ "title": "CMU y Meta presentan TrackEverything, un rastreador 3D denso para vídeos largos",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

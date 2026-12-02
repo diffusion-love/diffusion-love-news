@@ -1,0 +1,11 @@
+{
+ "id": "n-46b74a3df5",
+ "lang": "ko",
+ "model": "claude-haiku-5-5",
+ "research_notes": "NVIDIA GPU와 CUDA를 사용하세요. 업스트림 FlashVSR+ 요구 사항은 Linux, Python 3.10, Conda 또는 venv를 명시하며, 이 파이프라인은 CPU 추론을 지원하지 않는다고 밝히고 있습니다.\n\n업스트림 프로젝트의 경우, Python 3.10 환경을 만든 뒤 pip install -r requirements.txt를 실행하고 이어서 pip install -e . --no-deps를 실행하세요. --no-deps 플래그는 의도된 것으로, 기존 PyTorch/CUDA 환경이 설치 과정에서 변경되지 않도록 막아 줍니다.\n\n타일 방식 ComfyUI 노드의 경우, 포크 저장소의 spatial-tiling 브랜치를 ComfyUI의 custom_nodes 폴더에 클론하세요. 그다음 타일 너비, 타일 높이, 오버랩을 설정하고 블렌딩 모드(cosine, linear 또는 Gaussian)를 선택하세요.\n\n업스트림 FlashVSR+는 입력의 높이와 너비가 모두 128로 나누어떨어져야 합니다. 입력 크기를 고를 때 이 조건을 확인하고, 타일 방식 노드에도 같은 제약이 있는지 확인하세요.\n\n움직임이 큰 영상의 경우, 업스트림은 움직임 디테일을 더 잘 보존하기 위해 --temporal-compression 값을 기본값 4에서 2 또는 1로 낮출 것을 권장합니다. 긴 영상의 경우, 숫자로 지정한 --decode-every를 사용하면 입력 전체를 메모리에 올리는 대신 영상을 구간별로 읽고 씁니다.\n\n서드파티 노드는 검증되지 않은 것으로 간주하세요. 업스트림 저자들은 커뮤니티 연동 기능이 공식적으로 테스트되지 않았다고 밝히고 있습니다.",
+ "source_sha256": "805de8d394c181e58138dc2fad93f578b8e1a0f8a6ed15f7195db5671220de73",
+ "summary": "ComfyUI용 FlashVSR+ 포크는 프레임을 겹치는 타일로 나누어 영상을 업스케일하며, 메모리가 적은 NVIDIA GPU에 맞춰 설계되었습니다. 타일 크기와 오버랩을 조정할 수 있고, 가장자리 블렌딩 모드 세 가지를 제공하며, 프레임, 오디오, 프레임 레이트를 출력할 수 있습니다.",
+ "title": "ComfyUI용 FlashVSR+ 타일 포크 공개",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}
