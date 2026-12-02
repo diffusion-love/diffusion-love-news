@@ -1,0 +1,11 @@
+{
+ "id": "n-cf9b2af7b4",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "阅读模型卡和上游 README，然后选择与预训练基础模型兼容的集成路径，而不是聊天模板工作流。\n\n使用 Transformers 时，安装文档中的参考技术栈，加载分词器和因果语言模型检查点，并启用远程代码、采用 BF16 权重和自动设备映射。\n\n部署服务时，使用受支持的 vLLM 或 SGLang 配置并发送补全请求；在将其接入面向用户的界面之前，先用代表性提示词验证生成行为。\n\n对于 Apple 芯片上的实验，将单独的 MLX 转换版本下载到隔离环境中，检查其自定义代码，并在依赖它之前运行其有边界的推理示例。\n\n应将输出视为原始基础模型的补全结果：针对目标任务添加后训练和行为控制，并在投入生产使用前进行测试。\n\n可以将已发布的 WikiWebFacts 和 HardMultiQA 协议用作可复现的俄语事实性评测输入，但仍需针对目标领域进行独立评测。\n\n应将社区转换代码和源版本与上游权重分开固定版本并审查；MLX 转换版本会执行本地自定义模型代码，且未实现 MTP。",
+ "source_sha256": "d2b5c41ca3e3a653a7c2753b3504f151eeeedfc7630e88df079facd12ded6612",
+ "summary": "上游 README 记录了一种 512 专家的 MoE 设计，采用 top-10 路由和一个共享专家。",
+ "title": "AliceAI-Foundation-80B-A3B-Base 架构说明已公开",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

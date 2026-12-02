@@ -1,0 +1,11 @@
+{
+ "id": "n-ce73989cf2",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "在 QwenCloud/Model Studio 中创建工作区，并将长期有效的 API 密钥保存在应用服务器上。\n\n使用模型 ID `qwen3.8-livetranslate-flash-realtime` 打开特定地域的 WebSocket 连接，然后等待 `session.created`，再发送 `session.update`。\n\n设置目标语言和 `output_modalities`；若仅处理音频，则使用纯音频输入；只有在需要视觉上下文时，才启用音频加视频输入。\n\n通过 `input_audio_buffer.append` 流式发送音频，按顺序消费 `response.text.delta` 或 `response.audio_transcript.delta`，并在启用语音输出时解码音频分片。\n\n发送最后一段音频后，发送 `session.finish`，并保持连接，直到收到 `session.finished`。\n\n长期有效的 API 密钥应保留在服务器端，不要嵌入浏览器或移动应用中。\n\n在收到 `session.updated` 之后再发送媒体数据，并以服务端事件而非连接成功作为完成信号。\n\n请使用 3.8 专用的事件结构，不要复用 Qwen3.5 或 Omni 的请求字段，因为两者的文档字段名称不同。\n\n对于 3.8 默认的 PCM 路径，应提供 16 kHz 的输入音频，并以 24 kHz PCM 播放翻译后的音频；在麦克风演示中请使用耳机，以避免翻译语音被反馈到输入中。\n\n对固定术语，请使用精简、经过筛选的热词列表；指南建议热词数量不超过 1,000 个。",
+ "source_sha256": "b937de67c7362645f532c042f47faf9321b8b0f2c508454a4421e6d2e869b35c",
+ "summary": "Qwen3.8-LiveTranslate 已以 `qwen3.8-livetranslate-flash-realtime` 的形式提供，支持基于 WebSocket 的音频翻译，并可选择结合图像进行辅助翻译。",
+ "title": "Qwen3.8-LiveTranslate 实时 API 发布",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}
