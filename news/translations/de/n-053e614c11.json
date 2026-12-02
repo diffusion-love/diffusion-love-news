@@ -1,0 +1,11 @@
+{
+ "id": "n-053e614c11",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Wählen Sie den Checkpoint passend zum Serving-Ziel: 1.8B oder 7B für kleinere Deployments, oder 30B-A3B, wenn der MoE-Checkpoint geeignet ist. Verwenden Sie die bereitgestellte FP8- oder GGUF-Variante nur mit einer kompatiblen Runtime.\n\nErstellen Sie einen reinen Übersetzungs-Prompt mit den vollständigen Namen der Quell- und Zielsprache und geben Sie ihn dann durch das Chat-Template des Tokenizers; das Projekt gibt an, dass kein Standard-System-Prompt vorgesehen ist.\n\nFühren Sie das Modell lokal mit Transformers aus, stellen Sie den 30B-A3B-Checkpoint über vLLM oder SGLang bereit, oder laden Sie einen GGUF-Checkpoint mit llama.cpp.\n\nFür TokenHub-Integrationen, die bisher an die Hy-MT2-Reihe gerichtet waren, behalten Sie den bestehenden Modellparameter während der dokumentierten Backend-Migration bei oder wählen Sie den unterstützten Parameter hy-mt3.\n\nFormulieren Sie Übersetzungsanweisungen explizit: Fordern Sie ausschließlich die Übersetzung an, nennen Sie die Sprachen vollständig und verwenden Sie die bereitgestellten Vorlagen für Terminologie, Stil, Trennzeichen, strukturierte Daten oder Hintergrundkontext, wenn diese Vorgaben relevant sind.\n\nBeachten Sie das veröffentlichte Kontextlimit von 8,192 Token und die empfohlenen Generierungseinstellungen, die sich zwischen den 1.8B/7B-Modellen und 30B-A3B unterscheiden.\n\nBehandeln Sie berichtete Benchmark-Gewinne als Herstellerangaben: Führen Sie vor dem Ersetzen eines bestehenden Übersetzers eine Evaluation für die Sprachpaare, Formate und Fehlerkosten des geplanten Einsatzes durch.",
+ "source_sha256": "b3ae2536a24815b6b8f7a54eccb8189d1698208eec60c2940000aa32dae7be99",
+ "summary": "Hy-MT3 stellt mehrsprachige Übersetzungs-Checkpoints mit 1.8B, 7B und 30B-A3B bereit. Das 30B-A3B-Modell ist ein Mixture-of-Experts-Modell mit 3B aktivierten Parametern; die berichteten Qualitätsgewinne stammen aus der eigenen Evaluation von Tencent.",
+ "title": "Hy-MT3-Übersetzungsmodelle werden in drei Größen veröffentlicht",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

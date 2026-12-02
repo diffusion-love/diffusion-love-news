@@ -1,0 +1,11 @@
+{
+ "id": "n-2bf40e40cc",
+ "lang": "ko",
+ "model": "claude-haiku-5-5",
+ "research_notes": "CUDA를 지원하는 PyTorch 빌드를 설치한 다음, 공식 저장소에서 프로젝트 파이프라인 패키지를 설치합니다.\n\n모델 저장소에서 KandinskyImageSRPipeline을 불러오고, CUDA 장치로 옮긴 뒤, 입력 이미지를 제공하고 upscale_factor를 2 또는 4로 선택합니다.\n\nComfyUI의 경우, 커뮤니티에서 만든 KSR-Unofficial 노드 패키지를 설치하고, transformer와 FLUX.1 VAE를 문서에 명시된 모델 폴더에 넣은 다음, Load Image, 모델 로더, VAE, 업스케일 노드, Save Image를 연결합니다.\n\n임의의 one_step_t 값을 사용하기보다는 보정된 creativity 프리셋을 사용하십시오. 문서에 명시된 기본값은 레벨 4입니다.\n\n대용량 작업은 1024픽셀 출력 타일과 오버랩 블렌딩을 기준으로 계획하고, 사용 가능한 VRAM이 허용하는 경우에만 타일 배치 크기를 늘리십시오.\n\n얼굴 이미지의 경우, 한 실무자는 더 높은 설정을 적용하기 전에 creativity를 0–4 범위에서 먼저 테스트할 것을 권장합니다. 값이 높으면 원본에 없는 디테일이 생길 수 있기 때문입니다.",
+ "source_sha256": "5f9d32521cefd25cc874db489f3a0334c7a7fdd2d6fe2f4e4d5910a1b3aa3120",
+ "summary": "Kandinsky ImageSR 2.0은 x2 및 x4 이미지 업스케일링을 위한 하나의 transformer 체크포인트를 포함한 5B 원스텝 Diffusers 모델로 제공되며, 1024픽셀 타일 단위 출력 처리를 지원합니다.",
+ "title": "로컬 x2/x4 이미지 업스케일링을 지원하는 Kandinsky ImageSR 2.0 공개",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

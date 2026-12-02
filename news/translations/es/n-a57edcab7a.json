@@ -1,0 +1,11 @@
+{
+ "id": "n-a57edcab7a",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Trátalo como un flujo de trabajo experimental sobre modelos base congelados y accesibles: define un modelo donante y otro receptor, junto con prompts de hechos factuales que ambos respondan correctamente.\n\nRecoge estados ocultos emparejados en el último token del sujeto, centrálos y ajusta una rotación ortogonal de Procrustes con una escala global sobre los hechos recordados compartidos.\n\nUsa hechos de validación held-out para seleccionar las capas del donante y del receptor según la precisión de transferencia; después rota e inyecta el estado del donante en la capa elegida del receptor.\n\nEvalúa con hechos de recuerdo factual held-out, midiendo si el receptor produce la respuesta asociada al donante tras el intercambio.\n\nSelecciona las capas de intercambio según la precisión de transferencia medida en los datos de validación; la similitud geométrica por vecino más cercano seleccionó capas mucho peores en el experimento reportado.\n\nConserva la escala de la representación del receptor al ajustar el mapeo; el experimento encontró que el manejo de la escala es determinante para el rendimiento.\n\nLimita las conclusiones al recuerdo factual en modelos base hasta que se prueben modelos post-entrenados, razonamiento multi-salto, modelos más grandes y otras modalidades.",
+ "source_sha256": "a76c96f3bf3d0d36ed2914255f40c301bd356ac02267244c0722a32c33758a51",
+ "summary": "Plato’s Key mapea e intercambia estados ocultos entre modelos base de lenguaje congelados mediante una rotación ajustada y una escala. El trabajo reportado evalúa el recuerdo factual; los modelos de chat, el razonamiento y la transferencia de conocimiento en producción siguen sin verificarse.",
+ "title": "Plato’s Key reporta transferencia de recuerdo factual entre modelos base de lenguaje",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

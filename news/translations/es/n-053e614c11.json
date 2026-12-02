@@ -1,0 +1,11 @@
+{
+ "id": "n-053e614c11",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Elija un checkpoint que se ajuste al objetivo de despliegue: 1.8B o 7B para despliegues más pequeños, o 30B-A3B cuando el checkpoint MoE sea adecuado; utilice la variante FP8 o GGUF suministrada solo con un runtime compatible.\n\nConstruya un prompt exclusivo de traducción con los nombres completos de los idiomas de origen y destino y, a continuación, páselo por la plantilla de chat del tokenizador; el proyecto indica que no hay un prompt de sistema por defecto.\n\nEjecute en local con Transformers, sirva el checkpoint 30B-A3B mediante vLLM o SGLang, o cargue un checkpoint GGUF con llama.cpp.\n\nEn las integraciones con TokenHub que antes se dirigían a la serie Hy-MT2, conserve el parámetro de modelo existente durante la migración de backend documentada o seleccione el parámetro hy-mt3 compatible.\n\nMantenga las instrucciones de traducción explícitas: pida únicamente la traducción, nombre los idiomas completos y utilice las plantillas suministradas de terminología, estilo, delimitadores, datos estructurados o contexto de fondo cuando estas restricciones sean relevantes.\n\nRespete el límite de contexto publicado de 8,192 tokens y los parámetros de generación recomendados, que difieren entre los modelos 1.8B/7B y 30B-A3B.\n\nConsidere las mejoras de benchmark reportadas como resultados del fabricante: realice una evaluación sobre los pares de idiomas, formatos y costes de error del despliegue previsto antes de reemplazar un traductor existente.",
+ "source_sha256": "b3ae2536a24815b6b8f7a54eccb8189d1698208eec60c2940000aa32dae7be99",
+ "summary": "Hy-MT3 ofrece checkpoints de traducción multilingüe de 1.8B, 7B y 30B-A3B. El modelo 30B-A3B es de tipo mixture-of-experts con 3B de parámetros activados; las mejoras de calidad reportadas proceden de la propia evaluación de Tencent.",
+ "title": "Los modelos de traducción Hy-MT3 se publican en tres tamaños",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

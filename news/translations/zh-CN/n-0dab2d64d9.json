@@ -1,0 +1,11 @@
+{
+ "id": "n-0dab2d64d9",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "当应用需要自行运行智能体或业务工作流时，选择 Client 模式；当希望由 QwenCloud 调用已配置的后端模型时，选择 Responses 模式。通过函数调用（function calling）定义业务工具。\n\n使用 Bearer DashScope API 密钥，并携带 `model=qwen-audio-3.1-live` 参数，连接新加坡或北京的 `/api-ws/v1/live` 端点，建立 WebSocket 会话。\n\n发送 `session.update`，等待 `session.updated`，然后通过 `session.input_audio.append` 流式发送 Base64 编码的 16 kHz、16 位单声道 PCM 音频；解码返回的 24 kHz、16 位单声道 PCM 音频增量数据。\n\n该模型适用于需要任务委派的实时对话，而不应将其作为普通低成本语音聊天的默认选择。\n\n请将集成从 `/api-ws/v1/realtime` 迁移到 `/api-ws/v1/live`；旧路由仍可使用，但已不再维护。\n\n务必主动结束或避免空闲会话，因为静默和空闲时间同样计入可计费的会话时长，且每个连接的最短计费时长为三秒。\n\nQwen-Audio-3.1-Live 应仅用于包含任务委派的语音对话；QwenCloud 的模型选择指南将其与 Realtime 系列模型区分开来，后者适用于普通语音助手和客服对话。",
+ "source_sha256": "1eb3cfa385e91f060391ca5d59c142dda4f4b98e92f7a34b83ae2db4e7874875",
+ "summary": "QwenCloud 文档将 Qwen-Audio-3.1-Live 描述为一种全双工语音服务，可在应用或后端模型处理任务的同时继续对话。前端指令和函数配置的长度上限为 65,536 个令牌。",
+ "title": "Qwen-Audio-3.1-Live 推出托管式任务感知语音会话",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

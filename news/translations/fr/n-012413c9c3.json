@@ -1,0 +1,11 @@
+{
+ "id": "n-012413c9c3",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Choisissez le mode Client lorsque l'application doit exécuter ses propres agents ou son propre flux métier ; choisissez le mode Responses lorsque QwenCloud doit invoquer le modèle backend configuré. Définissez les outils métier via l'appel de fonctions (function calling).\n\nOuvrez une session WebSocket vers le point de terminaison `/api-ws/v1/live` de Singapour ou de Pékin avec `model=qwen-audio-3.1-live` et une clé API DashScope transmise en Bearer.\n\nEnvoyez `session.update`, attendez `session.updated`, puis diffusez en flux du PCM mono 16 kHz, 16 bits, encodé en Base64, via `session.input_audio.append` ; décodez les deltas audio PCM mono 24 kHz, 16 bits renvoyés.\n\nUtilisez ce modèle pour les conversations en temps réel nécessitant une délégation de tâches, plutôt que de le traiter comme le choix par défaut pour les conversations vocales ordinaires à faible coût.\n\nMigrez les intégrations de `/api-ws/v1/realtime` vers `/api-ws/v1/live` ; l'ancienne route reste disponible mais n'est plus maintenue.\n\nFermez explicitement les sessions inactives ou évitez-les, car le silence et le temps d'inactivité sont facturés comme durée de session, avec un minimum de trois secondes par connexion.\n\nRéservez Qwen-Audio-3.1-Live aux conversations vocales avec délégation de tâches ; le guide de sélection de modèles de QwenCloud le distingue de ses modèles Realtime destinés aux conversations ordinaires des assistants vocaux et du service client.",
+ "source_sha256": "4d01414c66e6739af457df16df5764eaf40fad6852588c03dab968482c286e47",
+ "summary": "QwenCloud documente les modes de tâche Client et Responses pour Qwen-Audio-Live et recommande aux intégrations de passer de la route `/api-ws/v1/realtime`, qui n'est plus maintenue, à `/api-ws/v1/live`.",
+ "title": "Qwen-Audio-3.1-Live passe sur la route WebSocket live maintenue",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}
