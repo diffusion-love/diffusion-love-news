@@ -2,7 +2,7 @@
   "schema_version": "1.4",
   "generated_at": "2026-12-02T14:21:58Z",
   "site": "diffusion.love",
-  "total": 1415,
+  "total": 1416,
   "records": [
     {
       "schema_version": "1.4",
@@ -3557,6 +3557,156 @@
         "classified_at": "2026-12-02T12:09:58Z",
         "enriched_at": "2026-12-02T12:09:58Z",
         "verified_at": "2026-12-02T12:09:58Z",
+        "models_used": {
+          "research": "curated-live-material"
+        },
+        "schema_validated": true
+      }
+    },
+    {
+      "schema_version": "1.4",
+      "id": "n-9ad2353b2b",
+      "entry_type": "news",
+      "category": "misc",
+      "lang": "en",
+      "title": "vLLM v0.35.0rc0 adds LHBNC support to OffloadingConnector",
+      "summary": "vLLM v0.35.0rc0 adds LHBNC KV-cache-layout support for KV offload through OffloadingConnector. The change is linked to closure of an earlier LHBNC native CPU-offload correctness report; validate restored-prefix outputs before production deployment.",
+      "research_notes": "Start vLLM with `vllm serve <model>` and configure `OffloadingConnector` as the KV connector with `kv_role` set to `kv_both` and a CPU-memory allocation in `kv_connector_extra_config`.\n\nFor multi-tier offload, set `spec_name` to `TieringOffloadingSpec` and supply ordered secondary-tier configuration; the CPU tier remains the only tier with direct GPU access.\n\nSelect LHBNC only in the release candidate being evaluated, then test a cache-hit workload that forces a prefix from the CPU tier back to GPU before relying on its output.\n\nSize `cpu_bytes_to_use` as a total allocation across workers, not a per-worker allocation, and choose block or chunk sizing deliberately; the configuration options are mutually constrained.\n\nValidate restored-prefix outputs after enabling LHBNC: a prior report found silent incorrect CPU-tier cache-hit outputs under this layout, so successful storage and hit metrics alone were insufficient evidence.",
+      "project": {
+        "name": "Vllm: v0-29-0rc5",
+        "family_slug": "vllm",
+        "family_display": "Vllm: v0-29-0rc5",
+        "model_slug": "vllm",
+        "model_display": "Vllm: v0-29-0rc5",
+        "version": null,
+        "released": null,
+        "vendor": null,
+        "vendor_slug": null,
+        "origin_region": null,
+        "license": null,
+        "base_model": null,
+        "adaptation": null
+      },
+      "organization": null,
+      "development": {
+        "scope": "project",
+        "thread_slug": "v0-29-0rc5",
+        "thread_display": "V0 29 0Rc5",
+        "predecessor_ids": []
+      },
+      "knowledge": {
+        "title": "Vllm: v0-29-0rc5",
+        "article_url": "https://happyin.space/projects/vllm/",
+        "source_url": "https://raw.githubusercontent.com/AnastasiyaW/knowledge-space/f4a26f4c51a9b114506d963081be72d18669849c/docs/projects/vllm.md",
+        "agent_context_url": "https://happyin.space/projects/vllm/#agent-brief"
+      },
+      "lifecycle_event": {
+        "kind": "reported-update",
+        "date": "2026-12-01",
+        "title": "vLLM v0.35.0rc0 adds LHBNC support to OffloadingConnector",
+        "version": null,
+        "summary": "vLLM v0.35.0rc0 adds LHBNC KV-cache-layout support for KV offload through OffloadingConnector. The change is linked to closure of an earlier LHBNC native CPU-offload correctness report; validate restored-prefix outputs before production deployment."
+      },
+      "tags": [
+        "Vllm: v0-29-0rc5",
+        "family:vllm",
+        "misc",
+        "v0-29-0rc5",
+        "vllm"
+      ],
+      "facets": {
+        "category": "misc",
+        "entry_type": "news",
+        "projects": [
+          "vllm"
+        ],
+        "versions": [],
+        "features": [],
+        "formats": [],
+        "platforms": [],
+        "vendors": [],
+        "base_models": [],
+        "origin": null,
+        "license": null,
+        "year": 2026,
+        "models": [],
+        "adaptations": []
+      },
+      "links": [
+        {
+          "kind": "code",
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0rc0",
+          "host": "github.com",
+          "lang": "en",
+          "is_primary": true,
+          "status": "unverified",
+          "verified_at": "2026-12-02T13:43:39Z"
+        },
+        {
+          "kind": "reference",
+          "url": "https://docs.vllm.ai/en/v0.30.0/features/kv_offloading_usage/",
+          "host": "docs.vllm.ai",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-12-02T13:43:39Z"
+        },
+        {
+          "kind": "reference",
+          "url": "https://docs.vllm.ai/en/v0.31.0/api/vllm/v1/kv_cache_layout/",
+          "host": "docs.vllm.ai",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-12-02T13:43:39Z"
+        },
+        {
+          "kind": "reference",
+          "url": "https://docs.vllm.ai/en/v0.33.0/configuration/env_vars/",
+          "host": "docs.vllm.ai",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-12-02T13:43:39Z"
+        },
+        {
+          "kind": "code",
+          "url": "https://github.com/vllm-project/vllm/issues/60004",
+          "host": "github.com",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-12-02T13:43:39Z"
+        }
+      ],
+      "evolution": {
+        "summary": null,
+        "latest_version": null,
+        "related_ids": [
+          "n-098e563c41",
+          "n-797421393e",
+          "n-36ddf2b32b",
+          "n-6884e88117",
+          "n-ad509f4426",
+          "n-5f1d51fcb9",
+          "n-14f7504e98",
+          "n-492d08f99a"
+        ],
+        "is_latest_in_family": true
+      },
+      "media": {
+        "has_image": false,
+        "has_video": false
+      },
+      "source": {
+        "posted_at": "2026-12-01",
+        "excerpt": "vLLM v0.35.0rc0 adds LHBNC KV-cache-layout support for KV offload through OffloadingConnector. The change is linked to closure of an earlier LHBNC native CPU-offload correctness report; validate restored-prefix outputs before production deployment."
+      },
+      "_meta": {
+        "extracted_at": "2026-12-02T13:43:39Z",
+        "classified_at": "2026-12-02T13:43:39Z",
+        "enriched_at": "2026-12-02T13:43:39Z",
+        "verified_at": "2026-12-02T13:43:39Z",
         "models_used": {
           "research": "curated-live-material"
         },
@@ -49731,7 +49881,7 @@
           "n-492d08f99a",
           "n-cec191dd52"
         ],
-        "is_latest_in_family": true
+        "is_latest_in_family": false
       },
       "media": {
         "has_image": false,
