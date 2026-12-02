@@ -1,0 +1,11 @@
+{
+ "id": "n-46b74a3df5",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "使用带有 CUDA 的 NVIDIA GPU。上游 FlashVSR+ 的要求列出 Linux、Python 3.10 以及 Conda 或 venv，并说明该流程不支持 CPU 推理。\n\n对于上游项目，先创建 Python 3.10 环境，运行 pip install -r requirements.txt，然后运行 pip install -e . --no-deps。--no-deps 标志是有意设置的：它可以防止安装过程修改已有的 PyTorch/CUDA 环境。\n\n对于分块的 ComfyUI 节点，将该 fork 的 spatial-tiling 分支克隆到 ComfyUI 的 custom_nodes 文件夹中。然后设置分块宽度、分块高度和重叠量，并选择混合模式（余弦、线性或高斯）。\n\n上游 FlashVSR+ 要求输入的高度和宽度都能被 128 整除。选择输入尺寸时请检查这一点，并确认分块节点是否有相同的限制。\n\n对于包含大幅运动的视频，上游建议将 --temporal-compression 从默认值 4 降低到 2 或 1，以更好地保留运动细节。对于长视频，设置数值型的 --decode-every 可以分段读取和写入视频，而不是加载整个输入。\n\n请将第三方节点视为未经验证的内容：上游作者指出，社区集成并未经过官方测试。",
+ "source_sha256": "805de8d394c181e58138dc2fad93f578b8e1a0f8a6ed15f7195db5671220de73",
+ "summary": "FlashVSR+ 的一个 ComfyUI 分支版本通过将帧拆分为相互重叠的分块来进行视频超分辨率处理，以适配显存较小的 NVIDIA GPU。它提供可调的分块大小和重叠量、三种边缘混合模式，并支持输出帧、音频和帧率。",
+ "title": "FlashVSR+ 分块 fork 版本面向 ComfyUI 发布",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-e975d94bea",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Verwende eine Blackwell-Consumer-GPU (GB10, sm_121, oder RTX-50-Serie, sm_120). Klone den Fork mit `git clone https://github.com/IST-DASLab/disaggregated-llama.cpp.git llama.cpp && cd llama.cpp`.\n\nBaue mit CUDA: `cmake -B build -DLLAMA_BUILD_BORINGSSL=ON -DGGML_CUDA=ON -DCMAKE_BUILD_TYPE=Release` und danach `cmake --build build -j`.\n\nStarte den Server mit einem Decoder und dem Prefill-Repository: `./build/bin/llama-server -ngl 99 -hf unsloth/Qwen3.8-27B-GGUF:IQ1_S --odp-blocks ISTA-DASLab/Qwen3.8-27B-disaggregated-NVFP4-prefill`. Beide Hälften werden vom Hub heruntergeladen, und die Prefill-Variante wird anhand des Decoders gewählt. Für einen lokalen Decoder ersetze `-hf ...` durch `-m path/to/decoder.gguf`.\n\nKombiniere jede Prefiller-Variante mit dem Decoder-GGUF, auf das sie trainiert wurde, da jeder Prefiller eine bestimmte Decode-Checkpoint ergänzt. Prüfe die Server-Logzeile 'odp: prefill variant ...', um zu bestätigen, welche Variante gewählt wurde.\n\nLass die Micro-Batch-Größe (-ub) unverändert. Sie wird auf 8192 angehoben, damit der Checkpoint pro Batch einmal gestreamt wird; ein kleinerer Batch bedeutet mehr SSD-Zugriffe.\n\nFür Benchmarks übergib `-cram 0 -ctxcp 0`. Andernfalls teilt der Server Prompts auf, um den rekurrenten Zustand zu sichern, und jede Aufteilung streamt den vollständigen Checkpoint erneut von der SSD.\n\nWenn du eine CUDA-Architektur festlegst, verwende 120a oder 121a. Einfaches 120/121 oder die 120f-Familie lassen das Assemblieren der blockskalierten FP4-MMA scheitern.",
+ "source_sha256": "a01e960f53458afd97218bfb3fa725f9fde160f722690d1b4afb04e61cedad00",
+ "summary": "Forscher haben einen NVFP4-Prefill-Checkpoint für Qwen3.8-27B veröffentlicht, der von der SSD streamt und mit 1–2-Bit-GGUF-Decodern zusammenarbeitet. Laut Model Card bringen die veröffentlichten Kernel einen Speedup von etwa 1.3x, und der Prefiller stellt etwa die Hälfte der Genauigkeit wieder her, die durch aggressive Quantisierung verloren geht.",
+ "title": "Disaggregierte Quantisierung verteilt Prefill und Decode auf unterschiedliche Quantisierungen",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

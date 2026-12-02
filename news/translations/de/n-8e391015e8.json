@@ -1,0 +1,11 @@
+{
+ "id": "n-8e391015e8",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Überprüfen Sie die CPU-Architektur und die Unterstützung des Befehlssatzes, um festzustellen, ob die Host-Hardware die AVX-512-VBMI-Erweiterungen unterstützt.\n\nPrüfen Sie die OpenJDK-Laufzeitversionen in allen Umgebungen auf betroffene Releases, darunter 17.0.6+, 21, 25 und 27.\n\nSpielen Sie offizielle Sicherheitsupdate-Pakete der Hersteller ein, die CVE-2026-114938 adressieren und das Base64-Decoder-Intrinsic in HotSpot patchen.\n\nFügen Sie das Startup-Flag -XX:-UseBASE64Intrinsics zu den JVM-Argumenten hinzu, um den verwundbaren Assembler-Dekodierpfad zu deaktivieren, falls ein sofortiges Patchen nicht möglich ist.\n\nWenden Sie die Laufzeit-Patch-Releases der Hersteller als primäre Behebung an, um die optimierte Base64-Performance zu erhalten, ohne die Intrinsics dauerhaft deaktiviert zu lassen.\n\nSetzen Sie -XX:-UseBASE64Intrinsics als sofortige betriebliche Übergangsmaßnahme für ungepatchte Container-Flotten ein, die nicht vertrauenswürdigen Base64-Payloads ausgesetzt sind.\n\nPrüfen Sie öffentlich erreichbare Netzwerk-Eingangspunkte wie Authentifizierungs-Gateways, SAML-Endpunkte und Reverse Proxies, die unauthentifizierte Base64-Token verarbeiten.",
+ "source_sha256": "1413e3409c7b6535011d92fccead0b167a9e49014eacf8e8d90c757e27dbff66",
+ "summary": "Forscher haben CVE-2026-114938 im AVX-512-VBMI-Base64-Assembly-Intrinsic von OpenJDK identifiziert, das über fehlerhafte Eingaben mit Unterlauf (Underflow) Remote Code Execution ermöglicht.",
+ "title": "Java4Shell: Speicherbeschädigungs-Schwachstelle im Base64-Decoder von OpenJDK offengelegt",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

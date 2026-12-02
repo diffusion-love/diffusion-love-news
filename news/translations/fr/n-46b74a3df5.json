@@ -1,0 +1,11 @@
+{
+ "id": "n-46b74a3df5",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Utilisez un GPU NVIDIA avec CUDA. Le dépôt amont de FlashVSR+ indique comme prérequis Linux, Python 3.10 et Conda ou un venv, et précise que le pipeline ne prend pas en charge l'inférence sur CPU.\n\nPour le projet amont, créez un environnement Python 3.10, exécutez pip install -r requirements.txt, puis pip install -e . --no-deps. L'option --no-deps est volontaire : elle empêche l'installation de modifier un environnement PyTorch/CUDA existant.\n\nPour le nœud ComfyUI à tuilage, clonez la branche spatial-tiling du fork dans le dossier custom_nodes de ComfyUI. Définissez ensuite la largeur de tuile, la hauteur de tuile et le chevauchement, puis choisissez un mode de fusion (cosinus, linéaire ou gaussien).\n\nLe FlashVSR+ amont exige que la hauteur et la largeur d'entrée soient toutes deux divisibles par 128. Vérifiez cette contrainte lors du choix des dimensions d'entrée, et vérifiez si le nœud à tuilage impose la même limite.\n\nPour les vidéos à fort mouvement, l'amont suggère de réduire --temporal-compression de la valeur par défaut 4 à 2 ou 1 afin de mieux préserver les détails du mouvement. Pour les longues vidéos, une valeur numérique de --decode-every lit et écrit la vidéo par segments au lieu de charger la totalité de l'entrée.\n\nConsidérez les nœuds tiers comme non vérifiés : les auteurs du projet amont indiquent que les intégrations communautaires ne font pas l'objet de tests officiels.",
+ "source_sha256": "805de8d394c181e58138dc2fad93f578b8e1a0f8a6ed15f7195db5671220de73",
+ "summary": "Un fork de FlashVSR+ pour ComfyUI agrandit la résolution des vidéos en découpant les images en tuiles qui se chevauchent, afin de convenir aux GPU NVIDIA à faible mémoire. Il propose une taille de tuile et un chevauchement réglables, trois modes de fusion des bords, ainsi que des sorties pour les images, l'audio et la fréquence d'images.",
+ "title": "Sortie du fork à tuilage de FlashVSR+ pour ComfyUI",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

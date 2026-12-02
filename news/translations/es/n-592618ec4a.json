@@ -1,0 +1,11 @@
+{
+ "id": "n-592618ec4a",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Prepara el vídeo de entrada y una pista de máscara aproximada para el sujeto; el modelo recibe los fotogramas RGB y la máscara como flujos de tokens separados y genera un matte alfa, que también puede compositarse sobre una pantalla verde.\n\nPara vídeos largos, ejecuta la inferencia con ventana deslizante. Los fotogramas solapados transportan el matte del fragmento anterior bajo el token preserve, y se proporciona un ancla de referencia compartida a cada fragmento. No se requiere ningún fine-tuning adicional.\n\nPropaga los mattes terminados a través de los límites de los fragmentos y mantén un ancla de referencia global para cada fragmento, de modo que los errores no se acumulen en secuencias largas.\n\nAl comparar métodos de matting, aplica a todos los métodos guiados por máscara la misma pista de máscara (los autores usan la pista de máscara SAM3 idéntica) para que ningún método tenga una máscara privilegiada.",
+ "source_sha256": "cd5bb0f1b98427981708c5e37c220eb6ce4d3605c45c698b476bc6836cf610dc",
+ "summary": "VideoMaMa++ genera mattes alfa a partir de un vídeo y una máscara aproximada, incluidos el cabello y los bordes finos. Utiliza flujos de tokens RGB y de máscara separados, tokens preserve/refine e inferencia con ventana deslizante para mantener la coherencia entre fragmentos de vídeos largos sin entrenamiento adicional.",
+ "title": "Anunciado el modelo de matting alfa de vídeo VideoMaMa++ para NeurIPS 2026",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

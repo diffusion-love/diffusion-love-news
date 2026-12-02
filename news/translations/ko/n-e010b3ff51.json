@@ -1,0 +1,11 @@
+{
+ "id": "n-e010b3ff51",
+ "lang": "ko",
+ "model": "claude-haiku-5-5",
+ "research_notes": "conda로 환경을 만들고(python 3.12) pip install -r requirements.txt를 실행하세요.\n\nVertex AI를 통해 Gemini에 접근하도록 설정(gcloud auth application-default login)하거나 일반 GEMINI_API_KEY를 사용하세요. .env.example을 .env로 복사한 뒤 자격 증명을 채우세요. 사용하는 비디오 모델에만 키가 필요합니다: seedance에는 ARK_API_KEY, minimax-api에는 MINIMAX_API_KEY, wan에는 DASHSCOPE_API_KEY, 그리고 seedance 또는 wan과 함께 이미지 호스팅을 쓰려면 IMGBB_API_KEY가 필요합니다.\n\n각 케이스는 target/<case>/ 폴더로 준비하세요. 이 폴더에는 manga_page.jpg(또는 읽는 순서대로 manga_page1.jpg, manga_page2.jpg...)와 캐릭터 레퍼런스 시트 ref.png가 들어갑니다. 또는 characters/ 폴더에 캐릭터별 이미지를 하나씩 넣을 수도 있습니다.\n\n세 단계를 순서대로 실행하세요. 1단계는 페이지를 읽는 순서에 따라 패널로 자르고(python src/croppanels.py -t <case>) 대사 기록을 추출합니다. 2단계는 스크립트와 스토리보드 정제를 수행합니다(src/run_all.py). 3단계는 비디오를 생성합니다(src/create_video.py).\n\n비디오를 생성하기 전에 스크립트와 스토리보드를 먼저 검토하고, 리뷰어가 각 단계를 원본 패널과 대조해 확인하도록 하세요. 프로젝트 페이지에 따르면 후보 스크립트가 한 패널은 정확히 묘사하면서 다음 패널은 잘못 읽을 수 있으므로, Script Reviewer가 클립 단위로 세 후보 중 가장 좋은 부분을 골라냅니다.\n\n캐릭터 레퍼런스 이미지를 제공하세요. 이 이미지는 캐릭터와 스타일의 일관성을 유지하는 정체성 정의 캐릭터 설명을 작성하는 데 사용됩니다. 한 장의 시트로 모든 캐릭터를 담을 수 없다면 캐릭터별 이미지 옵션을 사용하세요.",
+ "source_sha256": "be8a242523529ffc50ece9c120c7cfc0f91525b05b8d63e36bebdafd39a58393",
+ "summary": "Manga2Animate는 만화 페이지를 스크립트, 스토리보드, 비디오 단계를 거쳐 애니메이션으로 바꾸는 멀티 에이전트 파이프라인이며, 리뷰어 에이전트가 각 단계를 원본 패널과 대조해 점검합니다. 코드는 GitHub에 공개되어 있으며, 37명이 참여한 사용자 연구와 13개 기준에 따른 스토리보드 쌍별 비교를 포함한 평가 데이터도 함께 공개되었습니다.",
+ "title": "Manga2Animate, 에이전트 기반 만화-애니메이션 파이프라인 오픈소스로 공개",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

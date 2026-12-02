@@ -1,0 +1,11 @@
+{
+ "id": "n-592618ec4a",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "准备输入视频和主体的粗略掩码轨迹。模型将 RGB 帧和掩码作为两个独立的 token 流输入，输出 alpha matte，也可以将结果合成到绿幕上。\n\n对于长视频，请使用滑动窗口推理。重叠帧携带上一个分块的 matte，并通过 preserve token 传递，同时为每个分块提供共享的参考锚点。无需额外微调。\n\n在分块边界之间传播已完成的 matte，并为每个分块保留全局参考锚点，以免误差在长序列中不断累积。\n\n比较抠图方法时，应为所有依赖掩码引导的方法提供相同的掩码轨迹（作者使用的是相同的 SAM3 掩码轨迹），这样就不会有任何方法获得特权掩码。",
+ "source_sha256": "cd5bb0f1b98427981708c5e37c220eb6ce4d3605c45c698b476bc6836cf610dc",
+ "summary": "VideoMaMa++ 可根据视频和粗略掩码生成 alpha matte，包括头发和细小边缘。它采用独立的 RGB 与掩码 token 流、preserve/refine token 以及滑动窗口推理，无需额外训练即可在长视频的各分块之间保持一致性。",
+ "title": "VideoMaMa++ 视频 alpha 抠图模型公布，入选 NeurIPS 2026",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

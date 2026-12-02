@@ -1,0 +1,11 @@
+{
+ "id": "n-e975d94bea",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Utilisez un GPU grand public Blackwell (GB10, sm_121, ou RTX 50, sm_120). Clonez le fork avec `git clone https://github.com/IST-DASLab/disaggregated-llama.cpp.git llama.cpp && cd llama.cpp`.\n\nCompilez avec CUDA : `cmake -B build -DLLAMA_BUILD_BORINGSSL=ON -DGGML_CUDA=ON -DCMAKE_BUILD_TYPE=Release` puis `cmake --build build -j`.\n\nLancez le serveur avec un décodeur et le dépôt de préremplissage : `./build/bin/llama-server -ngl 99 -hf unsloth/Qwen3.8-27B-GGUF:IQ1_S --odp-blocks ISTA-DASLab/Qwen3.8-27B-disaggregated-NVFP4-prefill`. Les deux moitiés se téléchargent depuis le Hub, et la variante de préremplissage est choisie à partir du décodeur. Pour un décodeur local, remplacez `-hf ...` par `-m path/to/decoder.gguf`.\n\nAssociez chaque variante de préremplisseur au GGUF de décodeur sur lequel elle a été entraînée, car chaque préremplisseur complète un checkpoint de décodage précis. Vérifiez la ligne du journal du serveur « odp: prefill variant ... » pour confirmer la variante retenue.\n\nNe modifiez pas le micro-lot (-ub). Il est porté à 8192 pour que le checkpoint ne soit lu qu'une fois par lot, et un lot plus petit signifie davantage de chargements depuis le SSD.\n\nPour les benchmarks, passez `-cram 0 -ctxcp 0`. Sinon, le serveur découpe les prompts pour sauvegarder l'état récurrent, et chaque découpage relit l'intégralité du checkpoint depuis le SSD.\n\nSi vous fixez une architecture CUDA, utilisez 120a ou 121a. Les cibles 120/121 simples ou la famille 120f échouent à assembler le MMA FP4 à échelle par blocs.",
+ "source_sha256": "a01e960f53458afd97218bfb3fa725f9fde160f722690d1b4afb04e61cedad00",
+ "summary": "Des chercheurs ont publié un checkpoint de préremplissage NVFP4 pour Qwen3.8-27B, lu en flux depuis le SSD et associé à des décodeurs GGUF de 1 à 2 bits. La fiche du modèle indique que les noyaux publiés offrent une accélération d'environ 1,3x et que le préremplisseur récupère environ la moitié de la précision perdue à cause d'une quantification agressive.",
+ "title": "Quantification désagrégée : séparation du préremplissage et du décodage entre quantifications différentes",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

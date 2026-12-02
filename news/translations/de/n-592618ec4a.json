@@ -1,0 +1,11 @@
+{
+ "id": "n-592618ec4a",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Bereite das Eingabevideo und eine grobe Masken-Spur für das Subjekt vor. Das Modell verarbeitet RGB-Frames und die Maske als getrennte Token-Streams und gibt eine Alpha-Matte aus, die sich auch auf einem Greenscreen compositen lässt.\n\nBei langen Videos führe Inferenz mit gleitendem Fenster aus. Überlappende Frames übernehmen die Matte des vorherigen Chunks unter dem Preserve-Token, und jedem Chunk wird ein gemeinsamer Referenz-Anker bereitgestellt. Zusätzliches Fine-Tuning ist nicht erforderlich.\n\nÜbertrage fertige Mattes über Chunk-Grenzen hinweg und behalte für jeden Chunk einen globalen Referenz-Anker bei, damit sich Fehler über lange Sequenzen nicht aufsummieren.\n\nBeim Vergleich von Matting-Methoden erhalten alle maskengesteuerten Methoden dieselbe Masken-Spur (die Autoren verwenden die identische SAM3-Masken-Spur), damit keine Methode eine bevorzugte Maske bekommt.",
+ "source_sha256": "cd5bb0f1b98427981708c5e37c220eb6ce4d3605c45c698b476bc6836cf610dc",
+ "summary": "VideoMaMa++ erzeugt Alpha-Mattes aus einem Video und einer groben Maske, einschließlich Haaren und feiner Kanten. Es nutzt getrennte RGB- und Masken-Token-Streams, Preserve- und Refine-Tokens sowie Inferenz mit gleitendem Fenster, um über Chunks langer Videos hinweg konsistent zu bleiben, und zwar ohne zusätzliches Training.",
+ "title": "VideoMaMa++: Video-Alpha-Matting-Modell für die NeurIPS 2026 angekündigt",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

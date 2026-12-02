@@ -1,0 +1,11 @@
+{
+ "id": "n-592618ec4a",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Préparez la vidéo d'entrée et une piste de masque grossier pour le sujet ; le modèle traite les images RGB et le masque comme deux flux de jetons distincts et produit un matte alpha, qui peut aussi être composité sur un fond vert.\n\nPour les longues vidéos, exécutez une inférence par fenêtre glissante. Les images de recouvrement transportent le matte du bloc précédent sous le jeton preserve, et un ancrage de référence partagé est fourni à chaque bloc. Aucun fine-tuning supplémentaire n'est nécessaire.\n\nPropagez les mattes terminés à travers les frontières des blocs et conservez un ancrage de référence global pour chaque bloc, afin que les erreurs ne s'accumulent pas sur les longues séquences.\n\nLorsque vous comparez des méthodes de matting, donnez à toutes les méthodes guidées par masque la même piste de masque (les auteurs utilisent la piste de masque SAM3 identique) afin qu'aucune méthode ne bénéficie d'un masque privilégié.",
+ "source_sha256": "cd5bb0f1b98427981708c5e37c220eb6ce4d3605c45c698b476bc6836cf610dc",
+ "summary": "VideoMaMa++ génère des mattes alpha à partir d'une vidéo et d'un masque grossier, y compris les cheveux et les contours fins. Il utilise des flux de jetons RGB et de masque distincts, des jetons preserve/refine et une inférence par fenêtre glissante pour rester cohérent entre les blocs des longues vidéos, sans entraînement supplémentaire.",
+ "title": "Modèle de matting vidéo alpha VideoMaMa++ annoncé pour NeurIPS 2026",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

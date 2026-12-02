@@ -1,0 +1,11 @@
+{
+ "id": "n-e010b3ff51",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "使用 conda 创建环境（python 3.12），然后运行 pip install -r requirements.txt。\n\n通过 Vertex AI（gcloud auth application-default login）或直接使用 GEMINI_API_KEY 配置 Gemini 访问。复制 .env.example 为 .env，并填写凭据。只有你使用的视频模型需要对应密钥：seedance 需要 ARK_API_KEY，minimax-api 需要 MINIMAX_API_KEY，wan 需要 DASHSCOPE_API_KEY；若使用 seedance 或 wan，还需要 IMGBB_API_KEY 用于图片托管。\n\n为每个案例准备一个文件夹 target/<case>/，其中包含 manga_page.jpg（或按阅读顺序排列的 manga_page1.jpg、manga_page2.jpg……）以及角色参考图表 ref.png。也可以将每个角色的一张图片放入 characters/ 文件夹。\n\n按顺序运行三个阶段。第一阶段将页面按阅读顺序裁剪为分镜格（python src/croppanels.py -t <case>）并提取台词文本。第二阶段运行剧本与分镜精修（src/run_all.py）。第三阶段生成视频（src/create_video.py）。\n\n在生成视频之前，先完成剧本和分镜的处理，并让审核人员将每个阶段与原始分镜格逐一核对。项目页面显示，候选剧本可能精确描述某一格，却误读下一格，因此 Script Reviewer 会在三个候选版本之间，逐个片段挑选最佳部分。\n\n请提供角色参考图，它用于撰写定义角色身份的描述，从而保持角色和风格的一致性。如果一张图表无法覆盖所有角色，请使用按角色提供图片的选项。",
+ "source_sha256": "be8a242523529ffc50ece9c120c7cfc0f91525b05b8d63e36bebdafd39a58393",
+ "summary": "Manga2Animate 是一个多智能体流水线，通过剧本、分镜和视频三个阶段将漫画页面转化为动画，并由审核智能体将每个阶段与原始分镜格进行核对。代码已在 GitHub 上开源，评估数据也已公开，包括一项 37 人的用户研究，以及基于 13 项标准的分镜两两对比评估。",
+ "title": "Manga2Animate 智能体式漫画转动画流水线开源发布",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

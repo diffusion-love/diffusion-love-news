@@ -1,0 +1,11 @@
+{
+ "id": "n-f5383f6970",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Instala la extensión desde ComfyUI Manager y, después, reinicia ComfyUI; como alternativa, clónala en `ComfyUI/custom_nodes` e instala `requirements.txt` con el intérprete de Python propio de ComfyUI.\n\nPara el escalado, conecta un lote IMAGE a RTX Video Super Resolution, elige el método de redimensionado y el modo de calidad, y envía `upscaled_images` a un nodo de guardado o a un nodo posterior.\n\nPara la interpolación de fotogramas, proporciona al menos dos fotogramas ordenados a RTX Video Frame Generation y codifica la salida en modo multiplicador a la frecuencia de fotogramas de origen multiplicada por el multiplicador seleccionado para preservar la duración.\n\nPara la conversión de SDR a HDR, envía los fotogramas decodificados a través de RTX Video HDR y configura el codificador o la herramienta de imagen posterior para interpretar el resultado como BT.2020/HLG o BT.2020/PQ, y no como SDR.\n\nUtiliza el orden de acabado documentado (Super Resolution, luego Frame Generation y, por último, HDR) cuando se requieran los tres efectos.\n\nPara trabajos HDR largos, procesa los fotogramas por lotes y une los resultados para limitar el uso de memoria.\n\nNo trates la salida del nodo HDR como datos SDR/sRGB corrientes: conserva la función de transferencia HDR seleccionada en el codificador posterior.\n\nPara trabajos multi-GPU que impliquen distintos tipos de efectos NvVFX, un profesional recomienda un procesamiento por fases (terminar un tipo de efecto, cerrarlo y luego ejecutar el siguiente), porque se informa de que la selección de GPU es de alcance global en el SDK.",
+ "source_sha256": "fe5c20a3ed1deb7818bcdfefb357e0fb2595733889d1ad239f6d1d6dbc09e830",
+ "summary": "La extensión de ComfyUI proporciona los nodos RTX Video Super Resolution, Frame Generation y HDR para flujos de trabajo locales en RTX; el límite documentado de Super Resolution es un escalado de 4× o unas dimensiones objetivo de 8192 píxeles.",
+ "title": "Los nodos VFX de NVIDIA RTX para ComfyUI añaden escalado local, generación de fotogramas y conversión a HDR",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

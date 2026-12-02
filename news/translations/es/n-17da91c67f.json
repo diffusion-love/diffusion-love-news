@@ -1,0 +1,11 @@
+{
+ "id": "n-17da91c67f",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Parte de una política base entrenada con datos de teleoperación (la página usa π0.5). Recopila trayectorias reales y conserva los estados guardados del modelo del mundo correspondientes a sus puntos de decisión.\n\nEjecuta una búsqueda de retroceso sobre la experiencia: restaura estados guardados del modelo del mundo a partir de intentos reales y simulados, prueba otros fragmentos de acción (action chunks) y deja que MCTS asigne más presupuesto a las decisiones en las que acciones distintas conducen a resultados distintos.\n\nCompara los resultados de las ramas hermanas que parten del mismo estado y usa esas comparaciones como etiquetas a nivel de acción para la mejora de la política, sin modelo de valor.\n\nSigue recopilando datos reales mientras se entrena la política y úsalos para ajustar el modelo del mundo (GE-Sim 2.0), de modo que las búsquedas posteriores se ejecuten en un simulador más preciso.\n\nSigue actualizando el modelo del mundo con los datos reales recién recopilados mientras se entrena la política. Los autores informan de un error en bucle abierto menor (de 19,52 a 12,96) y de una tasa de éxito más alta en Ball Tossing (de 26,67 % a 40,00 %) que con un modelo del mundo congelado.\n\nAl comparar con métodos previos, ejecútalos sobre el mismo modelo del mundo y la misma política inicial. Los autores reimplementaron RISE sobre GE-Sim 2.0, de modo que la diferencia refleja la búsqueda con retroceso y la supervisión con estructura de árbol.",
+ "source_sha256": "a802204a339b647b866db2786e2ba828f1b78b7e85704db09be603716ad983ca",
+ "summary": "Rollback restaura estados guardados del modelo del mundo, se ramifica en fragmentos de acción alternativos y utiliza MCTS y comparaciones entre ramas hermanas para producir etiquetas a nivel de acción sin modelo de valor. En un robot Genie-02 de doble brazo superó a la línea base más fuerte en 10,67 a 11,85 puntos en Jenga, Ball Tossing y Tabletop Curling.",
+ "title": "AgiBot Research presenta Rollback, RL sobre modelo del mundo sin modelo de valor",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

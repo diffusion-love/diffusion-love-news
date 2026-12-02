@@ -1,0 +1,11 @@
+{
+ "id": "n-0b30f2208e",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Essayez le modèle sans rien installer grâce à la démo hébergée, accessible depuis la page du projet et le dépôt.\n\nPour une utilisation en local, clonez le dépôt et créez un environnement conda Python 3.10. Installez PyTorch 2.8.0 et torchvision 0.23.0 pour CUDA 12.9, puis torch_scatter et les dépendances listées. Ajoutez le répertoire parent du dépôt à PYTHONPATH. L'inférence ne nécessite rien d'autre.\n\nExécutez demo.py pour suivre une vidéo et visualiser les résultats (visionneuse 3D Rerun, vidéos MP4 avec superposition 2D, journalisation optionnelle avec Weights & Biases). Utilisez demo_hf.py pour une API Python et une CLI légère qui extraient et sauvegardent les tenseurs de trajectoires sans dépendances de visualisation.\n\nFournissez la profondeur et les poses de caméra lorsqu'elles sont disponibles. Sinon, l'outil les estime à la volée à l'aide de modèles de reconstruction 3D en feedforward tels que VGGT-Ω.\n\nAttendez-vous à une dégradation du suivi lors de mouvements rapides à grand déplacement et sur des arrière-plans répétitifs ou peu texturés, et vérifiez les résultats sur ce type de séquences.\n\nUniquement pour l'entraînement, compilez l'extension CUDA d'attention déformable. Définissez TORCH_CUDA_ARCH_LIST avec les architectures de vos GPU et CUDA_HOME avec une boîte à outils CUDA compatible avec la version de Torch.",
+ "source_sha256": "447a8003708d2c2dd74e990efe2133f074ddad65e8a720bd4c503f09281a22fa",
+ "summary": "TrackEverything suit tous les points visibles dans des vidéos de plus de 1000 images sous forme de trajectoires 3D persistantes en coordonnées monde, avec une classification statique/dynamique par fenêtre et une suppression des doublons dans la représentation 3D. Il affiche une APD supérieure de plus de 20 % à celle des trackers 3D denses open source sur TAPVid-3D, avec moins de 40 Go de mémoire GPU, et son code est désormais disponible sur GitHub.",
+ "title": "CMU et Meta présentent TrackEverything, un tracker 3D dense pour les vidéos longues",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

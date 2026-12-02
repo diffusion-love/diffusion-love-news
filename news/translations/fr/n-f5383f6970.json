@@ -1,0 +1,11 @@
+{
+ "id": "n-f5383f6970",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Installez l'extension depuis ComfyUI Manager, puis redémarrez ComfyUI ; sinon, clonez-la dans `ComfyUI/custom_nodes` et installez `requirements.txt` avec l'interpréteur Python de ComfyUI.\n\nPour l'upscaling, connectez un lot IMAGE à RTX Video Super Resolution, choisissez la méthode de redimensionnement et le mode qualité, puis envoyez `upscaled_images` vers un nœud de sauvegarde ou un nœud aval.\n\nPour l'interpolation d'images, fournissez au moins deux images ordonnées à RTX Video Frame Generation et encodez la sortie en mode multiplicateur à la fréquence d'images source multipliée par le multiplicateur choisi, afin de préserver la durée.\n\nPour la conversion SDR vers HDR, envoyez les images décodées dans RTX Video HDR et configurez l'encodeur aval ou l'outil d'image pour interpréter le résultat comme BT.2020/HLG ou BT.2020/PQ plutôt que comme SDR.\n\nSuivez l'ordre de finition documenté (Super Resolution, puis Frame Generation, puis HDR) lorsque les trois effets sont requis.\n\nPour les longs traitements HDR, traitez les images par blocs et assemblez les résultats afin de limiter l'utilisation de la mémoire.\n\nNe traitez pas la sortie du nœud HDR comme des données SDR/sRGB ordinaires : conservez la fonction de transfert HDR choisie dans l'encodeur aval.\n\nPour les travaux multi-GPU impliquant différents types d'effets NvVFX, un praticien recommande un traitement par phases (terminer un type d'effet, le fermer, puis lancer le suivant), car la sélection du GPU est signalée comme globale au SDK.",
+ "source_sha256": "fe5c20a3ed1deb7818bcdfefb357e0fb2595733889d1ad239f6d1d6dbc09e830",
+ "summary": "L'extension ComfyUI fournit les nœuds RTX Video Super Resolution, Frame Generation et HDR pour les workflows RTX locaux ; la limite documentée de Super Resolution est un facteur d'échelle de 4× ou des dimensions cibles de 8192 pixels.",
+ "title": "NVIDIA RTX VFX Nodes for ComfyUI ajoutent l'upscaling local, la génération d'images intermédiaires et la conversion HDR",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

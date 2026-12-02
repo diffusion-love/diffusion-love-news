@@ -1,0 +1,11 @@
+{
+ "id": "n-fe4f4bd442",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Prüfen Sie die CPU-Architektur und die Unterstützung des Befehlssatzes, um festzustellen, ob die Host-Hardware die AVX-512-VBMI-Erweiterungen unterstützt.\n\nPrüfen Sie die Laufzeit-Versionen von OpenJDK in allen Umgebungen auf betroffene Releases, darunter 17.0.6+, 21, 25 und 27.\n\nSpielen Sie offizielle Sicherheitsupdate-Pakete des Herstellers zur Behebung von CVE-2026-114938 ein, um den Base64-Decoder-Intrinsic in HotSpot zu patchen.\n\nFügen Sie das Startup-Flag -XX:-UseBASE64Intrinsics zu den JVM-Argumenten hinzu, um den anfälligen Assembler-Decodierungspfad zu deaktivieren, falls ein sofortiges Patchen nicht möglich ist.\n\nWenden Sie Patch-Releases der Laufzeitumgebung des Herstellers als primäre Korrektur an, um die optimierte Base64-Leistung zu erhalten, ohne die Intrinsics dauerhaft deaktiviert zu lassen.\n\nNutzen Sie -XX:-UseBASE64Intrinsics als sofortige betriebliche Übergangslösung in ungepatchten Container-Flotten, die nicht vertrauenswürdigen Base64-Payloads ausgesetzt sind.\n\nPrüfen Sie öffentlich erreichbare Netzwerk-Eingangspunkte wie Authentifizierungs-Gateways, SAML-Endpunkte und Reverse-Proxies, die unauthentifizierte Base64-Token verarbeiten.",
+ "source_sha256": "0cce30c753fecec7e731597b6883ab66e49231dd832a609ff0b76c94ce14d953",
+ "summary": "Die Schwachstelle betrifft OpenJDK 17.0.6+ auf x86-64-CPUs mit AVX-512 VBMI und gefährdet Anwendungen wie Keycloak und Jenkins durch Heap-Korruption; zu den Gegenmaßnahmen zählt das Deaktivieren der Base64-Intrinsics.",
+ "title": "Kritische AVX-512-Base64-Schwachstelle in OpenJDK betrifft große Java-Dienste",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

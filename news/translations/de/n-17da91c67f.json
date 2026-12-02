@@ -1,0 +1,11 @@
+{
+ "id": "n-17da91c67f",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Man startet mit einer Basis-Policy, die auf Teleoperationsdaten trainiert wurde (die Seite verwendet π0.5). Echte Trajektorien werden gesammelt, und die gespeicherten Weltmodell-Zustände für deren Entscheidungspunkte werden aufbewahrt.\n\nEs wird eine Experience-Backtracking-Suche ausgeführt: Gespeicherte Weltmodell-Zustände aus echten und simulierten Durchläufen werden wiederhergestellt, alternative Action Chunks werden ausprobiert, und MCTS verteilt das Rechenbudget stärker auf Entscheidungen, bei denen unterschiedliche Aktionen zu unterschiedlichen Ergebnissen führen.\n\nDie Ergebnisse von Geschwisterzweigen, die vom selben Zustand ausgehen, werden verglichen. Diese Vergleiche dienen als aktionsbezogene Labels für die Policy-Verbesserung, ganz ohne Value-Modell.\n\nWährend die Policy trainiert wird, werden weiter echte Daten gesammelt und damit das Weltmodell (GE-Sim 2.0) feinabgestimmt, sodass spätere Suchen auf einem genaueren Simulator laufen.\n\nWährend die Policy trainiert wird, wird das Weltmodell außerdem laufend mit neu gesammelten echten Daten aktualisiert. Die Autoren berichten einen niedrigeren Open-Loop-Fehler (19.52 auf 12.96) und eine höhere Erfolgsquote bei Ball Tossing (26.67% auf 40.00%) als mit einem eingefrorenen Weltmodell.\n\nBeim Vergleich mit früheren Methoden laufen diese auf demselben Weltmodell und mit derselben Start-Policy. Die Autoren haben RISE auf GE-Sim 2.0 neu implementiert, sodass der Abstand den Effekt von Backtracking-Suche und baumstrukturierter Supervision widerspiegelt.",
+ "source_sha256": "a802204a339b647b866db2786e2ba828f1b78b7e85704db09be603716ad983ca",
+ "summary": "Rollback stellt gespeicherte Weltmodell-Zustände wieder her, verzweigt in alternative Action Chunks und nutzt MCTS sowie Vergleiche zwischen Geschwisterzweigen, um aktionsbezogene Labels ohne Value-Modell zu erzeugen. Auf einem zweiarmigen Genie-02-Roboter übertraf es die stärkste Baseline bei Jenga, Ball Tossing und Tabletop Curling um 10.67 bis 11.85 Punkte.",
+ "title": "AgiBot Research stellt Rollback vor, Weltmodell-RL ohne Value-Modell",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

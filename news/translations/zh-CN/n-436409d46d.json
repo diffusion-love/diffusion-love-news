@@ -1,0 +1,11 @@
+{
+ "id": "n-436409d46d",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "验证 CPU 架构和指令集支持情况，确定宿主机硬件是否支持 AVX-512 VBMI 扩展。\n\n检查各环境中的运行时 OpenJDK 版本，排查受影响的版本，包括 17.0.6+、21、25 和 27。\n\n部署官方供应商安全更新包，修复 CVE-2026-114938，以修补 HotSpot Base64 解码器 intrinsic。\n\n如果无法立即打补丁，请在 JVM 参数中添加启动标志 -XX:-UseBASE64Intrinsics，以禁用存在漏洞的汇编解码路径。\n\n将供应商运行时补丁版本作为首选修复方案，在保留优化后 Base64 性能的同时，避免 intrinsic 被永久禁用。\n\n对于暴露于不可信 Base64 载荷、尚未打补丁的容器集群，将 -XX:-UseBASE64Intrinsics 用作即时运维临时方案。\n\n审计公网入口点，例如处理未经认证 Base64 令牌的认证网关、SAML 端点和反向代理。",
+ "source_sha256": "008d7dd26a4cef225922cf2170c149b7308923e2a349f8cb1db8157114e8b40b",
+ "summary": "OpenJDK 已针对 Base64 intrinsic 缺陷发布官方补丁；无法立即升级的运维人员可以应用 -XX:-UseBASE64Intrinsics 运行时标志。",
+ "title": "供应商补丁与运行时临时缓解方案发布，应对 Java4Shell 漏洞",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

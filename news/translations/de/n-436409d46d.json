@@ -1,0 +1,11 @@
+{
+ "id": "n-436409d46d",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Prüfen Sie Architektur und Befehlssatzunterstützung der CPU, um festzustellen, ob die Host-Hardware die AVX-512-VBMI-Erweiterungen unterstützt.\n\nPrüfen Sie die eingesetzten OpenJDK-Versionen in allen Umgebungen auf betroffene Releases, darunter 17.0.6+, 21, 25 und 27.\n\nSpielen Sie offizielle Sicherheitsupdate-Pakete des Herstellers ein, die CVE-2026-114938 adressieren und den HotSpot-Base64-Decoder-Intrinsic patchen.\n\nFügen Sie das Startup-Flag -XX:-UseBASE64Intrinsics zu den JVM-Argumenten hinzu, um den verwundbaren Assembler-Decodierpfad zu deaktivieren, falls ein sofortiges Patchen nicht möglich ist.\n\nWenden Sie Laufzeit-Patch-Releases des Herstellers als primäre Behebung an, damit die optimierte Base64-Performance erhalten bleibt und Intrinsics nicht dauerhaft deaktiviert sind.\n\nNutzen Sie -XX:-UseBASE64Intrinsics als sofortige betriebliche Übergangslösung in ungepatchten Container-Flotten, die nicht vertrauenswürdigen Base64-Payloads ausgesetzt sind.\n\nPrüfen Sie öffentlich erreichbare Netzwerk-Eingangspunkte wie Authentifizierungs-Gateways, SAML-Endpunkte und Reverse-Proxies, die nicht authentifizierte Base64-Token verarbeiten.",
+ "source_sha256": "008d7dd26a4cef225922cf2170c149b7308923e2a349f8cb1db8157114e8b40b",
+ "summary": "OpenJDK veröffentlicht offizielle Patches für die Schwachstelle im Base64-Intrinsic; Betreiber, die nicht sofort aktualisieren können, können das Laufzeit-Flag -XX:-UseBASE64Intrinsics setzen.",
+ "title": "Hersteller-Patches und Laufzeit-Workarounds für die Java4Shell-Schwachstelle veröffentlicht",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

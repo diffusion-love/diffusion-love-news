@@ -1,0 +1,11 @@
+{
+ "id": "n-17da91c67f",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Partez d'une politique de base entraînée sur des données de téléopération (la page utilise π0.5). Collectez des trajectoires réelles et conservez les états sauvegardés du modèle du monde pour leurs points de décision.\n\nLancez une recherche par retour en arrière d'expérience : restaurez les états sauvegardés du modèle du monde à partir de tentatives réelles et simulées, essayez d'autres blocs d'actions, et laissez MCTS consacrer davantage de budget aux décisions où des actions différentes mènent à des issues différentes.\n\nComparez les issues de branches sœurs partant du même état, et utilisez ces comparaisons comme étiquettes au niveau des actions pour l'amélioration de la politique, sans modèle de valeur.\n\nContinuez à collecter des données réelles pendant l'entraînement de la politique et utilisez-les pour affiner le modèle du monde (GE-Sim 2.0), afin que les recherches ultérieures s'exécutent sur un simulateur plus précis.\n\nContinuez à mettre à jour le modèle du monde avec les nouvelles données réelles collectées pendant l'entraînement de la politique. Les auteurs rapportent une erreur en boucle ouverte plus faible (19,52 à 12,96) et un taux de réussite plus élevé sur Ball Tossing (26,67 % à 40,00 %) qu'avec un modèle du monde figé.\n\nLorsque vous comparez aux méthodes antérieures, exécutez-les sur le même modèle du monde et la même politique de départ. Les auteurs ont réimplémenté RISE sur GE-Sim 2.0 afin que l'écart reflète la recherche par retour en arrière et la supervision structurée en arbre.",
+ "source_sha256": "a802204a339b647b866db2786e2ba828f1b78b7e85704db09be603716ad983ca",
+ "summary": "Rollback restaure les états sauvegardés du modèle du monde, se ramifie vers d'autres blocs d'actions, et utilise MCTS et les comparaisons entre branches sœurs pour produire des étiquettes au niveau des actions sans modèle de valeur. Sur un robot bi-bras Genie-02, il a devancé la meilleure référence de 10,67 à 11,85 points sur Jenga, Ball Tossing et Tabletop Curling.",
+ "title": "AgiBot Research présente Rollback, l'apprentissage par renforcement sur modèle du monde sans modèle de valeur",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

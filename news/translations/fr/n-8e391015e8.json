@@ -1,0 +1,11 @@
+{
+ "id": "n-8e391015e8",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Vérifier l'architecture du processeur et la prise en charge du jeu d'instructions afin de déterminer si le matériel hôte prend en charge les extensions AVX-512 VBMI.\n\nInspecter les versions d'OpenJDK en cours d'exécution dans les différents environnements pour les versions concernées, notamment 17.0.6+, 21, 25 et 27.\n\nDéployer les paquets de mise à jour de sécurité officiels du fournisseur corrigeant CVE-2026-114938 afin de corriger l'intrinsèque de décodage Base64 de HotSpot.\n\nAjouter l'option de démarrage -XX:-UseBASE64Intrinsics aux arguments de la JVM pour désactiver le chemin de décodage en assembleur vulnérable si un correctif immédiat n'est pas possible.\n\nAppliquer les versions correctives d'exécution du fournisseur comme solution principale afin de préserver les performances optimisées de Base64 sans laisser les intrinsèques désactivées de façon permanente.\n\nUtiliser -XX:-UseBASE64Intrinsics comme mesure provisoire immédiate sur les parcs de conteneurs non corrigés exposés à des charges Base64 non fiables.\n\nAuditer les points d'entrée réseau publics, tels que les passerelles d'authentification, les points de terminaison SAML et les reverse proxies traitant des jetons Base64 non authentifiés.",
+ "source_sha256": "1413e3409c7b6535011d92fccead0b167a9e49014eacf8e8d90c757e27dbff66",
+ "summary": "Des chercheurs ont identifié CVE-2026-114938 dans l'intrinsèque d'assembleur Base64 AVX-512 VBMI d'OpenJDK, permettant une exécution de code à distance via un underflow (sous-dépassement) déclenché par une entrée malformée.",
+ "title": "Faille de corruption mémoire Java4Shell divulguée dans le décodeur Base64 d'OpenJDK",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

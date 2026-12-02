@@ -1,0 +1,11 @@
+{
+ "id": "n-519faa055d",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Vérifier l'architecture du processeur et la prise en charge des jeux d'instructions afin de déterminer si le matériel hôte prend en charge les extensions AVX-512 VBMI.\n\nInspecter les versions d'OpenJDK en exécution dans les différents environnements pour les versions concernées, notamment 17.0.6+, 21, 25 et 27.\n\nDéployer les paquets de correctif de sécurité publiés par l'éditeur officiel et corrigeant CVE-2026-114938, afin de patcher l'intrinsic du décodeur Base64 de HotSpot.\n\nAjouter l'option de démarrage -XX:-UseBASE64Intrinsics aux arguments de la JVM pour désactiver le chemin de décodage en assembleur vulnérable si un patch immédiat n'est pas possible.\n\nAppliquer les versions correctives de l'environnement d'exécution fournies par l'éditeur comme solution principale, afin de préserver les performances optimisées du Base64 sans laisser les intrinsics désactivés de façon permanente.\n\nUtiliser -XX:-UseBASE64Intrinsics comme mesure provisoire opérationnelle immédiate sur les parcs de conteneurs non corrigés exposés à des charges Base64 non fiables.\n\nAuditer les points d'entrée réseau publics, tels que les passerelles d'authentification, les endpoints SAML et les reverse proxies traitant des jetons Base64 non authentifiés.",
+ "source_sha256": "06e6a9993bafa2148c4cb2fbbf2559ec25afce886ce659c56063887a1c04e668",
+ "summary": "Les avis de sécurité confirment que CVE-2026-114938 permet une exécution de code à distance avant authentification sur les services standards décodant des entrées Base64, et que des correctifs de sécurité en amont ont été publiés.",
+ "title": "Exécution de code à distance avant authentification démontrée pour la vulnérabilité de l'intrinsic Base64 d'OpenJDK",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

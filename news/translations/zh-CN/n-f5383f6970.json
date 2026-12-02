@@ -1,0 +1,11 @@
+{
+ "id": "n-f5383f6970",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "通过 ComfyUI Manager 安装该扩展，然后重启 ComfyUI；也可以将其克隆到 `ComfyUI/custom_nodes` 下，并使用 ComfyUI 自带的 Python 解释器安装 `requirements.txt`。\n\n进行放大时，将 IMAGE 批次连接到 RTX Video Super Resolution，选择缩放方法和质量模式，然后将 `upscaled_images` 发送到保存节点或下游节点。\n\n进行帧插值时，向 RTX Video Frame Generation 提供至少两个有序帧，并以源帧率乘以所选倍数的帧率编码倍数模式输出，以保持时长不变。\n\n进行 SDR 到 HDR 的转换时，将解码后的帧送入 RTX Video HDR，并配置下游编码器或图像工具，使其将结果按 BT.2020/HLG 或 BT.2020/PQ 解释，而非 SDR。\n\n当需要同时使用全部三种效果时，应遵循文档中规定的处理顺序：Super Resolution，然后 Frame Generation，最后 HDR。\n\n对于较长的 HDR 任务，可分块处理帧并拼接结果，以限制内存占用。\n\n不要将 HDR 节点的输出当作普通的 SDR/sRGB 数据处理：应在下游编码器中保留所选的 HDR 传递函数。\n\n对于涉及不同 NvVFX 效果类型的多 GPU 任务，有从业者建议采用分阶段处理的方式：完成一种效果类型的处理，将其关闭，再运行下一种，因为据报道 GPU 选择是 SDK 全局的。",
+ "source_sha256": "fe5c20a3ed1deb7818bcdfefb357e0fb2595733889d1ad239f6d1d6dbc09e830",
+ "summary": "该 ComfyUI 扩展为本地 RTX 工作流提供 RTX Video Super Resolution、Frame Generation 和 HDR 节点；据文档记载，Super Resolution 的上限为 4× 缩放或 8192 像素的目标尺寸。",
+ "title": "NVIDIA RTX VFX Nodes for ComfyUI 新增本地超分辨率、帧生成与 HDR 转换功能",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

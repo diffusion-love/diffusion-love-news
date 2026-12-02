@@ -1,0 +1,11 @@
+{
+ "id": "n-436409d46d",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Vérifiez l'architecture du processeur et la prise en charge du jeu d'instructions pour déterminer si le matériel hôte prend en charge les extensions AVX-512 VBMI.\n\nInspectez les versions d'OpenJDK en cours d'exécution dans les différents environnements pour les versions concernées, notamment 17.0.6+, 21, 25 et 27.\n\nDéployez les packages de mise à jour de sécurité officiels des fournisseurs corrigeant CVE-2026-114938 afin de patcher l'intrinsèque de décodage Base64 de HotSpot.\n\nAjoutez le flag de démarrage -XX:-UseBASE64Intrinsics aux arguments JVM pour désactiver le chemin de décodage en assembleur vulnérable si un correctif immédiat n'est pas possible.\n\nAppliquez les versions de correctif runtime des fournisseurs comme solution principale afin de préserver les performances optimisées de Base64 sans laisser les intrinsèques désactivés de façon permanente.\n\nUtilisez -XX:-UseBASE64Intrinsics comme mesure de contournement opérationnelle immédiate sur les parcs de conteneurs non corrigés exposés à des charges utiles Base64 non fiables.\n\nAuditez les points d'entrée réseau publics tels que les passerelles d'authentification, les endpoints SAML et les reverse proxies traitant des jetons Base64 non authentifiés.",
+ "source_sha256": "008d7dd26a4cef225922cf2170c149b7308923e2a349f8cb1db8157114e8b40b",
+ "summary": "OpenJDK publie des correctifs officiels pour la faille de l'intrinsèque Base64 ; les opérateurs incapables de mettre à niveau immédiatement peuvent appliquer le flag d'exécution -XX:-UseBASE64Intrinsics.",
+ "title": "Correctifs des fournisseurs et contournements runtime publiés pour la faille Java4Shell",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}

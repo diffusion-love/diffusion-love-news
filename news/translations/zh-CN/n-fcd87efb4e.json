@@ -1,0 +1,11 @@
+{
+ "id": "n-fcd87efb4e",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "检查以下要求：NVIDIA RTX 30 系列或更新的 GPU，显存 4 GB（最高支持 1440p）或 6 GB（4K），ffmpeg 已加入 PATH，以及支持 CUDA 的 PyTorch Python 环境。该软件包已在 torch==2.9.1 和 torchvision==0.24.1 上测试通过。\n\n在仓库根目录下，创建虚拟环境，安装 PyTorch 及 requirements.txt 中的依赖，然后运行 python scripts/download_weights.py。该命令会将 CorridorKey 2.0 权重（约 5 GB）下载到 weights/，并将三个基础模型下载到 vfms/。\n\n将视频片段、帧序列文件夹或包含多个片段的文件夹拖到 CorridorKey_DRAG_CLIPS_HERE.bat（Windows）或 CorridorKey_DRAG_CLIPS_HERE.sh（Linux）上。启动器会引导你选择推理模式、输出位置和 GPU 显存配置。你也可以运行 python run_interactive.py /path/to/clip.mp4 启动同样的引导式会话。\n\n若要直接运行，请使用 python infer.py --input /path/to/input.mp4 --output_dir /path/to/output。这会以原始分辨率进行推理，且不使用外部提示。\n\n若要为模型提供引导，请将配套提示文件放在输入文件旁边。启动器会自动识别：<clip>FrameHint.png 用于首帧提示，<clip>_AlphaHint.mp4 用于完整的提示视频。\n\n在显存较小的 GPU 上或处理长视频时，请参阅仓库中的 \"Long Clips And Low VRAM\"（长视频与低显存）章节。",
+ "source_sha256": "ef8a4b169d2a1da9b5b379536818b41527b6ee79cf2ed4f43ab3ef1b9406adf8",
+ "summary": "CorridorKey 2.0 已发布，这是一款绿幕和蓝幕抠像模型，由 Corridor Digital 的合作者开发。该 Python 仓库可免费用于商业和个人用途；一次性购买的插件和应用可兼容大多数媒体软件。它需要 NVIDIA RTX 30 系列或更新的 GPU 以及约 5 GB 的权重文件，并基于 C-RADIOv4、MoGe-2 和 RVM 构建。",
+ "title": "CorridorKey 2.0 发布，作为抠像与遮罩工具并提供付费插件",
+ "translated_at": "2026-12-02",
+ "translation": "machine"
+}
