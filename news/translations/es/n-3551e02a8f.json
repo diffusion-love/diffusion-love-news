@@ -1,0 +1,11 @@
+{
+ "id": "n-3551e02a8f",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Parte de un backbone de agente GUI omnimodal congelado y mantén sin cambios sus codificadores, decodificador y cabezal de modelo de lenguaje; añade el adaptador FocusGUI, que es el único componente entrenado.\n\nProyecta los siete canales (texto/historial, pantalla, audio, vídeo, estado de interacción, características ocultas de modalidad completa y características espaciales de pantalla) a un espacio compartido de 128 dimensiones y calcula pesos de canal específicos de cada paso frente a una referencia de decisión derivada de la observación actual.\n\nAgrega los canales ponderados en un latente de 64 dimensiones, proyéctalo al espacio de embeddings del decodificador y súmalo como residual inicializado a cero en cuatro posiciones de prompt existentes, antes del límite de acción.\n\nEntrena durante tres épocas con AdamW (tasa de aprendizaje 2e-4, decaimiento de pesos 1e-3) usando como única supervisión la log-verosimilitud negativa del siguiente token de acción.\n\nEntrena solo con supervisión de acciones; la página indica que no se requieren ni etiquetas de relevancia por modalidad ni ajuste fino del backbone.\n\nMantén intactos la observación original completa y los parámetros del backbone, e inyecta únicamente un pequeño residual en los embeddings de prompt existentes, de modo que el agente nativo se conserve (el principio no intrusivo).\n\nUsa particiones disjuntas por episodio al evaluar en OmniGUI, como hacen los autores.",
+ "source_sha256": "66d33aab741f058fdc363f04c612ab9ff2de737c58879f2d086d6a448b46240f",
+ "summary": "FocusGUI es un adaptador ligero que pondera siete canales de entrada por paso, los comprime en un latente de 64 dimensiones y lo inyecta en los embeddings de un decodificador congelado. Solo se entrena el adaptador, usando supervisión del siguiente acción y sin etiquetas de relevancia; los autores informan de un aumento medio de 33,2 puntos en Type Match frente a backbones congelados.",
+ "title": "Anunciado FocusGUI, un adaptador ligero para agentes GUI omnimodales",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

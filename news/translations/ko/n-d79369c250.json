@@ -2,10 +2,10 @@
  "id": "n-d79369c250",
  "lang": "ko",
  "model": "claude-haiku-5-5",
- "research_notes": "Opus 5.5는 장시간 에이전트 개발, 복잡한 분석, 다단계 작업의 도구 사용에 선택하세요. 저렴한 대량 처리 흐름에는 Sonnet과 Haiku를 비교해 보세요.\n\nClaude API에서는 날짜 접미사가 없는 고정 식별자 model: claude-opus-5-5를 지정하세요. Bedrock, Google Cloud, Microsoft Foundry에서는 해당 플랫폼의 식별자를 사용하세요.\n\n수동 thinking budget을 전달하지 말고 thinking을 끄지도 마세요. thinking 필드를 비워 두거나 adaptive로 설정하고, 깊이는 low부터 max까지 effort로 조절하세요.\n\ntool_choice는 auto 또는 none으로 설정하세요. 강제 지정인 any와 tool은 모델이 거부합니다. 도구 스키마를 보장하려면 strict tool use를 적용하세요.\n\ncomputer use를 Claude API와 Google Cloud에서 사용하려면 computer_toolset_20260801으로 전환하세요. 이전 버전 computer_20251124는 그곳에서 400 오류를 반환하지만, Bedrock에서는 계속 동작합니다.\n\n반복되는 긴 컨텍스트에는 prompt caching을 켜세요. 캐시 가능한 프롬프트의 최소 길이는 512토큰이며, 캐시 읽기 비용은 백만 토큰당 $0.20입니다.\n\n마이그레이션 후에는 effort 수준별로 자체 evals를 다시 실행하세요. 연산 분배가 바뀌었고, Opus 5.5의 기본 effort는 medium입니다.\n\n대화를 이어갈 때는 thinking 블록을 응답과 함께 보존하세요. 모델의 reasoning은 대화 이력과 연결되어 있으므로 턴 사이에 올바르게 전달되어야 합니다.\n\n저렴한 비동기 처리에는 Message Batches를 사용하세요. fast mode는 지연 시간 단축이 토큰 가격의 두 배를 정당화할 때만 켜세요.\n\nClaude Code는 최소한 모델 서버가 요구하는 버전으로 업데이트하세요. 구형 stable 빌드의 사용자는 claude_code_version_too_old와 400 오류를 받았습니다.\n\n보안 작업에서는 거부 응답 처리와 예비 수동 리뷰를 계획에 포함하세요. 한 사용자는 모델이 잠재적 취약점을 발견했지만 이후 조사가 cyber 보호 기능에 의해 중단되었다고 보고했습니다.",
- "source_sha256": "c6429936809892208142c2d73028409dd3048bee2570a82806347f268e40645a",
- "summary": "표준 API 가격은 입력 백만 토큰당 $4, 출력 백만 토큰당 $20입니다. prompt cache 읽기 비용은 $0.20입니다.",
- "title": "Claude Opus 5.5 가격은 백만 토큰당 $4/$20",
- "translated_at": "2026-12-02",
+ "research_notes": "장시간 에이전트형 개발, 복잡한 분석, 다단계 도구 작업에는 Opus 5.5를 선택하고, 저렴한 대량 트래픽에는 Sonnet과 Haiku를 비교해 보십시오.\n\nClaude API에서는 고정 모델 식별자인 claude-opus-5-5를 날짜 접미사 없이 지정하십시오. Bedrock, Google Cloud, Microsoft Foundry에서는 각 플랫폼의 식별자를 사용하십시오.\n\n수동 thinking 예산을 전달하지 마십시오. thinking 필드를 비워 두거나 adaptive로 설정하고, low에서 max까지의 effort로 사고 깊이를 조절하십시오. thinking을 비활성화하지 마십시오.\n\ntool_choice는 auto 또는 none을 사용하십시오. 모델은 강제 any와 tool 설정을 거부합니다. 도구 스키마를 보장해야 한다면 strict tool use를 사용하십시오.\n\nClaude API와 Google Cloud에서 컴퓨터 사용 기능을 쓰려면 computer_toolset_20260801으로 전환하십시오. 기존 computer_20251124는 이들 환경에서 오류 400을 반환하지만, Bedrock에서는 여전히 작동합니다.\n\n반복되는 긴 컨텍스트에는 프롬프트 캐싱을 활성화하십시오. 캐시 가능한 프롬프트의 최소 단위는 512 토큰이며, 캐시 읽기 비용은 100만 토큰당 $0.20입니다.\n\n마이그레이션 후에는 effort 수준별로 자체 evals를 다시 실행하십시오. 연산 분포가 달라졌으며, Opus 5.5의 기본 effort는 medium입니다.\n\n대화를 이어갈 때는 thinking 블록을 응답과 함께 유지하십시오. 모델의 추론은 대화 기록에 연결되어 있으므로 턴 사이에 올바르게 전달되어야 합니다.\n\n저렴한 비동기 처리에는 Message Batches를 사용하고, 빠른 모드(fast mode)는 지연 시간 단축이 토큰 가격 두 배를 정당화하는 경우에만 활성화하십시오.\n\nClaude Code를 모델 서버가 요구하는 버전 이상으로 업데이트하십시오. 오래된 안정 빌드를 사용하던 사용자는 claude_code_version_too_old 오류와 오류 400을 겪었습니다.\n\n보안 작업의 경우 거부(refusal) 처리와 대체 수동 검토를 계획에 포함하십시오. 한 사용자는 모델이 취약점일 가능성을 발견했지만 사이버 안전장치에 의해 후속 조사가 중단되었다고 보고했습니다.",
+ "source_sha256": "72cec6d6cd2b5b915a8dac6ecd1c472f2823ac99cca269c1d72e250f3f4a51f0",
+ "summary": "표준 API 가격은 100만 입력 토큰당 $4, 100만 출력 토큰당 $20이며, 프롬프트 캐시 읽기 비용은 $0.20입니다.",
+ "title": "Claude Opus 5.5, 100만 토큰당 $4/$20",
+ "translated_at": "2026-12-04",
  "translation": "machine"
 }

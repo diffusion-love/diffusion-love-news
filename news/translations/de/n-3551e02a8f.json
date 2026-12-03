@@ -1,0 +1,11 @@
+{
+ "id": "n-3551e02a8f",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Ausgangspunkt ist ein eingefrorenes omni-modales GUI-Agent-Backbone, dessen Encoder, Decoder und Sprachmodell-Kopf unverändert bleiben. Angefügt wird der FocusGUI-Adapter, die einzige trainierte Komponente.\n\nDie sieben Kanäle (Text/Verlauf, Bildschirm, Audio, Video, Interaktionszustand, vollmodale verborgene Merkmale, räumliche Bildschirmmerkmale) werden auf einen gemeinsamen 128-dimensionalen Raum abgebildet. Anschließend werden schrittspezifische Kanalgewichte gegen eine aus der aktuellen Beobachtung abgeleitete Entscheidungsreferenz berechnet.\n\nDie gewichteten Kanäle werden zu einem 64-dimensionalen latenten Vektor aggregiert, in den Einbettungsraum des Decoders projiziert und als nullinitialisiertes Residuum zu vier bestehenden Prompt-Positionen vor der Aktionsgrenze addiert.\n\nDas Training erfolgt über drei Epochen mit AdamW (Lernrate 2e-4, Gewichtszerfall 1e-3), wobei die Negative-Log-Likelihood des nächsten Aktions-Tokens als einzige Überwachung dient.\n\nDas Training beruht allein auf Aktionssupervision; laut der Seite sind weder Relevanzlabels für die Modalitäten noch eine Feinabstimmung des Backbones erforderlich.\n\nDie vollständige ursprüngliche Beobachtung und die Backbone-Parameter bleiben unverändert; es wird lediglich ein kleines Residuum in bestehende Prompt-Einbettungen injiziert. So bleibt der native Agent erhalten (das nicht-invasive Prinzip).\n\nBei der Auswertung auf OmniGUI werden episodendisjunkte Splits verwendet, wie es auch die Autoren tun.",
+ "source_sha256": "66d33aab741f058fdc363f04c612ab9ff2de737c58879f2d086d6a448b46240f",
+ "summary": "FocusGUI ist ein leichtgewichtiger Adapter, der sieben Eingabekanäle pro Schritt gewichtet, sie zu einem 64-dimensionalen latenten Vektor verdichtet und in die Einbettungen eines eingefrorenen Decoders injiziert. Nur der Adapter wird trainiert, und zwar mit Next-Action-Supervision ohne Relevanzlabels; die Autoren berichten, dass Type Match im Mittel um 33,2 Punkte gegenüber eingefrorenen Backbones steigt.",
+ "title": "FocusGUI: leichtgewichtiger Adapter für omnimodale GUI-Agenten angekündigt",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}
