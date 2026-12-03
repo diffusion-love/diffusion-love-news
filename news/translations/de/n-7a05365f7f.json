@@ -1,0 +1,11 @@
+{
+ "id": "n-7a05365f7f",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Wählen Sie einen Checkpoint für die Arbeitslast: Das Release positioniert 0.8B und 2B für hohe Datenmengen, 4B und 9B als allgemeine Ausgangspunkte und 27B dort, wo eine falsche Entscheidung teurer ist.\n\nStellen Sie BF16-Gewichte mit dem dokumentierten SGLang-Setup bereit oder verwenden Sie ein unterstütztes vLLM- oder llama.cpp-Backend über den Adapter.\n\nSenden Sie den Kontext im state sowie eine oder mehrere Choice-, Noul- oder Score-Fragen mit anwendungseigenen Kriterien; den ausgewählten Schlüssel und die vollständige Wahrscheinlichkeitsverteilung lesen Sie aus der Antwort.\n\nFür den lokalen Betrieb quantisierter Modelle verwenden Sie die passenden GGUF-Gewichte, den Projector und den Tokenizer; betreiben Sie jeweils nur einen Server, da die dokumentierten SGLang- und llama.cpp-Beispiele denselben Port verwenden.\n\nBehandeln Sie Labels, Kriterien und Prompt-Schemata als versionierte Anwendungslogik; mehrdeutige Kriterien und fehlender Kontext können dennoch zu selbstsicheren Fehlern führen.\n\nLegen Sie Schwellenwerte für das automatische Routing anhand repräsentativer, gelabelter Daten aus dem Servicebetrieb fest, messen Sie die automatisierte Abdeckung und die Fehlerrate an jedem Cutoff und validieren Sie den gewählten Cutoff anschließend an neuen Fällen.\n\nLeiten Sie Fälle mit geringer Konfidenz an die menschliche Prüfung weiter und validieren Sie die Schwellenwerte neu, nachdem Sie den Checkpoint, die Quantisierung, das Prompt-Schema, das Backend oder den Traffic-Mix geändert haben.\n\nEvaluieren Sie quantisierte Checkpoints separat: Die Gesamtgenauigkeit kann Veränderungen der Wahrscheinlichkeitskalibrierung oder des Verhaltens pro Label verdecken.",
+ "source_sha256": "e8749610eb25cae857ded9f5e496a7aeb7271a2264ce44cbd42d4ea083f8effa",
+ "summary": "T-Decision-1 ist eine Familie aus fünf Modellen unter Apache-2.0 zur Auswahl zwischen vom Dienst definierten Optionen; das veröffentlichte Durchsatzergebnis für das 4B-Modell gilt speziell für das BF16-SGLang-Setup des Anbieters auf einer H100.",
+ "title": "Offene Entscheidungsmodell-Familie T-Decision-1 veröffentlicht",
+ "translated_at": "2026-12-03",
+ "translation": "machine"
+}
