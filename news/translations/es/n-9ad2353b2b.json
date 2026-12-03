@@ -1,0 +1,11 @@
+{
+ "id": "n-9ad2353b2b",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Inicia vLLM con `vllm serve <model>` y configura `OffloadingConnector` como el conector de KV con `kv_role` establecido en `kv_both` y una asignación de memoria de CPU en `kv_connector_extra_config`.\n\nPara el descarga multinivel, establece `spec_name` en `TieringOffloadingSpec` y proporciona la configuración ordenada de los niveles secundarios; el nivel de CPU sigue siendo el único nivel con acceso directo a la GPU.\n\nSelecciona LHBNC únicamente en la versión candidata a lanzamiento que se está evaluando y, antes de confiar en su salida, prueba una carga de trabajo con aciertos de caché que obligue a devolver un prefijo desde el nivel de CPU a la GPU.\n\nDimensiona `cpu_bytes_to_use` como una asignación total entre todos los workers, no como una asignación por worker, y elige el tamaño de bloque o de fragmento de forma deliberada; las opciones de configuración están mutuamente restringidas.\n\nValida las salidas de los prefijos restaurados tras activar LHBNC: un informe previo detectó salidas incorrectas silenciosas en aciertos de caché del nivel de CPU con esta disposición, por lo que las métricas de almacenamiento y de aciertos por sí solas no eran evidencia suficiente.",
+ "source_sha256": "5b5a040d0fcc2ee6185751f5abd5eb8655b0a588e6ae12db998e85a805a1de26",
+ "summary": "vLLM v0.35.0rc0 añade soporte para el diseño de caché KV LHBNC en la descarga de KV mediante OffloadingConnector. El cambio está vinculado al cierre de un informe anterior sobre la corrección de la descarga nativa a CPU con LHBNC; valida las salidas de los prefijos restaurados antes de desplegarlo en producción.",
+ "title": "vLLM v0.35.0rc0 añade soporte de LHBNC a OffloadingConnector",
+ "translated_at": "2026-12-03",
+ "translation": "machine"
+}

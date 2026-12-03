@@ -1,0 +1,11 @@
+{
+ "id": "n-9ad2353b2b",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Démarrez vLLM avec `vllm serve <model>` et configurez `OffloadingConnector` comme connecteur KV, avec `kv_role` défini sur `kv_both` et une allocation de mémoire CPU dans `kv_connector_extra_config`.\n\nPour un déchargement multi-niveaux, définissez `spec_name` sur `TieringOffloadingSpec` et fournissez la configuration ordonnée des niveaux secondaires ; le niveau CPU reste le seul niveau ayant un accès direct au GPU.\n\nActivez LHBNC uniquement dans la release candidate en cours d'évaluation, puis testez une charge de travail avec cache-hit qui force un préfixe à revenir du niveau CPU vers le GPU avant de vous fier à sa sortie.\n\nDimensionnez `cpu_bytes_to_use` comme une allocation totale répartie entre les workers, et non comme une allocation par worker, et choisissez délibérément la taille des blocs ou des chunks ; les options de configuration sont mutuellement contraintes.\n\nValidez les sorties des préfixes restaurés après l'activation de LHBNC : un rapport antérieur a signalé des sorties incorrectes silencieuses lors de cache-hits au niveau CPU avec cette disposition, si bien que les seules métriques de stockage et de hits ne constituaient pas une preuve suffisante.",
+ "source_sha256": "5b5a040d0fcc2ee6185751f5abd5eb8655b0a588e6ae12db998e85a805a1de26",
+ "summary": "vLLM v0.35.0rc0 ajoute la prise en charge de la disposition du cache KV LHBNC pour le déchargement KV via OffloadingConnector. Ce changement est lié à la clôture d'un rapport antérieur de correction du déchargement CPU natif LHBNC ; validez les sorties des préfixes restaurés avant tout déploiement en production.",
+ "title": "vLLM v0.35.0rc0 ajoute la prise en charge de LHBNC à OffloadingConnector",
+ "translated_at": "2026-12-03",
+ "translation": "machine"
+}

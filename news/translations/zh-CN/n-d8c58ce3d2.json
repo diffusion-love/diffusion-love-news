@@ -1,0 +1,11 @@
+{
+ "id": "n-d8c58ce3d2",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "使用 `uv pip install \"transformers[torch]\"` 安装稳定版 PyTorch 扩展依赖，或按照其他后端的安装指南进行安装。\n\n先用任务 pipeline 和 Hub 模型开始推理；当工作负载需要更多控制时，再替换为面向特定任务的模型和 processor API。\n\n通过 `AutoModel`、`AutoConfig` 或 `AutoTokenizer` 使用 `from_pretrained()` 加载兼容的架构；Auto 类会根据所提供的模型推断架构。\n\n如果升级时必须保留先前的内核行为，请在 `from_pretrained` 中传入 `use_kernels=False`；否则，请在目标硬件上测试新的默认设置。\n\n在编写或升级 v5 代码之前，请检查已安装的版本，阅读与之匹配的版本化文档以及 v5 迁移指南，而不要依赖较旧的 API。\n\n阅读所选每个模型的 Hub 模型卡片，因为模型可能需要特定参数或最低 Transformers 版本。\n\n升级后请重新生成 Molmo2 视频缓存，因为帧采样结果可能与早期版本不同。",
+ "source_sha256": "f150258312997749edc9d39e53d007b9c60024550eda95c9ca461bce7fbb6f65",
+ "summary": "Transformers v5.25.0 扩展了支持的架构，使 kernels 包和内核加载成为常规安装路径，并改变了 Molmo2 的视频帧和池化索引行为。",
+ "title": "Transformers v5.25.0 更改内核默认值及 Molmo2 行为",
+ "translated_at": "2026-12-03",
+ "translation": "machine"
+}

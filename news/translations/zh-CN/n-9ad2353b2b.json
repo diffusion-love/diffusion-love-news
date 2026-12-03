@@ -1,0 +1,11 @@
+{
+ "id": "n-9ad2353b2b",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "使用 `vllm serve <model>` 启动 vLLM，并将 `OffloadingConnector` 配置为 KV connector，同时将 `kv_role` 设为 `kv_both`，并在 `kv_connector_extra_config` 中指定 CPU 内存分配。\n\n若需多层级卸载，请将 `spec_name` 设为 `TieringOffloadingSpec`，并提供有序的二级存储层配置；CPU 层仍是唯一可直接访问 GPU 的层级。\n\n仅在待评估的候选发布版本中选择 LHBNC，然后测试一个缓存命中工作负载，使前缀从 CPU 层重新载入 GPU，再依赖其输出结果。\n\n`cpu_bytes_to_use` 应按所有 worker 的总分配量设置，而非每个 worker 的分配量；block 或 chunk 大小也需谨慎选择，因为这些配置选项之间存在相互约束。\n\n启用 LHBNC 后，应验证恢复前缀的输出：此前有报告指出，在该布局下 CPU 层缓存命中会静默产生错误输出，因此仅凭存储和命中指标无法充分证明其正确性。",
+ "source_sha256": "5b5a040d0fcc2ee6185751f5abd5eb8655b0a588e6ae12db998e85a805a1de26",
+ "summary": "vLLM v0.35.0rc0 新增对 OffloadingConnector 卸载 KV 缓存的 LHBNC KV 缓存布局支持。此次变更与关闭早前一份 LHBNC 原生 CPU 卸载正确性问题报告相关联；投入生产部署前，应先验证恢复前缀的输出。",
+ "title": "vLLM v0.35.0rc0 为 OffloadingConnector 新增 LHBNC 支持",
+ "translated_at": "2026-12-03",
+ "translation": "machine"
+}

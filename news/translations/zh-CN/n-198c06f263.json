@@ -1,0 +1,11 @@
+{
+ "id": "n-198c06f263",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "如需使用托管方案并借助 Bedrock 的各项控制能力，请选择 us.amazon.ergo-1.0（用于 US Geo 推理）或 global.amazon.ergo-1.0（用于 Global 推理）；不支持区域内推理（in-Region inference）。\n\n通过 bedrock-runtime 端点调用 Ergo，可使用 Responses、Chat Completions、Converse 或 InvokeModel，然后将其客户端工具调用（tool-use）与结构化输出功能集成到智能体循环中。\n\n如需自托管，请根据部署预算选择合适的检查点精度，然后使用 vLLM 或 SGLang 部署模型；请使用已发布的聊天模板，而非临时自行构建提示词格式。\n\n应将权重视为开放权重（open-weight），而非不受限制的模型：在再分发或提供托管服务之前，请审阅可接受使用条款、模型即服务（Model-as-a-Service）的收入门槛，以及禁止重建训练数据的规定。\n\n可利用文档中给出的 1M-token 上下文和 128K-token 输出上限来约束智能体任务的规模；在开展本地实验时，可从模型卡中给出的 temperature 1.0 与 top_p 0.99 设置开始。\n\n部署前需考虑数据驻留（data residency）问题：US Geo 将路由限制在列出的美国区域内，而 Global 可在已启用的区域之间路由；两种选择都不是区域内端点。",
+ "source_sha256": "d86eff6dfc881c9d9dd8cb789aaffdd804de7e3090aa1030c65bcdcd486e91da",
+ "summary": "亚马逊的 Ergo 模型卡记录了 Bedrock API 以及 vLLM 和 SGLang 的部署路径；已发布的 MXFP4 权重列出的下载大小为 626 GB。",
+ "title": "亚马逊记录了 Ergo 的本地与托管部署路径",
+ "translated_at": "2026-12-03",
+ "translation": "machine"
+}

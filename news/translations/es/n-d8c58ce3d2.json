@@ -1,0 +1,11 @@
+{
+ "id": "n-d8c58ce3d2",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Instala el extra estable de PyTorch con `uv pip install \"transformers[torch]\"`, o sigue la guía de instalación para otro backend.\n\nInicia la inferencia con un pipeline de tarea y un modelo del Hub; después, sustitúyelo por las APIs específicas de modelo y processor de la tarea cuando la carga de trabajo requiera más control.\n\nCarga una arquitectura compatible mediante `AutoModel`, `AutoConfig` o `AutoTokenizer` con `from_pretrained()`; las clases Auto infieren la arquitectura a partir del modelo indicado.\n\nPara una actualización que deba conservar el comportamiento previo de los kernels, pasa `use_kernels=False` a `from_pretrained`; en caso contrario, prueba el nuevo valor por defecto en el hardware de destino.\n\nAntes de escribir o actualizar código de v5, comprueba la versión instalada, lee la documentación versionada correspondiente y la guía de migración a v5, en lugar de basarte en APIs anteriores.\n\nLee la model card de cada modelo seleccionado en el Hub, porque los modelos pueden requerir argumentos específicos o una versión mínima de Transformers.\n\nRegenera las cachés de vídeo de Molmo2 tras actualizar, porque el resultado del muestreo de fotogramas puede diferir de versiones anteriores.",
+ "source_sha256": "f150258312997749edc9d39e53d007b9c60024550eda95c9ca461bce7fbb6f65",
+ "summary": "Transformers v5.25.0 amplía las arquitecturas soportadas, convierte el paquete kernels y la carga de kernels en la vía de instalación habitual, y cambia el comportamiento de los fotogramas de vídeo y de los índices de pooling de Molmo2.",
+ "title": "Transformers v5.25.0 cambia los valores por defecto de kernels y el comportamiento de Molmo2",
+ "translated_at": "2026-12-03",
+ "translation": "machine"
+}

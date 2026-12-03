@@ -1,0 +1,11 @@
+{
+ "id": "n-94bec6c59b",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "安装受支持的 AMD GPU 驱动程序，并使用 vLLM 文档中的 Docker 部署方式，或在兼容的 pip 环境中为 ROCm 进行安装。\n\n请使用与 MI350 兼容的 vLLM 构建版本和 ROCm 7.0 或更高版本；在 vLLM 硬件要求中，MI350 对应 gfx950。\n\n使用 vLLM 部署模型，为该模型设置显存利用率和并发数，然后在目标精度和批处理形态下验证延迟与吞吐量。\n\n条件允许时，优先采用文档中的 Docker 部署方式；AMD 推荐在受支持的 GPU 上使用该方式进行 vLLM 服务部署。\n\n请让 MI350 保持在 ROCm 7.0 或更高版本，并使用专为 ROCm 构建的 vLLM 版本；通用的 PyPI 安装可能会选中不兼容的 CUDA wheel。\n\n在投入算力资源之前，请先在该显卡上对目标 checkpoint 和精度进行基准测试：有一位 MI350P 用户发现，在其测试配置中，MXFP4 路径明显快于 INT4 W4A16 路径。",
+ "source_sha256": "6a0aed853f1a102edf1b94463fa576e61b0636a61aa94c2f17880cc998b48707",
+ "summary": "AMD 官方文档显示，MI350P 是一款 PCIe 5.0 x16 加速器，配备 144 GB HBM3E 显存、128 个计算单元，峰值理论显存带宽最高可达 4 TB/s。",
+ "title": "AMD Instinct MI350P PCIe 加速卡文档发布",
+ "translated_at": "2026-12-03",
+ "translation": "machine"
+}
