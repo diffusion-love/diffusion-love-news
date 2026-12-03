@@ -1,0 +1,11 @@
+{
+ "id": "n-de48ccdd34",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Choisissez un checkpoint en fonction de la charge de travail : la version présente les modèles 0.8B et 2B pour les volumes élevés, 4B et 9B comme points de départ généralistes, et 27B lorsqu'une mauvaise décision coûte davantage.\n\nSservez les poids BF16 avec la configuration SGLang documentée, ou utilisez un backend vLLM ou llama.cpp pris en charge via l'adaptateur.\n\nEnvoyez le contexte dans l'état ainsi qu'une ou plusieurs questions Choice, Noul ou Score, avec des critères propres à l'application ; lisez la clé sélectionnée et la distribution de probabilités complète dans la réponse.\n\nPour un déploiement local quantifié, utilisez les poids GGUF, le projecteur et le tokenizer correspondants ; ne lancez qu'un serveur à la fois, car les exemples SGLang et llama.cpp documentés utilisent le même port.\n\nTraitez les étiquettes, les critères et les schémas de prompts comme une logique applicative versionnée ; des critères ambigus et un contexte manquant peuvent néanmoins produire des erreurs avec une grande confiance.\n\nFixez les seuils de routage automatique à l'aide de données de service étiquetées et représentatives, mesurez la couverture automatisée et le taux d'erreur à chaque seuil, puis validez le seuil retenu sur des cas inédits.\n\nRoutez les cas à faible confiance vers une revue humaine et revalidez les seuils après tout changement de checkpoint, de quantification, de schéma de prompt, de backend ou de répartition du trafic.\n\nÉvaluez les checkpoints quantifiés séparément : la précision globale peut masquer des modifications de la calibration des probabilités ou du comportement par étiquette.",
+ "source_sha256": "a3c919ce54292b06bd7bb11ea0cb31b648e5700296dc44e051082895af901811",
+ "summary": "T-Decision-1 est une famille de cinq modèles sous licence Apache-2.0 qui sélectionne parmi des options fournies par l'application et renvoie des probabilités ; les débits publiés utilisent un H100 avec BF16 et SGLang.",
+ "title": "Sortie des modèles de décision ouverts T-Decision-1",
+ "translated_at": "2026-12-03",
+ "translation": "machine"
+}

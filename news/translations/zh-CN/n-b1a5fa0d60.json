@@ -1,0 +1,11 @@
+{
+ "id": "n-b1a5fa0d60",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "如需持久化远程工作，请使用符合条件的个人 Google AI Pro 或 Ultra 账户登录，打开 antigravity.google.com，创建远程项目，附加代码仓库或文件，然后开始对话。\n\n在 CLI 中，使用 `agy --remote-agent` 启动云端会话；由于智能体无法自动读取本地目录，因此需要将代码仓库或文件附加到远程项目中。\n\n对于能按文件、软件包或问题清晰拆分的工作，运行 `/swarm <task>`，在看板上跟踪各个 worker 和 verifier 的状态，然后审查最终产生的变更。\n\n如果其他 harness 调用 Antigravity，请保持官方 harness 不做修改，并使用受支持的接口或无头模式，而不要将 Antigravity 凭据传递给第三方软件。\n\n在分配任务之前，请有意识地设置远程智能体的权限：文档显示默认的远程预设为 `always-proceed (turbo)`，而更严格的预设则会在执行敏感操作或每条命令前请求审查。\n\n仅将 `/swarm` 用于可独立拆分的工作，并为其预留配额；每个 worker 都是独立的智能体，该功能目前仍处于预览阶段。\n\n在委派大范围变更之前，应让代码仓库易于验证：具备快速、确定性的测试，清晰的编译器与 lint 信号，隔离的测试环境，可复用的 skills，以及持续更新的规范文档。\n\n当第三方编码智能体需要直接访问模型时，请将权益和 OAuth 凭据保留在官方运行时内，并改用 Gemini API 或企业级接入路径。",
+ "source_sha256": "0c985fdb5dd7970ed1bcce074280f8f23cf239ca5ccc3c949eda374bab831cf1",
+ "summary": "谷歌表示，Orchestrator 可在 Gemini 4 Carbon 与 Hydrogen 之间切换，`/swarm` 负责协调相互隔离的 worker 智能体与 verifier 智能体，而 Remote Agents 则在云端环境中运行。谷歌报告称，在 Terminal-Bench 4.0 上完成速度提升 19%，配额消耗减少 24%。",
+ "title": "谷歌详解 Antigravity 的编排、swarm 与 Remote Agents",
+ "translated_at": "2026-12-03",
+ "translation": "machine"
+}

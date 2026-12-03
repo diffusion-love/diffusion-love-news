@@ -1,0 +1,11 @@
+{
+ "id": "n-ce332d5802",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "在隔离环境中克隆 formal-math 并固定提交版本：构建过程会下载 Lean 和 Mathlib，并以当前用户的权限运行 tactic 与 macro。\n\n若要在 lattices 目录中进行基础检查，请运行 `lake exe cache get`、`lake build` 和 `lake env lean scripts/PrintAxioms.lean`；事先需预留约 12 GB 内存、21 GB 磁盘空间，并在 12 核上运行一个多小时以上。\n\n若要进行独立的完整检查，请在 Linux 上运行 Comparator，并将输出的命题陈述与 `docs/departures.md` 进行比对，因为若干表述弱于论文原文，或尚未形式化。\n\n请针对您自身部署的参数评估结果：增大次数 n 可带来渐近加速，但实际的 ML-KEM 和 ML-DSA 保持 n=256，并改变秩 k。\n\n在前沿开发流程中，应将内部禁止能力研究工作的 14 天期限与法律提议的 60–90 天等待期区分开来；安全、对齐与安全防护工作另有单独的例外规定。\n\n继续推进向后量子密码学的过渡，并选择您的应用所支持的最高安全等级：新的攻击成本远高于已知但已不切实际的攻击。\n\n结合基于不同数学基础构建的方案，并保持密码敏捷性，使单一算法可以被替换，而无需重建整个系统。\n\n在隔离环境中检查形式化产物，并人工确认 Lean 定义与输出的命题陈述一致；构建成功并不能证明所选的形式化是正确的。\n\n使用 Git 保护基准测试和测量脚本，以只读差异的方式审查拟议的更改，并且不要让研究型智能体悄悄更改测量设置。\n\n在进行更强大的训练或内部部署之前，应以已记录的风险报告作为关卡，并将其提交给独立评估人员。",
+ "source_sha256": "2bccbf01721dfc21fc86ee1eee84d56a21b1982aa1b368ab768b88162a963b0d",
+ "summary": "Comparator 在 Lean 中以及独立的 nanoda 内核中复现证明。该检查确认了形式化代码，但读者须自行负责定义与所输出命题陈述之间的一致性。",
+ "title": "Anthropic 为 Lean 证明增加独立验证",
+ "translated_at": "2026-12-03",
+ "translation": "machine"
+}

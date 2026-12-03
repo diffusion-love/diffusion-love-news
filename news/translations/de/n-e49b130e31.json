@@ -1,0 +1,11 @@
+{
+ "id": "n-e49b130e31",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Wählen Sie den Checkpoint passend zum Workload: Das Release empfiehlt 0.8B und 2B für hohe Anfragevolumen, 4B und 9B als allgemeine Ausgangspunkte und 27B dort, wo eine falsche Entscheidung teurer wäre.\n\nBetreiben Sie die BF16-Gewichte mit dem dokumentierten SGLang-Setup oder nutzen Sie ein unterstütztes vLLM- oder llama.cpp-Backend über den Adapter.\n\nSenden Sie Kontext im Feld state zusammen mit einer oder mehreren Choice-, Noul- oder Score-Fragen mit anwendungseigenen Kriterien; den gewählten Schlüssel und die vollständige Wahrscheinlichkeitsverteilung lesen Sie aus der Antwort.\n\nFür lokale quantisierte Bereitstellung verwenden Sie die passenden GGUF-Gewichte, den Projector und den Tokenizer; betreiben Sie jeweils nur einen Server, da die dokumentierten SGLang- und llama.cpp-Beispiele denselben Port verwenden.\n\nBehandeln Sie Labels, Kriterien und Prompt-Schemata als versionierte Anwendungslogik; mehrdeutige Kriterien und fehlender Kontext können dennoch zu zuversichtlichen Fehlern führen.\n\nLegen Sie die Schwellenwerte für das automatische Routing anhand repräsentativer, gelabelter Produktionsdaten fest, messen Sie die automatisierte Abdeckung und die Fehlerrate an jeder Grenze und validieren Sie den gewählten Schwellenwert anschließend an neuen Fällen.\n\nLeiten Sie Fälle mit niedriger Konfidenz an eine menschliche Prüfung weiter und validieren Sie die Schwellenwerte erneut, nachdem Sie Checkpoint, Quantisierung, Prompt-Schema, Backend oder Traffic-Mix geändert haben.\n\nEvaluieren Sie quantisierte Checkpoints separat: Die Gesamtgenauigkeit kann Veränderungen bei der Kalibrierung der Wahrscheinlichkeiten oder beim Verhalten je Label verdecken.",
+ "source_sha256": "a3d3194ba08205bc1d6cd9e972971c68f0c66a2906144df0b38ce6e0f033ddc5",
+ "summary": "T-Decision-1 veröffentlicht fünf Entscheidungsmodelle unter Apache-2.0 für eng begrenzte geschäftliche Entscheidungen; laut Anbieter umfasst die finale öffentliche Trainingsmischung 10.24 Millionen Entscheidungen.",
+ "title": "Offene Entscheidungsmodell-Familie T-Decision-1 veröffentlicht",
+ "translated_at": "2026-12-03",
+ "translation": "machine"
+}

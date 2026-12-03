@@ -1,0 +1,11 @@
+{
+ "id": "n-de5c4a6e49",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Choisissez un checkpoint adapté à la charge de travail : la version présente 0.8B et 2B pour les volumes élevés, 4B et 9B comme points de départ généralistes, et 27B lorsqu'une mauvaise décision coûte plus cher.\n\nServez les poids en BF16 avec la configuration SGLang documentée, ou utilisez un backend vLLM ou llama.cpp pris en charge via l'adaptateur.\n\nEnvoyez le contexte dans state, ainsi qu'une ou plusieurs questions Choice, Noul ou Score avec des critères propres à l'application ; lisez la clé sélectionnée et la distribution de probabilités complète dans la réponse.\n\nPour un déploiement local quantifié, utilisez les poids GGUF, le projecteur et le tokenizer correspondants ; ne faites tourner qu'un seul serveur à la fois, car les exemples SGLang et llama.cpp documentés utilisent le même port.\n\nTraitez les étiquettes, les critères et les schémas de prompt comme de la logique applicative versionnée ; des critères ambigus et un contexte manquant peuvent toujours produire des erreurs avec un haut degré de confiance.\n\nDéfinissez les seuils de routage automatique à partir de données de service étiquetées et représentatives, mesurez la couverture automatisée et le taux d'erreur à chaque seuil, puis validez le seuil retenu sur des cas nouveaux.\n\nOrientez les cas à faible confiance vers une revue humaine et revalidez les seuils après tout changement de checkpoint, de quantification, de schéma de prompt, de backend ou de répartition du trafic.\n\nÉvaluez séparément les checkpoints quantifiés : une précision globale élevée peut masquer des changements dans la calibration des probabilités ou dans le comportement par étiquette.",
+ "source_sha256": "aaa86a2dc6a476d8b44c20142f1fbddf8c0c6c74b3d7f77ffea7889b4fcf1552",
+ "summary": "T-Decision-1 est une famille à cinq tailles sous licence Apache-2.0, destinée à noter des choix fournis ; son client publié et son service HTTP implémentent l'interface de requête Jev.",
+ "title": "T-Bank publie la famille de modèles de décision T-Decision-1",
+ "translated_at": "2026-12-03",
+ "translation": "machine"
+}
