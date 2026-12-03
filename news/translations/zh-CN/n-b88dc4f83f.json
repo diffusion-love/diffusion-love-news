@@ -1,0 +1,11 @@
+{
+ "id": "n-b88dc4f83f",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "请将 formal-math 克隆到隔离环境中并固定提交版本：构建过程会下载 Lean 和 Mathlib，并以当前用户的权限执行 tactic 与宏。\n\n若要在 lattices 目录中进行基线检查，请运行 `lake exe cache get`、`lake build` 和 `lake env lean scripts/PrintAxioms.lean`；需提前预留约 12 GB 内存、21 GB 磁盘空间，并在 12 个核心上运行超过一小时。\n\n若要进行独立的完整检查，请在 Linux 上运行 Comparator，并将输出的陈述与 `docs/departures.md` 进行比对，因为有几种表述弱于论文原文，或尚未形式化。\n\n请使用您自身部署的参数评估结果：增大次数 n 会带来渐近加速，但实际的 ML-KEM 和 ML-DSA 保持 n=256，改变的是秩 k。\n\n在前沿开发流程中，应将为期 14 天的内部能力研发暂停与法律提议的 60–90 天等待期区分开来；安全、对齐与安全防护（security）工作另有例外。\n\n请继续推进向后量子密码学的过渡，并选择应用所支持的最高安全等级：新攻击的成本将远高于目前已经不切实际的已知攻击。\n\n请组合基于不同数学基础的方案并保持密码敏捷性（cryptographic agility），以便在不重建整个系统的情况下替换单个算法。\n\n请在隔离环境中检查形式化制品，并人工确认 Lean 定义与输出陈述一致；构建成功并不能证明所选的形式化是正确的。\n\n请用 Git 管理基准测试和度量脚本，以只读差异（read-only diff）的方式审查拟议的修改，并且不要让研究型智能体悄悄改动测量设置。\n\n在进行更强大的训练或内部部署之前，请将已记录的风险报告作为关卡（gate）使用，并将其提交给独立评估人员。",
+ "source_sha256": "a9ba4b7fcfaeccbf054f411018227e144b7f3f2f339325af670691285eb4c420",
+ "summary": "CIRG 将该成果评定为渐近性结果：它不会威胁当前的 ML-KEM 或 ML-DSA，也不会改进经典攻击。",
+ "title": "Anthropic 发布针对模格的理论量子攻击",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

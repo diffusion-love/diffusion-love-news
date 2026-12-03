@@ -1,0 +1,11 @@
+{
+ "id": "n-249d5fbc85",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "通过 ComfyUI-Manager 或 Comfy CLI 安装共享包，或将其克隆到 ComfyUI/custom_nodes 中；然后重启 ComfyUI 并刷新浏览器。\n\n使用匹配的模型集合准备参考素材，将其输出连接到 Save RefPack，为其命名并将工作流加入队列；单个素材会存储在 ComfyUI/models/refpacks/ 中。\n\n加载单个包，添加角色，然后将组装好的参考素材连接到匹配的接收编码器；如果同一场景设置会重复使用，请将最终链路保存为 bundle。\n\n若改用 MiniMax H3 RefCap，请安装 RefCap 节点包，只需一次性捕获源照片，然后在 Replay 工作流中选择已保存的 RefCap。\n\n保留源媒体：已保存的张量不能使素材与其他模型系列兼容，也无法恢复在预处理过程中被丢弃的细节。\n\n除非确实需要替换，否则请保持禁用覆盖；对于已保存的场景文件，请使用 bundle 加载器，而不是单个包加载器。\n\n对于 H3 RefCap，请将选择数量控制在原生参考节点的限制范围内：最多 9 张图像、3 个视频片段和 3 段音频参考。",
+ "source_sha256": "dd5cb1455392bf3d904c9b0ee4affc090c4927b8c1e945536a613c2e6d86a78b",
+ "summary": "RefPacks 存储带有角色元数据的缓存图像、视频和音频参考数据；它不训练也不修改扩散模型权重。",
+ "title": "ComfyUI RefPacks 文档：可复用的参考素材",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}
