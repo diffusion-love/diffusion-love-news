@@ -1,0 +1,11 @@
+{
+ "id": "n-2b68cd7060",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Klonen Sie das Inferenz-Repository, installieren Sie dessen Anforderungen und das editierbare Paket und laden Sie anschließend den Hugging-Face-Checkpoint.\n\nFühren Sie infer.py mit einem Bild und einer Grounding-Anweisung aus; fordern Sie Boxen und Masken an, wenn Regionenausgaben benötigt werden.\n\nNutzen Sie das gespeicherte Overlay oder die Ausgabe pro Maske, um die vorhergesagten Regionen zu prüfen, bevor Sie sie in einen nachgelagerten Workflow integrieren.\n\nFür das Serving starten Sie getrennte vLLM-Prozesse für die Textgenerierung und die Mask-Dekodierung und fragen dann beide über den mitgelieferten Client ab.\n\nStellen Sie CUDA-Hardware mit Unterstützung für bfloat16 und FlashAttention-2 bereit, bevor Sie mit der Inferenz beginnen.\n\nVerwenden Sie denselben MAX_PIXELS-Wert für beide vLLM-Dienste und führen Sie den Client auf demselben Rechner aus, da er einen Bildpfad an den Mask-Dienst übergibt.\n\nValidieren Sie Masken der finalen Antwort getrennt von Masken, die während des Reasonings ausgegeben werden: Der mitgelieferte Inferenzpfad schließt Masken innerhalb von think-Blöcken aus seinem finalen Overlay aus.\n\nVerwenden Sie für jedes Fine-Tuning-Experiment ein frisches Ausgabeverzeichnis und bewahren Sie die dokumentierte Basismodell-Revision auf, wenn Sie Adapter fortsetzen oder zusammenführen.",
+ "source_sha256": "74da53846b896a32a44bb2b86e634cabe03fd1e929fe4a6f4174edf2e23ca897",
+ "summary": "Öffentliche Projektmaterialien beschreiben Xiaomi Lens-0 als ein auf Qwen3.5 basierendes Modell, das Boxen und Pixelmasken für Bildregionen zurückgeben kann; Gewichte und Code werden separat veröffentlicht.",
+ "title": "Xiaomi-Lens-0-Materialien beschreiben ein 4B-Grounding-Modell",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

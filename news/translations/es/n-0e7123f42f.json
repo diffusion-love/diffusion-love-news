@@ -1,0 +1,11 @@
+{
+ "id": "n-0e7123f42f",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Instala el paquete compartido con ComfyUI-Manager o Comfy CLI, o clónalo en ComfyUI/custom_nodes; reinicia ComfyUI y actualiza el navegador.\n\nPrepara una referencia con la colección de modelo correspondiente, conecta su salida a Save RefPack, asígnale un nombre y encola el flujo de trabajo; el activo individual se guarda en ComfyUI/models/refpacks/.\n\nCarga un pack individual, añade un rol y luego conecta las referencias ensambladas al codificador receptor correspondiente; guarda la cadena final como un bundle cuando la misma configuración de escena vaya a repetirse.\n\nPara MiniMax H3 RefCap, en cambio, instala el paquete de nodos RefCap, captura las fotos de origen una sola vez y después selecciona el RefCap guardado en el flujo de trabajo Replay.\n\nConserva los medios de origen: los tensores guardados no hacen que un activo sea compatible con otra familia de modelos ni recuperan detalles descartados durante la preparación.\n\nMantén desactivada la sobrescritura, salvo que el reemplazo sea intencionado, y usa el cargador de bundles en lugar del cargador de packs individuales para los archivos de escena guardados.\n\nPara H3 RefCap, mantén las selecciones dentro de los límites nativos del nodo de referencia: nueve imágenes, tres clips y tres referencias de audio.",
+ "source_sha256": "60773f954d3418e7a4e756f10d979d076119697ef94ed0d208f6eef136d02fc2",
+ "summary": "Los bundles guardados conservan grupos ordenados, roles y medios en caché, pero requieren un codificador receptor compatible y específico del modelo.",
+ "title": "Los bundles de RefPacks en ComfyUI conservan los metadatos de configuración de referencias",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}
