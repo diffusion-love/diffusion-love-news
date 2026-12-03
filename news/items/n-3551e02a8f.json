@@ -1,0 +1,106 @@
+{
+ "schema_version": "1.4",
+ "id": "n-3551e02a8f",
+ "entry_type": "news",
+ "category": "misc",
+ "lang": "en",
+ "title": "FocusGUI lightweight adapter for omnimodal GUI agents announced",
+ "summary": "FocusGUI is a lightweight adapter that weights seven input channels per step, compresses them into a 64-dimensional latent and injects it into a frozen decoder's embeddings. Only the adapter is trained, using next-action supervision without relevance labels; the authors report Type Match up 33.2 points on average over frozen backbones.",
+ "research_notes": "Start from a frozen omni-modal GUI-agent backbone and keep its encoders, decoder and language-model head unchanged; attach the FocusGUI adapter, which is the only trained component.\n\nMap the seven channels (text/history, screen, audio, video, interaction state, full-modal hidden features, screen spatial features) to a shared 128-dimensional space, and compute step-specific channel weights against a decision reference derived from the current observation.\n\nAggregate the weighted channels into a 64-dimensional latent, project it into the decoder embedding space, and add it as a zero-initialized residual to four existing prompt positions before the action boundary.\n\nTrain for three epochs with AdamW (learning rate 2e-4, weight decay 1e-3) using next-action token negative log-likelihood as the only supervision.\n\nTrain from action supervision alone; the page states that neither modality-relevance labels nor backbone fine-tuning are required.\n\nKeep the full original observation and backbone parameters intact and inject only a small residual into existing prompt embeddings, so the native agent is preserved (the non-intrusive principle).\n\nUse episode-disjoint splits when evaluating on OmniGUI, as the authors do.",
+ "project": {
+  "name": "Focusgui: focusgui-adapter-release",
+  "family_slug": "focusgui",
+  "family_display": "Focusgui: focusgui-adapter-release",
+  "model_slug": "focusgui",
+  "model_display": "Focusgui: focusgui-adapter-release",
+  "version": null,
+  "released": null,
+  "vendor": null,
+  "vendor_slug": null,
+  "origin_region": null,
+  "license": null,
+  "base_model": null,
+  "adaptation": null
+ },
+ "organization": null,
+ "development": {
+  "scope": "project",
+  "thread_slug": "focusgui-adapter-release",
+  "thread_display": "Focusgui Adapter Release",
+  "predecessor_ids": []
+ },
+ "knowledge": {
+  "title": "Focusgui: focusgui-adapter-release",
+  "article_url": "https://happyin.space/projects/focusgui/",
+  "source_url": "https://raw.githubusercontent.com/AnastasiyaW/knowledge-space/b898f47821b1b61b374d04889e6e4892650ab5b6/docs/projects/focusgui.md",
+  "agent_context_url": "https://happyin.space/projects/focusgui/#agent-brief"
+ },
+ "lifecycle_event": {
+  "kind": "reported-update",
+  "date": "2026-10-21",
+  "title": "FocusGUI lightweight adapter for omnimodal GUI agents announced",
+  "version": null,
+  "summary": "FocusGUI is a lightweight adapter that weights seven input channels per step, compresses them into a 64-dimensional latent and injects it into a frozen decoder's embeddings. Only the adapter is trained, using next-action supervision without relevance labels; the authors report Type Match up 33.2 points on average over frozen backbones."
+ },
+ "tags": [
+  "Focusgui: focusgui-adapter-release",
+  "family:focusgui",
+  "focusgui",
+  "focusgui-adapter-release",
+  "misc"
+ ],
+ "facets": {
+  "category": "misc",
+  "entry_type": "news",
+  "projects": [
+   "focusgui"
+  ],
+  "versions": [],
+  "features": [],
+  "formats": [],
+  "platforms": [],
+  "vendors": [],
+  "base_models": [],
+  "origin": null,
+  "license": null,
+  "year": 2026,
+  "models": [],
+  "adaptations": []
+ },
+ "links": [
+  {
+   "kind": "reference",
+   "url": "https://fyzhang1.github.io/FocusGUI/",
+   "host": "fyzhang1.github.io",
+   "lang": "en",
+   "is_primary": true,
+   "status": "unverified",
+   "verified_at": "2026-11-28T10:27:25Z"
+  }
+ ],
+ "evolution": {
+  "summary": null,
+  "latest_version": null,
+  "related_ids": [],
+  "is_latest_in_family": true
+ },
+ "media": {
+  "has_image": false,
+  "has_video": false
+ },
+ "source": {
+  "posted_at": "2026-10-21",
+  "excerpt": "FocusGUI is a lightweight adapter that weights seven input channels per step, compresses them into a 64-dimensional latent and injects it into a frozen decoder's embeddings. Only the adapter is trained, using next-action supervision without relevance labels; the authors report Type Match up 33.2 points on average over frozen backbones.",
+  "permalink": "https://t.me/GreenNeuralRobots/15255"
+ },
+ "_meta": {
+  "extracted_at": "2026-11-28T10:27:25Z",
+  "classified_at": "2026-11-28T10:27:25Z",
+  "enriched_at": "2026-11-28T10:27:25Z",
+  "verified_at": "2026-11-28T10:27:25Z",
+  "models_used": {
+   "research": "curated-live-material"
+  },
+  "schema_validated": true
+ }
+}
