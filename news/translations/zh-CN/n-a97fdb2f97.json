@@ -2,10 +2,10 @@
  "id": "n-a97fdb2f97",
  "lang": "zh-CN",
  "model": "claude-haiku-5-5",
- "research_notes": "将 formal-math 克隆到隔离环境中并固定 commit：构建过程会下载 Lean、Mathlib，并以当前用户的权限执行 tactics 和 macros。\n\n进行基础检查时，请在 lattices 目录中执行 `lake exe cache get`、`lake build` 和 `lake env lean scripts/PrintAxioms.lean`；事先预留约 12 GB 内存、21 GB 磁盘空间，以及 12 个核心上超过一小时的运行时间。\n\n进行独立的完整验证时，请在 Linux 中运行 Comparator，并将打印出的陈述与 `docs/departures.md` 进行对照，因为有若干表述比论文原文更弱，或尚未形式化。\n\n请结合自身部署参数评估结果：增大次数 n 可带来渐近加速，但实际的 ML-KEM 和 ML-DSA 保持 n=256，并改变秩 k。\n\n在前沿（frontier）开发流程中，应区分 14 天的内部能力相关工作禁令与法律拟议的 60–90 天等待期；safety、alignment 和 security 工作另有单独的豁免。\n\n继续推进向后量子密码学的迁移，并选择应用所支持的最高安全等级：新攻击的成本远高于已经不切实际的已知攻击。\n\n结合基于不同数学基础的方案，并保持密码学灵活性，以便在无需全面重构系统的情况下替换单个算法。\n\n在隔离环境中检查形式化制品，并人工确认 Lean 定义与打印出的陈述相符；构建成功并不能证明所选形式化的正确性。\n\n通过 Git 版本控制保护 benchmark 和 measurement 脚本，将拟议的更改作为只读 diff 进行审查，并不允许研究智能体悄悄修改测量回路。\n\n在进行更强大的训练或内部部署之前，应将已记录的风险报告用作放行关口（gate），并将其提交给独立评估人员。",
- "source_sha256": "593ef6f574465e9d9921b234b5244ec663a5cfa4e7b0f5dfe8ebc24b422cd74d",
- "summary": "加速来自格的次数增长，而标准则通过在固定次数 256 下改变秩来提升安全性。CIRG 建议继续推进迁移，并保持算法的可替换性。",
- "title": "ML-KEM 和 ML-DSA 的实际参数并不遵循脆弱的渐近模型",
- "translated_at": "2026-12-02",
+ "research_notes": "将 formal-math 克隆到隔离环境中并固定提交版本：构建过程会加载 Lean 和 Mathlib，并以当前用户的权限执行策略（tactic）和宏。\n\n如需进行基本检查，请在 lattices 目录中运行 `lake exe cache get`、`lake build` 和 `lake env lean scripts/PrintAxioms.lean`；需要提前预留约 12 GB 内存、21 GB 磁盘空间，并在 12 核上运行一个多小时。\n\n如需进行独立的完整检查，请在 Linux 上运行 Comparator，并将输出的命题陈述与 `docs/departures.md` 进行比对，因为有几种形式化表述弱于论文原文，或者根本没有被形式化。\n\n请使用您自身部署的参数评估结果：增大次数 n 会带来渐近加速，但实际的 ML-KEM 和 ML-DSA 保持 n=256，并改变秩 k。\n\n在前沿开发流程中，应将 14 天的内部能力研发禁令与拟议中的法定 60–90 天等待期区分开来；安全、对齐和安全防护方面的工作另有单独的例外规定。\n\n请继续推进向后量子密码学的过渡，并选择应用所支持的最高安全等级：新的攻击成本远高于已经不切实际的已知攻击。\n\n结合基于不同数学基础的方案，并保持密码敏捷性，以便在无需完全重建系统的情况下替换单个算法。\n\n请在隔离环境中检查形式化产物，并人工确认 Lean 定义与输出的命题陈述相符；构建成功并不能证明所选形式化的正确性。\n\n使用 Git 版本控制保护基准测试和度量脚本，以只读差异的方式审查拟议的更改，并且不要让研究型智能体悄悄改变测量设置。\n\n在进行更强大的训练或内部部署之前，应以书面的风险报告作为关口，并将其提交给独立评估人员。",
+ "source_sha256": "61ef29af9c90031a54b8ccdcaa7779c707d92802c3022a7add1ce77515ab6bc0",
+ "summary": "加速效果随格问题的阶数增长而出现，而标准则通过在固定阶数 256 下改变秩来提高安全性。CIRG 建议继续推进迁移，并保留替换算法的能力。",
+ "title": "实用的 ML-KEM 与 ML-DSA 参数并不遵循存在漏洞的渐近行为",
+ "translated_at": "2026-12-03",
  "translation": "machine"
 }

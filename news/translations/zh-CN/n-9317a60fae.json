@@ -2,10 +2,10 @@
  "id": "n-9317a60fae",
  "lang": "zh-CN",
  "model": "claude-haiku-5-5",
- "research_notes": "在隔离环境中克隆 formal-math 并固定 commit：构建过程会下载 Lean、Mathlib，并以当前用户的权限执行 tactics 和 macros。\n\n要进行基础验证，请在 lattices 目录中依次运行 `lake exe cache get`、`lake build` 和 `lake env lean scripts/PrintAxioms.lean`；需提前预留约 12 GB 内存、21 GB 磁盘空间，并准备在 12 个核心上运行一小时以上。\n\n要进行独立的完整验证，请在 Linux 上运行 Comparator，并将打印出的结论与 `docs/departures.md` 对照，因为有几处表述弱于文章原文，或并未形式化。\n\n评估结果时应结合自身部署参数：多项式次数 n 的增长会带来渐近加速，但实际的 ML-KEM 和 ML-DSA 保持 n=256，改变的是秩 k。\n\n在前沿模型开发流程中，应区分 14 天的内部禁令（针对 capability 相关工作）与法律拟议的 60–90 天等待期；safety、alignment 和 security 工作另有单独的豁免。\n\n继续推进向后量子密码的迁移，并在应用所支持的范围内选择最高安全级别：新的攻击成本远高于已经不实用的已知攻击。\n\n结合基于不同数学基础的方案，并保持密码学上的灵活性，使单个算法可以被替换，而无需彻底重构系统。\n\n在隔离环境中检查形式化产物，并人工确认 Lean 定义与印刷出的陈述相符；构建成功并不能证明所选形式化的正确性。\n\n用 Git 保护 benchmark 和 measurement 脚本，将拟议的更改作为只读 diff 进行审查，并防止研究代理悄然修改测量流程。\n\n在进行更强大的训练或内部部署之前，应将已记录的风险报告用作关卡（gate），并将其提交给独立评估人员。",
- "source_sha256": "a99a167cbfe94a4010a9e4504b817300185e77bbc47ad386f6e9548ed4314868",
- "summary": "公共仓库包含论文、Lean 代码和验证命令。基础构建需要在 12 个核心上运行一小时多一点，约 12 GB 内存和 21 GB 磁盘空间。",
- "title": "Anthropic 发布可复现的格基研究成果工件",
- "translated_at": "2026-12-02",
+ "research_notes": "将 formal-math 克隆到隔离环境中并锁定提交版本：构建过程会下载 Lean 和 Mathlib，并以当前用户的权限执行 tactics 和宏。\n\n若要在 lattices 目录中进行基线检查，请运行 `lake exe cache get`、`lake build` 和 `lake env lean scripts/PrintAxioms.lean`；需提前预留约 12 GB 内存、21 GB 磁盘空间，并准备 12 个核心、运行时间超过一小时。\n\n若要进行独立的完整检查，请在 Linux 上运行 Comparator，并将输出的命题陈述与 `docs/departures.md` 进行比对，因为若干形式化表述弱于论文原文，或尚未被形式化。\n\n请使用您自身部署的参数评估结果：增大次数 n 可带来渐近加速，但实际的 ML-KEM 和 ML-DSA 保持 n=256，改变的是秩 k。\n\n在前沿开发流程中，应将为期 14 天的内部能力研发禁令与法律提议的 60–90 天等待期区分开来；安全、对齐和安全保障类工作另有单独的豁免。\n\n请继续推进向后量子密码学的过渡，并选择应用所支持的最高安全等级：一种新攻击的成本将远高于目前已被认为不切实际的已知攻击。\n\n结合基于不同数学基础的方案，并保持密码敏捷性，以便在不重建整个系统的情况下替换单个算法。\n\n请在隔离环境中检查形式化工件，并人工确认 Lean 定义与输出的命题陈述相符；构建成功并不能证明所选的形式化是正确的。\n\n使用 Git 管理保护基准测试和测量脚本，以只读差异的形式审阅拟议的更改，并且不要让研究型智能体悄悄改动测量设置。\n\n在进行更强大的训练或内部部署之前，应将已记录的风险报告作为放行关口，并将其提交给独立评估人员。",
+ "source_sha256": "d7ac8a593d7b26122adf2c5df39f206348c6d41c2bb9e56542b79a5368f2a9b4",
+ "summary": "公开代码库包含论文、Lean 代码和验证命令。基线构建在 12 个核心上耗时略超一小时，需约 12 GB 内存和 21 GB 磁盘空间。",
+ "title": "Anthropic 发布格研究的可复现工件",
+ "translated_at": "2026-12-03",
  "translation": "machine"
 }

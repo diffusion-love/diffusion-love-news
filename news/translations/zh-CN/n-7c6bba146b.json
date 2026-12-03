@@ -1,0 +1,11 @@
+{
+ "id": "n-7c6bba146b",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "需要 Bedrock 管控能力时,可选择托管方式:使用 us.amazon.ergo-1.0 启用 US Geo 推理,或使用 global.amazon.ergo-1.0 启用 Global 推理;不支持区域内推理。\n\n通过 bedrock-runtime 端点调用 Ergo,可使用 Responses、Chat Completions、Converse 或 InvokeModel,然后将其客户端工具调用和结构化输出功能集成到智能体循环中。\n\n若要自托管,请根据部署预算选择合适的 checkpoint 精度,然后使用 vLLM 或 SGLang 部署模型;应使用已发布的 chat template,而不是临时构造提示词格式。\n\n应将权重视为开放权重,而非无限制使用:在再分发或提供托管服务之前,请审阅可接受使用条款、Model-as-a-Service 收入门槛,以及禁止重构训练数据的规定。\n\n可利用文档中给出的 1M token 上下文和 128K token 输出上限来约束智能体任务;开展本地实验时,可从模型卡给出的 temperature 1.0 和 top_p 0.99 设置开始。\n\n部署前需考虑数据驻留问题:US Geo 将路由限制在列出的美国区域内,而 Global 可在已启用的区域之间路由;两种选项都不是区域内端点。",
+ "source_sha256": "599b37ec548a29153e33702cdd0eada27fed887bf637e8a24b1d5ef920c5fc40",
+ "summary": "Amazon Ergo-1.0 是一款面向编程和智能体工作流的开放权重文本模型,可通过 Bedrock 跨区域推理使用,也可下载权重进行自托管。",
+ "title": "亚马逊发布 Ergo-1.0,面向 Bedrock 与自托管部署",
+ "translated_at": "2026-12-03",
+ "translation": "machine"
+}

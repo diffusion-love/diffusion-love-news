@@ -1,0 +1,11 @@
+{
+ "id": "n-291ba42e7f",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "如果需要 Bedrock 的各项控制能力，可选择托管方案：使用 us.amazon.ergo-1.0 进行 US Geo 推理，或使用 global.amazon.ergo-1.0 进行 Global 推理；不支持区域内推理。\n\n通过 bedrock-runtime 端点调用 Ergo，可使用 Responses、Chat Completions、Converse 或 InvokeModel，然后将其客户端工具调用和结构化输出功能集成到智能体循环中。\n\n如需自托管，应根据部署预算选择合适的 checkpoint 精度，然后使用 vLLM 或 SGLang 部署模型；请使用已发布的聊天模板，而不是临时构造提示词格式。\n\n应将这些权重视为开放权重，而非无限制使用：在再分发或提供托管服务之前，请审阅可接受使用条款、模型即服务（Model-as-a-Service）的营收门槛，以及禁止重构训练数据的规定。\n\n可利用文档中给出的 1M 词元上下文和 128K 词元输出上限来约束智能体任务，并在本地实验中从模型卡中的 temperature 1.0 和 top_p 0.99 设置开始。\n\n部署前需考虑数据驻留问题：US Geo 将路由限制在列出的美国区域内，而 Global 可在已启用的区域之间路由；两者都不是区域内端点。",
+ "source_sha256": "1d204c4009682b88aa7c20d5004a4a089ab797bc6c7c8d8aab5d8c4672aa75d6",
+ "summary": "Amazon 的 Ergo 许可证规定，只有在符合条件的模型即服务（Model-as-a-Service）提供商营收超过既定门槛并提供该模型时，才需要另行签订协议；内部使用以及非 MaaS 产品功能不受此条件约束。",
+ "title": "Amazon Ergo 开放权重许可证设定托管服务条件",
+ "translated_at": "2026-12-03",
+ "translation": "machine"
+}
