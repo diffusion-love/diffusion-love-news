@@ -1,0 +1,11 @@
+{
+ "id": "n-9002cb70ac",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Lade `mistralai/Mistral-Multimodal-Embed-1B` mit dem veröffentlichten Custom Code, Tokenizer und Image Processor; die Referenzimplementierung erfordert `trust_remote_code=True`.\n\nKodiere jedes Text-, Bild- oder Videoelement separat, speichere anschließend die normalisierten 1,024-dimensionalen Vektoren in einem Nearest-Neighbour-Index und sortiere die Kandidaten nach Skalarprodukt, was für die zurückgegebenen Vektoren der Kosinus-Ähnlichkeit entspricht.\n\nBei Videos dekodiere die Frames in chronologischer Reihenfolge und übergib einen Clip; das Referenzbeispiel entnimmt 16 gleichmäßig verteilte Frames, bevor `get_video_features` aufgerufen wird.\n\nFrage denselben Index mit einer Text-, Bild- oder Videoeinbettung ab, um cross-modales Retrieval durchzuführen; nutze die mitgelieferte Demo oder das Notebook als lokale Integrationsreferenz.\n\nBehalte die standardmäßige, seitenverhältniserhaltende Vorverarbeitung bei, wenn sich die Quellbilder in ihrer Form unterscheiden; verwende eine Liste von Tensoren, statt sie zu einem gestapelten Batch zu zwingen.\n\nErhalte die Reihenfolge der Videoframes und verwende eine Liste von Clips, wenn Clips unterschiedliche Frameanzahlen oder Auflösungen haben.\n\nBehandle die Benchmark-Angaben des Herstellers als Zero-Shot-Ergebnisse unter dem veröffentlichten 37-Benchmark-Protokoll und nicht als pauschalen Ersatzanspruch für größere Encoder.\n\nEvaluiere das Modell vor dem produktiven Einsatz am vorgesehenen Retrieval-Korpus; sein veröffentlichter Anwendungsbereich zielt auf natürliche Bilder und kurze Videos ab, nicht auf OCR-lastige Dokumente oder Code.",
+ "source_sha256": "b0420adfe1bb458577096f19297f8d3fd5d4b5fcae28492888c0190fc8538b8d",
+ "summary": "Mistrals Clipstral ist ein offenes Modell (Open-Weight) mit 1.24B Parametern, das gemeinsame Vektoren für Bilder, Videos und mehrsprachigen Text erzeugt und für cross-modales Retrieval und die Medienindexierung gedacht ist.",
+ "title": "Mistral Multimodal Embed wird als Clipstral verfügbar",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}
