@@ -1,0 +1,11 @@
+{
+ "id": "n-32b5fd8840",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "获取 VEED API 密钥，将支持的图像和语音音频文件托管在公共 HTTPS URL 上，并保持音频时长在 0.25 至 14 秒之间。\n\n向 /v1/fabric-h3 发送 POST 请求，内容包括图像 URL、音频 URL 以及可选的场景与动作提示词；如有需要，可选择 768p、1080p 或 2K。\n\n使用返回的任务 ID 轮询 Fabric H3 任务端点，直至状态变为 COMPLETED 或 FAILED，然后获取 MP4 结果。\n\n源图像中应只有一个清晰可见的人物，语音音频应已具备所需的表达方式；该端点会转录音频，并拒绝无法识别语音的音频。\n\n描述可见的动作而非抽象特质，每个片段使用一条镜头指令，并将提示词控制在两到三个动作以内，以获得更可靠的呈现效果。\n\n当所需的说话视频长度超过 14 秒时，请使用 Fabric 1.0 或 Fabric 2.0。",
+ "source_sha256": "3ec2d9a31e5069138e5595c5d009cebf0004527b03dcc3fe9290afb4d4dcf84f",
+ "summary": "Fabric H3 最多接受 14 秒的语音音频，原生渲染分辨率为 768p，并提供 1080p 和 2K 作为放大输出选项。",
+ "title": "VEED 公布 Fabric H3 的输入限制与输出选项",
+ "translated_at": "2026-12-03",
+ "translation": "machine"
+}

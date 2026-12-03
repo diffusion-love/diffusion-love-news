@@ -1,0 +1,11 @@
+{
+ "id": "n-6645cb5663",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Klonen Sie das öffentliche Repository, installieren Sie die aufgeführten Abhängigkeiten PyTorch, torchvision, timm, SciPy, Pillow und NumPy und führen Sie anschließend den mitgelieferten Trainingsbefehl gegen einen unterstützten Datensatz oder ein Verzeichnis mit Train- und Test-Daten im ImageFolder-Stil aus.\n\nTrainieren Sie die standardmäßige, aufmerksamkeitsbasierte Konfiguration mit K=64 und evaluieren Sie danach den Checkpoint über verschiedene K-Werte, um den Trade-off zwischen Genauigkeit und Rechenaufwand auf den Zieldaten zu messen.\n\nFür das konfidenzgesteuerte Inferenzverfahren kalibrieren Sie den Schwellenwert auf einem zurückgehaltenen Datensplit für das jeweilige Rechenbudget und verwenden den resultierenden Schwellenwert pro Bild, nicht ein rangbasiertes Gate über den gesamten Testpool.\n\nVergleichen Sie FoVT mit einer trainingsgleichen, uniformen 448-Pixel-Baseline, die den zusätzlichen Glance-Verlust (auxiliary glance loss) enthält; andernfalls lässt sich eine gemessene Genauigkeitsdifferenz eher dem Trainingssignal als der Foveation zuschreiben.\n\nVerwenden Sie die Klassenaufmerksamkeit des letzten Blocks als Selektor, bevor Sie Merkmalswiederverwendung, Distillation oder einen Auswahlzeitplan hinzufügen; die berichtete Studie ergab keinen signifikanten Nutzen durch die Wiederverwendung grobauflösender Merkmale.\n\nKalibrieren Sie die Konfidenz-Gate-Schwellenwerte auf zurückgehaltenen Bildern und nicht auf Trainingsbildern, da die Konfidenz auf den Trainingsdaten in der mitgelieferten Implementierung zu einer Überschreitung des Budgets führte.",
+ "source_sha256": "fa878f045746149e05f91618f6c8b96b164a091dbdbf80ac4a0498708543993f",
+ "summary": "FoVT verwendet einen aufmerksamkeitsgesteuerten Blick mit 224 Pixeln, um Regionen für eine Verfeinerung mit 448 Pixeln auszuwählen. Das Preprint berichtet 44 % weniger Transformer-Operationen als eine trainingsgleiche, uniforme 448-Pixel-Baseline, bei keinem signifikanten Genauigkeitsunterschied auf vier von fünf getesteten Benchmarks.",
+ "title": "FoVT berichtet über selektive hochauflösende Verfeinerung von ViTs",
+ "translated_at": "2026-12-03",
+ "translation": "machine"
+}

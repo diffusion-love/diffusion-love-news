@@ -1,0 +1,11 @@
+{
+ "id": "n-6245767962",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Das Repository des Inferenzcodes klonen, dessen Anforderungen und das Paket im Editable-Modus installieren und anschließend den Hugging-Face-Checkpoint laden.\n\ninfer.py mit einem Bild und einer Grounding-Anweisung ausführen; wenn Regionsausgaben benötigt werden, Boxen und Masken anfordern.\n\nDas gespeicherte Overlay bzw. die Ausgabe je Maske verwenden, um vorhergesagte Regionen zu prüfen, bevor sie in einen nachgelagerten Workflow übernommen werden.\n\nFür die Bereitstellung separate vLLM-Prozesse für die Textgenerierung und die Maskendekodierung starten und anschließend beide über den mitgelieferten Client abfragen.\n\nCUDA-Hardware mit Unterstützung für bfloat16 und FlashAttention-2 bereitstellen, bevor die Inferenz gestartet wird.\n\nDenselben MAX_PIXELS-Wert auf beiden vLLM-Diensten verwenden und den Client auf derselben Maschine ausführen, da er einen Bildpfad an den Masken-Dienst übergibt.\n\nMasken in finalen Antworten getrennt von Masken validieren, die während der Argumentation ausgegeben werden: Der mitgelieferte Inferenzpfad schließt Masken innerhalb von think-Blöcken aus seinem finalen Overlay aus.\n\nFür jedes Fine-Tuning-Experiment ein neues Ausgabeverzeichnis verwenden und die aufgezeichnete Revision des Basismodells beibehalten, wenn Adapter fortgesetzt oder zusammengeführt werden.",
+ "source_sha256": "74da53846b896a32a44bb2b86e634cabe03fd1e929fe4a6f4174edf2e23ca897",
+ "summary": "Öffentliche Projektmaterialien beschreiben Xiaomi Lens-0 als ein auf Qwen3.5 basierendes Modell, das Boxen und Pixelmasken für Bildregionen zurückgeben kann; Gewichte und Code werden separat veröffentlicht.",
+ "title": "Materialien zu Xiaomi Lens-0 beschreiben ein 4B-Grounding-Modell",
+ "translated_at": "2026-12-03",
+ "translation": "machine"
+}

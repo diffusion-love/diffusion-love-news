@@ -1,0 +1,11 @@
+{
+ "id": "n-43cfac78a2",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "克隆推理代码仓库，安装其依赖项和可编辑模式的包，然后加载 Hugging Face checkpoint。\n\n运行 infer.py，并提供一张图像和一条 grounding 指令；如需区域输出，请同时请求边界框和掩码。\n\n在将预测区域集成到下游工作流之前，请使用保存的叠加图或逐掩码输出检查这些区域。\n\n部署服务时，请分别启动用于文本生成的 vLLM 进程和用于掩码解码的 vLLM 进程，然后通过所提供的客户端同时查询两者。\n\n在开始推理之前，请准备支持 bfloat16 和 FlashAttention-2 的 CUDA 硬件。\n\n两个 vLLM 服务应保持相同的 MAX_PIXELS 值，并且客户端需与服务运行在同一台机器上，因为它会向掩码服务传递图像路径。\n\n请单独验证最终答案中的掩码与 reasoning 过程中输出的掩码：所提供的推理流程会将 think 块内的掩码排除在最终叠加图之外。\n\n每次微调实验都应使用全新的输出目录；在恢复训练或合并 adapter 时，请保留记录下来的基础模型版本（revision）。",
+ "source_sha256": "74da53846b896a32a44bb2b86e634cabe03fd1e929fe4a6f4174edf2e23ca897",
+ "summary": "公开的项目材料显示，Xiaomi Lens-0 是一款基于 Qwen3.5 的模型，能够返回图像区域的边界框和像素级掩码；权重与代码另行发布。",
+ "title": "Xiaomi Lens-0 相关材料描述了一个 4B 的 grounding 模型",
+ "translated_at": "2026-12-03",
+ "translation": "machine"
+}
