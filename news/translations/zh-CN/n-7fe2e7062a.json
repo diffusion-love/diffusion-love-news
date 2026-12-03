@@ -1,0 +1,11 @@
+{
+ "id": "n-7fe2e7062a",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "将 formal-math 克隆到隔离环境中并固定提交版本：构建过程会加载 Lean 和 Mathlib，并以当前用户的权限执行策略（tactics）与宏（macros）。\n\n若要进行基本检查，请在 lattices 目录中运行 `lake exe cache get`、`lake build` 和 `lake env lean scripts/PrintAxioms.lean`；需预留约 12 GB 内存、21 GB 磁盘空间，并在 12 核上运行一个多小时以上。\n\n若要进行独立的完整检查，请在 Linux 上运行 Comparator，并将输出的命题陈述与 `docs/departures.md` 对照，因为有几种表述弱于论文原文，或尚未形式化。\n\n评估结果时，应采用您自身部署的参数：增大次数 n 可带来渐近加速，但实际的 ML-KEM 和 ML-DSA 保持 n=256，改变的是秩 k。\n\n在前沿开发流程中，应将 14 天的内部禁止能力研发工作与拟议中的法定 60–90 天等待期区分开来；安全、对齐与安全防护工作另有单独的豁免。\n\n请继续推进向后量子密码学的过渡，并选择应用所支持的最高安全等级：新的攻击成本远高于已经不切实际的既有攻击。\n\n结合基于不同数学基础的方案，并保持密码敏捷性（cryptographic agility），以便在不完全重建系统的情况下替换单个算法。\n\n请在隔离环境中检查形式化制品，并人工确认 Lean 定义与打印出的命题陈述一致；构建成功并不能证明所选形式化的正确性。\n\n使用 Git 管控保护基准测试与测量脚本，以只读差异（diff）方式审查拟议的修改，并且不要让研究型智能体悄悄改动测量设置。\n\n在进行更强大的训练或内部部署之前，应以一份有文档记录的风险报告作为关口，并将其提交给独立评估人员。",
+ "source_sha256": "6cc7935854b72b0d1e16d6a3f8e7f8ccebb944d6cad1372295534fb4843657c2",
+ "summary": "Dario Amodei 提议，在利用明显更强的模型开发下一代模型之前，设置 60–90 天的等待期。安全、安保与对齐工作预计将被排除在禁令之外。",
+ "title": "Anthropic 提议在递归加速之前实施受监管的暂停",
+ "translated_at": "2026-12-03",
+ "translation": "machine"
+}

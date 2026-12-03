@@ -1,0 +1,11 @@
+{
+ "id": "n-72ac817902",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Klonen Sie das öffentliche Repository, installieren Sie die dort aufgeführten Abhängigkeiten PyTorch, torchvision, timm, SciPy, Pillow und NumPy und führen Sie anschließend den mitgelieferten Trainingsbefehl gegen einen unterstützten Datensatz oder ein ImageFolder-artiges Train/Test-Verzeichnis aus.\n\nTrainieren Sie die standardmäßige, aufmerksamkeitsbasierte Konfiguration mit K=64 und evaluieren Sie anschließend den Checkpoint über verschiedene K-Werte, um den Trade-off zwischen Genauigkeit und Rechenaufwand auf den Zieldaten zu messen.\n\nFür das konfidenzgesteuerte Inferenzverfahren kalibrieren Sie den Schwellenwert auf einem Held-out-Split für das jeweilige Rechenbudget; verwenden Sie den resultierenden Schwellenwert pro Bild und nicht ein rangbasiertes Gate über den Testpool.\n\nVergleichen Sie FoVT mit einer hinsichtlich des Trainings angepassten gleichmäßigen Baseline mit 448 Pixeln, die den zusätzlichen Glance-Hilfsverlust enthält; andernfalls lässt sich ein gemessener Genauigkeitsunterschied auf die Trainingsüberwachung statt auf die Foveation zurückführen.\n\nVerwenden Sie die Klassenaufmerksamkeit des letzten Blocks als Selektor, bevor Sie Feature-Wiederverwendung, Distillation oder einen Selektionsplan hinzufügen; die berichtete Studie fand keinen signifikanten Nutzen durch die Wiederverwendung grober Features.\n\nKalibrieren Sie die Schwellenwerte des Konfidenz-Gates auf Held-out-Bildern und nicht auf Trainingsbildern, da die Konfidenz auf den Trainingsdaten in der mitgelieferten Implementierung zu einer Überschreitung des Budgets führte.",
+ "source_sha256": "fa878f045746149e05f91618f6c8b96b164a091dbdbf80ac4a0498708543993f",
+ "summary": "FoVT nutzt einen 224-Pixel-Glance mit Aufmerksamkeitssteuerung, um Regionen für die Verfeinerung mit 448 Pixeln auszuwählen. Das zugehörige Preprint berichtet 44 % weniger Transformer-Operationen als eine hinsichtlich des Trainings angepasste gleichmäßige Baseline mit 448 Pixeln, bei keinem signifikanten Genauigkeitsunterschied auf vier von fünf getesteten Benchmarks.",
+ "title": "FoVT berichtet über selektive hochauflösende ViT-Verfeinerung",
+ "translated_at": "2026-12-03",
+ "translation": "machine"
+}

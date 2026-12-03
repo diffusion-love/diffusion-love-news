@@ -1,0 +1,11 @@
+{
+ "id": "n-6645cb5663",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Clonez le dépôt public, installez ses dépendances listées (PyTorch, torchvision, timm, SciPy, Pillow et NumPy), puis exécutez la commande d'entraînement fournie sur un jeu de données pris en charge ou sur un répertoire train/test de type ImageFolder.\n\nEntraînez la configuration par défaut, sélectionnée par attention, avec K=64, puis évaluez le checkpoint pour différentes valeurs de K afin de mesurer le compromis entre précision et calcul sur les données cibles.\n\nPour l'inférence avec contrôle par confiance, calibrez le seuil sur un jeu de validation réservé pour le budget de calcul visé ; utilisez le seuil obtenu par image plutôt qu'un filtre basé sur le rang dans le pool de test.\n\nComparez FoVT à une référence uniforme à 448 pixels, entraînée dans les mêmes conditions et incluant la perte auxiliaire de coup d'œil (glance loss) ; sans cela, une différence de précision mesurée pourrait être attribuée à la supervision de l'entraînement plutôt qu'à la focalisation.\n\nUtilisez l'attention de la dernière couche de classe comme sélecteur avant d'ajouter la réutilisation de caractéristiques, la distillation ou un calendrier de sélection ; l'étude publiée n'a montré aucun bénéfice significatif de la réutilisation des caractéristiques grossières.\n\nCalibrez les seuils de contrôle par confiance sur des images de validation, et non sur des images d'entraînement, car la confiance sur l'ensemble d'entraînement a entraîné un dépassement du budget dans l'implémentation fournie.",
+ "source_sha256": "fa878f045746149e05f91618f6c8b96b164a091dbdbf80ac4a0498708543993f",
+ "summary": "FoVT utilise un coup d'œil guidé par l'attention à 224 pixels pour choisir les régions à raffiner à 448 pixels. Sa prépublication indique 44 % d'opérations de transformeur en moins qu'une référence uniforme à 448 pixels entraînée dans les mêmes conditions, sans différence de précision significative sur quatre des cinq benchmarks testés.",
+ "title": "FoVT présente un raffinement sélectif des ViT à haute résolution",
+ "translated_at": "2026-12-03",
+ "translation": "machine"
+}

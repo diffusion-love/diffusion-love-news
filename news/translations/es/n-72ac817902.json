@@ -1,0 +1,11 @@
+{
+ "id": "n-72ac817902",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Clona el repositorio público, instala sus dependencias listadas de PyTorch, torchvision, timm, SciPy, Pillow y NumPy, y luego ejecuta el comando de entrenamiento suministrado contra un conjunto de datos compatible o un directorio train/test de estilo ImageFolder.\n\nEntrena la configuración por defecto con atención seleccionada y K=64, y después evalúa el checkpoint para varios valores de K con el fin de medir el compromiso entre precisión y cómputo sobre los datos objetivo.\n\nPara la inferencia con compuerta de confianza, calibra el umbral sobre un conjunto de validación reservado para el presupuesto de cómputo objetivo; usa el umbral resultante por imagen en lugar de una compuerta basada en el rango dentro del conjunto de prueba.\n\nCompara FoVT con una línea base uniforme de 448 píxeles con el mismo entrenamiento, que incluya la pérdida auxiliar de glance; de lo contrario, una diferencia de precisión medida podría atribuirse a la supervisión del entrenamiento y no a la foveación.\n\nUsa la atención de clase de último bloque como selector antes de añadir reutilización de características, destilación o un programa de selección, ya que el estudio reportado no encontró un beneficio significativo de la reutilización de características gruesas.\n\nCalibra los umbrales de la compuerta de confianza con imágenes de validación reservadas, no con imágenes de entrenamiento, porque en la implementación suministrada la confianza sobre el conjunto de entrenamiento provocó un exceso del presupuesto.",
+ "source_sha256": "fa878f045746149e05f91618f6c8b96b164a091dbdbf80ac4a0498708543993f",
+ "summary": "FoVT utiliza un glance de 224 píxeles guiado por atención para elegir regiones que se refinan a 448 píxeles. Su preprint reporta un 44% menos de operaciones de transformador que una línea base uniforme de 448 píxeles con el mismo entrenamiento, sin diferencia significativa de precisión en cuatro de los cinco benchmarks evaluados.",
+ "title": "FoVT reporta un refinamiento selectivo de ViT en alta resolución",
+ "translated_at": "2026-12-03",
+ "translation": "machine"
+}
