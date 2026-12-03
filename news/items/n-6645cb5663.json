@@ -1,0 +1,125 @@
+{
+ "schema_version": "1.4",
+ "id": "n-6645cb5663",
+ "entry_type": "news",
+ "category": "misc",
+ "lang": "en",
+ "title": "FoVT reports selective high-resolution ViT refinement",
+ "summary": "FoVT uses a 224-pixel attention-guided glance to choose regions for 448-pixel refinement. Its preprint reports 44% fewer transformer operations than a training-matched uniform 448-pixel baseline, with no significant accuracy difference on four of five tested benchmarks.",
+ "research_notes": "Clone the public repository, install its listed PyTorch, torchvision, timm, SciPy, Pillow, and NumPy dependencies, then run the supplied training command against a supported dataset or ImageFolder-style train/test directory.\n\nTrain the default attention-selected configuration with K=64, then evaluate the checkpoint across K values to measure the accuracy-and-compute trade-off on the target data.\n\nFor confidence-gated inference, calibrate the threshold on a held-out split for the target compute budget; use the resulting threshold per image rather than a test-pool rank gate.\n\nCompare FoVT with a training-matched uniform 448-pixel baseline that includes the auxiliary glance loss; otherwise a measured accuracy difference can be attributed to training supervision rather than foveation.\n\nUse last-block class attention as the selector before adding feature reuse, distillation, or a selection schedule; the reported study found no significant benefit from coarse-feature reuse.\n\nCalibrate confidence-gate thresholds on held-out images, not training images, because training-set confidence led to budget overshoot in the supplied implementation.",
+ "project": {
+  "name": "Foveal ViT: foveal-vit-compute-reduction",
+  "family_slug": "foveal-vit",
+  "family_display": "Foveal ViT: foveal-vit-compute-reduction",
+  "model_slug": "foveal-vit",
+  "model_display": "Foveal ViT: foveal-vit-compute-reduction",
+  "version": null,
+  "released": null,
+  "vendor": null,
+  "vendor_slug": null,
+  "origin_region": null,
+  "license": null,
+  "base_model": null,
+  "adaptation": null
+ },
+ "organization": null,
+ "development": {
+  "scope": "project",
+  "thread_slug": "foveal-vit-compute-reduction",
+  "thread_display": "Foveal Vit Compute Reduction",
+  "predecessor_ids": []
+ },
+ "knowledge": {
+  "title": "Foveal ViT: foveal-vit-compute-reduction",
+  "article_url": "https://happyin.space/projects/foveal-vit/",
+  "source_url": "https://raw.githubusercontent.com/AnastasiyaW/knowledge-space/c30152ad9b94ec7a16f24edfa2a7dac9b082be3a/docs/projects/foveal-vit.md",
+  "agent_context_url": "https://happyin.space/projects/foveal-vit/#agent-brief"
+ },
+ "lifecycle_event": {
+  "kind": "reported-update",
+  "date": "2026-12-02",
+  "title": "FoVT reports selective high-resolution ViT refinement",
+  "version": null,
+  "summary": "FoVT uses a 224-pixel attention-guided glance to choose regions for 448-pixel refinement. Its preprint reports 44% fewer transformer operations than a training-matched uniform 448-pixel baseline, with no significant accuracy difference on four of five tested benchmarks."
+ },
+ "tags": [
+  "Foveal ViT: foveal-vit-compute-reduction",
+  "family:foveal-vit",
+  "foveal-vit",
+  "foveal-vit-compute-reduction",
+  "misc"
+ ],
+ "facets": {
+  "category": "misc",
+  "entry_type": "news",
+  "projects": [
+   "foveal-vit"
+  ],
+  "versions": [],
+  "features": [],
+  "formats": [],
+  "platforms": [],
+  "vendors": [],
+  "base_models": [],
+  "origin": null,
+  "license": null,
+  "year": 2026,
+  "models": [],
+  "adaptations": []
+ },
+ "links": [
+  {
+   "kind": "reference",
+   "url": "https://habr.com/ru/articles/1115098/",
+   "host": "habr.com",
+   "lang": "en",
+   "is_primary": true,
+   "status": "unverified",
+   "verified_at": "2026-12-03T19:02:00Z"
+  },
+  {
+   "kind": "paper",
+   "url": "https://arxiv.org/abs/2611.27788",
+   "host": "arxiv.org",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-12-03T19:02:00Z"
+  },
+  {
+   "kind": "code",
+   "url": "https://github.com/BorisKriuk/FoVT",
+   "host": "github.com",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-12-03T19:02:00Z"
+  }
+ ],
+ "evolution": {
+  "summary": null,
+  "latest_version": null,
+  "related_ids": [
+   "n-72ac817902"
+  ],
+  "is_latest_in_family": false
+ },
+ "media": {
+  "has_image": false,
+  "has_video": false
+ },
+ "source": {
+  "posted_at": "2026-12-02",
+  "excerpt": "FoVT uses a 224-pixel attention-guided glance to choose regions for 448-pixel refinement. Its preprint reports 44% fewer transformer operations than a training-matched uniform 448-pixel baseline, with no significant accuracy difference on four of five tested benchmarks."
+ },
+ "_meta": {
+  "extracted_at": "2026-12-03T19:02:00Z",
+  "classified_at": "2026-12-03T19:02:00Z",
+  "enriched_at": "2026-12-03T19:02:00Z",
+  "verified_at": "2026-12-03T19:02:00Z",
+  "models_used": {
+   "research": "curated-live-material"
+  },
+  "schema_validated": true
+ }
+}
