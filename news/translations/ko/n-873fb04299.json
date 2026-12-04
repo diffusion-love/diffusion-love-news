@@ -1,0 +1,11 @@
+{
+ "id": "n-873fb04299",
+ "lang": "ko",
+ "model": "claude-haiku-5-5",
+ "research_notes": "서브모듈과 함께 저장소를 클론하십시오(git clone git@github.com:Anttwo/Surflo.git --recursive). CUDA 계열(cu118, cu121 또는 cu124)에 맞춰 install/environment-cu118.yml로 conda 환경을 생성하십시오. pip install -e \".[demo,texture,train]\"을 실행하십시오. 이후 install/activate_cuda.sh와 install/build_extensions.sh --all을 실행하고, install/verify_install.py로 설치를 확인하십시오.\n\nPython에서는 Surflo.from_checkpoint(\"checkpoint_200.pt\", device=\"cuda\")로 체크포인트를 불러옵니다. surflo.encode(image_folder, n_images=16)을 호출하여 128x512 전역 상태(global state)를 얻습니다. 그다음 scene.reconstruct(mode=\"guided\", num_query_points=100000, ...)를 호출하고 save_ply로 저장합니다. 선택적으로 scene.extract_mesh, color_mesh, save_mesh를 호출하면 메시를 얻을 수 있습니다.\n\n또는 명령줄에서 실행할 수 있습니다: python scripts/infer.py mode=guided guided=default ckpt=/path/to/checkpoint_200.pt source.image_folder=/path/to/images num_query_points=100000 output_dir=outputs/surflo.\n\n품질과 시간의 권장 절충안으로 guided=default를 사용하십시오(16개 뷰와 100k 포인트 기준, H100에서 약 47초, 14 GiB). 렌더링 없이 빠르고 결정적인 실행을 원하면 plain 모드를 사용하십시오(약 8초, 8.5 GiB). guided=long(약 95초)은 default보다 나아지지 않습니다.\n\n설치에는 conda를 권장합니다. 자체 nvcc를 포함한 독립적인 환경을 제공하므로 시스템의 어떤 구성 요소도 맞출 필요가 없기 때문입니다. uv 방식은 시스템에 CUDA 툴킷 11.8, 12.1 또는 12.4가 설치되어 있어야 합니다.\n\n가능하면 가로 방향 이미지를 사용하십시오. 모델은 가로 방향 이미지로만 학습되었으므로 세로 방향 이미지는 자동으로 90° 회전됩니다. 첫 번째 뷰가 세로 방향이면 출력 포인트 클라우드나 메시도 회전된 좌표계로 생성됩니다.\n\n체크포인트와 코드는 비상업적 연구용 산출물(CC BY-NC 4.0 가중치, Gaussian-Splatting License 코드)로 취급하고, 상업용 제품에는 사용하지 마십시오.",
+ "source_sha256": "2223e8b35701b60b1f4be69182a3a5d250b52e0fe519a500bd30a7cfb2f0ed52",
+ "summary": "저자들은 포즈 정보가 없는 몇 장의 사진으로부터 3D 표면과 메시를 구축하는 모델인 Surflo의 코드와 가중치를 공개했습니다. 코드는 GitHub에, 체크포인트는 Hugging Face에 있으며, 둘 다 비상업적 용도로만 사용할 수 있습니다.",
+ "title": "Surflo 3D 표면 재구성 가중치 및 코드 공개",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

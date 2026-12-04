@@ -1,0 +1,11 @@
+{
+ "id": "n-ba48bf042f",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Añade el marketplace con `/plugin marketplace add artwist-polyakov/polyakov-claude-skills` y, después, instala la skill con `/plugin install yandex-direct`. Alternativamente, copia la carpeta de la skill en ~/.claude/skills/ (global) o en .claude/skills/ (por proyecto).\n\nObtén acceso a la API de Direct. Crea una aplicación OAuth con el permiso direct:api y guarda su ClientID. Con la misma cuenta, presenta una solicitud en los ajustes de la API de Direct, eligiendo acceso completo. Después, obtén un token de usuario.\n\nCopia config/.env.example a config/.env y completa YANDEX_DIRECT_TOKEN y, si es necesario, YANDEX_DIRECT_ACCOUNT. El valor de la cuenta es el login del cliente, por ejemplo el parámetro ulogin en la URL del panel. Luego verifica con `uv run scripts/whoami.py` y `uv run scripts/accounts.py`.\n\nNunca muestres el archivo .env, el token ni la cabecera Authorization en la conversación, en los registros de depuración ni en la línea de comandos.\n\nCuando trabajes con varias cuentas publicitarias o ejecutes comandos en paralelo, pasa --account explícitamente. Así los comandos son independientes de la selección guardada con `accounts.py --use`.\n\nEn la solicitud de la API, describe la herramienta con honestidad. El patrón sugerido es que muestre 'era → será' antes de cualquier escritura, ejecute la tarea aprobada por el usuario, vuelva a leer los datos e informe del resultado real. No realiza operaciones financieras y mantiene el token en local.",
+ "source_sha256": "ad3dc9d42f4f3e1b7206a1b8f7b5cf39aa2b61485219e23891da631fc8cef4c4",
+ "summary": "Se ha añadido al repositorio polyakov-claude-skills una skill de Yandex.Direct de código abierto. Puede instalarse como el plugin yandex-direct. Para usarla se requiere una aplicación OAuth registrada con el permiso direct:api, una solicitud aprobada de la API de Direct y un token de usuario.",
+ "title": "Publicada la skill de Yandex.Direct para agentes de IA tras un retraso de seis meses",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

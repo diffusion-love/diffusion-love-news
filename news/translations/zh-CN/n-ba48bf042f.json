@@ -1,0 +1,11 @@
+{
+ "id": "n-ba48bf042f",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "使用 `/plugin marketplace add artwist-polyakov/polyakov-claude-skills` 添加插件市场，然后通过 `/plugin install yandex-direct` 安装该技能。也可以将技能文件夹复制到 ~/.claude/skills/（全局）或 .claude/skills/（按项目）中。\n\n获取 Direct API 访问权限。创建一个带有 direct:api 权限的 OAuth 应用，并保存其 ClientID。在同一账户下，在 Direct API 设置中提交申请，选择完全访问权限。然后获取用户令牌。\n\n将 config/.env.example 复制为 config/.env，填写 YANDEX_DIRECT_TOKEN，如有需要还要填写 YANDEX_DIRECT_ACCOUNT。账户值为客户端登录名，例如广告后台 URL 中的 ulogin 参数。然后运行 `uv run scripts/whoami.py` 和 `uv run scripts/accounts.py` 进行验证。\n\n切勿将 .env 文件、令牌或 Authorization 请求头输出到对话、调试日志或命令行中。\n\n在处理多个广告账户或并行运行命令时，请显式传入 --account 参数。这样可使命令不受通过 `accounts.py --use` 保存的选择影响，保持独立。\n\n在 API 申请中，请如实描述该工具。建议的模式是：在任何写入操作之前显示“修改前 → 修改后”，执行用户批准的任务，重新读取数据并报告实际结果。该工具不执行任何资金操作，并将令牌保留在本地。",
+ "source_sha256": "ad3dc9d42f4f3e1b7206a1b8f7b5cf39aa2b61485219e23891da631fc8cef4c4",
+ "summary": "一个开源的 Yandex.Direct 技能已添加到 polyakov-claude-skills 仓库中，可作为 yandex-direct 插件安装。使用该技能需要：一个已注册且具有 direct:api 权限的 OAuth 应用、一份已获批准的 Direct API 申请，以及一个用户令牌。",
+ "title": "面向 AI 智能体的 Yandex.Direct 技能发布，延迟六个月",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}
