@@ -1,0 +1,11 @@
+{
+ "id": "n-d3fa566daa",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "为远程沙箱工作创建 Managed Agent 交互;若工作需要在初始请求之后继续运行,请设置 background: true,并保留返回的交互 ID,以便轮询、流式传输或重新连接。\n\n仅挂载任务所需的远程 MCP 服务器和内置工具;当本地业务逻辑必须在客户端执行时,使用自定义函数。\n\n当可复现性、延迟或成本至关重要时,请明确选择或固定 Managed Agent 模型;7 月的默认模型为 Gemini 3.6 Flash,Flash-Lite 是成本较低的选项。\n\n对于机器人,可将执行电机控制的较底层 VLA 与 Gemini Robotics ER 2 搭配使用,由后者负责指令理解、任务规划、基于视频的进度跟踪和工具调用。\n\n对于长时间运行的交互,应使用后台执行,而不是保持 HTTP 连接打开;保留交互 ID,并明确处理终止状态。\n\n使用环境钩子在沙箱中对工具调用前后进行控制,例如拦截、代码检查或审计操作。\n\n应将 Flash Cyber 视为通过 CodeMender 使用的受限安全工作流,而非普遍可用的补丁端点;其首次部署仅限政府机构和可信合作伙伴。\n\n对于吞吐量敏感的任务,使用 Flash-Lite;并将其成本与此前的 Flash-Lite 版本进行比较评估,而不要仅凭 Lite 这一名称就认定其为更经济的运营选择。",
+ "source_sha256": "4f390b4ac2ee95fc4a6a3bd90251114dbb692f20916fe1f34a4e8629e35a7073",
+ "summary": "Managed Agents 现已默认使用 Gemini 3.6 Flash,并新增模型选择、环境钩子、预算控制、定时触发器以及免费层访问权限。",
+ "title": "Managed Agents 新增 3.6 Flash 默认设置与沙箱钩子",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-94437fe7f2",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "在加载模型之前，请安装当前版本的 Diffusers 及兼容的 Transformers 版本。\n\n在 CUDA 上使用 QwenImageEditPlusPipeline 加载 Qwen/Qwen-Image-Edit-2511，然后传入输入图像列表和明确的编辑提示词。\n\n对于经过审阅的第三方适配器，只有在加载 2511 基础模型之后才加载其 LoRA 权重，并遵守该适配器单独设定的访问和内容限制。\n\n对于较难的文字修改，请标出目标区域，并进行多次小幅修正，而不要指望一次编辑就能修复所有细节。\n\n当编辑需要多张源图像时使用 2511 模型；图像输入应保持为列表形式，即使是单图调用，只要实现方式要求列表输入也应如此。\n\n明确写出保留约束，说明哪些内容必须保持不变，例如身份特征、姿态、光照、排版或背景。\n\n将复杂的变换拆分为两到三次较小的编辑，以减少非预期的偏移。\n\n不要假设经过重度量化的 20B 模型加文本编码器能在 6 GB 显存上良好运行；从业者建议为高要求的编辑选择较保守的精度，或使用性能更强的硬件。",
+ "source_sha256": "ffd54c48bcba0e5ebe48959e44d98492272b796d611a22d25de61dd68f17c21b",
+ "summary": "一个第三方的非全年龄向（Not-For-All-Audiences）LoRA 适配器已针对 Qwen-Image-Edit-2511 发布，并附带了本地 Diffusers 加载方案。可访问的模型卡表明，该仓库是一个重复仓库，而非 Qwen 官方发布版本。",
+ "title": "Qwen-Image-Edit-2511 LoRA 适配器发布",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

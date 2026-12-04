@@ -1,0 +1,11 @@
+{
+ "id": "n-67db2522fd",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "为远程沙箱工作创建 Managed Agent 交互；对于需要在初始请求结束后继续运行的工作，设置 background: true，并保存返回的交互 ID，以便轮询、流式接收或重新连接。\n\n仅挂载任务所需的远程 MCP 服务器和内置工具；当本地业务逻辑必须在客户端执行时，使用自定义函数。\n\n当可复现性、延迟或成本很重要时，请明确选择或固定 Managed Agent 模型；7 月的默认模型是 Gemini 3.6 Flash，Flash-Lite 是成本较低的选项。\n\n对于机器人，应将负责运动控制的低层 VLA 与 Gemini Robotics ER 2 配合使用，后者负责指令理解、任务规划、基于视频的进度跟踪和工具调用。\n\n对于长时间运行的交互，应使用后台执行，而不是保持 HTTP 连接打开；保存交互 ID，并显式处理终止状态。\n\n使用环境钩子，在沙箱中对工具调用前后进行控制，例如阻断、代码检查或审计操作。\n\n应将 Flash Cyber 视为通过 CodeMender 使用的受限安全工作流，而非普遍可用的补丁修复端点；其初始部署仅限政府机构和可信合作伙伴。\n\n对于吞吐量敏感的任务，使用 Flash-Lite，并将其成本与此前的 Flash-Lite 版本进行比较评估，而不要仅凭 Lite 这一名称就认定它是更便宜的运营选择。",
+ "source_sha256": "987a3d2c1a2316d2f73490bade4b2948e8eb5a58ba402b8dd5aa75632f0c0669",
+ "summary": "Gemini Robotics 2 是一款面向全身机器人控制的视觉-语言-动作模型，与用于高层推理的 ER 2 以及用于本地部署的 On-Device 2 并列发布。",
+ "title": "Gemini Robotics 2 将运动控制、推理与本地部署分离",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

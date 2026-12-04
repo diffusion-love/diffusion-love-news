@@ -1,0 +1,11 @@
+{
+ "id": "n-d3fa566daa",
+ "lang": "ko",
+ "model": "claude-haiku-5-5",
+ "research_notes": "원격 샌드박스 작업을 위해 Managed Agent 인터랙션을 생성하고, 초기 요청 이후에도 계속 실행되어야 하는 작업에는 background: true를 설정한 뒤 반환된 인터랙션 ID를 보관하여 폴링, 스트리밍 또는 재연결에 사용하십시오.\n\n작업에 필요한 원격 MCP 서버와 기본 제공 도구만 연결하고, 로컬 비즈니스 로직을 클라이언트에서 실행해야 할 경우에는 커스텀 함수를 사용하십시오.\n\n재현성, 지연 시간 또는 비용이 중요한 경우 Managed Agent 모델을 명시적으로 선택하거나 고정하십시오. 7월 기본값은 Gemini 3.6 Flash이며, Flash-Lite는 비용이 더 낮은 옵션입니다.\n\n로봇의 경우, 모터 제어를 수행하는 하위 수준 VLA를 Gemini Robotics ER 2와 짝지어 지시 이해, 작업 계획, 영상 기반 진행 상황 추적 및 도구 사용을 담당하도록 하십시오.\n\n장시간 실행되는 인터랙션에는 HTTP 연결을 열어 두는 대신 백그라운드 실행을 사용하고, 인터랙션 ID를 보관하며 종료 상태(terminal status)를 명시적으로 처리하십시오.\n\n환경 훅을 사용하면 차단, 린팅, 감사와 같은 도구 호출 전후 제어를 샌드박스 안에서 적용할 수 있습니다.\n\nFlash Cyber는 일반에 제공되는 패치 엔드포인트가 아니라 CodeMender를 통한 제한된 보안 워크플로로 취급하십시오. 초기 배포는 정부 및 신뢰할 수 있는 파트너로 제한됩니다.\n\n처리량이 중요한 작업에는 Flash-Lite를 사용하되, Lite라는 이름만으로 더 저렴한 운영 선택이 결정된다고 가정하지 말고 이전 Flash-Lite 버전과 비용을 비교하여 평가하십시오.",
+ "source_sha256": "4f390b4ac2ee95fc4a6a3bd90251114dbb692f20916fe1f34a4e8629e35a7073",
+ "summary": "Managed Agents에 이제 Gemini 3.6 Flash가 기본값으로 적용되며, 모델 선택, 환경 훅, 예산 통제, 예약 트리거, 무료 티어 접근 기능이 추가되었습니다.",
+ "title": "Managed Agents, 3.6 Flash 기본값 및 샌드박스 훅 추가",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-06424c567d",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "使用 git clone git@github.com:ramazan793/AGORA.git 克隆仓库，然后用 uv venv 创建 Python 3.10 环境，并通过 uv sync --inexact 安装纯 Python 依赖。\n\n请针对你的 CUDA 工具包构建或安装 uv 无法解析的 CUDA 编译扩展（包括 gsplat、diff_gaussian_rasterization 的各个分支、simple_knn、pytorch3d、nvdiffrast 等）；作者使用的是 CUDA 11.8。如果你已经有兼容的 GGHead/EG3D 环境，请运行 scripts/setup_cuda_deps.sh，并将 SRC 指向其 site-packages 目录。\n\n使用 uv run --no-sync 运行脚本。利用仓库的推理流程，从随机潜变量生成一个虚拟形象，并用驱动视频对其进行重演。\n\n安装 CUDA 扩展之后，切勿直接运行 uv sync。它会删除未在 pyproject.toml 中声明的包，从而删掉通过非常规方式编译安装的分支版本。添加依赖时请使用 uv sync --inexact 或 uv pip install。\n\nNumPy 须保持在固定版本 1.24.3。编译扩展是针对 NumPy 1.x 构建的，NumPy 2.x 会导致其失效。作者的测试环境为 Python 3.10.14、PyTorch 2.4.1（CUDA 11.8），硬件为 NVIDIA RTX 6000 Ada GPU。",
+ "source_sha256": "1482854474144d485533fc401ff96fea8cbab95e01b16a81af808a3f2d44aeac",
+ "summary": "据报道，一列中国自动驾驶列车上坐着一名假司机，他待在驾驶室里却没有任何操控权，只是为了安抚乘客。这一事例的启示是：人类的工作仍然不可或缺，只不过相当枯燥乏味。",
+ "title": "中国自动驾驶列车上坐着假司机，用来安抚乘客",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-06424c567d",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Klonen Sie das Repository (git clone git@github.com:ramazan793/AGORA.git), erstellen Sie dann mit uv venv eine Python-3.10-Umgebung und installieren Sie die rein in Python implementierten Abhängigkeiten mit uv sync --inexact.\n\nBauen Sie die CUDA-kompilierten Erweiterungen, die uv nicht auflöst (gsplat, die diff_gaussian_rasterization-Forks, simple_knn, pytorch3d, nvdiffrast und weitere), gegen Ihr CUDA-Toolkit oder installieren Sie sie. Die Autoren verwendeten CUDA 11.8. Falls Sie bereits eine kompatible GGHead/EG3D-Umgebung haben, führen Sie scripts/setup_cuda_deps.sh mit SRC aus, das auf deren site-packages zeigt.\n\nFühren Sie Skripte mit uv run --no-sync aus. Verwenden Sie den Inferenzpfad des Repositorys, um einen Avatar aus einem zufälligen Latent-Vektor zu erzeugen und mit einem Treibervideo zu reenacten.\n\nFühren Sie niemals ein nacktes uv sync aus, nachdem die CUDA-Erweiterungen installiert wurden. Es entfernt Pakete, die nicht in pyproject.toml deklariert sind, und würde dabei die außerhalb von uv kompilierten Forks löschen. Verwenden Sie uv sync --inexact oder uv pip install, wenn Sie eine Abhängigkeit hinzufügen.\n\nBelassen Sie NumPy bei der fixierten Version 1.24.3. Die kompilierten Erweiterungen sind gegen NumPy 1.x gebaut, und NumPy 2.x bricht sie. Die Autoren testeten mit Python 3.10.14 und PyTorch 2.4.1 (CUDA 11.8) auf NVIDIA-RTX-6000-Ada-GPUs.",
+ "source_sha256": "1482854474144d485533fc401ff96fea8cbab95e01b16a81af808a3f2d44aeac",
+ "summary": "Ein chinesischer autonomer Zug soll einen falschen Fahrer mitführen, der ohne jegliche Bedienelemente in der Kabine sitzt, einzig um die Fahrgäste zu beruhigen. Die Erkenntnis: Menschliche Arbeit bleibt erhalten, ist dafür aber eher langweilig.",
+ "title": "Falscher Fahrer sitzt in chinesischem autonomem Zug, um Fahrgäste zu beruhigen",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

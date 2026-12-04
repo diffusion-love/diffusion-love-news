@@ -1,0 +1,11 @@
+{
+ "id": "n-41ae49a78b",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "为远程沙箱工作创建 Managed Agent 交互时,如果某项工作需要在初始请求之后继续运行,请设置 background: true,并保存返回的 interaction ID 以便轮询、流式获取或重新连接。\n\n仅挂载任务所需的远程 MCP 服务器和内置工具;当本地业务逻辑必须在客户端执行时,使用自定义函数。\n\n当可复现性、延迟或成本很重要时,请显式选择或固定 Managed Agent 模型;7 月的默认模型是 Gemini 3.6 Flash,Flash-Lite 是成本更低的选项。\n\n对于机器人,可将执行运动控制的较底层 VLA 与 Gemini Robotics ER 2 搭配使用,由后者负责指令理解、任务规划、基于视频的进度跟踪和工具调用。\n\n对于长时间运行的交互,应使用后台执行,而不是保持 HTTP 连接打开;同时保存 interaction ID,并显式处理终止状态。\n\n使用环境钩子在沙箱中对工具调用前后进行控制,例如拦截、代码检查或审计操作。\n\n应将 Flash Cyber 视为通过 CodeMender 运行的受限安全工作流,而非一般可用的补丁修复端点;其初始部署仅限政府机构和可信合作伙伴。\n\n对于对吞吐量敏感的任务,请使用 Flash-Lite,并将其成本与此前的 Flash-Lite 版本进行比较评估,而不要仅凭 Lite 这一名称就认定它是更经济的运营选择。",
+ "source_sha256": "96f7271be69bfadc4b6f965dc9c92c59a717c3d5c79ba4674b0ff4b7d5e84895",
+ "summary": "Gemini 推出了 Flash 系列的几个独立选项:面向通用智能体工作的模型、面向高吞吐、低延迟工作流的模型,以及用于 CodeMender 安全修复的模型。",
+ "title": "Gemini 新增 3.6 Flash、3.5 Flash-Lite 和 Flash Cyber",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}
