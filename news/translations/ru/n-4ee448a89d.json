@@ -1,0 +1,11 @@
+{
+ "id": "n-4ee448a89d",
+ "lang": "ru",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Установите библиотеки: pip install -U diffusers transformers accelerate.\n\nЗагрузите базовый пайплайн через DiffusionPipeline.from_pretrained(\"Qwen/Qwen-Image-Edit-2511\", dtype=torch.bfloat16, device_map=\"cuda\"). В репозитории отмечено, что \"mps\" можно использовать на устройствах Apple.\n\nПримените адаптер через pipe.load_lora_weights(\"ScottzillaSystems/qwen-image-edit-plus-nsfw-lora\"). Затем загрузите входное изображение с помощью load_image, напишите промпт для редактирования и вызовите pipe(image=input_image, prompt=prompt).images[0].\n\nЧтобы попробовать без локальной настройки, используйте размещённое демо-пространство Space. Оно помечено как содержащее чувствительный контент и требует подтверждения этого.\n\nСочетайте LoRA с базовой моделью Qwen/Qwen-Image-Edit-2511, как в собственном примере репозитория, а не с другой версией Qwen Image Edit.\n\nИ репозиторий, и демо помечены как Not-For-All-Audiences, поэтому не применяйте их и не показывайте результаты в публичных или общих условиях. Перед использованием адаптера ознакомьтесь с условиями лицензии openrail++, указанными в описании.",
+ "source_sha256": "67653f78450ce1c3b6267cc8cfe7eb1793ca6d237293d5c0c9091d9aa5288c85",
+ "summary": "Опубликована community-LoRA для Qwen Image Edit 2511, помеченная как NSFW-контент; вместе с ней доступно размещённое демо-пространство Space. В репозитории Hugging Face показано, как загрузить адаптер поверх Qwen/Qwen-Image-Edit-2511 с помощью Diffusers.",
+ "title": "Выпущена LoRA без цензуры с несколькими концепциями MCNL v1 для Qwen Image Edit 2511",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

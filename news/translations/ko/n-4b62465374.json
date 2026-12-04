@@ -2,9 +2,9 @@
  "id": "n-4b62465374",
  "lang": "ko",
  "model": "claude-haiku-5-5",
- "research_notes": "Python 패키지는 `pip install cactus-compute`로 설치합니다. 추론 엔진은 Hugging Face에서 한 번 받아 캐시되므로 그 밖에 따로 빌드할 것은 없습니다.\n\n도구 호출의 경우, 앱이 제공하는 함수를 Needle에 전달하세요. Needle이 적절한 함수를 고르고, 사용자가 말한 내용에서 각 인자를 채웁니다. 요청이 두 개면 호출도 순서대로 두 개가 나옵니다.\n\n추출의 경우, 형태(인보이스, 예약, 알림 또는 양식)를 선언한 뒤 어수선한 텍스트를 넣으면 타입이 지정된 필드를 돌려받습니다.\n\n대상 기기에 맞도록 2-layer부터 20-layer까지의 서브네트워크 중에서 모델 크기를 고르고, 자신의 작업에 맞게 fine-tune하세요.\n\nNeedle은 도구 설명을 읽고 무엇을 호출할지, 인자를 어떻게 채울지 결정하므로 도구를 잘 설명하세요. 해당 페이지에서는 이것이 전부라고 말합니다.\n\n선택한 서브네트워크를 다운스트림 작업에 맞게 fine-tune하세요. 4-layer 버전은 튜닝한 뒤에야 DeepSeek V4 Flash와 대등해집니다.\n\n자동차 분야에서 사용할 때는 긴 대화에서도 유지되도록 도구 세트를 고정(pin)하세요.",
+ "research_notes": "Python 패키지는 `pip install cactus-compute`로 설치합니다. 추론 엔진은 Hugging Face에서 한 번 내려받아 캐시하므로 그 밖에 따로 빌드할 것은 없습니다.\n\n도구 호출에는 앱이 노출하는 함수를 Needle에 전달합니다. Needle은 적절한 함수를 고르고, 각 인수를 사용자가 말한 내용에서 채웁니다. 두 개의 요청은 순서대로 두 번의 호출을 만들어 냅니다.\n\n추출 작업에서는 형태(invoice, booking, notification, form 중 하나)를 선언하고 어수선한 텍스트를 넣으면 타입이 지정된 필드를 돌려받습니다.\n\n대상 기기에 맞추려면 2-layer부터 20-layer까지의 서브네트워크 중에서 모델 크기를 고르고, 자신의 작업에 맞게 파인튜닝하세요.\n\nNeedle은 도구 설명을 읽고 무엇을 호출하고 인수를 어떻게 채울지 결정하므로 도구를 잘 설명하세요. 페이지에서는 이것이 전부라고 말합니다.\n\n선택한 서브네트워크를 하위 작업에 맞춰 파인튜닝하세요. 4-layer 버전은 튜닝한 뒤에야 DeepSeek V4 Flash와 대등해집니다.\n\n자동차 용도에서는 긴 대화에도 버티도록 도구 세트를 고정(pin)하세요.",
  "source_sha256": "a490387d2b250b7333cc9b85af66596b0897ec3f82c3847f7fb12dd9b8ce6c21",
- "summary": "Cactus Compute가 Needle 3을 공개했습니다. 함수 호출, 구조화된 추출, 임베딩을 위한 8-29 MB 크기의 로컬 모델로, 소형 기기에서 동작합니다. Raspberry Pi 5에서 400-4k tokens/s의 디코딩 속도를 기록했다고 밝혔으며, 튜닝한 4-layer 버전이 DeepSeek V4 Flash와 대등하다고 말합니다.",
+ "summary": "Cactus Compute가 Needle 3를 공개했습니다. 함수 호출, 구조화된 추출, 임베딩을 위한 8-29 MB 크기의 로컬 모델로, 소형 기기에서 동작합니다. Raspberry Pi 5에서 400-4k tokens/s의 디코딩 속도를 보고했으며, 튜닝한 4-layer 버전이 DeepSeek V4 Flash와 대등하다고 밝혔습니다.",
  "title": "Needle 3: 함수 호출과 추출을 위한 초소형 온디바이스 모델",
  "translated_at": "2026-12-04",
  "translation": "machine"

@@ -1,0 +1,11 @@
+{
+ "id": "n-4ee448a89d",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Instala las bibliotecas: pip install -U diffusers transformers accelerate.\n\nCarga el pipeline base con DiffusionPipeline.from_pretrained(\"Qwen/Qwen-Image-Edit-2511\", dtype=torch.bfloat16, device_map=\"cuda\"). El repositorio indica que se puede usar \"mps\" en dispositivos Apple.\n\nAplica el adaptador con pipe.load_lora_weights(\"ScottzillaSystems/qwen-image-edit-plus-nsfw-lora\"). Después, carga una imagen de entrada con load_image, escribe un prompt de edición y llama a pipe(image=input_image, prompt=prompt).images[0].\n\nPara probarlo sin configuración local, usa el Space de demostración alojado. Está marcado como contenido sensible y requiere confirmar que se acepta esta condición.\n\nCombina el LoRA con el modelo base Qwen/Qwen-Image-Edit-2511, como en el ejemplo del propio repositorio, en lugar de otra versión de Qwen Image Edit.\n\nTanto el repositorio como la demostración están marcados como Not-For-All-Audiences, así que mantén su uso y sus resultados alejados de entornos públicos o compartidos. Revisa los términos de la licencia openrail++ indicados antes de usar el adaptador.",
+ "source_sha256": "67653f78450ce1c3b6267cc8cfe7eb1793ca6d237293d5c0c9091d9aa5288c85",
+ "summary": "Se ha publicado un LoRA comunitario para Qwen Image Edit 2511, marcado como contenido NSFW, junto con un Space de demostración alojado. El repositorio de Hugging Face muestra cómo cargarlo sobre Qwen/Qwen-Image-Edit-2511 con Diffusers.",
+ "title": "Publicado el LoRA multiconcepto MCNL v1 sin censura para Qwen Image Edit 2511",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}
