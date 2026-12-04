@@ -1,0 +1,11 @@
+{
+ "id": "n-a3583a3814",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "安装 Cua Driver，并授予计算机使用所需的操作系统权限。\n\n通过运行 `agy mcp add cua-driver \"$(command -v cua-driver)\" mcp` 将本地 MCP 服务器注册到 Antigravity，然后使用 `agy mcp list` 进行确认。\n\n启动 Antigravity，选择 Gemini 4 Argon，并下达一项任务，限定代理只能使用 Cua Driver 工具，并指明目标应用程序。\n\n对于托管式部署，运行 `cua-driver mcp-config --client antigravity`，应用其配置，然后重启客户端。\n\n优先使用无障碍元素操作，并在每次变更后获取新的窗口状态快照；只有在无障碍树缺少所需控件时，才使用像素坐标。\n\n保持 MCP 允许列表尽量精简。在 Antigravity 打印模式下，由于无法进行交互式审批，允许列表之外的工具会被拒绝。\n\n对于无人值守的工作，请使用单独的 macOS 账户或虚拟机，并将购买、消息、删除和凭据排除在任务范围之外。\n\n在连接现有代理之前，先使用 `--dry-run`；除非有意切换到其他 Cua Driver 安装版本，否则避免使用 `--replace`。",
+ "source_sha256": "d6132fffd75cf7414d02c5549e13e1b8b2dedc00d154c7acea2b16779b43148e",
+ "summary": "Cua Driver 文档介绍了 Antigravity 如何将该工具注册为本地 stdio MCP 服务器，并将无人值守的打印模式操作限制在明确允许的工具范围内。",
+ "title": "Cua Driver 指南介绍 Antigravity 的本地 MCP 配置",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

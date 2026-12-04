@@ -1,0 +1,11 @@
+{
+ "id": "n-0c3fc19ac3",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Wählen Sie den Weg für die Engine: Verwenden Sie den fixierten Verdrahtungs-Patch für llama.cpp, den Installer mit exakten Ankern für SGLang oder den Out-of-Tree-Connector für das Prefix-Caching von vLLM V1.\n\nFür llama.cpp checken Sie den dokumentierten Commit aus, wenden Sie das mitgelieferte Verdrahtungsskript an, bauen Sie mit CUDA und starten Sie den Server mit den `--oasiskv`-Flags, die zu Modell und Kontextgröße passen.\n\nFür vLLM V1 installieren Sie das Paket, konfigurieren `OasisKVConnector` über `--kv-transfer-config` und legen explizite Cache-Budgets für RAM und NVMe fest.\n\nFixieren Sie die dokumentierte Engine-Revision und den Integrationspatch; die Pfade von BasinKV für llama.cpp und SGLang hängen von exakten Upstream-Ankern ab.\n\nBehandeln Sie veröffentlichten Durchsatz als workloadspezifische Herstellerbenchmarks: Reproduzieren Sie ihn mit dem Zielmodell, der Kontextlänge, der GPU, dem PCIe-Pfad und der Host-Speicherkonfiguration, bevor Sie die Hardware dimensionieren.\n\nSetzen Sie die vLLM-Option `pcie_quant` explizit, da der dokumentierte Standardwert `wht_int4` ist, und wählen Sie bewusst zwischen RAM-, NVMe- oder gemischtem Cache-Modus.",
+ "source_sha256": "b056f598e8ffc97062951fc3b78442a8e42ceb3cf89bf3087e269762f801684a",
+ "summary": "BasinKV ergänzt laufzeitspezifisches KV-Cache-Tiering für llama.cpp, SGLang und vLLM V1: Es hält ein aktives Arbeitsset auf der GPU und lagert ältere Cache-Daten in den Host-Speicher oder auf NVMe aus.",
+ "title": "BasinKV veröffentlicht für gestaffeltes KV-Caching bei langen Kontexten",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

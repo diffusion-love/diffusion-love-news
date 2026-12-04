@@ -2,10 +2,10 @@
  "id": "n-7b9f9d9dc6",
  "lang": "zh-CN",
  "model": "claude-haiku-5-5",
- "research_notes": "准备一个文件夹，其中包含按文档格式生成的分词数据：train.bin、val.bin 和 byte_lengths.npy。\n\n按文档安装所需的 Python 3.11 JAX/CUDA 依赖，并选择提供的标准配置或循环配置。\n\n先以完整深度运行所选配置作为基线，然后加上 --carving 重新运行，以进行拓扑学习训练。\n\n检查 metrics.jsonl 和 carved.json；若运行被中断，可使用检查点和 --resume 继续训练。\n\n比较 carved 运行与基线运行时，应采用相同的总训练 FLOP 预算，因为所声称的损失优势是在该计算量核算方式下定义的。\n\n将最终的 carved 图视为静态模型，并测量其目标推理设置；论文在门控置零后会重新编译模型，而不是在推理时依赖稀疏执行。\n\n基线运行与 carved 运行应使用同一份提供的配置，并保留 carved.json 与结果一并存档，以便核查所保留的子层。",
+ "research_notes": "准备一个文件夹，其中包含按文档格式生成的分词数据：train.bin、val.bin 和 byte_lengths.npy。\n\n安装文档中列出的 Python 3.11 JAX/CUDA 依赖，并选择提供的标准配置或循环配置。\n\n先将所选配置作为全深度基线运行，然后加上 --carving 重新运行，以进行拓扑学习训练。\n\n检查 metrics.jsonl 和 carved.json；若运行被中断，请使用检查点和 --resume 继续。\n\n在相同的总训练 FLOP 预算下比较 carved 运行与基线运行，因为所声称的损失优势是按该计算量核算方式定义的。\n\n将最终的 carved 图视为静态模型，并测量其目标推理设置；论文是在门控置零后重新编译模型，而不是依赖推理时的稀疏执行。\n\n让基线运行与 carved 运行使用同一份提供的配置，并将 carved.json 与结果一并保存，以便审计被保留的子层。",
  "source_sha256": "98b8f480f401d53bfc55db3f0b751f0b0a9f6f135cf74a6cd4c032ff156f90c2",
- "summary": "Model Carving 是一项公开的研究代码，用于在预训练期间联合训练 Transformer 权重与子层门控，并移除被置零的子层。其论文报告了标准模型（最大至 2.7B 参数）和循环模型（最大至 1.3B 参数）上的结果；所报告的效率与质量结果仍属于研究性评估。",
- "title": "Model Carving 发布训练时 Transformer 拓扑学习方案",
+ "summary": "Model Carving 是一项公开的研究代码，用于在预训练期间联合训练 Transformer 权重与子层门控，并移除被置零的子层。其论文报告了标准模型（最高 2.7B 参数）和循环模型（最高 1.3B 参数）的结果；所报告的效率与质量结果仍属于研究性评估。",
+ "title": "Model Carving 发布训练时 Transformer 拓扑学习成果",
  "translated_at": "2026-12-04",
  "translation": "machine"
 }
