@@ -1,0 +1,11 @@
+{
+ "id": "n-4ee448a89d",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "安装依赖库：pip install -U diffusers transformers accelerate。\n\n使用 DiffusionPipeline.from_pretrained(\"Qwen/Qwen-Image-Edit-2511\", dtype=torch.bfloat16, device_map=\"cuda\") 加载基础流水线。该仓库说明可在 Apple 设备上使用 \"mps\"。\n\n使用 pipe.load_lora_weights(\"ScottzillaSystems/qwen-image-edit-plus-nsfw-lora\") 加载适配器。然后用 load_image 加载输入图像，编写编辑提示词，并调用 pipe(image=input_image, prompt=prompt).images[0]。\n\n若想在不进行本地配置的情况下试用，可以使用托管的演示 Space。它被标记为敏感内容，使用前需要确认知悉。\n\n应将该 LoRA 与 Qwen/Qwen-Image-Edit-2511 基础模型搭配使用，与仓库自带示例保持一致，而不要搭配其他版本的 Qwen Image Edit。\n\n该仓库和演示均标注为 Not-For-All-Audiences，因此请勿在公开或共享场景中使用，也不要将其输出用于此类场景。使用适配器前，请查阅所列的 openrail++ 许可条款。",
+ "source_sha256": "67653f78450ce1c3b6267cc8cfe7eb1793ca6d237293d5c0c9091d9aa5288c85",
+ "summary": "一款针对 Qwen Image Edit 2511 的社区 LoRA 已发布，并附带托管演示 Space。该 Hugging Face 仓库展示了如何结合 Diffusers，在 Qwen/Qwen-Image-Edit-2511 之上加载该适配器。该 LoRA 被标记为 NSFW 内容。",
+ "title": "MCNL v1 无审查多概念 LoRA 发布，适用于 Qwen Image Edit 2511",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

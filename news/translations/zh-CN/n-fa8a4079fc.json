@@ -1,0 +1,11 @@
+{
+ "id": "n-fa8a4079fc",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "在加载模型之前，请安装最新的 Diffusers 环境以及兼容的 Transformers 版本。\n\n在 CUDA 上使用 QwenImageEditPlusPipeline 加载 Qwen/Qwen-Image-Edit-2511，然后传入输入图像列表和明确的编辑提示词。\n\n对于经过审阅的第三方适配器，请仅在加载 2511 基础模型之后再加载其 LoRA 权重，并遵守该适配器单独设定的访问和内容限制。\n\n对于较难的文字修正，请标出目标区域，并进行多次小幅修正，而不是期望一次编辑就修复所有细节。\n\n当编辑需要多张源图像时，请使用 2511 模型；即使是单张图像调用，在要求列表输入的实现中也应将图像输入保持为列表形式。\n\n请明确写出保持性约束：说明哪些内容必须保持不变，例如身份特征、姿态、光照、字体排版或背景。\n\n将复杂的变换拆分为两到三次较小的编辑，以减少非预期的漂移。\n\n不要假设在 6 GB 显存上能够顺利运行经过大幅量化的 20B 模型加上文本编码器；从业者建议为高要求的编辑选择精度较低的方案，或使用性能更强的硬件。",
+ "source_sha256": "f3a05207adc92296eee9da85f56ddeb896a1fd53f59b66131c00438708b52064",
+ "summary": "已存在一个用于 Qwen Image Edit 演示的 Hugging Face Space。",
+ "title": "Qwen Image Edit 演示 Space",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}
