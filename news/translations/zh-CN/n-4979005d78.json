@@ -1,0 +1,11 @@
+{
+ "id": "n-4979005d78",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "使用 Python 3.11+ 安装：克隆代码仓库，创建虚拟环境，然后运行 `pip install -e .`。可选附加项为用于 OpenCV 人脸保护的 `.[face]`，以及用于开发的 `.[dev]`。\n\n运行默认的本地确定性流水线：`mi-ripple input.png output/`。它会输出诊断 JSON、视觉检查面板、掩膜和候选图像，以及 XML 决策轨迹；若交付了本地结果，还会输出最终图像。\n\n读取输出结果：`<stem>_restored.json` 用于查看结果和操作序列，`<stem>_input_diag.json` 用于查看测量数据，`<stem>_input_diag_board.png` 为原生像素诊断裁剪图，`<stem>_input_scaleheat.png` 为标记瓦片，`<stem>_verify_board.png` 在应用过滤时生成，`<stem>_restored.png` 为最终本地结果。\n\nAI 编程代理可以从 `skills/mi-ripple/SKILL.md` 加载该技能。代理会在隔离环境中安装工具、处理图像、检查证据，并返回实际的输出文件。\n\n请以原生分辨率处理原始图像。在诊断前不要缩放、重新压缩或截图，中间文件和最终文件请优先使用 PNG 格式。\n\n不要仅因数值分数下降就断定伪影已被去除。请检查热力图和对比面板，并将 JSON 边车文件和 XML 轨迹与输出一同保存。\n\n在考虑重新生成之前，先运行本地确定性流水线。未经用户明确批准，切勿运行付费或会改变内容的重新生成。请将 API 密钥设置为 MIYANG_API_KEY 环境变量，切勿将其粘贴到对话中。文件名含 _refclean 的文件是模型参考，而非交付成果。\n\n对于头发或植被等内容纠缠型伪影，预计需要人工检查结果。清理参考的重新生成并非像素对齐，可能改变精细的语义细节。",
+ "source_sha256": "9ab220cd6f995be3ecbb519b344d0d094853f4d423322aad04132a331a5db2ae",
+ "summary": "MIYANG 发布了 Mi-Ripple，这是一种开源方法，可将经过多次迭代编辑的 AI 图像中的涟漪伪影分为周期性晶格型、颗粒型和内容纠缠型，并分别采用谱陷波、掩膜平滑或可选的清理参考重新生成进行处理。该项目附带代码、代理技能和网页演示，作者称其为研究性实现，而非通用检测器。",
+ "title": "Mi-Ripple：面向多次 AI 编辑图像的诊断引导修复",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

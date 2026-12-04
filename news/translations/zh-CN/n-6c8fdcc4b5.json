@@ -1,0 +1,11 @@
+{
+ "id": "n-6c8fdcc4b5",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "下载 Foundation-1 检查点及其 model_config.json，将两者放入同一个模型子文件夹，然后在 RC Stable Audio Tools 中选择该模型。\n\n使用 Python 3.10 及其固定版本依赖在本地运行 RC Stable Audio Tools，然后用 python run_gradio.py 启动其 Gradio 界面。\n\n从乐器或子类别、音色、音乐行为、效果器（FX）、调式、小节数和 BPM 构建提示词；包含 Bars 和 BPM，使所请求的时长与预期的循环结构相匹配。\n\n对于可演奏的乐器，使用 Keybed 工作流生成特定音高的采样，然后将组装好的键盘映射导出为 DecentSampler 或 SFZ。\n\n使用结构化词汇，而非宽泛的流派描述：先明确乐器身份，再添加一到三个音色描述词，然后加入音乐结构、调式、小节数和 BPM。\n\n保持生成时长与所请求的小节数和 BPM 一致；发布方推荐 RC Stable Audio Tools，因为它能处理时间对齐。\n\n当短片段循环或单次采样（one-shot）的质量至关重要时，使用 Samples 检查点；当需要跨音高的音色一致性时，使用 Keybeds 检查点。发布方表示，较长的 Keybed 训练会以牺牲部分更广泛的循环质量为代价换取这种一致性。",
+ "source_sha256": "d21c0a630534a16725f8e8e9746b6c22643d45208f4651e8cab6d7463a1e0daa",
+ "summary": "Foundation-1 为音乐制作人提供结构化的音频采样生成功能，包括循环素材，并提供了通往采样器乐器导出的有文档记录的路径。",
+ "title": "Foundation-1 音乐制作模型系列发布",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

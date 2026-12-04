@@ -1,0 +1,11 @@
+{
+ "id": "n-497a365e0a",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "推理部署请选择 FP8 检查点；需要微调或进行自定义量化时，请使用 BF16 版本。\n\n请安装模型卡中指定的 SGLang 或 vLLM 版本，因为其文档中的启动方式依赖于链接的上游拉取请求所提供的 GigaChat 3.5 支持。\n\n使用文档中给出的八块 H100 张量并行与专家并行配置启动，并启用 GigaChat 推理解析器和工具调用解析器。\n\n调用生成的 OpenAI 兼容 chat-completions 端点；启用推理解析器后，应将解析出的 reasoning 字段与最终 content 分开读取。\n\n服务部署使用 FP8 权重，微调或自定义量化使用单独发布的 BF16 权重；不要把推理检查点当作微调产物。\n\n使用文档中的推理解析器和工具调用解析器，使隐藏的推理过程与最终答案分别在不同的响应字段中返回。\n\n请将已发布的基准测试对比视为厂商自测结果：模型卡记录了特定基准的评判方式、修正后的评分方法以及智能体超时设置。",
+ "source_sha256": "73bdc349a7499ed01ef527f1abb31fa0096c0a600635ddbbe7729e055583397f",
+ "summary": "已发布的 GigaChat3.5-432B-A28B-Reasoning 检查点总参数量为 432B，激活参数量为 28B，上下文长度上限为 262K token，并提供了文档化的 SGLang 和 vLLM 部署路径。",
+ "title": "GigaChat 3.5 推理检查点发布，支持自托管部署",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

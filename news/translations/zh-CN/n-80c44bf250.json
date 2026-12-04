@@ -1,0 +1,11 @@
+{
+ "id": "n-80c44bf250",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "推理时请选择 FP8 检查点；若需要微调或进行自定义量化，则使用 BF16 版本。\n\n请安装模型卡片中指定的 SGLang 或 vLLM 版本，因为其文档中的启动路径依赖于链接的上游拉取请求所提供的 GigaChat 3.5 支持。\n\n使用文档中记载的八块 H100 张量并行与专家并行配置启动，并启用 GigaChat 的推理和工具调用解析器。\n\n调用生成的 OpenAI 兼容 chat-completions 端点；启用推理解析器时，请将解析出的 reasoning 字段与最终 content 分开读取。\n\n服务部署使用 FP8 权重，微调或自定义量化则使用单独发布的 BF16 权重；不要把推理检查点当作微调所用的产物。\n\n使用文档中记载的推理和工具调用解析器，使隐藏的推理过程与最终答案在不同的响应字段中返回。\n\n请将已发布的基准测试对比视为厂商自行测得的结果：模型卡片记录了针对特定基准的评判器、修正后的评分方式以及智能体超时设置。",
+ "source_sha256": "4703901666ff559d34aeaa5490f562de35eac00e2a85c6fab069f3001bb4fcb7",
+ "summary": "GigaChat 3.5 Reasoning 是一个开放权重的推理检查点，采用在线强化学习和专门的专家模型训练，权重以 MIT 许可证提供。",
+ "title": "GigaChat 3.5 Reasoning 开放权重以 MIT 许可证发布",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}
