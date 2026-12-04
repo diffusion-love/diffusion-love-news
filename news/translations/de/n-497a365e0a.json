@@ -1,0 +1,11 @@
+{
+ "id": "n-497a365e0a",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Für Inferenz den FP8-Checkpoint wählen, für Fine-Tuning oder eigene Quantisierung die BF16-Variante.\n\nDie in der Modellkarte genannte SGLang- oder vLLM-Revision installieren, da der dokumentierte Startpfad von der GigaChat-3.5-Unterstützung in den verlinkten Upstream-Pull-Requests abhängt.\n\nMit der dokumentierten Konfiguration für acht H100 mit Tensor- und Expert-Parallelität starten und die GigaChat-Parser für Reasoning und Tool-Calls aktivieren.\n\nDen resultierenden, OpenAI-kompatiblen Chat-Completions-Endpunkt aufrufen; wenn der Reasoning-Parser aktiv ist, das geparste Reasoning-Feld getrennt vom finalen Content auslesen.\n\nFP8-Gewichte für den Betrieb und die separat veröffentlichten BF16-Gewichte für Fine-Tuning oder eigene Quantisierung verwenden; den Inferenz-Checkpoint nicht als Fine-Tuning-Artefakt behandeln.\n\nDie dokumentierten Reasoning- und Tool-Call-Parser verwenden, damit verborgenes Reasoning und die finale Antwort in getrennten Antwortfeldern zurückgegeben werden.\n\nVeröffentlichte Benchmark-Vergleiche als Herstellerangaben behandeln: Die Modellkarte dokumentiert benchmarkspezifische Judges, korrigierte Bewertung und Timeouts für Agenten.",
+ "source_sha256": "73bdc349a7499ed01ef527f1abb31fa0096c0a600635ddbbe7729e055583397f",
+ "summary": "Der veröffentlichte GigaChat3.5-432B-A28B-Reasoning-Checkpoint hat 432B Parameter insgesamt, 28B aktive Parameter, ein Kontextlimit von 262K Token und dokumentierte Serving-Pfade für SGLang und vLLM.",
+ "title": "GigaChat-3.5-Reasoning-Checkpoint für den Selbstbetrieb veröffentlicht",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

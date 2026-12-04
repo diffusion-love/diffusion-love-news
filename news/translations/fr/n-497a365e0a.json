@@ -1,0 +1,11 @@
+{
+ "id": "n-497a365e0a",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Choisissez le checkpoint FP8 pour l'inférence, ou la variante BF16 lorsque vous effectuez un fine-tuning ou une quantification personnalisée.\n\nInstallez la révision de SGLang ou vLLM indiquée dans la fiche du modèle, car son chemin de lancement documenté dépend du support de GigaChat 3.5 issu des pull requests amont liées.\n\nLancez avec la configuration documentée de parallélisme de tenseurs et d'experts sur huit H100, et activez les parseurs GigaChat de raisonnement et d'appels d'outils.\n\nAppelez l'endpoint chat-completions compatible OpenAI obtenu ; lisez le champ de raisonnement analysé séparément du contenu final lorsque le parseur de raisonnement est activé.\n\nUtilisez les poids FP8 pour le service et les poids BF16 publiés séparément pour le fine-tuning ou la quantification personnalisée ; ne considérez pas le checkpoint d'inférence comme l'artefact de fine-tuning.\n\nUtilisez les parseurs de raisonnement et d'appels d'outils documentés afin que le raisonnement masqué et la réponse finale soient renvoyés dans des champs de réponse distincts.\n\nConsidérez les comparaisons de benchmarks publiées comme des mesures du fournisseur : la fiche du modèle documente des juges propres à chaque benchmark, une notation corrigée et des délais d'expiration des agents.",
+ "source_sha256": "73bdc349a7499ed01ef527f1abb31fa0096c0a600635ddbbe7729e055583397f",
+ "summary": "Le checkpoint publié GigaChat3.5-432B-A28B-Reasoning comporte 432B de paramètres au total, 28B de paramètres actifs, une limite de contexte de 262K tokens, et des chemins de service documentés pour SGLang et vLLM.",
+ "title": "Checkpoint GigaChat 3.5 Reasoning publié pour un hébergement autonome",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}
