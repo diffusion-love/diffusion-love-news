@@ -1,0 +1,11 @@
+{
+ "id": "n-0069da733a",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "加载与 SDXL 兼容的 ControlNet 检查点，然后使用 SDXL 基础模型、ControlNet 以及可选的 VAE 构建 StableDiffusionXLControlNetPipeline。\n\n准备与检查点所用信号相匹配的控制图像，例如 Canny 边缘或深度图，并将其与提示词一同传入该流水线。\n\n对于自定义的 SDXL 适配器，请使用 train_controlnet_sdxl.py 以 SDXL 基础模型为基础进行训练，然后将保存的 ControlNet 加载到 SDXL 流水线中进行推理。\n\n首先调节 controlnet_conditioning_scale；官方 SDXL 示例使用 0.5，而 API 允许为每个 ControlNet 设置单独的缩放系数。\n\n当控制信号只需在去噪过程的一部分阶段生效时，请使用 control_guidance_start 和 control_guidance_end。\n\n在本地进行 SDXL ControlNet 训练或推理时，仅在其依赖项已安装的情况下使用内存高效注意力，并在内存受限时使用 CPU 卸载。",
+ "source_sha256": "47a310cd72ed84a3286cadc89d1d9a6103da8d51608423ed239b84f14214c12a",
+ "summary": "Diffusers 0.39.0 通过新的流水线和核心更新扩展了该库。其详细说明包括一项 ControlNet 测试修复，但并未提及 ControlNet SDXL 流水线或检查点的变更。",
+ "title": "Diffusers 0.39.0 包含 ControlNet 测试维护",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

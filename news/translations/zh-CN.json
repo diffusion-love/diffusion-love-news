@@ -13,6 +13,11 @@
   "summary": "腾讯表示，Hy3D 3.6 是一款面向高多边形几何体和 PBR 纹理的 3D 资产生成模型，可通过 TokenHub 以及部分腾讯创意产品使用。",
   "title": "Hy3D 3.6 扩展腾讯的 3D 生成产品线"
  },
+ "n-0069da733a": {
+  "research_notes": "加载与 SDXL 兼容的 ControlNet 检查点，然后使用 SDXL 基础模型、ControlNet 以及可选的 VAE 构建 StableDiffusionXLControlNetPipeline。\n\n准备与检查点所用信号相匹配的控制图像，例如 Canny 边缘或深度图，并将其与提示词一同传入该流水线。\n\n对于自定义的 SDXL 适配器，请使用 train_controlnet_sdxl.py 以 SDXL 基础模型为基础进行训练，然后将保存的 ControlNet 加载到 SDXL 流水线中进行推理。\n\n首先调节 controlnet_conditioning_scale；官方 SDXL 示例使用 0.5，而 API 允许为每个 ControlNet 设置单独的缩放系数。\n\n当控制信号只需在去噪过程的一部分阶段生效时，请使用 control_guidance_start 和 control_guidance_end。\n\n在本地进行 SDXL ControlNet 训练或推理时，仅在其依赖项已安装的情况下使用内存高效注意力，并在内存受限时使用 CPU 卸载。",
+  "summary": "Diffusers 0.39.0 通过新的流水线和核心更新扩展了该库。其详细说明包括一项 ControlNet 测试修复，但并未提及 ControlNet SDXL 流水线或检查点的变更。",
+  "title": "Diffusers 0.39.0 包含 ControlNet 测试维护"
+ },
  "n-006a78034f": {
   "summary": "2026 年 3 月 23 日，一条密封消息将读者引向 Luma Labs 上的 UNI-1 页面以及 Luma Labs 应用。这确立了 UNI-1 开发历程中一条带日期的官方项目引用。所提供的证据并不能确定其确切的发布状态、能力或公告细节。",
   "title": "UNI-1 获得 Luma Labs 官方项目引用"
@@ -111,6 +116,11 @@
  "n-038f2eebc4": {
   "summary": "2026年8月10日，该日期记录将 Video-DeepResearch 项目页面与其 GitHub 代码仓库关联起来。这是该项目开发历程中一个重要的公开参考节点。现有证据并不能证实该日期存在版本发布、功能集或具体代码变更。",
   "title": "Video-DeepResearch 公开项目与源码参考已记录"
+ },
+ "n-03a611ff1b": {
+  "research_notes": "安装稳定版 Transformers 包，然后用一个小型 pipeline 推理调用验证安装是否成功。\n\n根据任务需要，加载预训练模型并通过 Pipeline 运行推理，或通过 Trainer 进行微调。\n\n具体到 Inkling，请升级到至少 v5.14.0，并结合兼容的 checkpoint 和 GPU 配置使用 any-to-any pipeline。\n\n日常使用请优先选择稳定版包；只有在测试尚未发布的改动或待合并的修复时，才从源码安装，因为最新源码版本未必稳定。\n\n对于依赖 GPTNeoX `embed_out` 命名或 GPTBigCode 注意力后端行为的代码，请把 v5.14.0 视为迁移节点。\n\n对于完整的 Inkling checkpoint，在进行本地推理之前请先规划容量：文档中的 bf16 checkpoint 需要 2 TB 显存，NVFP4 checkpoint 需要 600 GB 显存。",
+  "summary": "Transformers v5.13.1 实现了与较新 vLLM 版本的兼容，并修复了自定义模型在更新后的层名称和惰性自动映射注册方面的处理问题。",
+  "title": "Transformers v5.13.1 更新 vLLM 与自定义代码兼容性"
  },
  "n-03e4a812c8": {
   "evolution_summary": "OmniShow 于 2026 年 4 月随 ICML 会议发布，提出了 RAP2V 框架和 HOIVG-Bench 评测基准。目前，它是视频生成中统一多模态条件控制的主要解决方案之一。",
@@ -496,6 +506,11 @@
  "n-0f298b0d41": {
   "summary": "2026-08-12，LoopX 讨论串中的一条消息链接到了该项目的 GitHub 仓库 https://github.com/huangruiteng/loopx. 这记录了该日期 LoopX 相关的一个公开来源位置；所提供的证据并不能确定发布、功能或代码变更。",
   "title": "LoopX 的公开 GitHub 仓库被链接"
+ },
+ "n-0f3c1653dc": {
+  "research_notes": "为远程沙箱工作创建 Managed Agent 交互；对于需要在初始请求之后继续执行的工作，设置 background: true，并保存返回的交互 ID，以便轮询、流式传输或重新连接。\n\n仅附加任务所需的远程 MCP 服务器和内置工具；当本地业务逻辑必须在客户端执行时，使用自定义函数。\n\n当可复现性、延迟或成本至关重要时，请显式选择或固定 Managed Agent 模型；7 月的默认模型是 Gemini 3.6 Flash，Flash-Lite 是成本更低的选项。\n\n对于机器人，可将负责电机控制的底层 VLA 与 Gemini Robotics ER 2 搭配使用，后者负责指令理解、任务规划、基于视频的进度跟踪以及工具调用。\n\n对于长时间运行的交互，请使用后台执行，而不是保持 HTTP 连接打开；保存交互 ID，并显式处理终止状态。\n\n使用环境钩子在沙箱中对工具调用前后进行控制，例如阻止、代码检查或审计操作。\n\n应将 Flash Cyber 视为通过 CodeMender 使用的受限安全工作流，而非普遍可用的修补端点；其初始部署仅限政府机构和受信任的合作伙伴。\n\n对于对吞吐量敏感的任务，请使用 Flash-Lite；评估其成本时应与之前的 Flash-Lite 版本进行比较，而不是假定仅凭 Lite 这一名称就能决定更便宜的运营选择。",
+  "summary": "Gemini API 中的 Managed Agents 新增了后台执行、远程 MCP 集成、自定义函数以及凭证刷新功能，适用于远程沙箱智能体工作。",
+  "title": "Managed Agents 新增异步执行与远程 MCP 支持"
  },
  "n-0f55e4f6a1": {
   "summary": "2026年8月18日，一篇带日期的帖子链接了 EVIE-Preview-4.5B 的 GitHub 仓库和 Hugging Face 页面。这一对配套项目参考资料为该研发路线提供了一个公开的发现入口。现有证据无法确定该模型的能力、内容、发布状态或许可信息。",
@@ -4837,6 +4852,11 @@
   "summary": "StepRefine 为多模态扩散语言模型引入了步感知解码。它在迭代式 token 生成过程中监测熵尖峰，并从离散 token 提交切换到基于概率加权嵌入的连续潜在精炼。该方法无需训练，适用于 LLaDA-V、LLaDA-o、Dream-VL 和 LaViDa 等模型。",
   "title": "StepRefine 免训练解码方法发布，面向多模态扩散大语言模型"
  },
+ "n-abe14ce461": {
+  "research_notes": "安装稳定版 Transformers 包，然后用一个小型 pipeline 推理调用验证安装是否成功。\n\n根据任务需求，加载预训练模型并通过 Pipeline 运行推理，或通过 Trainer 进行微调。\n\n具体到 Inkling，请升级到至少 v5.14.0，并使用 any-to-any pipeline，同时配合兼容的 checkpoint 和 GPU 配置。\n\n日常使用时优先选择稳定版包；只有在测试未发布的改动或待合并的修复时，才从源码安装，因为最新源码版本可能不够稳定。\n\n请将 v5.14.0 视为迁移节点，适用于依赖 GPTNeoX `embed_out` 命名或 GPTBigCode 注意力后端行为的代码。\n\n对于完整的 Inkling checkpoint，本地推理前需提前规划容量：文档中的 bf16 checkpoint 需要 2 TB 显存，NVFP4 checkpoint 需要 600 GB 显存。",
+  "summary": "Transformers v5.14.0 新增多模态 Inkling 模型和 TIPSv2 集成，同时修改了 GPTNeoX 权重重映射以及 GPTBigCode 注意力后端的行为。",
+  "title": "Transformers v5.14.0 新增 Inkling 和 TIPSv2 支持"
+ },
  "n-abed76ad0f": {
   "summary": "2026年8月21日，DeepSeek 新闻档案库收录了一条关于 DeepSeek-V4-Flash-Vision-Exp 的条目。该已封存成员还链接了 DeepSeek 官方视觉指南，使此事件归入该项目的视觉模型开发历程之中。",
   "title": "DeepSeek-V4-Flash-Vision-Exp 新闻条目与视觉指南"
@@ -4937,6 +4957,11 @@
  "n-b02f3b33b7": {
   "summary": "2026 年 3 月 19 日的记录中关联了 UMO 的公开项目网站和 GitHub 仓库。这表明截至该日期，该项目已有可追溯的公开项目存在，但并不能证明具体的发布版本、功能或代码变更。",
   "title": "UMO 的公开项目网站与源代码仓库已关联"
+ },
+ "n-b04588c2e5": {
+  "research_notes": "安装稳定版 Transformers 软件包，然后用一个小型 pipeline 推理调用验证安装是否成功。\n\n加载预训练模型，通过 Pipeline 运行推理，或根据任务通过 Trainer 进行微调。\n\n具体到 Inkling，请升级到至少 v5.14.0，并使用 any-to-any pipeline，同时配合兼容的 checkpoint 和 GPU 配置。\n\n日常使用请优先选择稳定版软件包；只有在测试尚未发布的改动或待合并的修复时，才从源码安装，因为最新源码版本可能不够稳定。\n\n对于依赖 GPTNeoX `embed_out` 命名或 GPTBigCode 注意力后端行为的代码，应将 v5.14.0 视为迁移节点。\n\n对于完整的 Inkling checkpoint，在进行本地推理前请提前规划容量：官方文档中的 bf16 checkpoint 需要 2 TB 显存，NVFP4 checkpoint 需要 600 GB 显存。",
+  "summary": "Transformers v5.13.0 新增对 Kimi K2.5–K2.7、MiMo-V2-Flash、Nemotron ASR、Qwen3 ASR 和 VideoPrism 的集成支持，并包含其他模型的新增内容。",
+  "title": "Transformers v5.13.0 新增 Kimi、MiMo、Nemotron ASR、Qwen3 ASR 和 VideoPrism 支持"
  },
  "n-b09abc437c": {
   "research_notes": "运行仓库中的 Docker 快速入门，启动随附的本地搜索服务。\n\n将智能体连接到搜索和网页终端端点，然后提交一个信息检索类问题，以进行迭代式研究并生成最终答案或报告。\n\n如需领域适配，请使用 DR-Anything 构建新的搜索环境，并在其上继续训练。\n\n为主张保留支持性段落，核实引用是否支持这些主张，并在发布报告前要求进行编辑审核。\n\n请将其与搜索和网页终端工具配合用于信息检索类研究；不要将其视为开放式编程智能体，也不要仅依赖参数化知识。",

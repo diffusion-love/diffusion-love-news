@@ -1,0 +1,11 @@
+{
+ "id": "n-a8b97f5feb",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Prérequis : Python 3.10+, uv, et une clé d'API OpenAI (export OPENAI_API_KEY=...). La recette par défaut cible un accélérateur disposant d'environ 40 GB de mémoire disponible.\n\nCompilez une description en programme, par exemple : uv run compile.py \"Classify sentiment. Return only positive, negative, or neutral.\" -o sentiment.paw. Le script enregistre le fichier .paw, l'installe dans le cache PAW local et affiche son identifiant de programme.\n\nInstallez le runtime avec pip install programasweights --extra-index-url https://pypi.programasweights.com/simple/, puis chargez le programme avec paw.function(\"<program-id>\") et appelez-le sur une chaîne d'entrée.\n\nVous pouvez éventuellement personnaliser la recette à l'aide d'options telles que --teacher gpt-5.4-mini=800, --steps, --batch-size, --micro-batch-size et --learning-rate. Utilisez --print-config pour afficher les valeurs par défaut.\n\nSur les appareils disposant de moins de mémoire que les quelque 40 GB supposés par la recette par défaut, réduisez --micro-batch-size ou activez --gradient-checkpointing.\n\nRédigez la spécification sous la forme d'une fonction explicite entrée-sortie, en précisant le format de sortie exact (par exemple 'Return only positive, negative, or neutral'), comme le fait l'exemple du dépôt.\n\nVous pouvez relancer librement la même spécification et la même recette : les ressources du mapper et la synthèse terminée du modèle enseignant sont mises en cache, de sorte que le travail déjà effectué est réutilisé. Définir PAW_API_KEY est facultatif et relève les limites de compilation hébergée.",
+ "source_sha256": "e83ffed5d8606afb4b5cd53c5c741b9f4a84a03d4dab8d6a57ff07d921cd4f08",
+ "summary": "Le projet PAW (Program-as-Weights) a publié Compile by Training, un compilateur sous licence MIT. Il utilise des exemples générés par un modèle enseignant pour affiner un interpréteur partagé de 0.6B et produit une fonction .paw réutilisable qui s'exécute localement. Le code et un espace d'essai en ligne sont publics, et un article associé est prévu pour la session System Demonstrations de EMNLP 2026.",
+ "title": "Compile-by-Training transforme des descriptions textuelles en petites fonctions neuronales locales",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

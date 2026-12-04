@@ -1,0 +1,11 @@
+{
+ "id": "n-0069da733a",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Chargez un checkpoint ControlNet compatible avec SDXL, puis construisez StableDiffusionXLControlNetPipeline avec le modèle de base SDXL, le ControlNet et, en option, le VAE.\n\nPréparez une image de contrôle correspondant au signal du checkpoint, comme des contours Canny ou une carte de profondeur, puis transmettez-la au pipeline avec le prompt.\n\nPour un adaptateur SDXL personnalisé, entraînez le modèle avec train_controlnet_sdxl.py à partir d'un modèle de base SDXL, puis chargez le ControlNet sauvegardé dans le pipeline SDXL pour l'inférence.\n\nCommencez par ajuster controlnet_conditioning_scale ; les exemples officiels SDXL utilisent 0.5, tandis que l'API permet une échelle distincte pour chaque ControlNet.\n\nUtilisez control_guidance_start et control_guidance_end lorsque le signal de contrôle ne doit s'appliquer que sur une partie du débruitage.\n\nPour l'entraînement ou l'inférence locale de ControlNet SDXL, n'utilisez l'attention économe en mémoire que si sa dépendance est installée, et recourez au CPU offload lorsque la mémoire est limitée.",
+ "source_sha256": "47a310cd72ed84a3286cadc89d1d9a6103da8d51608423ed239b84f14214c12a",
+ "summary": "Diffusers 0.39.0 enrichit la bibliothèque de nouveaux pipelines et de mises à jour du cœur. Ses notes détaillées incluent une correction de test ControlNet, sans mentionner de pipeline ControlNet SDXL ni de changement de checkpoint.",
+ "title": "Diffusers 0.39.0 inclut une maintenance des tests ControlNet",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

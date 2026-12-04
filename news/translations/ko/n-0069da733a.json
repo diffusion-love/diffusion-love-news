@@ -1,0 +1,11 @@
+{
+ "id": "n-0069da733a",
+ "lang": "ko",
+ "model": "claude-haiku-5-5",
+ "research_notes": "SDXL 호환 ControlNet 체크포인트를 로드한 다음, SDXL 기본 모델, ControlNet, 선택적으로 VAE를 사용해 StableDiffusionXLControlNetPipeline을 구성합니다.\n\n체크포인트의 신호에 맞는 제어 이미지(예: Canny 엣지 또는 깊이 맵)를 준비하고, 프롬프트와 함께 파이프라인에 전달합니다.\n\n사용자 정의 SDXL 어댑터의 경우, SDXL 기본 모델을 대상으로 train_controlnet_sdxl.py를 사용해 학습한 뒤, 저장된 ControlNet을 추론을 위해 SDXL 파이프라인에 로드합니다.\n\n먼저 controlnet_conditioning_scale을 조정하세요. 공식 SDXL 예제는 0.5를 사용하며, API는 ControlNet마다 별도의 스케일을 지정할 수 있습니다.\n\n제어 신호를 디노이징 과정의 일부에만 적용해야 할 때는 control_guidance_start와 control_guidance_end를 사용합니다.\n\n로컬에서 SDXL ControlNet 학습 또는 추론을 할 때는 해당 의존성이 설치된 경우에만 메모리 효율 어텐션을 사용하고, 메모리가 부족하면 CPU 오프로드를 사용합니다.",
+ "source_sha256": "47a310cd72ed84a3286cadc89d1d9a6103da8d51608423ed239b84f14214c12a",
+ "summary": "Diffusers 0.39.0은 새로운 파이프라인과 핵심 업데이트로 라이브러리를 확장합니다. 상세 노트에는 ControlNet 테스트 수정이 포함되어 있지만, ControlNet SDXL 파이프라인이나 체크포인트 변경은 언급되지 않습니다.",
+ "title": "Diffusers 0.39.0에 ControlNet 테스트 유지보수 포함",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}
