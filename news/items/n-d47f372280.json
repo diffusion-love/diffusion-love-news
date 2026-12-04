@@ -1,0 +1,152 @@
+{
+ "schema_version": "1.4",
+ "id": "n-d47f372280",
+ "entry_type": "news",
+ "category": "misc",
+ "lang": "en",
+ "title": "BasinKV released for tiered long-context KV caching",
+ "summary": "BasinKV adds runtime-specific KV-cache tiering for llama.cpp, SGLang, and vLLM V1, retaining a GPU working set while storing older cache data in host memory or NVMe.",
+ "research_notes": "Choose the engine path: use the pinned wiring patch for llama.cpp, the exact-anchor installer for SGLang, or the out-of-tree connector for vLLM V1 prefix caching.\n\nFor llama.cpp, check out the documented commit, apply the supplied wiring script, build with CUDA, and start the server with the `--oasiskv` flags appropriate to the model and context size.\n\nFor vLLM V1, install the package, configure `OasisKVConnector` through `--kv-transfer-config`, and set explicit RAM/NVMe cache budgets.\n\nPin the documented engine revision and integration patch; BasinKV's llama.cpp and SGLang paths depend on exact upstream anchors.\n\nTreat published throughput as workload-specific vendor benchmarks: reproduce on the target model, context length, GPU, PCIe path, and host-memory configuration before sizing hardware.\n\nSet the vLLM `pcie_quant` option explicitly, because the documented default is `wht_int4`, and choose RAM, NVMe, or mixed cache mode deliberately.",
+ "project": {
+  "name": "Basinkv: basinkv-release-and-integrations",
+  "family_slug": "basinkv",
+  "family_display": "Basinkv: basinkv-release-and-integrations",
+  "model_slug": "basinkv",
+  "model_display": "Basinkv: basinkv-release-and-integrations",
+  "version": null,
+  "released": null,
+  "vendor": null,
+  "vendor_slug": null,
+  "origin_region": null,
+  "license": null,
+  "base_model": null,
+  "adaptation": null
+ },
+ "organization": null,
+ "development": {
+  "scope": "project",
+  "thread_slug": "basinkv-release-and-integrations",
+  "thread_display": "Basinkv Release And Integrations",
+  "predecessor_ids": []
+ },
+ "knowledge": {
+  "title": "Basinkv: basinkv-release-and-integrations",
+  "article_url": "https://happyin.space/projects/basinkv/",
+  "source_url": "https://raw.githubusercontent.com/AnastasiyaW/knowledge-space/23f599a9e8c050105e282cc1506740d6b635c437/docs/projects/basinkv.md",
+  "agent_context_url": "https://happyin.space/projects/basinkv/#agent-brief"
+ },
+ "lifecycle_event": {
+  "kind": "reported-update",
+  "date": "2026-12-03",
+  "title": "BasinKV released for tiered long-context KV caching",
+  "version": null,
+  "summary": "BasinKV adds runtime-specific KV-cache tiering for llama.cpp, SGLang, and vLLM V1, retaining a GPU working set while storing older cache data in host memory or NVMe."
+ },
+ "tags": [
+  "Basinkv: basinkv-release-and-integrations",
+  "basinkv",
+  "basinkv-release-and-integrations",
+  "family:basinkv",
+  "misc"
+ ],
+ "facets": {
+  "category": "misc",
+  "entry_type": "news",
+  "projects": [
+   "basinkv"
+  ],
+  "versions": [],
+  "features": [],
+  "formats": [],
+  "platforms": [],
+  "vendors": [],
+  "base_models": [],
+  "origin": null,
+  "license": null,
+  "year": 2026,
+  "models": [],
+  "adaptations": []
+ },
+ "links": [
+  {
+   "kind": "code",
+   "url": "https://github.com/zellige-ai/basinkv",
+   "host": "github.com",
+   "lang": "en",
+   "is_primary": true,
+   "status": "unverified",
+   "verified_at": "2026-12-04T12:18:30Z"
+  },
+  {
+   "kind": "code",
+   "url": "https://github.com/zellige-ai/basinkv/tree/main/integrations/llamacpp",
+   "host": "github.com",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-12-04T12:18:30Z"
+  },
+  {
+   "kind": "code",
+   "url": "https://github.com/zellige-ai/basinkv/blob/main/docs/summaries/benchmark-track-a-oasiskv.md",
+   "host": "github.com",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-12-04T12:18:30Z"
+  },
+  {
+   "kind": "reference",
+   "url": "https://zellige.ai/research/basinkv-launch",
+   "host": "zellige.ai",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-12-04T12:18:30Z"
+  },
+  {
+   "kind": "reference",
+   "url": "https://x.com/swarogan/status/2128128281228583139",
+   "host": "x.com",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-12-04T12:18:30Z"
+  },
+  {
+   "kind": "reference",
+   "url": "https://hub.baai.ac.cn/view/60279",
+   "host": "hub.baai.ac.cn",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-12-04T12:18:30Z"
+  }
+ ],
+ "evolution": {
+  "summary": null,
+  "latest_version": null,
+  "related_ids": [
+   "n-0c3fc19ac3"
+  ],
+  "is_latest_in_family": true
+ },
+ "media": {
+  "has_image": false,
+  "has_video": false
+ },
+ "source": {
+  "posted_at": "2026-12-03",
+  "excerpt": "BasinKV adds runtime-specific KV-cache tiering for llama.cpp, SGLang, and vLLM V1, retaining a GPU working set while storing older cache data in host memory or NVMe."
+ },
+ "_meta": {
+  "extracted_at": "2026-12-04T12:18:30Z",
+  "classified_at": "2026-12-04T12:18:30Z",
+  "enriched_at": "2026-12-04T12:18:30Z",
+  "verified_at": "2026-12-04T12:18:30Z",
+  "models_used": {
+   "research": "curated-live-material"
+  },
+  "schema_validated": true
+ }
+}
