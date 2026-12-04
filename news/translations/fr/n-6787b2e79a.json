@@ -1,0 +1,11 @@
+{
+ "id": "n-6787b2e79a",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Choisissez un checkpoint adapté à la charge de travail : la version recommande 0.8B et 2B pour les volumes élevés, 4B et 9B comme points de départ généraux, et 27B lorsqu'une mauvaise décision est plus coûteuse.\n\nServez les poids BF16 avec la configuration SGLang documentée, ou utilisez un backend vLLM ou llama.cpp pris en charge via l'adaptateur.\n\nEnvoyez le contexte dans state, ainsi qu'une ou plusieurs questions Choice, Noul ou Score avec des critères définis par l'application ; lisez la clé sélectionnée et la distribution complète des probabilités dans la réponse.\n\nPour un déploiement local quantifié, utilisez les poids GGUF, le projecteur et le tokenizer correspondants ; ne faites tourner qu'un serveur à la fois, car les exemples SGLang et llama.cpp documentés utilisent le même port.\n\nTraitez les étiquettes, les critères et les schémas de prompts comme de la logique applicative versionnée ; des critères ambigus et un contexte manquant peuvent néanmoins produire des erreurs avec un haut niveau de confiance.\n\nDéfinissez les seuils de routage automatique à partir de données de service étiquetées et représentatives, mesurez la couverture automatisée et le taux d'erreur à chaque seuil, puis validez le seuil retenu sur des cas inédits.\n\nOrientez les cas à faible confiance vers une revue humaine et revalidez les seuils après tout changement de checkpoint, de quantification, de schéma de prompt, de backend ou de répartition du trafic.\n\nÉvaluez séparément les checkpoints quantifiés : la précision globale peut masquer des changements dans la calibration des probabilités ou dans le comportement par étiquette.",
+ "source_sha256": "4c585c3fc210b4d7fa8336c9a46b48dd151a8adf63ee02a526eec9bc58fb5bfd",
+ "summary": "T-Decision-1 publie cinq modèles de décision qui renvoient une clé d'option et des probabilités ; la version présente aussi une évaluation de la décision visuelle pour l'encodeur visuel Qwen conservé.",
+ "title": "Publication des modèles ouverts T-Decision-1",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}
