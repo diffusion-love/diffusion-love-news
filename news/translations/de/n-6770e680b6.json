@@ -1,0 +1,11 @@
+{
+ "id": "n-6770e680b6",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Laden Sie den vollständigen 14-Schichten-Safetensors-Checkpoint (mit Tokenizer und Preprocessor) von der Modellseite XPENG-AI/X-AuT herunter und führen Sie das eigenständige Inferenzskript infer_xaut.py aus dem GitHub-Repository aus, um lokale Audiodateien zu transkribieren.\n\nZur Anpassung des Modells verwenden Sie das minimale LoRA-Finetuning-Rezept und die Beispielmanifeste im Repository (Ordner xaut-ft-simple). Es handelt sich um ein Stage-2-artiges Rezept, nicht um die vollständige private Trainingspipeline.\n\nTesten Sie Kandidatenpaare von Schichten explizit mit Recovery-Läufen mit kleinem Budget auf einem festen Entwicklungs-Set. Die Wechselwirkungen zwischen Paaren waren nicht additiv. Daher sollten Rankings einzelner Schichten oder die Regel, dass benachbarte Schichten sicherer sind, nicht vorausgesetzt werden.\n\nBeschneiden Sie schrittweise (18 auf 16 auf 14), statt in einem Schritt. Bei demselben nominellen Recovery-Budget ergab dies eine Makro-Fehlerrate von 5,75 % gegenüber 6,73 % beim direkten Beschneiden.\n\nAchten Sie nach dem Entfernen von Schichten auf Löschfehler und vorzeitige End-of-Sequence-Vorhersagen. Das Entfernen verändert die Embeddings, die der Decoder verarbeitet, daher sollte das Recovery genau diese Schnittstelle adressieren.\n\nPrüfen Sie vor dem Einsatz die Lizenz: Das Hugging-Face-Modell ist mit cc-by-nc-4.0 gekennzeichnet, was eine nicht kommerzielle Nutzung bedeutet.",
+ "source_sha256": "0fe1bb3fcd39b8481f689f75c3c9c7bab2e83c6429981803bfee8b92a390dd81",
+ "summary": "XPeng entfernt bei X-AuT vier Encoder-Blöcke und stellt die Qualität wieder her, indem das Modell von Qwen3-ASR-1.7B destilliert wird. Die Parameter des Audio-Towers sinken um 20,70 %, und die Encoder-Latenz im Fahrzeug auf der PPU sinkt um 21,4 %, während die Makro-Fehlerrate von 5,61 % auf 5,75 % steigt. Der 14-Schichten-Checkpoint und ein LoRA-Beispiel sind öffentlich verfügbar.",
+ "title": "X-AuT verkleinert den Audio-Encoder von Qwen3-ASR-0.6B von 18 auf 14 Schichten",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

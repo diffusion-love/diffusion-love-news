@@ -1,0 +1,11 @@
+{
+ "id": "n-6770e680b6",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Téléchargez le checkpoint complet à 14 couches au format safetensors (avec le tokenizer et le préprocesseur) depuis la page du modèle XPENG-AI/X-AuT, puis lancez le script d'inférence autonome (infer_xaut.py, dans le dépôt GitHub) pour transcrire un audio local.\n\nPour adapter le modèle, utilisez la recette minimale de fine-tuning LoRA et les manifestes d'exemple du dépôt (dossier xaut-ft-simple). Il s'agit d'une recette de type Stage-2, et non du pipeline d'entraînement privé complet.\n\nTestez explicitement les paires de couches candidates avec des runs de récupération à budget court sur un jeu de développement fixe. Les interactions entre paires n'étant pas additives, il ne faut pas supposer que le classement couche par couche, ni la règle selon laquelle les couches adjacentes seraient plus sûres, soient valides.\n\nÉlaguez progressivement (18 → 16 → 14) plutôt qu'en une seule étape. Avec le même budget nominal de récupération, cette méthode a donné une erreur macro de 5,75 %, contre 6,73 % pour l'élagage direct.\n\nSurveillez les erreurs de suppression et les prédictions prématurées de fin de séquence après la suppression de couches. La suppression modifie les embeddings consommés par le décodeur ; la récupération doit donc cibler cette interface.\n\nVérifiez la licence avant tout déploiement : le modèle sur Hugging Face est étiqueté cc-by-nc-4.0, licence non commerciale.",
+ "source_sha256": "0fe1bb3fcd39b8481f689f75c3c9c7bab2e83c6429981803bfee8b92a390dd81",
+ "summary": "X-AuT de XPeng supprime quatre blocs de l'encodeur et récupère la qualité par distillation depuis Qwen3-ASR-1.7B. Les paramètres de la tour audio diminuent de 20,70 % et la latence de l'encodeur PPU embarqué dans le véhicule baisse de 21,4 %, tandis que l'erreur macro passe de 5,61 % à 5,75 %. Le checkpoint à 14 couches et un exemple LoRA sont publics.",
+ "title": "X-AuT compresse l'encodeur audio de Qwen3-ASR-0.6B, de 18 à 14 couches",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

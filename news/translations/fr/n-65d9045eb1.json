@@ -1,0 +1,11 @@
+{
+ "id": "n-65d9045eb1",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Installez l'implémentation officielle et ses dépendances listées dans un environnement Python 3.10.\n\nTéléchargez le modèle de base Wan2.1-T2V-1.3B et les checkpoints de Mask Forcing dans les chemins de modèles documentés du dépôt.\n\nLancez le point d'entrée d'inférence par blocs fourni ; considérez l'intégration à l'entraînement comme indisponible tant que le code d'entraînement promis n'a pas été publié.\n\nPour un pipeline d'entraînement DMD existant, appliquez le masquage à double bruit uniquement dans l'auto-déploiement (self-rollout) et conservez la procédure de débruitage planifiée à l'inférence.\n\nÉvaluez la qualité visuelle et le mouvement ensemble lorsque vous ajustez le masque : le paramètre par défaut indiqué utilise un ratio de masque de 0,2 et une fenêtre de pas de temps de 250, tandis que d'autres réglages arbitrent entre la dynamique du mouvement et les scores de qualité visuelle.\n\nUtilisez des masques spatiaux et temporels échantillonnés indépendamment plutôt qu'un masque unique pour l'ensemble du déploiement lorsque vous suivez la configuration par défaut indiquée.\n\nNe considérez pas toute hausse d'une métrique de mouvement comme une amélioration de la qualité : les auteurs signalent que le score de degré dynamique de LongLive a diminué dans un résultat par blocs, malgré des gains sur leurs autres métriques rapportées.",
+ "source_sha256": "9b74ab3fbb5c30448864060e91ecf84b8eb8444b2f893b56d873dbd66b08c754",
+ "summary": "Mask Forcing ajoute un masquage à double bruit au self-rollout de DMD pour les générateurs vidéo autorégressifs causaux, sans modifier l'architecture ni la procédure d'inférence.",
+ "title": "Mask Forcing pour la distillation autorégressive de vidéos",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

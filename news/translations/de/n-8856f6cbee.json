@@ -1,0 +1,11 @@
+{
+ "id": "n-8856f6cbee",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Lade das Modell mit transformers: AutoModel.from_pretrained(\"Ease3/Xiaomi-CocktailASR-1\", trust_remote_code=True, torch_dtype=\"bfloat16\").cuda().eval(). Übergib anschließend einen Referenzclip des Zielsprechers zusammen mit dem gemischten Audio, um nur das Transkript dieses Sprechers zu erhalten.\n\nUm es ohne Installation auszuprobieren, nutze die Hugging-Face-Space-Demo für Zielsprecher-Erkennung.\n\nVerwende einen Referenzclip desselben Sprechers, dessen Sprache transkribiert werden soll. Ein Referenzclip von einem unbeteiligten Sprecher führt dazu, dass das Modell eine leere Ausgabe liefert (Ablehnungsraten von etwa 69–80 % in den Tests der README). Ein kleiner Anteil korrekter Referenzen kann ebenfalls fälschlicherweise abgelehnt werden, daher sollten leere Ergebnisse explizit behandelt werden.\n\nAktiviere den Chain-of-Thought-Modus, wenn du eine nachvollziehbare Argumentationsspur benötigst. Die README zeigt dafür nur geringe WER-Verbesserungen.",
+ "source_sha256": "4368380661fa33f61fc422dc308e745e33a3d126bf876130f90215ab943cecc0",
+ "summary": "Xiaomi-CocktailASR-1 transkribiert aus einer Mischung nur den gewählten Sprecher, indem es einen Referenzclip dieses Sprechers verwendet, und erreicht bei Mehrsprecher-Benchmarks wie LibriMix, AMI und AliMeeting State-of-the-Art-Wortfehlerraten. Das Modell kann außerdem Audio ablehnen, das den Zielsprecher nicht enthält; Code, Gewichte und eine Demo sind öffentlich verfügbar.",
+ "title": "Xiaomi veröffentlicht CocktailASR-1: Zielsprecher-Spracherkennung für verrauschtes Mehrsprecher-Audio",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

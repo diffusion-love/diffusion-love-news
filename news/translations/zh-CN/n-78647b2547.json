@@ -1,0 +1,11 @@
+{
+ "id": "n-78647b2547",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "向视频生成请求端点提交生成任务，模型 ID 为 HiDream-O1-Video-1.0。提供一张参考图像，可以是可公开访问的 URL，也可以是 Base64 编码的数据，并附上文本提示词。\n\n从响应中读取 result.task_id，然后使用该 task_id 反复调用视频结果端点，直到 result.status 为 1。\n\n对于 HiDream-O1-Video-1.1，将 task_type 设置为 t2v、i2v、dual 或 ref 以选择生成模式。\n\n请遵循 HiDream-O1-Video-1.1 各模式的输入规则。t2v 只接受文本提示词。i2v 接受一张首帧图像加文本。dual 接受两张图像（首帧和尾帧）加文本。对于这三种模式，不要传入 videos 或 audios；对于 t2v，也不要传入 images。ref 最多接受 10 张图像和最多 1 个视频，且至少需要其中一种，另可选择音频和文本。\n\n仅对 HiDream-O1-Video-1.1 中的 t2v 和 ref 任务传入 wh_ratio。对于 i2v 或 dual，请勿发送该参数。\n\n由于 API 是异步的，应使用轮询循环，而不是等待单次响应。",
+ "source_sha256": "4a5144470998857f4411bb401c775b82c1f527dd7921f034064ac3c0c94f1630",
+ "summary": "HiDream 发布了 HiDream-O1-Video-1.0（HD-V1）视频模型，可生成具有电影感的 1080p 视频片段，并支持原生音视频同步。该公司称其为首个原生全模态视频模型，在 Artificial Analysis 图像转视频排行榜上排名第 4，在 Arena.ai 图像转视频排行榜上排名第 8。该模型仅通过 API 提供。",
+ "title": "HiDream 通过 API 发布 HiDream-O1-Video-1.0 视频模型",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

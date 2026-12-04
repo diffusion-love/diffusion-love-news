@@ -1,0 +1,11 @@
+{
+ "id": "n-78647b2547",
+ "lang": "ko",
+ "model": "claude-haiku-5-5",
+ "research_notes": "비디오 생성 요청 엔드포인트에 모델 ID HiDream-O1-Video-1.0을 사용해 생성 작업을 제출합니다. 공개적으로 접근 가능한 URL 또는 Base64 인코딩 데이터 형태로 참조 이미지 한 장과 텍스트 프롬프트를 함께 전달합니다.\n\n응답에서 result.task_id를 읽은 다음, result.status가 1이 될 때까지 해당 task_id로 비디오 결과 엔드포인트를 반복 호출합니다.\n\nHiDream-O1-Video-1.1의 경우 task_type을 t2v, i2v, dual 또는 ref로 설정하여 생성 모드를 선택합니다.\n\nHiDream-O1-Video-1.1의 모드별 입력 규칙을 따릅니다. t2v는 텍스트 프롬프트만 받습니다. i2v는 첫 프레임 이미지 한 장과 텍스트를 받습니다. dual은 이미지 두 장(첫 프레임과 마지막 프레임)과 텍스트를 받습니다. 이 세 모드에서는 videos나 audios를 전달하지 않으며, t2v의 경우 images도 전달하지 않습니다. ref는 이미지 최대 10장과 비디오 최대 1개를 받되, 그중 최소 한 개는 포함해야 합니다. 선택적으로 오디오와 텍스트를 함께 전달할 수 있습니다.\n\nHiDream-O1-Video-1.1에서는 wh_ratio를 t2v 및 ref 작업에만 전달합니다. i2v나 dual에는 보내지 마십시오.\n\nAPI가 비동기 방식이므로 단일 응답을 기다리기보다 폴링 루프를 사용하십시오.",
+ "source_sha256": "4a5144470998857f4411bb401c775b82c1f527dd7921f034064ac3c0c94f1630",
+ "summary": "HiDream이 HiDream-O1-Video-1.0(HD-V1) 비디오 모델을 발표했습니다. 이 모델은 네이티브 오디오-비디오 동기화를 갖춘 영화 같은 1080p 클립을 생성합니다. 회사의 첫 네이티브 옴니모달 비디오 모델로 소개되고 있으며, Artificial Analysis 리더보드에서 4위, Arena.ai 이미지-투-비디오 리더보드에서 8위에 올랐습니다. API를 통해서만 이용할 수 있습니다.",
+ "title": "HiDream, API로 HiDream-O1-Video-1.0 비디오 모델 공개",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

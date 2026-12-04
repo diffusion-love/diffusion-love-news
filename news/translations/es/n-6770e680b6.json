@@ -1,0 +1,11 @@
+{
+ "id": "n-6770e680b6",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Descarga el checkpoint completo de 14 capas en formato safetensors (con tokenizer y preprocessor) desde la página del modelo XPENG-AI/X-AuT y ejecuta el script de inferencia independiente (infer_xaut.py en el repositorio de GitHub) para transcribir audio local.\n\nPara adaptar el modelo, usa la receta mínima de LoRA finetuning y los manifiestos de ejemplo del repositorio (carpeta xaut-ft-simple). Es una receta de estilo Stage-2, no el pipeline de entrenamiento privado completo.\n\nExplora de forma explícita los pares de capas candidatos con ejecuciones cortas de recuperación sobre un conjunto de desarrollo fijo. Las interacciones entre pares no fueron aditivas, por lo que no se deben asumir ni los rankings de capas individuales ni una regla según la cual las capas adyacentes son más seguras.\n\nPoda de forma progresiva (de 18 a 16 y a 14) en lugar de hacerlo en un solo paso. Con el mismo presupuesto nominal de recuperación, esto dio un error macro de 5.75% frente a 6.73% con poda directa.\n\nVigila los errores de borrado y las predicciones prematuras de fin de secuencia tras eliminar capas. La eliminación cambia los embeddings que consume el decoder, así que la recuperación debería apuntar a esa interfaz.\n\nRevisa la licencia antes del despliegue: el modelo de Hugging Face está etiquetado como cc-by-nc-4.0, que es de uso no comercial.",
+ "source_sha256": "0fe1bb3fcd39b8481f689f75c3c9c7bab2e83c6429981803bfee8b92a390dd81",
+ "summary": "X-AuT, de XPeng, elimina cuatro bloques del encoder y recupera calidad mediante destilación a partir de Qwen3-ASR-1.7B. Los parámetros de la torre de audio se reducen un 20.70% y la latencia del encoder PPU en vehículo baja un 21.4%, mientras que el error macro sube de 5.61% a 5.75%. El checkpoint de 14 capas y un ejemplo de LoRA son públicos.",
+ "title": "X-AuT comprime el encoder de audio de Qwen3-ASR-0.6B de 18 a 14 capas",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

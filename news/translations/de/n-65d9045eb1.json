@@ -1,0 +1,11 @@
+{
+ "id": "n-65d9045eb1",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Installieren Sie die offizielle Implementierung und die darin aufgeführten Abhängigkeiten in einer Python-3.10-Umgebung.\n\nLaden Sie das Basismodell Wan2.1-T2V-1.3B sowie die Mask-Forcing-Checkpoints in die dokumentierten Modellpfade des Repositorys herunter.\n\nFühren Sie den mitgelieferten chunk-weisen Inferenz-Einstiegspunkt aus; betrachten Sie die Integration in das Training als nicht verfügbar, bis der angekündigte Trainingscode veröffentlicht wurde.\n\nWenn Sie eine bestehende DMD-Trainingspipeline verwenden, wenden Sie dual-noise Masking nur im Self-Rollout an und behalten Sie das geplante Denoising-Verfahren zur Inferenzzeit bei.\n\nBewerten Sie visuelle Qualität und Bewegung gemeinsam, wenn Sie die Maske abstimmen: Der berichtete Standard verwendet ein Mask-Verhältnis von 0.2 und ein Zeitschritt-Fenster von 250, während andere Einstellungen Bewegungsdynamik gegen Scores zur visuellen Qualität abwägen.\n\nVerwenden Sie unabhängig voneinander gesampelte räumliche und zeitliche Masken statt einer einzigen Maske über den gesamten Rollout, wenn Sie der berichteten Standardkonfiguration folgen.\n\nInterpretieren Sie nicht jeden Anstieg einer Bewegungsmetrik als Qualitätsverbesserung: Die Autoren berichten, dass der Dynamic-Degree-Score von LongLive in einem chunk-weisen Ergebnis gesunken ist, obwohl sich die anderen berichteten Metriken verbessert haben.",
+ "source_sha256": "9b74ab3fbb5c30448864060e91ecf84b8eb8444b2f893b56d873dbd66b08c754",
+ "summary": "Mask Forcing ergänzt das DMD-Self-Rollout für kausale autoregressive Videogeneratoren um dual-noise Masking, ohne Architektur oder Inferenzverfahren zu verändern.",
+ "title": "Mask Forcing für die autoregressive Video-Destillation",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

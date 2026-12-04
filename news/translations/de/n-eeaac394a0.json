@@ -1,0 +1,11 @@
+{
+ "id": "n-eeaac394a0",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Lade das Yue2-3B-GGUF-Repository von Hugging Face herunter und baue audio.cpp. Starte audiocpp_cli mit --task gen --family yue2 --model <YUE2_GGUF> --backend cuda und übergib Stil und Liedtext über --request-option bzw. --text.\n\nUm die VRAM-sparsameren Q4_0-Gewichte zu verwenden, füge --session-option yue2.model_gguf=yue2-3b-q4_0.gguf und --session-option yue2.vae_gguf=yue2-vae-f16.gguf hinzu. Für Q8_0 verwende yue2-3b-q8_0.gguf mit demselben F16-VAE.\n\nKombiniere das quantisierte Hauptmodell (Q8_0 oder Q4_0) mit dem F16-VAE, um die gemessenen VRAM-Einsparungen zu erzielen. Die Model Card vergleicht quantisierte Ausgaben mit BF16 unter denselben Prompts und Seeds. Höre dir diese Vergleichsdateien daher an, bevor du dich für eine Quantisierung entscheidest.\n\nPrüfe die Lizenz vor einer kommerziellen Nutzung. Die Model Card führt das GGUF-Repository als cc-by-nc-4.0 auf und verweist auf die Upstream-Lizenz.",
+ "source_sha256": "4c4620daeedba1857e0f8942475f1b2c454f5fffd17276794d740c9e90984fa4",
+ "summary": "audio.cpp unterstützt jetzt YuE2-3B mit Q8_0- und Q4_0-GGUF-Gewichten. Im Test des Projekts auf einer RTX 5090 sank die Spitzen-VRAM-Belegung von etwa 12,5 GB (BF16) auf etwa 8,9 GB (Q8_0) und 7,8 GB (Q4_0).",
+ "title": "YuE2-Musikmodell läuft dank GGUF in audio.cpp mit geringerem VRAM-Bedarf",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

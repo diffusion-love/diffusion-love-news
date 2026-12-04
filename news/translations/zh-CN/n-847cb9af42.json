@@ -1,0 +1,11 @@
+{
+ "id": "n-847cb9af42",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "在 Python 3.10 环境中安装官方实现及其列出的依赖项。\n\n将 Wan2.1-T2V-1.3B 基础模型和 Mask Forcing 检查点下载到代码仓库中记录的模型路径下。\n\n运行所提供的分块（chunk-wise）推理入口；在承诺的训练代码发布之前，请将训练集成视为不可用。\n\n对于现有的 DMD 训练流程，仅在自回放（self-rollout）中应用双噪声掩码，并保留既定的推理时去噪调度流程。\n\n调节掩码时应同时评估视觉质量和运动表现：报告的默认设置使用掩码比例 0.2 和时间步窗口 250，而其他设置会在运动动态与视觉质量分数之间进行权衡。\n\n遵循报告的默认配置时，应使用独立采样的空间掩码和时间掩码，而不是单一的整段回放（rollout-wide）掩码。\n\n不要将所有运动指标的提升都视为质量改进：作者报告称，在一项分块结果中，LongLive 的动态程度（dynamic-degree）分数有所下降，尽管其其他报告指标有所提升。",
+ "source_sha256": "bdbcaccb279888e8ea5b93347abdb4583c07d1fae05524dbc1d36001401cf9d8",
+ "summary": "官方 Mask Forcing 代码仓库提供了 Wan2.1-T2V-1.3B 检查点和分块推理说明；训练代码仍待发布。",
+ "title": "面向 Wan2.1 视频蒸馏的 Mask Forcing 实现",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}
