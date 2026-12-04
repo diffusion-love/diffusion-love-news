@@ -1,0 +1,11 @@
+{
+ "id": "n-6ca028f627",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "在长时间运行的智能体开发、复杂分析或多步骤工具任务中选择 Opus 5.5；对于廉价的批量流量，可比较 Sonnet 和 Haiku。\n\n在 Claude API 中，指定固定的模型标识符 claude-opus-5-5，不要加日期后缀；对于 Bedrock、Google Cloud 和 Microsoft Foundry，请使用相应平台的标识符。\n\n不要传入手动的思考预算，也不要禁用思考：将 thinking 字段留空或设为 adaptive，并通过 effort 从 low 到 max 调整思考深度。\n\n使用 tool_choice auto 或 none；该模型会拒绝强制的 any 和 tool。若需要保证工具模式，请使用 strict tool use。\n\n在 Claude API 和 Google Cloud 中使用计算机操作时，请切换到 computer_toolset_20260801；旧的 computer_20251124 在这些平台上会返回错误 400，但在 Bedrock 中仍可使用。\n\n对于重复的长上下文，请启用提示缓存；提示中可缓存的最小部分为 512 个 token，读取缓存的费用为每百万 token 0.20 美元。\n\n迁移之后，请在各个 effort 级别上重新运行您自己的评估：计算分配的分布已经改变，而 Opus 5.5 的默认 effort 为 medium。\n\n在继续对话时，请将思考块与回复保持在一起：模型的推理与对话历史相关联，必须在各轮之间正确传递。\n\n对于廉价的异步处理，请使用 Message Batches；只有在延迟降低足以抵消 token 价格翻倍的情况下，才启用快速模式。\n\n请将 Claude Code 至少更新到模型服务器所要求的版本；使用旧稳定版本的用户会遇到 claude_code_version_too_old 和错误 400。\n\n对于安全相关任务，请为拒绝处理和备用人工审核做好规划：有用户报告称，模型发现了一个可能的漏洞，但后续调查被网络安全防护措施中止。",
+ "source_sha256": "76e11e08fcd96943367dce5f33be505a31ea24afb53d7aca4be98ad0786cb805",
+ "summary": "该系列中的第一个模型基础费率降低了 20%；40% 的节省估计适用于使用默认设置的典型任务。",
+ "title": "Claude Opus 5.5 开启 5.5 系列",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

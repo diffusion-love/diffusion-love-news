@@ -1,0 +1,11 @@
+{
+ "id": "n-9d3043695e",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Choisissez un checkpoint adapté à la charge de travail : la version présente les modèles 0.8B et 2B pour les volumes élevés, 4B et 9B comme points de départ généralistes, et 27B lorsqu'une mauvaise décision coûte plus cher.\n\nServez les poids BF16 avec la configuration SGLang documentée, ou utilisez un backend vLLM ou llama.cpp pris en charge via l'adaptateur.\n\nEnvoyez le contexte dans state ainsi qu'une ou plusieurs questions Choice, Noul ou Score assorties de critères propres à l'application ; lisez la clé sélectionnée et la distribution de probabilités complète dans la réponse.\n\nPour un déploiement local quantifié, utilisez les poids GGUF, le projecteur et le tokenizer correspondants ; ne faites tourner qu'un serveur à la fois, car les exemples SGLang et llama.cpp documentés utilisent le même port.\n\nTraitez les labels, les critères et les schémas de prompts comme de la logique applicative versionnée ; des critères ambigus et un contexte manquant peuvent néanmoins produire des erreurs avec une confiance élevée.\n\nDéfinissez les seuils de routage automatique à partir de données de service étiquetées et représentatives, mesurez la couverture automatisée et le taux d'erreur à chaque seuil, puis validez le seuil retenu sur de nouveaux cas.\n\nAcheminez les cas à faible confiance vers une revue humaine et revalidez les seuils après tout changement de checkpoint, de quantification, de schéma de prompt, de backend ou de mix de trafic.\n\nÉvaluez séparément les checkpoints quantifiés : la précision globale peut masquer des changements dans la calibration des probabilités ou dans le comportement par label.",
+ "source_sha256": "301bf955987382480077d103f1b0963fb3b938da6639c0c998c4389f2b22418b",
+ "summary": "T-Decision-1 est une famille de modèles de décision sous licence Apache-2.0, destinée au routage, à la vérification et à la notation de réponses fournies en russe et en anglais ; son benchmark publié couvre 52 jeux de données russes et 54 jeux de données anglais.",
+ "title": "T-Bank publie T-Decision-1, une famille de modèles de décision ouverts",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}
