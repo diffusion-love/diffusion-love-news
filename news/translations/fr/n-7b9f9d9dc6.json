@@ -1,0 +1,11 @@
+{
+ "id": "n-7b9f9d9dc6",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Préparez un dossier de données tokenisées contenant train.bin, val.bin et byte_lengths.npy, dans les formats documentés.\n\nInstallez les dépendances JAX/CUDA pour Python 3.11 documentées, puis choisissez une configuration standard ou en boucle fournie.\n\nExécutez la configuration choisie comme baseline à pleine profondeur, puis relancez-la avec --carving pour entraîner avec apprentissage de la topologie.\n\nInspectez metrics.jsonl et carved.json ; utilisez les checkpoints et --resume pour reprendre une exécution interrompue.\n\nComparez les exécutions carved et baseline à même budget total d'entraînement en FLOP, car l'avantage revendiqué en perte est défini selon cette comptabilité.\n\nTraitez le graphe final carved comme un modèle statique et mesurez son réglage d'inférence cible ; l'article recompile après des portes mises à zéro plutôt que de s'appuyer sur une exécution parcimonieuse à l'inférence.\n\nGardez la baseline et l'exécution carved sous la même configuration fournie, puis conservez carved.json avec le résultat afin que les sous-couches retenues soient auditables.",
+ "source_sha256": "98b8f480f401d53bfc55db3f0b751f0b0a9f6f135cf74a6cd4c032ff156f90c2",
+ "summary": "Model Carving est un code de recherche public permettant d'entraîner conjointement les poids d'un Transformer et les portes de ses sous-couches, puis de supprimer les sous-couches annulées pendant le préentraînement. Son article rapporte des résultats sur des modèles standard allant jusqu'à 2.7B de paramètres et sur des modèles en boucle allant jusqu'à 1.3B de paramètres ; les résultats d'efficacité et de qualité restent des évaluations de recherche.",
+ "title": "Model Carving publie un apprentissage de la topologie des Transformers pendant l'entraînement",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}
