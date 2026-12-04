@@ -1,0 +1,11 @@
+{
+ "id": "n-90cc1d82af",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Prepare un entorno de Python 3.9+ con PaddleOCR 3.8 y PaddleX 3.8.x.\n\nAnalice una imagen o un PDF con la CLI document-parser y seleccione explícitamente la versión de pipeline v1.8; guarde el directorio de salida generado.\n\nPara la integración en aplicaciones, cree un PaddleOCRVL con pipeline_version definido como v1.8, llame a predict y luego guarde los resultados en JSON o Markdown.\n\nPara documentos de varias páginas, ejecute restructure_pages sobre los resultados por página para unir tablas que continúan, reconectar párrafos y reajustar los niveles de los encabezados.\n\nPara el rendimiento en producción, conecte el pipeline a un servicio de inferencia VLM dedicado y compatible, en lugar de tratar la ruta de inicio rápido como un despliegue de producción.\n\nActive use_layout_deform solo para páginas fotografiadas o con distorsión geométrica, y únicamente después de validar su efecto con datos representativos; viene desactivado por defecto.\n\nMantenga los gráficos y los sellos como imágenes, salvo que la aplicación requiera su reconocimiento; en ese caso, active explícitamente las opciones de reconocimiento correspondientes.\n\nUse restructure_pages para documentos de dos o más páginas cuando importen las tablas entre páginas y la jerarquía de encabezados.\n\nAjuste la versión del pipeline del cliente a la versión del modelo del servicio VLM cuando utilice un backend de inferencia remoto.",
+ "source_sha256": "2f180188d7f9ceefa69dfd4faaf889ec5d83ad7e68ac16a178d16c85edbb6f3c",
+ "summary": "PaddleOCR-VL-1.8 pasa a ser el pipeline de análisis de documentos por defecto en PaddleOCR 3.8, e incorpora detección de maquetación mediante cuadriláteros, predicción del orden de lectura y corrección opcional de la geometría de la página antes del reconocimiento de regiones con 0.9B.",
+ "title": "PaddleOCR-VL-1.8 incorpora el análisis de documentos PP-DocLayoutV4",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

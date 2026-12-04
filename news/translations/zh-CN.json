@@ -4120,6 +4120,11 @@
   "summary": "公司领导层确认Jensen Huang重新出任首席执行官，此前由临时管理层主持工作十一天。",
   "title": "Nvidia确认Jensen Huang重回首席执行官一职"
  },
+ "n-90cc1d82af": {
+  "research_notes": "准备一个 Python 3.9+ 环境，并安装 PaddleOCR 3.8 和 PaddleX 3.8.x。\n\n使用文档解析 CLI 解析图像或 PDF，并显式选择流水线版本 v1.8；保存生成的输出目录。\n\n对于应用集成，创建 PaddleOCRVL 并将 pipeline_version 设为 v1.8，调用 predict，然后保存 JSON 或 Markdown 结果。\n\n对于多页文档，对页面结果运行 restructure_pages，以合并跨页表格、重新连接段落并重新调整标题层级。\n\n若需要生产级吞吐量，请将流水线连接到专用的兼容 VLM 推理服务，而不是把快速入门路径当作生产部署。\n\n仅在针对拍摄或存在几何畸变的页面，并且已在代表性数据上验证其效果之后，才启用 use_layout_deform；该选项默认禁用。\n\n除非应用需要识别图表和印章，否则将其保留为图像；如需识别，请显式启用相应的识别选项。\n\n当跨页表格和标题层级很重要时，对两页或更多页的文档使用 restructure_pages。\n\n使用远程推理后端时，请使客户端流水线版本与 VLM 服务模型版本保持一致。",
+  "summary": "PaddleOCR-VL-1.8 成为 PaddleOCR 3.8 中的默认文档解析流水线，在 0.9B 区域识别之前，新增四边形版面检测、阅读顺序预测以及可选的页面几何校正。",
+  "title": "PaddleOCR-VL-1.8 引入 PP-DocLayoutV4 文档解析"
+ },
  "n-90e6085d9b": {
   "research_notes": "从 GitHub 克隆仓库，并安装系统依赖，包括 Rust、Node.js 以及各平台的音频构建库。\n\n构建并运行 Tauri 桌面应用，以初始化 React 用户界面和原生音频播放引擎。\n\n在应用偏好设置中提供 OpenRouter API 密钥，以激活 AI 助手，用于音轨创建、剪辑编辑和和弦生成。\n\n扫描本地 VST2、VST3 和 AU 插件文件夹，或将现有的 Ableton Live 项目文件导入时间线。\n\n将复杂或不稳定的第三方 VST 和 AU 插件托管在独立进程中，以防止外部插件错误导致主音频引擎崩溃。\n\n在音源分离过程中保持音频指纹缓存处于启用状态，以消除对重复音频片段的冗余计算开销。\n\n在执行破坏性的时间线提交之前，审查助手生成的 MIDI 音符和音轨结构，以确保音乐的连贯性。",
   "summary": "Dream-DAW 新增了由 OpenRouter 驱动的 AI 助手，能够以编程方式操控项目和剪辑，并配备算法化的和弦与琶音生成器、节拍模式合成、语音输入以及 Ableton Live 项目导入功能。",
@@ -4815,6 +4820,11 @@
  "n-a78c964be6": {
   "summary": "2026 年 3 月 15 日，Exiv 与一个公开的 GitHub 源代码仓库以及一份入门文档页面建立了关联。这是该项目开发历程中一个重要的可获取性里程碑，因为它为潜在用户提供了源代码和上手路径。",
   "title": "Exiv 的源代码仓库与入门文档已完成关联"
+ },
+ "n-a79c354294": {
+  "research_notes": "创建 Python 3.11 环境，安装 PyTorch、torchvision、Transformers 5.2 或更高版本、NumPy 和 Pillow；处理视频时添加 torchcodec 或 PyAV。\n\n启用 trust_remote_code 加载模型和处理器，然后提供图像、视频或多图像消息以及自然语言请求。\n\n对于点、掩码、深度、法线或 3D 框等内容，应从处理器解码的多模态输出中读取结构化的定位结果，而不是从自由格式文本中提取坐标。\n\n对于定位输入和输出，请使用官方文档中的处理器编码和解码流程；该流程能够保留点、掩码和几何表示。\n\n当将定位响应延续到多轮对话中时，各轮应保持相同的图像、相同的顺序以及相同的 max_crops 设置。\n\n请使用受支持的 SDPA、FlexAttention 或 eager 注意力模式，不要使用 Flash Attention，模型卡片称其不受支持。",
+  "summary": "Molmo 3 是一个开源的视觉-语言模型系列，包含 4B 和 8B 两种规模，专用于视觉定位、空间推理和 3D 场景理解。",
+  "title": "Molmo 3 开源视觉-语言模型正式发布"
  },
  "n-a7d1f83b13": {
   "evolution_summary": "自 2026 年初发布以来，该项目已扩展支持 20B 参数模型，并针对消费级 GPU（24GB 显存）进行了优化。目前已集成到多个开源 UI 封装中，用于快速扩散推理。",
