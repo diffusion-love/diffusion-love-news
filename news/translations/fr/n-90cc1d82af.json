@@ -1,0 +1,11 @@
+{
+ "id": "n-90cc1d82af",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Préparer un environnement Python 3.9+ avec PaddleOCR 3.8 et PaddleX 3.8.x.\n\nAnalyser une image ou un PDF avec la CLI document-parser, sélectionner explicitement la version de pipeline v1.8, puis sauvegarder le répertoire de sortie généré.\n\nPour l'intégration applicative, créer un PaddleOCRVL avec pipeline_version défini sur v1.8, appeler predict, puis sauvegarder les résultats au format JSON ou Markdown.\n\nPour les documents multipages, exécuter restructure_pages sur les résultats par page afin de fusionner les tableaux qui se poursuivent, de reconnecter les paragraphes et de rehiérarchiser les titres.\n\nPour le débit en production, connecter le pipeline à un service d'inférence VLM dédié et compatible, plutôt que de considérer le chemin de démarrage rapide comme un déploiement en production.\n\nActiver use_layout_deform pour les pages photographiées ou géométriquement déformées uniquement après avoir validé son effet sur des données représentatives ; il est désactivé par défaut.\n\nConserver les graphiques et les sceaux sous forme d'images, sauf si l'application exige leur reconnaissance, auquel cas activer explicitement les options de reconnaissance correspondantes.\n\nUtiliser restructure_pages pour les documents de deux pages ou plus lorsque les tableaux inter-pages et la hiérarchie des titres comptent.\n\nFaire correspondre la version de pipeline côté client à la version du modèle du service VLM lors de l'utilisation d'un backend d'inférence distant.",
+ "source_sha256": "2f180188d7f9ceefa69dfd4faaf889ec5d83ad7e68ac16a178d16c85edbb6f3c",
+ "summary": "PaddleOCR-VL-1.8 devient le pipeline d'analyse de documents par défaut de PaddleOCR 3.8, ajoutant la détection de mise en page par quadrilatères, la prédiction de l'ordre de lecture et une correction géométrique optionnelle de la page avant la reconnaissance des régions par le modèle 0.9B.",
+ "title": "PaddleOCR-VL-1.8 ajoute l'analyse de documents PP-DocLayoutV4",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

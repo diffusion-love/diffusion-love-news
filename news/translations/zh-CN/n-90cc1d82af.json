@@ -1,0 +1,11 @@
+{
+ "id": "n-90cc1d82af",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "准备一个 Python 3.9+ 环境，并安装 PaddleOCR 3.8 和 PaddleX 3.8.x。\n\n使用文档解析 CLI 解析图像或 PDF，并显式选择流水线版本 v1.8；保存生成的输出目录。\n\n对于应用集成，创建 PaddleOCRVL 并将 pipeline_version 设为 v1.8，调用 predict，然后保存 JSON 或 Markdown 结果。\n\n对于多页文档，对页面结果运行 restructure_pages，以合并跨页表格、重新连接段落并重新调整标题层级。\n\n若需要生产级吞吐量，请将流水线连接到专用的兼容 VLM 推理服务，而不是把快速入门路径当作生产部署。\n\n仅在针对拍摄或存在几何畸变的页面，并且已在代表性数据上验证其效果之后，才启用 use_layout_deform；该选项默认禁用。\n\n除非应用需要识别图表和印章，否则将其保留为图像；如需识别，请显式启用相应的识别选项。\n\n当跨页表格和标题层级很重要时，对两页或更多页的文档使用 restructure_pages。\n\n使用远程推理后端时，请使客户端流水线版本与 VLM 服务模型版本保持一致。",
+ "source_sha256": "2f180188d7f9ceefa69dfd4faaf889ec5d83ad7e68ac16a178d16c85edbb6f3c",
+ "summary": "PaddleOCR-VL-1.8 成为 PaddleOCR 3.8 中的默认文档解析流水线，在 0.9B 区域识别之前，新增四边形版面检测、阅读顺序预测以及可选的页面几何校正。",
+ "title": "PaddleOCR-VL-1.8 引入 PP-DocLayoutV4 文档解析",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

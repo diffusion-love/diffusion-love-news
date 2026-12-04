@@ -1,0 +1,11 @@
+{
+ "id": "n-90cc1d82af",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Bereite eine Python-3.9+-Umgebung mit PaddleOCR 3.8 und PaddleX 3.8.x vor.\n\nParse ein Bild oder PDF mit dem document-parser-CLI und wähle explizit die Pipeline-Version v1.8 aus; speichere das erzeugte Ausgabeverzeichnis.\n\nFür die Anwendungsintegration erstelle PaddleOCRVL mit pipeline_version auf v1.8 gesetzt, rufe predict auf und speichere anschließend die Ergebnisse als JSON oder Markdown.\n\nBei mehrseitigen Dokumenten führe restructure_pages auf die Seitenergebnisse aus, um fortgesetzte Tabellen zusammenzuführen, Absätze wieder zu verbinden und Überschriften neu zu staffeln.\n\nFür den Produktionsdurchsatz verbinde die Pipeline mit einem dedizierten, kompatiblen VLM-Inferenzdienst, anstatt den Quick-Start-Pfad als Produktionsbereitstellung zu behandeln.\n\nAktiviere use_layout_deform für fotografierte oder geometrisch verzerrte Seiten erst, nachdem seine Wirkung auf repräsentativen Daten validiert wurde; standardmäßig ist es deaktiviert.\n\nBelasse Diagramme und Siegel als Bilder, sofern die Anwendung deren Erkennung nicht benötigt; aktiviere dann die entsprechenden Erkennungsoptionen explizit.\n\nVerwende restructure_pages für Dokumente mit zwei oder mehr Seiten, wenn seitenübergreifende Tabellen und die Überschriftenhierarchie wichtig sind.\n\nPasse die Client-Pipeline-Version an die Modellversion des VLM-Dienstes an, wenn ein entfernter Inferenz-Backend verwendet wird.",
+ "source_sha256": "2f180188d7f9ceefa69dfd4faaf889ec5d83ad7e68ac16a178d16c85edbb6f3c",
+ "summary": "PaddleOCR-VL-1.8 wird in PaddleOCR 3.8 zur Standard-Pipeline für die Dokumentenanalyse. Sie ergänzt eine viereckige Layouterkennung, die Vorhersage der Lesereihenfolge und optional eine Korrektur der Seitengeometrie, bevor die Regionen mit dem 0.9B-Modell erkannt werden.",
+ "title": "PaddleOCR-VL-1.8 ergänzt die Dokumentenanalyse um PP-DocLayoutV4",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}
