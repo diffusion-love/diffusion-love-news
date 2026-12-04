@@ -1,0 +1,11 @@
+{
+ "id": "n-94437fe7f2",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Vor dem Laden des Modells sollte ein aktueller Diffusers-Stack mit einer kompatiblen Transformers-Version installiert werden.\n\nDas Modell Qwen/Qwen-Image-Edit-2511 wird mit QwenImageEditPlusPipeline auf CUDA geladen. Anschließend werden die Liste der Eingabebilder und ein expliziter Bearbeitungsprompt übergeben.\n\nFür den geprüften Drittanbieter-Adapter werden die LoRA-Gewichte erst nach dem Laden des 2511-Basismodells geladen. Dabei gelten die separaten Zugangs- und Inhaltsbeschränkungen des Adapters.\n\nBei schwierigen Textkorrekturen sollte der Zielbereich markiert und eine Folge kleiner Korrekturen vorgenommen werden, statt zu erwarten, dass eine einzige Bearbeitung jedes Detail behebt.\n\nDas 2511-Modell eignet sich, wenn die Bearbeitung mehrere Quellbilder erfordert. Bildeingaben bleiben in einer Liste, auch bei einem Aufruf mit nur einem Bild in Implementierungen, die eine Listeneingabe verlangen.\n\nDie Erhaltungsbedingungen sollten explizit formuliert werden: Es sollte angegeben werden, was unverändert bleiben muss, etwa Identität, Pose, Beleuchtung, Typografie oder Hintergrund.\n\nKomplexe Transformationen sollten in zwei oder drei kleinere Bearbeitungen aufgeteilt werden, um ungewollte Abweichungen zu verringern.\n\nEs sollte nicht davon ausgegangen werden, dass ein stark quantisiertes 20B-Modell zusammen mit dem Textencoder auf 6 GB VRAM gut funktioniert. Praktiker empfehlen für anspruchsvolle Bearbeitungen eine weniger aggressive Präzisionswahl oder leistungsfähigere Hardware.",
+ "source_sha256": "ffd54c48bcba0e5ebe48959e44d98492272b796d611a22d25de61dd68f17c21b",
+ "summary": "Für Qwen-Image-Edit-2511 wurde ein LoRA-Adapter eines Drittanbieters mit der Kennzeichnung „Not-For-All-Audiences“ zusammen mit einer lokalen Ladeanleitung für Diffusers veröffentlicht. Laut der zugänglichen Modellkarte handelt es sich um ein dupliziertes Repository und nicht um eine offizielle Veröffentlichung von Qwen.",
+ "title": "LoRA-Adapter für Qwen-Image-Edit-2511 veröffentlicht",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

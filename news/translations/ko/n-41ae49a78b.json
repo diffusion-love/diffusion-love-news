@@ -1,0 +1,11 @@
+{
+ "id": "n-41ae49a78b",
+ "lang": "ko",
+ "model": "claude-haiku-5-5",
+ "research_notes": "원격 샌드박스 작업을 위해 Managed Agent 인터랙션을 생성하고, 초기 요청 이후에도 계속 실행되어야 하는 작업에는 background: true를 설정하며, 반환된 인터랙션 ID를 보관하여 폴링, 스트리밍 또는 재연결에 사용합니다.\n\n작업에 필요한 원격 MCP 서버와 내장 도구만 연결하고, 로컬 비즈니스 로직을 클라이언트에서 실행해야 할 때는 사용자 정의 함수를 사용합니다.\n\n재현성, 지연 시간 또는 비용이 중요한 경우 Managed Agent 모델을 명시적으로 선택하거나 고정합니다. 7월 기본값은 Gemini 3.6 Flash이며, Flash-Lite는 비용이 더 낮은 옵션입니다.\n\n로봇의 경우, 모터 제어를 수행하는 하위 수준 VLA를 Gemini Robotics ER 2와 결합하여 지시 이해, 작업 계획, 영상 기반 진행 상황 추적 및 도구 사용을 담당하게 합니다.\n\n연결을 HTTP로 계속 열어 두지 말고, 장시간 실행되는 인터랙션에는 백그라운드 실행을 사용합니다. 인터랙션 ID를 보관하고 종료 상태를 명시적으로 처리합니다.\n\n샌드박스에서 도구 호출 전후 제어(예: 동작 차단, 린팅, 감사)를 적용하려면 환경 훅을 사용합니다.\n\nFlash Cyber는 일반 제공되는 패치 엔드포인트가 아니라 CodeMender를 통한 제한된 보안 워크플로로 취급합니다. 초기 배포는 정부 및 신뢰할 수 있는 파트너로 제한됩니다.\n\n처리량이 중요한 작업에는 Flash-Lite를 사용하되, Lite라는 이름만으로 더 저렴한 운영 선택이라고 가정하지 말고 이전 Flash-Lite 버전과 비용을 비교하여 평가합니다.",
+ "source_sha256": "96f7271be69bfadc4b6f965dc9c92c59a717c3d5c79ba4674b0ff4b7d5e84895",
+ "summary": "Gemini는 범용 에이전트 작업, 고처리량 저지연 워크플로, CodeMender 보안 수정을 위한 별도의 Flash 계열 옵션을 소개합니다.",
+ "title": "Gemini, 3.6 Flash, 3.5 Flash-Lite, Flash Cyber 추가",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

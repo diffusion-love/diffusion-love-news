@@ -1,0 +1,11 @@
+{
+ "id": "n-98748fda4d",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "为远程沙箱工作创建 Managed Agent 交互时，对于需要在初始请求结束后继续运行的任务，请设置 `background: true`，并保存返回的交互 ID，以便轮询、流式传输或重新连接。\n\n仅挂载任务所需的远程 MCP 服务器和内置工具；当本地业务逻辑必须在客户端执行时，则使用自定义函数。\n\n当可复现性、延迟或成本至关重要时，应显式选择或固定 Managed Agent 模型。7 月的默认模型是 Gemini 3.6 Flash，Flash-Lite 则是成本更低的选项。\n\n对于机器人，可将负责电机控制的低层 VLA 与 Gemini Robotics ER 2 搭配使用，由后者负责指令理解、任务规划、基于视频的进度跟踪以及工具调用。\n\n对于长时间运行的交互，应使用后台执行，而不是保持 HTTP 连接开启；同时保存交互 ID，并明确处理各类终止状态。\n\n可使用环境钩子在沙箱中对工具调用前后进行控制，例如阻止、代码检查或审计操作。\n\n应将 Flash Cyber 视为通过 CodeMender 使用的受限安全工作流，而非通用的补丁修复端点；其首次部署仅限于政府机构和可信合作伙伴。\n\n对于对吞吐量敏感的任务，可使用 Flash-Lite；但应将其成本与此前的 Flash-Lite 版本进行对比评估，而不要仅凭 Lite 这一名称就认定它是更便宜的运营选择。",
+ "source_sha256": "bb6042890e81e05dacdd688f2377b2b7494ee8d766656a54eadbbe851d188b58",
+ "summary": "Gemini Robotics ER 2 可规划多步骤机器人任务，持续监控视频以跟踪进度并进行恢复，同时协调多个机器人。",
+ "title": "Gemini Robotics ER 2 新增基于视频的任务跟踪",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}
