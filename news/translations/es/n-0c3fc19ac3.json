@@ -1,0 +1,11 @@
+{
+ "id": "n-0c3fc19ac3",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Elija la vía de integración: use el parche de conexión fijado para llama.cpp, el instalador con anclas exactas para SGLang o el conector externo (out-of-tree) para el caché de prefijos de vLLM V1.\n\nPara llama.cpp, haga checkout del commit documentado, aplique el script de conexión suministrado, compile con CUDA e inicie el servidor con las opciones `--oasiskv` adecuadas para el modelo y el tamaño de contexto.\n\nPara vLLM V1, instale el paquete, configure `OasisKVConnector` mediante `--kv-transfer-config` y establezca presupuestos explícitos de caché en RAM y NVMe.\n\nFije la revisión documentada del motor y el parche de integración; las rutas de BasinKV para llama.cpp y SGLang dependen de anclas exactas del proyecto upstream.\n\nTrate el throughput publicado como benchmarks del proveedor específicos de cada carga de trabajo: reprodúzcalo con el modelo objetivo, la longitud de contexto, la GPU, la ruta PCIe y la configuración de memoria del host antes de dimensionar el hardware.\n\nDefina explícitamente la opción `pcie_quant` de vLLM, porque el valor por defecto documentado es `wht_int4`, y elija deliberadamente el modo de caché: RAM, NVMe o mixto.",
+ "source_sha256": "b056f598e8ffc97062951fc3b78442a8e42ceb3cf89bf3087e269762f801684a",
+ "summary": "BasinKV añade una jerarquía de almacenamiento para el caché KV específica de cada runtime en llama.cpp, SGLang y vLLM V1, manteniendo en GPU el conjunto de trabajo activo mientras guarda los datos de caché más antiguos en memoria del host o en NVMe.",
+ "title": "BasinKV publicado para el caché KV de contexto largo con niveles de almacenamiento",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

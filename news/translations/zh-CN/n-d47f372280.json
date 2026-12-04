@@ -1,0 +1,11 @@
+{
+ "id": "n-d47f372280",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "请选择引擎路径：使用固定版本的 llama.cpp 接线补丁、使用精确锚点的 SGLang 安装程序，或使用 vLLM V1 前缀缓存的树外连接器。\n\n对于 llama.cpp，检出文档中记录的提交，应用所提供的接线脚本，使用 CUDA 编译，并根据模型和上下文长度，使用合适的 `--oasiskv` 参数启动服务器。\n\n对于 vLLM V1，安装软件包，通过 `--kv-transfer-config` 配置 `OasisKVConnector`，并显式设置 RAM/NVMe 缓存预算。\n\n请固定文档中记录的引擎版本和集成补丁；BasinKV 的 llama.cpp 和 SGLang 路径依赖于精确的上游锚点。\n\n应将公布的吞吐量视为与工作负载相关的厂商基准：在确定硬件配置之前，请在目标模型、上下文长度、GPU、PCIe 路径和主机内存配置上进行复现。\n\n请显式设置 vLLM 的 `pcie_quant` 选项，因为文档中的默认值是 `wht_int4`；并审慎选择 RAM、NVMe 或混合缓存模式。",
+ "source_sha256": "b056f598e8ffc97062951fc3b78442a8e42ceb3cf89bf3087e269762f801684a",
+ "summary": "BasinKV 为 llama.cpp、SGLang 和 vLLM V1 添加了针对各运行时的 KV 缓存分层方案：在 GPU 中保留工作集，同时将较早的缓存数据存放在主机内存或 NVMe 中。",
+ "title": "BasinKV 发布，支持分层长上下文 KV 缓存",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

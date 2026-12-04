@@ -1,0 +1,11 @@
+{
+ "id": "n-d47f372280",
+ "lang": "ko",
+ "model": "claude-haiku-5-5",
+ "research_notes": "엔진 경로를 선택하십시오. llama.cpp에는 고정된 연결 패치를, SGLang에는 정확한 앵커 기반 설치 스크립트를, vLLM V1 prefix caching에는 out-of-tree 커넥터를 사용하면 됩니다.\n\nllama.cpp의 경우 문서에 명시된 커밋을 체크아웃하고, 제공된 연결 스크립트를 적용한 뒤 CUDA로 빌드하고, 모델과 컨텍스트 크기에 맞는 `--oasiskv` 플래그를 지정하여 서버를 시작하십시오.\n\nvLLM V1의 경우 패키지를 설치하고, `--kv-transfer-config`를 통해 `OasisKVConnector`를 구성한 다음, RAM/NVMe 캐시 용량을 명시적으로 설정하십시오.\n\n문서에 명시된 엔진 리비전과 통합 패치를 고정하십시오. BasinKV의 llama.cpp 및 SGLang 경로는 정확한 upstream 앵커에 의존합니다.\n\n공개된 처리량 수치는 워크로드에 특화된 벤더 벤치마크로 간주하십시오. 하드웨어 규모를 산정하기 전에 대상 모델, 컨텍스트 길이, GPU, PCIe 경로, 호스트 메모리 구성에서 직접 재현하십시오.\n\n문서상 기본값이 `wht_int4`이므로 vLLM `pcie_quant` 옵션을 명시적으로 설정하고, RAM, NVMe 또는 혼합 캐시 모드를 신중하게 선택하십시오.",
+ "source_sha256": "b056f598e8ffc97062951fc3b78442a8e42ceb3cf89bf3087e269762f801684a",
+ "summary": "BasinKV는 llama.cpp, SGLang, vLLM V1을 위한 런타임별 KV 캐시 계층화 기능을 추가하여, GPU 작업 세트는 유지하면서 오래된 캐시 데이터는 호스트 메모리 또는 NVMe에 저장합니다.",
+ "title": "BasinKV 공개, 계층형 장문맥 KV 캐싱 지원",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

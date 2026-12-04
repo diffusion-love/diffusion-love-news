@@ -1,0 +1,11 @@
+{
+ "id": "n-d47f372280",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Choisissez la voie d'intégration : utilisez le patch de câblage épinglé pour llama.cpp, l'installeur à ancres exactes pour SGLang, ou le connecteur hors arbre pour le préfixe-caching de vLLM V1.\n\nPour llama.cpp, récupérez le commit documenté, appliquez le script de câblage fourni, compilez avec CUDA, puis démarrez le serveur avec les options `--oasiskv` adaptées au modèle et à la taille du contexte.\n\nPour vLLM V1, installez le paquet, configurez `OasisKVConnector` via `--kv-transfer-config`, et définissez explicitement les budgets de cache RAM/NVMe.\n\nÉpinglez la révision documentée du moteur ainsi que le patch d'intégration ; les chemins llama.cpp et SGLang de BasinKV dépendent d'ancres exactes en amont.\n\nConsidérez les débits publiés comme des benchmarks de fournisseur propres à une charge de travail donnée : reproduisez-les sur le modèle cible, la longueur de contexte, le GPU, le chemin PCIe et la configuration de mémoire hôte avant de dimensionner le matériel.\n\nDéfinissez explicitement l'option `pcie_quant` de vLLM, car la valeur par défaut documentée est `wht_int4`, et choisissez délibérément le mode de cache RAM, NVMe ou mixte.",
+ "source_sha256": "b056f598e8ffc97062951fc3b78442a8e42ceb3cf89bf3087e269762f801684a",
+ "summary": "BasinKV ajoute une hiérarchisation du cache KV propre à chaque runtime pour llama.cpp, SGLang et vLLM V1, en conservant un ensemble de travail sur GPU tout en stockant les données de cache plus anciennes dans la mémoire hôte ou sur NVMe.",
+ "title": "BasinKV publié pour la mise en cache KV hiérarchisée des contextes longs",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

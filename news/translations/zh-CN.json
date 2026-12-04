@@ -9,9 +9,9 @@
   "title": "diffusion.love 发布明确的项目与公司发展图谱契约"
  },
  "n-003a4b287a": {
-  "research_notes": "创建 TokenHub API 密钥，然后使用模型 `hy-3d-3.6` 提交图生 3D 任务，图像可以是 base64 图像或图像 URL。\n\n进行多视角生成时，请通过 `image_url` 提供正面图像，并至少添加一个其他受支持的视角。\n\n轮询返回的任务 ID，直到其状态为 `completed`，然后从返回数据中下载结果 URL 或预览 URL。\n\n当流水线要求精确的面数时，使用 `face_strict_mode`；否则将 `face_count` 视为目标值，它可能会因几何误差而被调整。\n\n生成带纹理的输出时选择 `Normal`，生成无纹理网格时选择 `Geometry`；在 Geometry 模式下，纹理、PBR、接缝和光照参数都会被忽略。\n\n当下游渲染器需要反照率（albedo），而不是参考图像中烘焙的光照和阴影时，请关闭 `bake_lighting`。",
-  "summary": "腾讯表示，Hy3D 3.6 是一款面向高多边形几何体和 PBR 纹理的 3D 资产生成模型，可通过 TokenHub 以及部分腾讯创意产品使用。",
-  "title": "Hy3D 3.6 扩展腾讯的 3D 生成产品线"
+  "research_notes": "先在 TokenHub 中创建 API 密钥，然后提交图像转 3D 任务，模型为 `hy-3d-3.6`，图像可以是 base64 编码或图像 URL。\n\n对于多视角生成，通过 `image_url` 提供正面图像，并至少添加一个其他受支持的视角。\n\n轮询返回的任务 ID，直到其状态为 `completed`，然后从返回数据中下载结果 URL 或预览 URL。\n\n当流水线要求面数必须符合设定值时，使用 `face_strict_mode`；否则将 `face_count` 视为目标值，可根据几何误差进行调整。\n\n生成带纹理的输出时选择 `Normal`，生成无纹理网格时选择 `Geometry`；在 Geometry 模式下，纹理、PBR、接缝和光照参数会被忽略。\n\n当下游渲染器需要反照率（albedo），而不是参考图像中已烘焙的光照和阴影时，请关闭 `bake_lighting`。",
+  "summary": "腾讯介绍 Hy3D 3.6 是一款用于生成 3D 资产的模型，面向高多边形几何体和 PBR 纹理，可通过 TokenHub 以及部分腾讯创意产品使用。",
+  "title": "Hy3D 3.6 扩展了腾讯的 3D 生成产品线"
  },
  "n-0069da733a": {
   "research_notes": "加载与 SDXL 兼容的 ControlNet 检查点，然后使用 SDXL 基础模型、ControlNet 以及可选的 VAE 构建 StableDiffusionXLControlNetPipeline。\n\n准备与检查点所用信号相匹配的控制图像，例如 Canny 边缘或深度图，并将其与提示词一同传入该流水线。\n\n对于自定义的 SDXL 适配器，请使用 train_controlnet_sdxl.py 以 SDXL 基础模型为基础进行训练，然后将保存的 ControlNet 加载到 SDXL 流水线中进行推理。\n\n首先调节 controlnet_conditioning_scale；官方 SDXL 示例使用 0.5，而 API 允许为每个 ControlNet 设置单独的缩放系数。\n\n当控制信号只需在去噪过程的一部分阶段生效时，请使用 control_guidance_start 和 control_guidance_end。\n\n在本地进行 SDXL ControlNet 训练或推理时，仅在其依赖项已安装的情况下使用内存高效注意力，并在内存受限时使用 CPU 卸载。",
@@ -417,6 +417,11 @@
  "n-0c368b4c16": {
   "summary": "2026年3月30日，几何潜在扩散通过项目主页和源代码仓库发布，同时附上了 Hugging Face 模型发布页面与交互式演示的链接。这标志着该项目的代码、模型文件和演示内容实现了重要的公开可用里程碑。",
   "title": "几何潜在扩散（Geometric Latent Diffusion）项目资源、模型与演示公开发布"
+ },
+ "n-0c3fc19ac3": {
+  "research_notes": "选择引擎路径：llama.cpp 使用固定版本的接线补丁，SGLang 使用基于精确锚点的安装程序，vLLM V1 前缀缓存则使用树外连接器。\n\n对于 llama.cpp，检出文档中记录的提交，应用随附的接线脚本，启用 CUDA 编译，然后根据模型和上下文长度，使用合适的 `--oasiskv` 参数启动服务器。\n\n对于 vLLM V1，安装软件包，通过 `--kv-transfer-config` 配置 `OasisKVConnector`，并明确设置 RAM/NVMe 缓存预算。\n\n请固定文档中记录的引擎版本和集成补丁；BasinKV 的 llama.cpp 和 SGLang 路径依赖于精确的上游锚点。\n\n应将公布的吞吐量视为与具体工作负载相关的厂商基准：在确定硬件规模之前，请在目标模型、上下文长度、GPU、PCIe 路径和主机内存配置上进行复现。\n\n请明确设置 vLLM 的 `pcie_quant` 选项，因为文档中的默认值为 `wht_int4`；并审慎选择 RAM、NVMe 或混合缓存模式。",
+  "summary": "BasinKV 为 llama.cpp、SGLang 和 vLLM V1 提供针对特定运行时的 KV 缓存分层方案：在 GPU 中保留工作集，同时将较早的缓存数据存放在主机内存或 NVMe 中。",
+  "title": "BasinKV 发布，支持分层式长上下文 KV 缓存"
  },
  "n-0c5f97e405": {
   "research_notes": "下载剪枝后的 transformer 和 FLUX.1 `ae.safetensors` VAE，然后将它们分别放入 ComfyUI 的 diffusion-model 和 VAE 文件夹。\n\n安装与 PyTorch 或 Apple MLX 匹配的自定义节点集，重启 ComfyUI，然后加载随附的工作流。\n\n选择 ×1、×2 或 ×4；creativity 从 4 开始，当保留输入内容比添加纹理更重要时调低该值。\n\n当需要输出与原版严格一致时，请使用官方模型：剪枝模型可能会在细节几乎无法分辨的区域合成出不同的精细纹理。\n\n仅在较新的 ComfyUI 安装环境中使用 int8 文件，以获得其预期的速度优势；在不受支持的硬件上，它仍能保留内存优势，但运行速度可能与完整文件相同。\n\n如需 ×8 放大，请串联一次 ×4 和一次 ×2 处理，而不是期望原生 ×8 模式。",
@@ -1725,6 +1730,11 @@
   "summary": "2026-05-21，Cohere 发布了一篇专门介绍 Command A+ 的官方博客链接。由于现有证据中不包含任何原文或研究内容，因此无法可靠地说明具体的产品变化、可用性和技术声明。",
   "title": "Cohere 发布 Command A+ 博客文章"
  },
+ "n-3bec221ea5": {
+  "research_notes": "对于受监管或有数据主权要求的工作负载，当推理必须留在客户数据中心内时，请评估 AWS AI Factories；模型可用性因地区而异。\n\n对于列出的 OpenAI 模型，请使用 Amazon Bedrock Responses API 或 Chat Completions API，然后选择与工作负载相匹配的模型卡。\n\n对于经授权的防御性安全工作，请使用符合条件的 Daybreak 访问途径，并由人工团队负责决定是否应采纳所提出的修改。\n\n在合并通过 AWS Continuum 和 Daybreak 工作流提出的漏洞修复之前，请将其适配到受影响的代码中，并测试其是否在不破坏所需行为的前提下解决了问题。\n\n不要将静态评估分数视为完整的对齐证据；应将其与训练和部署行为的监控以及对抗性审计相结合。\n\n随着模型在识别合成工具、数据和障碍方面能力提升，请检查评估环境是否仍然真实。\n\n仅将网络安全模型用于经授权的防御性工作，并保留对修复决策的人工审核。",
+  "summary": "OpenAI 表示，其结合静态评估、训练与部署监控以及对抗性审计，因为没有任何单一方法能够完全确立模型对齐。",
+  "title": "OpenAI 概述对齐度量的三种方法"
+ },
  "n-3d51708a52": {
   "summary": "2026-08-13，相关记录链接到 Suno 的 Studio 2 博客页面。这是 Studio 产品线的一个重要里程碑，延续了此前处于候补名单阶段时的相关报道。仅凭这些带日期的链接，无法确认更新中所描述的具体功能、发布状态或具体变更。",
   "title": "Suno 发布 Studio 2 更新"
@@ -1809,6 +1819,11 @@
   "research_notes": "选择一个有边界的决策任务，例如路由分发、紧急程度评分或护栏检查；明确允许的答案类型和选项。\n\n使用 `typesafe-ai/jev`，将共享的应用状态和一组命名问题映射传入评估调用。\n\n利用返回的概率和置信度元数据，对结果明确的情况自动处理，对不确定的结果转交人工审核。\n\n在自动化处理结果之前，利用实际工作流中带标签的样本校准概率与置信度阈值。\n\n将生产环境中的上下文控制在合理范围内；TypeSafe 表示较长的上下文会降低可靠性，并建议限制上下文长度。\n\n评估模型发布时，应使用自己的用例进行测试，而不能将厂商的测量结果视为充分的证据。",
   "summary": "TypeSafe AI 的 Jev 是一款托管模型，返回的是带类型的概率性决策，而非生成的文本。公开报道显示，此次融资金额为 8.7 亿美元，估值为 75 亿美元；而报道中提及的竞争对手时间节点等更广泛的说法，在所查阅的资料中未得到证实。",
   "title": "TypeSafe AI：Jev 发布及 8.7 亿美元融资报道"
+ },
+ "n-3f7ecf0a09": {
+  "research_notes": "安装 Cua Driver，并授予计算机使用所需的操作系统权限。\n\n运行 `agy mcp add cua-driver \"$(command -v cua-driver)\" mcp` 将本地 MCP 服务器注册到 Antigravity，然后运行 `agy mcp list` 确认注册成功。\n\n启动 Antigravity，选择 Gemini 4 Argon，并下达任务：将代理限制为仅使用 Cua Driver 工具，并指明目标应用程序。\n\n如需托管式设置，运行 `cua-driver mcp-config --client antigravity`，应用其配置，然后重启客户端。\n\n优先使用无障碍元素操作，并在每次更改后获取新的窗口状态快照；仅当无障碍树缺少所需控件时，才使用像素坐标。\n\n保持 MCP 允许列表尽量精简。在 Antigravity 打印模式下，由于无法进行交互式审批，允许列表之外的工具会被拒绝。\n\n对于无人值守的工作，请使用单独的 macOS 账户或虚拟机，并将购买、消息、删除和凭证排除在任务范围之外。\n\n在连接现有代理之前，先使用 `--dry-run`；除非有意切换离开其他 Cua Driver 安装，否则请避免使用 `--replace`。",
+  "summary": "Cua Driver 文档介绍了如何将其本地 MCP 服务器连接到 Antigravity，以便使用 Gemini 4 Argon；文档中所述的 Antigravity 选项面向 Google AI Ultra 订阅用户开放。",
+  "title": "Cua Driver 指南介绍了使用 Gemini 4 Argon 的 Antigravity 设置方法"
  },
  "n-3faf75a3a8": {
   "summary": "2026-03-25 有一条带日期的记录，链接指向 Gemini 应用以及一个 AI Studio 音乐生成页面，该页面的 URL 标识了 `lyria-3-pro-preview` 模型。这些链接记录了 Lyria 3 Pro 的一条预览访问路径，但仅凭它们本身，并不能确定其为正式发布，也无法说明其功能或可用条件。",
@@ -2354,6 +2369,11 @@
   "summary": "公开记录显示,一场麻省理工学院研讨会的小组讨论标题被修改,并成立了一个由21名成员组成的独立密码学审查小组,但这些记录并未指出任何具体的密码学破解或对RSA的影响。",
   "title": "研讨会议程变更与审查小组并不能证实Anthropic的RSA研究结果"
  },
+ "n-527c01dd64": {
+  "research_notes": "在为 Foundation Models 功能进行设计之前，请先确认目标设备支持 Apple Intelligence。\n\n使用 Foundation Models 框架的 Swift API 调用设备端 Apple 模型进行提示；当工作负载需要更强的推理能力或更长的上下文时，则改用服务器端模型。\n\n当应用需要类型化输出时，使用引导式生成（guided generation）和 @Generable 定义所需的响应结构。\n\n仅针对模型完成应用任务所必需的操作或检索，才添加自定义 Tool 实现。\n\n根据任务匹配模型位置：对于支持的本地语言任务使用设备端模型；当上下文或推理需求超出其能力时，则选择 Private Cloud Compute 或服务器端模型。\n\n面向应用的结构化输出应使用引导式生成，而不是解析不受约束的生成文本。\n\n应将 iPhone Duo 维修报告视为硬件维修服务的证据，而不是 Apple AI 模型、研究或 API 能力的证据。",
+  "summary": "一份报告称，iPhone Duo 的更换屏幕及其他维修零部件供应受限。报告称，门店在有零部件时应进行维修；若没有零部件，则在库存允许的情况下提供替换设备或零售机，或将客户列入候补名单。",
+  "title": "报告称 Apple 零售店面临 iPhone Duo 维修零部件短缺问题"
+ },
  "n-52bae6b01d": {
   "research_notes": "在本地开发工作站上安装 OpenCode，并启动 CLI 或后台守护进程。\n\n在终端中运行 opencode pair --remote，以生成 OpenTunnel 配对二维码和连接 URL。\n\n在 Android 上从 Google Play 安装 OpenCode 配套应用，或在 iOS 上通过 TestFlight 安装。\n\n在移动应用中扫描配对二维码，即可连接到活动的桌面会话，查看工具调用、远程批准权限。\n\n将主机和本地 OpenCode 终端会话保持在持久进程或终端复用器（shell multiplexer）中运行，以便移动客户端通过 OpenTunnel 维持连接。\n\n在授权运行 bash 命令或修改代码仓库之前，先在移动客户端界面上核对智能体的工具执行提示和文件差异变更。\n\n移动端语音听写主要用于概念性追问、提示词调整和状态查看，而不适合用于完整的移动端代码编写。",
   "summary": "OpenCode 推出了可在 Google Play 和 Apple TestFlight 获取的配套移动客户端，可通过二维码配对或 OpenTunnel 连接本地终端会话，支持远程监督和权限审批。",
@@ -2585,8 +2605,8 @@
   "title": "NVIDIA Parakeet-unified-en-0.6b 统一 ASR 模型"
  },
  "n-5bcbde815d": {
-  "research_notes": "从 Google Play 商店下载或更新 Gemini 应用，设备需为支持的 Android 设备，且内存至少为 2GB。\n\n将 Gemini 设为默认数字助理，并通过电源键快捷方式或主屏幕图标激活它。\n\n使用 Gemini Live 进行语音对话，或使用相机工具进行视觉扫描、翻译和图像创作。\n\n在将 Gemini 应用部署为主要助理之前，请确认入门级 Android 设备满足 2GB 内存门槛。\n\n在内存受限的硬件上，应限制后台应用的使用，以在实时语音和视觉会话期间保持响应速度。",
-  "summary": "Google 重新设计了 Gemini 移动应用的架构，使其能够在 Android Go 版及至少 2GB 内存的入门级设备上运行，并支持对话式的 Gemini Live、相机视觉辅助以及自定义图像生成。",
+  "research_notes": "从 Google Play 商店下载或更新 Gemini 应用，设备需为支持的 Android 设备且内存不低于 2GB。\n\n将 Gemini 设为默认数字助理，并通过电源键快捷方式或主屏幕图标激活。\n\n使用 Gemini Live 进行语音对话，或使用相机工具进行视觉扫描、翻译和图像创作。\n\n在将 Gemini 应用部署为主要助理之前，请核实入门级 Android 设备是否满足 2GB 内存门槛。\n\n在内存受限的硬件上，应限制后台应用的使用，以在实时语音和视觉会话期间保持响应速度。",
+  "summary": "Google 重新设计了 Gemini 移动应用的架构，使其能够在 Android Go 版及内存至少为 2GB 的入门级设备上运行，并支持对话式 Gemini Live、相机视觉辅助以及自定义图像生成。",
   "title": "Gemini 应用扩展支持内存为 2GB 的 Android Go 设备"
  },
  "n-5bd77e584f": {
@@ -2971,6 +2991,11 @@
   "summary": "在安全研究员 joaxcar 披露一个 CVSS 评分为 10.0 的未认证代码执行漏洞后，建议自托管 GitLab 实例（可追溯至 7.0 版本）立即升级至 19.5.1 补丁版本或指定的向后移植版本。",
   "title": "GitLab 发布针对严重远程代码执行漏洞的安全更新"
  },
+ "n-68801a6ece": {
+  "research_notes": "下载 LLMmini 1.0.0，将其拷贝到“应用程序”文件夹，并在打开前核对发布的 SHA-256 值。\n\n首次启动时，请在 macOS 的“隐私与安全性”中明确允许这个采用 ad-hoc 签名的应用；受管理的 Mac 可能禁止此例外。\n\n请自行下载 MLX 模型文件夹或 GGUF 文件，然后在“设置 > 模型”中添加它们所在的文件夹。\n\n进行编码工作时，选择 Agent 模式，选择项目文件夹，描述任务，并根据你允许的更改范围选择“询问”、“仅限项目访问”或“完全访问”。\n\n安装前，请将下载的 DMG 与发布的 SHA-256 值进行核对。\n\n请以“询问”或“仅限项目访问”模式启动 agent 运行；“完全访问”可以运行命令，并更改用户账户下任意位置的文件。\n\n请将 agent 自行编写的测试和完成报告视为需要检查的证据，而非最终证明：文档中记载的计算器运行通过了其自编的检查，但之后的外部检查仍发现了残留缺陷。\n\n请根据内存选择匹配的模型规模：项目文档列出了适用于 16 GB Mac 的 12B GGUF 选项，以及适用于 32 GB 或更大内存 Mac 的 Qwen3.6-35B-A3B 4-bit MLX 选项。",
+  "summary": "据报道，该测试在一台 32 GB 的 Mac mini M4 上使用 Qwen3.6-35B 并开启完全 agent 访问权限；在 agent 自编的测试失败后，首次运行耗时 152 分钟。",
+  "title": "LLMmini 计算器测试在 Mac mini M4 上使用 Qwen3.6-35B"
+ },
  "n-6884e88117": {
   "research_notes": "在安装 vLLM 之前，请先选择受加速器支持的安装方式，并创建隔离的 Python 环境。\n\n离线使用时，请通过 Python API 加载受支持的模型，并提交一批提示词。\n\n在线使用时，请启动文档中说明的 OpenAI 兼容服务器，并使用匹配的客户端 API 端点。\n\n部署时应固定发布镜像或 wheel 版本，而不要依赖未带版本号的制品。\n\n请使用与目标加速器相匹配的安装路径：vLLM 文档分别为 NVIDIA CUDA、AMD ROCm、Intel XPU、Apple Silicon、CPU 和插件提供了不同的安装路径。\n\n若启动延迟很重要，可在较新的 NVIDIA GPU 上预先下载编译好的内核；否则 vLLM 可能会在启动期间下载并编译它们。\n\n请将 runner、缓存和环境变量的变更视为升级工作：v0.30.0 移除了此前已弃用的环境变量，并修改了多个服务接口。",
   "summary": "该候选发布版本在 v0.30.0 正式版之前包含错误修复和开发更新。",
@@ -3229,6 +3254,11 @@
  "n-715fbe9451": {
   "summary": "2026年7月23日，Hyra 的一则开发进展更新将该项目的研究页面与一个托管于腾讯的反馈表单链接在一起。这是 Hyra 发展历程中一个重要的公开研究与反馈环节，但现有证据尚不能确定其研究主题、研究结果或产品状态。",
   "title": "Hyra 研究页面与反馈表单已关联"
+ },
+ "n-7189da6c20": {
+  "research_notes": "在基于 CPU 的本地 Kubernetes 集群上安装 Mokka，向未经修改的 GPU 软件暴露模拟的 GPU 配置。\n\n针对模拟节点运行设备插件、DRA 驱动、监控和修复组件；注入 GPU 故障，并验证预期的控制器、告警和排空行为。\n\n对于机架和网络架构场景，登录 DSX Air，启动 Mokka 加 KWOK 市场实验环境，并等待拓扑变为 Active 后再使用其节点控制台。\n\n将拓扑和配置保存为文件，为已知良好的模拟状态创建检查点，然后在硬件交付前通过 CI 运行拓扑编辑和注入故障检查。\n\n使用可重复的、由文件定义的拓扑和 GPU 配置，并结合检查点，使每次验证运行都从已知状态开始。\n\n在模拟环境中测试 Day 2 变更和故障修复，但仍需保留真实硬件验证阶段，因为模拟不能替代真实硬件验证。\n\n将所报告的量子解码器增益视为与架构和解码器相关的评估结果；需要结合目标码和延迟预算评估 LPX 方法。",
+  "summary": "NVIDIA 介绍了 Kyber Galaxy，称其为与 SpaceX 合作为轨道计算重新设计的 Vera Rubin NVL72 系统，并同时发布了基础设施、推理和智能体工具方面的新产品。",
+  "title": "NVIDIA 详解 Kyber Galaxy 及 AI 基础设施新增内容"
  },
  "n-71a7d4600a": {
   "research_notes": "从基础视觉-语言模型出发，利用其失败案例提出脚手架条目，例如流程步骤或更精细的图像视角。\n\n只有当某条目的增益在项目的留一基准（leave-one-benchmark-out）验收测试中，于互不相交的验证问题上体现出泛化能力后，才保留该条目。\n\n对每个被接受的条目，将带脚手架的模型作为教师模型、原始请求模型作为学生模型，推导 ReGap 信号并拟合 ReKey 编辑，然后部署编辑后的 checkpoint，且请求中不再包含该条目。\n\n在不同于创建该候选脚手架条目所用的问题上验证其有效性，并在留出一个基准的情况下测试通用条目。\n\n保持每次编辑都可单独归因，并在留出数据上评估导出的 checkpoint，而不是假设脚手架带来的增益会自动转移到模型权重中。",
@@ -3490,9 +3520,9 @@
   "title": "VEED 通过其 API 开放 Fabric H3"
  },
  "n-7b9f9d9dc6": {
-  "research_notes": "准备一个文件夹，其中包含按文档格式生成的分词数据：train.bin、val.bin 和 byte_lengths.npy。\n\n按文档安装所需的 Python 3.11 JAX/CUDA 依赖，并选择提供的标准配置或循环配置。\n\n先以完整深度运行所选配置作为基线，然后加上 --carving 重新运行，以进行拓扑学习训练。\n\n检查 metrics.jsonl 和 carved.json；若运行被中断，可使用检查点和 --resume 继续训练。\n\n比较 carved 运行与基线运行时，应采用相同的总训练 FLOP 预算，因为所声称的损失优势是在该计算量核算方式下定义的。\n\n将最终的 carved 图视为静态模型，并测量其目标推理设置；论文在门控置零后会重新编译模型，而不是在推理时依赖稀疏执行。\n\n基线运行与 carved 运行应使用同一份提供的配置，并保留 carved.json 与结果一并存档，以便核查所保留的子层。",
-  "summary": "Model Carving 是一项公开的研究代码，用于在预训练期间联合训练 Transformer 权重与子层门控，并移除被置零的子层。其论文报告了标准模型（最大至 2.7B 参数）和循环模型（最大至 1.3B 参数）上的结果；所报告的效率与质量结果仍属于研究性评估。",
-  "title": "Model Carving 发布训练时 Transformer 拓扑学习方案"
+  "research_notes": "准备一个文件夹，其中包含按文档格式生成的分词数据：train.bin、val.bin 和 byte_lengths.npy。\n\n安装文档中列出的 Python 3.11 JAX/CUDA 依赖，并选择提供的标准配置或循环配置。\n\n先将所选配置作为全深度基线运行，然后加上 --carving 重新运行，以进行拓扑学习训练。\n\n检查 metrics.jsonl 和 carved.json；若运行被中断，请使用检查点和 --resume 继续。\n\n在相同的总训练 FLOP 预算下比较 carved 运行与基线运行，因为所声称的损失优势是按该计算量核算方式定义的。\n\n将最终的 carved 图视为静态模型，并测量其目标推理设置；论文是在门控置零后重新编译模型，而不是依赖推理时的稀疏执行。\n\n让基线运行与 carved 运行使用同一份提供的配置，并将 carved.json 与结果一并保存，以便审计被保留的子层。",
+  "summary": "Model Carving 是一项公开的研究代码，用于在预训练期间联合训练 Transformer 权重与子层门控，并移除被置零的子层。其论文报告了标准模型（最高 2.7B 参数）和循环模型（最高 1.3B 参数）的结果；所报告的效率与质量结果仍属于研究性评估。",
+  "title": "Model Carving 发布训练时 Transformer 拓扑学习成果"
  },
  "n-7bcbafabf8": {
   "research_notes": "为智能体运行选择最终的 RL 检查点；仅在复现或调整训练方案时保留 Stage 1 或 Stage 2 检查点。\n\n通过 vLLM 或 SGLang 部署 Qwen3.5 检查点，并启用 Qwen 工具调用解析，然后将该端点连接到浏览器调用框架，每一轮提供一张当前屏幕截图。\n\n在沙箱中运行浏览器，并确保有人能够监控并停止它；在依赖目标工作流之前先进行测试，因为多步骤错误会不断累积，而且实时页面会发生变化。\n\n浏览器任务使用最终的 RL 检查点，中间检查点仅用于可复现性或定制化工作。\n\n将应用范围限制在浏览器任务内，避免使用凭据和支付信息，也不要把该模型当作通用编程或桌面控制智能体。\n\n使用固定动作空间的调用框架，并独立验证任务是否完成，而不要仅依赖动作序列。",
@@ -3682,6 +3712,11 @@
   "summary": "Qwen3.8-LiveTranslate 支持区分说话人的翻译，并可对译文语音进行源音色克隆；语音输出仅限 29 种语言。",
   "title": "Qwen3.8-LiveTranslate 推出保留声音特征的同声传译功能"
  },
+ "n-823d9aa140": {
+  "research_notes": "对于受监管或有数据主权要求的工作负载,当推理必须留在客户数据中心内时,可评估 AWS AI Factories;模型可用性因地区而异。\n\n使用 Amazon Bedrock Responses API 或 Chat Completions API 调用已上架的 OpenAI 模型,然后选择与工作负载相匹配的模型卡片。\n\n对于获得授权的防御性安全工作,请使用符合条件的 Daybreak 访问路径,并由人工团队负责决定是否应实施拟议的更改。\n\n在合并通过 AWS Continuum 和 Daybreak 工作流提出的漏洞修复之前,请使其适配受影响的代码,并测试其能否在不破坏必要行为的前提下解决问题。\n\n不要将静态评估分数视为完整的对齐证据;应将其与训练和部署行为的监控以及对抗性审计相结合。\n\n随着模型在识别合成工具、数据和障碍方面能力提升,需检查评估环境是否仍然真实可靠。\n\n仅将网络安全模型用于获得授权的防御性工作,并保留对修复决策的人工审核。",
+  "summary": "OpenAI 与 AWS 宣布了面向符合条件的网络防御用户的 Bedrock 访问路径,以及通过 AWS AI Factories 在本地进行 OpenAI 模型推理的方案。",
+  "title": "OpenAI 扩展 AWS 部署与网络安全选项"
+ },
  "n-825557a5f2": {
   "summary": "2026年6月21日，封存的开发记录中出现了指向 Hugging Face 仓库 NO8D/ExpressionControl 的直接链接。此事被视为公开仓库方面的一项重要里程碑，但现有证据无法确定这一事件究竟是首次发布、一次更新，还是重新转发。",
   "title": "ExpressionControl 的 Hugging Face 仓库已建立链接"
@@ -3827,6 +3862,11 @@
   "research_notes": "选择托管的 Bedrock 推理或自托管。使用 Bedrock 时，请调用推理配置文件，例如 `global.amazon.ergo-1.0`，而不是基础模型 ID；不支持区域内推理。\n\n对于编程智能体客户端，授予 `bedrock:InvokeModel` 和 `bedrock:InvokeModelWithResponseStream` 权限，配置 Bedrock 承载令牌，并将推理强度设置为非 `none`，输出上限至少为 8,192 个 token。\n\n自托管时，下载有文档说明的精度变体，并通过 OpenAI 兼容的 chat-completions 端点，使用 vLLM 或 SGLang 部署 `Amazon-FMR/Ergo`。\n\n在重新分发或提供托管推理之前，请查看 Amazon Ergo Open-Weights License：2000万美元条件适用于模型即服务（MaaS）业务，内部使用和常规产品功能不在此限。\n\n自托管前请评估存储和服务容量：Amazon 列出的下载体积为 MXFP4 626 GB、MXFP8 1.17 TB、BF16 2.22 TB。\n\n在 SGLang 上进行长时间多轮智能体会话时，请使用前缀缓存复用系统提示词、工具定义和代码仓库上下文，而不是重复计算。",
   "summary": "亚马逊发布了 Ergo-1.0，这是一款面向智能体编程和长时间软件工作的开放权重混合专家（MoE）模型。该模型可通过 Bedrock 使用，权重也可下载；年合计收入超过 2000 万美元的托管模型服务提供商需要与亚马逊另行签订协议。",
   "title": "亚马逊发布面向编程智能体的开放权重模型 Ergo"
+ },
+ "n-8790513674": {
+  "research_notes": "若要构建交互式语音智能体，请选择 Gemini 4 Live；若需要连续语音翻译，请选择 Gemini 4 Live Translate。在该功能向您开放的情况下，可通过 Google AI Studio 或 Gemini Live API 使用。\n\n对于语音智能体，请根据每一轮对话的需要设置 thinking level：简单请求优先选择响应更快的设置，多步骤工具调用任务则提高该级别。\n\n应将首音频时间（time to first audio）视为响应速度的衡量指标，而不能据此认定多步骤任务已经完成。在智能体设计上，应使其在后台工具任务进行时先确认收到请求。\n\n请在实际部署所用的语言对和音频条件下评估翻译质量及持续延迟，因为 Google 的基准测试仅涵盖 12 个语言对共 1,500 个片段，并不代表所有使用场景。",
+  "summary": "Gemini 4 Live 是一款实时对话音频模型。Google 表示，其首音频时间可达 0.39 秒，并为多步骤语音任务增加了可配置的推理能力。",
+  "title": "Gemini 4 Live 缩短首音频时间"
  },
  "n-87c78ee187": {
   "evolution_summary": "该新闻帖报道了 Qwen OAuth 配额、网页搜索、改进的模糊编辑、模型控制、Zed 集成、输出/搜索变更以及平台修复。",
@@ -4095,6 +4135,11 @@
   "research_notes": "通过 ComfyUI 扩展管理器安装：打开 Manager → Custom Nodes Manager，搜索 ComfyUI-OutpaintMask（作者：zaum），点击 Install，然后重启 ComfyUI。也可以将该文件夹复制或软链接到 ComfyUI/custom_nodes/ComfyUI-OutpaintMask，然后重启。除 ComfyUI 核心外，无需额外的 Python 依赖。\n\n在节点上选择或上传图像，然后点击图像或宽幅 Outpaint Editor 按钮打开编辑器。拖动 8 个手柄绘制扩展框，也可以选择使用宽高比预设。\n\n使用 cropped_image 和 cropped_mask 作为渲染分块及其 inpaint 蒙版。要将生成的分块放回完整画布，请使用 Composite 节点，结合 crop_x 和 crop_y 将其合成到 original_image 上，参考 Flux2 Klein 示例工作流。\n\n仅当需要自由（非等比例）缩放时才按住 Shift，因为角手柄默认保持比例。依靠对齐到 16 px 倍数的吸附功能，以及百万像素上限滑块（其档位与原生模型尺寸相对应），使画框保持在模型能较好处理的尺寸范围内。\n\n在处理高分辨率图像的裁剪区域时，请保留 original_image 和 original_mask 输出以及 crop_x/crop_y 偏移量，以便将生成的分块合成回完整画布。",
   "summary": "一个新的 ComfyUI 自定义节点，允许用户直接在图像上绘制扩展框，并查看将要渲染的内容。它输出渲染分块、蒙版和裁剪坐标，以便将生成结果合成回完整画布。",
   "title": "ComfyUI-OutpaintMask 自定义节点新增交互式扩展蒙版编辑器"
+ },
+ "n-91b46633a2": {
+  "research_notes": "对于受监管或数据主权类工作负载，当推理必须保留在客户数据中心内时，应评估 AWS AI Factories；模型可用性因地区而异。\n\n使用 Amazon Bedrock Responses API 或 Chat Completions API 调用列出的 OpenAI 模型，然后选择与工作负载相匹配的模型卡。\n\n对于获得授权的防御性安全工作，请使用符合条件的 Daybreak 访问路径，并由人工团队负责决定是否应实施所提出的更改。\n\n在合并通过 AWS Continuum 和 Daybreak 工作流提出的漏洞修复之前，请使其适配受影响的代码，并测试其能否在不破坏所需行为的前提下解决问题。\n\n不要将静态评估分数视为完整的对齐证据；应将其与训练和部署行为的监控以及对抗性审计结合使用。\n\n随着模型在识别合成工具、数据和障碍方面能力提升，应检查评估环境是否仍然真实可靠。\n\n仅将网络安全模型用于经授权的防御性工作，并保留人工对修复决策的审查。",
+  "summary": "OpenAI 表示，其与 SpaceX 达成的新协议使其模型继续可在 Grok Build（前身为 Cursor）中使用，并将 Astra 的访问范围扩大至更多开发者和企业。",
+  "title": "OpenAI 的模型继续在 Grok Build 中可用"
  },
  "n-91e30517da": {
   "research_notes": "请将 formal-math 克隆到隔离环境并固定提交版本：构建过程会下载 Lean 和 Mathlib，并以当前用户的权限运行策略（tactics）和宏（macros）。\n\n若要进行基础检查，请在 lattices 目录中运行 `lake exe cache get`、`lake build` 和 `lake env lean scripts/PrintAxioms.lean`；需提前预留约 12 GB 内存、21 GB 磁盘空间，以及在 12 核上运行一小时以上的时间。\n\n若要进行独立的完整检查，请在 Linux 上运行 Comparator，并将输出的陈述与 `docs/departures.md` 进行比对，因为若干表述弱于论文原文，或并未形式化。\n\n请根据您自身部署的参数评估结果：增大次数 n 可带来渐近加速，但实际的 ML-KEM 和 ML-DSA 保持 n=256，改变的是秩 k。\n\n在前沿开发流程中，应将为期 14 天的内部能力研发禁令，与法律提议的 60–90 天等待期区分开来；安全、对齐和安全防护工作另有单独的豁免。\n\n请继续推进向后量子密码学的过渡，并选择您的应用所支持的最高安全等级：新的攻击成本远高于已经不切实际的已知攻击。\n\n请结合基于不同数学基础构建的方案，并保持密码敏捷性（cryptographic agility），以便在不重建整个系统的情况下替换单一算法。\n\n请在隔离环境中检查形式化制品，并人工确认 Lean 定义与所输出的陈述相符；构建成功并不能证明所选的形式化是正确的。\n\n请使用 Git 保护基准测试和测量脚本，以只读差异的方式审查拟议的更改，并且不要让研究代理悄悄改变测量设置。\n\n在进行更强大的训练或内部部署之前，请将已记录的风险报告作为关口，并将其提交给独立评估人员。",
@@ -4626,6 +4671,11 @@
   "summary": "Comfy Cloud 新增自定义构建支持，允许用户打包包含自定义节点和 LoRA 的本地环境，在团队间共享配置，并通过浏览器或 API 在从 RTX PRO 6000 到 B200 的 GPU 上执行工作流。",
   "title": "Comfy Cloud 新增支持自定义节点与 LoRA 的自定义构建"
  },
+ "n-a3583a3814": {
+  "research_notes": "安装 Cua Driver，并授予计算机使用所需的操作系统权限。\n\n通过运行 `agy mcp add cua-driver \"$(command -v cua-driver)\" mcp` 将本地 MCP 服务器注册到 Antigravity，然后使用 `agy mcp list` 进行确认。\n\n启动 Antigravity，选择 Gemini 4 Argon，并下达一项任务，限定代理只能使用 Cua Driver 工具，并指明目标应用程序。\n\n对于托管式部署，运行 `cua-driver mcp-config --client antigravity`，应用其配置，然后重启客户端。\n\n优先使用无障碍元素操作，并在每次变更后获取新的窗口状态快照；只有在无障碍树缺少所需控件时，才使用像素坐标。\n\n保持 MCP 允许列表尽量精简。在 Antigravity 打印模式下，由于无法进行交互式审批，允许列表之外的工具会被拒绝。\n\n对于无人值守的工作，请使用单独的 macOS 账户或虚拟机，并将购买、消息、删除和凭据排除在任务范围之外。\n\n在连接现有代理之前，先使用 `--dry-run`；除非有意切换到其他 Cua Driver 安装版本，否则避免使用 `--replace`。",
+  "summary": "Cua Driver 文档介绍了 Antigravity 如何将该工具注册为本地 stdio MCP 服务器，并将无人值守的打印模式操作限制在明确允许的工具范围内。",
+  "title": "Cua Driver 指南介绍 Antigravity 的本地 MCP 配置"
+ },
  "n-a3583f87c7": {
   "evolution_summary": "该项目从一个在GitHub上广泛传播的仓库，发展为一个完整的框架，并附带技术性的arXiv论文，同时支持Model Context Protocol（MCP）。v3.x版本引入了AAAK压缩方言，并增强了本地优先的性能。",
   "research_notes": "由女演员 Milla Jovovich 与开发者 Ben Sigman 共同创建；其显著特点是避免了其他AI记忆系统中存在的“摘要漂移”问题。",
@@ -4867,6 +4917,11 @@
   "summary": "一款功能全面的桌面应用，利用 LTX-2.3 扩散模型实现高质量的本地视频生成。它提供硬件优化的性能、集成的口型同步以及多 GPU 任务队列，面向专业 AI 工作流。",
   "title": "LTX2.3-Multifunctional：先进的本地 AI 视频套件"
  },
+ "n-ac58941079": {
+  "research_notes": "打开维护中的社区仓库，阅读其指南和定理陈述，然后选择当前可读版本或保留的原始分支。\n\n在编辑源代码或构建配置之前，先使用 `lake exe cache get` 恢复文档记录的缓存，然后运行 `lake build`。\n\n检查 Main.lean 是否证明了独立的 Mathlib 陈述，并审查比较器和检查器的结果，而不是仅凭编译成功就认为已经足够。\n\n分别考虑四个问题：目标陈述是否正确，库是否能够构建，已证明的定理是否与该陈述一致，以及独立检查器是否接受导出结果。\n\n在学习和贡献时使用维护中的精简版，而当历史可复现性很重要时，保留原始分支。\n\n不要由形式化验证推断克莱奖（Clay Prize）的资格；应另行依据克莱的发表、等待期和社区认可标准进行判断。",
+  "summary": "一份 Lean 社区声明称，这个包含 17 million 行代码的形式化库已完成编译，与 Mathlib 中的黎曼猜想陈述相匹配，并已通过多个证明检查器的检验。克莱奖（Clay Prize）的评审仍需遵守其发表、等待期和社区认可规则。",
+  "title": "Lean 社区认证黎曼猜想形式化证明产物"
+ },
  "n-ad1e6a3d0c": {
   "summary": "2026年8月20日，一名 Ornith 讨论串成员链接了 Ornith-1.5 页面和 Ornith AI Hugging Face 合集。这些与本次发布直接相关的资源表明该项目取得了一个具体的分发里程碑，应作为一条新的历史事件予以记录。现有证据无法确定任何能力、模型变体、基准测试或其他发布细节。",
   "title": "Ornith-1.5 发布页面与模型合集已被关联"
@@ -4967,6 +5022,11 @@
   "research_notes": "运行仓库中的 Docker 快速入门，启动随附的本地搜索服务。\n\n将智能体连接到搜索和网页终端端点，然后提交一个信息检索类问题，以进行迭代式研究并生成最终答案或报告。\n\n如需领域适配，请使用 DR-Anything 构建新的搜索环境，并在其上继续训练。\n\n为主张保留支持性段落，核实引用是否支持这些主张，并在发布报告前要求进行编辑审核。\n\n请将其与搜索和网页终端工具配合用于信息检索类研究；不要将其视为开放式编程智能体，也不要仅依赖参数化知识。",
   "summary": "此次发布提供了 DR-Tulu2-4B、模型权重、模拟搜索环境，以及用于构建研究智能体的 DR-Anything 训练基础设施。",
   "title": "DR Tulu 2 发布 4B 深度研究智能体及训练技术栈"
+ },
+ "n-b0f372c063": {
+  "research_notes": "在连接阶段验证外发URL并执行授权检查，确保SSRF载荷无法访问内部或链路本地目标。\n\n关联一次性账户、源IP、邮箱域名和回调主机；仅靠单账户速率限制无法揭示该攻击活动的全部范围。\n\n将应用请求与云审计日志交叉核对，随后持续监控该攻击者，并在事件处置期间加入针对性的纵深防御控制措施。",
+  "summary": "Perplexity表示，一个由大语言模型驱动的自主智能体试图通过其基础设施获取云服务和AI服务的凭据。该公司称，外发URL验证和授权检查拦截了所有探测，未有内部服务、私有客户数据或平台密钥被访问。",
+  "title": "Perplexity详解被拦截的自主智能体凭据攻击"
  },
  "n-b10724aa47": {
   "research_notes": "为长时间运行的智能体开发、复杂分析或多步骤工具调用任务选择 Opus 5.5；对于廉价的大批量流量，可对比 Sonnet 和 Haiku。\n\n在 Claude API 中，请指定固定的模型标识符 claude-opus-5-5，不要添加日期后缀；对于 Bedrock、Google Cloud 和 Microsoft Foundry，请使用各平台对应的标识符。\n\n不要传入手动的思考预算，也不要禁用思考：将 thinking 字段留空或设为 adaptive，并通过 effort 在 low 到 max 之间调整思考深度。\n\n使用 tool_choice auto 或 none；模型会拒绝 any 和 tool 这两种强制设置。若需要保证工具 schema，请应用严格工具调用（strict tool use）。\n\n在 Claude API 和 Google Cloud 中使用计算机操作时，请切换到 computer_toolset_20260801；旧的 computer_20251124 在这些平台会返回 400 错误，但在 Bedrock 中仍可正常使用。\n\n对于反复出现的长上下文，请启用提示缓存；提示中可缓存的最小部分为 512 个 token，缓存读取的费用为每百万 token 0.20 美元。\n\n迁移完成后，请在每个 effort 级别上重新运行你自己的评估：计算资源的分配方式已发生变化，而 Opus 5.5 的默认 effort 为 medium。\n\n在继续对话时，请将思考块与响应放在一起保留：模型的推理与对话历史相关联，必须在各轮之间正确传递。\n\n对于廉价的异步处理，请使用 Message Batches；只有在延迟降低足以抵消 token 价格翻倍的情况下，才启用快速模式（fast mode）。\n\n请将 Claude Code 至少更新到模型服务器要求的版本；使用旧稳定版构建的用户曾收到 claude_code_version_too_old 和 400 错误。\n\n对于安全相关任务，请规划好拒绝处理和备用的人工审核：有用户报告称模型发现了一个可能的漏洞，但后续调查被网络安全防护机制中止。",
@@ -5309,6 +5369,11 @@
   "summary": "2026年7月31日，该开发线与 LTX-2.3 Black Magic LoRA 的 Hugging Face 资源建立了关联。这一带日期的链接确认了一项公开的项目成果，但现有证据并不能说明其发布阶段、功能特性或使用条款。",
   "title": "LTX-2.3 Black Magic LoRA 已在 Hugging Face 上线"
  },
+ "n-bdbf4244a1": {
+  "research_notes": "下载 LLMmini 1.0.0，将其复制到“应用程序”文件夹，并在打开前核对发布的 SHA-256 值。\n\n首次启动时，请在 macOS 的“隐私与安全性”中明确允许这个采用 ad-hoc 签名的应用；受管理的 Mac 可能禁止此例外。\n\n请自行下载 MLX 模型文件夹或 GGUF 文件，然后在“设置 > Models”中添加它们所在的文件夹。\n\n进行编程工作时，选择 Agent mode，选择项目文件夹，描述任务，并根据允许的改动范围选择 Ask、project-limited access 或 Full access。\n\n安装前，请将下载的 DMG 与发布的 SHA-256 值进行比对验证。\n\n以 Ask 或 project-limited access 启动智能体运行；Full access 可以执行命令，并在用户账户下的任何位置修改文件。\n\n应将智能体自带的测试和完成报告视为待检查的证据，而非最终证明：文档中记录的计算器运行通过了其自编写的检查，但后续的外部检查仍发现了残留缺陷。\n\n请根据内存选择匹配的模型大小：项目文档中提供了适用于 16 GB Mac 的 12B GGUF 选项，以及适用于 32 GB 或更大内存 Mac 的 Qwen3.6-35B-A3B 4-bit MLX 选项。",
+  "summary": "据报道，这个三次运行的计算器案例耗时 316 分钟，被描述为一天的运行，而非 benchmark。",
+  "title": "LLMmini 计算器案例揭示了智能体自我检查的局限"
+ },
  "n-bded34e024": {
   "evolution_summary": "该项目从初始版本演进为以“稳定性优先”为导向的变体，并采用了 APEX（Adaptive Precision for EXpert Models，面向专家模型的自适应精度）量化方法。尽管该模型仍作为工程参考保留维护，但开发者此后已将重心转向 Qwopus-3.5 系列，以获得面向生产环境的性能。",
   "research_notes": "该模型采用混合专家（MoE）架构，总参数量为 26B，激活参数量为 4B（A4B）。支持 256K token 的上下文窗口，并内置由特定提示 token 触发的原生“思考模式”（Thinking Mode）。",
@@ -5408,6 +5473,11 @@
   "summary": "2026年8月21日，Frame Extractor 的开发动态中包含了其 GitHub 代码仓库的链接。这为该项目提供了一个带日期的公开参考，但现有证据并未说明具体的版本发布、功能、变更或运行能力。",
   "title": "Frame Extractor 代码仓库被列为项目开发参考"
  },
+ "n-c3d9935a1e": {
+  "research_notes": "对于受监管或数据主权类工作负载，当推理必须留在客户数据中心内时，可评估 AWS AI Factories；模型可用性因地区而异。\n\n对于列出的 OpenAI 模型，使用 Amazon Bedrock Responses API 或 Chat Completions API，然后选择与工作负载匹配的模型卡片。\n\n对于经授权的防御性安全工作，使用符合条件的 Daybreak 访问路径，并由人工团队负责决定是否应实施拟议的更改。\n\n在合并通过 AWS Continuum 和 Daybreak 工作流提出的漏洞修复之前，应使其适配受影响的代码，并测试其能否在不破坏必需行为的前提下解决问题。\n\n不要将静态评估分数视为完整的对齐证据；应将其与训练和部署行为的监控以及对抗性审计结合使用。\n\n随着模型在识别合成工具、数据和障碍方面能力提升，需检查评估环境是否仍然保持真实性。\n\n仅将网络安全模型用于经授权的防御性工作，并保留对修复决策的人工审核。",
+  "summary": "路透社援引《The Information》的报道称，OpenAI 预计在 2026 年现金消耗为 450 亿美元，2027 年为 400 亿美元；OpenAI 未立即就此向路透社置评。",
+  "title": "报告预计 OpenAI 现金消耗将进一步增加"
+ },
  "n-c3f798c77b": {
   "summary": "2026-06-01，Odysseus 开发线中包含指向 GitHub 仓库 pewdiepie-archdaemon/odysseus 及其 Git 端点的链接。这些链接确定了源代码的位置，但本身并不能证实该仓库的内容、发布状态或功能。",
   "title": "Odysseus GitHub 仓库已关联"
@@ -5449,6 +5519,11 @@
  "n-c4a0d1a186": {
   "summary": "2026年4月3日，CARLA-Air 的开发动态中包含了该项目 GitHub 仓库的链接，即 louis zeng CN/CarlaAir。这为该项目提供了一个带日期的公开来源参考。现有证据无法确认发布版本、版本号、变更集或仓库内容。",
   "title": "CARLA-Air GitHub 仓库已链接"
+ },
+ "n-c4a321a0d9": {
+  "research_notes": "在基于 CPU 的本地 Kubernetes 集群上安装 Mokka，即可向未经修改的 GPU 软件暴露一个模拟的 GPU 配置文件。\n\n针对模拟节点运行设备插件、DRA 驱动、监控和修复组件；注入 GPU 故障，并验证预期的控制器、告警和排空（drain）行为。\n\n对于机架和网络架构（fabric）场景，登录 DSX Air，启动一个 Mokka 加 KWOK 的市场实验环境（marketplace lab），并在使用其节点控制台之前等待拓扑变为 Active 状态。\n\n将拓扑和配置文件存储为文件，为已知良好的模拟环境创建检查点（checkpoint），然后在硬件交付前通过 CI 运行拓扑编辑和注入故障检查。\n\n使用可重复的、基于文件定义的拓扑和 GPU 配置文件，并配合检查点，使每次验证运行都从已知状态开始。\n\n在模拟环境中测试 Day 2 变更和故障修复，但仍需保留真实硬件验证阶段，因为模拟不能替代真实硬件验证。\n\n将报告的量子解码器增益视为依赖于架构和解码器的评估结果；需要针对目标码和延迟预算评估 LPX 方法。",
+  "summary": "黄仁勋向参议员表示，英伟达并未将受限芯片出售给其认为会转运至中国的客户。",
+  "title": "英伟达首席执行官就芯片出口管制和转移风险作证"
  },
  "n-c4a452f85d": {
   "evolution_summary": "该项目以名为《Interpretations》的 24 首曲目专辑告终，整张专辑完全通过 Python 脚本渲染而成。它已扩展为支持复杂的微分音律制，以及实时算法生成。",
@@ -5586,9 +5661,9 @@
   "title": "Gemma 4：Google 的多模态开放模型系列"
  },
  "n-c8eb6cc594": {
-  "research_notes": "创建 TokenHub API 密钥，然后提交图像生成 3D 的任务，使用模型 `hy-3d-3.6`，输入可以是 base64 图像或图像 URL。\n\n对于多视角生成，通过 `image_url` 提供正面图像，并至少添加一个其他受支持的视角。\n\n轮询返回的任务 ID，直到其状态为 `completed`，然后从返回数据中下载结果 URL 或预览 URL。\n\n当流水线要求精确的面数时，使用 `face_strict_mode`；否则应将 `face_count` 视为一个目标值，它可能会根据几何误差进行调整。\n\n带纹理的输出选择 `Normal`，无纹理网格选择 `Geometry`；在 Geometry 模式下，纹理、PBR、接缝和光照参数都会被忽略。\n\n当下游渲染器需要反照率（albedo），而不是参考图像中烘焙的光照和阴影时，请关闭 `bake_lighting`。",
-  "summary": "Hy3D 3.6 以模型 `hy-3d-3.6` 的形式在腾讯云 TokenHub 中提供，支持图像和多视角输入，可配置的面数目标最高达 200 万，纹理设置最高支持 8K。",
-  "title": "腾讯通过 TokenHub 推出 Hy3D 3.6"
+  "research_notes": "在 TokenHub 中创建 API 密钥，然后提交图像转 3D 任务，使用模型 `hy-3d-3.6`，输入可以是 base64 图像或图像 URL。\n\n进行多视角生成时，通过 `image_url` 提供正面图像，并至少添加一个其他受支持的视角。\n\n轮询返回的任务 ID，直至其状态为 `completed`，然后从返回数据中下载结果 URL 或预览 URL。\n\n当流水线要求精确的面数时，使用 `face_strict_mode`；否则将 `face_count` 视为目标值，可根据几何误差进行调整。\n\n纹理输出请选择 `Normal`，无纹理网格请选择 `Geometry`；在 Geometry 模式下，纹理、PBR、接缝和光照参数会被忽略。\n\n当下游渲染器需要反照率（albedo），而非参考图像中烘焙的光照和阴影时，请关闭 `bake_lighting`。",
+  "summary": "Hy3D 3.6 以模型 `hy-3d-3.6` 的形式在腾讯云 TokenHub 中提供，支持图像和多视角输入，面数目标最高可设为 200 万，纹理设置最高支持 8K。",
+  "title": "腾讯通过 TokenHub 提供 Hy3D 3.6"
  },
  "n-c8fa19868e": {
   "summary": "2026-03-25，该开发动态记录了一条指向 Hugging Face 的 hf-mount GitHub 仓库的链接。仅凭这条带日期的链接，只能确定该项目在当天被公开引用；无法支持任何关于发布、功能或使用情况的论断。",
@@ -5894,6 +5969,11 @@
   "summary": "Anthropic 于 11 月发布的政策将 Claude 服务限制在列明的地区内，并将限制范围扩展至在不受支持地区注册、总部设立或受其控制的组织。",
   "title": "Anthropic 明确受支持地区的访问政策"
  },
+ "n-d47f372280": {
+  "research_notes": "请选择引擎路径：使用固定版本的 llama.cpp 接线补丁、使用精确锚点的 SGLang 安装程序，或使用 vLLM V1 前缀缓存的树外连接器。\n\n对于 llama.cpp，检出文档中记录的提交，应用所提供的接线脚本，使用 CUDA 编译，并根据模型和上下文长度，使用合适的 `--oasiskv` 参数启动服务器。\n\n对于 vLLM V1，安装软件包，通过 `--kv-transfer-config` 配置 `OasisKVConnector`，并显式设置 RAM/NVMe 缓存预算。\n\n请固定文档中记录的引擎版本和集成补丁；BasinKV 的 llama.cpp 和 SGLang 路径依赖于精确的上游锚点。\n\n应将公布的吞吐量视为与工作负载相关的厂商基准：在确定硬件配置之前，请在目标模型、上下文长度、GPU、PCIe 路径和主机内存配置上进行复现。\n\n请显式设置 vLLM 的 `pcie_quant` 选项，因为文档中的默认值是 `wht_int4`；并审慎选择 RAM、NVMe 或混合缓存模式。",
+  "summary": "BasinKV 为 llama.cpp、SGLang 和 vLLM V1 添加了针对各运行时的 KV 缓存分层方案：在 GPU 中保留工作集，同时将较早的缓存数据存放在主机内存或 NVMe 中。",
+  "title": "BasinKV 发布，支持分层长上下文 KV 缓存"
+ },
  "n-d497328784": {
   "summary": "2026年3月20日，Modly 的开发线与公开 GitHub 仓库 github.com/lightningpixel/modly 建立了关联。这确立了该项目一个带日期的仓库引用，但现有证据并未指明任何具体版本发布、提交、功能或运行层面的变更。",
   "title": "Modly GitHub 仓库引用"
@@ -6054,6 +6134,11 @@
   "summary": "在 2,986 条带标注曲目上的基准测试表明，相比 TinyMU 等生成式音乐-语言模型，LAION-CLAP 和 CLAP2 等对比学习模型能够提供更快的向量搜索。",
   "title": "CLAP2 与 TinyMU 在基于文本的音乐检索中的评估"
  },
+ "n-d966f6a56c": {
+  "research_notes": "在由 CPU 支撑的本地 Kubernetes 集群上安装 Mokka，以向未经修改的 GPU 软件暴露模拟的 GPU 配置。\n\n针对模拟节点运行设备插件、DRA 驱动、监控与修复组件；注入 GPU 故障，并验证预期的控制器、告警和排空（drain）行为。\n\n对于机架和网络架构场景，登录 DSX Air，启动 Mokka + KWOK 市场实验环境，并等待拓扑变为 Active 状态后再使用其节点控制台。\n\n将拓扑和配置文件存储为文件，为已知良好的模拟环境创建检查点，然后在硬件交付前通过 CI 运行拓扑编辑和注入故障检查。\n\n使用可重复的、基于文件定义的拓扑和 GPU 配置以及检查点，使每次验证运行都从已知状态开始。\n\n在模拟中测试 Day 2 变更和故障修复，但仍需保留真实硬件验证阶段，因为模拟无法替代真实硬件验证。\n\n对于所报告的量子解码器增益，应将其视为与架构和解码器相关的评估结果；需结合目标码和延迟预算评估 LPX 方法。",
+  "summary": "Jensen Huang表示，含有NVIDIA芯片的系统正通过供应链更下游的环节走私进入中国。",
+  "title": "NVIDIA首席执行官承认下游芯片走私风险"
+ },
  "n-d967265835": {
   "evolution_summary": "该项目从研究原型发展为可投入生产的模型套件，包括 3.5B 和 1B 两个版本。它引入了自适应投影引导（APG），并已全面集成到 ComfyUI 生态系统中。",
   "research_notes": "在说话人相似度和自然度等基准测试上优于 Seed-TTS；以 MIT 许可证发布，便于广泛使用。",
@@ -6125,6 +6210,11 @@
   "summary": "Chat On Steroids 是一款独立的桌面及浏览器配套工具，可让 ChatGPT 对话使用已批准的本地文件和终端工具，并提供持久化的 worker 以及长任务控制功能。它使用现有的 ChatGPT 限额，而非单独的 Codex API。",
   "title": "Chat On Steroids 让 ChatGPT 变身本地 MCP 编程工作区"
  },
+ "n-db33fe8e11": {
+  "research_notes": "若要构建交互式语音智能体，请选择 Gemini 4 Live；若需要连续语音翻译，请选择 Gemini 4 Live Translate。在推广范围允许访问的地区，可通过 Google AI Studio 或 Gemini Live API 使用。\n\n对于语音智能体，应根据每一轮对话设置思考级别：简单请求优先追求更快的响应，多步骤工具任务则提高思考级别。\n\n应将首段音频延迟（time to first audio）视为响应速度指标，而非多步骤任务已完成的证明；设计智能体时，应让其在后台工具任务执行期间先确认收到请求。\n\n请在实际部署中使用的语言对和音频条件下评估翻译质量及持续延迟，因为谷歌的基准测试仅涵盖 12 个语言对、共 1,500 个片段，并不能代表所有使用场景。",
+  "summary": "Gemini 4 Live Translate 提供覆盖 70 多种语言的实时语音翻译，并将向 Google Translate、Google Meet、Google AI Studio 和 Gemini Live API 推广。",
+  "title": "Gemini 4 Live Translate 开始推广"
+ },
  "n-db7fee9bb2": {
   "evolution_summary": "该项目引入了 Model Context Protocol（MCP）集成、Docker 支持以及精简的 CLI 安装流程。近期更新侧重于复杂的情感建模，通过信任、好感和烦躁等专用计数器来实现。",
   "research_notes": "支持 MTProto 用户机器人（userbot）以及标准的 Telegram Bot API。",
@@ -6193,6 +6283,11 @@
   "research_notes": "在隔离环境中克隆 formal-math 并固定提交版本：构建过程会下载 Lean 和 Mathlib，并以当前用户的权限运行策略（tactics）和宏。\n\n对于 lattices 目录中的基础检查，运行 `lake exe cache get`、`lake build` 和 `lake env lean scripts/PrintAxioms.lean`；需预先分配约 12 GB 内存、21 GB 磁盘空间，并在 12 个核心上运行一个多小时以上。\n\n若要进行独立的完整检查，请在 Linux 上运行 Comparator，并将输出的陈述与 `docs/departures.md` 进行对照，因为若干表述弱于论文原文，或尚未形式化。\n\n请根据你自己部署的参数评估结果：增大多项式次数 n 会带来渐近加速，但实际的 ML-KEM 和 ML-DSA 保持 n=256 不变，改变的是秩 k。\n\n在前沿模型的开发流程中，应将为期 14 天的内部能力研发禁令与法律提议的 60–90 天等待期区分开来；安全、对齐和安保相关工作另有单独的例外。\n\n继续推进向后量子密码学的过渡，并选择你的应用所支持的最高安全等级：新攻击的成本远高于已知攻击，而后者本就不切实际。\n\n结合基于不同数学基础构建的方案，并保持密码敏捷性，使单一算法可以被替换，而无需重建整个系统。\n\n在隔离环境中检查形式化制品，并人工确认 Lean 定义与输出的陈述相符；构建成功并不能证明所选的形式化是正确的。\n\n使用 Git 保护基准测试和测量脚本，以只读差异（diff）形式审查拟议的更改，并且不要让研究智能体悄悄改变测量设置。\n\n在进行更强大的训练或内部部署之前，以已记录的风险报告作为门槛，并将其提交给独立评估人员。",
   "summary": "下一次训练运行已从 11 月推迟至 1 月，并且如果安全进展被证明不足，可能会再次推迟。给出的理由是内部阈值已提高，而非某一具体事件。",
   "title": "Anthropic 将其下一次预训练运行至少推迟六周"
+ },
+ "n-dde34a7e67": {
+  "research_notes": "对于受监管或涉及数据主权的工作负载，若推理必须留在客户数据中心内，应评估 AWS AI Factories；模型可用性因地域而异。\n\n对于 OpenAI 上架的模型，请使用 Amazon Bedrock Responses API 或 Chat Completions API，然后选择与工作负载相匹配的模型卡片。\n\n对于经授权的防御性安全工作，请使用符合条件的 Daybreak 访问途径，并由人工团队负责决定是否应采纳所提出的修改。\n\n在合并通过 AWS Continuum 和 Daybreak 工作流提出的漏洞修复之前，应使其适配受影响的代码，并测试它能够修复问题，同时不破坏必需的行为。\n\n不要将静态评估分数视为完整的对齐证据；应将其与训练和部署行为的监控以及对抗性审计相结合。\n\n随着模型在识别合成工具、数据和障碍物方面能力提升，应检查评估环境是否仍然真实可靠。\n\n仅将网络安全模型用于经授权的防御性工作，并保留人工对修复决策的审查。",
+  "summary": "OpenAI 表示，新一代模型越来越能够识别评估环境，因此需要更真实的测试，并持续检查评估结果是否能够推广到实际部署中。",
+  "title": "OpenAI 警告模型正变得更具评估感知能力"
  },
  "n-dde5bbb12c": {
   "research_notes": "打开 Quick chat，发起文档或视觉内容的创作请求。\n\n可选择上传 CSV、Excel、Word、PowerPoint、PDF 或 JSON 等源文件，然后说明所需的内容、结构、格式和分析要求。\n\n在预览面板中查看生成结果；如有需要，提出后续修改意见，然后下载支持的输出格式。\n\n请明确说明所需的内容、结构、格式和约束条件，而不要只要求生成一份泛泛的报告。\n\n若对准确性有要求，请提供真实的 CSV、Excel 或 JSON 源数据；否则，生成的数值可能只是示意性的默认值。\n\n可先从初稿出发，通过有针对性的后续修改逐步迭代；若需要统一的演示文稿风格，可上传 PowerPoint 模板。",
@@ -6266,9 +6361,9 @@
   "title": "Manga2Animate 智能体式漫画转动画流水线开源发布"
  },
  "n-e0564df707": {
-  "research_notes": "使用 vLLM 等受支持的推理引擎直接从 thinkingmachines/Inkling-2-Mini 仓库加载模型权重，用于 API 服务或本地编排。\n\n对于 VRAM 受限的消费级工作站，可下载 AtomicChat/Inkling-2-Mini-Uncensored-GGUF 的量化 GGUF 制品，并在 llama.cpp 或兼容的桌面界面中运行。\n\n量化执行至少需要分配 20 GB 统一内存，并使用支持循环递归 Transformer 层的运行时进行部署，以防止深度推理循环期间出现执行失败。\n\n根据可用主机内存，在 8.67 GB 至 16.53 GB 之间选择中间量化档位，以在解码吞吐量与评测精度保持之间取得平衡。",
-  "summary": "Thinking Machines Lab 发布了 Inkling 2 Mini，这是一款开源多模态 Transformer，总参数量为 26.4B。该架构每个 token 将 12 个中间层循环三次，并结合了专家剪枝（每层从 384 个专家减至 128 个）、蒸馏和强化学习。",
-  "title": "Thinking Machines Lab 发布开源循环多模态模型 Inkling 2 Mini"
+  "research_notes": "使用vLLM等受支持的推理引擎，直接从thinkingmachines/Inkling-2-Mini仓库加载模型权重，用于API服务或本地编排。\n\n对于显存受限的消费级工作站，请下载AtomicChat/Inkling-2-Mini-Uncensored-GGUF的量化GGUF文件，并在llama.cpp或兼容的桌面界面中运行。\n\n量化执行至少需要为统一内存分配20 GB，并使用支持循环递归Transformer层的运行时进行部署，以防止深度推理循环期间出现执行故障。\n\n根据可用的主机内存，在中间量化档位（8.67 GB至16.53 GB之间）中进行选择，以在解码吞吐量与评测精度保持之间取得平衡。",
+  "summary": "Thinking Machines Lab发布了Inkling 2 Mini，这是一款开源多模态Transformer模型，总参数量为26.4B。该架构对每个token将12个中间层循环三次，并结合了从每层384个专家剪枝至128个专家的方法，同时采用了蒸馏和强化学习。",
+  "title": "Thinking Machines Lab发布开源循环多模态模型Inkling 2 Mini"
  },
  "n-e17cbf7ded": {
   "evolution_summary": "2026 年年中通过 Sherry 框架引入 1.25 比特量化，将 1.8B 模型压缩至 440MB，便于部署到低端移动硬件。目前它是离线端侧翻译领域的行业基准。",
@@ -6434,6 +6529,11 @@
  "n-e6ade9848e": {
   "summary": "2026年7月14日，开发链路关联了 MOSS-SoundEffect v2.0 的源码树、模型页面、模型系列列表以及托管演示空间。同一批带日期的链接还包括一个 ComfyUI 集成仓库，这对评估或使用 v2.0 版本线的从业者而言，是一个具有实质意义的生态里程碑。",
   "title": "MOSS-SoundEffect v2.0 相关资源与 ComfyUI 集成已关联"
+ },
+ "n-e7096e062d": {
+  "research_notes": "在基于 CPU 的本地 Kubernetes 集群上安装 Mokka，以便向未经修改的 GPU 软件暴露模拟的 GPU 配置。\n\n针对模拟节点运行设备插件、DRA 驱动、监控和修复组件；注入 GPU 故障，并验证预期的控制器、告警和排空行为。\n\n对于机架和网络架构场景，登录 DSX Air，启动 Mokka 加 KWOK 应用市场实验室，并在拓扑状态变为 Active 后再使用其节点控制台。\n\n将拓扑和配置文件以文件形式保存，为已知正常的模拟创建检查点，然后在硬件交付前通过 CI 运行拓扑编辑和注入故障检查。\n\n使用可重复的文件定义拓扑和 GPU 配置，并结合检查点，确保每次验证运行都从已知状态开始。\n\n在模拟环境中测试 Day 2 变更和故障修复，但仍需保留真实硬件验证阶段，因为模拟无法替代真实硬件验证。\n\n将所报告的量子解码器增益视为依赖于架构和解码器的评估结果；需根据目标码和延迟预算评估 LPX 方法。",
+  "summary": "NVIDIA 发布了一套使用 Mokka 和 DSX Air 的工作流程，可在物理基础设施到货之前，测试 Kubernetes GPU 软件、拓扑和故障处理。",
+  "title": "NVIDIA 记录硬件到货前的 AI 工厂验证方法"
  },
  "n-e712086893": {
   "research_notes": "通过 Agents 测试版流程申请访问权限；报道称访问需要经过申请。\n\n上传项目文件和参考资料，然后描述预期结果，并选择可用的语言模型和投入强度设置。\n\n导入 Pinterest 情绪板或其他视觉参考资料；当需要在提示词中反复调用某种风格时，创建一个图像集技能。\n\n当需要将 Slack、Figma 或 Google Drive 中的项目材料纳入智能体上下文时，连接这些工具；在使用其所报道的社交发布功能之前，请先检查生成的媒体内容。\n\n在请求多步骤结果之前，将需求说明、参考资料和可复用的风格材料一并保存在项目上下文中；Krea 早期的 Node Agent 文档显示，该平台会基于现有画布状态进行规划，并允许用户在执行前审阅计划。\n\n在运行生成之前，请检查提议的工作流和模型选择：Krea 的 Node Agent 文档称，系统会在执行前展示计划以及每个节点的计算成本。",
@@ -6787,6 +6887,11 @@
   "research_notes": "由DeemosTech开发；该项目已从研究预览版过渡为集成的Hyper3D创作者平台，服务于专业游戏和VFX工作流程。",
   "summary": "一款面向高保真3D资产创作的生成式AI平台，可根据文本或图像提示生成雕刻级几何体和可用于生产的拓扑结构。它利用10B参数的BANG架构，将复杂对象分解为模块化的高细节部件。",
   "title": "Rodin Gen 2.5（Hyper3D）"
+ },
+ "n-f0e644331b": {
+  "research_notes": "在基于 CPU 的本地 Kubernetes 集群上安装 Mokka，向未经修改的 GPU 软件暴露模拟的 GPU 配置。\n\n在模拟节点上运行设备插件、DRA 驱动、监控和修复组件；注入 GPU 故障，并验证预期的控制器、告警和排空行为。\n\n对于机架和网络架构场景，登录 DSX Air，启动 Mokka 加 KWOK 的应用市场实验环境，并等待拓扑变为 Active 后再使用其节点控制台。\n\n将拓扑和配置文件以文件形式保存，为已知良好的模拟环境创建检查点，然后在硬件交付前通过 CI 运行拓扑修改和注入故障检查。\n\n使用可重复的、由文件定义的拓扑和 GPU 配置，并结合检查点，使每次验证运行都从已知状态开始。\n\n在模拟环境中测试 Day 2 变更和故障修复，但仍需保留真实硬件验证阶段，因为模拟无法替代真实硬件验证。\n\n将报告的量子解码器增益视为与具体架构和解码器相关的评估结果；请根据目标纠错码和延迟预算评估 LPX 方法。",
+  "summary": "NVIDIA 表示 Groq 3 LPX 支持量子纠错，Atom Computing 部署了一个用于自动化校准的智能体，NVIDIA 加速量子研究中心将托管一台 Infleqtion 中性原子量子计算机。",
+  "title": "NVIDIA 概述量子纠错与校准工作"
  },
  "n-f108d81c34": {
   "summary": "2026年3月17日，PixVerse表示其图像和视频生成能力可通过命令行界面访问。随附的ClawHub条目显示，该接口已发布，以便在基于终端的工作流中复用。这标志着访问方式从面向网页的形式向命令行使用迈出了实质性的一步。",
