@@ -1,0 +1,11 @@
+{
+ "id": "n-8234a5f861",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Lege einen QwenCloud/Model-Studio-Workspace an und bewahre dessen langlebigen API-Schlüssel auf dem Anwendungsserver auf.\n\nÖffne eine regionale WebSocket-Verbindung mit der Modell-ID `qwen3.8-livetranslate-flash-realtime` und warte auf `session.created`, bevor du `session.update` sendest.\n\nLege die Zielsprache und `output_modalities` fest; für reine Audioeingabe verwende Audio, und aktiviere Audio plus Video nur dann, wenn visueller Kontext benötigt wird.\n\nStreame Audio mit `input_audio_buffer.append`, verarbeite `response.text.delta` bzw. `response.audio_transcript.delta` in der richtigen Reihenfolge und dekodiere Audio-Chunks, wenn Sprachausgabe aktiviert ist.\n\nSende nach dem letzten Audio `session.finish` und halte die Verbindung offen, bis `session.finished` eintrifft.\n\nBewahre langlebige API-Schlüssel auf dem Server auf; bette sie nicht in eine Browser- oder Mobile-Anwendung ein.\n\nWarte auf `session.updated`, bevor du Medien sendest, und betrachte Server-Ereignisse statt einer erfolgreichen Verbindung als Abschlusssignal.\n\nVerwende das 3.8-spezifische Ereignisschema und nicht die Request-Felder von Qwen3.5 oder Omni; die dokumentierten Feldnamen unterscheiden sich.\n\nFür den standardmäßigen PCM-Pfad von 3.8 liefere Eingabe mit 16 kHz und gib übersetzte Audiodaten als 24-kHz-PCM wieder; verwende in Mikrofon-Demos Kopfhörer, damit übersetzte Sprache nicht erneut in die Eingabe gelangt.\n\nVerwende eine kleine, kuratierte Hotword-Liste für feste Terminologie; der Leitfaden empfiehlt höchstens 1.000 Hotwords.",
+ "source_sha256": "9b20310ec8a2a786627ff4ad3e5076e12ae14a1de4ef5bb629b4c6ded62b3086",
+ "summary": "Qwen3.8-LiveTranslate unterstützt sprecherbewusste Übersetzung und das Klonen der Quellstimme für übersetzte Sprachausgabe; gesprochene Ausgabe ist auf 29 Sprachen beschränkt.",
+ "title": "Qwen3.8-LiveTranslate bringt stimmerhaltendes Dolmetschen",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

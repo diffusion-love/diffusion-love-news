@@ -1,0 +1,11 @@
+{
+ "id": "n-affaded3ec",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Lege einen QwenCloud/Model-Studio-Workspace an und bewahre den langlebigen API-Schlüssel auf dem Anwendungsserver auf.\n\nÖffne eine regionale WebSocket-Verbindung mit der Modell-ID `qwen3.8-livetranslate-flash-realtime` und warte auf `session.created`, bevor du `session.update` sendest.\n\nLege die Zielsprache und `output_modalities` fest; für reine Audioverarbeitung verwende Audioeingabe, und aktiviere Audio plus Video nur dann, wenn visueller Kontext benötigt wird.\n\nStreame Audio mit `input_audio_buffer.append`, verarbeite `response.text.delta` oder `response.audio_transcript.delta` in der richtigen Reihenfolge und dekodiere Audio-Chunks, wenn Sprachausgabe aktiviert ist.\n\nSende nach dem letzten Audiosegment `session.finish` und halte die Verbindung offen, bis `session.finished` eintrifft.\n\nBewahre langlebige API-Schlüssel auf dem Server auf; bette sie nicht in eine Browser- oder Mobile-Anwendung ein.\n\nWarte auf `session.updated`, bevor du Medien sendest, und betrachte Server-Events, nicht eine erfolgreiche Verbindung, als Abschlusssignal.\n\nVerwende das ereignisschema für 3.8 statt Anfragefelder von Qwen3.5 oder Omni wiederzuverwenden; die dokumentierten Feldnamen unterscheiden sich.\n\nFür den standardmäßigen PCM-Pfad von 3.8 stelle die Eingabe mit 16 kHz bereit und gib übersetzte Audioinhalte mit 24 kHz PCM wieder; verwende in Mikrofon-Demos Kopfhörer, damit übersetzte Sprache nicht wieder in die Eingabe gelangt.\n\nVerwende für feste Fachbegriffe eine kleine, kuratierte Hotword-Liste; der Leitfaden empfiehlt nicht mehr als 1,000 Hotwords.",
+ "source_sha256": "66ad944410a3e46fc86c2022feede42bf59fb2e9c8128f2fcfb327cce4136752",
+ "summary": "Qwen3.8-LiveTranslate bietet Sprechertrennung, zweisprachige Übersetzung in Text und Sprache sowie optionalen visuellen Kontext über die Echtzeit-API von QwenCloud.",
+ "title": "Qwen3.8-LiveTranslate: Veröffentlichung für Echtzeit-Dolmetschen",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

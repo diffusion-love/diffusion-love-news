@@ -1,0 +1,11 @@
+{
+ "id": "n-8234a5f861",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Créez un espace de travail QwenCloud/Model Studio et conservez sa clé API à longue durée de vie sur le serveur d'application.\n\nOuvrez une connexion WebSocket régionale en utilisant l'identifiant de modèle `qwen3.8-livetranslate-flash-realtime`, puis attendez `session.created` avant d'envoyer `session.update`.\n\nDéfinissez la langue cible et `output_modalities` ; pour un flux audio seul, utilisez une entrée audio, et n'activez l'audio plus vidéo que lorsqu'un contexte visuel est nécessaire.\n\nDiffusez l'audio avec `input_audio_buffer.append`, consommez `response.text.delta` ou `response.audio_transcript.delta` dans l'ordre, et décodez les fragments audio lorsque la sortie vocale est activée.\n\nAprès le dernier audio, envoyez `session.finish` et gardez la connexion ouverte jusqu'à l'arrivée de `session.finished`.\n\nConservez les clés API à longue durée de vie côté serveur ; ne les intégrez pas dans une application navigateur ou mobile.\n\nAttendez `session.updated` avant d'envoyer des médias, et considérez les événements serveur plutôt que la simple réussite de la connexion comme signal de fin.\n\nUtilisez le schéma d'événements propre à la version 3.8 plutôt que de réutiliser les champs de requête de Qwen3.5 ou Omni ; les noms de champs documentés diffèrent.\n\nPour le chemin PCM par défaut de la 3.8, fournissez une entrée à 16 kHz et lisez l'audio traduit en PCM à 24 kHz ; utilisez un casque dans les démonstrations au micro pour éviter de réinjecter la parole traduite dans l'entrée.\n\nUtilisez une liste de hotwords restreinte et soigneusement sélectionnée pour la terminologie fixe ; le guide recommande de ne pas dépasser 1 000 hotwords.",
+ "source_sha256": "9b20310ec8a2a786627ff4ad3e5076e12ae14a1de4ef5bb629b4c6ded62b3086",
+ "summary": "Qwen3.8-LiveTranslate prend en charge la traduction tenant compte du locuteur et le clonage de la voix source pour la parole traduite ; la sortie vocale est limitée à 29 langues.",
+ "title": "Qwen3.8-LiveTranslate ajoute l'interprétation préservant la voix",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

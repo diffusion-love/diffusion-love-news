@@ -1,0 +1,11 @@
+{
+ "id": "n-adba000e8a",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Lisez la fiche modèle et le README en amont, puis choisissez une voie d'intégration compatible avec un modèle de base pré-entraîné plutôt qu'un flux de travail reposant sur un chat template.\n\nPour Transformers, installez la pile de référence documentée, chargez le tokenizer et le checkpoint de modèle de langage causal avec le code distant activé, des poids en BF16 et un device map automatique.\n\nPour le service, utilisez une configuration vLLM ou SGLang prise en charge et envoyez des requêtes de complétion ; validez le comportement de génération sur des prompts représentatifs avant d'ajouter une interface destinée aux utilisateurs.\n\nPour les expérimentations sur silicium Apple, téléchargez la conversion MLX séparée dans un environnement isolé, inspectez son code personnalisé et exécutez son exemple d'inférence borné avant de vous y fier.\n\nConsidérez les sorties comme des complétions brutes d'un modèle de base : ajoutez des contrôles de post-entraînement et comportementaux pour la tâche visée, puis testez-les avant toute mise en production.\n\nUtilisez les protocoles publiés WikiWebFacts et HardMultiQA comme entrées reproductibles d'évaluation factuelle en russe, mais ajoutez une évaluation indépendante pour le domaine visé.\n\nFixez (épinglez) et examinez séparément le code de conversion communautaire et la révision source, distinctement des poids amont ; la conversion MLX exécute du code de modèle local personnalisé et n'implémente pas MTP.",
+ "source_sha256": "53c7d66a1d10a2598452b721a39e47cd7a72262b56cc36c076a0a06ad4887afc",
+ "summary": "La publication comprend les ressources d'évaluation factuelle en russe WikiWebFacts et HardMultiQA, ainsi que leurs protocoles.",
+ "title": "Ressources de recherche AliceAI-Foundation-80B-A3B-Base publiées",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

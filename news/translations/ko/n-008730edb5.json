@@ -1,0 +1,11 @@
+{
+ "id": "n-008730edb5",
+ "lang": "ko",
+ "model": "claude-haiku-5-5",
+ "research_notes": "장기 실행 에이전트 개발, 복잡한 분석, 다단계 도구 작업에는 Opus 5.5를 선택하십시오. 저비용 대용량 트래픽에는 Sonnet과 Haiku를 비교해 보십시오.\n\nClaude API에서는 날짜 접미사 없이 고정 모델 식별자 claude-opus-5-5를 지정하십시오. Bedrock, Google Cloud, Microsoft Foundry의 경우에는 해당 플랫폼의 식별자를 사용하십시오.\n\n수동 thinking 예산을 전달하지 마십시오. thinking 기능을 비활성화하지도 마십시오. thinking 필드를 비워 두거나 adaptive로 설정하고, low에서 max까지의 effort로 사고 깊이를 조절하십시오.\n\ntool_choice는 auto 또는 none을 사용하십시오. any와 tool을 강제하는 설정은 모델이 거부합니다. 도구 스키마를 보장해야 한다면 strict tool use를 적용하십시오.\n\nClaude API와 Google Cloud에서 컴퓨터 사용 기능을 쓰려면 computer_toolset_20260801로 전환하십시오. 기존 computer_20251124는 해당 환경에서 400 오류를 반환하지만, Bedrock에서는 여전히 작동합니다.\n\n반복적으로 사용되는 긴 컨텍스트에는 프롬프트 캐싱을 활성화하십시오. 캐시 가능한 프롬프트의 최소 단위는 512 토큰이며, 캐시 읽기 비용은 100만 토큰당 $0.20입니다.\n\n마이그레이션 후에는 각 effort 수준에서 자체 평가(eval)를 다시 실행하십시오. 연산 자원의 분배가 달라졌으며, Opus 5.5의 기본 effort는 medium입니다.\n\n대화를 이어갈 때는 thinking 블록을 응답과 함께 유지하십시오. 모델의 추론은 대화 이력과 연결되어 있으므로 턴 사이에서 올바르게 전달되어야 합니다.\n\n저비용 비동기 처리에는 Message Batches를 사용하십시오. 빠른 모드(fast mode)는 지연 시간 단축이 토큰 가격 두 배를 정당화할 때만 활성화하십시오.\n\nClaude Code는 최소한 모델 서버가 요구하는 버전으로 업데이트하십시오. 이전 안정 빌드를 사용하던 사용자는 claude_code_version_too_old 및 400 오류를 받았습니다.\n\n보안 작업의 경우 거부(refusal) 처리와 대체 수단인 수동 검토를 계획에 포함하십시오. 한 사용자는 모델이 잠재적 취약점을 발견했지만 사이버 안전장치로 인해 후속 조사가 중단되었다고 보고했습니다.",
+ "source_sha256": "790dd249a7c8425feefbc5783c783abf3951f278145b707add6a78fdddbe449e",
+ "summary": "Claude Opus 5.5는 장기 실행 에이전트 프로그래밍과 지식 업무를 위해 설계되었으며, 1M 토큰 컨텍스트와 항상 켜져 있는 적응형 thinking을 갖추고 있습니다.",
+ "title": "Anthropic, Claude Opus 5.5 출시",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

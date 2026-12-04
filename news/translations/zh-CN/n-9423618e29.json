@@ -1,0 +1,11 @@
+{
+ "id": "n-9423618e29",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "请先阅读模型卡和上游 README，然后选择与预训练基座模型兼容的集成路径，而不是聊天模板工作流。\n\n对于 Transformers，安装文档中给出的参考环境，加载 tokenizer 和因果语言模型 checkpoint，并启用 remote code、使用 BF16 权重和自动设备映射（device map）。\n\n对于服务部署，使用受支持的 vLLM 或 SGLang 环境并发送补全（completion）请求；在接入面向用户的界面之前，先用具有代表性的提示词验证生成行为。\n\n对于 Apple 芯片上的实验，将单独发布的 MLX 转换版本下载到隔离环境中，检查其自定义代码，并在依赖它之前运行其有界的推理示例。\n\n应将输出视为原始基座模型的补全结果：为目标任务添加后训练和行为控制，并在投入生产使用之前进行测试。\n\n可以将已发布的 WikiWebFacts 和 HardMultiQA 协议用作可复现的俄语事实性评测输入，但仍需针对目标领域进行独立评估。\n\n对社区转换代码和源版本应与上游权重分开固定版本并进行审查；MLX 转换版本会执行本地自定义模型代码，且并未实现 MTP。",
+ "source_sha256": "b90e6fc36ca907a8b3dff325dfd97acff76310225b756297b9c97ffd2e34f4e7",
+ "summary": "上游文档表明，该模型是一个从头训练的基座模型，总参数量为 80B，每个 token 激活参数量为 3B，采用混合 MoE 架构。",
+ "title": "AliceAI-Foundation-80B-A3B-Base 模型发布",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

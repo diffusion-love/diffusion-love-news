@@ -1,0 +1,11 @@
+{
+ "id": "n-23edf1b1a8",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Choisissez un checkpoint adapté à la charge de travail : la version positionne les modèles 0.8B et 2B pour les volumes élevés, les modèles 4B et 9B comme points de départ généraux, et le modèle 27B lorsqu'une mauvaise décision est plus coûteuse.\n\nServez les poids BF16 avec la configuration SGLang documentée, ou utilisez un backend vLLM ou llama.cpp pris en charge via l'adaptateur.\n\nEnvoyez le contexte dans state, ainsi qu'une ou plusieurs questions Choice, Noul ou Score accompagnées de critères propres à l'application ; lisez la clé sélectionnée et la distribution de probabilités complète dans la réponse.\n\nPour un déploiement local quantifié, utilisez les poids GGUF correspondants, le projecteur et le tokenizer ; ne faites tourner qu'un serveur à la fois, car les exemples SGLang et llama.cpp documentés utilisent le même port.\n\nTraitez les étiquettes, les critères et les schémas de prompts comme une logique applicative versionnée ; des critères ambigus et un contexte manquant peuvent néanmoins produire des erreurs avec une grande confiance.\n\nDéfinissez les seuils de routage automatique à partir de données de service étiquetées et représentatives, mesurez la couverture automatisée et le taux d'erreur à chaque seuil, puis validez le seuil retenu sur de nouveaux cas.\n\nDirigez les cas à faible confiance vers une revue humaine et revalidez les seuils après tout changement de checkpoint, de quantification, de schéma de prompt, de backend ou de mix de trafic.\n\nÉvaluez les checkpoints quantifiés séparément : la précision globale peut masquer des changements dans la calibration des probabilités ou dans le comportement par étiquette.",
+ "source_sha256": "7945103e37061cba62b98336a4de3c95345603e00b7c54ae260bf5b7fc98314b",
+ "summary": "T-Decision-1 fournit des probabilités de choix contraint en cinq tailles, y compris des variantes GGUF ; le déploiement local avec llama.cpp requiert les paramètres d'attention bidirectionnelle documentés.",
+ "title": "La famille T-Decision-1 de cinq modèles de décision publiée sous Apache 2.0",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

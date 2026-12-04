@@ -1,0 +1,11 @@
+{
+ "id": "n-2b9701d8ea",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Créez un espace de travail QwenCloud/Model Studio et conservez votre clé API longue durée sur le serveur d'application.\n\nOuvrez une connexion WebSocket régionale en utilisant l'identifiant de modèle `qwen3.8-livetranslate-flash-realtime`, puis attendez `session.created` avant d'envoyer `session.update`.\n\nDéfinissez la langue cible et `output_modalities` ; pour un fonctionnement audio seul, utilisez une entrée audio, et n'activez l'audio plus vidéo que lorsque le contexte visuel est nécessaire.\n\nDiffusez l'audio avec `input_audio_buffer.append`, traitez `response.text.delta` ou `response.audio_transcript.delta` dans l'ordre, et décodez les fragments audio lorsque la sortie vocale est activée.\n\nAprès le dernier audio, envoyez `session.finish` et gardez la connexion ouverte jusqu'à l'arrivée de `session.finished`.\n\nConservez les clés API longue durée sur le serveur ; ne les intégrez pas dans une application navigateur ou mobile.\n\nAttendez `session.updated` avant d'envoyer des flux média, et considérez les événements serveur plutôt que la simple réussite de la connexion comme signal de fin.\n\nUtilisez le schéma d'événements spécifique à la version 3.8 plutôt que de réutiliser les champs de requête de Qwen3.5 ou Omni ; les noms de champs documentés diffèrent.\n\nPour le chemin PCM par défaut de la version 3.8, fournissez une entrée à 16 kHz et lisez l'audio traduit en PCM à 24 kHz ; utilisez un casque dans les démonstrations au microphone pour éviter de réinjecter la parole traduite dans l'entrée.\n\nUtilisez une liste de mots-clés (hotwords) restreinte et soigneusement sélectionnée pour la terminologie fixe ; le guide recommande de ne pas dépasser 1 000 mots-clés.",
+ "source_sha256": "ad989604fe39ce7ac1153cab1d68bad3cd1daed1d001f19722829351310caff4",
+ "summary": "Qwen3.8-LiveTranslate est un modèle d'interprétation en temps réel hébergé, prenant en charge 60 langues en entrée et une sortie vocale dans 29 langues.",
+ "title": "Disponibilité de Qwen3.8-LiveTranslate signalée",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

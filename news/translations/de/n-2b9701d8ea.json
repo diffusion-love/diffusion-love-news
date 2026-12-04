@@ -1,0 +1,11 @@
+{
+ "id": "n-2b9701d8ea",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Erstellen Sie einen QwenCloud/Model-Studio-Workspace und bewahren Sie den langlebigen API-Schlüssel auf dem Anwendungsserver auf.\n\nÖffnen Sie eine regionale WebSocket-Verbindung mit der Modell-ID `qwen3.8-livetranslate-flash-realtime` und warten Sie dann auf `session.created`, bevor Sie `session.update` senden.\n\nLegen Sie die Zielsprache und `output_modalities` fest; für reine Audioausgabe verwenden Sie Audioeingabe, und aktivieren Sie Audio-plus-Video nur, wenn visueller Kontext benötigt wird.\n\nStreamen Sie Audio mit `input_audio_buffer.append`, verarbeiten Sie `response.text.delta` bzw. `response.audio_transcript.delta` in der richtigen Reihenfolge und dekodieren Sie Audio-Chunks, wenn Sprachausgabe aktiviert ist.\n\nSenden Sie nach dem letzten Audiosignal `session.finish` und halten Sie die Verbindung offen, bis `session.finished` eintrifft.\n\nBewahren Sie langlebige API-Schlüssel auf dem Server auf; betten Sie sie nicht in eine Browser- oder Mobilanwendung ein.\n\nWarten Sie auf `session.updated`, bevor Sie Medien senden, und betrachten Sie Server-Events statt einer erfolgreichen Verbindung als Abschlusssignal.\n\nVerwenden Sie das ereignisschema-spezifische Format für 3.8 statt Anfragefelder von Qwen3.5 oder Omni wiederzuverwenden; die dokumentierten Feldnamen unterscheiden sich.\n\nFür den standardmäßigen PCM-Pfad von 3.8 stellen Sie Eingabe mit 16 kHz bereit und spielen Sie übersetzte Audiodaten als 24-kHz-PCM ab; verwenden Sie in Mikrofon-Demos Kopfhörer, damit übersetzte Sprache nicht wieder in die Eingabe gelangt.\n\nVerwenden Sie für feste Fachbegriffe eine kleine, kuratierte Hotword-Liste; der Leitfaden empfiehlt höchstens 1,000 Hotwords.",
+ "source_sha256": "ad989604fe39ce7ac1153cab1d68bad3cd1daed1d001f19722829351310caff4",
+ "summary": "Qwen3.8-LiveTranslate ist ein gehostetes Echtzeit-Dolmetschmodell mit 60 Eingabesprachen und Sprachausgabe in 29 Sprachen.",
+ "title": "Verfügbarkeit von Qwen3.8-LiveTranslate gemeldet",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}
