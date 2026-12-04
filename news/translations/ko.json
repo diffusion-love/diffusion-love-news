@@ -13,6 +13,11 @@
   "summary": "Tencent는 Hy3D 3.6을 고폴리곤 지오메트리와 PBR 텍스처를 위한 3D 에셋 생성 모델로 소개하며, TokenHub와 선별된 Tencent 크리에이티브 제품을 통해 제공된다고 밝혔습니다.",
   "title": "Hy3D 3.6, Tencent 3D 생성 라인업을 확장하다"
  },
+ "n-0069da733a": {
+  "research_notes": "SDXL 호환 ControlNet 체크포인트를 로드한 다음, SDXL 기본 모델, ControlNet, 선택적으로 VAE를 사용해 StableDiffusionXLControlNetPipeline을 구성합니다.\n\n체크포인트의 신호에 맞는 제어 이미지(예: Canny 엣지 또는 깊이 맵)를 준비하고, 프롬프트와 함께 파이프라인에 전달합니다.\n\n사용자 정의 SDXL 어댑터의 경우, SDXL 기본 모델을 대상으로 train_controlnet_sdxl.py를 사용해 학습한 뒤, 저장된 ControlNet을 추론을 위해 SDXL 파이프라인에 로드합니다.\n\n먼저 controlnet_conditioning_scale을 조정하세요. 공식 SDXL 예제는 0.5를 사용하며, API는 ControlNet마다 별도의 스케일을 지정할 수 있습니다.\n\n제어 신호를 디노이징 과정의 일부에만 적용해야 할 때는 control_guidance_start와 control_guidance_end를 사용합니다.\n\n로컬에서 SDXL ControlNet 학습 또는 추론을 할 때는 해당 의존성이 설치된 경우에만 메모리 효율 어텐션을 사용하고, 메모리가 부족하면 CPU 오프로드를 사용합니다.",
+  "summary": "Diffusers 0.39.0은 새로운 파이프라인과 핵심 업데이트로 라이브러리를 확장합니다. 상세 노트에는 ControlNet 테스트 수정이 포함되어 있지만, ControlNet SDXL 파이프라인이나 체크포인트 변경은 언급되지 않습니다.",
+  "title": "Diffusers 0.39.0에 ControlNet 테스트 유지보수 포함"
+ },
  "n-006a78034f": {
   "summary": "2026-03-23, 봉인된 메시지가 독자들을 Luma Labs의 UNI-1 페이지와 Luma Labs 애플리케이션으로 안내했다. 이로써 UNI-1 개발 이력에 날짜가 명시된 공식 프로젝트 참조가 남게 되었다. 제공된 근거만으로는 정확한 공개 상태, 기능, 발표 세부 사항은 확인되지 않는다.",
   "title": "UNI-1이 Luma Labs의 공식 프로젝트 참조를 받다"
@@ -111,6 +116,11 @@
  "n-038f2eebc4": {
   "summary": "2026-08-10자 기록에 Video-DeepResearch 프로젝트 페이지와 GitHub 저장소가 연결되어 있었다. 이는 해당 프로젝트의 개발 이력에서 중요한 공개 참조 시점이다. 제공된 근거만으로는 그 날짜의 릴리스, 기능 구성, 또는 구체적인 코드 변경 사항을 확정할 수 없다.",
   "title": "Video-DeepResearch 공개 프로젝트 및 소스 참조가 기록됨"
+ },
+ "n-03a611ff1b": {
+  "research_notes": "안정 버전 Transformers 패키지를 설치한 뒤, 작은 파이프라인 추론 호출로 설치를 확인하세요.\n\n작업에 따라 사전 학습된 모델을 로드하고 Pipeline으로 추론을 실행하거나, Trainer로 fine-tune하세요.\n\nInkling을 사용하려면 v5.14.0 이상으로 업그레이드하고, 호환되는 checkpoint 및 GPU 구성과 함께 any-to-any 파이프라인을 사용하세요.\n\n일반적인 사용에는 안정 버전 패키지를 권장합니다. 출시되지 않은 변경 사항이나 대기 중인 수정 사항을 테스트할 때만 소스에서 설치하세요. 최신 소스 버전은 안정적이지 않을 수 있기 때문입니다.\n\nGPTNeoX의 `embed_out` 명명 규칙이나 GPTBigCode의 어텐션 백엔드 동작에 의존하는 코드의 경우, v5.14.0을 마이그레이션 시점으로 보세요.\n\n전체 Inkling checkpoint를 로컬에서 추론하기 전에 용량을 미리 계획하세요. 문서에 명시된 bf16 checkpoint는 2 TB VRAM이 필요하고, NVFP4 checkpoint는 600 GB VRAM이 필요합니다.",
+  "summary": "Transformers v5.13.1은 최신 vLLM 릴리스와의 호환성을 지원하고, 업데이트된 레이어 이름과 지연(lazy) auto-mapping 등록에 대한 커스텀 모델 처리를 수정합니다.",
+  "title": "Transformers v5.13.1, vLLM 및 커스텀 코드 호환성 업데이트"
  },
  "n-03e4a812c8": {
   "evolution_summary": "2026년 4월 ICML에서 발표된 OmniShow는 RAP2V 프레임워크와 HOIVG-Bench 평가 벤치마크를 도입하였다. 현재 영상 생성에서 통합 멀티모달 조건화를 위한 대표적인 솔루션으로 자리매김하고 있다.",
@@ -496,6 +506,11 @@
  "n-0f298b0d41": {
   "summary": "2026-08-12, LoopX 스레드의 한 메시지가 프로젝트의 GitHub 저장소를 가리켰습니다: https://github.com/huangruiteng/loopx. 이는 해당 날짜에 LoopX와 연관된 공개 소스 위치를 기록하며, 제공된 근거로는 릴리스, 기능, 코드 변경이 확인되지 않습니다.",
   "title": "LoopX의 공개 GitHub 저장소가 연결되었습니다"
+ },
+ "n-0f3c1653dc": {
+  "research_notes": "원격 샌드박스 작업을 위해 Managed Agent 인터랙션을 생성하고, 초기 요청 이후에도 계속 실행되어야 하는 작업에는 background: true를 설정한 뒤 반환된 인터랙션 ID를 보관하여 폴링, 스트리밍 또는 재연결에 사용하십시오.\n\n작업에 필요한 원격 MCP 서버와 내장 도구만 연결하고, 로컬 비즈니스 로직을 클라이언트에서 실행해야 할 때만 커스텀 함수를 사용하십시오.\n\n재현성, 지연 시간 또는 비용이 중요한 경우 Managed Agent 모델을 명시적으로 선택하거나 고정하십시오. 7월 기본값은 Gemini 3.6 Flash이며, Flash-Lite가 비용이 더 낮은 옵션입니다.\n\n로봇의 경우, 모터 제어를 수행하는 하위 수준 VLA를 Gemini Robotics ER 2와 결합하여 지시 이해, 작업 계획, 영상 기반 진행 상황 추적, 도구 사용을 담당하도록 하십시오.\n\n장시간 실행되는 인터랙션에는 HTTP 연결을 열어 둔 채 기다리기보다 백그라운드 실행을 사용하고, 인터랙션 ID를 보관하며 종료 상태(terminal status)를 명시적으로 처리하십시오.\n\n샌드박스에서 도구 호출 전후의 제어(차단, 린팅, 작업 감사 등)를 적용하려면 환경 훅(environment hooks)을 사용하십시오.\n\nFlash Cyber는 일반에 제공되는 패치 엔드포인트가 아니라 CodeMender를 통해 제공되는 제한된 보안 워크플로로 다루십시오. 초기 배포는 정부 기관과 신뢰할 수 있는 파트너로 제한됩니다.\n\n처리량에 민감한 작업에는 Flash-Lite를 사용하되, 'Lite'라는 이름만으로 더 저렴한 운영 선택이 결정된다고 가정하지 말고 이전 Flash-Lite 버전과 비용을 비교하여 평가하십시오.",
+  "summary": "Gemini API의 Managed Agents는 원격 샌드박스 에이전트 작업을 위해 백그라운드 실행, 원격 MCP 통합, 커스텀 함수, 자격 증명 갱신 기능을 추가합니다.",
+  "title": "Managed Agents, 비동기 실행 및 원격 MCP 지원 추가"
  },
  "n-0f55e4f6a1": {
   "summary": "2026년 8월 18일, 날짜가 기재된 게시물이 EVIE-Preview-4.5B의 GitHub 저장소와 Hugging Face 페이지를 연결했습니다. 함께 제시된 프로젝트 참고 자료는 이 개발 계열의 공개적 발견 지점을 확인해 줍니다. 제공된 증거만으로는 모델의 성능, 내용, 공개 상태, 라이선스를 확인할 수 없습니다.",
@@ -4847,6 +4862,11 @@
   "summary": "StepRefine은 멀티모달 확산 언어 모델을 위한 단계 인식 디코딩을 도입합니다. 반복적 토큰 생성 중 엔트로피 급증을 모니터링하고, 확률 가중 임베딩을 사용하여 이산 토큰 확정에서 연속 잠재 정제로 전환합니다. 이 방법은 학습이 필요 없으며(training-free), LLaDA-V, LLaDA-o, Dream-VL, LaViDa 등의 모델을 대상으로 합니다.",
   "title": "멀티모달 확산 LLM을 위한 학습 없는 디코딩 StepRefine 공개"
  },
+ "n-abe14ce461": {
+  "research_notes": "안정 버전의 Transformers 패키지를 설치한 뒤, 작은 파이프라인 추론 호출로 설치를 확인하십시오.\n\n작업에 따라 사전 학습된 모델을 불러와 Pipeline으로 추론을 실행하거나, Trainer로 fine-tune을 진행하십시오.\n\nInkling을 사용하려면 특별히 v5.14.0 이상으로 업그레이드한 다음, 호환되는 checkpoint와 GPU 구성을 갖춰 any-to-any 파이프라인을 사용하십시오.\n\n일반적인 용도에는 안정 버전 패키지를 권장합니다. 출시되지 않은 변경 사항이나 대기 중인 수정 사항을 테스트할 때만 소스에서 설치하십시오. 최신 소스 버전은 안정적이지 않을 수 있기 때문입니다.\n\nGPTNeoX `embed_out` 명명 규칙이나 GPTBigCode 어텐션 백엔드 동작에 의존하는 코드는 v5.14.0을 마이그레이션 지점으로 간주하십시오.\n\n전체 Inkling checkpoint를 로컬에서 추론하기 전에 용량을 미리 계획하십시오. 문서에 명시된 bf16 checkpoint는 2 TB VRAM이 필요하고, NVFP4 checkpoint는 600 GB VRAM이 필요합니다.",
+  "summary": "Transformers v5.14.0은 멀티모달 Inkling 모델과 TIPSv2 통합 기능을 추가하는 한편, GPTNeoX 가중치 리매핑과 GPTBigCode 어텐션 백엔드 동작을 변경합니다.",
+  "title": "Transformers v5.14.0, Inkling 및 TIPSv2 지원 추가"
+ },
  "n-abed76ad0f": {
   "summary": "2026-08-21, DeepSeek 뉴스 아카이브에 DeepSeek-V4-Flash-Vision-Exp 관련 항목이 기록되었습니다. 봉인된 멤버 역시 DeepSeek의 공식 비전 가이드를 연결하고 있어, 이 사건을 프로젝트의 비전 모델 개발 이력 안에 位置시킵니다.",
   "title": "DeepSeek-V4-Flash-Vision-Exp 뉴스 항목 및 비전 가이드"
@@ -4947,6 +4967,11 @@
  "n-b02f3b33b7": {
   "summary": "2026-03-19 날짜가 기록된 자료에서 UMO의 공개 프로젝트 웹사이트와 GitHub 저장소가 연결되어 있었습니다. 이로써 해당 날짜까지 추적 가능한 공개 프로젝트 존재가 확인되지만, 특정 릴리스, 기능 또는 코드 변경이 있었음을 입증하지는 않습니다.",
   "title": "UMO의 공개 프로젝트 사이트와 소스 저장소가 연결되었습니다"
+ },
+ "n-b04588c2e5": {
+  "research_notes": "안정 버전 Transformers 패키지를 설치한 뒤, 작은 pipeline 추론 호출로 설치를 검증하세요.\n\n작업에 따라 사전 학습된 모델을 로드하여 Pipeline으로 추론을 실행하거나, Trainer를 통해 파인튜닝하세요.\n\nInkling의 경우 v5.14.0 이상으로 업그레이드한 다음, 호환되는 체크포인트와 GPU 구성을 갖추고 any-to-any pipeline을 사용하세요.\n\n일반적인 용도에는 안정 버전 패키지를 권장합니다. 아직 릴리스되지 않은 변경 사항이나 대기 중인 수정 사항을 테스트할 때만 소스에서 설치하세요. 최신 소스 버전은 안정적이지 않을 수 있기 때문입니다.\n\nv5.14.0은 GPTNeoX `embed_out` 명명 규칙이나 GPTBigCode 어텐션 백엔드 동작에 의존하는 코드를 마이그레이션해야 하는 시점으로 간주하세요.\n\nInkling 전체 체크포인트를 로컬에서 추론하기 전에 용량을 미리 계획하세요. 문서에 명시된 bf16 체크포인트는 2 TB VRAM이, NVFP4 체크포인트는 600 GB VRAM이 필요합니다.",
+  "summary": "Transformers v5.13.0에는 Kimi K2.5–K2.7, MiMo-V2-Flash, Nemotron ASR, Qwen3 ASR, VideoPrism에 대한 통합이 추가되었으며, 그 밖의 모델 추가 사항도 포함되어 있습니다.",
+  "title": "Transformers v5.13.0, Kimi·MiMo·Nemotron ASR·Qwen3 ASR·VideoPrism 지원 추가"
  },
  "n-b09abc437c": {
   "research_notes": "저장소의 Docker 빠른 시작 가이드를 실행하면 함께 제공되는 로컬 검색 서비스가 시작됩니다.\n\n에이전트를 검색 및 웹 터미널 엔드포인트에 연결한 다음, 반복적 조사를 위한 정보 탐색형 질문을 제출하여 최종 답변이나 보고서를 받습니다.\n\n도메인 적응을 위해서는 DR-Anything으로 새로운 검색 환경을 구축하고 해당 환경에서 학습을 이어 갑니다.\n\n주장에 대한 근거 문단을 유지하고, 인용이 해당 주장을 실제로 뒷받침하는지 확인하며, 보고서를 게시하기 전에 편집 검토를 거치도록 해야 합니다.\n\n검색 및 웹 터미널 도구와 함께 정보 탐색형 조사에 사용하고, 이를 범용 코딩 에이전트로 취급하거나 파라메트릭 지식에만 의존하지 마십시오.",

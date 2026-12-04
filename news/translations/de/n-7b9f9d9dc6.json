@@ -1,0 +1,11 @@
+{
+ "id": "n-7b9f9d9dc6",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Bereite einen Ordner mit tokenisierten Daten vor, der train.bin, val.bin und byte_lengths.npy in den dokumentierten Formaten enthält.\n\nInstalliere die dokumentierten Python-3.11-JAX/CUDA-Abhängigkeiten und wähle eine mitgelieferte Standard- oder Looped-Konfiguration.\n\nFühre die ausgewählte Konfiguration als Baseline mit voller Tiefe aus und starte sie anschließend erneut mit --carving, um mit Topologie-Lernen zu trainieren.\n\nPrüfe metrics.jsonl und carved.json; verwende Checkpoints und --resume für einen unterbrochenen Lauf.\n\nVergleiche carved- und Baseline-Läufe bei gleichem Gesamtbudget an Training-FLOPs, da der behauptete Verlustvorteil unter dieser Buchführung definiert ist.\n\nBehandle den finalen carved-Graphen als statisches Modell und miss seine Zieleinstellung für die Inferenz; das Paper kompiliert nach Nullsetzen der Gates neu, statt sich bei der Inferenz auf sparsame Ausführung zu verlassen.\n\nBelasse den Baseline-Lauf und den carved-Lauf unter derselben mitgelieferten Konfiguration und bewahre anschließend carved.json zusammen mit dem Ergebnis auf, damit die behaltenen Teilschichten nachprüfbar sind.",
+ "source_sha256": "98b8f480f401d53bfc55db3f0b751f0b0a9f6f135cf74a6cd4c032ff156f90c2",
+ "summary": "Model Carving ist öffentlich verfügbarer Forschungscode, um Transformer-Gewichte und Teilschicht-Gates gemeinsam zu trainieren und während des Pretrainings nullgesetzte Teilschichten zu entfernen. Das Paper berichtet Ergebnisse für Standardmodelle bis 2.7B Parameter und für Looped-Modelle bis 1.3B Parameter; die berichteten Effizienz- und Qualitätsergebnisse bleiben Forschungsauswertungen.",
+ "title": "Model Carving veröffentlicht Topologie-Lernen von Transformern zur Trainingszeit",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

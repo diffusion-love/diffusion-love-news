@@ -1,0 +1,11 @@
+{
+ "id": "n-0f3c1653dc",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "为远程沙箱工作创建 Managed Agent 交互；对于需要在初始请求之后继续执行的工作，设置 background: true，并保存返回的交互 ID，以便轮询、流式传输或重新连接。\n\n仅附加任务所需的远程 MCP 服务器和内置工具；当本地业务逻辑必须在客户端执行时，使用自定义函数。\n\n当可复现性、延迟或成本至关重要时，请显式选择或固定 Managed Agent 模型；7 月的默认模型是 Gemini 3.6 Flash，Flash-Lite 是成本更低的选项。\n\n对于机器人，可将负责电机控制的底层 VLA 与 Gemini Robotics ER 2 搭配使用，后者负责指令理解、任务规划、基于视频的进度跟踪以及工具调用。\n\n对于长时间运行的交互，请使用后台执行，而不是保持 HTTP 连接打开；保存交互 ID，并显式处理终止状态。\n\n使用环境钩子在沙箱中对工具调用前后进行控制，例如阻止、代码检查或审计操作。\n\n应将 Flash Cyber 视为通过 CodeMender 使用的受限安全工作流，而非普遍可用的修补端点；其初始部署仅限政府机构和受信任的合作伙伴。\n\n对于对吞吐量敏感的任务，请使用 Flash-Lite；评估其成本时应与之前的 Flash-Lite 版本进行比较，而不是假定仅凭 Lite 这一名称就能决定更便宜的运营选择。",
+ "source_sha256": "4d3a24550758dcff8ddea81f85ce4d5624af90f43a5073cd230ce0bfc553353f",
+ "summary": "Gemini API 中的 Managed Agents 新增了后台执行、远程 MCP 集成、自定义函数以及凭证刷新功能，适用于远程沙箱智能体工作。",
+ "title": "Managed Agents 新增异步执行与远程 MCP 支持",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

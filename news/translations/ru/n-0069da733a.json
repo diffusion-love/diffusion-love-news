@@ -1,0 +1,11 @@
+{
+ "id": "n-0069da733a",
+ "lang": "ru",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Загрузите ControlNet-чекпоинт, совместимый с SDXL, затем создайте StableDiffusionXLControlNetPipeline на основе базовой модели SDXL, ControlNet и, при необходимости, VAE.\n\nПодготовьте управляющее изображение, соответствующее сигналу чекпоинта, например карту границ Canny или карту глубины, и передайте его вместе с промптом в пайплайн.\n\nДля пользовательского адаптера SDXL обучите модель с помощью train_controlnet_sdxl.py на базовой модели SDXL, затем загрузите сохранённый ControlNet в пайплайн SDXL для инференса.\n\nНачните с подбора controlnet_conditioning_scale: официальные примеры SDXL используют 0.5, а API допускает отдельный масштаб для каждого ControlNet.\n\nИспользуйте control_guidance_start и control_guidance_end, если управляющий сигнал должен применяться только к части шагов денойзинга.\n\nПри локальном обучении или инференсе ControlNet для SDXL используйте memory-efficient attention только если установлена его зависимость, а при нехватке памяти применяйте CPU offload.",
+ "source_sha256": "47a310cd72ed84a3286cadc89d1d9a6103da8d51608423ed239b84f14214c12a",
+ "summary": "Diffusers 0.39.0 расширяет библиотеку новыми пайплайнами и обновлениями ядра. В подробных заметках к выпуску есть исправление теста ControlNet, без упоминания пайплайна ControlNet SDXL или изменений чекпоинта.",
+ "title": "Diffusers 0.39.0 включает обслуживание тестов ControlNet",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}
