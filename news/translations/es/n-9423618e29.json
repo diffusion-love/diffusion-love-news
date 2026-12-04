@@ -1,0 +1,11 @@
+{
+ "id": "n-9423618e29",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Lee la tarjeta del modelo y el README original, y luego elige una ruta de integración compatible con un modelo base preentrenado en lugar de un flujo basado en plantillas de chat.\n\nPara Transformers, instala la pila de referencia documentada, carga el tokenizador y el checkpoint de modelo de lenguaje causal con código remoto habilitado, pesos en BF16 y un device map automático.\n\nPara el despliegue, usa una configuración compatible de vLLM o SGLang y envía solicitudes de completado; valida el comportamiento de generación con prompts representativos antes de añadir una interfaz orientada al usuario.\n\nPara experimentos en Apple silicon, descarga la conversión MLX por separado en un entorno aislado, inspecciona su código personalizado y ejecuta su ejemplo de inferencia acotado antes de depender de ella.\n\nTrata la salida como completados sin procesar de un modelo base: añade controles de post-entrenamiento y de comportamiento para la tarea objetivo, y pruébalos antes de usarlos en producción.\n\nUtiliza los protocolos publicados WikiWebFacts y HardMultiQA como entradas reproducibles de evaluación factual en ruso, pero añade una evaluación independiente para el dominio previsto.\n\nFija a una versión concreta y revisa por separado el código de conversión de la comunidad y la revisión del código fuente, independientemente de los pesos upstream; la conversión MLX ejecuta código de modelo personalizado local y no implementa MTP.",
+ "source_sha256": "b90e6fc36ca907a8b3dff325dfd97acff76310225b756297b9c97ffd2e34f4e7",
+ "summary": "La documentación upstream identifica un modelo base híbrido MoE de 80B parámetros totales y 3B activos por token, entrenado desde cero.",
+ "title": "Publicado el modelo AliceAI-Foundation-80B-A3B-Base",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

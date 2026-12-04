@@ -1,0 +1,11 @@
+{
+ "id": "n-f0729c5c16",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Lisez la fiche du modèle et le README en amont, puis choisissez une voie d'intégration compatible avec un modèle de base pré-entraîné plutôt qu'un flux de travail basé sur un chat-template.\n\nPour Transformers, installez la pile de référence documentée, chargez le tokenizer et le checkpoint de modèle de langage causal avec le code distant activé, des poids BF16 et une device map automatique.\n\nPour le service, utilisez une configuration vLLM ou SGLang prise en charge et envoyez des requêtes de complétion ; validez le comportement de génération sur des prompts représentatifs avant d'attacher une interface destinée aux utilisateurs.\n\nPour les expériences sur silicium Apple, téléchargez la conversion MLX distincte dans un environnement isolé, inspectez son code personnalisé et exécutez son exemple d'inférence borné avant de vous y fier.\n\nConsidérez les sorties comme des complétions brutes d'un modèle de base : ajoutez des contrôles de post-entraînement et comportementaux pour la tâche visée, puis testez-les avant toute mise en production.\n\nUtilisez les protocoles publiés WikiWebFacts et HardMultiQA comme entrées reproductibles d'évaluation factuelle en russe, mais ajoutez une évaluation indépendante pour le domaine d'utilisation prévu.\n\nÉpinglez et examinez séparément le code de conversion communautaire et la révision de la source, distincts des poids en amont ; la conversion MLX exécute du code de modèle local personnalisé et n'implémente pas MTP.",
+ "source_sha256": "27b46114782cee3e5dae694efdf1092e42ca3fa3d8332fd8771baf1673159a95",
+ "summary": "La page du modèle en amont indique que le checkpoint est pré-entraîné et ne comporte ni post-entraînement ni alignement.",
+ "title": "Checkpoint de base AliceAI-Foundation-80B-A3B-Base documenté",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

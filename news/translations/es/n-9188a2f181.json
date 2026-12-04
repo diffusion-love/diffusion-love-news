@@ -1,0 +1,11 @@
+{
+ "id": "n-9188a2f181",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Instálalo a través del gestor de extensiones de ComfyUI: abre Manager → Custom Nodes Manager, busca ComfyUI-OutpaintMask (autor: zaum), haz clic en Install y reinicia ComfyUI. Alternativamente, copia o crea un enlace simbólico de la carpeta en ComfyUI/custom_nodes/ComfyUI-OutpaintMask y reinicia. No se necesitan dependencias extra de Python además del núcleo de ComfyUI.\n\nSelecciona o sube una imagen en el nodo y, después, haz clic en la imagen o en el botón ancho Outpaint Editor para abrir el editor. Arrastra los 8 manejadores para dibujar el marco de outpaint, usando opcionalmente los preajustes de relación de aspecto.\n\nUtiliza cropped_image y cropped_mask como el tile de renderizado y su máscara de inpaint. Para devolver el tile generado al lienzo completo, compónlo sobre original_image usando crop_x y crop_y con el nodo Composite, tal como en el workflow de ejemplo de Flux2 Klein.\n\nMantén pulsada Shift solo cuando quieras un redimensionado libre (no proporcional), ya que los manejadores de las esquinas mantienen las proporciones por defecto. Confía en el ajuste a múltiplos de 16 px y en el deslizador de límite de megapíxeles, cuyos puntos de parada siguen los tamaños nativos del modelo, para mantener el marco dentro de tamaños que el modelo maneja bien.\n\nAl trabajar sobre una sección recortada de una imagen de alta resolución, conserva las salidas original_image y original_mask y los desplazamientos crop_x/crop_y, de modo que el tile generado pueda componerse de nuevo en el lienzo completo.",
+ "source_sha256": "2a358339a4603e29a5a567ecb8c32f525c994450d41f59f7fb7cff922b746fdb",
+ "summary": "Un nuevo nodo personalizado de ComfyUI permite dibujar el marco de outpaint directamente sobre una imagen y ver lo que se renderizará. Genera un tile de renderizado, máscaras y coordenadas de recorte para que los resultados generados puedan componerse de nuevo en el lienzo completo.",
+ "title": "ComfyUI-OutpaintMask: nodo personalizado que añade un editor interactivo de máscaras de outpaint",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

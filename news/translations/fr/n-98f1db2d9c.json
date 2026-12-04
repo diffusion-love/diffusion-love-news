@@ -1,0 +1,11 @@
+{
+ "id": "n-98f1db2d9c",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Lisez la fiche du modèle et le README amont, puis choisissez une voie d'intégration compatible avec un modèle de base pré-entraîné plutôt qu'avec un workflow reposant sur un gabarit de chat.\n\nPour Transformers, installez la pile de référence documentée, chargez le tokenizer et le checkpoint LM causal avec le code distant activé, des poids en BF16 et un device map automatique.\n\nPour le service, utilisez une configuration vLLM ou SGLang prise en charge et envoyez des requêtes de complétion ; validez le comportement de génération sur des prompts représentatifs avant d'ajouter une interface destinée aux utilisateurs.\n\nPour les expériences sur puces Apple Silicon, téléchargez la conversion MLX distincte dans un environnement isolé, inspectez son code personnalisé et exécutez son exemple d'inférence borné avant de vous y fier.\n\nTraitez les sorties comme des complétions brutes d'un modèle de base : ajoutez des contrôles de post-entraînement et comportementaux pour la tâche visée, puis testez-les avant toute mise en production.\n\nUtilisez les protocoles WikiWebFacts et HardMultiQA publiés comme entrées reproductibles d'évaluation factuelle en russe, mais ajoutez une évaluation indépendante pour le domaine visé.\n\nÉpinglez et examinez séparément le code de conversion communautaire et la révision des sources, distincts des poids amont ; la conversion MLX exécute du code de modèle personnalisé local et n'implémente pas MTP.",
+ "source_sha256": "df9d17fcb853aae7774e2963dcb74c6053da96a2f8896374c2fbf67d76311c38",
+ "summary": "Le checkpoint MoE pré-entraîné de 80B paramètres (A3B) a été publié sous licence Apache 2.0 ; les résultats de benchmark avancés par le fournisseur restent rapportés par celui-ci.",
+ "title": "Publication des poids d'AliceAI-Foundation-80B-A3B-Base",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

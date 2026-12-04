@@ -1,0 +1,11 @@
+{
+ "id": "n-2b9701d8ea",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Cree un espacio de trabajo en QwenCloud/Model Studio y mantenga la clave de API de larga duración en el servidor de la aplicación.\n\nAbra una conexión WebSocket regional con el ID de modelo `qwen3.8-livetranslate-flash-realtime` y espere a recibir `session.created` antes de enviar `session.update`.\n\nDefina el idioma de destino y `output_modalities`; para solo audio, use entrada de audio, y active audio más vídeo únicamente cuando se necesite contexto visual.\n\nTransmita audio con `input_audio_buffer.append`, procese `response.text.delta` o `response.audio_transcript.delta` en orden y decodifique los fragmentos de audio cuando la salida de voz esté habilitada.\n\nTras el último audio, envíe `session.finish` y mantenga la conexión abierta hasta que llegue `session.finished`.\n\nMantenga las claves de API de larga duración en el servidor; no las incluya en una aplicación para navegador o móvil.\n\nEspere a `session.updated` antes de enviar contenido multimedia y considere como señal de finalización los eventos del servidor, no una conexión exitosa.\n\nUtilice el esquema de eventos específico de la versión 3.8 en lugar de reutilizar los campos de solicitud de Qwen3.5 u Omni; los nombres de los campos documentados son distintos.\n\nPara la ruta PCM predeterminada de la 3.8, proporcione entrada a 16 kHz y reproduzca el audio traducido como PCM a 24 kHz; use auriculares en las demostraciones con micrófono para evitar que la voz traducida vuelva a entrar como entrada.\n\nUse una lista pequeña y curada de hotwords para la terminología fija; la guía recomienda no más de 1000 hotwords.",
+ "source_sha256": "ad989604fe39ce7ac1153cab1d68bad3cd1daed1d001f19722829351310caff4",
+ "summary": "Qwen3.8-LiveTranslate es un modelo alojado de interpretación en tiempo real con 60 idiomas de entrada y salida de voz en 29 idiomas.",
+ "title": "Disponibilidad de Qwen3.8-LiveTranslate informada",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

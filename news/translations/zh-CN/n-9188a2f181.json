@@ -1,0 +1,11 @@
+{
+ "id": "n-9188a2f181",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "通过 ComfyUI 扩展管理器安装：打开 Manager → Custom Nodes Manager，搜索 ComfyUI-OutpaintMask（作者：zaum），点击 Install，然后重启 ComfyUI。也可以将该文件夹复制或软链接到 ComfyUI/custom_nodes/ComfyUI-OutpaintMask，然后重启。除 ComfyUI 核心外，无需额外的 Python 依赖。\n\n在节点上选择或上传图像，然后点击图像或宽幅 Outpaint Editor 按钮打开编辑器。拖动 8 个手柄绘制扩展框，也可以选择使用宽高比预设。\n\n使用 cropped_image 和 cropped_mask 作为渲染分块及其 inpaint 蒙版。要将生成的分块放回完整画布，请使用 Composite 节点，结合 crop_x 和 crop_y 将其合成到 original_image 上，参考 Flux2 Klein 示例工作流。\n\n仅当需要自由（非等比例）缩放时才按住 Shift，因为角手柄默认保持比例。依靠对齐到 16 px 倍数的吸附功能，以及百万像素上限滑块（其档位与原生模型尺寸相对应），使画框保持在模型能较好处理的尺寸范围内。\n\n在处理高分辨率图像的裁剪区域时，请保留 original_image 和 original_mask 输出以及 crop_x/crop_y 偏移量，以便将生成的分块合成回完整画布。",
+ "source_sha256": "2a358339a4603e29a5a567ecb8c32f525c994450d41f59f7fb7cff922b746fdb",
+ "summary": "一个新的 ComfyUI 自定义节点，允许用户直接在图像上绘制扩展框，并查看将要渲染的内容。它输出渲染分块、蒙版和裁剪坐标，以便将生成结果合成回完整画布。",
+ "title": "ComfyUI-OutpaintMask 自定义节点新增交互式扩展蒙版编辑器",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

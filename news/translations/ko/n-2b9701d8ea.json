@@ -1,0 +1,11 @@
+{
+ "id": "n-2b9701d8ea",
+ "lang": "ko",
+ "model": "claude-haiku-5-5",
+ "research_notes": "QwenCloud/Model Studio 워크스페이스를 만들고, 장기 사용 API 키는 애플리케이션 서버에 보관하십시오.\n\n모델 ID `qwen3.8-livetranslate-flash-realtime`을 사용해 리전 WebSocket 연결을 연 다음, `session.created`를 수신할 때까지 기다린 후 `session.update`를 전송하십시오.\n\n목표 언어와 `output_modalities`를 설정하십시오. 오디오 전용의 경우 오디오 입력을 사용하고, 시각적 맥락이 필요할 때만 오디오와 비디오를 함께 활성화하십시오.\n\n`input_audio_buffer.append`로 오디오를 스트리밍하고, `response.text.delta` 또는 `response.audio_transcript.delta`를 순서대로 처리하십시오. 음성 출력이 활성화된 경우에는 오디오 청크를 디코딩하십시오.\n\n마지막 오디오를 전송한 후 `session.finish`를 보내고, `session.finished`가 도착할 때까지 연결을 유지하십시오.\n\n장기 사용 API 키는 서버에 보관하고, 브라우저나 모바일 애플리케이션에 내장하지 마십시오.\n\n미디어를 전송하기 전에 `session.updated`를 기다리고, 연결 성공이 아니라 서버 이벤트를 완료 신호로 취급하십시오.\n\n3.8 전용 이벤트 스키마를 사용하고, Qwen3.5 또는 Omni 요청 필드를 재사용하지 마십시오. 문서화된 필드 이름이 서로 다릅니다.\n\n3.8의 기본 PCM 경로에서는 16 kHz 입력을 제공하고, 번역된 오디오는 24 kHz PCM으로 재생하십시오. 마이크 데모에서는 번역된 음성이 입력으로 다시 피드백되지 않도록 헤드폰을 사용하십시오.\n\n고정 용어에는 작고 선별된 핫워드 목록을 사용하십시오. 가이드에서는 핫워드를 1,000개 이하로 권장합니다.",
+ "source_sha256": "ad989604fe39ce7ac1153cab1d68bad3cd1daed1d001f19722829351310caff4",
+ "summary": "Qwen3.8-LiveTranslate는 60개 입력 언어와 29개 언어의 음성 출력을 지원하는 호스팅형 실시간 통역 모델입니다.",
+ "title": "Qwen3.8-LiveTranslate 출시 소식 보도",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

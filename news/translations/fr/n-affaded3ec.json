@@ -1,0 +1,11 @@
+{
+ "id": "n-affaded3ec",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Créez un espace de travail QwenCloud/Model Studio et conservez sa clé API de longue durée sur le serveur d'application.\n\nOuvrez une connexion WebSocket régionale en utilisant l'identifiant de modèle `qwen3.8-livetranslate-flash-realtime`, puis attendez `session.created` avant d'envoyer `session.update`.\n\nDéfinissez la langue cible et `output_modalities` ; pour un flux audio seul, utilisez une entrée audio, et n'activez l'audio plus vidéo que lorsque le contexte visuel est nécessaire.\n\nDiffusez l'audio avec `input_audio_buffer.append`, consommez `response.text.delta` ou `response.audio_transcript.delta` dans l'ordre, et décodez les fragments audio lorsque la sortie vocale est activée.\n\nAprès le dernier audio, envoyez `session.finish` et gardez la connexion ouverte jusqu'à l'arrivée de `session.finished`.\n\nConservez les clés API de longue durée côté serveur ; ne les intégrez pas dans une application navigateur ou mobile.\n\nAttendez `session.updated` avant d'envoyer des médias, et considérez les événements serveur plutôt que la simple réussite de la connexion comme signal d'achèvement.\n\nUtilisez le schéma d'événements spécifique à la version 3.8 plutôt que de réutiliser les champs de requête de Qwen3.5 ou d'Omni ; les noms de champs documentés diffèrent.\n\nPour le chemin PCM par défaut de la version 3.8, fournissez une entrée à 16 kHz et lisez l'audio traduit en PCM à 24 kHz ; utilisez un casque dans les démonstrations au microphone pour éviter de réinjecter la parole traduite dans l'entrée.\n\nUtilisez une liste de mots-clés (hotwords) restreinte et soigneusement choisie pour la terminologie fixe ; le guide recommande de ne pas dépasser 1 000 hotwords.",
+ "source_sha256": "66ad944410a3e46fc86c2022feede42bf59fb2e9c8128f2fcfb327cce4136752",
+ "summary": "Qwen3.8-LiveTranslate offre la séparation des locuteurs, la traduction bilingue texte et parole, et un contexte visuel optionnel via l'API temps réel de QwenCloud.",
+ "title": "Qwen3.8-LiveTranslate : sortie de l'interprétation en temps réel",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}
