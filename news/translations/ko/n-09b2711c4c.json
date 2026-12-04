@@ -1,0 +1,11 @@
+{
+ "id": "n-09b2711c4c",
+ "lang": "ko",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Node.js를 설치한 다음 SuperSplat을 클론하고(git clone https://github.com/playcanvas/supersplat.git), 폴더로 들어가 npm install을 실행합니다. README는 SuperSplat v2.27.3을 대상으로 합니다.\n\nsupersplat-snap 저장소를 클론한 뒤, src/tools/align-tool.ts, src/camera.ts, src/main.ts, src/ui/bottom-toolbar.ts 파일을 SuperSplat 클론의 대응하는 폴더에 복사합니다.\n\nSuperSplat 폴더에서 npm run develop을 실행하고, http://localhost:3000 을 열어 강력 새로고침(Ctrl+Shift+R)합니다.\n\nSuperSplat의 Open 메뉴에서 두 개 이상의 splat 파일을 불러온 뒤, 하단 툴바에서 눈금자/측정 도구 다음에 나타나는 ⊕(Align) 아이콘을 클릭합니다.\n\nScene Manager에서 Splat A(기준/참조)를 선택하고, 뷰포트에서 식별 가능한 특징점을 클릭하여 A1, A2, A3… 점을 찍습니다. 이후 Splat B를 선택하고 같은 순서로 대응되는 특징점을 클릭하여 B1, B2, B3… 점을 찍습니다. 추가 splat이 있다면 같은 방식으로 반복합니다.\n\nAlign을 클릭하여 B(및 C, D…)가 A에 맞도록 변환합니다. 패널에서 잔차 오차를 확인합니다. 오차가 크다면 점을 더 추가하거나 X/Y/Z 드래그 입력으로 조정한 뒤, SuperSplat의 내장 내보내기 기능으로 내보냅니다.\n\n모든 제어점을 지면과 같은 평면 위에 배치하지 마십시오. 한 평면 위의 세 점으로는 3D 회전을 유일하게 결정할 수 없습니다.\n\n점들을 서로 다른 높이에 배치하십시오(예: 기둥이나 구조물의 상단, 지면 위의 한 점, 벤치나 벽의 상단, 나무의 밑동과 더 높은 가지). 점들이 3D 공간에 넓게 퍼져 있을수록 정렬 정확도가 높아지며, 잘 분포된 4~6개의 점이 가장 이상적입니다.\n\n보조 splat에서도 Splat A에서와 같은 순서로 점을 배치하여 A1↔B1, A2↔B2 등이 대응되도록 하십시오.",
+ "source_sha256": "0f63052e7c3f68b9e0aa3b4b2c27b8b1d9d855d6ac3839f0edd2a09403b47d92",
+ "summary": "Supersplat-snap은 쌍을 이루는 제어점과 Umeyama 방법을 사용하여 둘 이상의 가우시안 splat 장면을 정렬하는, SuperSplat v2.27.3용 추가 기능 패치입니다. 반복적 재정렬, 전체 실행 취소, .splat 및 .ply 파일을 지원합니다.",
+ "title": "Supersplat-snap: 가우시안 스플래팅에서 제어점을 이용한 다중 장면 정렬",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}
