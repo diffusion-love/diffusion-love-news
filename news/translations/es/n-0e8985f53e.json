@@ -1,0 +1,11 @@
+{
+ "id": "n-0e8985f53e",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Prepare el entorno Linux documentado con Conda, un controlador NVIDIA compatible con CUDA 12.4, tres GPU físicas y un ejecutable compatible con Codex, autenticado y que admita app-server --stdio.\n\nClone el repositorio, cree el entorno de Conda a partir de environment.yml y active el entorno gander.\n\nDescargue MiniCPM-o 4.5, el par de checkpoints de Gander y faster-whisper large-v3; seleccione un par Thinker y Talker que coincidan.\n\nCopie serve.example.yaml a serve.local.yaml y reemplace sus rutas de modelo, checkpoint, ASR, espacio de trabajo y ejecutable de Brain por rutas locales absolutas.\n\nEjecute ./scripts/serve.sh --check-config antes de cargar los pesos; después inicie el servicio y verifique la disponibilidad del runtime y del ASR mediante los endpoints de estado locales documentados.\n\nMantenga los checkpoints de MiniCPM-o 4.5 y de Thinker/Talker de Gander coincidentes y documentados; la sustitución directa por MiniCPM-o-4_5-awq no está soportada, porque la composición actual de los checkpoints y el redimensionado de embeddings son incompatibles con sus capas cuantizadas empaquetadas.\n\nPara el acceso remoto desde el navegador, haga pasar tanto las rutas HTTP como las WebSocket por HTTPS, de modo que los permisos de medios del navegador y las conexiones de streaming funcionen correctamente.\n\nPara sesiones prolongadas, actualice a la corrección de ventana deslizante, conserve la configuración de contexto de 128 unidades documentada y configure el keepalive de WebSocket junto con los tiempos de espera del proxy upstream o del balanceador de carga para la duración prevista de la sesión.",
+ "source_sha256": "826d1bdb43150308cdb271c66cd05bdb2b5dd01ea74e12d2c8d6d34d2b1d4131",
+ "summary": "Gander publicó el código bajo licencia Apache-2.0 de un agente de interacción omnimodal dúplex, con una interfaz de streaming, un runtime de orquestación y un backend de razonamiento intercambiable.",
+ "title": "Publicado el código de Gander Omni Interaction Agent",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

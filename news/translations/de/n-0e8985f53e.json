@@ -1,0 +1,11 @@
+{
+ "id": "n-0e8985f53e",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Richten Sie die dokumentierte Linux-Umgebung mit Conda, einem CUDA-12.4-kompatiblen NVIDIA-Treiber, drei physischen GPUs und einer authentifizierten, Codex-kompatiblen ausführbaren Datei ein, die `app-server --stdio` unterstützt.\n\nKlonen Sie das Repository, erstellen Sie die Conda-Umgebung aus environment.yml und aktivieren Sie die Umgebung gander.\n\nLaden Sie MiniCPM-o 4.5, das Gander-Checkpoint-Paar und faster-whisper large-v3 herunter; wählen Sie ein passendes Thinker- und Talker-Paar aus.\n\nKopieren Sie serve.example.yaml nach serve.local.yaml und ersetzen Sie die Pfade zu Modell, Checkpoints, ASR, Workspace und zur Brain-Executable durch absolute lokale Pfade.\n\nFühren Sie ./scripts/serve.sh --check-config aus, bevor Sie die Gewichte laden. Starten Sie anschließend den Dienst und prüfen Sie die Bereitschaft von Laufzeit und ASR über die dokumentierten lokalen Health-Endpunkte.\n\nVerwenden Sie weiterhin die dokumentierten, zueinander passenden MiniCPM-o-4.5- und Gander-Thinker/Talker-Checkpoints. Eine direkte Ersetzung durch MiniCPM-o-4_5-awq wird nicht unterstützt, da die aktuelle Checkpoint-Zusammensetzung und das Anpassen der Embeddings mit dessen gepackten quantisierten Schichten nicht kompatibel sind.\n\nFür den Browserzugriff von entfernten Rechnern leiten Sie sowohl die HTTP- als auch die WebSocket-Routen über HTTPS, damit Medienberechtigungen im Browser und Streaming-Verbindungen korrekt funktionieren.\n\nFür längere Sitzungen aktualisieren Sie auf den Sliding-Window-Fix, behalten die dokumentierten Kontexteinstellungen mit 128 Einheiten bei und konfigurieren WebSocket-Keepalive sowie Timeouts des vorgelagerten Proxys oder Load-Balancers passend zur vorgesehenen Sitzungsdauer.",
+ "source_sha256": "826d1bdb43150308cdb271c66cd05bdb2b5dd01ea74e12d2c8d6d34d2b1d4131",
+ "summary": "Gander hat Apache-2.0-lizenzierten Code für einen multimodalen Duplex-Interaktionsagenten veröffentlicht, mit Streaming-Frontend, Orchestrierungs-Laufzeitumgebung und austauschbarem Reasoning-Backend.",
+ "title": "Gander Omni Interaction Agent: Code veröffentlicht",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}
