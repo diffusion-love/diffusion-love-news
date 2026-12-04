@@ -2,9 +2,9 @@
  "id": "n-e0564df707",
  "lang": "ko",
  "model": "claude-haiku-5-5",
- "research_notes": "vLLM 같은 지원되는 추론 엔진을 사용해 thinkingmachines/Inkling-2-Mini 저장소에서 모델 가중치를 직접 로드하여 API 서빙이나 로컬 오케스트레이션에 활용하세요.\n\nVRAM이 제한된 일반 워크스테이션에서는 AtomicChat/Inkling-2-Mini-Uncensored-GGUF에서 양자화된 GGUF 아티팩트를 내려받아 llama.cpp 또는 호환되는 데스크톱 인터페이스에서 실행하세요.\n\n양자화 실행을 위해 통합 메모리를 최소 20GB 이상 할당하고, 깊은 추론 사이클 중 실행 실패를 막기 위해 순환 루프형 트랜스포머 레이어를 지원하는 런타임으로 배포하세요.\n\n디코딩 처리량과 평가 정확도 유지 사이의 균형을 맞추기 위해, 사용 가능한 호스트 메모리에 따라 중간 양자화 등급(8.67GB에서 16.53GB 사이)을 선택하세요.",
+ "research_notes": "vLLM 등 지원되는 추론 엔진을 사용하여 thinkingmachines/Inkling-2-Mini 저장소에서 모델 가중치를 직접 불러오거나, API 서빙 또는 로컬 오케스트레이션에 활용할 수 있습니다.\n\nVRAM이 제한된 일반 워크스테이션의 경우, AtomicChat/Inkling-2-Mini-Uncensored-GGUF에서 양자화된 GGUF 아티팩트를 내려받아 llama.cpp 또는 호환되는 데스크톱 인터페이스에서 실행할 수 있습니다.\n\n양자화 실행을 위해서는 최소 20GB의 통합 메모리를 할당하고, 심층 추론 사이클 중 실행 실패를 막기 위해 순환 루프형 트랜스포머 레이어를 지원하는 런타임으로 배포하십시오.\n\n디코딩 처리량과 평가 정확도 유지 사이의 균형을 맞추기 위해, 사용 가능한 호스트 메모리에 따라 8.67GB에서 16.53GB 사이의 중간 양자화 등급을 선택하십시오.",
  "source_sha256": "d542865afbb4eb9fda4ed268f9f04182a2b85c16e3ea0c5b7adfd4706196faeb",
- "summary": "Thinking Machines Lab이 총 264억(26.4B) 파라미터를 갖춘 오픈 멀티모달 트랜스포머 Inkling 2 Mini를 공개했습니다. 이 아키텍처는 토큰마다 중간 레이어 12개를 세 번 반복하며, 레이어당 전문가(expert) 384개에서 128개로 전문가 가지치기(expert pruning)를 적용하고 지식 증류 및 강화학습을 결합했습니다.",
+ "summary": "Thinking Machines Lab이 총 264억(26.4B) 파라미터를 갖춘 오픈 멀티모달 트랜스포머 Inkling 2 Mini를 공개했습니다. 이 아키텍처는 토큰마다 중간 레이어 12개를 세 번 반복(루프)하며, 레이어당 전문가(expert) 수를 384개에서 128개로 줄이는 전문가 가지치기(expert pruning)를 적용했고, 증류(distillation)와 강화학습을 결합했습니다.",
  "title": "Thinking Machines Lab, 오픈 Inkling 2 Mini 루프형 멀티모달 모델 공개",
  "translated_at": "2026-12-04",
  "translation": "machine"

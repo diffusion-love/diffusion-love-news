@@ -1,0 +1,11 @@
+{
+ "id": "n-8856f6cbee",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Carga el modelo con transformers: AutoModel.from_pretrained(\"Ease3/Xiaomi-CocktailASR-1\", trust_remote_code=True, torch_dtype=\"bfloat16\").cuda().eval(). Después, proporciona un fragmento de referencia del hablante objetivo junto con el audio mezclado para obtener únicamente la transcripción de ese hablante.\n\nPara probarlo sin instalar nada, usa la demo de Hugging Face Space para reconocimiento de hablante objetivo.\n\nUtiliza un fragmento de referencia del mismo hablante que quieres transcribir. Una referencia de un hablante no relacionado hace que el modelo devuelva una salida vacía (tasas de rechazo de aproximadamente 69–80 % en las pruebas del README). Una pequeña proporción de referencias correctas también puede rechazarse por error, así que gestiona explícitamente los resultados vacíos.\n\nActiva el modo Chain-of-Thought cuando necesites una traza de razonamiento interpretable. El README muestra solo pequeñas mejoras de WER gracias a él.",
+ "source_sha256": "4368380661fa33f61fc422dc308e745e33a3d126bf876130f90215ab943cecc0",
+ "summary": "Xiaomi-CocktailASR-1 transcribe únicamente al hablante elegido dentro de una mezcla, usando un fragmento de referencia de ese hablante, y reporta tasas de error por palabra (WER) del estado del arte en benchmarks de varios hablantes como LibriMix, AMI y AliMeeting. También puede rechazar audio que no contenga al hablante objetivo, y el código, los pesos y una demo son públicos.",
+ "title": "Xiaomi publica CocktailASR-1, reconocimiento de voz de hablante objetivo para audio ruidoso con varios hablantes",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

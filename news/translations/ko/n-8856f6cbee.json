@@ -1,0 +1,11 @@
+{
+ "id": "n-8856f6cbee",
+ "lang": "ko",
+ "model": "claude-haiku-5-5",
+ "research_notes": "transformers로 모델을 불러옵니다: AutoModel.from_pretrained(\"Ease3/Xiaomi-CocktailASR-1\", trust_remote_code=True, torch_dtype=\"bfloat16\").cuda().eval(). 그다음 대상 화자의 참조 클립과 혼합 오디오를 함께 입력하면 해당 화자의 전사 결과만 얻을 수 있습니다.\n\n아무것도 설치하지 않고 사용해 보려면 대상 화자 인식용 Hugging Face Space 데모를 이용하세요.\n\n전사하려는 화자와 같은 사람의 참조 클립을 사용하세요. 관련 없는 화자의 참조를 쓰면 모델이 빈 출력을 반환합니다(README의 테스트에서 거부율은 약 69~80%였습니다). 올바른 참조 중 일부도 잘못 거부될 수 있으므로 빈 결과는 명시적으로 처리하세요.\n\n해석 가능한 추론 과정이 필요하다면 Chain-of-Thought 모드를 활성화하세요. README에 따르면 이 모드의 WER 개선 폭은 작습니다.",
+ "source_sha256": "4368380661fa33f61fc422dc308e745e33a3d126bf876130f90215ab943cecc0",
+ "summary": "Xiaomi-CocktailASR-1은 대상 화자의 참조 클립을 이용해 혼합 음성에서 선택한 화자의 발화만 전사하며, LibriMix, AMI, AliMeeting 등 다중 화자 벤치마크에서 최고 수준의 단어 오류율(WER)을 기록했다고 밝혔습니다. 또한 대상 화자가 포함되지 않은 오디오를 거부할 수 있으며, 코드, 가중치, 데모가 모두 공개되어 있습니다.",
+ "title": "Xiaomi, 잡음이 섞인 다화자 오디오를 위한 대상 화자 음성 인식 모델 CocktailASR-1 공개",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

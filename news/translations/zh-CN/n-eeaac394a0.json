@@ -1,0 +1,11 @@
+{
+ "id": "n-eeaac394a0",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "从 Hugging Face 下载 Yue2-3B GGUF 仓库，并构建 audio.cpp。使用 audiocpp_cli --task gen --family yue2 --model <YUE2_GGUF> --backend cuda 运行，并通过 --request-option 和 --text 传入风格与歌词。\n\n若要使用显存占用更低的 Q4_0 权重，请添加 --session-option yue2.model_gguf=yue2-3b-q4_0.gguf 和 --session-option yue2.vae_gguf=yue2-vae-f16.gguf。若使用 Q8_0，则改用 yue2-3b-q8_0.gguf，并搭配相同的 F16 VAE。\n\n将量化主模型（Q8_0 或 Q4_0）与 F16 VAE 搭配使用，以获得实测的显存节省。模型卡使用相同的提示词和随机种子，将量化输出与 BF16 进行了对比，因此在选择量化方式之前，请先试听这些对比文件。\n\n商业使用前请先核实许可证。模型卡将 GGUF 仓库列为 cc-by-nc-4.0，并指向上游许可证。",
+ "source_sha256": "4c4620daeedba1857e0f8942475f1b2c454f5fffd17276794d740c9e90984fa4",
+ "summary": "audio.cpp 新增了对 YuE2-3B 的支持，提供 Q8_0 和 Q4_0 GGUF 权重。在该项目的 RTX 5090 测试中，峰值显存从约 12.5 GB（BF16）降至约 8.9 GB（Q8_0）和 7.8 GB（Q4_0）。",
+ "title": "YuE2 音乐模型现已可在 audio.cpp 中以 GGUF 格式运行，显存占用更低",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

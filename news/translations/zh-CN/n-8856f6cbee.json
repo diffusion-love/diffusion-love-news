@@ -1,0 +1,11 @@
+{
+ "id": "n-8856f6cbee",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "使用 transformers 加载模型：AutoModel.from_pretrained(\"Ease3/Xiaomi-CocktailASR-1\", trust_remote_code=True, torch_dtype=\"bfloat16\").cuda().eval()。然后同时提供目标说话人的参考音频片段和混合音频，即可只获得该说话人的转写文本。\n\n如果不想安装任何内容，可以直接使用用于目标说话人识别的 Hugging Face Space 演示。\n\n参考音频片段应来自你希望转写的同一说话人。若参考音频来自无关说话人，模型会返回空结果（在 README 的测试中拒识率约为 69–80%）。少量正确的参考音频也可能被错误拒识，因此需要显式处理空结果。\n\n当你需要可解释的推理轨迹时，可以启用思维链（Chain-of-Thought）模式。README 显示，该模式带来的词错误率（WER）提升很小。",
+ "source_sha256": "4368380661fa33f61fc422dc308e745e33a3d126bf876130f90215ab943cecc0",
+ "summary": "Xiaomi-CocktailASR-1 借助目标说话人的参考音频片段，只转写混合音频中的该说话人语音，并在 LibriMix、AMI 和 AliMeeting 等多说话人基准测试中报告了最先进的词错误率。它还能拒绝不包含目标说话人的音频，代码、权重和演示均已公开。",
+ "title": "小米发布 CocktailASR-1：面向嘈杂多人语音音频的目标说话人语音识别",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

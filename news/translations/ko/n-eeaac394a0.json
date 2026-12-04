@@ -1,0 +1,11 @@
+{
+ "id": "n-eeaac394a0",
+ "lang": "ko",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Hugging Face에서 Yue2-3B GGUF 저장소를 다운로드하고 audio.cpp를 빌드합니다. `audiocpp_cli`를 `--task gen --family yue2 --model <YUE2_GGUF> --backend cuda`와 함께 실행하고, 스타일과 가사는 `--request-option` 및 `--text`로 전달합니다.\n\n VRAM 요구량이 낮은 Q4_0 가중치를 사용하려면 `--session-option yue2.model_gguf=yue2-3b-q4_0.gguf`와 `--session-option yue2.vae_gguf=yue2-vae-f16.gguf`를 추가합니다. Q8_0을 사용하려면 동일한 F16 VAE와 함께 `yue2-3b-q8_0.gguf`를 지정합니다.\n\n측정된 VRAM 절감 효과를 얻으려면 양자화된 메인 모델(Q8_0 또는 Q4_0)을 F16 VAE와 함께 사용하십시오. 모델 카드는 동일한 프롬프트와 시드로 생성한 양자화 결과와 BF16 결과를 비교하고 있으므로, 양자화 방식을 선택하기 전에 해당 비교 파일을 직접 들어 보시기 바랍니다.\n\n상업적으로 사용하기 전에 라이선스를 확인하십시오. 모델 카드에 따르면 GGUF 저장소는 cc-by-nc-4.0 라이선스이며, 원본(upstream) 라이선스를 참조하도록 안내하고 있습니다.",
+ "source_sha256": "4c4620daeedba1857e0f8942475f1b2c454f5fffd17276794d740c9e90984fa4",
+ "summary": "audio.cpp에 Q8_0 및 Q4_0 GGUF 가중치를 지원하는 YuE2-3B 기능이 추가되었습니다. 프로젝트의 RTX 5090 테스트에서 최대 VRAM 사용량은 BF16 기준 약 12.5GB에서 Q8_0 기준 약 8.9GB, Q4_0 기준 약 7.8GB로 감소했습니다.",
+ "title": "audio.cpp에서 GGUF로 실행되는 YuE2 음악 모델, VRAM 사용량 감소",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}
