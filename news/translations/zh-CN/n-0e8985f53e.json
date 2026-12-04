@@ -1,0 +1,11 @@
+{
+ "id": "n-0e8985f53e",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "在带有 Conda、兼容 CUDA 12.4 的 NVIDIA 驱动、三块物理 GPU，以及支持 `app-server --stdio` 且已完成身份认证的 Codex 兼容可执行文件的 Linux 环境中，按文档进行部署。\n\n克隆代码仓库，使用 environment.yml 创建 Conda 环境，并激活 gander 环境。\n\n下载 MiniCPM-o 4.5、Gander 检查点对，以及 faster-whisper large-v3；选择一对匹配的 Thinker 与 Talker。\n\n将 serve.example.yaml 复制为 serve.local.yaml，并将其中的模型、检查点、ASR、工作区以及 Brain 可执行文件路径替换为本地绝对路径。\n\n在加载权重之前运行 `./scripts/serve.sh --check-config`，然后启动服务，并通过文档中的本地健康检查端点验证运行时与 ASR 就绪状态。\n\n请保留文档中配套的 MiniCPM-o 4.5 与 Gander Thinker/Talker 检查点。不支持直接替换为 MiniCPM-o-4_5-awq，因为当前检查点组成和嵌入层调整与其打包的量化层不兼容。\n\n若需远程浏览器访问，请通过 HTTPS 代理 HTTP 和 WebSocket 两类路由，以确保浏览器媒体权限和流式连接正常工作。\n\n对于长时间会话，请更新到滑动窗口修复版本，保留文档中 128 单位的上下文设置，并为 WebSocket 配置保活机制，同时根据预期会话时长配置上游代理或负载均衡器的超时时间。",
+ "source_sha256": "826d1bdb43150308cdb271c66cd05bdb2b5dd01ea74e12d2c8d6d34d2b1d4131",
+ "summary": "Gander 发布了 Apache-2.0 许可的代码，这是一个多模态双工交互智能体，包含流式前端、编排运行时以及可插拔的推理后端。",
+ "title": "Gander Omni 交互智能体代码发布",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

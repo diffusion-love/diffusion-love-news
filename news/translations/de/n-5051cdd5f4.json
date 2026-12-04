@@ -1,0 +1,11 @@
+{
+ "id": "n-5051cdd5f4",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Stellen Sie die dokumentierte Linux-Umgebung mit Conda, einem CUDA-12.4-kompatiblen NVIDIA-Treiber, drei physischen GPUs und einer authentifizierten, Codex-kompatiblen ausführbaren Datei bereit, die app-server --stdio unterstützt.\n\nKlonen Sie das Repository, erstellen Sie die Conda-Umgebung aus environment.yml und aktivieren Sie die gander-Umgebung.\n\nLaden Sie MiniCPM-o 4.5, das Gander-Checkpoint-Paar und faster-whisper large-v3 herunter; wählen Sie ein passendes Paar aus Thinker und Talker.\n\nKopieren Sie serve.example.yaml nach serve.local.yaml und ersetzen Sie dessen Pfade für Modell, Checkpoints, ASR, Workspace und die Brain-Executable durch absolute lokale Pfade.\n\nFühren Sie ./scripts/serve.sh --check-config aus, bevor Sie die Gewichte laden. Starten Sie anschließend den Dienst und überprüfen Sie die Bereitschaft von Laufzeit und ASR über die dokumentierten lokalen Health-Endpunkte.\n\nVerwenden Sie weiterhin die dokumentierten, zueinander passenden Checkpoints von MiniCPM-o 4.5 und Gander Thinker/Talker. Eine direkte Ersetzung durch MiniCPM-o-4_5-awq wird nicht unterstützt, da die aktuelle Checkpoint-Zusammensetzung und das Anpassen der Embeddings mit den gepackten quantisierten Schichten inkompatibel sind.\n\nFür den Zugriff über einen Remote-Browser leiten Sie sowohl HTTP- als auch WebSocket-Routen über HTTPS weiter, damit Medienberechtigungen im Browser und Streaming-Verbindungen korrekt funktionieren.\n\nFür längere Sitzungen aktualisieren Sie auf die Sliding-Window-Korrektur, behalten die dokumentierten Kontexteinstellungen mit 128 Einheiten bei und konfigurieren WebSocket-Keepalive sowie Timeouts von Upstream-Proxy bzw. Load Balancer für die vorgesehene Sitzungsdauer.",
+ "source_sha256": "2b97ff79375f9d5c15e8cb20ac59cf062eddedffcf94c433fec0c7f1aabef131",
+ "summary": "Gander hat sein auf MiniCPM-o 4.5 basierendes Full-Duplex-Interaktionssystem für kontinuierliche Sprach-, Video- und Texteingaben veröffentlicht, ergänzt durch eine separate Agent-Laufzeitumgebung für längere Aufgaben.",
+ "title": "Multimodaler Interaktionsagent Gander veröffentlicht",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

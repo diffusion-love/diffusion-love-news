@@ -1,0 +1,11 @@
+{
+ "id": "n-0e8985f53e",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Préparez l'environnement Linux documenté avec Conda, un pilote NVIDIA compatible CUDA 12.4, trois GPU physiques et un exécutable compatible Codex, authentifié et prenant en charge app-server --stdio.\n\nClonez le dépôt, créez l'environnement Conda à partir de environment.yml, puis activez l'environnement gander.\n\nTéléchargez MiniCPM-o 4.5, la paire de checkpoints Gander et faster-whisper large-v3 ; sélectionnez une paire Thinker et Talker correspondante.\n\nCopiez serve.example.yaml vers serve.local.yaml et remplacez ses chemins vers le modèle, les checkpoints, l'ASR, l'espace de travail et l'exécutable Brain par des chemins absolus locaux.\n\nExécutez ./scripts/serve.sh --check-config avant de charger les poids, puis démarrez le service et vérifiez la disponibilité du runtime et de l'ASR via les points de terminaison de santé locaux documentés.\n\nConservez les checkpoints Thinker/Talker correspondants de MiniCPM-o 4.5 et Gander documentés ; la substitution directe par MiniCPM-o-4_5-awq n'est pas prise en charge, car la composition actuelle des checkpoints et le redimensionnement des embeddings sont incompatibles avec ses couches quantifiées compactées.\n\nPour un accès distant depuis un navigateur, faites passer les routes HTTP et WebSocket par HTTPS afin que les autorisations média du navigateur et les connexions de streaming fonctionnent correctement.\n\nPour les sessions prolongées, passez à la correction de fenêtre glissante, conservez les paramètres de contexte documentés à 128 unités et configurez le keepalive WebSocket ainsi que les délais d'expiration du proxy amont ou du répartiteur de charge pour la durée de session prévue.",
+ "source_sha256": "826d1bdb43150308cdb271c66cd05bdb2b5dd01ea74e12d2c8d6d34d2b1d4131",
+ "summary": "Gander a publié le code sous licence Apache-2.0 d'un agent d'interaction omni-modal duplex, doté d'une interface frontale en streaming, d'un runtime d'orchestration et d'un backend de raisonnement modulable.",
+ "title": "Publication du code de Gander Omni Interaction Agent",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

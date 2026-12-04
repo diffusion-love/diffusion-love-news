@@ -2,10 +2,10 @@
  "id": "n-e0564df707",
  "lang": "zh-CN",
  "model": "claude-haiku-5-5",
- "research_notes": "使用 vLLM 等受支持的推理引擎直接从 thinkingmachines/Inkling-2-Mini 仓库加载模型权重，用于 API 服务或本地编排。\n\n对于显存受限的消费级工作站，可下载量化后的 GGUF 文件 AtomicChat/Inkling-2-Mini-Uncensored-GGUF，并在 llama.cpp 或兼容的桌面界面中运行。\n\n量化执行至少需要分配 20 GB 统一内存，并使用支持循环式 Transformer 层的运行时进行部署，以防止深度推理循环期间出现执行失败。\n\n根据可用的主机内存，在中间量化档位（8.67 GB 至 16.53 GB 之间）中进行选择，以在解码吞吐量与评估精度保持之间取得平衡。",
+ "research_notes": "直接从 thinkingmachines/Inkling-2-Mini 仓库加载模型权重，并使用 vLLM 等受支持的推理引擎进行 API 服务或本地编排。\n\n对于 VRAM 受限的消费级工作站，可从 AtomicChat/Inkling-2-Mini-Uncensored-GGUF 下载量化 GGUF 制品，并在 llama.cpp 或兼容的桌面界面中运行。\n\n量化执行至少需要分配 20 GB 统一内存，并应部署支持循环递归 Transformer 层的运行时，以防止深度推理循环期间执行失败。\n\n根据可用的主机内存选择中间量化档位（介于 8.67 GB 与 16.53 GB 之间），以在解码吞吐量与评估精度保持之间取得平衡。",
  "source_sha256": "d542865afbb4eb9fda4ed268f9f04182a2b85c16e3ea0c5b7adfd4706196faeb",
- "summary": "Thinking Machines Lab 发布了 Inkling 2 Mini，这是一个开源多模态 Transformer 模型，总参数量为 26.4B。该架构对每个 token 将 12 个中间层循环三次，并在每层中将专家数量从 384 剪枝至 128，同时结合了蒸馏与强化学习。",
- "title": "Thinking Machines Lab 发布开源循环式多模态模型 Inkling 2 Mini",
+ "summary": "Thinking Machines Lab 发布了 Inkling 2 Mini，这是一个开放的多模态 Transformer，总参数量为 26.4B。该架构对每个 token 将 12 个中间层循环三次，并结合蒸馏与强化学习，将每层专家数从 384 剪枝至 128。",
+ "title": "Thinking Machines Lab 发布开放的 Inkling 2 Mini 循环多模态模型",
  "translated_at": "2026-12-04",
  "translation": "machine"
 }

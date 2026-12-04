@@ -1,0 +1,11 @@
+{
+ "id": "n-5051cdd5f4",
+ "lang": "ko",
+ "model": "claude-haiku-5-5",
+ "research_notes": "문서화된 Linux 환경을 구성하려면 Conda, CUDA 12.4 호환 NVIDIA 드라이버, 물리 GPU 3개, 그리고 `app-server --stdio`를 지원하는 인증된 Codex 호환 실행 파일이 필요합니다.\n\n저장소를 클론하고, environment.yml로 Conda 환경을 만든 뒤 gander 환경을 활성화합니다.\n\nMiniCPM-o 4.5, Gander 체크포인트 쌍, faster-whisper large-v3를 다운로드하고, 서로 맞는 Thinker와 Talker 쌍을 선택합니다.\n\nserve.example.yaml을 serve.local.yaml로 복사한 뒤, 모델, 체크포인트, ASR, 워크스페이스, Brain 실행 파일 경로를 모두 로컬의 절대 경로로 바꿉니다.\n\n가중치를 로드하기 전에 `./scripts/serve.sh --check-config`를 실행한 다음 서비스를 시작하고, 문서에 나온 로컬 헬스 체크 엔드포인트로 런타임과 ASR 준비 상태를 확인합니다.\n\n문서에 명시된 짝이 맞는 MiniCPM-o 4.5 및 Gander Thinker/Talker 체크포인트를 그대로 사용하십시오. 현재 체크포인트 구성과 임베딩 크기 조정이 MiniCPM-o-4_5-awq의 패킹된 양자화 레이어와 호환되지 않으므로, 이 모델로 직접 대체하는 것은 지원되지 않습니다.\n\n원격 브라우저 접속의 경우, 브라우저의 미디어 권한과 스트리밍 연결이 올바르게 동작하도록 HTTP와 WebSocket 경로를 모두 HTTPS를 통해 프록시하십시오.\n\n장시간 세션을 위해서는 슬라이딩 윈도우 수정 사항이 포함된 버전으로 업데이트하고, 문서에 명시된 128단위 컨텍스트 설정을 유지하며, 의도한 세션 지속 시간에 맞춰 WebSocket keepalive와 업스트림 프록시 또는 로드 밸런서의 타임아웃을 설정하십시오.",
+ "source_sha256": "2b97ff79375f9d5c15e8cb20ac59cf062eddedffcf94c433fec0c7f1aabef131",
+ "summary": "Gander가 연속적인 음성, 영상, 텍스트 입력을 위한 MiniCPM-o 4.5 기반 full-duplex 상호작용 시스템을 공개했으며, 더 긴 작업을 위한 별도의 에이전트 런타임도 함께 제공합니다.",
+ "title": "Gander 멀티모달 상호작용 에이전트 공개",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

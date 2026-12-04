@@ -1,0 +1,11 @@
+{
+ "id": "n-5051cdd5f4",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Prepare el entorno Linux documentado con Conda, un controlador NVIDIA compatible con CUDA 12.4, tres GPU físicas y un ejecutable compatible con Codex, autenticado y que admita app-server --stdio.\n\nClone el repositorio, cree el entorno de Conda a partir de environment.yml y active el entorno gander.\n\nDescargue MiniCPM-o 4.5, el par de checkpoints de Gander y faster-whisper large-v3, y seleccione un par de Thinker y Talker compatible.\n\nCopie serve.example.yaml a serve.local.yaml y reemplace sus rutas de modelo, checkpoint, ASR, workspace y del ejecutable de Brain por rutas absolutas locales.\n\nEjecute ./scripts/serve.sh --check-config antes de cargar los pesos; después inicie el servicio y verifique la disponibilidad del runtime y del ASR a través de los endpoints de salud locales documentados.\n\nMantenga los checkpoints de Thinker/Talker de MiniCPM-o 4.5 y Gander documentados y compatibles entre sí; la sustitución directa por MiniCPM-o-4_5-awq no está soportada, ya que la composición actual de los checkpoints y el redimensionado de embeddings son incompatibles con sus capas cuantizadas empaquetadas.\n\nPara el acceso remoto desde el navegador, haga pasar tanto las rutas HTTP como las WebSocket por HTTPS, de modo que los permisos de medios del navegador y las conexiones de streaming funcionen correctamente.\n\nPara sesiones prolongadas, actualice a la corrección de ventana deslizante, conserve la configuración de contexto documentada de 128 unidades y configure el keepalive de WebSocket junto con los tiempos de espera del proxy o balanceador de carga upstream según la duración prevista de la sesión.",
+ "source_sha256": "2b97ff79375f9d5c15e8cb20ac59cf062eddedffcf94c433fec0c7f1aabef131",
+ "summary": "Gander ha publicado su sistema de interacción full-duplex basado en MiniCPM-o 4.5, para entrada continua de voz, vídeo y texto, con un runtime de agente independiente para tareas más largas.",
+ "title": "Gander publica su agente de interacción multimodal",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

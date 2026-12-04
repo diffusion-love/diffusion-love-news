@@ -1,0 +1,11 @@
+{
+ "id": "n-5051cdd5f4",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "按照文档配置 Linux 环境：使用 Conda、兼容 CUDA 12.4 的 NVIDIA 驱动、三块物理 GPU，以及支持 app-server --stdio 的已认证 Codex 兼容可执行文件。\n\n克隆代码仓库，使用 environment.yml 创建 Conda 环境，并激活 gander 环境。\n\n下载 MiniCPM-o 4.5、Gander 检查点（checkpoint）对以及 faster-whisper large-v3；选择匹配的 Thinker 与 Talker 组合。\n\n将 serve.example.yaml 复制为 serve.local.yaml，并将其中的模型、检查点、ASR、工作区和 Brain 可执行文件路径替换为本地绝对路径。\n\n在加载权重之前运行 ./scripts/serve.sh --check-config，然后启动服务，并通过文档中的本地健康检查端点验证运行时和 ASR 就绪状态。\n\n请保留文档中匹配的 MiniCPM-o 4.5 与 Gander Thinker/Talker 检查点。由于当前检查点组成和嵌入层调整与其打包的量化层不兼容，不支持直接替换为 MiniCPM-o-4_5-awq。\n\n若需远程浏览器访问，请通过 HTTPS 代理 HTTP 和 WebSocket 路由，以确保浏览器的媒体权限和流式连接正常工作。\n\n对于长时间会话，请更新到滑动窗口修复版本，保留文档中 128 单位的上下文设置，并为预期的会话时长配置 WebSocket 保活（keepalive）以及上游代理或负载均衡器的超时时间。",
+ "source_sha256": "2b97ff79375f9d5c15e8cb20ac59cf062eddedffcf94c433fec0c7f1aabef131",
+ "summary": "Gander 发布了基于 MiniCPM-o 4.5 的全双工交互系统，支持连续的语音、视频和文本输入，并附带独立的智能体运行时，用于处理更长时间的任务。",
+ "title": "Gander 多模态交互智能体发布",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}
