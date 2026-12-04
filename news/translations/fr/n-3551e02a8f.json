@@ -1,0 +1,11 @@
+{
+ "id": "n-3551e02a8f",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Partez d'un backbone d'agent GUI omnimodal gelé, dont les encodeurs, le décodeur et la tête du modèle de langage restent inchangés ; attachez l'adaptateur FocusGUI, qui est le seul composant entraîné.\n\nProjetez les sept canaux (texte/historique, écran, audio, vidéo, état d'interaction, caractéristiques cachées pleinement multimodales, caractéristiques spatiales de l'écran) dans un espace partagé de 128 dimensions, et calculez des poids de canaux spécifiques à chaque étape par rapport à une référence de décision dérivée de l'observation courante.\n\nAgrégez les canaux pondérés en un latent de 64 dimensions, projetez-le dans l'espace d'embedding du décodeur, et ajoutez-le comme résiduel initialisé à zéro à quatre positions de prompt existantes avant la frontière d'action.\n\nEntraînez pendant trois époques avec AdamW (taux d'apprentissage 2e-4, décroissance de poids 1e-3) en utilisant comme seule supervision la log-vraisemblance négative du token de l'action suivante.\n\nEntraînez uniquement à partir de la supervision par actions ; la page indique que ni étiquettes de pertinence des modalités ni fine-tuning du backbone ne sont nécessaires.\n\nConservez intacts l'observation originale complète et les paramètres du backbone, et n'injectez qu'un petit résiduel dans les embeddings de prompt existants, de sorte que l'agent natif soit préservé (le principe non intrusif).\n\nUtilisez des découpages disjoints par épisode lors de l'évaluation sur OmniGUI, comme le font les auteurs.",
+ "source_sha256": "66d33aab741f058fdc363f04c612ab9ff2de737c58879f2d086d6a448b46240f",
+ "summary": "FocusGUI est un adaptateur léger qui pondère sept canaux d'entrée à chaque étape, les compresse en un latent de 64 dimensions et l'injecte dans les embeddings d'un décodeur gelé. Seul l'adaptateur est entraîné, à partir d'une supervision par l'action suivante, sans étiquettes de pertinence ; les auteurs rapportent une hausse moyenne de 33,2 points de Type Match par rapport aux backbones gelés.",
+ "title": "FocusGUI, un adaptateur léger pour agents GUI omnimodaux, annoncé",
+ "translated_at": "2026-12-04",
+ "translation": "machine"
+}

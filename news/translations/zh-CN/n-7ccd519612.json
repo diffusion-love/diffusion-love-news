@@ -2,10 +2,10 @@
  "id": "n-7ccd519612",
  "lang": "zh-CN",
  "model": "claude-haiku-5-5",
- "research_notes": "对于少步数 ComfyUI 工作流，请安装较新的原生 Qwen Image 2.1 支持，将基础 transformer、文本编码器和 VAE 放入所列的模型文件夹，再将一个 Pruna 适配器添加到 LoRA 文件夹，然后加载与之匹配的工作流 JSON。\n\n对于 Diffusers 中的 Viggle Turbo LoRA，请加载 Qwen/Qwen-Image-2.1，加载指定的 LoRA 权重和调度器，然后使用其提供的六步 sigma 序列，CFG 设为 1.0。\n\n对于加速的文生图或图像编辑，请将 Fun PDD 辅助脚本与预测脚本放在一起，然后运行文生图或图像编辑入口；VideoX-Fun 是另一条受支持的路径。\n\n对于结构控制，请将基础 Qwen Image 2.1 模型和 Fun ControlNet-Union 检查点下载到文档中指定的 VideoX-Fun 模型文件夹，选择控制图像，配置所提供的控制脚本，然后运行文生图控制或图像修复。\n\n对于 ComfyUI 中的提示词改写，请通过 ComfyUI Manager 安装 Prompt Enhancer MTP 自定义节点，或将其克隆到 custom_nodes 下，重启 ComfyUI，加载文生图或图像编辑预设，并将其改写后的提示词连接到图像工作流。\n\n每次只使用一个 Pruna 适配器，并保持其与之匹配的 sigma 调度不变；当图像质量比最少步数更重要时，从 8 步适配器开始。\n\n应将加速 LoRA 视为质量与速度之间的权衡：Fun 4-NFE 模型卡提示，密集的小字可能变得更难辨认，某些编辑结果可能比教师模型输出更模糊或更暗。\n\n除非有意替换其系统提示词，请保持 Prompt Enhancer 的推理模式开启并使用官方预设；该节点说明，在没有推理的情况下，回答格式的可靠性会下降。\n\n对于 Viggle Turbo，请按规定使用六步和 CFG 1.0，并且当小而密集的文字或复杂的多参考编辑很重要时，测试基础模型。",
+ "research_notes": "对于少步数的 ComfyUI 工作流，请安装较新的原生 Qwen Image 2.1 支持，将基础 transformer、文本编码器和 VAE 放入所列的模型文件夹，将一个 Pruna 适配器添加到 LoRA 文件夹，然后加载与其匹配的工作流 JSON。\n\n对于 Diffusers 中的 Viggle Turbo LoRA，加载 Qwen/Qwen-Image-2.1，加载指定的 LoRA 权重和调度器，然后使用其提供的六步 sigma 序列，CFG 设为 1.0。\n\n对于加速的文生图或图像编辑，请将 Fun PDD 辅助脚本与预测脚本放在一起，然后运行文生图或编辑的入口；VideoX-Fun 是另一条受支持的路径。\n\n对于结构控制，请下载基础 Qwen Image 2.1 模型和 Fun ControlNet-Union 检查点到文档中指定的 VideoX-Fun 模型文件夹，选择控制图像，配置所提供的控制脚本，然后运行文生图控制或图像修复。\n\n对于 ComfyUI 中的提示词改写，请通过 ComfyUI Manager 安装，或将 Prompt Enhancer MTP 自定义节点克隆到 custom_nodes 下，重启 ComfyUI，加载文生图或图像编辑预设，并将其改写后的提示词连接到图像工作流。\n\n每次只使用一个 Pruna 适配器，并保留其与之匹配的精确 sigma 调度；若图像质量比最少步数更重要，可从 8 步适配器开始。\n\n请将加速 LoRA 视为质量与速度之间的权衡：Fun 4-NFE 模型卡提醒，密集的小字可能变得更难辨认，某些编辑结果可能比教师模型输出更模糊或更暗。\n\n除非有意替换其系统提示词，请保持 Prompt Enhancer 的推理模式开启并使用官方预设；该节点记录到，在没有推理的情况下，回答格式的可靠性会下降。\n\n对于 Viggle Turbo，请按规定使用六步和 CFG 1.0；当小而密集的文字或复杂的多参考编辑很重要时，请测试基础模型。",
  "source_sha256": "0fd5ac6974d00fde7baaa527a475a974062042666c08c9b3a3fc7cf833b93ed8",
- "summary": "公开模型卡记录了 Qwen Image 2.1 的多种独立集成：5 步和 8 步 Pruna ComfyUI LoRA、4-NFE 的 Fun 加速 LoRA、八条件 ControlNet-Union 分支，以及一个 ComfyUI 提示词增强节点。这些是模块化的生态组件，而不是一个经过验证的上游模型发布。",
+ "summary": "公开的模型卡记录了 Qwen Image 2.1 的几种独立集成：5步和8步的 Pruna ComfyUI LoRA、4-NFE 的 Fun 加速 LoRA、八条件 ControlNet-Union 分支，以及 ComfyUI 提示词增强节点。这些是模块化的生态组件，而非一个经过验证的上游模型发布。",
  "title": "Qwen Image 2.1 生态新增少步数、控制与提示词工作流组件",
- "translated_at": "2026-12-02",
+ "translated_at": "2026-12-04",
  "translation": "machine"
 }
