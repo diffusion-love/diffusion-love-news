@@ -1,0 +1,11 @@
+{
+ "id": "n-f7f969bd27",
+ "lang": "pt-BR",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Clone o repositório StokastX/gaussian-light-transport e configure um ambiente com PyTorch, Taichi e Mitsuba 3 com suporte a Dr.Jit.\n\nPrepare uma representação de cena 3D contendo malhas de geometria, descrições de emissores e propriedades de refletância da superfície (albedo e rugosidade).\n\nExecute o script de otimização para inicializar e ajustar o modelo de mistura de Gaussianas 13D, minimizando o resíduo da equação de renderização.\n\nAvalie a representação gaussiana otimizada com tiling espacial no mundo e culling separável, para reprodução interativa e independente de ponto de vista da iluminação global.\n\nAgregue geometrias desconectadas que compartilhem os mesmos atributos de albedo e rugosidade, para que Gaussianas únicas de alta dimensão representem comportamentos comuns de transporte de luz.\n\nUse tiling espacial no mundo e culling separável durante a avaliação, para evitar que a sobreposição de Gaussianas de alta dimensão reduza a taxa de quadros em cenas complexas.\n\nVerifique o alinhamento das normais de superfície e a topologia da malha no Mitsuba 3 antes de iniciar a minimização do resíduo, para garantir a convergência numérica durante a otimização em PyTorch.",
+ "source_sha256": "d757f6907bdcd5dacce315ea67e483784dc00aa609f80da37146e7a65b98f377",
+ "summary": "A implementação oficial combina Mitsuba 3, Dr.Jit e kernels de culling em Taichi com otimização em PyTorch, entregando renderização independente de ponto de vista em milissegundos por quadro e ocupando poucos megabytes de armazenamento.",
+ "title": "Lançamento da implementação e do benchmark do Gaussian Light Transport",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}
