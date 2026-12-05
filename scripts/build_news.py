@@ -35,6 +35,7 @@ GENERATED_FILES = (
 )
 
 ID_RE = re.compile(r"^n-[0-9a-f]{10}$")
+NOT_SLUG_RE = re.compile(r"[^a-z0-9]+")
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 TIMESTAMP_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
 SOURCE_PERMALINK = re.compile(r"^https://t\.me/GreenNeuralRobots/\d+$")
@@ -954,6 +955,61 @@ def validate_community(work: Any, filename: str = "<memory>") -> list[str]:
     return errors
 
 
+PROJECT_IDENTITY_FIELDS = ("family_slug", "display", "developer", "summary", "sources")
+
+
+def validate_project_identity(value: Any, stem: str) -> list[str]:
+    if not isinstance(value, dict):
+        return ["expected an object"]
+    errors: list[str] = []
+    validate_exact_keys(errors, "$", value, PROJECT_IDENTITY_FIELDS)
+    if value.get("family_slug") != stem or not SLUG_RE.fullmatch(stem):
+        errors.append("$.family_slug: must equal the file name and be a kebab-case slug")
+    display = value.get("display")
+    if not isinstance(display, str) or not display.strip() or len(display) > 120 or ": " in display:
+        errors.append("$.display: expected a project name of at most 120 characters, without ': '")
+    developer = value.get("developer")
+    if not isinstance(developer, dict):
+        errors.append("$.developer: expected object")
+    else:
+        validate_exact_keys(errors, "$.developer", developer, ("display", "slug"))
+        if not isinstance(developer.get("display"), str) or not developer["display"].strip():
+            errors.append("$.developer.display: expected non-empty string")
+        if not isinstance(developer.get("slug"), str) or not SLUG_RE.fullmatch(developer["slug"]):
+            errors.append("$.developer.slug: expected kebab-case slug")
+    summary = value.get("summary")
+    if not isinstance(summary, str) or not 40 <= len(summary.strip()) <= 600:
+        errors.append("$.summary: expected a description of 40-600 characters")
+    sources = value.get("sources")
+    if not isinstance(sources, list) or not sources or not all(
+        is_http_url(source, https_only=True) for source in sources
+    ):
+        errors.append("$.sources: expected a non-empty list of HTTPS URLs")
+    return errors
+
+
+def load_project_identities(news_dir: Path) -> dict[str, dict[str, Any]]:
+    """news/project-identity/<slug>.json: the reviewed name, developer and description of a family."""
+    folder = news_dir / "project-identity"
+    if not folder.is_dir():
+        return {}
+    identities: dict[str, dict[str, Any]] = {}
+    errors: list[str] = []
+    for path in sorted(folder.glob("*.json"), key=lambda candidate: candidate.name):
+        try:
+            value = load_json_text(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError, DuplicateKeyError) as exc:
+            errors.append(f"project-identity/{path.name}: invalid JSON: {exc}")
+            continue
+        found = validate_project_identity(value, path.stem)
+        errors.extend(f"project-identity/{path.name}: {error}" for error in found)
+        if not found:
+            identities[path.stem] = value
+    if errors:
+        raise ContractError("\n".join(errors))
+    return identities
+
+
 def load_community(news_dir: Path) -> list[dict[str, Any]]:
     """Every news/community/*.json record, newest first; no directory means no works yet."""
     folder = news_dir / "community"
@@ -1055,6 +1111,22 @@ def first_non_null(items: Iterable[dict[str, Any]], path: tuple[str, ...]) -> An
     return None
 
 
+def family_display_of(item: dict[str, Any]) -> str | None:
+    """The item's family name without the knowledge-article suffix.
+
+    The live renderer named projects after their article, "<name>: <thread slug>"
+    (2026-12-05: 211 of 1005 families, e.g. "Vllm: v0-29-0rc5"). The suffix is the
+    item's own development thread slug, so it is cut only when it matches exactly.
+    """
+    display = item["project"].get("family_display")
+    development = item.get("development")
+    thread = development.get("thread_slug") if isinstance(development, dict) else None
+    suffix = f": {thread}" if thread else None
+    if isinstance(display, str) and suffix and display.endswith(suffix) and len(display) > len(suffix):
+        return display[: -len(suffix)]
+    return display
+
+
 def aggregate_family_display(
     slug: str, items: list[dict[str, Any]]
 ) -> tuple[str | None, list[dict[str, Any]]]:
@@ -1062,7 +1134,7 @@ def aggregate_family_display(
     variants: dict[str, dict[str, Any]] = {}
     displays_by_date: dict[str, set[str]] = defaultdict(set)
     for item in sorted(items, key=chronological_key):
-        display = item["project"].get("family_display")
+        display = family_display_of(item)
         if display is None:
             continue
         displays_by_date[posted_at(item)].add(display)
@@ -1226,10 +1298,30 @@ def aggregate_links(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return result
 
 
-def aggregate_project(slug: str, items: list[dict[str, Any]]) -> dict[str, Any]:
+def builds_on_family(slug: str, item: dict[str, Any]) -> bool:
+    """A LoRA or fine-tune of the family itself: its base model belongs to the family."""
+    project = item["project"]
+    adaptation = project.get("adaptation")
+    bases = [project.get("base_model")]
+    if isinstance(adaptation, dict):
+        bases.append(adaptation.get("base_model_slug"))
+    # simplification: family membership by slug prefix ("LTX-2.3" -> "ltx-2-3" in "ltx");
+    # a shared registry of model families replaces it once prefixes collide.
+    return any(
+        isinstance(base, str) and NOT_SLUG_RE.sub("-", base.lower()).strip("-").startswith(slug)
+        for base in bases
+    )
+
+
+def aggregate_project(
+    slug: str, items: list[dict[str, Any]], identity: dict[str, Any] | None = None
+) -> dict[str, Any]:
     chronological = sorted(items, key=chronological_key)
     newest = chronological[-1]
     family_display, family_display_variants = aggregate_family_display(slug, chronological)
+    # Who makes the family and what it is come from the family's own items, earliest first:
+    # 2026-12-05 the LTX page named TenStrip, the author of one fine-tune, as its developer.
+    origin = [item for item in chronological if not builds_on_family(slug, item)]
     aliases = sorted(
         {
             alias
@@ -1271,13 +1363,11 @@ def aggregate_project(slug: str, items: list[dict[str, Any]]) -> dict[str, Any]:
         "family_slug": slug,
         "family_display": family_display,
         "family_display_variants": family_display_variants,
-        "vendor": first_non_null(chronological, ("project", "vendor")),
-        "vendor_slug": first_non_null(chronological, ("project", "vendor_slug")),
-        "origin_region": first_non_null(
-            chronological, ("project", "origin_region")
-        ),
-        "license": first_non_null(chronological, ("project", "license")),
-        "base_model": first_non_null(chronological, ("project", "base_model")),
+        "vendor": first_non_null(origin, ("project", "vendor")),
+        "vendor_slug": first_non_null(origin, ("project", "vendor_slug")),
+        "origin_region": first_non_null(origin, ("project", "origin_region")),
+        "license": first_non_null(origin, ("project", "license")),
+        "base_model": first_non_null(origin, ("project", "base_model")),
         "categories": sorted({item["category"] for item in chronological}),
         "post_count": len(chronological),
         "first_seen": posted_at(chronological[0]),
@@ -1323,11 +1413,11 @@ def aggregate_project(slug: str, items: list[dict[str, Any]]) -> dict[str, Any]:
                 for value in item["facets"].get("base_models", [])
             }
         ),
-        "kind": consistent_project_value(chronological, "kind"),
-        "status": consistent_project_value(chronological, "status"),
-        "homepage": consistent_project_value(chronological, "homepage"),
-        "repository": consistent_project_value(chronological, "repository"),
-        "summary": consistent_project_value(chronological, "summary"),
+        "kind": consistent_project_value(origin, "kind"),
+        "status": consistent_project_value(origin, "status"),
+        "homepage": consistent_project_value(origin, "homepage"),
+        "repository": consistent_project_value(origin, "repository"),
+        "summary": consistent_project_value(origin, "summary"),
         "aliases": aliases,
         "domains": aggregate_domains(chronological),
         "links": aggregate_links(chronological),
@@ -1335,6 +1425,11 @@ def aggregate_project(slug: str, items: list[dict[str, Any]]) -> dict[str, Any]:
         "related_news": [projection(item) for item in reversed(chronological)],
         "claims": claims,
     }
+    if identity is not None:
+        result["family_display"] = identity["display"]
+        result["vendor"] = identity["developer"]["display"]
+        result["vendor_slug"] = identity["developer"]["slug"]
+        result["summary"] = identity["summary"]
     organization = consistent_organization(chronological, f"project {slug!r}")
     development_threads = aggregate_development_threads(chronological, "project")
     if organization is not None:
@@ -1405,9 +1500,12 @@ def deterministic_timestamp(records: list[dict[str, Any]]) -> str:
 
 
 def build_outputs(
-    records: list[dict[str, Any]], community: list[dict[str, Any]] | None = None
+    records: list[dict[str, Any]],
+    community: list[dict[str, Any]] | None = None,
+    identities: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, bytes]:
     community = community or []
+    identities = identities or {}
     ordered = sorted(records, key=chronological_key, reverse=True)
     generated_at = deterministic_timestamp(records)
     projections = [projection(item) for item in ordered]
@@ -1427,8 +1525,11 @@ def build_outputs(
         if family_slug is not None:
             grouped_projects[family_slug].append(item)
     validate_project_display_aggregation(grouped_projects)
+    unknown = sorted(set(identities) - set(grouped_projects))
+    if unknown:
+        raise ContractError(f"project-identity names families without items: {unknown}")
     projects = {
-        slug: aggregate_project(slug, grouped_projects[slug])
+        slug: aggregate_project(slug, grouped_projects[slug], identities.get(slug))
         for slug in sorted(grouped_projects)
     }
     organizations = aggregate_organizations(records)
@@ -1524,7 +1625,7 @@ def run(news_dir: Path, check: bool, validate_only: bool) -> int:
     if validate_only:
         print(f"validated {len(records)} canonical items and {len(community)} community works")
         return 0
-    outputs = build_outputs(records, community)
+    outputs = build_outputs(records, community, load_project_identities(news_dir))
     if check:
         mismatches = [
             name
