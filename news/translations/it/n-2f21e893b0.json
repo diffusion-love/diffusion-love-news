@@ -1,0 +1,11 @@
+{
+ "id": "n-2f21e893b0",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Clonare il repository ufficiale oppure installare runtime di inferenza supportati come vLLM e Transformers.\n\nScaricare i pesi del modello da Hugging Face per la variante desiderata, ad esempio tencent/Hy4-flash per il seguimento generico delle istruzioni o tencent/Hy4-flash-FP8 per un deployment a basso consumo di memoria.\n\nPer sistemi locali multi-GPU di fascia consumer o con molta memoria, scaricare i pesi GGUF quantizzati da AngelSlim/Hy4-flash-GGUF ed eseguirli tramite llama.cpp o loader compatibili.\n\nDistribuire il checkpoint quantizzato FP8 oppure abilitare la decodifica speculativa con la testa di bozza DFly, per superare i 150 token al secondo di throughput gestendo il consumo di VRAM.\n\nAssicurarsi di avere memoria GPU sufficiente quando si carica la finestra di contesto da 1M, tenendo presente che la dimensione della cache KV è ottimizzata a 1/6 rispetto a Hy4 grazie all'attenzione ibrida.\n\nSulle workstation locali, allocare almeno 126 GB di VRAM complessiva tra le GPU quando si usa il formato di quantizzazione IQ2, per evitare errori di memoria esaurita durante l'offload.",
+ "source_sha256": "e1a4d0e0476e3c0ebf2f2e1480f7aec5b03990089d53c4f7156ca934bfe39937",
+ "summary": "I pesi aperti di Hy4 Flash sono stati rilasciati insieme a quantizzazioni GGUF della comunità, che consentono l'esecuzione locale su più GPU con requisiti di VRAM a partire da 126 GB per la quantizzazione IQ2.",
+ "title": "Pubblicati i pesi aperti di Hy4 Flash e le quantizzazioni GGUF della comunità",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

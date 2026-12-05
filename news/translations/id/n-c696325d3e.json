@@ -1,0 +1,11 @@
+{
+ "id": "n-c696325d3e",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Siapkan dataset pelatihan untuk minimal dua identitas berbeda di folder terpisah pada kartu Subjects dalam tab Fizgig Training.\n\nBeri caption pada setiap gambar yang dimulai dengan token pemicu unik, diikuti koma dan deskriptor kelas (misalnya 'zwxem, a woman smiling') agar Fizgig dapat menghasilkan token gabungan internal.\n\nAktifkan LoRA Isolation dalam konfigurasi pelatihan, yang menggabungkan Differential Output Preservation dengan pemasangan otomatis gambar stranger sintetis.\n\nHasilkan gambar inferensi menggunakan token pemicu gabungan bersama deskripsi subjek lain dalam adegan untuk menjaga batas identitas tanpa kebocoran wajah.\n\nLatih dengan minimal dua identitas karakter berbeda secara bersamaan, meskipun hanya menargetkan satu karakter utama, untuk memaksa jaringan memisahkan token identitas dari token kelas manusia dasar.\n\nHilangkan token pemicu sepenuhnya saat meminta karakter latar atau kerumunan, agar model dasar merender wajah yang beragam secara default tanpa kebocoran.\n\nSusun caption dalam urutan kausal dengan deskriptor stranger ditempatkan di awal saat memasangkan komposit negatif multi-orang selama pelatihan.",
+ "source_sha256": "fb1d0168a8af7673ae44ab665ecc4848e5885d004acacf25593c31ff82699576",
+ "summary": "Fizgig v8.4.0 memperkenalkan LoRA Isolation, yang memadukan differential output preservation, decoupling kelas token gabungan, dan pelatihan pasangan negatif untuk mencegah kebocoran wajah saat menghasilkan adegan dengan banyak karakter.",
+ "title": "Fizgig merilis LoRA Isolation untuk pelatihan multi-identitas",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

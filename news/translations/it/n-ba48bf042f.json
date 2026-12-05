@@ -1,0 +1,11 @@
+{
+ "id": "n-ba48bf042f",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Aggiungi il marketplace con `/plugin marketplace add artwist-polyakov/polyakov-claude-skills`, poi installa la skill con `/plugin install yandex-direct`. In alternativa, copia la cartella della skill in ~/.claude/skills/ (globale) o in .claude/skills/ (per progetto).\n\nOttieni l'accesso alla Direct API. Crea un'app OAuth con il permesso direct:api e salva il suo ClientID. Con lo stesso account, presenta una domanda nelle impostazioni della Direct API, scegliendo l'accesso completo. Poi ottieni un token utente.\n\nCopia config/.env.example in config/.env e compila YANDEX_DIRECT_TOKEN e, se serve, YANDEX_DIRECT_ACCOUNT. Il valore dell'account è il login del client, per esempio il parametro ulogin nell'URL del cabinet. Poi verifica con `uv run scripts/whoami.py` e `uv run scripts/accounts.py`.\n\nNon stampare mai il file .env, il token o l'header Authorization nella conversazione, nei log di debug o nella riga di comando.\n\nQuando lavori con più account pubblicitari o esegui comandi in parallelo, passa esplicitamente --account. Così i comandi restano indipendenti dalla scelta salvata con `accounts.py --use`.\n\nNella domanda per l'API, descrivi lo strumento in modo onesto. Lo schema suggerito prevede che mostri «era → sarà» prima di ogni scrittura, esegua il compito approvato dall'utente, rilegga i dati e riporti il risultato effettivo. Non esegue operazioni finanziarie e tiene il token in locale.",
+ "source_sha256": "ad3dc9d42f4f3e1b7206a1b8f7b5cf39aa2b61485219e23891da631fc8cef4c4",
+ "summary": "Nel repository polyakov-claude-skills è stata aggiunta una skill open source per Yandex.Direct, installabile come plugin yandex-direct. Per usarla servono un'app OAuth registrata con permesso direct:api, una domanda approvata per la Direct API e un token utente.",
+ "title": "Skill per Yandex.Direct per agenti IA rilasciata dopo sei mesi di ritardo",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

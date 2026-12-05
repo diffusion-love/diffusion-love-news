@@ -1,0 +1,11 @@
+{
+ "id": "n-a8b97f5feb",
+ "lang": "pt-BR",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Pré-requisitos: Python 3.10+, uv e uma chave de API da OpenAI (export OPENAI_API_KEY=...). A receita padrão tem como alvo um acelerador com cerca de 40 GB de memória disponível.\n\nCompile uma descrição em um programa, por exemplo: uv run compile.py \"Classify sentiment. Return only positive, negative, or neutral.\" -o sentiment.paw. O script salva o arquivo .paw, instala-o no cache local do PAW e imprime o seu ID de programa.\n\nInstale o runtime com pip install programasweights --extra-index-url https://pypi.programasweights.com/simple/, depois carregue o programa com paw.function(\"<program-id>\") e chame-o com uma string de entrada.\n\nOpcionalmente, personalize a receita com flags como --teacher gpt-5.4-mini=800, --steps, --batch-size, --micro-batch-size e --learning-rate. Use --print-config para ver os padrões.\n\nEm dispositivos com menos memória do que os cerca de 40 GB que a receita padrão assume, reduza --micro-batch-size ou habilite --gradient-checkpointing.\n\nEscreva a especificação como uma função explícita de entrada para saída, incluindo o formato exato da saída (por exemplo, 'Return only positive, negative, or neutral'), como faz o próprio exemplo do repositório.\n\nExecute novamente a mesma especificação e receita à vontade: os assets do mapper e a síntese concluída do teacher ficam em cache, então o trabalho já feito é reaproveitado. Definir PAW_API_KEY é opcional e aumenta os limites de compilação hospedada.",
+ "source_sha256": "e83ffed5d8606afb4b5cd53c5c741b9f4a84a03d4dab8d6a57ff07d921cd4f08",
+ "summary": "O projeto PAW (Program-as-Weights) lançou o Compile by Training, um compilador sob licença MIT. Ele usa exemplos gerados por um teacher para fazer fine-tuning de um interpretador compartilhado de 0.6B e produz uma função .paw reutilizável que roda localmente. O código e um playground são públicos, e um artigo que o acompanha está previsto para a EMNLP 2026 System Demonstrations.",
+ "title": "Compile-by-Training transforma descrições em texto em pequenas funções neurais locais",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

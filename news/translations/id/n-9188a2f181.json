@@ -1,0 +1,11 @@
+{
+ "id": "n-9188a2f181",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Pasang melalui extension manager ComfyUI: buka Manager → Custom Nodes Manager, cari ComfyUI-OutpaintMask (penulis: zaum), klik Install, lalu restart ComfyUI. Alternatifnya, salin atau buat symlink folder tersebut ke ComfyUI/custom_nodes/ComfyUI-OutpaintMask lalu restart. Tidak diperlukan dependensi Python tambahan selain inti ComfyUI.\n\nPilih atau unggah gambar pada node, lalu klik gambar atau tombol Outpaint Editor yang lebar untuk membuka editor. Seret 8 handle untuk menggambar frame outpaint, dengan opsional menggunakan preset rasio aspek.\n\nGunakan cropped_image dan cropped_mask sebagai tile render dan mask inpaint-nya. Untuk menempatkan kembali tile yang dihasilkan ke kanvas penuh, lakukan compositing ke original_image menggunakan crop_x dan crop_y dengan node Composite, seperti pada workflow contoh Flux2 Klein.\n\nTahan Shift hanya saat Anda ingin resize bebas (tidak proporsional), karena handle sudut mempertahankan proporsi secara default. Andalkan snapping ke kelipatan 16 px dan slider batas megapiksel, yang titik-titiknya mengikuti ukuran asli model, untuk menjaga frame tetap dalam ukuran yang ditangani model dengan baik.\n\nSaat bekerja pada bagian yang di-crop dari gambar beresolusi tinggi, simpan output original_image dan original_mask serta offset crop_x/crop_y agar tile yang dihasilkan dapat di-composite kembali ke kanvas penuh.",
+ "source_sha256": "2a358339a4603e29a5a567ecb8c32f525c994450d41f59f7fb7cff922b746fdb",
+ "summary": "Node kustom ComfyUI baru memungkinkan pengguna menggambar frame outpaint langsung pada gambar dan melihat apa yang akan dirender. Node ini mengeluarkan tile render, mask, dan koordinat crop agar hasil yang dihasilkan dapat di-composite kembali ke kanvas penuh.",
+ "title": "Node kustom ComfyUI-OutpaintMask menambahkan editor mask outpaint interaktif",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

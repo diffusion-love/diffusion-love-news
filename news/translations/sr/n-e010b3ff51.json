@@ -1,0 +1,11 @@
+{
+ "id": "n-e010b3ff51",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Kreirajte okruženje pomoću conda (python 3.12) i pokrenite pip install -r requirements.txt.\n\nPodesite pristup Gemini-ju preko Vertex AI (gcloud auth application-default login) ili običnog GEMINI_API_KEY. Kopirajte .env.example u .env i unesite kredencijale. Ključevi su potrebni samo za video modele koje koristite: ARK_API_KEY za seedance, MINIMAX_API_KEY za minimax-api, DASHSCOPE_API_KEY za wan, plus IMGBB_API_KEY za hosting slika uz seedance ili wan.\n\nPripremite svaki slučaj kao folder target/<case>/ koji sadrži manga_page.jpg (ili manga_page1.jpg, manga_page2.jpg... redom po čitanju) i referentni list likova ref.png. Alternativno, stavite jednu sliku po liku u folder characters/.\n\nPokrenite tri faze redom. Faza 1 seče stranice na panele po redosledu čitanja (python src/croppanels.py -t <case>) i izvlači transkript. Faza 2 pokreće doradu scenarija i storyboarda (src/run_all.py). Faza 3 generiše video (src/create_video.py).\n\nPregledajte scenario i storyboard pre generisanja videa i neka recenzent proveri svaku fazu u odnosu na izvorne panele. Stranica projekta pokazuje da kandidat-scenario može tačno opisati jedan panel, a pogrešno pročitati sledeći, zato Script Reviewer bira najbolje delove klip po klip iz tri kandidata.\n\nObezbedite referentnu sliku lika, jer se koristi za pisanje opisa likova koji određuju identitet i održavaju doslednost likova i stila. Koristite opciju slike po liku ako jedan list ne pokriva sve likove.",
+ "source_sha256": "be8a242523529ffc50ece9c120c7cfc0f91525b05b8d63e36bebdafd39a58393",
+ "summary": "Manga2Animate je višeagentni cevovod koji pretvara stranice mange u animaciju kroz faze scenarija, storyboarda i videa, a agent-recenzent proverava svaku fazu u odnosu na izvorne panele. Kod je otvoren na GitHubu, a podaci evaluacije su objavljeni, uključujući studiju korisnika sa 37 učesnika i uporednu analizu storyboarda po 13 kriterijuma.",
+ "title": "Objavljen Manga2Animate, agentni cevovod za pretvaranje mange u animaciju, kao open source",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

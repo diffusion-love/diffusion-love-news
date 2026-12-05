@@ -1,0 +1,11 @@
+{
+ "id": "n-c3a67d397f",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Sediakan klaster EC2 Trainium3 UltraServer yang dikonfigurasi dengan fabric interkoneksi NeuronLink.\n\nTerapkan model mixture-of-experts menggunakan integrasi backend Neuron vLLM native untuk melewati wrapper serving kustom.\n\nKonfigurasikan expert parallelism yang lebar dan presisi terkompresi FP4 untuk memaksimalkan throughput di seluruh chip UltraServer.\n\nTargetkan beban kerja agentik multi-giliran dengan throughput tinggi, konteks input yang panjang, dan prefix caching ketika biaya per token mendominasi.\n\nPerhitungkan profil latensi asimetris dengan mem-buffer atau mem-prefetch permintaan ketika P90 time-to-first-token sensitif.\n\nGunakan antarmuka serving vLLM standar untuk menjaga portabilitas model antara silikon kustom AWS dan lingkungan GPU.",
+ "source_sha256": "d661ce3c4efea07ff0525a2e14cf232a81d1c77cf49238e11e63d5e14b3a04d2",
+ "summary": "Pemodelan SemiAnalysis melaporkan keunggulan throughput per dolar 2.28x untuk klaster Trainium3 112-chip dibandingkan NVIDIA GB300 NVL72 pada beban kerja agentik konteks panjang dengan harga $1.05 per chip-jam, disertai pertukaran pada latensi P90 time-to-first-token.",
+ "title": "Trainium3 UltraServer mencapai perf-per-dolar inferensi 2.28x dalam model SemiAnalysis",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

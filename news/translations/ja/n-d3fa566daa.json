@@ -1,0 +1,11 @@
+{
+ "id": "n-d3fa566daa",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "リモートサンドボックスでの作業には Managed Agent の interaction を作成してください。初回リクエスト後も処理を続けたい作業では background: true を設定し、返される interaction ID を保持して、ポーリング、ストリーミング、再接続に使います。\n\nタスクに必要なリモート MCP サーバーと組み込みツールだけを接続してください。ローカルの業務ロジックをクライアント側で実行する必要がある場合はカスタム関数を使います。\n\n再現性、レイテンシ、コストが重要な場合は Managed Agent のモデルを明示的に選択または固定してください。7月時点のデフォルトは Gemini 3.6 Flash で、低コストな選択肢は Flash-Lite です。\n\nロボットの場合は、モーター制御を担う下位の VLA と、指示の理解、タスク計画、動画ベースの進捗追跡、ツール利用を担う Gemini Robotics ER 2 を組み合わせてください。\n\n長時間実行される interaction では、HTTP 接続を開いたままにせず background 実行を使い、interaction ID を保持して終了ステータスを明示的に処理してください。\n\nサンドボックス内でツール呼び出しの前後の制御（ブロック、リント、監査など）を行うには、環境フックを使います。\n\nFlash Cyber は一般提供のパッチ適用エンドポイントではなく、CodeMender を通じた制限付きのセキュリティワークフローとして扱ってください。初期提供は政府と信頼できるパートナーに限られます。\n\nスループットが重要なタスクには Flash-Lite を使ってください。ただし Lite という名前だけで安価な運用になると想定せず、以前の Flash-Lite バージョンとコストを比較してください。",
+ "source_sha256": "4f390b4ac2ee95fc4a6a3bd90251114dbb692f20916fe1f34a4e8629e35a7073",
+ "summary": "Managed Agents のデフォルトが Gemini 3.6 Flash になり、モデル選択、環境フック、予算管理、スケジュールトリガー、無料枠でのアクセスが追加されました。",
+ "title": "Managed Agents に 3.6 Flash のデフォルトとサンドボックスフックを追加",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

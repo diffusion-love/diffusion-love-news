@@ -1,0 +1,11 @@
+{
+ "id": "n-ab9fb003d6",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Clone repositori resmi dari https://github.com/mdlm-steprefine/mdlm-steprefine dan pasang dependensi paketnya.\n\nMuat checkpoint model difusi bahasa multimodal yang sudah dilatih dan didukung, misalnya LLaDA-V, LLaDA-o, Dream-VL, atau LaViDa.\n\nPasang pembungkus decoding sadar-langkah StepRefine untuk menggantikan jadwal komitmen token diskret bawaan.\n\nKonfigurasikan ambang deteksi anomali entropi, jumlah maksimum lintasan refinement latent, dan kriteria penghentian stabilitas divergensi KL.\n\nJalankan inferensi, dengan membiarkan pengontrol secara dinamis memicu refinement latent kontinu saat lonjakan entropi terdeteksi.\n\nAktifkan kompensasi anggaran selama refinement latent agar latensi inferensi keseluruhan dan jumlah forward pass tetap sebanding dengan decoding difusi baseline.\n\nKalibrasi ukuran jendela temporal untuk deteksi lonjakan entropi berdasarkan total langkah denoising backbone yang dipilih, agar tidak terjadi peralihan refinement yang salah deteksi.\n\nGunakan thresholding divergensi KL, bukan iterasi refinement tetap, untuk menghentikan optimisasi kontinu lebih awal ketika distribusi semantik sudah stabil.",
+ "source_sha256": "f414213fd99fbd38ed3db6071ff123cb18698bd6ea58339eb9712c6999aad7d2",
+ "summary": "StepRefine memperkenalkan decoding sadar-langkah untuk model bahasa difusi multimodal. Metode ini memantau lonjakan entropi selama pembuatan token iteratif dan beralih dari komitmen token diskret ke refinement latent kontinu menggunakan embedding berbobot probabilitas. Metode ini tanpa pelatihan dan menargetkan model termasuk LLaDA-V, LLaDA-o, Dream-VL, dan LaViDa.",
+ "title": "StepRefine tanpa pelatihan untuk decoding LLM difusi multimodal dirilis",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

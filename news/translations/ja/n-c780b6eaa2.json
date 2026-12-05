@@ -1,0 +1,11 @@
+{
+ "id": "n-c780b6eaa2",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "リポジトリを複製する（git clone git@github.com:ramazan793/AGORA.git）。その後、uv venvでPython 3.10の環境を作成し、uv sync --inexactで純粋なPythonの依存関係をインストールする。\n\nuvが解決しないCUDAでコンパイルされた拡張（gsplat、diff_gaussian_rasterizationのフォーク、simple_knn、pytorch3d、nvdiffrastなど）を、CUDAツールキットに合わせてビルドするか、インストールする。作者はCUDA 11.8を使用した。既存のGGHead/EG3D環境がある場合は、SRCをそのsite-packagesに向けてscripts/setup_cuda_deps.shを実行する。\n\nスクリプトはuv run --no-syncで実行する。リポジトリの推論の経路を使い、ランダムな潜在変数からアバターを生成し、ドライビング動画で再現する。\n\nCUDAの拡張をインストールした後は、素のuv syncを決して実行しない。pyproject.tomlで宣言されていないパッケージを削除し、外部でコンパイルされたフォークを消してしまうためである。依存関係を追加する場合は、uv sync --inexactまたはuv pip installを使う。\n\nNumPyは1.24.3に固定したままにする。コンパイル済みの拡張はNumPy 1.x向けにビルドされており、NumPy 2.xでは動かなくなる。作者はPython 3.10.14とPyTorch 2.4.1（CUDA 11.8）を、NVIDIA RTX 6000 Ada GPUでテストした。",
+ "source_sha256": "8efb4c6c6b8b863ddc5802847871de5868b8a97dad50ae533cea1455b87b33cf",
+ "summary": "AGORAの公式実装がGitHubで公開された。推論、評価指標、GANの学習を含む。GPUでは250 FPS、CPUでは約9 FPSを達成し、本研究はECCV 2026 ISAワークショップに採択されたと記されている。",
+ "title": "AGORA公開：リアルタイムで動かせる3Dガウス頭部アバターのコードが公開",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

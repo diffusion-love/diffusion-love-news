@@ -1,0 +1,11 @@
+{
+ "id": "n-1b28d58410",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Identifikasi versi instance GitLab self-managed saat ini dengan memeriksa dashboard administrasi atau menjalankan gitlab-rake gitlab:env:info di host.\n\nPilih target patch untuk lini versi yang aktif: upgrade 19.5.x ke 19.5.1, 19.4.x ke 19.4.3, 19.3.x ke 19.3.6, 19.2.x ke 19.2.9, 19.1.x ke 19.1.9, 19.0.x ke 19.0.10, atau versi lama 7.0 hingga 18.11.x ke 18.11.13.\n\nJalankan perintah update package manager atau pull image container untuk menerapkan patch keamanan, lalu restart layanan GitLab agar binary yang diperbarui berlaku.\n\nPeriksa log worker Puma dan log error aplikasi untuk error compiler regular expression atau terminasi worker yang tidak normal, guna mendeteksi upaya eksploitasi di masa lalu.\n\nTerapkan rilis keamanan segera pada instance GitLab self-managed yang terpapar internet, karena remote code execution tanpa autentikasi tidak memerlukan kredensial atau interaksi pengguna.\n\nUpgrade langsung ke rilis patch yang ditetapkan dalam cabang minor version yang aktif untuk menghindari migrasi database yang tidak perlu dan mengurangi downtime layanan.\n\nJangan hanya mengandalkan aturan web application firewall perimeter atau workaround konfigurasi, karena pola regular expression yang berbahaya dapat diproses melalui berbagai jalur rendering dokumen.",
+ "source_sha256": "3260980ac476416dbf01519ee745742759a4c39907daef5733d2aa1508e43e7e",
+ "summary": "GitLab menerbitkan rilis patch darurat 19.5.1 bersama backport hingga versi 18.11.13 untuk menyelesaikan CVE-2026-110264, integer overflow dengan tingkat keparahan maksimum di regular expression compiler-nya yang memungkinkan remote code execution tanpa autentikasi pada server self-managed.",
+ "title": "GitLab menambal kerentanan RCE tanpa autentikasi yang kritis di versi 7.0 hingga 19.5",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

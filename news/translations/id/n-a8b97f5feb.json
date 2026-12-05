@@ -1,0 +1,11 @@
+{
+ "id": "n-a8b97f5feb",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Prasyarat: Python 3.10+, uv, dan kunci API OpenAI (export OPENAI_API_KEY=...). Resep default menargetkan akselerator dengan sekitar 40 GB memori yang tersedia.\n\nKompilasi deskripsi menjadi program, misalnya: uv run compile.py \"Classify sentiment. Return only positive, negative, or neutral.\" -o sentiment.paw. Skrip menyimpan file .paw, memasangnya di cache PAW lokal, dan mencetak ID program-nya.\n\nPasang runtime dengan pip install programasweights --extra-index-url https://pypi.programasweights.com/simple/, lalu muat program dengan paw.function(\"<program-id>\") dan panggil dengan string input.\n\nOpsional, sesuaikan resep dengan flag seperti --teacher gpt-5.4-mini=800, --steps, --batch-size, --micro-batch-size, dan --learning-rate. Gunakan --print-config untuk melihat default.\n\nPada perangkat dengan memori kurang dari sekitar 40 GB yang diasumsikan resep default, turunkan --micro-batch-size atau aktifkan --gradient-checkpointing.\n\nTulis spesifikasi sebagai fungsi input-ke-output yang eksplisit, termasuk format output yang tepat (misalnya 'Return only positive, negative, or neutral'), seperti contoh bawaan repositori.\n\nJalankan ulang spesifikasi dan resep yang sama dengan bebas: aset mapper dan sintesis teacher yang sudah selesai di-cache, sehingga pekerjaan yang selesai dipakai ulang. Mengatur PAW_API_KEY bersifat opsional dan menaikkan batas kompilasi hosted.",
+ "source_sha256": "e83ffed5d8606afb4b5cd53c5c741b9f4a84a03d4dab8d6a57ff07d921cd4f08",
+ "summary": "Proyek PAW (Program-as-Weights) merilis Compile by Training, kompiler berlisensi MIT. Ia menggunakan contoh yang dihasilkan teacher untuk melakukan fine-tune pada interpreter bersama 0.6B dan menghasilkan fungsi .paw yang dapat dipakai ulang dan berjalan secara lokal. Kode dan playground bersifat publik, serta makalah pendampingnya dijadwalkan untuk EMNLP 2026 System Demonstrations.",
+ "title": "Compile-by-Training mengubah deskripsi teks menjadi fungsi neural lokal kecil",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-00765ae6ae",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Clonate il repository e installate le dipendenze del progetto per configurare l'ambiente di valutazione locale.\n\nScaricate i pesi pre-addestrati del detector Whisper-small base o v3-lite dalla collezione ufficiale su Hugging Face.\n\nPassate file audio di parlato in inglese o in russo alla pipeline di inferenza a finestra scorrevole per generare previsioni multilabel di degradazione per ogni frame, con risoluzione di 20 ms.\n\nFiltrate o segmentate i dataset di parlato usando soglie sigmoidi specifiche per categoria prima dell'addestramento di modelli ASR o TTS.\n\nUsate il modello Whisper-small da 88M parametri quando conta soprattutto l'accuratezza di classificazione delle degradazioni più sottili, e riservate il modello v3-lite da 1.3M alle pipeline di filtraggio ad alto throughput o con risorse limitate.\n\nApplicate una soglia di probabilità indipendente per ogni categoria di degradazione anziché affidarvi a un punteggio aggregato, perché più difetti possono presentarsi contemporaneamente sullo stesso segmento audio.\n\nLimitate la valutazione del parlato in input a inglese e russo, oppure validate le prestazioni sul dominio prima di usarlo con lingue non supportate.",
+ "source_sha256": "f7762be5f808c4cd5d9b836cd6785d4523387937c84add04c8465a68033345f8",
+ "summary": "AADD rilascia un classificatore open source della qualità del parlato che rileva 12 tipi di degradazione ogni 20 ms su audio in inglese e russo, con checkpoint Whisper-small e v3-lite da 1.3M parametri.",
+ "title": "Rilasciato il rilevatore open source di degradazioni del parlato di AADD",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

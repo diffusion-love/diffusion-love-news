@@ -1,0 +1,11 @@
+{
+ "id": "n-128d7dba17",
+ "lang": "pt-BR",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Obtenha os pesos do modelo base DeepSeek-R1-Distill-Qwen-1.5B no formato safetensors.\n\nAplique o patch de rotação de colunas de 603 KB diretamente às 205 colunas de pesos designadas de mlp.down_proj, sem alterar a arquitetura do modelo nem o código de inferência.\n\nExecute a avaliação do modelo com decodificação gulosa (temperature=0, presence_penalty=0) para gerar traços de raciocínio concisos, sem loops de limite de tokens.\n\nAvalie os modelos sob decodificação gulosa determinística (temperature=0, presence_penalty=0), em vez de depender de penalidades de amostragem, pois o SGNE-CC é otimizado especificamente para estabilizar caminhos de raciocínio gulosos.\n\nVerifique se as normas euclidianas das colunas em mlp.down_proj permanecem preservadas dentro de uma variação de 0.16% após o arredondamento BF16, para garantir estabilidade numérica e evitar degradação da representação interna.",
+ "source_sha256": "f1b7b35fb78e80c94a02b3e31a187c26734b808213279c8a94f367430df5f5a2",
+ "summary": "A técnica de edição de pesos SGNE-CC (Spherical Gated Norm-preserving Edit, Column-Constrained) foi aplicada ao DeepSeek-R1-Distill-Qwen-1.5B ao girar 205 colunas de projeção descendente nas camadas MLP. O patch de 603 KB, sem necessidade de treinamento, preserva as normas euclidianas das colunas e reduz os loops repetitivos de autoverificação e o tamanho dos traços de raciocínio sob decodificação gulosa determinística.",
+ "title": "Edição de pesos por colunas SGNE-CC v2 é portada para o DeepSeek-R1-Distill-Qwen-1.5B",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

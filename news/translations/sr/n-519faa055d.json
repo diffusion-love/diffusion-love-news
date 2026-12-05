@@ -1,0 +1,11 @@
+{
+ "id": "n-519faa055d",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Proverite arhitekturu procesora i podršku skupa instrukcija kako biste utvrdili da li hardver podržava proširenja AVX-512 VBMI.\n\nPregledajte verzije OpenJDK-a u radnim okruženjima za pogođena izdanja, uključujući 17.0.6+, 21, 25 i 27.\n\nInstalirajte zvanične bezbednosne paket-ispravke isporučilaca koje rešavaju CVE-2026-114938 i ispravljaju HotSpot Base64 intrinsic dekodera.\n\nDodajte startup flag -XX:-UseBASE64Intrinsics u JVM argumente da biste isključili ranjivu asemblersku putanju dekodiranja ako odmah ne možete da ispravite.\n\nPrimenite zvanična izdanja ispravki za runtime kao glavno rešenje, kako biste sačuvali optimizovane performanse Base64 bez trajnog isključivanja intrinsic-a.\n\nKoristite -XX:-UseBASE64Intrinsics kao hitnu operativnu privremenu meru na nepopravljenim kontejnerskim flotama izloženim nepouzdanim Base64 korisnim teretima.\n\nProverite javne ulazne tačke mreže, kao što su autentifikacioni pristupnici, SAML krajnje tačke i reverzni proksiji koji obrađuju neautentifikovane Base64 tokene.",
+ "source_sha256": "06e6a9993bafa2148c4cb2fbbf2559ec25afce886ce659c56063887a1c04e668",
+ "summary": "Savetodavna obaveštenja potvrđuju da CVE-2026-114938 omogućava izvršavanje koda na daljinu pre autentifikacije na standardnim servisima koji dekodiraju Base64 ulaze, uz objavljene bezbednosne ispravke proizvođača.",
+ "title": "Demonstrirano izvršavanje koda na daljinu pre autentifikacije u OpenJDK Base64 intrinsic ranjivosti",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

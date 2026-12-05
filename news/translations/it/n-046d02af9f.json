@@ -1,0 +1,11 @@
+{
+ "id": "n-046d02af9f",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Installare l'estensione clonandola in ComfyUI/custom_nodes e installare i requisiti con l'ambiente Python che esegue ComfyUI.\n\nScaricare i file ONNX di encoder e decoder dal repository di modelli collegato dal manutentore, inclusi gli eventuali file .data forniti. Collocarli in ComfyUI/models/vae.\n\nCostruire i motori con MiniMax-H3 TRT VAE Compiler, poi caricarli con MiniMax-H3 TRT VAE Loader.\n\nCon meno di 12GB di VRAM il manutentore suggerisce il decoder w4a16_awq. Trattarlo come raccomandazione dell'autore, non come garanzia che l'intero flusso di lavoro video entri nella propria GPU.\n\nConfrontare lo stesso latente alla risoluzione di destinazione e misurare il decode VAE separatamente dal tempo di generazione totale. Il test indipendente ha rilevato un guadagno molto più contenuto a 768p rispetto a 2.0MP.",
+ "source_sha256": "16f5d69ecd955fd252764766409e13166cda7e6b683c5a69cd7a5b36e338199c",
+ "summary": "ComfyUI-H3VAE_TRT aggiunge un percorso TensorRT di terze parti per la codifica e la decodifica VAE di MiniMax-H3. Il manutentore riferisce accelerazioni fino a 1.7x per quella fase, non per la generazione video completa. Il pacchetto di nodi è separato da ComfyUI core e dal modello MiniMax-H3.",
+ "title": "Nodi VAE TensorRT per i flussi di lavoro MiniMax-H3 in ComfyUI",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

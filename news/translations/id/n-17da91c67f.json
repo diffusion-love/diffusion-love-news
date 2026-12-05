@@ -1,0 +1,11 @@
+{
+ "id": "n-17da91c67f",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Mulai dari policy dasar yang dilatih dengan data teleoperasi (halaman ini memakai π0.5). Kumpulkan lintasan nyata dan simpan state world model untuk titik keputusannya.\n\nJalankan pencarian experience-backtracking: pulihkan state world model yang tersimpan dari percobaan nyata maupun simulasi, coba chunk aksi lain, dan biarkan MCTS memberi anggaran lebih besar pada keputusan yang hasilnya berbeda-beda bergantung pada aksi.\n\nBandingkan hasil cabang-cabang saudara yang berawal dari state yang sama, dan gunakan perbandingan itu sebagai label tingkat aksi untuk peningkatan policy, tanpa value model.\n\nTerus kumpulkan data nyata selama policy dilatih, dan gunakan data itu untuk fine-tune world model (GE-Sim 2.0), sehingga pencarian berikutnya berjalan pada simulator yang lebih akurat.\n\nTerus perbarui world model dengan data nyata yang baru dikumpulkan selama policy dilatih. Penulis melaporkan error open-loop yang lebih rendah (19.52 menjadi 12.96) dan tingkat keberhasilan Ball Tossing yang lebih tinggi (26.67% menjadi 40.00%) dibanding world model yang dibekukan.\n\nKetika membandingkan dengan metode sebelumnya, jalankan metode tersebut pada world model dan policy awal yang sama. Penulis mengimplementasi ulang RISE pada GE-Sim 2.0 agar selisihnya mencerminkan pencarian backtracking dan supervisi berstruktur pohon.",
+ "source_sha256": "a802204a339b647b866db2786e2ba828f1b78b7e85704db09be603716ad983ca",
+ "summary": "Rollback memulihkan state world model yang tersimpan, bercabang ke chunk aksi alternatif, dan memakai MCTS serta perbandingan cabang saudara untuk menghasilkan label tingkat aksi tanpa value model. Pada robot Genie-02 dua lengan, metode ini mengungguli baseline terkuat sebesar 10.67 hingga 11.85 poin pada Jenga, Ball Tossing, dan Tabletop Curling.",
+ "title": "AgiBot Research memperkenalkan Rollback, world-model RL tanpa value model",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

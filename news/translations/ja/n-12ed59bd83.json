@@ -1,0 +1,11 @@
+{
+ "id": "n-12ed59bd83",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "公式リポジトリ https://github.com/nv-tlabs/dvlt をクローンし、PyTorch と DINOv2 の環境依存関係をインストールします。\n\nHugging Face リポジトリ nvidia/dvlt から、事前学習済みの 117M モデルのチェックポイントをダウンロードします。\n\n位置の推定されていない RGB 画像または動画フレームの集合に対してマルチビュー推論スクリプトを実行し、利用可能な計算予算に応じて再帰的な反復ステップ数 K を選択します。\n\n下流の 3D Gaussian Splatting やメッシュ再構成のために、ピクセルごとの深度マップ、信頼度マスク、カメラの内部・外部パラメータ、光線から導いた 3D 点群を抽出します。\n\n推論時に再帰ステップ数 K を 8 から 16 の間で設定し、異なるチェックポイントを読み込まずに、再構成の精度とレイテンシのトレードオフを調整します。\n\nマルチビューの幾何学的融合の前に、予測されたピクセルごとの信頼度マスクを使って信頼度の低い深度予測を除外します。\n\n入力の RGB 集合は、再帰的な Transformer の各パスにわたる幾何学的な一貫性を最適化するため、ビュー間に十分な視覚的重なりを保つようにします。",
+ "source_sha256": "0aa2c92f30e12c4e6d08973f9540ca971f3ed7374134cda0e6e45174952c7ce7",
+ "summary": "NVIDIA Research、ETH Zurich、トロント大学は、フィードフォワードのマルチビュー 3D 再構成のためのオープンソースの再帰型 Transformer、Déjà View（DVLT）を公開しました。推論時に調整可能な反復ステップ数 K を持つ、重み共有の 117M パラメータのアーキテクチャを使い、ピクセルごとの深度、信頼度、光線マップ、カメラポーズを予測します。コードと重みは GitHub と Hugging Face で公開されています。",
+ "title": "NVIDIA Research、オープンな Déjà View（DVLT）3D 再構成モデルを公開",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-6db8301c60",
+ "lang": "pt-BR",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Clone o repositório e instale as dependências de CPU do PyTorch junto com os requisitos de runtime GGUF de inference/requirements-gguf.txt.\n\nCompile a biblioteca de runtime nativa em C++ (libwepm_gguf) com CMake e o submódulo llama.cpp fixado incluído, executando python inference/build_gguf.py.\n\nBaixe o pacote de checkpoint quantizado que contém language-Q4_K_M.gguf e multimodal-BF16.gguf usando a CLI do Hugging Face.\n\nAtribua o diretório do modelo à variável de ambiente WEPM_MODEL e execute os scripts de tarefa fornecidos, como examples/cpu/generation/run.sh.\n\nUse o formato de quantização Q4_K_M para a linguagem, combinado com pesos multimodais BF16, para limitar a memória residente a cerca de 3.42 GB sem desestabilizar os cálculos do projetor visual.\n\nTrunque embeddings Matryoshka dinamicamente para dimensões menores, como 256 ou 512, em índices vetoriais móveis de alto throughput, reservando vetores completos de 2048 dimensões para as etapas de reranqueamento preciso.\n\nAproveite o Multi-Granularity Visual Budgeting (MGVB) para alocar orçamentos de tokens visuais dinamicamente entre regiões grossas e finas, conforme a complexidade da consulta de texto.",
+ "source_sha256": "010c1605f88b67ba87b104c626022edb95afdc303cbd6c904b3638fb6fc75837",
+ "summary": "A WeChat AI da Tencent publicou como código aberto o WePocketModel, uma família de modelos multimodais licenciada sob Apache 2.0, em tamanhos de 2B e 4B, projetada para dispositivos de borda. A arquitetura unifica geração de texto, embeddings Matryoshka com dimensões de 64 a 2048 e saídas estruturadas de decisão em um único backbone, usando orçamento visual multigranular para evitar a degradação no treinamento multitarefa.",
+ "title": "Tencent WeChat abre o código do WePocketModel, família multimodal para dispositivos",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

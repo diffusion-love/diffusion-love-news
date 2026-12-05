@@ -1,0 +1,11 @@
+{
+ "id": "n-f5383f6970",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Pasang ekstensi dari ComfyUI Manager, lalu mulai ulang ComfyUI; alternatifnya, clone ke `ComfyUI/custom_nodes` dan pasang `requirements.txt` dengan interpreter Python milik ComfyUI.\n\nUntuk upscaling, hubungkan batch IMAGE ke RTX Video Super Resolution, pilih metode resize dan mode kualitas, lalu kirim `upscaled_images` ke node simpan atau node hilir.\n\nUntuk interpolasi frame, berikan minimal dua frame berurutan ke RTX Video Frame Generation dan encode output mode multiplier pada frame rate sumber dikalikan multiplier yang dipilih untuk menjaga durasi.\n\nUntuk konversi SDR-ke-HDR, kirim frame yang sudah di-decode melalui RTX Video HDR dan konfigurasi encoder atau alat gambar hilir untuk menginterpretasikan hasilnya sebagai BT.2020/HLG atau BT.2020/PQ, bukan SDR.\n\nGunakan urutan finishing yang didokumentasikan—Super Resolution, lalu Frame Generation, lalu HDR—jika ketiga efek diperlukan.\n\nUntuk pekerjaan HDR yang panjang, proses frame dalam potongan dan gabungkan hasilnya untuk membatasi penggunaan memori.\n\nJangan perlakukan output node HDR sebagai data SDR/sRGB biasa; pertahankan fungsi transfer HDR yang dipilih di encoder hilir.\n\nUntuk pekerjaan multi-GPU yang melibatkan jenis efek NvVFX berbeda, satu praktisi menyarankan pemrosesan bertahap—selesaikan satu jenis efek, tutup, lalu jalankan jenis berikutnya—karena pemilihan GPU dilaporkan bersifat global untuk SDK.",
+ "source_sha256": "fe5c20a3ed1deb7818bcdfefb357e0fb2595733889d1ad239f6d1d6dbc09e830",
+ "summary": "Ekstensi ComfyUI menyediakan node RTX Video Super Resolution, Frame Generation, dan HDR untuk alur kerja RTX lokal; batas Super Resolution yang didokumentasikan adalah skala 4× atau dimensi target 8192 piksel.",
+ "title": "Node VFX RTX NVIDIA untuk ComfyUI menambahkan upscaling lokal, frame generation, dan konversi HDR",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

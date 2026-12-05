@@ -1,0 +1,11 @@
+{
+ "id": "n-2b9701d8ea",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Napravite QwenCloud/Model Studio radni prostor i dugoročni API ključ držite na aplikacionom serveru.\n\nOtvorite regionalnu WebSocket konekciju koristeći ID modela `qwen3.8-livetranslate-flash-realtime`, pa sačekajte `session.created` pre nego što pošaljete `session.update`.\n\nPodesite ciljni jezik i `output_modalities`; za samo audio ulaz koristite audio, a audio-plus-video uključite samo kada je vizuelni kontekst potreban.\n\nStrimujte audio kroz `input_audio_buffer.append`, obrađujte `response.text.delta` ili `response.audio_transcript.delta` redom i dekodirajte audio delove kada je govorni izlaz uključen.\n\nPosle poslednjeg audia pošaljite `session.finish` i držite konekciju otvorenom dok ne stigne `session.finished`.\n\nDugoročne API ključeve držite na serveru; ne ugrađujte ih u pregledač ili mobilnu aplikaciju.\n\nSačekajte `session.updated` pre slanja medija i za završetak tretirajte događaje servera, a ne samo uspešnu konekciju.\n\nKoristite šemu događaja specifičnu za 3.8, a ne ponovo koristite polja zahteva iz Qwen3.5 ili Omni; nazivi polja u dokumentaciji se razlikuju.\n\nZa podrazumevani PCM tok 3.8 obezbedite ulaz od 16 kHz i prevedeni audio puštajte kao PCM od 24 kHz; u demonstracijama sa mikrofonom koristite slušalice da prevedeni govor ne bi ušao nazad na ulaz.\n\nZa fiksnu terminologiju koristite malu, kuriranu listu hotword-ova; vodič preporučuje najviše 1,000 hotword-ova.",
+ "source_sha256": "ad989604fe39ce7ac1153cab1d68bad3cd1daed1d001f19722829351310caff4",
+ "summary": "Qwen3.8-LiveTranslate je hostovani model za prevod uživo u realnom vremenu sa 60 ulaznih jezika i govornim izlazom na 29 jezika.",
+ "title": "Prijavljena dostupnost Qwen3.8-LiveTranslate",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

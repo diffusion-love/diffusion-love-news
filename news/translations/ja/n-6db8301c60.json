@@ -1,0 +1,11 @@
+{
+ "id": "n-6db8301c60",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "リポジトリをクローンし、inference/requirements-gguf.txt にある GGUF ランタイムの要件と合わせて PyTorch CPU の依存関係をインストールします。\n\nCMake と同梱の固定版 llama.cpp サブモジュールを使い、python inference/build_gguf.py を実行してネイティブ C++ ランタイムライブラリ（libwepm_gguf）をビルドします。\n\nHugging Face CLI で、language-Q4_K_M.gguf と multimodal-BF16.gguf を含む量子化チェックポイント一式をダウンロードします。\n\nモデルディレクトリを WEPM_MODEL 環境変数に設定し、examples/cpu/generation/run.sh などの付属タスクスクリプトを実行します。\n\n言語部分に Q4_K_M の量子化形式を、マルチモーダル部分に BF16 の重みを組み合わせると、ビジュアルプロジェクターの計算を不安定にせずに常駐メモリを約 3.42 GB に抑えられます。\n\nMatryoshka 埋め込みは、256 や 512 などの低次元に動的に切り詰められます。高スループットのモバイル向けベクトルインデックスに使い、精密な再ランキング段階には完全な 2048 次元ベクトルを残します。\n\nMulti-Granularity Visual Budgeting（MGVB）を使うと、テキストクエリの複雑さに応じて、粗い領域と細かい領域の間で視覚トークン予算を動的に配分できます。",
+ "source_sha256": "010c1605f88b67ba87b104c626022edb95afdc303cbd6c904b3638fb6fc75837",
+ "summary": "Tencent WeChat AI は、エッジデバイス向けに設計された Apache 2.0 ライセンスのマルチモーダルモデルファミリー WePocketModel を、2B と 4B の2サイズでオープンソース公開しました。テキスト生成、64〜2048次元にスケールする Matryoshka 埋め込み、構造化された判断出力を単一のバックボーンに統合し、多粒度の視覚トークン予算配分でマルチタスク学習時の性能劣化を防ぎます。",
+ "title": "Tencent WeChat、オンデバイス・マルチモーダルファミリー WePocketModel をオープンソース公開",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

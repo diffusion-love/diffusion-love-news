@@ -1,0 +1,11 @@
+{
+ "id": "n-6770e680b6",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Scaricare il checkpoint safetensors completo a 14 layer (con tokenizer e preprocessor) dalla pagina del modello XPENG-AI/X-AuT ed eseguire lo script di inferenza standalone (infer_xaut.py nel repository GitHub) per trascrivere l'audio locale.\n\nPer adattare il modello, usare la ricetta minimale di LoRA fine-tuning e i manifest di esempio del repository (cartella xaut-ft-simple). È una ricetta di stile Stage-2, non l'intera pipeline di addestramento privata.\n\nEsplorare esplicitamente le coppie di layer candidate con esecuzioni di recupero a budget ridotto su un set di sviluppo fisso. Le interazioni tra coppie non sono additive, quindi non vanno assunte né le classifiche dei singoli layer né la regola secondo cui i layer adiacenti sono più sicuri.\n\nPotare progressivamente (18 → 16 → 14) anziché in un solo passo. Allo stesso budget nominale di recupero questo ha dato un errore macro del 5.75% contro il 6.73% del pruning diretto.\n\nFare attenzione agli errori di cancellazione e alle previsioni premature di fine sequenza dopo la rimozione dei layer. La rimozione modifica gli embedding che il decoder consuma, quindi il recupero deve mirare a quell'interfaccia.\n\nVerificare la licenza prima del deployment: il modello su Hugging Face è etichettato cc-by-nc-4.0, cioè non commerciale.",
+ "source_sha256": "0fe1bb3fcd39b8481f689f75c3c9c7bab2e83c6429981803bfee8b92a390dd81",
+ "summary": "X-AuT di XPeng rimuove quattro blocchi dell'encoder e recupera la qualità distillando da Qwen3-ASR-1.7B. I parametri della torre audio calano del 20.70% e la latenza dell'encoder PPU in auto cala del 21.4%, mentre l'errore macro sale dal 5.61% al 5.75%. Il checkpoint a 14 layer e un esempio LoRA sono pubblici.",
+ "title": "X-AuT comprime l'encoder audio di Qwen3-ASR-0.6B da 18 a 14 layer",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

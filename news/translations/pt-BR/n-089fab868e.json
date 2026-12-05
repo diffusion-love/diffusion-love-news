@@ -1,0 +1,11 @@
+{
+ "id": "n-089fab868e",
+ "lang": "pt-BR",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Forneça uma imagem de entrada RGB junto com um trimap correspondente, gerado pelo usuário ou pelo modelo, que especifique zonas de primeiro plano, de fundo e de transição desconhecida.\n\nConcatene os canais RGB, a máscara do trimap e o alfa ruidoso inicial em um tensor unificado de tokens espaciais, alinhado ao embedding de patches nativo do transformer de difusão em pixels.\n\nExecute uma única passagem direta pelo backbone do transformer de difusão em pixels para prever o matte alfa, sem laços de amostragem iterativos.\n\nProcesse o matte previsto pelo módulo LayerShift para calibrar a opacidade regional e pelo High-Pass Refiner para restaurar os detalhes de alta frequência das bordas.\n\nUse difusão no espaço de pixels, em vez de modelos de difusão latente (LDMs), ao fazer matting de detalhes finos como fios de cabelo e tecidos transparentes, para evitar artefatos irreversíveis de compressão do VAE.\n\nGaranta que os trimaps definam claramente as regiões de primeiro plano e de fundo definitivos, para que o módulo de calibração LayerShift consiga estimar e normalizar a opacidade regional com precisão.\n\nUse inferência em passagem direta única, em vez de amostragem de difusão em vários passos, para minimizar a latência computacional em fluxos de processamento de imagem em produção.",
+ "source_sha256": "4bd55521ab604b9b25f9898381a4761fc19b99046210e336ea91f92af6e8b976",
+ "summary": "O PixelMatte apresenta um método de image matting que adapta transformers de difusão no espaço de pixels pré-treinados para contornar os artefatos de reconstrução do VAE, com código anunciado como a ser disponibilizado.",
+ "title": "PixelMatte apresenta arquitetura de difusão no espaço de pixels para alpha matting",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

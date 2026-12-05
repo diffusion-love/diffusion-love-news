@@ -1,0 +1,11 @@
+{
+ "id": "n-8337bf1d97",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "アプリケーションが独自のエージェントや業務ワークフローを実行する必要がある場合は Client モードを、QwenCloud に設定したバックエンドモデルを呼び出させたい場合は Responses モードを選びます。業務ツールは関数呼び出しで定義します。\n\nシンガポールまたは北京の `/api-ws/v1/live` エンドポイントに対して、`model=qwen-audio-3.1-live` と Bearer 形式の DashScope API キーで WebSocket セッションを開きます。\n\n`session.update` を送り、`session.updated` を待ってから、Base64 エンコードした 16 kHz・16 ビット・モノラルの PCM を `session.input_audio.append` でストリーミングします。返される 24 kHz・16 ビット・モノラルの PCM 音声デルタはデコードします。\n\nタスクの委任を伴うリアルタイム会話にこのモデルを使います。通常の低コストな音声チャットの既定として扱わないでください。\n\n連携は `/api-ws/v1/realtime` から `/api-ws/v1/live` に移行します。旧ルートは引き続き使えますが、保守されていません。\n\n無音とアイドル時間も課金対象のセッション時間になるため、アイドルセッションは明示的に終了するか、作らないようにしてください。接続ごとに最低3秒が課金されます。\n\nQwen-Audio-3.1-Live は、タスク委任を伴う音声会話のために使います。QwenCloud のモデル選択ガイドは、一般的な音声アシスタントやカスタマーサービスの会話向けの Realtime モデルと、このモデルを区別しています。",
+ "source_sha256": "39b755bbd4ab8c706930bcb7c73cd1fddedecd1a72e9526c243e518d7a9b17e1",
+ "summary": "QwenCloud は `qwen-audio-3.1-live` をサービスのエンドポイントモデルとして記載し、接続後に `session.update` でフロントエンドの音声モデルを選択する仕組みを示しています。公開のモデル文書にはベンチマーク結果は掲載されていません。",
+ "title": "Qwen-Audio-3.1-Live、セッションで選ぶフロントエンド音声モデルを採用",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

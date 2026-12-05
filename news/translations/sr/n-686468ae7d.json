@@ -1,0 +1,11 @@
+{
+ "id": "n-686468ae7d",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Podesite okvir za učenje sa pojačanjem (kao što su verl, NeMo RL ili Prime-RL) tako da zahteve za generisanje inferencijskih rollout-a usmerava kroz NVIDIA Dynamo.\n\nPostavite podove radnika za inferencijske rollout-e koristeći dynamo-recipes Kubernetes manifeste podešene za ciljno okruženje, kao što su vLLM ili SGLang.\n\nUključite usmeravanje zasnovano na KV kešu, da promptove sa istim sistemskim ili kontekstnim prefiksima usmerite ka radnicima koji imaju KV keš u memoriji.\n\nAktivirajte ModelExpress da ažurirane težine politike direktno iz trenera strimujete radnicima za rollout preko RDMA-a, bez ponovnog pokretanja kontejnera za usluživanje.\n\nPrimenite usmeravanje zasnovano na KV kešu pri generisanju rollout-a sa više uzoraka po promptu ili višekrugovnih tragova agenata, da biste smanjili suvišno računanje prefiksa među replikama radnika.\n\nUključite oporavak bez prekida rada i migraciju zahteva da pad pojedinačnog poda radnika ne bi zaustavio korake treniranja na nivou klastera.\n\nPostavite proverene Kubernetes nacrte iz dynamo-recipes koji odgovaraju specifičnoj mrežnoj topologiji i GPU arhitekturi, umesto ručnog podešavanja paralelizama i parametara batch-ovanja.",
+ "source_sha256": "c31d7bee3a50a6fa177d0f338f3f93cd17fb29ad06725c6bcb596cf0dd294c2f",
+ "summary": "NVIDIA Dynamo uvodi distribuirani sloj za usluživanje i Kubernetes recepte koji odvajaju generisanje RL rollout-a od tokova treniranja, koristeći usmeravanje zasnovano na KV kešu i ažuriranje težina preko RDMA-a.",
+ "title": "NVIDIA Dynamo uvodi distribuirano usluživanje rollout-a za učenje sa pojačanjem",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

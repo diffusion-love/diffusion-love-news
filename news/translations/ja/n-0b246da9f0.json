@@ -1,0 +1,11 @@
+{
+ "id": "n-0b246da9f0",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "リポジトリをクローンし、inference/requirements-gguf.txtにあるGGUFランタイムの要件とともに、PyTorchのCPU依存関係をインストールしてください。\n\nCMakeと同梱の固定されたllama.cppサブモジュールを使い、`python inference/build_gguf.py`を実行して、ネイティブのC++ランタイムライブラリ（libwepm_gguf）をコンパイルします。\n\nHugging Face CLIを使い、language-Q4_K_M.ggufとmultimodal-BF16.ggufを含む量子化チェックポイントのバンドルをダウンロードします。\n\nモデルディレクトリをWEPM_MODEL環境変数に設定し、`examples/cpu/generation/run.sh`などの提供されたタスクスクリプトを実行します。\n\n4ビットの言語量子化フォーマットと16ビットのマルチモーダル重みを組み合わせ、ビジュアルプロジェクターの計算を不安定にすることなく、常駐メモリを約3.42 GBに抑えてください。\n\n高スループットのモバイル向けベクトルインデックスでは、Matryoshka埋め込みを256や512などの低次元に動的に切り詰め、精密な再ランキングの段階のためにフルの2048次元ベクトルを確保してください。\n\nMulti-Granularity Visual Budgeting（MGVB）を使い、テキストクエリの複雑さに応じて、粗い領域と細かい領域の間で視覚トークンの予算を動的に配分してください。",
+ "source_sha256": "ec68d347c466931d92a11d8afcb4957e7195bd2a456d89cadf16d44877c0c386",
+ "summary": "Tencent WeChatは、WePocketModel 1.0 4B向けのGGUF量子化パッケージを公開し、4ビットの言語重み（約3.42 GB）と16ビットのマルチモーダル重みを分割しました。リリースにはllama.cppに基づくネイティブC++ビルドの統合が含まれ、クラウド接続なしでのCPU実行を可能にします。",
+ "title": "WePocketModel 4B、分割されたGGUFパッケージとCPUランタイムを公開",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

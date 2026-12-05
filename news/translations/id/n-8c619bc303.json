@@ -1,0 +1,11 @@
+{
+ "id": "n-8c619bc303",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Pasang comfyui-AGSoft melalui ComfyUI Manager atau dengan clone repositori ke direktori ComfyUI/custom_nodes.\n\nHubungkan gambar atau batch input ke node AGSoft Crop Face di kanvas ComfyUI.\n\nKonfigurasi confidence_threshold, number_of_faces, scale_factor, dan aspect_ratio untuk mengisolasi bounding box wajah target.\n\nArahkan gambar wajah yang sudah di-crop ke pemrosesan hilir dan hubungkan output crop_data serta mask wajah ke Crop Stitch untuk compositing.\n\nBiarkan divisible_by bernilai 8 agar dimensi wajah hasil crop selaras dengan kebutuhan tensor VAE dan model difusi standar.\n\nSetel scale_factor ke 2.0 untuk mempertahankan rambut dan konteks kepala di sekitarnya, alih-alih memotong tepat di batas wajah.\n\nGunakan edge_mode bernilai shift_inside untuk menghindari error pemotongan koordinat ketika wajah berada dekat tepi gambar.",
+ "source_sha256": "f43a63f306c2eeda6d3ab455a5ec29c02976eb40118e8766a899036c9fc2ae3b",
+ "summary": "AGSoft memperbarui node Crop Face ComfyUI-nya dengan menambahkan mask berbentuk wajah dengan kelembutan yang dapat disesuaikan, caching deteksi untuk menghindari menjalankan ulang RetinaFace saat parameter diubah, output crop_data untuk Crop Stitch, pengurutan, dan penanganan batas tepi.",
+ "title": "Pembaruan AGSoft Crop Face menambahkan mask wajah, cache deteksi, dan integrasi Crop Stitch",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

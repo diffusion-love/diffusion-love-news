@@ -1,0 +1,11 @@
+{
+ "id": "n-089fab868e",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Berikan gambar RGB input bersama trimap yang sesuai, dibuat oleh pengguna atau model, yang menentukan zona transisi foreground, background, dan area yang belum diketahui secara pasti.\n\nGabungkan kanal RGB, mask trimap, dan alpha noisy awal menjadi tensor token spasial terpadu yang diselaraskan dengan patch embedding native dari pixel diffusion transformer.\n\nJalankan satu forward pass melalui backbone pixel diffusion transformer untuk memprediksi matte alpha tanpa loop sampling iteratif.\n\nProses matte hasil prediksi melalui modul LayerShift untuk mengkalibrasi opacity regional dan High-Pass Refiner untuk memulihkan detail frekuensi tinggi pada batas.\n\nGunakan pixel-space diffusion, bukan model latent diffusion (LDM), saat matting detail halus seperti helai rambut dan kain transparan agar terhindar dari artefak kompresi VAE yang tidak dapat dibalik.\n\nPastikan trimap secara jelas mendefinisikan area foreground dan background yang pasti agar modul kalibrasi LayerShift dapat memperkirakan dan menormalkan opacity regional dengan akurat.\n\nGunakan inferensi single-forward-pass alih-alih sampling difusi multi-langkah untuk meminimalkan latensi komputasi dalam alur kerja pemrosesan gambar produksi.",
+ "source_sha256": "4bd55521ab604b9b25f9898381a4761fc19b99046210e336ea91f92af6e8b976",
+ "summary": "PixelMatte memperkenalkan metode image matting yang mengadaptasi transformer difusi ruang piksel yang sudah dilatih untuk menghindari artefak rekonstruksi VAE, dengan kode yang diumumkan akan segera tersedia.",
+ "title": "PixelMatte memperkenalkan arsitektur difusi ruang piksel untuk alpha matting",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

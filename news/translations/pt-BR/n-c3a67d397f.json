@@ -1,0 +1,11 @@
+{
+ "id": "n-c3a67d397f",
+ "lang": "pt-BR",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Provisione um cluster EC2 Trainium3 UltraServer configurado com a malha de interconexão NeuronLink.\n\nImplante modelos mixture-of-experts usando a integração nativa do backend Neuron do vLLM, evitando wrappers de serving customizados.\n\nConfigure paralelismo amplo de especialistas e precisão comprimida FP4 para maximizar a vazão entre os chips do UltraServer.\n\nDirecione cargas agênticas multi-turno de alta vazão, com contexto de entrada extenso e prefix caching, onde o custo por token domina.\n\nLeve em conta os perfis de latência assimétricos, armazenando em buffer ou fazendo prefetch de requisições quando o P90 do time-to-first-token for sensível.\n\nUse as interfaces padrão de serving do vLLM para manter a portabilidade dos modelos entre o silício customizado da AWS e ambientes com GPU.",
+ "source_sha256": "d661ce3c4efea07ff0525a2e14cf232a81d1c77cf49238e11e63d5e14b3a04d2",
+ "summary": "A modelagem da SemiAnalysis relatou uma vantagem de 2.28x em throughput por dólar para um cluster de 112 chips Trainium3 frente ao NVIDIA GB300 NVL72 em cargas agênticas de contexto longo, a $1.05 por chip-hora, com um trade-off na latência P90 de time-to-first-token.",
+ "title": "Trainium3 UltraServer alcança 2.28x de desempenho por dólar em inferência segundo modelagem da SemiAnalysis",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

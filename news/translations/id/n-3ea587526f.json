@@ -1,0 +1,11 @@
+{
+ "id": "n-3ea587526f",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Deploy model dasar Qwen 3.8 122B di dalam mesin inferensi Strata pada workstation dengan minimal 16 GB VRAM dan 64 GB RAM sistem.\n\nBekukan 48 lapisan transformer utama dan alirkan dialog pelatihan melalui forward pass GPU untuk menyimpan aktivasi antara di cache.\n\nJalankan pelatihan SFT dan DPO sepenuhnya di CPU dengan sasaran modul output 12.54 MiB.\n\nValidasi pembaruan perilaku terhadap agen laboratorium dan pertahankan skrip rollback untuk mengembalikan modifikasi modul output jika terjadi regresi.\n\nSimpan aktivasi forward-pass di cache GPU sebelum memulai pelatihan CPU agar VRAM tidak habis dan backpropagation penuh melalui lapisan beku dihindari.\n\nPertahankan skrip rollback otomatis untuk memulihkan bobot modul output dasar secara langsung jika evaluasi agen khusus menurun.\n\nBatasi iterasi fine-tuning CPU lokal pada lintasan penyelarasan ringan seperti SFT dan DPO agar durasi siklus sekitar satu menit.",
+ "source_sha256": "11bb02ee6d506717ce2de91adba6c7303d50805795af82a3ebf022de0d539114",
+ "summary": "Adaptasi Qwen 3.8 122B secara lokal memakai caching aktivasi forward GPU untuk melatih modul output 12.54 MiB di CPU dalam sekitar satu menit lewat lintasan SFT dan DPO, dengan perlindungan rollback.",
+ "title": "Pelatihan modul output Strata memungkinkan SFT dan DPO untuk model 122B di perangkat konsumen",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

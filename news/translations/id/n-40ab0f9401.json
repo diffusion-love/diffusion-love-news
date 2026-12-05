@@ -1,0 +1,11 @@
+{
+ "id": "n-40ab0f9401",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Sebutkan hasil konkret yang diinginkan dan format yang dikehendaki, lalu berikan berkas atau konteks yang relevan untuk tugas tersebut.\n\nSediakan gambar RGB masukan bersama trimap yang sesuai, yang dibuat pengguna atau model, dengan zona foreground pasti, background pasti, dan transisi yang tidak diketahui.\n\nGabungkan kanal RGB, mask trimap, dan alpha noisy awal menjadi satu tensor token spasial yang selaras dengan patch embedding native dari pixel diffusion transformer.\n\nJalankan satu forward pass melalui backbone pixel diffusion transformer untuk memprediksi alpha matte tanpa loop sampling iteratif.\n\nProses matte hasil prediksi melalui modul LayerShift untuk mengkalibrasi opasitas regional, dan melalui High-Pass Refiner untuk memulihkan detail batas frekuensi tinggi.\n\nGunakan difusi ruang piksel, bukan model difusi laten (LDM), saat melakukan matting pada detail halus seperti helai rambut dan kain transparan, agar terhindar dari artefak kompresi VAE yang tidak dapat dipulihkan.\n\nPastikan trimap mendefinisikan dengan jelas zona foreground dan background pasti, agar modul kalibrasi LayerShift dapat mengestimasi dan menormalkan opasitas regional secara akurat.\n\nGunakan inferensi satu forward pass, bukan sampling difusi multi-langkah, untuk meminimalkan latensi komputasi dalam alur kerja pemrosesan gambar produksi.",
+ "source_sha256": "58d9211bf6a64a0249297bc189111e8888a228165a5776076c360250036fa6fb",
+ "summary": "PixelMatte menerapkan difusi piksel satu langkah pada matting berpanduan trimap di atas backbone fondasi 7B dan 8B untuk mempertahankan rambut halus dan batas tembus pandang, dengan repositori resmi yang masih menunggu rilis.",
+ "title": "PixelMatte memvalidasi matting alpha tanpa VAE pada model 7B dan 8B parameter",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

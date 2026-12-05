@@ -1,0 +1,11 @@
+{
+ "id": "n-00765ae6ae",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Kloning repositori dan pasang dependensi proyek untuk menyiapkan lingkungan evaluasi lokal.\n\nUnduh bobot detektor Whisper-small dasar atau v3-lite yang telah dilatih dari koleksi resmi Hugging Face.\n\nMasukkan berkas audio ucapan bahasa Inggris atau Rusia ke dalam pipeline inferensi jendela geser untuk menghasilkan prediksi degradasi multilabel per frame pada resolusi 20 ms.\n\nSaring atau segmentasi dataset ucapan menggunakan ambang sigmoid khusus kategori sebelum pelatihan model ASR atau TTS.\n\nGunakan model Whisper-small berparameter 88M ketika akurasi klasifikasi pada degradasi yang halus menjadi prioritas, dan sisakan model v3-lite 1.3M untuk pipeline penyaringan berthroughput tinggi atau yang terbatas sumber daya.\n\nTerapkan ambang probabilitas independen per kategori degradasi alih-alih mengandalkan skor agregat, karena beberapa cacat dapat terjadi bersamaan pada segmen audio yang sama.\n\nBatasi evaluasi ucapan masukan pada bahasa Inggris dan Rusia, atau validasi performa domain sebelum digunakan pada bahasa yang tidak didukung.",
+ "source_sha256": "f7762be5f808c4cd5d9b836cd6785d4523387937c84add04c8465a68033345f8",
+ "summary": "AADD merilis pengklasifikasi kualitas ucapan open-source yang mendeteksi 12 jenis degradasi setiap 20 ms pada audio bahasa Inggris dan Rusia, dengan checkpoint Whisper-small dan v3-lite berparameter 1.3M.",
+ "title": "Detektor degradasi ucapan open-source AADD dirilis",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-a8b97f5feb",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "前提条件：Python 3.10 以降、uv、OpenAI API キー（`export OPENAI_API_KEY=...`）。デフォルトのレシピは約40 GB の利用可能メモリを持つアクセラレータを想定しています。\n\n説明文をプログラムにコンパイルします。例：`uv run compile.py \"Classify sentiment. Return only positive, negative, or neutral.\" -o sentiment.paw` スクリプトは .paw ファイルを保存し、ローカルの PAW キャッシュにインストールして、プログラム ID を出力します。\n\nランタイムは `pip install programasweights --extra-index-url https://pypi.programasweights.com/simple/` でインストールし、`paw.function(\"<program-id>\")` でプログラムを読み込んで、入力文字列に対して呼び出します。\n\n任意で、`--teacher gpt-5.4-mini=800`、`--steps`、`--batch-size`、`--micro-batch-size`、`--learning-rate` などのフラグでレシピをカスタマイズできます。デフォルトを確認するには `--print-config` を使ってください。\n\nデフォルトのレシピが想定する約40 GB より少ないメモリの機器では、`--micro-batch-size` を下げるか `--gradient-checkpointing` を有効にしてください。\n\n仕様は、リポジトリ自身の例と同様に、正確な出力形式（例：'Return only positive, negative, or neutral'）を含む、入力から出力への明示的な関数として書いてください。\n\n同じ仕様とレシピは自由に再実行できます。マッパーのアセットと完了した教師データの合成結果はキャッシュされるため、終わった作業は再利用されます。PAW_API_KEY の設定は任意ですが、ホスト型のコンパイル上限を引き上げます。",
+ "source_sha256": "e83ffed5d8606afb4b5cd53c5c741b9f4a84a03d4dab8d6a57ff07d921cd4f08",
+ "summary": "PAW（Program-as-Weights）プロジェクトは、MIT ライセンスのコンパイラ「Compile by Training」を公開しました。教師モデルが生成した例を使い、共有の 0.6B インタプリタをファインチューニングして、ローカルで実行できる再利用可能な .paw 関数を生成します。コードとプレイグラウンドは公開されており、関連論文は EMNLP 2026 System Demonstrations での発表が予定されています。",
+ "title": "Compile-by-Training、テキストの説明を小さなローカルのニューラル関数に変換",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

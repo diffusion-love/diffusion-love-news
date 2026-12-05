@@ -1,0 +1,11 @@
+{
+ "id": "n-00e5e9dd3a",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Installa i nodi personalizzati clonando ComfyUI-piFlow nella directory custom_nodes di ComfyUI oppure installandoli tramite ComfyUI-Manager (richiede ComfyUI v0.45.0 o successiva).\n\nScarica dagli Hugging Face gli adapter distillati pi-H3 (per esempio i checkpoint DWD a 2 o 4 step con ottimizzazione int8_convrot) e mettili nella directory dei modelli di ComfyUI insieme ai pesi del modello base MiniMax H3.\n\nCarica nella tela di ComfyUI i template di workflow inclusi in ComfyUI-piFlow/workflows/ (per esempio pi-H3.json o pi-H3-DWD.json).\n\nConfigura il prompt di testo, la risoluzione fino a 768p e le eventuali condizioni dal primo o dall'ultimo fotogramma, poi esegui il campionamento in 2–4 step per generare un video con audio sincronizzato.\n\nIn alternativa, prova il modello in modo interattivo senza installazione locale tramite lo Space ufficiale su Hugging Face.\n\nUsa la variante di checkpoint DWD (Decoding Without a Decoder) per eliminare il costo della decodifica VAE video e ottenere la massima velocità di generazione.\n\nSeleziona gli adapter ottimizzati int8_convrot quando distribuisci in ambienti ComfyUI, per ridurre il consumo di memoria mantenendo la fedeltà a 768p.\n\nAssicurati che ComfyUI sia aggiornato alla versione v0.45.0 o superiore prima di eseguire i workflow di ComfyUI-piFlow, per evitare incompatibilità dei nodi personalizzati.\n\nUsa il campionamento a 2 step per prototipi rapidi e revisioni di bozza, passando a 4 step quando sono richieste maggiore coerenza del movimento e più dettaglio temporale.",
+ "source_sha256": "d8013b030710ab3e4cc92e745809aaf834b16a17cc1c5766ae0ef2f3d6bc828e",
+ "summary": "Lakonik ha pubblicato pi-H3, un progetto open che distilla MiniMax H3 in un generatore video veloce a 768p che opera in 2–4 step di campionamento. L'architettura introduce Decoding Without a Decoder (DWD), che evita la decodifica VAE video prevedendo direttamente i pixel allo step finale; sono disponibili pesi degli adapter su Hugging Face, codice in LakonLab, nodi personalizzati in ComfyUI-piFlow e una demo interattiva su Hugging Face Space.",
+ "title": "Lakonik rilascia il modello video distillato open pi-H3",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-65d9045eb1",
+ "lang": "pt-BR",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Instale a implementação oficial e as dependências listadas em um ambiente Python 3.10.\n\nBaixe o modelo base Wan2.1-T2V-1.3B e os checkpoints do Mask Forcing nos caminhos de modelo documentados do repositório.\n\nExecute o ponto de entrada de inferência por chunks fornecido; considere a integração de treinamento indisponível até que o código de treinamento prometido seja liberado.\n\nPara um pipeline DMD de treinamento já existente, aplique o mascaramento de dupla ruído apenas no self-rollout e mantenha o procedimento de denoising agendado na inferência.\n\nAvalie qualidade visual e movimento juntos ao ajustar a máscara: o padrão informado usa razão de máscara 0.2 e janela de timestep 250, enquanto outras configurações trocam dinâmica de movimento por pontuações de qualidade visual.\n\nUse máscaras espaciais e temporais amostradas de forma independente, em vez de uma única máscara para todo o rollout, ao seguir a configuração padrão informada.\n\nNão trate todo aumento nas métricas de movimento como melhoria de qualidade: os autores relatam que a pontuação de dynamic-degree do LongLive caiu em um resultado por chunks, apesar de ganhos nas outras métricas informadas.",
+ "source_sha256": "9b74ab3fbb5c30448864060e91ecf84b8eb8444b2f893b56d873dbd66b08c754",
+ "summary": "O Mask Forcing adiciona mascaramento de dupla ruído ao self-rollout do DMD para geradores de vídeo autorregressivos causais, sem alterar a arquitetura nem o procedimento de inferência.",
+ "title": "Mask Forcing para destilação de vídeo autorregressivo",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-eba3bfa85a",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Installa una build di PyTorch compatibile con CUDA, poi installa il pacchetto pipeline del progetto dal repository ufficiale.\n\nCarica KandinskyImageSRPipeline dal repository del modello, spostalo su CUDA, fornisci un'immagine di input e scegli upscale_factor 2 o 4.\n\nPer ComfyUI, installa il pacchetto di nodi della community KSR-Unofficial, inserisci il transformer e il VAE di FLUX.1 nelle cartelle modello documentate, poi collega Load Image, il loader del modello, il VAE, il nodo di upscale e Save Image.\n\nUsa un preset di creatività calibrato invece di un valore one_step_t arbitrario; il livello 4 è il default documentato.\n\nPianifica i job grandi attorno a tile di output da 1024 pixel con blending a sovrapposizione; aumenta la dimensione del batch dei tile solo se la VRAM disponibile lo consente.\n\nPer i volti, un utente esperto consiglia di testare la creatività nell'intervallo 0–4 prima di impostazioni più alte, perché valori maggiori possono introdurre dettagli assenti dalla sorgente.",
+ "source_sha256": "bd042a711524c62d9f535bc993dcb40b4af53eb31deb00b39dc4b21c15eee260",
+ "summary": "Kandinsky ImageSR 2.0 offre livelli di creatività calibrati da 0 a 8 per l'upscaling locale x2 e x4, con un default documentato e il blending dei tile in output.",
+ "title": "Kandinsky ImageSR 2.0 aggiunge controlli di creatività calibrati per l'upscaling di immagini a tile",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

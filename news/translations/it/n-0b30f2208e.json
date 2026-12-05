@@ -1,0 +1,11 @@
+{
+ "id": "n-0b30f2208e",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Prova il modello senza installare nulla, usando la demo ospitata collegata dalla pagina del progetto e dal repository.\n\nPer l'uso locale, clona il repository e crea un ambiente conda Python 3.10. Installa PyTorch 2.8.0 e torchvision 0.23.0 per CUDA 12.9, poi torch_scatter e le dipendenze elencate. Aggiungi la directory padre del repository a PYTHONPATH. Per l'inferenza non serve altro.\n\nEsegui demo.py per tracciare un video e visualizzare i risultati (viewer 3D Rerun, video MP4 con overlay 2D, logging opzionale su Weights & Biases). Usa demo_hf.py per un'API Python e una CLI leggera che estrae e salva i tensori delle traiettorie senza dipendenze di visualizzazione.\n\nFornisci profondità e pose della camera quando disponibili. Altrimenti il tool le stima al volo con modelli di ricostruzione 3D feedforward come VGGT-Ω.\n\nAspettati un tracciamento degradato con movimenti rapidi e di grande spostamento e su sfondi ripetitivi o a bassa testura, e verifica i risultati su questo tipo di filmati.\n\nCompila l'estensione CUDA di deformable attention solo se addestri. Imposta TORCH_CUDA_ARCH_LIST sulle architetture della tua GPU e CUDA_HOME su un toolkit compatibile con la build di Torch.",
+ "source_sha256": "447a8003708d2c2dd74e990efe2133f074ddad65e8a720bd4c503f09281a22fa",
+ "summary": "TrackEverything traccia tutti i punti visibili nei video di oltre 1000+ fotogrammi come traiettorie 3D persistenti in coordinate globali, con classificazione statico/dinamico per finestra e rimozione dei duplicati nella rappresentazione 3D. Riporta un APD superiore di oltre il 20% rispetto ai tracker 3D densi open-source su TAPVid-3D con meno di 40 GB di memoria GPU, e il codice è ora su GitHub.",
+ "title": "CMU e Meta presentano TrackEverything, un tracker 3D denso per video lunghi",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

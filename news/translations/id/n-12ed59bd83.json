@@ -1,0 +1,11 @@
+{
+ "id": "n-12ed59bd83",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Clone repositori resmi dari https://github.com/nv-tlabs/dvlt dan pasang dependensi PyTorch serta DINOv2 yang diperlukan.\n\nUnduh checkpoint model 117M yang sudah dilatih dari repositori Hugging Face nvidia/dvlt.\n\nJalankan skrip inferensi multi-view pada kumpulan gambar RGB tanpa pose atau frame video, dengan memilih jumlah iterasi rekuren K sesuai anggaran komputasi yang tersedia.\n\nEkstrak peta kedalaman per piksel, mask kepercayaan, intrinsik dan ekstrinsik kamera, serta point cloud 3D turunan ray untuk rekonstruksi 3D Gaussian splatting atau mesh di tahap selanjutnya.\n\nAtur jumlah langkah rekuren K antara 8 dan 16 saat inferensi untuk menyeimbangkan presisi rekonstruksi dan latensi tanpa memuat checkpoint yang berbeda.\n\nSaring prediksi kedalaman dengan kepercayaan rendah menggunakan mask kepercayaan per piksel sebelum fusi geometri multi-view.\n\nPastikan set RGB input memiliki overlap visual yang memadai antarview agar konsistensi geometri optimal di seluruh lintasan transformer rekuren.",
+ "source_sha256": "0aa2c92f30e12c4e6d08973f9540ca971f3ed7374134cda0e6e45174952c7ce7",
+ "summary": "NVIDIA Research, ETH Zurich, dan University of Toronto merilis Déjà View (DVLT), transformer rekuren open-source untuk rekonstruksi 3D multi-view feed-forward. Dengan arsitektur weight-tied 117 juta parameter dan jumlah langkah penyempurnaan K yang dapat diatur saat inferensi, model ini memprediksi kedalaman per piksel, kepercayaan, peta ray, dan pose kamera; kode serta bobotnya tersedia di GitHub dan Hugging Face.",
+ "title": "NVIDIA Research merilis model rekonstruksi 3D terbuka Déjà View (DVLT)",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

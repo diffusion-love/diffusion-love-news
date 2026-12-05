@@ -1,0 +1,11 @@
+{
+ "id": "n-dd6e6e29d3",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Pasang ekstensi ComfyUI-Steppe menggunakan ComfyUI-Manager atau dengan menjalankan comfy node install steppe di terminal.\n\nUnduh checkpoint yang dipilih (steppe_wan_2_1_200M_1step.safetensors, steppe_wan_2_1_200M_base.safetensors, atau steppe_wan_2_1_20M_1step.safetensors) ke dalam ComfyUI/models/latent_upscale_models.\n\nSisipkan node Steppe Upscale Latent di ComfyUI langsung di antara latent output KSampler dan node VAE Decode.\n\nAtur faktor skala ke 2x dan sesuaikan kondisi fitur frekuensi tinggi (HFF) jika diperlukan penajaman sebelum decoding ke ruang piksel.\n\nGunakan steppe_wan_2_1_200M_1step.safetensors sebagai model default untuk alur kerja generasi standar, karena fidelitasnya setara dengan generasi model dasar dalam satu forward step.\n\nPilih steppe_wan_2_1_20M_1step.safetensors saat membuat kanvas resolusi sangat tinggi atau saat memproses frame video streaming real-time di bawah batas VRAM yang ketat.\n\nRangkai dua pass upscaling latent 2x berurutan untuk mencapai upscaling total 4x tanpa encode dan decode VAE ruang piksel di antaranya.",
+ "source_sha256": "bf6cfc0d4513a5b9570c19d599000027bda840650c9ad349ede59ab1000e269a",
+ "summary": "TensorForger merilis Steppe-Wan2.1, upscaler latent generatif 2x yang bekerja langsung di ruang VAE Wan 2.1 dengan varian dasar 222M, varian distilasi satu langkah 222M, dan varian ringan 19.5M.",
+ "title": "Upscaler latent Steppe-Wan2.1 dirilis",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

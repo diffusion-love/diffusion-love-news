@@ -1,0 +1,11 @@
+{
+ "id": "n-847cb9af42",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Installa l'implementazione ufficiale e le dipendenze elencate in un ambiente Python 3.10.\n\nScarica il modello base Wan2.1-T2V-1.3B e i checkpoint di Mask Forcing nei percorsi dei modelli documentati nel repository.\n\nEsegui il punto di ingresso di inferenza a chunk fornito; considera l'integrazione con l'addestramento non disponibile finché il codice di addestramento promesso non viene rilasciato.\n\nPer una pipeline DMD di addestramento esistente, applica il mascheramento a doppio rumore solo nel self-rollout e mantieni la procedura di denoising pianificata in fase di inferenza.\n\nValuta insieme qualità visiva e movimento quando regoli la maschera: il valore predefinito riportato usa un rapporto di maschera 0.2 e una finestra di timestep 250, mentre altre impostazioni scambiano la dinamica del movimento con i punteggi di qualità visiva.\n\nUsa maschere spaziali e temporali campionate in modo indipendente, anziché una singola maschera per tutto il rollout, quando segui la configurazione predefinita riportata.\n\nNon considerare ogni aumento di una metrica di movimento come miglioramento della qualità: gli autori riportano che il punteggio dynamic-degree di LongLive è diminuito in un risultato a chunk, nonostante i guadagni nelle altre metriche riportate.",
+ "source_sha256": "bdbcaccb279888e8ea5b93347abdb4583c07d1fae05524dbc1d36001401cf9d8",
+ "summary": "Il repository ufficiale di Mask Forcing fornisce i checkpoint di Wan2.1-T2V-1.3B e le istruzioni per l'inferenza a chunk; il codice di addestramento è ancora in attesa di rilascio.",
+ "title": "Implementazione di Mask Forcing per la distillazione video di Wan2.1",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

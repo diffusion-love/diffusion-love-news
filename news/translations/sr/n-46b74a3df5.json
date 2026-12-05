@@ -1,0 +1,11 @@
+{
+ "id": "n-46b74a3df5",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Koristite NVIDIA GPU sa CUDA-om. Zvanični zahtevi FlashVSR+-a navode Linux, Python 3.10 i Conda ili venv i navode da cevovod ne podržava izvođenje na CPU-u.\n\nZa zvanični projekat napravite Python 3.10 okruženje, pokrenite pip install -r requirements.txt, zatim pip install -e . --no-deps. Flag --no-deps je namerno: sprečava da instalacija promeni postojeće PyTorch/CUDA okruženje.\n\nZa pločasti ComfyUI čvor klonirajte granu spatial-tiling iz forka u folder custom_nodes za ComfyUI. Zatim podesite širinu pločice, visinu pločice i preklapanje, i izaberite režim mešanja (cosine, linear ili Gaussian).\n\nZvanični FlashVSR+ zahteva da ulazne visina i širina budu deljive sa 128. Proverite to pri izboru ulaznih dimenzija i proverite da li pločasti čvor ima isto ograničenje.\n\nZa video sa velikim pokretom zvanični izvor predlaže smanjenje --temporal-compression sa podrazumevanih 4 na 2 ili 1, da bi se bolje sačuvali detalji pokreta. Za duge video snimke, numerička vrednost --decode-every čita i upisuje video po segmentima umesto da učita ceo ulaz.\n\nTretirajte čvorove trećih strana kao neverifikovane: autori zvaničnog projekta navode da zajedničke integracije nisu zvanično testirane.",
+ "source_sha256": "805de8d394c181e58138dc2fad93f578b8e1a0f8a6ed15f7195db5671220de73",
+ "summary": "Fork FlashVSR+-a za ComfyUI uvećava video tako što deli kadrove na preklapajuće pločice, kako bi radio na NVIDIA GPU-ovima sa malo memorije. Nudi podesivu veličinu i preklapanje pločica, tri režima stapanja ivica i izlaze za kadrove, audio i brzinu kadrova.",
+ "title": "Objavljen pločasti fork FlashVSR+-a za ComfyUI",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

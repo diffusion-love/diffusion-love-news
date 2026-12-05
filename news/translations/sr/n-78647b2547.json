@@ -1,0 +1,11 @@
+{
+ "id": "n-78647b2547",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Pošaljite zahtev za generisanje na endpoint za zahteve video generisanja, koristeći ID modela HiDream-O1-Video-1.0. Priložite jednu referentnu sliku kao javno dostupan URL ili Base64 kodirane podatke, plus tekstualni prompt.\n\nPročitajte result.task_id iz odgovora, pa ponavljajte poziv endpointa za video rezultat sa tim task_id dok result.status ne bude 1.\n\nZa HiDream-O1-Video-1.1 postavite task_type na t2v, i2v, dual ili ref da biste izabrali režim generisanja.\n\nPratite pravila ulaza po režimu za HiDream-O1-Video-1.1. t2v prima samo tekstualni prompt. i2v prima jednu sliku prvog kadra plus tekst. dual prima dve slike (prvi i poslednji kadar) plus tekst. Za ova tri režima ne šaljite video ni audio, a za t2v ne šaljite ni slike. ref prima najviše 10 slika i najviše 1 video, uz bar jedan od njih, plus opcionalni audio i tekst.\n\nParametar wh_ratio šaljite samo za t2v i ref zadatke u HiDream-O1-Video-1.1. Ne šaljite ga za i2v ili dual.\n\nKoristite petlju za proveravanje umesto čekanja na jedan odgovor, jer je API asinhron.",
+ "source_sha256": "4a5144470998857f4411bb401c775b82c1f527dd7921f034064ac3c0c94f1630",
+ "summary": "HiDream je najavio HiDream-O1-Video-1.0 (HD-V1), video model koji generiše kinematografske 1080p isečke sa nativnom sinhronizacijom zvuka i slike. Predstavljen je kao prvi omni-modalni video model kompanije i rangiran je na #4 po Artificial Analysis i #8 na Arena.ai listama za image-to-video. Dostupan je samo preko API-ja.",
+ "title": "HiDream objavljuje video model HiDream-O1-Video-1.0 preko API-ja",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

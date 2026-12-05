@@ -1,0 +1,11 @@
+{
+ "id": "n-b66a6f3d1a",
+ "lang": "pt-BR",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Clone o repositório e crie o ambiente: git clone https://github.com/jsxzs/LIFT.git, crie um ambiente conda com Python 3.12 e instale o requirements.txt (com o índice do PyTorch cu126) mais o flash-attention. Como alternativa, uma imagem Apptainer pode ser construída a partir de env.def.\n\nBaixe os pesos com a CLI do Hugging Face: o modelo base Wan2.1-Fun-V1.1-1.3B-Control-Camera, o checkpoint do LIFT (hf download Overdog/LIFT) e, opcionalmente, o dataset LIFT-Vista (Overdog/LIFT-Vista).\n\nPrepare as entradas: um primeiro quadro, uma trajetória de câmera e o layout do último quadro como caixas delimitadoras com prompts de texto locais. Comece pela pasta examples/example1 fornecida e depois gere o plano.\n\nUse o modo de dupla condição (trajetória de câmera mais layout do último quadro) quando precisar controlar o que aparece nas regiões recém-reveladas. Use o modo de condição única quando só o caminho da câmera importar. Um único checkpoint cobre os dois modos.\n\nEspecifique o layout do quadro final com caixas delimitadoras mais prompts de texto locais para cada objeto. Esta é a interface com que o modelo foi treinado, e ela ajuda mais em grandes mudanças de ponto de vista.",
+ "source_sha256": "a9f38f10d3e50161b76da79174d05be1d4b9238cf2f4314329c8bdb7796eed4f",
+ "summary": "O LIFT adiciona controle de layout do último quadro, dado por caixas de objetos e prompts de texto locais, ao controle por trajetória de câmera na geração de vídeo a partir de imagem. Ele funciona em grandes mudanças de ponto de vista e tem modos apenas com câmera e com câmera mais layout. Código, pesos, o dataset LIFT-Vista e uma demonstração são públicos.",
+ "title": "Framework LIFT é lançado para geração de vídeo controlável com controle de layout futuro",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

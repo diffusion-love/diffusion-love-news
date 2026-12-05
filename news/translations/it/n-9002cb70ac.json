@@ -1,0 +1,11 @@
+{
+ "id": "n-9002cb70ac",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Caricate `mistralai/Mistral-Multimodal-Embed-1B` con il codice personalizzato pubblicato, il tokenizer e il processore di immagini; l'implementazione di riferimento richiede `trust_remote_code=True`.\n\nCodificate ogni elemento di testo, immagine o video separatamente, poi memorizzate i vettori normalizzati a 1.024 dimensioni in un indice di vicini più prossimi e ordinate i candidati per prodotto scalare, che per i vettori restituiti equivale alla similarità coseno.\n\nPer i video, decodificate i fotogrammi in ordine cronologico e inviate una clip; l'esempio di riferimento campiona 16 fotogrammi equidistanti prima di chiamare `get_video_features`.\n\nInterrogate lo stesso indice con un embedding di testo, immagine o video per il retrieval cross-modale; usate la demo o il notebook forniti come riferimento locale di integrazione.\n\nMantenete il preprocessing predefinito che preserva le proporzioni quando le immagini sorgente hanno forme diverse; usate una lista di tensori invece di forzarle in un unico batch impilato.\n\nConservate l'ordine dei fotogrammi video e usate una lista di clip quando le clip hanno numeri di fotogrammi o risoluzioni diversi.\n\nTrattate le affermazioni dei benchmark del fornitore come risultati zero-shot secondo il suo protocollo pubblicato a 37 benchmark, non come una sostituzione generale degli encoder più grandi.\n\nValutate il modello sul corpus di retrieval previsto prima dell'uso in produzione: il suo ambito pubblicato riguarda immagini naturali e video brevi, non documenti ricchi di OCR o codice.",
+ "source_sha256": "b0420adfe1bb458577096f19297f8d3fd5d4b5fcae28492888c0190fc8538b8d",
+ "summary": "Clipstral di Mistral è un modello aperto da 1.24B parametri che crea vettori condivisi per immagini, video e testo multilingue, pensato per il retrieval cross-modale e l'indicizzazione di media.",
+ "title": "Mistral Multimodal Embed diventa disponibile come Clipstral",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

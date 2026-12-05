@@ -1,0 +1,11 @@
+{
+ "id": "n-ed65db83dd",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Pilih PTQ1_0 di NVIDIA dengan fork llama.cpp dari PrismML, PQ2_0 untuk jalur Apple Metal yang terdokumentasi, atau Q2_0 bila memakai llama.cpp standar.\n\nClone repositori demo Bonsai yang dipelihara, jalankan skrip setup platform, lalu mulai launcher llama-server yang disediakan.\n\nGunakan sampling mode berpikir dengan temperature 1.0, top-p 0.95, top-k 20, dan min-p 0 eksplisit; gunakan usaha penalaran medium bila respons yang lebih pendek dan latensi yang lebih rendah lebih penting.\n\nAnggarkan memori untuk KV cache dan buffer runtime, bukan hanya bobot dasar sekitar 6 GB; pilih panjang konteks yang muat di mesin Anda.\n\nGunakan varian MTP bila throughput decode penting, tetapi ukur beban kerja berat-prompt secara terpisah karena MTP dapat menurunkan throughput prefill.\n\nGunakan Q2_0 dengan build llama.cpp standar terbaru; gunakan fork PrismML yang didukung untuk PTQ1_0 dan PQ2_0, bukan mengasumsikan loader lama mengimplementasikan transformasi yang diperlukan.",
+ "source_sha256": "d329cdf605316a8d300bbc2e3da87d548fb7cef7ee6f4399eff32ace0f3f7b27",
+ "summary": "Tabel resmi RTX 5090 mencatat bahwa drafting MTP opsional menaikkan decode dari 174 menjadi 305 token per detik, sambil menurunkan prefill prompt 2K dari 3.854 menjadi 2.998 token per detik.",
+ "title": "Ternary Bonsai 2.5 MTP meningkatkan decode RTX 5090 dalam pengukuran vendor",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-b4e85758ff",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Clone repositori StokastX/gaussian-light-transport dan siapkan lingkungan dengan PyTorch, Taichi, dan Mitsuba 3 dengan dukungan Dr.Jit.\n\nSiapkan representasi scene 3D yang berisi mesh geometri, deskripsi emitter, dan properti pantulan permukaan (albedo dan roughness).\n\nJalankan skrip optimasi untuk menginisialisasi dan memfit model campuran Gaussian 13D dengan meminimalkan residu persamaan rendering.\n\nEvaluasi representasi Gaussian yang sudah dioptimasi dengan world-space tiling dan separable culling untuk pemutaran iluminasi global interaktif yang tidak bergantung pada sudut pandang.\n\nGabungkan geometri terputus yang memiliki atribut albedo dan roughness yang sama, agar satu Gaussian berdimensi tinggi dapat merepresentasikan perilaku transport cahaya yang umum.\n\nGunakan world-space spatial tiling dan separable culling saat evaluasi agar overlap Gaussian berdimensi tinggi tidak menurunkan frame rate pada scene yang kompleks.\n\nPeriksa keselarasan normal permukaan dan topologi mesh di Mitsuba 3 sebelum memulai minimisasi residu, agar konvergensi numerik terjamin selama optimasi PyTorch.",
+ "source_sha256": "8f89e6800a621b139543a0668e709b5e7f8ef29cbab06fd3ee96a50535a12de6",
+ "summary": "Makalah SIGGRAPH Asia 2026 memperkenalkan Gaussian Light Transport, yang merumuskan iluminasi global scene sebagai campuran Gaussian 13 dimensi yang secara langsung meminimalkan residu persamaan rendering.",
+ "title": "Teknik iluminasi global Gaussian Light Transport",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

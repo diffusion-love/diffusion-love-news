@@ -1,0 +1,11 @@
+{
+ "id": "n-0c3fc19ac3",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Scegli il percorso del motore: usa la patch di collegamento fissata per llama.cpp, l'installer con ancoraggio esatto per SGLang, oppure il connettore esterno per il prefix caching di vLLM V1.\n\nPer llama.cpp, fai checkout del commit documentato, applica lo script di collegamento fornito, compila con CUDA e avvia il server con i flag `--oasiskv` adatti al modello e alla dimensione del contesto.\n\nPer vLLM V1, installa il pacchetto, configura `OasisKVConnector` tramite `--kv-transfer-config` e imposta budget espliciti per la cache in RAM/NVMe.\n\nFissa la revisione documentata del motore e la patch di integrazione; i percorsi di BasinKV per llama.cpp e SGLang dipendono da ancoraggi esatti a monte.\n\nTratta il throughput pubblicato come benchmark del fornitore specifici per il carico: riproducilo sul modello, sulla lunghezza di contesto, sulla GPU, sul percorso PCIe e sulla configurazione della memoria host di destinazione prima di dimensionare l'hardware.\n\nImposta esplicitamente l'opzione vLLM `pcie_quant`, perché il default documentato è `wht_int4`, e scegli deliberatamente la modalità di cache RAM, NVMe o mista.",
+ "source_sha256": "b056f598e8ffc97062951fc3b78442a8e42ceb3cf89bf3087e269762f801684a",
+ "summary": "BasinKV aggiunge una stratificazione della cache KV specifica per runtime per llama.cpp, SGLang e vLLM V1: mantiene in GPU un working set e memorizza i dati di cache più vecchi nella memoria host o su NVMe.",
+ "title": "Rilasciato BasinKV per la cache KV stratificata con contesto lungo",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

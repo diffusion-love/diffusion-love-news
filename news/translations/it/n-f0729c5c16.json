@@ -1,0 +1,11 @@
+{
+ "id": "n-f0729c5c16",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Leggi la model card e il README upstream, poi scegli un'integrazione compatibile con un modello base preaddestrato anziché con un flusso basato su chat template.\n\nPer Transformers, installa lo stack di riferimento documentato, carica tokenizer e checkpoint causal-LM con remote code abilitato, pesi BF16 e device map automatica.\n\nPer il serving, usa un setup supportato di vLLM o SGLang e invia richieste di completamento; valida la generazione su prompt rappresentativi prima di collegare un'interfaccia rivolta agli utenti.\n\nPer gli esperimenti su Apple silicon, scarica la conversione MLX separata in un ambiente isolato, ispeziona il suo codice custom ed esegui il suo esempio di inferenza limitato prima di affidarvisi.\n\nTratta l'output come completamenti grezzi di un modello base: aggiungi controlli di post-training e comportamentali per il task target, poi testali prima dell'uso in produzione.\n\nUsa i protocolli WikiWebFacts e HardMultiQA rilasciati come input riproducibili di valutazione fattuale in russo, ma aggiungi una valutazione indipendente per il dominio previsto.\n\nFissa e verifica il codice di conversione della community e la revisione della sorgente separatamente dai pesi upstream; la conversione MLX esegue codice modello locale custom e non implementa MTP.",
+ "source_sha256": "27b46114782cee3e5dae694efdf1092e42ca3fa3d8332fd8771baf1673159a95",
+ "summary": "La pagina del modello upstream indica che il checkpoint è preaddestrato e non ha post-training né allineamento.",
+ "title": "Documentato il checkpoint base di AliceAI-Foundation-80B-A3B-Base",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

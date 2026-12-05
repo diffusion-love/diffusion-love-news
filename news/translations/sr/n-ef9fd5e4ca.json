@@ -1,0 +1,11 @@
+{
+ "id": "n-ef9fd5e4ca",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Postavite osnovni model Qwen 3.8 122B u Strata mašini za zaključivanje na radnoj stanici sa najmanje 16 GB VRAM-a i 64 GB sistemske RAM memorije.\n\nZamrznite 48 glavnih transformer slojeva i propustite trening dijaloge kroz forward prolaz na GPU-u da keširate međuaktivacije.\n\nIzvršite SFT i DPO trening isključivo na CPU-u, ciljajući izlazni modul od 12.54 MiB.\n\nProverite izmene ponašanja u odnosu na laboratorijskog agenta i održavajte rollback skriptu za vraćanje izmena izlaznog modula ako se pojave regresije.\n\nKeširajte aktivacije forward prolaza na GPU-u pre pokretanja treninga na CPU-u da biste sprečili iscrpljivanje VRAM-a i izbegli potpuni backpropagation kroz zamrznute slojeve.\n\nOdržavajte automatizovane rollback skripte za trenutno vraćanje osnovnih težina izlaznog modula ako se specijalizovane evaluacije agenata pogoršaju.\n\nOgraničite lokalne iteracije fino podešavanja na CPU-u na lakše prolaze usklađivanja, kao što su SFT i DPO, da trajanje ciklusa ostane oko jednog minuta.",
+ "source_sha256": "df6a26cfbffe755c743a3ad6785551cc2e2e2e3aabfba549e9a90089b8da6567",
+ "summary": "Lokalni tok fino podešavanja pokreće Qwen 3.8 122B na 16 GB VRAM-a i 64 GB RAM-a tako što zamrzava 48 glavnih slojeva, kešira aktivacije na GPU-u i trenira izlazni modul od 12.54 MiB na CPU-u.",
+ "title": "Lokalno fino podešavanje izlaznog modula za Qwen 3.8 122B u Strata-i prikazano",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

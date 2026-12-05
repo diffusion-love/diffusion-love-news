@@ -1,0 +1,11 @@
+{
+ "id": "n-0e8985f53e",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "文書化されたLinux環境を用意してください。Conda、CUDA 12.4互換のNVIDIAドライバー、3基の物理GPU、そして`app-server --stdio`に対応する認証済みのCodex互換実行ファイルが必要です。\n\nリポジトリをクローンし、environment.ymlからConda環境を作成して、ganderの環境を有効にしてください。\n\nMiniCPM-o 4.5、Ganderのチェックポイントのペア、faster-whisper large-v3をダウンロードし、対応するThinkerとTalkerのペアを選んでください。\n\nserve.example.yamlをserve.local.yamlにコピーし、そのmodel、checkpoint、ASR、workspace、Brainの実行ファイルのパスを、ローカルの絶対パスに置き換えてください。\n\n重みを読み込む前に`./scripts/serve.sh --check-config`を実行し、その後サービスを起動して、文書化されたローカルのヘルスエンドポイントで実行状態とASRの準備完了を確認してください。\n\n文書化された対応するMiniCPM-o 4.5とGander Thinker/Talkerのチェックポイントを維持してください。MiniCPM-o-4_5-awqへの直接の置き換えはサポートされていません。現在のチェックポイントの構成と埋め込みのリサイズが、そのパックされた量子化レイヤーと互換性がないためです。\n\nリモートのブラウザーからアクセスする場合は、HTTPとWebSocketの両方のルートをHTTPS経由でプロキシし、ブラウザーのメディア権限とストリーミング接続が正しく動くようにしてください。\n\n長いセッションでは、スライディングウィンドウの修正を含む版に更新し、文書化された128単位のコンテキスト設定を維持してください。そのうえで、想定するセッション時間に合わせて、WebSocketのkeepaliveと、上流のプロキシまたはロードバランサーのタイムアウトを設定します。",
+ "source_sha256": "826d1bdb43150308cdb271c66cd05bdb2b5dd01ea74e12d2c8d6d34d2b1d4131",
+ "summary": "GanderはApache-2.0ライセンスのコードを公開しました。これは、ストリーミングのフロントエンド、オーケストレーションのランタイム、差し替え可能な推論バックエンドを備えた、マルチモーダルの双方向対話エージェントです。",
+ "title": "Gander Omni Interaction Agentのコードを公開",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

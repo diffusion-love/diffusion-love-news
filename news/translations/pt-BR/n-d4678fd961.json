@@ -1,0 +1,11 @@
+{
+ "id": "n-d4678fd961",
+ "lang": "pt-BR",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Identifique o regime tolerante a cache na trajetória de amostragem do modelo de difusão audiovisual conjunto, normalmente correspondente a passos de tempo intermediários da difusão.\n\nConfigure o loop de amostragem para armazenar em cache e reutilizar as saídas do denoiser de áudio e ignorar a atenção cross-modal durante a fase intermediária, mantendo a execução completa e sem cache do denoiser de vídeo.\n\nRestaure o denoising audiovisual conjunto completo nas duas modalidades nos passos terminais finais, para eliminar a deriva cross-modal e travar a sincronização audiovisual.\n\nEvite armazenar em cache as saídas do denoiser de vídeo entre passos intermediários de amostragem, pois as representações de vídeo não têm a recuperabilidade assimétrica do áudio e sofrem borrão temporal e degradação de movimento irrecuperáveis.\n\nGaranta que uma janela suficiente de passos terminais de denoising conjunto seja preservada no fim da trajetória de amostragem, para garantir a fidelidade do áudio e o alinhamento temporal preciso com a dinâmica do vídeo.",
+ "source_sha256": "5895891a9df8d23a437ed507d035e73099c35d4db081ce4b2e6710f2767c36cd",
+ "summary": "Os benchmarks do preprint 2610.30854 relatam aceleração de tempo de parede de 1.10x a 1.35x em benchmarks públicos com caching assimétrico por modalidade, mantendo a fidelidade do áudio e a sincronização entre modalidades.",
+ "title": "CAVC demonstra aceleração de inferência de 1.10-1.35x em geração audiovisual",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

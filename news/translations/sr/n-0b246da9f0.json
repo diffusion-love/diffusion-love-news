@@ -1,0 +1,11 @@
+{
+ "id": "n-0b246da9f0",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Klonirajte repozitorijum i instalirajte PyTorch zavisnosti za CPU zajedno sa GGUF zahtevima runtime-a iz inference/requirements-gguf.txt.\n\nPrevedite nativnu C++ runtime biblioteku (libwepm_gguf) pomoću CMake-a i priloženog pinovanog llama.cpp submodula pokretanjem python inference/build_gguf.py.\n\nPreuzmite paket kvantizovanog checkpoint-a koji sadrži language-Q4_K_M.gguf i multimodal-BF16.gguf pomoću Hugging Face CLI-ja.\n\nDodelite direktorijum modela promenljivoj okruženja WEPM_MODEL i pokrenite priložene skripte zadataka, na primer examples/cpu/generation/run.sh.\n\nKoristite jezički format kvantizacije Q4_K_M uparen sa multimodalnim težinama BF16 da biste rezidentnu memoriju sveli na oko 3.42 GB, bez narušavanja proračuna vizuelnog projektora.\n\nSkraćujte Matryoshka embedinge dinamički na niže dimenzije poput 256 ili 512 za mobilne vektorske indekse velikog protoka, a pune 2048-dimenzionalne vektore čuvajte za precizne faze re-rangiranja.\n\nKoristite Multi-Granularity Visual Budgeting (MGVB) za dinamičku raspodelu budžeta vizuelnih tokena između grubih i finih regiona, prema složenosti tekstualnog upita.",
+ "source_sha256": "ec68d347c466931d92a11d8afcb4957e7195bd2a456d89cadf16d44877c0c386",
+ "summary": "Tencent WeChat objavio je GGUF pakete kvantizacije za WePocketModel 1.0 4B, odvajajući 4-bitne jezičke težine (~3.42 GB) od 16-bitnih multimodalnih težina. Izdanje uključuje nativnu C++ integraciju za build zasnovan na llama.cpp, koja omogućava izvršavanje na CPU-u bez cloud veze.",
+ "title": "WePocketModel 4B objavljuje podeljene GGUF pakete i CPU runtime",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

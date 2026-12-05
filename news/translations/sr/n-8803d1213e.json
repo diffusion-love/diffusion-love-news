@@ -1,0 +1,11 @@
+{
+ "id": "n-8803d1213e",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Za dugotrajni agentski razvoj, složene analize ili višekorake rad sa alatima izaberite Opus 5.5; za jeftin masovni saobraćaj uporedite Sonnet i Haiku.\n\nU Claude API-ju navedite fiksni identifikator modela claude-opus-5-5 bez datuma; za Bedrock, Google Cloud i Microsoft Foundry koristite identifikator odgovarajuće platforme.\n\nNe navodite ručni budžet za razmišljanje i ne isključujte razmišljanje: ostavite polje thinking prazno ili ga postavite na adaptive, a dubinu podešavajte preko effort-a od low do max.\n\nKoristite tool_choice auto ili none; model odbija forsirane any i tool. Za garantovanu šemu alata koristite strict tool use.\n\nZa korišćenje računara u Claude API-ju i Google Cloud-u prebacite se na computer_toolset_20260801; stari computer_20251124 tamo vraća grešku 400, mada i dalje radi u Bedrock-u.\n\nZa ponovljene duge kontekste uključite keširanje prompta; minimalni deo prompta koji se može keširati iznosi 512 tokena, a čitanje keša košta $0.20 po milionu tokena.\n\nNakon migracije ponovo pokrenite sopstvene evaluacije na svim nivoima effort-a: raspodela računanja se promenila, a podrazumevani effort za Opus 5.5 je medium.\n\nKada nastavljate razgovor, čuvajte blokove razmišljanja zajedno sa odgovorima: razmišljanje modela vezano je za istoriju dijaloga i mora se ispravno prosleđivati između poruka.\n\nZa jeftinu asinhronu obradu koristite Message Batches; režim fast uključujte samo tamo gde smanjenje kašnjenja opravdava dvostruko veću cenu tokena.\n\nAžurirajte Claude Code bar na verziju koju serverski model zahteva; korisnici starih stabilnih verzija dobijali su claude_code_version_too_old i grešku 400.\n\nZa bezbednosne zadatke predvidite obradu odbijanja i rezervni ručni pregled: korisnik je prijavio da je model pronašao moguću ranjivost, ali je dalju istragu zaustavila cyber zaštita.",
+ "source_sha256": "a9ab3a13b427c1e3cd7c7158f63ebaabd8b73af7db1656a4f4ca2207742c6a48",
+ "summary": "Anthropic je tvrdio uporediv učinak u većini zadataka i oko 40-odstotno smanjenje troška tipičnog zadatka u odnosu na Opus 5, a ne univerzalnu jednakost u svim testovima.",
+ "title": "Claude Opus 5.5 u poređenju sa Fable 5.1",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

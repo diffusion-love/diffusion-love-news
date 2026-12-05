@@ -1,0 +1,11 @@
+{
+ "id": "n-d6c032368c",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Registra un piccolo insieme di ripetizioni vocali della frase di attivazione personalizzata scelta, sul dispositivo del client.\n\nEstrai gli embedding acustici target di riferimento dal livello finale dell'encoder Streaming Conformer, senza invocare il decoder di classificazione.\n\nEsegui la pipeline di inferenza in streaming su frame audio da 40 ms in arrivo, con cache key-value attiva, per calcolare in tempo reale la similarità con gli embedding registrati.\n\nUsa la cache key-value durante l'inferenza di Streaming Conformer per evitare l'overhead quadratico dell'auto-attenzione sulle CPU edge a bassa potenza.\n\nConfronta le soglie del keyword spotter personalizzato con ampi corpora di audio negativo e con i log delle false attivazioni, per bilanciare la sensibilità del trigger con i falsi allarmi.",
+ "source_sha256": "e21663ec305c4066020b8ac3144de93ef62621ca92b4932e7a7e126a6eafacda",
+ "summary": "GigaEdge KWS è un'architettura di rilevamento della parola di attivazione on-device, distribuita sui dispositivi SberBoom 2.0 e SberBoom Track. Funzionalità: esegue la classificazione dei frame passo dopo passo tramite pseudo-allineamento, estrae embedding di riferimento direttamente dagli ultimi livelli dell'encoder e si calibra su 1.5 milioni di registrazioni audio negative di falsi trigger per ridurre i falsi positivi. Il modello opera localmente entro i limiti di memoria del dispositivo e richiede un audio di registrazione offline. Consente un'attivazione acustica personalizzata su hardware smart di consumo.",
+ "title": "Sber Developers presenta l'architettura GigaEdge KWS per il rilevamento personalizzato di parole chiave negli smart speaker",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

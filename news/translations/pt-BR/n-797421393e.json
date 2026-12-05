@@ -1,0 +1,11 @@
+{
+ "id": "n-797421393e",
+ "lang": "pt-BR",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Escolha uma rota de instalação com suporte ao acelerador e crie um ambiente Python isolado antes de instalar o vLLM.\n\nPara trabalho offline, carregue um modelo compatível pela API Python e envie um lote de prompts.\n\nPara trabalho online, inicie o servidor compatível com OpenAI documentado e use o endpoint correspondente da API cliente.\n\nFixe a imagem ou o wheel da release para implantação, em vez de depender de um artefato sem versão.\n\nAlinhe o caminho de instalação ao acelerador de destino; o vLLM documenta caminhos separados para NVIDIA CUDA, AMD ROCm, Intel XPU, Apple Silicon, CPU e plugins.\n\nPré-baixe os kernels compilados em GPUs NVIDIA mais novas quando a latência de inicialização importar, pois, caso contrário, o vLLM pode baixar e compilar esses kernels durante a inicialização.\n\nTrate as mudanças de runner, cache e variáveis de ambiente como trabalho de atualização: a v0.30.0 removeu variáveis de ambiente que já estavam obsoletas e alterou várias interfaces de serving.",
+ "source_sha256": "329c921a64123f4ea3d3ab9085209ea13bec9ea57e9c221b876a85fb79871ce4",
+ "summary": "O candidato a release pula o runtime de snapshot nas imagens de build CUDA 12.x.",
+ "title": "vLLM v0.31.0rc1 muda a CI das imagens CUDA 12.x",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

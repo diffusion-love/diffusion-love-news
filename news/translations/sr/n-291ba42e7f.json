@@ -1,0 +1,11 @@
+{
+ "id": "n-291ba42e7f",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Izaberite upravljanu rutu kada su potrebne Bedrock kontrole: izaberite us.amazon.ergo-1.0 za US Geo inferencu ili global.amazon.ergo-1.0 za Global inferencu; inferenca unutar regiona nije podržana.\n\nPozivajte Ergo preko bedrock-runtime endpointa sa Responses, Chat Completions, Converse ili InvokeModel, zatim integrišite njegove klijentske funkcije za upotrebu alata i strukturisani izlaz u agentsku petlju.\n\nZa self-hosting izaberite preciznost checkpointa koja odgovara budžetu implementacije, zatim servirajte model preko vLLM-a ili SGLang-a; koristite objavljeni chat template, a ne ad hoc gradite format prompta.\n\nTretirajte težine kao open-weight, a ne kao neograničene: pregledajte uslove prihvatljive upotrebe, prag prihoda za Model-as-a-Service i zabranu rekonstrukcije podataka za obuku pre redistribucije ili hostovane ponude.\n\nKoristite dokumentovane gornje granice od 1M tokena konteksta i 128K tokena izlaza da ograničite agentske zadatke, a lokalne eksperimente počnite sa podešavanjima iz kartice modela: temperature 1.0 i top_p 0.99.\n\nPre implementacije uzmite u obzir rezidentnost podataka: US Geo ograničava rutiranje na navedene američke regione, dok Global može rutirati među omogućenim regionima; nijedan izbor nije endpoint unutar regiona.",
+ "source_sha256": "1d204c4009682b88aa7c20d5004a4a089ab797bc6c7c8d8aab5d8c4672aa75d6",
+ "summary": "Amazonova licenca za Ergo zahteva zasebni ugovor pre nego što kvalifikovani provajder Model-as-a-Service sa iznad navedenim pragom prihoda ponudi model, dok interna upotreba i funkcije proizvoda bez MaaS-a nisu obuhvaćeni tim uslovom.",
+ "title": "Amazonova licenca open-weight modela Ergo postavlja uslov za hostovanu uslugu",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

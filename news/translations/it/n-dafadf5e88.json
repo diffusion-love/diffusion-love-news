@@ -1,0 +1,11 @@
+{
+ "id": "n-dafadf5e88",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Scegli la modalità Client quando l'applicazione deve eseguire i propri agenti o il proprio workflow aziendale; scegli la modalità Responses quando QwenCloud deve invocare il modello backend configurato. Definisci gli strumenti aziendali tramite function calling.\n\nApri una sessione WebSocket sull'endpoint `/api-ws/v1/live` di Singapore o Pechino con `model=qwen-audio-3.1-live` e una chiave API DashScope in formato Bearer.\n\nInvia `session.update`, attendi `session.updated`, poi trasmetti PCM mono a 16 kHz, 16 bit, codificato in Base64, tramite `session.input_audio.append`; decodifica i delta audio PCM mono a 24 kHz, 16 bit, restituiti.\n\nUsa il modello per conversazioni in tempo reale che richiedono la delega di compiti, anziché considerarlo la scelta predefinita per la normale chat vocale a basso costo.\n\nMigra le integrazioni da `/api-ws/v1/realtime` a `/api-ws/v1/live`; la vecchia rotta resta disponibile ma non è più mantenuta.\n\nChiudi esplicitamente o evita le sessioni inattive, perché il silenzio e il tempo di inattività sono durata fatturabile della sessione, con un minimo di tre secondi per connessione.\n\nRiserva Qwen-Audio-3.1-Live alle conversazioni vocali con delega di compiti; la guida alla scelta del modello di QwenCloud lo distingue dai suoi modelli Realtime per le normali conversazioni con assistenti vocali e servizi clienti.",
+ "source_sha256": "31ac34a22a096652c6e55c374c5b87eaae201cf9a4541bd4d4321cbebc2f5cb5",
+ "summary": "La panoramica dell'API Realtime di QwenCloud elenca Qwen-Audio-3.1-Live come compatibile con l'accesso via WebSocket, WebRTC e AOQ.",
+ "title": "Qwen-Audio-3.1-Live supporta tre modalità di accesso in tempo reale",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

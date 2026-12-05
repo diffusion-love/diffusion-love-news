@@ -1,0 +1,11 @@
+{
+ "id": "n-3ea587526f",
+ "lang": "pt-BR",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Implante o modelo base Qwen 3.8 122B no mecanismo de inferência Strata em uma estação de trabalho com pelo menos 16 GB de VRAM e 64 GB de RAM do sistema.\n\nCongele as 48 camadas transformadoras principais e direcione os diálogos de treinamento pelo passe forward na GPU para armazenar em cache as ativações intermediárias.\n\nExecute o treinamento SFT e DPO exclusivamente na CPU, com foco no módulo de saída de 12.54 MiB.\n\nValide as atualizações de comportamento contra o agente de laboratório e mantenha o script de rollback para reverter as modificações do módulo de saída caso ocorram regressões.\n\nFaça cache das ativações do passe forward na GPU antes de iniciar o treinamento na CPU, para evitar esgotamento de VRAM e retropropagação completa pelas camadas congeladas.\n\nMantenha scripts automatizados de rollback para restaurar imediatamente os pesos-base do módulo de saída caso as avaliações dos agentes especializados se degradem.\n\nLimite as iterações locais de ajuste fino na CPU a passes leves de alinhamento, como SFT e DPO, para manter a duração de cada ciclo em torno de um minuto.",
+ "source_sha256": "11bb02ee6d506717ce2de91adba6c7303d50805795af82a3ebf022de0d539114",
+ "summary": "A adaptação local do Qwen 3.8 122B usa cache de ativações do passe forward na GPU para treinar um módulo de saída de 12.54 MiB na CPU em cerca de um minuto, em passes de SFT e DPO com proteção por rollback.",
+ "title": "Treinamento de módulo de saída no Strata viabiliza SFT e DPO para modelo de 122B em hardware de consumo",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-e975d94bea",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Koristite Blackwell potrošački GPU (GB10, sm_121, ili RTX 50-serija, sm_120). Klonirajte fork pomoću `git clone https://github.com/IST-DASLab/disaggregated-llama.cpp.git llama.cpp && cd llama.cpp`.\n\nIzgradite sa CUDA-om: `cmake -B build -DLLAMA_BUILD_BORINGSSL=ON -DGGML_CUDA=ON -DCMAKE_BUILD_TYPE=Release`, pa zatim `cmake --build build -j`.\n\nPokrenite server sa dekoderom i prefill repozitorijumom: `./build/bin/llama-server -ngl 99 -hf unsloth/Qwen3.8-27B-GGUF:IQ1_S --odp-blocks ISTA-DASLab/Qwen3.8-27B-disaggregated-NVFP4-prefill`. Obe polovine se preuzimaju sa Hub-a, a prefill varijanta se bira na osnovu dekodera. Za lokalni dekoder zamenite `-hf ...` sa `-m path/to/decoder.gguf`.\n\nUparite svaku prefiller varijantu sa GGUF dekoderom na kojem je obučena, jer se svaki prefiller dopunjuje sa jednim konkretnim checkpointom za dekodiranje. Proverite liniju u logu servera 'odp: prefill variant ...' da biste potvrdili koja je varijanta izabrana.\n\nNe menjajte mikro-batch (-ub). On je podignut na 8192 kako bi se checkpoint učitao jednom po batch-u, a manji batch znači više učitavanja sa SSD-a.\n\nZa benchmarking dodajte `-cram 0 -ctxcp 0`. U suprotnom server deli prompte da bi snimio rekurentno stanje, a svaka podela ponovo učitava ceo checkpoint sa SSD-a.\n\nAko fiksirate CUDA arhitekturu, koristite 120a ili 121a. Obični 120/121 ili porodica 120f ne uspevaju da se asembliraju za block-scaled FP4 MMA.",
+ "source_sha256": "a01e960f53458afd97218bfb3fa725f9fde160f722690d1b4afb04e61cedad00",
+ "summary": "Istraživači su objavili NVFP4 prefill checkpoint za Qwen3.8-27B koji se učitava sa SSD-a i radi u paru sa 1–2-bitnim GGUF dekoderima. Kartica modela navodi da objavljeni kerneli daju približno 1.3x ubrzanje, a prefiller vraća oko polovinu tačnosti izgubljene agresivnom kvantizacijom.",
+ "title": "Disagregovana kvantizacija razdvaja prefill i decode na različite kvantizacije",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-65d9045eb1",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Instalirajte zvaničnu implementaciju i njene navedene zavisnosti u Python 3.10 okruženju.\n\nPreuzmite osnovni model Wan2.1-T2V-1.3B i Mask Forcing checkpoint-e u putanje modela navedene u repozitorijumu.\n\nPokrenite priloženu ulaznu tačku za inferencu po delovima; integraciju treninga tretirajte kao nedostupnu dok se obećani kod za trening ne objavi.\n\nZa postojeći DMD trening pipeline primenjujte dual-noise masking samo u self-rollout fazi i zadržite zakazanu proceduru denoisinga za vreme inferencije.\n\nProcenjujte vizuelni kvalitet i pokret zajedno kada podešavate masku: podrazumevana vrednost iz izveštaja koristi odnos maske 0,2 i vremenski prozor 250, dok druga podešavanja menjaju dinamiku pokreta u odnosu na ocene vizuelnog kvaliteta.\n\nKada pratite podrazumevanu konfiguraciju iz izveštaja, koristite nezavisno uzorkovane prostorne i vremenske maske, a ne jednu masku za ceo rollout.\n\nNe tretirajte svaki rast metrike pokreta kao poboljšanje kvaliteta: autori navode da je LongLive-ov dynamic-degree rezultat u jednom rezultatu po delovima opao, uprkos dobicima u ostalim metrikama.",
+ "source_sha256": "9b74ab3fbb5c30448864060e91ecf84b8eb8444b2f893b56d873dbd66b08c754",
+ "summary": "Mask Forcing dodaje dual-noise masking u DMD self-rollout za kauzalne autoregresivne generatore videa, bez promene arhitekture ili procedure inferencije.",
+ "title": "Mask Forcing za autoregresivnu destilaciju videa",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

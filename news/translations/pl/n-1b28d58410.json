@@ -1,0 +1,11 @@
+{
+ "id": "n-1b28d58410",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Zidentyfikuj aktualną wersję samodzielnie hostowanej instancji GitLab, sprawdzając panel administracyjny lub uruchamiając gitlab-rake gitlab:env:info na hoście.\n\nWybierz odpowiedni cel poprawki dla aktywnej linii wersji: zaktualizuj 19.5.x do 19.5.1, 19.4.x do 19.4.3, 19.3.x do 19.3.6, 19.2.x do 19.2.9, 19.1.x do 19.1.9, 19.0.x do 19.0.10, a starsze wersje od 7.0 do 18.11.x do 18.11.13.\n\nWykonaj polecenie aktualizacji pakietu lub pobierz obraz kontenera, aby zastosować poprawkę bezpieczeństwa, a następnie zrestartuj usługi GitLab, aby zaktualizowane binaria zaczęły działać.\n\nSprawdź logi workerów Puma oraz logi błędów aplikacji pod kątem błędów kompilatora wyrażeń regularnych lub nieprawidłowego zakończenia workerów, aby wykryć wcześniejsze próby wykorzystania.\n\nZastosuj wydania bezpieczeństwa natychmiast na samodzielnie hostowanych instancjach GitLab wystawionych do internetu, ponieważ nieuwierzytelnione zdalne wykonanie kodu nie wymaga poświadczeń ani interakcji użytkownika.\n\nAktualizuj bezpośrednio do wyznaczonego wydania poprawkowego w ramach aktywnej gałęzi wersji minor, aby uniknąć zbędnych migracji bazy danych i skrócić przestój usługi.\n\nNie polegaj wyłącznie na regułach zapory WAF ani obejściach konfiguracyjnych, ponieważ złośliwe wzorce wyrażeń regularnych mogą być przetwarzane różnymi ścieżkami renderowania dokumentów.",
+ "source_sha256": "3260980ac476416dbf01519ee745742759a4c39907daef5733d2aa1508e43e7e",
+ "summary": "GitLab opublikował awaryjne wydanie poprawkowe 19.5.1 wraz z backportami do wersji 18.11.13, usuwając CVE-2026-110264, podatność o najwyższym stopniu ważności: przepełnienie liczby całkowitej w kompilatorze wyrażeń regularnych, umożliwiające nieuwierzytelnione zdalne wykonanie kodu na serwerach samodzielnie hostowanych.",
+ "title": "GitLab łata krytyczną nieuwierzytelnioną podatność RCE w wersjach 7.0–19.5",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

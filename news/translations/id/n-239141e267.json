@@ -1,0 +1,11 @@
+{
+ "id": "n-239141e267",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Klon repositori inferensi, pasang requirements dan paket editable-nya, lalu muat checkpoint Hugging Face.\n\nJalankan infer.py dengan gambar dan instruksi grounding; minta boxes dan masks ketika output region dibutuhkan.\n\nGunakan overlay yang disimpan atau output per-mask untuk memeriksa region yang diprediksi sebelum mengintegrasikannya ke alur kerja hilir.\n\nUntuk penyajian, jalankan proses vLLM terpisah untuk generasi teks dan dekode mask, lalu kueri keduanya melalui klien yang disediakan.\n\nSiapkan perangkat keras CUDA dengan dukungan bfloat16 dan FlashAttention-2 sebelum mencoba inferensi.\n\nPertahankan nilai MAX_PIXELS yang sama pada kedua layanan vLLM dan jalankan klien di mesin yang sama, karena klien meneruskan jalur gambar ke layanan mask.\n\nValidasi mask jawaban akhir secara terpisah dari mask yang dikeluarkan selama penalaran: jalur inferensi yang disediakan mengecualikan mask di dalam blok think dari overlay akhirnya.\n\nGunakan direktori output baru untuk setiap eksperimen fine-tuning dan simpan revisi model dasar yang tercatat ketika melanjutkan atau menggabungkan adapter.",
+ "source_sha256": "74da53846b896a32a44bb2b86e634cabe03fd1e929fe4a6f4174edf2e23ca897",
+ "summary": "Materi proyek publik menggambarkan Xiaomi Lens-0 sebagai model berbasis Qwen3.5 yang dapat mengembalikan boxes dan mask piksel untuk region gambar; bobot dan kode dipublikasikan terpisah.",
+ "title": "Materi Xiaomi Lens-0 menggambarkan model grounding 4B",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

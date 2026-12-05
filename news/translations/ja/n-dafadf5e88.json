@@ -1,0 +1,11 @@
+{
+ "id": "n-dafadf5e88",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "ライブ対話でタスクの委任が必要なアプリケーションでは Client モードを選び、アプリケーションが独自のエージェントや業務フローを実行するようにしてください。QwenCloud にバックエンドのモデルを呼び出させたい場合は Responses モードを選んでください。業務用のツールは function calling で定義してください。\n\nシンガポールまたは北京の `/api-ws/v1/live` エンドポイントに、`model=qwen-audio-3.1-live` と Bearer の DashScope API キーを指定して WebSocket セッションを開いてください。\n\n`session.update` を送信し、`session.updated` を待ってから、Base64 エンコードされた 16 kHz・16 ビットのモノラル PCM を `session.input_audio.append` でストリーミングしてください。返される 24 kHz・16 ビットのモノラル PCM の音声デルタをデコードしてください。\n\nタスクの委任を伴うリアルタイム対話にモデルを使い、通常の低コストの音声チャットの既定の選択肢としては扱わないでください。\n\n`/api-ws/v1/realtime` から `/api-ws/v1/live` へ移行してください。古いルートは引き続き利用できますが、保守されていません。\n\n無音とアイドル時間も課金対象のセッション時間になり、接続ごとに最低 3 秒かかるため、アイドル状態のセッションは明示的に終了するか、発生させないようにしてください。\n\nQwen-Audio-3.1-Live は、タスクの委任を伴う音声対話に限って使ってください。QwenCloud のモデル選択ガイドでは、一般的な音声アシスタントやカスタマーサービスの会話向けのリアルタイムモデルとは区別されています。",
+ "source_sha256": "31ac34a22a096652c6e55c374c5b87eaae201cf9a4541bd4d4321cbebc2f5cb5",
+ "summary": "QwenCloud のリアルタイム API の概要では、Qwen-Audio-3.1-Live が WebSocket、WebRTC、AOQ の3つのアクセス方式に対応すると記載されています。",
+ "title": "Qwen-Audio-3.1-Live、3つのリアルタイムのアクセス方式に対応",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

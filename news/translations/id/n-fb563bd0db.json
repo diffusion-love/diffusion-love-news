@@ -1,0 +1,11 @@
+{
+ "id": "n-fb563bd0db",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Pasang ekstensi ComfyUI-Steppe menggunakan ComfyUI-Manager atau dengan menjalankan comfy node install steppe di terminal.\n\nUnduh checkpoint yang dipilih (steppe_wan_2_1_200M_1step.safetensors, steppe_wan_2_1_200M_base.safetensors, atau steppe_wan_2_1_20M_1step.safetensors) ke dalam ComfyUI/models/latent_upscale_models.\n\nSisipkan node Steppe Upscale Latent di ComfyUI langsung di antara latent output KSampler dan node VAE Decode.\n\nAtur faktor skala ke 2x dan sesuaikan kondisi fitur frekuensi tinggi (HFF) jika diperlukan penajaman sebelum decoding ke ruang piksel.\n\nGunakan steppe_wan_2_1_200M_1step.safetensors sebagai model default untuk alur kerja generasi standar, karena fidelitasnya setara dengan generasi model dasar dalam satu forward step.\n\nPilih steppe_wan_2_1_20M_1step.safetensors saat membuat kanvas resolusi sangat tinggi atau saat memproses frame video streaming real-time di bawah batas VRAM yang ketat.\n\nRangkai dua pass upscaling latent 2x berurutan untuk mencapai upscaling total 4x tanpa encode dan decode VAE ruang piksel di antaranya.",
+ "source_sha256": "bd421107208b5e6e5e02c5aa6827e286f5581c9b9846a9854cd9d11133889cdb",
+ "summary": "TensorForger menerbitkan ComfyUI-Steppe yang menyediakan node Steppe Upscale Latent untuk upscaling spasial satu pass dan interpolasi frame temporal langsung sebelum decoding VAE.",
+ "title": "Integrasi ComfyUI-Steppe dipublikasikan",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

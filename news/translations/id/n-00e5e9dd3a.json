@@ -1,0 +1,11 @@
+{
+ "id": "n-00e5e9dd3a",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Pasang custom node dengan mengkloning ComfyUI-piFlow ke direktori custom_nodes ComfyUI atau memasangnya melalui ComfyUI-Manager (memerlukan ComfyUI v0.45.0 atau lebih baru).\n\nUnduh adapter distilasi pi-H3 (seperti checkpoint DWD 2 langkah atau 4 langkah dengan optimisasi int8_convrot) dari Hugging Face dan letakkan di direktori model ComfyUI bersama bobot model dasar MiniMax H3.\n\nMuat template workflow bawaan dari ComfyUI-piFlow/workflows/ (seperti pi-H3.json atau pi-H3-DWD.json) ke kanvas ComfyUI.\n\nAtur prompt teks, resolusi hingga 768p, dan kondisi gambar frame pertama atau terakhir yang opsional, lalu jalankan sampling pada 2 hingga 4 langkah untuk menghasilkan video dengan audio yang tersinkron.\n\nAtau, uji model secara interaktif tanpa pengaturan lokal menggunakan Hugging Face Space resmi.\n\nGunakan varian checkpoint DWD (Decoding Without a Decoder) untuk menghilangkan overhead dekode VAE video dan mencapai kecepatan generasi maksimum.\n\nPilih adapter yang dioptimalkan int8_convrot saat melakukan deployment di lingkungan ComfyUI untuk mengurangi konsumsi memori sekaligus mempertahankan fidelitas 768p.\n\nPastikan ComfyUI diperbarui ke versi v0.45.0 atau lebih tinggi sebelum menjalankan workflow ComfyUI-piFlow untuk mencegah ketidakcocokan custom node.\n\nGunakan sampling 2 langkah untuk prototipe cepat dan tinjauan draf, lalu beralih ke sampling 4 langkah saat koherensi gerak dan detail temporal yang lebih tinggi diperlukan.",
+ "source_sha256": "d8013b030710ab3e4cc92e745809aaf834b16a17cc1c5766ae0ef2f3d6bc828e",
+ "summary": "Lakonik merilis pi-H3, proyek terbuka yang mendistilasi MiniMax H3 menjadi generator video 768p cepat yang beroperasi dalam 2 hingga 4 langkah sampling. Arsitekturnya memperkenalkan Decoding Without a Decoder (DWD) untuk melewati dekode VAE video dengan memprediksi piksel langsung pada langkah terakhir; tersedia bobot adapter di Hugging Face, kode di LakonLab, custom node di ComfyUI-piFlow, dan demo Hugging Face Space interaktif.",
+ "title": "Lakonik merilis model video terdistilasi terbuka pi-H3",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

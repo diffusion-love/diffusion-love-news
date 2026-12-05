@@ -1,0 +1,11 @@
+{
+ "id": "n-0b246da9f0",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Kloning repositori dan pasang dependensi PyTorch CPU bersama persyaratan runtime GGUF dari inference/requirements-gguf.txt.\n\nKompilasi library runtime C++ native (libwepm_gguf) menggunakan CMake dan submodule llama.cpp yang dipatok dan disertakan dengan menjalankan python inference/build_gguf.py.\n\nUnduh paket checkpoint terkuantisasi yang berisi language-Q4_K_M.gguf dan multimodal-BF16.gguf menggunakan Hugging Face CLI.\n\nTetapkan direktori model ke variabel lingkungan WEPM_MODEL dan jalankan skrip tugas yang disediakan, seperti examples/cpu/generation/run.sh.\n\nGunakan format kuantisasi Q4_K_M untuk bahasa yang dipasangkan dengan bobot multimodal BF16 untuk membatasi memori residen sekitar 3,42 GB tanpa mengganggu perhitungan proyektor visual.\n\nPotong embedding Matryoshka secara dinamis ke dimensi lebih rendah seperti 256 atau 512 untuk indeks vektor mobile dengan throughput tinggi, dan sisakan vektor 2048 dimensi penuh untuk tahap re-ranking yang presisi.\n\nManfaatkan Multi-Granularity Visual Budgeting (MGVB) untuk mengalokasikan anggaran token visual secara dinamis di seluruh region kasar dan halus sesuai kompleksitas kueri teks.",
+ "source_sha256": "ec68d347c466931d92a11d8afcb4957e7195bd2a456d89cadf16d44877c0c386",
+ "summary": "Tencent WeChat menerbitkan paket GGUF terkuantisasi untuk WePocketModel 1.0 4B, memisahkan bobot bahasa 4-bit (~3,42 GB) dari bobot multimodal 16-bit. Rilis ini menyertakan integrasi build C++ native berbasis llama.cpp agar dapat dijalankan di CPU tanpa koneksi cloud.",
+ "title": "WePocketModel 4B menerbitkan paket GGUF terpisah dan runtime CPU",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

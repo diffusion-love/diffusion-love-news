@@ -1,0 +1,11 @@
+{
+ "id": "n-8337bf1d97",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Pilih mode Client ketika aplikasi harus menjalankan agen atau alur kerja bisnisnya sendiri; pilih mode Responses ketika QwenCloud harus memanggil model backend yang dikonfigurasi. Definisikan alat bisnis melalui function calling.\n\nBuka sesi WebSocket ke endpoint `/api-ws/v1/live` di Singapura atau Beijing dengan `model=qwen-audio-3.1-live` dan Bearer DashScope API key.\n\nKirim `session.update`, tunggu `session.updated`, lalu alirkan PCM mono 16 kHz, 16-bit yang di-encode Base64 melalui `session.input_audio.append`; dekode delta audio PCM mono 24 kHz, 16-bit yang dikembalikan.\n\nGunakan model ini untuk percakapan real-time yang memerlukan pendelegasian tugas, bukan sebagai pilihan default untuk obrolan suara biasa berbiaya rendah.\n\nMigrasikan integrasi dari `/api-ws/v1/realtime` ke `/api-ws/v1/live`; rute lama masih tersedia tetapi tidak lagi dipelihara.\n\nAkhiri atau hindari sesi idle secara eksplisit, karena keheningan dan waktu idle dihitung sebagai durasi sesi yang dapat ditagih, dengan minimum tiga detik per koneksi.\n\nCadangkan Qwen-Audio-3.1-Live untuk percakapan suara dengan pendelegasian tugas; panduan pemilihan model QwenCloud membedakannya dari model Realtime untuk percakapan asisten suara dan layanan pelanggan biasa.",
+ "source_sha256": "39b755bbd4ab8c706930bcb7c73cd1fddedecd1a72e9526c243e518d7a9b17e1",
+ "summary": "QwenCloud mendokumentasikan `qwen-audio-3.1-live` sebagai model endpoint layanan, dan memilih model ucapan frontend setelah koneksi melalui `session.update`. Dokumentasi model publik tidak mempublikasikan hasil benchmark.",
+ "title": "Qwen-Audio-3.1-Live menggunakan model suara frontend yang dipilih lewat sesi",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

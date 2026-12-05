@@ -1,0 +1,11 @@
+{
+ "id": "n-cb0846b088",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Clonare il repository ufficiale oppure installare i runtime di inferenza supportati, come vLLM e Transformers.\n\nScaricare i pesi del modello da Hugging Face per la variante desiderata, come tencent/Hy4-flash per il seguito di istruzioni generali o tencent/Hy4-flash-FP8 per un deployment efficiente in termini di memoria.\n\nPer sistemi locali con più GPU di fascia consumer o con molta memoria, scaricare i pesi quantizzati GGUF da AngelSlim/Hy4-flash-GGUF ed eseguirli tramite llama.cpp o loader di generazione di testo compatibili.\n\nDistribuire il checkpoint quantizzato FP8 oppure attivare la decodifica speculativa con la testa di bozza DFly, per superare i 150 token al secondo gestendo al tempo stesso il consumo di VRAM.\n\nAssicurarsi di allocare memoria GPU sufficiente quando si carica la finestra di contesto da 1M, tenendo presente che la dimensione della cache KV è ottimizzata a 1/6 rispetto a Hy4 grazie all'attenzione ibrida.\n\nPer le workstation locali, allocare almeno 126 GB di VRAM complessiva su più GPU quando si usa il formato di quantizzazione IQ2, per evitare errori di memoria esaurita durante l'offload.",
+ "source_sha256": "0bd19d3a12f3463d828608be4cee05692b53e45ec9570181991b5fb0bdaec43f",
+ "summary": "Tencent ha rilasciato i pesi del modello Hy4 Flash, che supporta la comprensione di documenti multimodali, il ragionamento a contesto lungo e i compiti di agenti con uso del computer, con un overhead ridotto della cache KV.",
+ "title": "Hy4 Flash rilasciato per flussi di lavoro di agenti ad alto throughput",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

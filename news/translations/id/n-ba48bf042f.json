@@ -1,0 +1,11 @@
+{
+ "id": "n-ba48bf042f",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Tambahkan marketplace dengan `/plugin marketplace add artwist-polyakov/polyakov-claude-skills`, lalu pasang skill dengan `/plugin install yandex-direct`. Sebagai alternatif, salin folder skill ke ~/.claude/skills/ (global) atau .claude/skills/ (per proyek).\n\nDapatkan akses ke Direct API. Buat aplikasi OAuth dengan izin direct:api dan simpan ClientID-nya. Di bawah akun yang sama, ajukan permohonan di pengaturan Direct API dengan memilih akses penuh. Lalu peroleh token pengguna.\n\nSalin config/.env.example ke config/.env dan isi YANDEX_DIRECT_TOKEN serta, bila perlu, YANDEX_DIRECT_ACCOUNT. Nilai akun adalah client login, misalnya parameter ulogin di URL kabinet. Lalu verifikasi dengan `uv run scripts/whoami.py` dan `uv run scripts/accounts.py`.\n\nJangan pernah mencetak berkas .env, token, atau header Authorization ke percakapan, log debug, atau baris perintah.\n\nSaat bekerja dengan beberapa akun iklan atau menjalankan perintah secara paralel, berikan --account secara eksplisit. Ini membuat perintah tidak bergantung pada pilihan tersimpan yang diatur dengan `accounts.py --use`.\n\nDi aplikasi API, deskripsikan alat ini dengan jujur. Pola yang disarankan: alat menampilkan 'was → will be' sebelum setiap penulisan, menjalankan tugas yang disetujui pengguna, membaca ulang data, lalu melaporkan hasil sebenarnya. Alat tidak menjalankan operasi keuangan dan menyimpan token secara lokal.",
+ "source_sha256": "ad3dc9d42f4f3e1b7206a1b8f7b5cf39aa2b61485219e23891da631fc8cef4c4",
+ "summary": "Skill Yandex.Direct sumber terbuka telah ditambahkan ke repositori polyakov-claude-skills. Skill ini dapat dipasang sebagai plugin yandex-direct. Penggunaannya memerlukan aplikasi OAuth terdaftar dengan izin direct:api, aplikasi Direct API yang disetujui, dan token pengguna.",
+ "title": "Skill Yandex.Direct untuk agen AI dirilis setelah jeda enam bulan",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-46b74a3df5",
+ "lang": "pt-BR",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Use uma GPU NVIDIA com CUDA. Os requisitos upstream do FlashVSR+ listam Linux, Python 3.10 e Conda ou venv, e informam que o pipeline não oferece suporte à inferência em CPU.\n\nNo projeto upstream, crie um ambiente Python 3.10, execute pip install -r requirements.txt e depois pip install -e . --no-deps. A flag --no-deps é intencional: ela impede que a instalação altere um ambiente PyTorch/CUDA já existente.\n\nPara o nó tiled do ComfyUI, clone a branch spatial-tiling do fork para a pasta custom_nodes do ComfyUI. Em seguida, defina a largura e a altura do tile e a sobreposição, e escolha um modo de mesclagem (cosine, linear ou Gaussian).\n\nO FlashVSR+ upstream exige que a altura e a largura de entrada sejam ambas divisíveis por 128. Considere isso ao escolher os tamanhos de entrada e verifique se o nó tiled tem o mesmo limite.\n\nPara vídeos com movimento intenso, o upstream sugere reduzir --temporal-compression de 4 (padrão) para 2 ou 1, a fim de preservar melhor os detalhes do movimento. Para vídeos longos, um valor numérico em --decode-every lê e grava o vídeo em segmentos, em vez de carregar a entrada inteira.\n\nTrate nós de terceiros como não verificados: os autores upstream afirmam que as integrações da comunidade não são testadas oficialmente.",
+ "source_sha256": "805de8d394c181e58138dc2fad93f578b8e1a0f8a6ed15f7195db5671220de73",
+ "summary": "Um fork do FlashVSR+ para ComfyUI faz upscaling de vídeo dividindo os quadros em tiles sobrepostos, para atender GPUs NVIDIA com pouca memória. Oferece tamanho e sobreposição de tile ajustáveis, três modos de mesclagem nas bordas e saídas de quadros, áudio e taxa de quadros.",
+ "title": "Fork com tiles do FlashVSR+ para ComfyUI é lançado",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

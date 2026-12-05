@@ -1,0 +1,11 @@
+{
+ "id": "n-18b1b403e9",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Scarica il codice dal repository GitHub e inserisci i file GAE-D64-1B (codec, checkpoint di flusso) in ckpts/. Poi esegui scripts/run_demo.sh, oppure esegui: python scripts/generate.py --image examples/scenes/forest_lake_trail.jpg --prompt-file examples/scenes/forest_lake_trail.txt --flow-ckpt ckpts/flow_gae64.pt --codec-ckpt ckpts/gae_64.pt --output results/forest\n\nUsa gae/ per l'inferenza e scripts/demo/, scripts/train/, scripts/eval/ e scripts/data/ per gli strumenti a riga di comando. Le ricette si trovano in configs/.\n\nPer image-to-video, usa le impostazioni documentate di 50 passi Euler e classifier-free guidance 2 con una vista di riferimento.\n\nScarica separatamente l'encoder DA3-GIANT congelato e la testa DPT da depth-anything/DA3-GIANT-1.1, perché il repository del modello non li include.",
+ "source_sha256": "26cf8732e3a785f2e5e7857ae5d4d2ae53f92208d53f982ad54a8347d3b3a4b8",
+ "summary": "GAE comprime feature geometriche a 3.072 dimensioni in un latente compatto a 128 dimensioni. Un latente generato si decodifica in RGB, profondità, pose della camera e nuvole di punti 3D, con controllo tramite testo, frame di riferimento e raggi di camera metrici. Il codice e un checkpoint GAE-64 da circa 1B parametri sono pubblici.",
+ "title": "Tencent ARC e HKUST rilasciano l'autoencoder geometrico GAE",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

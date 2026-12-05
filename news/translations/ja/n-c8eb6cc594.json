@@ -1,0 +1,11 @@
+{
+ "id": "n-c8eb6cc594",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "TokenHub の API キーを作成し、モデル `hy-3d-3.6` で画像から3Dへのジョブを送信してください。入力は base64 の画像か画像 URL を使えます。\n\n複数視点の生成では、`image_url` で正面の画像を渡し、サポートされている別の視点を少なくとも1つ追加してください。\n\n返されたタスク ID を、ステータスが `completed` になるまでポーリングし、返されたデータからダウンロード URL またはプレビュー URL を取得してください。\n\nパイプラインで要求された面の数を守る必要がある場合は `face_strict_mode` を使ってください。それ以外では `face_count` を目標値として扱い、幾何学的な誤差のために調整されることを前提にしてください。\n\nテクスチャ付きの出力には `Normal`、テクスチャのないメッシュには `Geometry` を選んでください。Geometry モードでは、テクスチャ、PBR、シーム、ライティングのパラメーターは無視されます。\n\n後工程のレンダラーが、ベイクされた照明や影を含む参照画像ではなくアルベドを必要とする場合は、`bake_lighting` をオフにしてください。",
+ "source_sha256": "25cfc51eab48e09d34e43025244dd471eee4bf1e7a248174704c99898e7b0daf",
+ "summary": "Hy3D 3.6 は、Tencent Cloud TokenHub でモデル `hy-3d-3.6` として提供されています。画像と複数視点の入力に対応し、面数の目標は最大 200万、テクスチャ設定は最大 8K まで指定できます。",
+ "title": "Tencent、Hy3D 3.6 を TokenHub で利用可能に",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-c348dd9a56",
+ "lang": "pt-BR",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Leia o model card e o README upstream, depois escolha um caminho de integração compatível com um modelo base pré-treinado, e não com um fluxo baseado em chat template.\n\nPara Transformers, instale a stack de referência documentada, carregue o tokenizer e o checkpoint de causal LM com remote code habilitado, pesos em BF16 e device map automático.\n\nPara serving, use uma configuração suportada de vLLM ou SGLang e envie requisições de completion; valide o comportamento de geração em prompts representativos antes de conectar uma interface voltada ao usuário.\n\nPara experimentos em Apple silicon, baixe a conversão MLX separada em um ambiente isolado, inspecione o código customizado dela e rode seu exemplo de inferência limitado antes de depender dele.\n\nTrate a saída como completions de modelo base bruto: adicione controles de pós-treinamento e comportamentais para a tarefa-alvo e teste-os antes do uso em produção.\n\nUse os protocolos WikiWebFacts e HardMultiQA publicados como insumos reprodutíveis de avaliação factual em russo, mas adicione uma avaliação independente para o domínio pretendido.\n\nFixe e revise o código de conversão da comunidade e a revisão da fonte separadamente dos pesos upstream; a conversão MLX executa código de modelo local customizado e não implementa MTP.",
+ "source_sha256": "bbd7d284a059bfc8e72bd751bf3690ddc1f82488e5fbb601add509665d5592ef",
+ "summary": "A versão disponibiliza um checkpoint base de foundation model para uso comercial e de pesquisa sob a licença Apache 2.0.",
+ "title": "AliceAI-Foundation-80B-A3B-Base é publicado sob a licença Apache 2.0",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

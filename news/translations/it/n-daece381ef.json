@@ -1,0 +1,11 @@
+{
+ "id": "n-daece381ef",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Inizializza la compressione dal modello prior di base compatto preaddestrato e dal dizionario dei token.\n\nFai scorrere il testo di input attraverso il Transformer a 12 livelli per calcolare le distribuzioni di probabilità del token successivo.\n\nCodifica le distribuzioni di probabilità previste nel bitstream compresso usando il coder aritmetico.\n\nApplica la retropropagazione deterministica per token in modalità online, per aggiornare i pesi della rete in modo sincrono durante la codifica e la decodifica.\n\nUsa hardware con molta memoria e almeno 74 GB di memoria di sistema disponibile, per ospitare lo stato online del modello durante le esecuzioni di benchmark.\n\nMantieni le operazioni in virgola mobile deterministiche tra gli ambienti di encoder e decoder, per evitare la deriva dei pesi durante la discesa del gradiente online.",
+ "source_sha256": "a8002f54a7c068a7fb44ba6a7aa2a180fb80a6b661c2eb96221dc332610f655d",
+ "summary": "Tufa Labs ha rilasciato TufaZip, un compressore di testo neurale lossless che usa un Transformer da 163 milioni di parametri aggiornato online durante la compressione. Abbinato al coding aritmetico, ha compresso il benchmark enwik9 da 1 GB a 105.39 MB usando circa 74 GB di memoria.",
+ "title": "Tufa Labs rilascia TufaZip, un compressore di testo neurale lossless",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

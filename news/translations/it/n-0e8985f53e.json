@@ -1,0 +1,11 @@
+{
+ "id": "n-0e8985f53e",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Prepara l'ambiente Linux documentato con Conda, una GPU NVIDIA con driver compatibile con CUDA 12.4, tre GPU fisiche e un eseguibile compatibile con Codex, autenticato e con supporto per app-server --stdio.\n\nClona il repository, crea l'ambiente Conda da environment.yml e attiva l'ambiente gander.\n\nScarica MiniCPM-o 4.5, la coppia di checkpoint Gander e faster-whisper large-v3; seleziona una coppia Thinker e Talker corrispondente.\n\nCopia serve.example.yaml in serve.local.yaml e sostituisci i percorsi del modello, dei checkpoint, dell'ASR, del workspace e dell'eseguibile Brain con percorsi assoluti locali.\n\nEsegui ./scripts/serve.sh --check-config prima di caricare i pesi, poi avvia il servizio e verifica la prontezza del runtime e dell'ASR tramite gli endpoint di health locali documentati.\n\nMantieni la coppia di checkpoint Thinker/Talker corrispondenti MiniCPM-o 4.5 e Gander documentata; la sostituzione diretta con MiniCPM-o-4_5-awq non è supportata, perché la composizione attuale dei checkpoint e il ridimensionamento degli embedding sono incompatibili con i suoi layer quantizzati compressi.\n\nPer l'accesso remoto dal browser, fai passare sia le rotte HTTP sia quelle WebSocket attraverso HTTPS, così i permessi multimediali del browser e le connessioni in streaming funzionano correttamente.\n\nPer sessioni lunghe, aggiorna alla correzione della sliding window, mantieni le impostazioni di contesto documentate a 128 unità e configura il keepalive WebSocket e i timeout del proxy o del load balancer a monte per la durata di sessione prevista.",
+ "source_sha256": "826d1bdb43150308cdb271c66cd05bdb2b5dd01ea74e12d2c8d6d34d2b1d4131",
+ "summary": "Gander ha rilasciato codice Apache-2.0 per un agente di interazione duplex multimodale con front end in streaming, runtime di orchestrazione e backend di ragionamento intercambiabile.",
+ "title": "Rilasciato il codice di Gander Omni Interaction Agent",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

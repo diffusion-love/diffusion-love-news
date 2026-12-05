@@ -1,0 +1,11 @@
+{
+ "id": "n-eba3bfa85a",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "CUDA 対応の PyTorch ビルドをインストールし、公式リポジトリからプロジェクトのパイプラインパッケージをインストールしてください。\n\nモデルリポジトリから KandinskyImageSRPipeline を読み込み、CUDA に移動して、入力画像を指定し、upscale_factor を 2 または 4 に設定します。\n\nComfyUI では、コミュニティ製の KSR-Unofficial ノードパッケージをインストールし、Transformer と FLUX.1 VAE をドキュメントに記載された各モデルフォルダに配置してから、Load Image、モデルローダー、VAE、アップスケールノード、Save Image を接続します。\n\n任意の one_step_t の値ではなく、較正された創造性プリセットを使ってください。ドキュメントに記載された既定値はレベル 4 です。\n\n大きなジョブは 1024 ピクセルの出力タイルとオーバーラップブレンディングを前提に計画し、利用可能な VRAM が許す場合にのみタイルのバッチサイズを増やしてください。\n\n顔の画像については、ある実践者が、より高い設定では元画像にない細部が加わることがあるため、より高い値を試す前に創造性を 0〜4 の範囲でテストすることを推奨しています。",
+ "source_sha256": "bd042a711524c62d9f535bc993dcb40b4af53eb31deb00b39dc4b21c15eee260",
+ "summary": "Kandinsky ImageSR 2.0 は、x2 と x4 のローカル画像アップスケールに対して、較正された創造性レベル 0〜8 を提供します。既定値はドキュメントに記載されており、タイル出力のブレンディングに対応します。",
+ "title": "Kandinsky ImageSR 2.0、タイル式画像アップスケール向けに較正済みの創造性設定を追加",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

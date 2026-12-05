@@ -1,0 +1,11 @@
+{
+ "id": "n-d5737703ea",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Seleziona il backbone di diffusione text-to-image di riferimento, come Stable Diffusion o SANA, e definisci gli attributi demografici su cui intervenire per la riduzione dei bias.\n\nPre-calcola i vettori di steering degli attributi usando coppie di prompt testuali contrastivi che riflettano le dimensioni demografiche scelte.\n\nIntegra il meccanismo di gating consapevole del prompt nei layer di cross-attention del modello, durante il campionamento di inferenza della diffusione inversa.\n\nGenera immagini con prompt standard: il gate lascia intatti i prompt con attributi espliciti, mentre inietta i vettori di steering nei prompt neutri.\n\nUsa coppie contrastive mirate anziché descrizioni semantiche ampie nel calcolo dei vettori di steering, per non diluire il principale allineamento testo-immagine.\n\nAffidati al gating consapevole del prompt per escludere l'intervento quando il prompt contiene già descrittori espliciti di attributi, evitando modifiche di attivazione in conflitto.\n\nValida la riduzione del divario di parità sui prompt di ruolo neutri specifici del dominio prima del deployment in produzione, su diversi backbone di diffusione.",
+ "source_sha256": "586b68230c23477ef59f54c9c095803e1e6969ed9c23446206760ca2e06480b2",
+ "summary": "EquiSteer introduce un framework di steering in cross-attention in fase di inferenza che attenua i bias demografici nei modelli di diffusione text-to-image fino all'87%, senza richiedere un nuovo addestramento del modello.",
+ "title": "EquiSteer: debiasing della diffusione senza addestramento",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

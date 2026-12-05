@@ -1,0 +1,11 @@
+{
+ "id": "n-7c6bba146b",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "マネージド経路が必要な場合は、Bedrock の制御機能を使うため、US Geo 推論には us.amazon.ergo-1.0、Global 推論には global.amazon.ergo-1.0 を選択します。In-Region 推論はサポートされていません。\n\nbedrock-runtime エンドポイントを通じて、Responses、Chat Completions、Converse、または InvokeModel で Ergo を呼び出し、そのクライアント側のツール使用と構造化出力の機能をエージェントループに統合します。\n\nセルフホストする場合は、デプロイ予算に合うチェックポイントの精度を選択し、vLLM または SGLang でモデルを提供します。プロンプト形式を場当たり的に組み立てず、公開されているチャットテンプレートを使用してください。\n\n重みはオープンウェイトであり、無制限ではないものとして扱ってください。再配布やホスト型サービスの提供の前に、利用規約、Model-as-a-Service の売上しきい値、学習データの再構成禁止を確認します。\n\nエージェントタスクの範囲を決めるため、文書化された 1M トークンのコンテキストと 128K トークンの出力上限を使用し、ローカル実験はモデルカードの temperature 1.0 と top_p 0.99 の設定から始めてください。\n\nデプロイ前にデータ所在地を考慮します。US Geo は列挙された米国リージョン内にルーティングを限定しますが、Global は有効なリージョン間でルーティングできます。どちらを選んでも in-Region エンドポイントにはなりません。",
+ "source_sha256": "599b37ec548a29153e33702cdd0eada27fed887bf637e8a24b1d5ef920c5fc40",
+ "summary": "Amazon Ergo-1.0 は、コーディングとエージェントのワークフロー向けのオープンウェイトのテキストモデルです。Bedrock のクロスリージョン推論を通じて利用でき、セルフホスト用に重みをダウンロードすることもできます。",
+ "title": "Amazon が Bedrock とセルフホスト向けに Ergo-1.0 を公開",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

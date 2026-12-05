@@ -1,0 +1,11 @@
+{
+ "id": "n-0e8985f53e",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Sediakan lingkungan Linux yang didokumentasikan dengan Conda, driver NVIDIA yang kompatibel dengan CUDA 12.4, tiga GPU fisik, dan executable yang kompatibel dengan Codex yang terautentikasi dan mendukung app-server --stdio.\n\nKloning repositori, buat environment Conda dari environment.yml, lalu aktifkan environment gander.\n\nUnduh MiniCPM-o 4.5, pasangan checkpoint Gander, dan faster-whisper large-v3; pilih pasangan Thinker dan Talker yang cocok.\n\nSalin serve.example.yaml ke serve.local.yaml dan ganti path model, checkpoint, ASR, workspace, dan executable Brain dengan path absolut lokal.\n\nJalankan ./scripts/serve.sh --check-config sebelum memuat bobot, lalu mulai layanan dan verifikasi kesiapan runtime serta ASR melalui endpoint health lokal yang didokumentasikan.\n\nPertahankan checkpoint MiniCPM-o 4.5 dan pasangan Thinker/Talker Gander yang cocok sebagaimana didokumentasikan; substitusi langsung dengan MiniCPM-o-4_5-awq tidak didukung karena komposisi checkpoint saat ini dan resize embedding tidak kompatibel dengan layer terkuantisasi yang dikemas.\n\nUntuk akses browser jarak jauh, proxy rute HTTP dan WebSocket melalui HTTPS agar izin media browser dan koneksi streaming berfungsi dengan benar.\n\nUntuk sesi panjang, perbarui ke perbaikan sliding-window, pertahankan pengaturan konteks 128 unit yang didokumentasikan, dan konfigurasikan keepalive WebSocket serta timeout proxy hulu atau load balancer sesuai durasi sesi yang dituju.",
+ "source_sha256": "826d1bdb43150308cdb271c66cd05bdb2b5dd01ea74e12d2c8d6d34d2b1d4131",
+ "summary": "Gander merilis kode Apache-2.0 untuk agen interaksi omni multimodal duplex dengan front end streaming, runtime orkestrasi, dan backend penalaran yang dapat dipasang.",
+ "title": "Kode Gander Omni Interaction Agent dirilis",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

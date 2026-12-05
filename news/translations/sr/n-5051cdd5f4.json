@@ -1,0 +1,11 @@
+{
+ "id": "n-5051cdd5f4",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Pripremite dokumentovano Linux okruženje sa Conda, NVIDIA drajverom kompatibilnim sa CUDA 12.4, tri fizička GPU-a i ovlašćenim Codex-kompatibilnim izvršnim fajlom koji podržava app-server --stdio.\n\nKlonirajte repozitorijum, napravite Conda okruženje iz environment.yml i aktivirajte gander okruženje.\n\nPreuzmite MiniCPM-o 4.5, Gander par checkpoint-a i faster-whisper large-v3; izaberite odgovarajući par Thinker i Talker.\n\nKopirajte serve.example.yaml u serve.local.yaml i zamenite putanje do modela, checkpoint-a, ASR-a, workspace-a i Brain izvršnog fajla apsolutnim lokalnim putanjama.\n\nPokrenite ./scripts/serve.sh --check-config pre učitavanja težina, zatim pokrenite servis i proverite spremnost runtime-a i ASR-a kroz dokumentovane lokalne health endpoint-e.\n\nZadržite odgovarajuće MiniCPM-o 4.5 i Gander Thinker/Talker checkpoint-e iz dokumentacije; direktna zamena sa MiniCPM-o-4_5-awq nije podržana, jer su trenutni sastav checkpoint-a i promena veličine embeddinga nekompatibilni sa njegovim spakovanim kvantizovanim slojevima.\n\nZa udaljeni pristup pregledaču prosleđujte i HTTP i WebSocket rute kroz HTTPS, kako bi dozvole za medije u pregledaču i streaming veze radile ispravno.\n\nZa duge sesije ažurirajte na sliding-window ispravku, zadržite dokumentovanu konfiguraciju konteksta od 128 jedinica i podesite WebSocket keepalive i timeout-e upstream proksija ili load balancera za predviđeno trajanje sesije.",
+ "source_sha256": "2b97ff79375f9d5c15e8cb20ac59cf062eddedffcf94c433fec0c7f1aabef131",
+ "summary": "Gander je objavio svoj full-duplex sistem interakcije zasnovan na MiniCPM-o 4.5 za kontinuirani ulaz govora, videa i teksta, sa zasebnim runtime-om agenta za duže zadatke.",
+ "title": "Objavljen multimodalni interakcijski agent Gander",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

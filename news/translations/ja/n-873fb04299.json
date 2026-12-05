@@ -1,0 +1,11 @@
+{
+ "id": "n-873fb04299",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "リポジトリをサブモジュール付きで clone します（`git clone git@github.com:Anttwo/Surflo.git --recursive`）。CUDA ファミリー（cu118、cu121、cu124）に合わせて、install/environment-cu118.yml で conda 環境を作成してください。`pip install -e \".[demo,texture,train]\"` を実行します。その後 install/activate_cuda.sh と install/build_extensions.sh --all を実行し、install/verify_install.py で確認してください。\n\nPython では、Surflo.from_checkpoint(\"checkpoint_200.pt\", device=\"cuda\") でチェックポイントを読み込みます。surflo.encode(image_folder, n_images=16) を呼び出して 128x512 のグローバル状態を取得します。次に scene.reconstruct(mode=\"guided\", num_query_points=100000, ...) を呼び出し、save_ply で保存します。必要に応じて scene.extract_mesh、color_mesh、save_mesh を呼び出すとメッシュを得られます。\n\nあるいはコマンドラインから実行することもできます：python scripts/infer.py mode=guided guided=default ckpt=/path/to/checkpoint_200.pt source.image_folder=/path/to/images num_query_points=100000 output_dir=outputs/surflo\n\n品質と時間のトレードオフとして guided=default を推奨します（H100 で16ビュー、100k点の場合、約47秒、14 GiB）。レンダリングを行わない高速で決定的な実行には plain mode を使ってください（約8秒、8.5 GiB）。guided=long（約95秒）は default より改善しません。\n\nインストールには conda を推奨します。独自の nvcc を持つ自己完結型の環境になるため、システム側の一致を気にする必要がないからです。uv の方法では、システムの CUDA ツールキット 11.8、12.1 または 12.4 が必要です。\n\n可能な場合は横長の画像を使ってください。モデルは横長の画像だけで学習されているため、縦長の画像は自動的に90°回転されます。最初のビューが縦長の場合、出力の点群やメッシュは回転後の座標系で出力されます。\n\nチェックポイントとコードは非商用の研究成果物として扱ってください（重みは CC BY-NC 4.0、コードは Gaussian-Splatting License）。商用製品には使用しないでください。",
+ "source_sha256": "2223e8b35701b60b1f4be69182a3a5d250b52e0fe519a500bd30a7cfb2f0ed52",
+ "summary": "著者らは、数枚の未整列の写真から3D表面とメッシュを構築するモデル Surflo のコードと重みを公開しました。コードは GitHub に、チェックポイントは Hugging Face にあり、いずれも非商用利用に限られます。",
+ "title": "Surflo の3D表面再構成の重みとコードを公開",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

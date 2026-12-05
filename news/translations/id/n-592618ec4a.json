@@ -1,0 +1,11 @@
+{
+ "id": "n-592618ec4a",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Siapkan video input dan jejak mask kasar untuk subjek; model menerima frame RGB dan mask sebagai aliran token terpisah, lalu menghasilkan alpha matte yang juga dapat dikomposisikan ke greenscreen.\n\nUntuk video panjang, jalankan inferensi sliding-window. Frame yang tumpang tindih membawa matte chunk sebelumnya di bawah token preserve, dan satu reference anchor bersama diberikan ke setiap chunk. Tidak diperlukan fine-tuning tambahan.\n\nPropagasikan matte yang sudah jadi melintasi batas chunk dan pertahankan reference anchor global untuk setiap chunk, agar kesalahan tidak menumpuk pada urutan panjang.\n\nKetika membandingkan metode matting, berikan kepada semua metode yang dipandu mask jejak mask yang sama (penulis menggunakan jejak mask SAM3 yang identik) agar tidak ada metode yang mendapat mask istimewa.",
+ "source_sha256": "cd5bb0f1b98427981708c5e37c220eb6ce4d3605c45c698b476bc6836cf610dc",
+ "summary": "VideoMaMa++ menghasilkan alpha matte dari video dan mask kasar, termasuk rambut dan tepi halus. Model ini menggunakan aliran token RGB dan mask yang terpisah, token preserve/refine, dan inferensi sliding-window untuk menjaga konsistensi antarchunk pada video panjang tanpa pelatihan tambahan.",
+ "title": "Model alpha-matting video VideoMaMa++ diumumkan untuk NeurIPS 2026",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

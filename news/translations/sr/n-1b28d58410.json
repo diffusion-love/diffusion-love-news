@@ -1,0 +1,11 @@
+{
+ "id": "n-1b28d58410",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Utvrdite trenutnu verziju self-managed GitLab instance proverom administratorske table ili pokretanjem gitlab-rake gitlab:env:info na hostu.\n\nIzaberite odgovarajuću ciljnu zakrpu za aktivnu verzijsku granu: nadogradite 19.5.x na 19.5.1, 19.4.x na 19.4.3, 19.3.x na 19.3.6, 19.2.x na 19.2.9, 19.1.x na 19.1.9, 19.0.x na 19.0.10, ili starije verzije od 7.0 do 18.11.x na 18.11.13.\n\nIzvršite komandu za ažuriranje paketa ili povlačenje kontejner slike da primenite bezbednosnu zakrpu, pa restartujte GitLab servise da bi ažurirani binarni fajlovi počeli da važe.\n\nPregledajte logove Puma radnika i logove grešaka aplikacije radi grešaka kompajlera regularnih izraza ili nenormalnog prekida rada radnika, da biste otkrili ranije pokušaje eksploatacije.\n\nPrimenite bezbednosna izdanja odmah na GitLab instancama self-managed koje su izložene internetu, jer neautentifikovano daljinsko izvršavanje koda ne zahteva kredencijale ni interakciju korisnika.\n\nNadogradite direktno na određeno zakrpljeno izdanje unutar aktivne manje verzije da biste izbegli nepotrebne migracije baze i smanjili prekid rada servisa.\n\nNe oslanjajte se samo na pravila perimetarskog web application firewall-a ili konfiguracijska zaobilazna rešenja, jer zlonamerni obrasci regularnih izraza mogu biti obrađeni kroz različite putanje renderovanja dokumenata.",
+ "source_sha256": "3260980ac476416dbf01519ee745742759a4c39907daef5733d2aa1508e43e7e",
+ "summary": "GitLab je objavio hitno zakrpljeno izdanje 19.5.1 uz backporte do verzije 18.11.13 da bi rešio CVE-2026-110264, celobrojni prekoračaj (integer overflow) najvišeg stepena ozbiljnosti u kompajleru regularnih izraza, koji omogućava neautentifikovano daljinsko izvršavanje koda na self-managed serverima.",
+ "title": "GitLab zakrpio kritičnu neautentifikovanu RCE ranjivost u verzijama od 7.0 do 19.5",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

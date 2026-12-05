@@ -1,0 +1,11 @@
+{
+ "id": "n-c780b6eaa2",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Klonirajte repozitorijum (git clone git@github.com:ramazan793/AGORA.git), zatim napravite Python 3.10 okruženje pomoću uv venv i instalirajte čiste Python zavisnosti naredbom uv sync --inexact.\n\nIzgradite ili instalirajte CUDA kompajlirana proširenja koja uv ne razrešava (gsplat, forkovi diff_gaussian_rasterization, simple_knn, pytorch3d, nvdiffrast i drugi) u odnosu na vaš CUDA toolkit; autori su koristili CUDA 11.8. Ako već imate kompatibilno okruženje GGHead/EG3D, pokrenite scripts/setup_cuda_deps.sh sa SRC koji pokazuje na njegov site-packages.\n\nPokrećite skripte naredbom uv run --no-sync. Koristite putanju zaključivanja iz repozitorijuma da generišete avatar iz nasumičnog latenta i reenaktujete ga videom vođenja.\n\nNikada ne pokrećite goli uv sync posle instaliranja CUDA proširenja. On uklanja pakete koji nisu deklarisani u pyproject.toml i obrisao bi van-okvirne kompajlirane forkove. Koristite uv sync --inexact ili uv pip install kada dodajete zavisnost.\n\nZadržite NumPy na pinovanoj verziji 1.24.3. Kompajlirana proširenja su građena za NumPy 1.x, a NumPy 2.x ih lomi. Autori su testirali sa Python 3.10.14 i PyTorch 2.4.1 (CUDA 11.8) na NVIDIA RTX 6000 Ada GPU-ovima.",
+ "source_sha256": "8efb4c6c6b8b863ddc5802847871de5868b8a97dad50ae533cea1455b87b33cf",
+ "summary": "Zvanična implementacija AGORA dostupna je na GitHub-u i obuhvata zaključivanje, metrike i GAN treniranje. Izveštava 250 FPS na GPU-u i oko 9 FPS na CPU-u, a rad je opisan kao prihvaćen na ECCV 2026 ISA Workshop-u.",
+ "title": "Objavljen kod za AGORA, animabilne 3D Gaussian avatare glava u realnom vremenu",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

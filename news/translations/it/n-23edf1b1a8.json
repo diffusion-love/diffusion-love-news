@@ -1,0 +1,11 @@
+{
+ "id": "n-23edf1b1a8",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Scegli un checkpoint per il carico di lavoro: la release propone 0.8B e 2B per volumi elevati, 4B e 9B come punti di partenza generali e 27B dove una decisione sbagliata costa di più.\n\nServi i pesi BF16 con la configurazione SGLang documentata, oppure usa un backend vLLM o llama.cpp supportato tramite l'adapter.\n\nInvia il contesto nello stato insieme a una o più domande Choice, Noul o Score con criteri di competenza dell'applicazione; leggi dalla risposta la chiave selezionata e l'intera distribuzione di probabilità.\n\nPer il deployment locale quantizzato, usa i pesi GGUF corrispondenti, il projector e il tokenizer; esegui un solo server alla volta, perché gli esempi documentati di SGLang e llama.cpp usano la stessa porta.\n\nTratta etichette, criteri e schemi dei prompt come logica applicativa versionata: criteri ambigui e contesto mancante possono generare errori sicuri di sé.\n\nImposta le soglie di auto-instradamento usando dati di servizio etichettati e rappresentativi, misura la copertura automatica e il tasso di errore a ogni soglia, poi valida la soglia scelta su casi nuovi.\n\nInstrada i casi a bassa confidenza alla revisione umana e rivalida le soglie dopo aver cambiato checkpoint, quantizzazione, schema del prompt, backend o mix di traffico.\n\nValuta separatamente i checkpoint quantizzati: l'accuratezza complessiva può mascherare cambiamenti nella calibrazione delle probabilità o nel comportamento per etichetta.",
+ "source_sha256": "7945103e37061cba62b98336a4de3c95345603e00b7c54ae260bf5b7fc98314b",
+ "summary": "T-Decision-1 fornisce probabilità a scelta vincolata in cinque dimensioni, incluse varianti GGUF; il deployment locale con llama.cpp richiede le impostazioni di attenzione bidirezionale documentate.",
+ "title": "Famiglia T-Decision-1 di cinque modelli decisionali rilasciata con licenza Apache 2.0",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

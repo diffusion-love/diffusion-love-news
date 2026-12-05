@@ -1,0 +1,11 @@
+{
+ "id": "n-436409d46d",
+ "lang": "pt-BR",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Verifique a arquitetura da CPU e o suporte ao conjunto de instruções para determinar se o hardware do host oferece suporte às extensões AVX-512 VBMI.\n\nInspecione as versões do OpenJDK em execução nos ambientes afetados, incluindo as 17.0.6+, 21, 25 e 27.\n\nImplante os pacotes oficiais de atualização de segurança do fornecedor que corrigem o CVE-2026-114938 no intrínseco do decodificador Base64 do HotSpot.\n\nAdicione a flag de inicialização -XX:-UseBASE64Intrinsics aos argumentos da JVM para desativar o caminho vulnerável de decodificação em assembly, caso a correção imediata não seja possível.\n\nAplique as correções de runtime do fornecedor como solução principal, para preservar o desempenho otimizado do Base64 sem deixar os intrínsecos desativados permanentemente.\n\nUse -XX:-UseBASE64Intrinsics como paliativo operacional imediato em frotas de contêineres não corrigidas expostas a payloads Base64 não confiáveis.\n\nAudite os pontos de entrada de rede pública, como gateways de autenticação, endpoints SAML e proxies reversos que processam tokens Base64 não autenticados.",
+ "source_sha256": "008d7dd26a4cef225922cf2170c149b7308923e2a349f8cb1db8157114e8b40b",
+ "summary": "A OpenJDK publicou correções oficiais para a falha no intrínseco Base64; operadores que não conseguirem atualizar de imediato podem aplicar a flag de runtime -XX:-UseBASE64Intrinsics.",
+ "title": "Correções e contornos de runtime emitidos pelos fornecedores para a falha Java4Shell",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

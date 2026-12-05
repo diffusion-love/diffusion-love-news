@@ -1,0 +1,11 @@
+{
+ "id": "n-3551e02a8f",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Mulai dari backbone agen GUI omnimodal yang beku; pertahankan encoder, decoder, dan language-model head-nya tanpa perubahan, lalu pasang adapter FocusGUI, yang merupakan satu-satunya komponen yang dilatih.\n\nPetakan tujuh kanal (teks/riwayat, layar, audio, video, status interaksi, fitur tersembunyi full-modal, fitur spasial layar) ke ruang bersama 128 dimensi, dan hitung bobot kanal spesifik langkah terhadap referensi keputusan yang diturunkan dari observasi saat ini.\n\nGabungkan kanal berbobot menjadi latent 64 dimensi, proyeksikan ke ruang embedding decoder, dan tambahkan sebagai residual yang diinisialisasi nol ke empat posisi prompt yang ada sebelum batas aksi.\n\nLatih selama tiga epoch dengan AdamW (learning rate 2e-4, weight decay 1e-3) dengan negative log-likelihood token aksi berikutnya sebagai satu-satunya supervisi.\n\nLatih hanya dari supervisi aksi; halaman menyatakan bahwa label relevansi modalitas maupun fine-tuning backbone tidak diperlukan.\n\nPertahankan observasi asli penuh dan parameter backbone utuh, serta suntikkan hanya residual kecil ke embedding prompt yang ada, sehingga agen asli tetap terjaga (prinsip non-intrusif).\n\nGunakan pemisahan episode-disjoint saat mengevaluasi pada OmniGUI, sebagaimana dilakukan penulisnya.",
+ "source_sha256": "66d33aab741f058fdc363f04c612ab9ff2de737c58879f2d086d6a448b46240f",
+ "summary": "FocusGUI adalah adapter ringan yang memberi bobot pada tujuh kanal input per langkah, memadatkannya menjadi latent 64 dimensi, dan menyuntikkannya ke embedding decoder yang beku. Hanya adapter yang dilatih, menggunakan supervisi aksi berikutnya tanpa label relevansi; penulis melaporkan Type Match naik rata-rata 33.2 poin dibanding backbone beku.",
+ "title": "Adapter ringan FocusGUI untuk agen GUI omnimodal diumumkan",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

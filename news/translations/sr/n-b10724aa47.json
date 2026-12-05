@@ -1,0 +1,11 @@
+{
+ "id": "n-b10724aa47",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Izaberite Opus 5.5 za dugotrajan agentski razvoj, složene analize ili višekoračni rad sa alatima; za jeftin saobraćaj velikog obima uporedite Sonnet i Haiku.\n\nU Claude API-ju navedite fiksni identifikator modela claude-opus-5-5 bez datumskog sufiksa; za Bedrock, Google Cloud i Microsoft Foundry koristite identifikator odgovarajuće platforme.\n\nNe prosleđujte ručni budžet za razmišljanje i ne isključujte razmišljanje: ostavite polje thinking prazno ili postavite adaptive, a dubinu podešavajte preko effort vrednosti od low do max.\n\nKoristite tool_choice auto ili none; model odbija forsirane any i tool. Za garantovanu šemu alata primenite strict tool use.\n\nZa računarsku upotrebu u Claude API-ju i Google Cloud-u prebacite se na computer_toolset_20260801; stari computer_20251124 tamo vraća grešku 400, iako i dalje radi u Bedrock-u.\n\nZa ponovljene duge kontekste uključite keširanje prompta; minimalni keširajući deo prompta je 512 tokena, a čitanje keša košta 0,20 dolara po milion tokena.\n\nPosle migracije ponovo pokrenite sopstvene evale na svakom nivou effort: raspodela računanja se promenila, a podrazumevani effort za Opus 5.5 je medium.\n\nZadržite blokove razmišljanja uz odgovore kada nastavljate razgovor: model-ovo zaključivanje vezano je za istoriju dijaloga i mora se ispravno prenositi između poruka.\n\nZa jeftinu asinhronu obradu koristite Message Batches, a fast mode uključujte samo tamo gde smanjenje kašnjenja opravdava dvostruku cenu tokena.\n\nAžurirajte Claude Code barem na verziju koju zahteva server modela; korisnici starih stabilnih verzija dobili su claude_code_version_too_old i grešku 400.\n\nZa bezbednosne zadatke planirajte obradu odbijanja i rezervni ručni pregled: korisnik je prijavio da je model našao moguću ranjivost, ali su dalju istragu zaustavile cyber zaštitne mere.",
+ "source_sha256": "80768bbdf62ce8078a29ed6894fb36eb8d5a57bbbfd510246bb7de5e8b14c3cb",
+ "summary": "Model je pokrenut na Claude API-ju, Amazon Bedrock-u, Claude Platform on AWS, Google Cloud-u i Microsoft Foundry-ju uz identifikatore specifične za platformu.",
+ "title": "Claude Opus 5.5 postao dostupan preko API-ja i oblačnih platformi",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

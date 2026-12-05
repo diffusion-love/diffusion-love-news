@@ -1,0 +1,11 @@
+{
+ "id": "n-94437fe7f2",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Pasang Diffusers versi terbaru dan Transformers yang kompatibel sebelum memuat model.\n\nMuat Qwen/Qwen-Image-Edit-2511 dengan QwenImageEditPlusPipeline di CUDA, lalu berikan daftar gambar input dan prompt edit yang eksplisit.\n\nUntuk adapter pihak ketiga yang telah ditinjau, muat bobot LoRA-nya hanya setelah model dasar 2511 dimuat, dan patuhi pembatasan akses serta konten yang terpisah dari adapter tersebut.\n\nUntuk koreksi teks yang sulit, tandai region target dan buat koreksi kecil yang berurutan, alih-alih berharap satu edit memperbaiki setiap detail.\n\nGunakan model 2511 ketika edit memerlukan beberapa gambar sumber; simpan input gambar dalam daftar, termasuk pada pemanggilan gambar tunggal di implementasi yang mensyaratkan input berupa daftar.\n\nTuliskan batasan pelestarian secara eksplisit: nyatakan apa yang harus tetap tidak berubah, seperti identitas, pose, pencahayaan, tipografi, atau latar belakang.\n\nPecah transformasi kompleks menjadi dua atau tiga edit yang lebih kecil untuk mengurangi drift yang tidak diinginkan.\n\nJangan berasumsi bahwa model 20B yang sangat terkuantisasi ditambah text encoder akan bekerja baik pada VRAM 6 GB; praktisi merekomendasikan pilihan presisi yang kurang agresif atau perangkat keras yang lebih mumpuni untuk edit yang menuntut.",
+ "source_sha256": "ffd54c48bcba0e5ebe48959e44d98492272b796d611a22d25de61dd68f17c21b",
+ "summary": "Adapter LoRA pihak ketiga untuk Qwen-Image-Edit-2511 dengan kategori Not-For-All-Audiences dipublikasikan beserta resep pemuatan Diffusers lokal. Kartu yang dapat diakses mengidentifikasinya sebagai repositori duplikat, bukan rilis resmi Qwen.",
+ "title": "Adapter LoRA Qwen-Image-Edit-2511 dipublikasikan",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

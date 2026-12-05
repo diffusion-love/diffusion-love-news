@@ -1,0 +1,11 @@
+{
+ "id": "n-ff91310f4d",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "アプリケーション自身のエージェントやビジネスワークフローを実行する必要がある場合はClientモードを、QwenCloudが設定されたバックエンドモデルを呼び出すべき場合はResponsesモードを選んでください。ビジネスツールは関数呼び出しで定義します。\n\nシンガポールまたは北京の `/api-ws/v1/live` エンドポイントに対して、`model=qwen-audio-3.1-live` とBearer形式のDashScope APIキーを指定してWebSocketセッションを開きます。\n\n`session.update` を送信し、`session.updated` を待ってから、Base64エンコードした16kHz・16ビットのモノラルPCMを `session.input_audio.append` で送信します。返される24kHz・16ビットのモノラルPCMの音声デルタはデコードしてください。\n\nタスクの委任を必要とするリアルタイムの会話にこのモデルを使い、通常の低コストな音声チャットの既定の選択肢としては扱わないでください。\n\n`/api-ws/v1/realtime` から `/api-ws/v1/live` へ連携を移行してください。旧ルートは引き続き利用できますが、メンテナンスされていません。\n\n無音とアイドル時間は課金対象のセッション時間になり、接続ごとに3秒の最低料金があるため、アイドルセッションは明示的に終了するか、発生させないようにしてください。\n\nQwen-Audio-3.1-Liveは、タスク委任を伴う音声会話のために使ってください。QwenCloudのモデル選択ガイドでは、一般的な音声アシスタントやカスタマーサービスの会話向けのRealtimeモデルとこのモデルを区別しています。",
+ "source_sha256": "6e0ec08649198e8919a5ceab59bb7f6a7e53a52016f0e23fecc0f85e36f6aab5",
+ "summary": "QwenCloudは、Qwen-Audio-3.1-Liveをシンガポールで秒あたり$0.000710と掲載しています。セッションの最低課金は3秒で、同時WebSocket接続は最大5本です。",
+ "title": "Qwen-Audio-3.1-Live、セッション課金と接続数の上限を公開",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

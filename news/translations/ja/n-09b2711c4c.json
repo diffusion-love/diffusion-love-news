@@ -1,0 +1,11 @@
+{
+ "id": "n-09b2711c4c",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Node.js をインストールし、`git clone https://github.com/playcanvas/supersplat.git` で SuperSplat を clone してフォルダに入り、`npm install` を実行してください。README は SuperSplat v2.27.3 を対象としています。\n\nsupersplat-snap リポジトリを clone し、src/tools/align-tool.ts、src/camera.ts、src/main.ts、src/ui/bottom-toolbar.ts を SuperSplat のクローン内の対応するフォルダにコピーしてください。\n\nSuperSplat のフォルダで `npm run develop` を実行し、http://localhost:3000 を開いて強制再読み込み（Ctrl+Shift+R）してください。\n\nSuperSplat の Open メニューから2つ以上の splat ファイルを読み込み、下部ツールバーの ⊕（Align）アイコンをクリックしてください。このアイコンは定規/計測ツールの後に表示されます。\n\nScene Manager で Splat A（基準/参照）を選び、ビューポート内の目印となる特徴をクリックして点 A1、A2、A3… を配置します。次に Splat B を選び、同じ順番で対応する特徴をクリックして B1、B2、B3… を配置します。追加の splat があれば同様に繰り返してください。\n\nAlign をクリックすると、B（およびC、D…）が A に合うように変換されます。パネルで残差誤差を確認してください。誤差が大きい場合は点を増やすか、X/Y/Z のドラッグ入力で調整し、SuperSplat の標準の書き出し機能で書き出してください。\n\nすべての制御点を地面などの平面上に置かないでください。同一平面上の3点では、3次元の回転を一意に決めることができません。\n\n点は異なる高さに置いてください（たとえば柱や構造物の上端、地面の点、ベンチや壁の上端、木の根元と高い枝など）。3次元的に広く散らばっているほど位置合わせは正確になります。よく分布した4–6点が理想的です。\n\n副次的な splat 上の点は、Splat A 上と同じ順番で置いてください。そうすれば A1↔B1、A2↔B2 のように対応します。",
+ "source_sha256": "0f63052e7c3f68b9e0aa3b4b2c27b8b1d9d855d6ac3839f0edd2a09403b47d92",
+ "summary": "Supersplat-snap は SuperSplat v2.27.3 向けのアドオンパッチで、対応する制御点と Umeyama 法を用いて2つ以上の Gaussian splat シーンを位置合わせします。反復的な再位置合わせ、完全な取り消し、.splat と .ply ファイルに対応しています。",
+ "title": "Supersplat-snap：Gaussian splatting における制御点によるマルチシーン位置合わせ",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

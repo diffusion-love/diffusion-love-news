@@ -1,0 +1,11 @@
+{
+ "id": "n-089fab868e",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Fornisci un'immagine di input RGB insieme a un trimap corrispondente, generato dall'utente o dal modello, che specifichi le zone certe di primo piano e di sfondo e quelle di transizione incerte.\n\nConcatena i canali RGB, la maschera trimap e l'alfa rumoroso iniziale in un unico tensore di token spaziali allineato con l'embedding delle patch nativo del transformer di diffusione nello spazio dei pixel.\n\nEsegui un singolo passaggio in avanti nel backbone del transformer di diffusione nello spazio dei pixel per predire la matte alfa, senza cicli di campionamento iterativi.\n\nElabora la matte predetta con il modulo LayerShift per calibrare l'opacità regionale e con l'High-Pass Refiner per ripristinare i dettagli ad alta frequenza dei bordi.\n\nUsa la diffusione nello spazio dei pixel invece dei modelli di diffusione latente (LDM) quando fai matting di dettagli fini come ciocche di capelli e tessuti trasparenti, per evitare artefatti irreversibili della compressione VAE.\n\nAssicurati che i trimap definiscano chiaramente le regioni certe di primo piano e di sfondo, così che il modulo di calibrazione LayerShift possa stimare e normalizzare correttamente l'opacità regionale.\n\nUsa l'inferenza con un singolo passaggio in avanti invece del campionamento di diffusione a più step, per ridurre la latenza di calcolo nei workflow di elaborazione immagini in produzione.",
+ "source_sha256": "4bd55521ab604b9b25f9898381a4761fc19b99046210e336ea91f92af6e8b976",
+ "summary": "PixelMatte presenta un metodo di image matting che adatta transformer di diffusione pre-addestrati nello spazio dei pixel per aggirare gli artefatti della ricostruzione VAE; il codice è annunciato come in arrivo.",
+ "title": "PixelMatte introduce un'architettura di diffusione nello spazio dei pixel per il matting alfa",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

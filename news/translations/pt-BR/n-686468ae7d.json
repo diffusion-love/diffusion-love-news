@@ -1,0 +1,11 @@
+{
+ "id": "n-686468ae7d",
+ "lang": "pt-BR",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Configure o framework de aprendizado por reforço (como verl, NeMo RL ou Prime-RL) para direcionar as requisições de geração de rollouts de inferência pelo NVIDIA Dynamo.\n\nImplante pods de workers de rollout de inferência usando os manifestos Kubernetes do dynamo-recipes, configurados para o runtime alvo, como vLLM ou SGLang.\n\nHabilite o roteamento com reconhecimento de KV para direcionar prompts com prefixos idênticos de sistema ou de contexto para workers que tenham o cache KV residente.\n\nAtive o ModelExpress para transmitir os pesos atualizados da política do treinador diretamente aos workers de rollout por RDMA, sem reiniciar os contêineres de serving.\n\nAplique o roteamento com reconhecimento de KV ao gerar rollouts com múltiplas amostras por prompt ou rastros de agentes com várias interações, para minimizar o cálculo redundante de prefixos entre as réplicas dos workers.\n\nHabilite a recuperação sem downtime e a migração de requisições, para evitar que a falha de um único pod worker paralise as etapas de treinamento em escala de cluster.\n\nImplante os blueprints Kubernetes validados do dynamo-recipes que correspondam à topologia de rede e à arquitetura de GPU específicas, em vez de configurar manualmente os paralelismos e os parâmetros de batching.",
+ "source_sha256": "c31d7bee3a50a6fa177d0f338f3f93cd17fb29ad06725c6bcb596cf0dd294c2f",
+ "summary": "O NVIDIA Dynamo introduz uma camada de serving distribuída e receitas Kubernetes para desacoplar a geração de rollouts de RL dos pipelines de treinamento, usando roteamento com reconhecimento de KV e atualizações de pesos por RDMA.",
+ "title": "NVIDIA Dynamo introduz serving distribuído de rollouts para aprendizado por reforço",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

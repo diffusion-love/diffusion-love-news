@@ -1,0 +1,11 @@
+{
+ "id": "n-06424c567d",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "リポジトリをクローンし（git clone git@github.com:ramazan793/AGORA.git）、uv venv でPython 3.10の環境を作成し、uv sync --inexact で純粋なPythonの依存関係をインストールしてください。\n\nuvが解決しないCUDAのコンパイル済み拡張（gsplat、diff_gaussian_rasterizationのフォーク、simple_knn、pytorch3d、nvdiffrastなど）は、CUDAツールキットに合わせてビルドまたはインストールしてください。著者はCUDA 11.8を使っています。互換性のあるGGHead/EG3D環境がある場合は、SRCをその site-packages に向けて scripts/setup_cuda_deps.sh を実行してください。\n\nスクリプトは uv run --no-sync で実行してください。リポジトリの推論の経路を使い、ランダムな潜在変数からアバターを生成し、駆動動画で再現（リエンアクト）してください。\n\nCUDA拡張をインストールした後に、素の uv sync を実行しないでください。pyproject.tomlで宣言されていないパッケージを削除するため、ビルド済みの独自フォークが消えてしまいます。依存関係を追加する際は uv sync --inexact または uv pip install を使ってください。\n\nNumPyは固定版の1.24.3のままにしてください。コンパイル済みの拡張はNumPy 1.x向けにビルドされており、NumPy 2.xでは壊れます。著者はNVIDIA RTX 6000 AdaのGPU上で、Python 3.10.14とPyTorch 2.4.1（CUDA 11.8）でテストしています。",
+ "source_sha256": "1482854474144d485533fc401ff96fea8cbab95e01b16a81af808a3f2d44aeac",
+ "summary": "中国の自動運転列車には、制御装置のない偽の運転手が乗客を安心させるために客室に座っていると報じられています。教訓としては、人の仕事は残るものの、むしろ退屈なものだということです。",
+ "title": "中国の自動運転列車で、乗客を安心させるため偽の運転手が同乗",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

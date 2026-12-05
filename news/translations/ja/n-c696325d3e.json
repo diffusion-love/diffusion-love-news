@@ -1,0 +1,11 @@
+{
+ "id": "n-c696325d3e",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Fizgig Training タブの Subjects カード内で、少なくとも 2 人の異なる人物について、それぞれ別のフォルダに学習データを用意する。\n\n各画像のキャプションは、一意のトリガートークンで始め、カンマに続けてクラスの記述語を付ける（例: 'zwxem, a woman smiling'）。これにより Fizgig が内部で融合トークンを生成できる。\n\n学習構成で LoRA Isolation を有効にし、Differential Output Preservation と、自動的な合成の他人の画像のペアリングを組み合わせる。\n\nシーン内の他の被写体の説明とともに融合されたトリガートークンを使って推論用の画像を生成し、顔の混ざり（face bleeding）を防いで人物の境界を保つ。\n\n主な対象が 1 人でも、同時に少なくとも 2 人の異なるキャラクターで学習し、ネットワークが識別トークンを人間一般のクラストークンから切り離すようにする。\n\n背景の人物や群衆を指定する場合はトリガートークンを完全に省き、ベースモデルが漏れなく既定の多様な顔を描画できるようにする。\n\n多人数のネガティブな合成ペアで学習させる場合は、他人の記述語を先頭に置き、キャプションを因果順に構成する。",
+ "source_sha256": "fb1d0168a8af7673ae44ab665ecc4848e5885d004acacf25593c31ff82699576",
+ "summary": "Fizgig v8.4.0 は LoRA Isolation を導入した。Differential Output Preservation、融合トークンによるクラスの切り離し、ネガティブペアの学習を組み合わせ、複数のキャラクターを含むシーンを生成する際の顔の混ざりを防ぐ。",
+ "title": "Fizgig、複数人物の学習向けに LoRA Isolation をリリース",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

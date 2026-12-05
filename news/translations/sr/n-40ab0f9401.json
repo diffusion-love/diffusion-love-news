@@ -1,0 +1,11 @@
+{
+ "id": "n-40ab0f9401",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Priložite RGB ulaznu sliku uz odgovarajuću trimap masku koju generiše korisnik ili model, a koja označava definitivne zone prednjeg plana, pozadine i prelaznu nepoznatu zonu.\n\nSpojite RGB kanale, trimap masku i početni šumni alfa kanal u jedinstven prostorni tenzor tokena poravnat za nativni patch embedding pikselskog difuzionog transformera.\n\nIzvršite jedan prolaz unapred kroz osnovnu strukturu pikselskog difuzionog transformera da biste predvideli alfa matu bez petlji iterativnog uzorkovanja.\n\nPredvidenu matu obradite kroz modul LayerShift za kalibraciju regionalne neprozračnosti i kroz High-Pass Refiner za vraćanje visokofrekventnih detalja granica.\n\nKoristite difuziju u pikselskom prostoru umesto modela latentne difuzije (LDM) kada matirate sitne detalje, kao što su pramenovi kose i providne tkanine, da biste izbegli nepovratne artefakte VAE kompresije.\n\nObezbedite da trimape jasno definišu zone definitivnog prvog plana i pozadine, kako bi modul LayerShift mogao tačno da proceni i normalizuje regionalnu neprozračnost.\n\nKoristite zaključivanje u jednom prolazu unapred umesto višekoračnog uzorkovanja difuzijom da biste smanjili računsku latenciju u produkcionim tokovima obrade slika.",
+ "source_sha256": "58d9211bf6a64a0249297bc189111e8888a228165a5776076c360250036fa6fb",
+ "summary": "PixelMatte primenjuje jednoprolaznu pikselsku difuziju na matiranje vođeno trimapom preko osnovnih modela sa 7B i 8B parametara, kako bi sačuvao sitne dlake i poluprovidne granice; zvanični repozitorijumi čekaju objavljivanje.",
+ "title": "PixelMatte potvrđuje matiranje alfa kanala bez VAE na modelima od 7B i 8B parametara",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

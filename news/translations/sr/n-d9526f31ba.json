@@ -1,0 +1,11 @@
+{
+ "id": "n-d9526f31ba",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Učitajte cevovod za izvlačenje audio i tekstualnih karakteristika koristeći open_clip sa unapred treniranim CLAP2 checkpointom, radi inicijalizacije multimodalnog prostora ugrađivanja.\n\nIzvucite normalizovane audio embedinge iz lokalne muzičke biblioteke tako što ćete audio talasne oblike obrađivati kroz audio enkoder promenljive dužine, bez ručnog paddinga na fiksnu dužinu.\n\nEnkodirajte prirodno-jezičke upite za pretragu, kao što su žanr, raspoloženje ili opisi instrumenata, u zajednički prostor ugrađivanja i izračunajte dot-product sličnost sa unapred izračunatim vektorima numera, kako biste vratili najbolje rangirane rezultate.\n\nUporedite latenciju inferencije i tačnost pronalaženja na ciljnim muzičkim žanrovima sa specijalizovanim LAION-CLAP muzičkim checkpointima pre uvođenja većih CLAP2 varijanti, jer stariji specijalizovani modeli mogu dati bolju zero-shot preciznost.\n\nRezervišite generativne muzičko-jezičke arhitekture, kao što je TinyMU, za bogato označavanje metapodataka i opisno titlovanje, a ne za vektorsku pretragu sličnosti velike propusnosti nad velikim muzičkim bibliotekama.",
+ "source_sha256": "2a07302126c5db646184b4825b3b81a267fbe4aa972c13200b3fe7e995738f9a",
+ "summary": "Testiranje na 2,986 označenih numera pokazalo je da kontrastivni modeli poput LAION-CLAP i CLAP2 pružaju brže vektorsko pretraživanje od generativnih muzičko-jezičkih modela kao što je TinyMU.",
+ "title": "Evaluacija CLAP2 i TinyMU za pretragu muzike na osnovu teksta",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

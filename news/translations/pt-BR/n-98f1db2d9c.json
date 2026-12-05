@@ -1,0 +1,11 @@
+{
+ "id": "n-98f1db2d9c",
+ "lang": "pt-BR",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Leia o model card e o README upstream e escolha uma via de integração compatível com um modelo base pré-treinado, e não com um fluxo de template de chat.\n\nPara Transformers, instale a stack de referência documentada, carregue o tokenizer e o checkpoint do modelo causal-LM com código remoto habilitado, pesos em BF16 e device map automático.\n\nPara serving, use uma configuração suportada de vLLM ou SGLang e envie requisições de completion; valide o comportamento de geração com prompts representativos antes de conectar uma interface voltada ao usuário.\n\nPara experimentos em Apple silicon, baixe a conversão MLX separada em um ambiente isolado, inspecione o código customizado e execute seu exemplo de inferência limitado antes de depender dele.\n\nTrate a saída como completions brutas de um modelo base: adicione controles de pós-treinamento e comportamentais para a tarefa-alvo e teste-os antes do uso em produção.\n\nUse os protocolos WikiWebFacts e HardMultiQA divulgados como entradas reproduzíveis de avaliação factual em russo, mas adicione uma avaliação independente para o domínio pretendido.\n\nFixe e revise o código de conversão da comunidade e a revisão da fonte separadamente dos pesos upstream; a conversão MLX executa código de modelo local customizado e não implementa MTP.",
+ "source_sha256": "df9d17fcb853aae7774e2963dcb74c6053da96a2f8896374c2fbf67d76311c38",
+ "summary": "O checkpoint pré-treinado de 80B parâmetros MoE foi publicado sob Apache 2.0; as alegações de benchmark do fornecedor continuam sendo relatadas pelo próprio fornecedor.",
+ "title": "Pesos do AliceAI-Foundation-80B-A3B-Base publicados",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

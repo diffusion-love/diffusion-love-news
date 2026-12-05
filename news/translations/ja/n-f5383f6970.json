@@ -1,0 +1,11 @@
+{
+ "id": "n-f5383f6970",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "ComfyUI Manager から拡張機能をインストールし、ComfyUI を再起動してください。または `ComfyUI/custom_nodes` の下にクローンし、ComfyUI 自身の Python インタープリタで `requirements.txt` をインストールします。\n\nアップスケールには、IMAGE バッチを RTX Video Super Resolution に接続し、リサイズ方式と品質モードを選んで、`upscaled_images` を保存ノードまたは後続のノードに送ります。\n\nフレーム補間には、RTX Video Frame Generation に順序付けられたフレームを少なくとも 2 枚与え、長さを保つために、ソースのフレームレートに選択した倍率を掛けた値でマルチプライヤーモードの出力をエンコードします。\n\nSDR から HDR への変換には、デコードしたフレームを RTX Video HDR に送り、後続のエンコーダまたは画像ツールが結果を SDR ではなく BT.2020/HLG または BT.2020/PQ として解釈するように設定します。\n\n3 つのエフェクトすべてが必要な場合は、ドキュメントにある処理順序（Super Resolution、次に Frame Generation、次に HDR）を使ってください。\n\n長い HDR ジョブでは、メモリ使用量を抑えるためにフレームをチャンク単位で処理し、結果を結合します。\n\nHDR ノードの出力を通常の SDR/sRGB データとして扱わないでください。後続のエンコーダで、選択した HDR 伝達関数を保持してください。\n\n異なる NvVFX エフェクト種別を使う複数 GPU の作業では、GPU の選択が SDK 全体で共有されると報告されているため、ある実践者は段階的な処理を推奨しています。1 種類のエフェクトの処理を終えて閉じ、次のエフェクトを実行します。",
+ "source_sha256": "fe5c20a3ed1deb7818bcdfefb357e0fb2595733889d1ad239f6d1d6dbc09e830",
+ "summary": "ComfyUI 拡張機能は、ローカルの RTX ワークフロー向けに RTX Video Super Resolution、Frame Generation、HDR のノードを提供します。ドキュメントに記載された Super Resolution の上限は、4× のスケーリングまたは 8192 ピクセルのターゲット寸法です。",
+ "title": "NVIDIA RTX VFX ノードが ComfyUI に加わる：ローカルのアップスケール、フレーム生成、HDR 変換",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

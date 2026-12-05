@@ -1,0 +1,11 @@
+{
+ "id": "n-9ad2353b2b",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Jalankan vLLM dengan `vllm serve <model>` dan konfigurasikan `OffloadingConnector` sebagai KV connector dengan `kv_role` diatur ke `kv_both` serta alokasi memori CPU di `kv_connector_extra_config`.\n\nUntuk offload multi-tier, atur `spec_name` ke `TieringOffloadingSpec` dan berikan konfigurasi tier sekunder yang berurutan; tier CPU tetap menjadi satu-satunya tier dengan akses langsung ke GPU.\n\nPilih LHBNC hanya pada release candidate yang sedang dievaluasi, lalu uji beban kerja cache-hit yang memaksa prefix dari tier CPU kembali ke GPU sebelum mengandalkan outputnya.\n\nUkur `cpu_bytes_to_use` sebagai alokasi total lintas worker, bukan alokasi per worker, dan pilih ukuran block atau chunk dengan sengaja; opsi konfigurasi saling terikat.\n\nValidasi output prefix yang dipulihkan setelah mengaktifkan LHBNC: laporan sebelumnya menemukan output cache-hit tier CPU yang salah tanpa disadari pada tata letak ini, sehingga metrik penyimpanan dan hit yang berhasil saja tidak cukup sebagai bukti.",
+ "source_sha256": "5b5a040d0fcc2ee6185751f5abd5eb8655b0a588e6ae12db998e85a805a1de26",
+ "summary": "vLLM v0.35.0rc0 menambahkan dukungan tata letak cache KV LHBNC untuk offload KV melalui OffloadingConnector. Perubahan ini terkait dengan penutupan laporan koreksi offload CPU native LHBNC sebelumnya; validasi output prefix yang dipulihkan sebelum deployment produksi.",
+ "title": "vLLM v0.35.0rc0 menambahkan dukungan LHBNC ke OffloadingConnector",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

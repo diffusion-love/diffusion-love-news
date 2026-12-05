@@ -1,0 +1,11 @@
+{
+ "id": "n-d3fa566daa",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Buat interaksi Managed Agent untuk pekerjaan sandbox jarak jauh; atur background: true untuk pekerjaan yang harus terus berjalan setelah permintaan awal, dan simpan ID interaksi yang dikembalikan untuk melakukan polling, streaming, atau menyambung kembali.\n\nLampirkan hanya server MCP jarak jauh dan alat bawaan yang dibutuhkan untuk tugas; gunakan fungsi kustom ketika logika bisnis lokal harus dijalankan di sisi klien.\n\nPilih atau kunci model Managed Agent secara eksplisit ketika reproduktibilitas, latensi, atau biaya penting; default Juli adalah Gemini 3.6 Flash dan Flash-Lite merupakan opsi dengan biaya lebih rendah.\n\nUntuk robot, pasangkan VLA tingkat rendah yang melakukan kontrol motorik dengan Gemini Robotics ER 2 untuk pemahaman instruksi, perencanaan tugas, pelacakan kemajuan berbasis video, dan penggunaan alat.\n\nGunakan eksekusi latar belakang untuk interaksi yang berjalan lama, alih-alih menahan koneksi HTTP tetap terbuka; simpan ID interaksi dan tangani status akhir secara eksplisit.\n\nGunakan hook lingkungan untuk menerapkan kontrol sebelum atau sesudah pemanggilan alat di sandbox, misalnya memblokir, linting, atau mengaudit tindakan.\n\nPerlakukan Flash Cyber sebagai alur kerja keamanan yang terbatas melalui CodeMender, bukan endpoint patching yang tersedia secara umum; penerapan awalnya terbatas pada pemerintah dan mitra tepercaya.\n\nGunakan Flash-Lite untuk tugas yang sensitif terhadap throughput dan evaluasi biayanya terhadap versi Flash-Lite sebelumnya, alih-alih menganggap nama Lite dengan sendirinya menentukan pilihan operasional yang lebih murah.",
+ "source_sha256": "4f390b4ac2ee95fc4a6a3bd90251114dbb692f20916fe1f34a4e8629e35a7073",
+ "summary": "Managed Agents kini menggunakan Gemini 3.6 Flash sebagai default dan menambahkan pemilihan model, hook lingkungan, kontrol anggaran, pemicu terjadwal, serta akses paket gratis.",
+ "title": "Managed Agents menambahkan default 3.6 Flash dan hook sandbox",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-c778483a94",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Scarica un pacchetto per la piattaforma oppure compila dai sorgenti, poi colloca la directory del modello accanto all'eseguibile; il percorso predefinito del modello è models/h3.\n\nScarica solo i file del modello convertiti necessari al workflow selezionato, partendo dal sottoinsieme documentato text-to-video-and-audio.\n\nEsegui l'eseguibile indicando un prompt, la dimensione dell'output, il numero di frame, il percorso di output e, facoltativamente, le opzioni di workflow, keyframe, riferimento, seed o dispositivo Vulkan.\n\nUsa --estimate-memory con budget espliciti di RAM e VRAM prima di una generazione più grande, poi esegui gli stessi parametri senza quel flag.\n\nParti dal download specifico più piccolo documentato per il workflow invece di scaricare l'intera cartella del modello da circa 206 GB.\n\nImposta H3_WEIGHT_TMPDIR su una posizione su disco con decine di GiB liberi quando serve lo streaming dei pesi.\n\nConsidera le modalità «rough» come un compromesso tra velocità e qualità: riutilizzano i dati K/V e possono cambiare movimento e suono.\n\nUsa una banca di modulazione portatile corrispondente al workflow e alle modalità di riferimento; mantieni i file della build fissa, perché il runtime li valida e rigenera le modulazioni a partire da essi.",
+ "source_sha256": "dc298fd48d732a261abd5c8b880b4f1e4468400674d472c576dfb74ba98762bb",
+ "summary": "La release 20261201 fornisce un runtime standalone ncnn/Vulkan e i pesi MiniMax-H3 convertiti per la generazione locale di video e audio stereo. Il workflow testuale documentato richiede circa 128 GB di file del modello, mentre la cartella completa del modello occupa circa 206 GB.",
+ "title": "H3 Ncnn Vulkan aggiunge un percorso Vulkan nativo per MiniMax-H3",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

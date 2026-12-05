@@ -1,0 +1,11 @@
+{
+ "id": "n-fcd87efb4e",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "CUDA 対応の PyTorch ビルドをインストールし、公式リポジトリからプロジェクトの依存関係をインストールしてください。\n\n要件を確認します。NVIDIA RTX 30 シリーズ以降の GPU で、VRAM は 4 GB（最大 1440p）または 6 GB（4K）、PATH に ffmpeg があり、CUDA 対応の PyTorch を含む Python 環境が必要です。このパッケージは torch==2.9.1 と torchvision==0.24.1 でテストされています。\n\nリポジトリのルートから仮想環境を作成し、PyTorch と requirements.txt の依存関係をインストールしてから、python scripts/download_weights.py を実行します。これにより CorridorKey 2.0 の重み（約 5 GB）が weights/ に、3 つの基盤モデルが vfms/ にダウンロードされます。\n\nクリップ、フレーム連番のフォルダ、またはクリップのフォルダを CorridorKey_DRAG_CLIPS_HERE.bat（Windows）または CorridorKey_DRAG_CLIPS_HERE.sh（Linux）にドラッグします。ランチャーが推論モード、出力、GPU メモリのプロファイルを順に案内します。同じガイド付きセッションは python run_interactive.py /path/to/clip.mp4 で開始することもできます。\n\n直接実行するには、python infer.py --input /path/to/input.mp4 --output_dir /path/to/output を使います。これは外部のヒントなしでネイティブ解像度の推論を行います。\n\nモデルに指示を与えるには、入力の隣にコンパニオンのヒントファイルを置きます。ランチャーが自動的に読み込みます。最初のフレームのヒントには <clip>FrameHint.png、動画全体のヒントには <clip>_AlphaHint.mp4 を使います。\n\n小型の GPU や長いクリップの場合は、リポジトリの「Long Clips And Low VRAM」セクションを参照してください。",
+ "source_sha256": "ef8a4b169d2a1da9b5b379536818b41527b6ee79cf2ed4f43ab3ef1b9406adf8",
+ "summary": "Corridor Digital の協力者による、緑および青スクリーン用のキーイングモデル CorridorKey 2.0 が公開されました。Python リポジトリは商用・個人利用が無料で、大半のメディアソフトウェア向けに買い切りのプラグインとアプリが提供されます。NVIDIA RTX 30 シリーズ以降の GPU と約 5 GB の重みが必要で、C-RADIOv4、MoGe-2、RVM を基にしています。",
+ "title": "CorridorKey 2.0 をキーイングおよびマッティングツールとして公開、有料プラグインを併設",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}
