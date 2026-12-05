@@ -1,0 +1,11 @@
+{
+ "id": "n-7a05365f7f",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Izaberite checkpoint za opterećenje: izdanje navodi 0.8B i 2B za veliki obim, 4B i 9B kao opšte polazne tačke, a 27B tamo gde je pogrešna odluka skuplja.\n\nPosluživanje BF16 težina vršite pomoću dokumentovanog SGLang podešavanja ili podržanog vLLM ili llama.cpp backend-a preko adaptera.\n\nŠaljite kontekst u stanju plus jedno ili više pitanja Choice, Noul ili Score sa kriterijumima koje definiše aplikacija; iz odgovora čitajte izabrani ključ i punu raspodelu verovatnoća.\n\nZa lokalnu kvantizovanu upotrebu koristite odgovarajuće GGUF težine, projektor i tokenizator; pokrećite jedan server istovremeno, jer dokumentovani SGLang i llama.cpp primeri koriste isti port.\n\nOznake, kriterijume i šeme promptova tretirajte kao verzionisanu logiku aplikacije; nejasni kriterijumi i nedostajući kontekst i dalje mogu da stvore samouverene greške.\n\nPragove automatskog usmeravanja postavite na reprezentativnim označenim podacima servisa, izmerite pokrivenost automatizacijom i stopu grešaka na svakom pragu, zatim izabrani prag validirajte na svežim slučajevima.\n\nSlučajeve niske pouzdanosti usmeravajte na ljudski pregled i ponovo validirajte pragove nakon promene checkpoint-a, kvantizacije, šeme promptova, backend-a ili mešavine saobraćaja.\n\nKvantizovane checkpoint-e ocenjujte posebno: visoka tačnost može da prikrije promene u kalibraciji verovatnoća ili ponašanju po oznakama.",
+ "source_sha256": "e8749610eb25cae857ded9f5e496a7aeb7271a2264ce44cbd42d4ea083f8effa",
+ "summary": "T-Decision-1 je porodica od pet modela sa licencom Apache-2.0 za izbor među opcijama koje definiše servis; objavljeni rezultat propusnosti za 4B odnosi se na konkretno podešavanje dobavljača: jedan H100, BF16, SGLang.",
+ "title": "Objavljena je otvorena porodica modela odlučivanja T-Decision-1",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

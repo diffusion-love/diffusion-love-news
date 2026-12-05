@@ -1,0 +1,11 @@
+{
+ "id": "n-7b9f9d9dc6",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Pripremite folder sa tokenizovanim podacima koji sadrži train.bin, val.bin i byte_lengths.npy u dokumentovanim formatima.\n\nInstalirajte dokumentovane Python 3.11 JAX/CUDA zavisnosti i izaberite jednu od priloženih standardnih ili looped konfiguracija.\n\nPokrenite izabranu konfiguraciju kao baseline pune dubine, pa je ponovo pokrenite sa --carving da biste trenirali uz učenje topologije.\n\nPregledajte metrics.jsonl i carved.json; za prekinuto izvršavanje koristite checkpoint-e i --resume.\n\nUporedite carved i baseline izvršavanja pri istom ukupnom budžetu training-FLOP-ova, jer je tvrđena prednost u gubitku definisana pod tim obračunom.\n\nKonačni carved graf tretirajte kao statički model i merite ciljnu postavku inferencije; rad rekompajlira model posle nultih gejtova umesto da se oslanja na retko izvršavanje pri inferenciji.\n\nZadržite baseline i carved izvršavanje pod istom priloženom konfiguracijom, pa uz rezultat sačuvajte carved.json da bi zadržani podslojevi bili proverljivi.",
+ "source_sha256": "98b8f480f401d53bfc55db3f0b751f0b0a9f6f135cf74a6cd4c032ff156f90c2",
+ "summary": "Model Carving je javni istraživački kod za zajedničko treniranje težina Transformer-a i gejtova podslojeva, pa uklanjanje nultih podslojeva tokom pretreninga. Rad navodi rezultate za standardne modele do 2.7B parametara i looped modele do 1.3B; prijavljeni rezultati efikasnosti i kvaliteta ostaju istraživačke evaluacije.",
+ "title": "Model Carving objavljuje učenje topologije Transformer-a tokom treninga",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

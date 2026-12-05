@@ -1,0 +1,11 @@
+{
+ "id": "n-8e391015e8",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Proverite arhitekturu CPU-a i podršku za skup instrukcija, da utvrdite da li host hardver podržava AVX-512 VBMI proširenja.\n\nProverite verzije OpenJDK runtime-a u okruženjima za pogođena izdanja, uključujući 17.0.6+, 21, 25 i 27.\n\nInstalirajte zvanične bezbednosne pakete dobavljača sa ispravkom za CVE-2026-114938, da zakrpite HotSpot intrinsic za Base64 dekoder.\n\nDodajte startup flag -XX:-UseBASE64Intrinsics u JVM argumente, da isključite ranjivu asemblersku putanju dekodiranja ako odmah ne možete da zakrpite.\n\nKao primarnu ispravku primenjujte runtime zakrpe dobavljača, da sačuvate optimizovane performanse Base64 bez trajnog isključenja intrinsic-a.\n\nKoristite -XX:-UseBASE64Intrinsics kao hitnu operativnu privremenu meru u nezakrpljenim kontejnerskim flotama izloženim nepouzdanim Base64 payload-ima.\n\nRevidirajte javne ulazne tačke mreže, kao što su autentifikacioni gateway-i, SAML endpoint-i i reverse proxy-ji koji obrađuju neautentifikovane Base64 tokene.",
+ "source_sha256": "1413e3409c7b6535011d92fccead0b167a9e49014eacf8e8d90c757e27dbff66",
+ "summary": "Istraživači su utvrdili CVE-2026-114938 u AVX-512 VBMI Base64 asemblerskom intrinsic-u u OpenJDK-u, koji omogućava daljinsko izvršavanje koda kroz zlonamerni ulaz koji izaziva underflow.",
+ "title": "Java4Shell: greška oštećenja memorije u Base64 dekoderu OpenJDK-a objavljena",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

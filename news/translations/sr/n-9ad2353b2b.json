@@ -1,0 +1,11 @@
+{
+ "id": "n-9ad2353b2b",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Pokrenite vLLM sa `vllm serve <model>` i podesite `OffloadingConnector` kao KV konektor sa `kv_role` postavljenim na `kv_both` i dodeljenom količinom CPU memorije u `kv_connector_extra_config`.\n\nZa višeslojni offload postavite `spec_name` na `TieringOffloadingSpec` i navedite uređenu konfiguraciju sekundarnih slojeva; CPU sloj ostaje jedini sloj sa direktnim pristupom GPU-u.\n\nIzaberite LHBNC samo u kandidatu za izdanje koji se ocenjuje, zatim testirajte radno opterećenje sa pogocima keša koje primorava prefiks da se vrati sa CPU sloja na GPU pre nego što se oslonite na njegov izlaz.\n\nVeličinu `cpu_bytes_to_use` tumačite kao ukupnu alokaciju za sve workere, a ne po workeru, i pažljivo izaberite veličinu bloka ili chunka; opcije konfiguracije su međusobno ograničene.\n\nValidirajte izlaze vraćenih prefiksa nakon uključivanja LHBNC: ranija prijava je pronašla tihe netačne izlaze pri pogocima keša na CPU sloju u ovom rasporedu, pa uspešni podaci o skladištu i pogocima sami po sebi nisu dovoljan dokaz.",
+ "source_sha256": "5b5a040d0fcc2ee6185751f5abd5eb8655b0a588e6ae12db998e85a805a1de26",
+ "summary": "vLLM v0.35.0rc0 dodaje podršku za LHBNC raspored KV keša za KV offload kroz OffloadingConnector. Promena je povezana sa zatvaranjem ranije prijave o ispravnosti LHBNC nativnog CPU offload-a; pre upotrebe u produkciji validirajte izlaze vraćenih prefiksa.",
+ "title": "vLLM v0.35.0rc0 dodaje podršku za LHBNC u OffloadingConnector",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-90cc1d82af",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Pripremite Python 3.9+ okruženje sa PaddleOCR 3.8 i PaddleX 3.8.x.\n\nParsirajte sliku ili PDF pomoću CLI-ja document-parser i eksplicitno izaberite pipeline verziju v1.8; sačuvajte generisani izlazni direktorijum.\n\nZa integraciju u aplikaciju napravite PaddleOCRVL sa pipeline_version postavljenim na v1.8, pozovite predict, zatim sačuvajte rezultate kao JSON ili Markdown.\n\nZa višestranične dokumente pozovite restructure_pages nad rezultatima stranica da spojite nastavljene tabele, ponovo povežete pasuse i preuredite nivoe naslova.\n\nZa produkcijsku propusnost povežite pipeline sa namenskom kompatibilnom VLM inferencijskom uslugom, umesto da brzi početak tretirate kao produkcijsko raspoređivanje.\n\nUključite use_layout_deform za fotografisane ili geometrijski izobličene stranice tek kada potvrdite njegov efekat na reprezentativnim podacima; podrazumevano je isključen.\n\nGrafikone i pečate ostavite kao slike, osim ako aplikacija zahteva njihovo prepoznavanje, pa eksplicitno uključite odgovarajuće opcije prepoznavanja.\n\nKoristite restructure_pages za dokumente od dve ili više stranica kada su važne tabele koje prelaze stranice i hijerarhija naslova.\n\nUskladite verziju pipeline-a na klijentu sa verzijom modela VLM usluge kada koristite udaljenu inferencijsku pozadinu.",
+ "source_sha256": "2f180188d7f9ceefa69dfd4faaf889ec5d83ad7e68ac16a178d16c85edbb6f3c",
+ "summary": "PaddleOCR-VL-1.8 postaje podrazumevani pipeline za parsiranje dokumenata u PaddleOCR 3.8; donosi detekciju rasporeda sa četvorouglovima, predviđanje redosleda čitanja i opcionalnu korekciju geometrije stranice pre prepoznavanja regiona modelom od 0.9B.",
+ "title": "PaddleOCR-VL-1.8 dodaje parsiranje dokumenata PP-DocLayoutV4",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}
