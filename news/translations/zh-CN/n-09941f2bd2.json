@@ -1,0 +1,11 @@
+{
+ "id": "n-09941f2bd2",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "对于 BF16 部署，请下载 RecursiveSI/flint-v1.1，并在兼容的 B300 或 H200 GPU 副本上使用随附的 SGLang 工具包提供服务。\n\n调用 OpenAI 兼容端点时，使用检查点的聊天模板；在继续使用工具的会话时，应将返回的 reasoning_content 保留在对话历史中。\n\n对于 Apple Silicon 本地推理，请通过 mlx-lm 或 OpenAI 兼容的 MLX 服务器，使用单独发布的 Flint 1.1 INT4 MLX 权重。\n\n除非工作负载评估支持更改，否则请使用文档中记载的采样默认值：temperature 为 1.0，top-p 为 0.95，top-k 为 20，并且对于包括推理在内的高难度问题，输出 token 数至少为 32,768。\n\n在应用生成的代码之前进行测试，审查影响重大的更改，并为工具强制实施应用侧的权限和执行边界。\n\n请评估您计划运行的确切检查点精度和推理运行时；文档中记载的上下文容量并不保证在每种序列长度下都具有同等的准确性。",
+ "source_sha256": "d38311d746ffdda91689cd43338e5092fe70595d000472c4df087a0e21344fea",
+ "summary": "Flint 1.1 是一款采用 Apache-2.0 许可的编程混合专家模型，总参数量为 39.8B，每个 token 约激活 2.5B 参数，上下文配置为 262,144 个 token，并支持 OpenAI 兼容的工具调用。",
+ "title": "Recursive 发布 Flint 1.1 编程模型",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}
