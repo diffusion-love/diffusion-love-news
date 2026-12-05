@@ -66,16 +66,32 @@ derived files are current.
 An item is not finished until it exists in all twelve languages. The `translate` job of
 `.github/workflows/news-contract.yml` runs after every push to main (and on the daily schedule):
 
-1. `translate_items.py publish --since 2026-12-06` translates every missing or stale
-   (item, language) pair. A few pairs (new items) go through the synchronous Messages API and are
-   ready when the command returns; more than 120 pairs go through a batch that the command waits
-   for. It exits 1 while any pair is still missing.
-2. The derived indexes are rebuilt and the translations are committed to main.
+1. `translate_items.py publish --mode sync --since 2026-12-06` translates every missing pair of
+   items published from that day on, and every stale pair of any item (an English edit changes the
+   source hash, so an edited old item is re-translated too). The synchronous Messages API is used
+   in CI because a runner keeps no state: a batch id would be lost when the job ends. The derived
+   bundles are rebuilt even when the API fails midway, so records and bundles never disagree.
+   Exit 1 while a pair is missing, 2 if the API cannot be used (missing key, refused, unreachable).
+2. Only `news/translations/` is committed. The job resets to the current main, puts the files
+   back, rebuilds every derived file, runs the unit tests and the `--check` steps, and pushes
+   (3 attempts), so a race with the next approval commit cannot lose paid translations. A pushed
+   commit starts no workflow run (GITHUB_TOKEN), which is why the checks run inside the job.
 3. `translate_items.py check --complete --since 2026-12-06` fails the run if an item published from
-   that day on lacks a fresh translation in any language. The key is the repository secret
-   `ANTHROPIC_API_KEY`; without it the job is red ("not checked", exit 2), never silently green.
+   that day on lacks a fresh translation in any language.
 
-An English edit changes the source hash, so the same job re-translates the changed item.
+A translation failure never blocks the feed: the validate job has already committed the feed
+indexes, and the next run catches up. The key is the repository secret `ANTHROPIC_API_KEY`;
+without it the job is red ("not checked", exit 2), never silently green.
+
+A pair whose answer is rejected by the checks three times for the same English text is parked in
+`news/translations/_rejected.json` (reason included) and is no longer re-sent or counted by the
+gate; the warning is printed on every run. An English edit un-parks it, or run
+`publish --retry-parked`. The rejected raw answers are uploaded as the `translate-state` artifact.
+
+Single writer: this job owns `news/translations/`. The pipeline's own six-language flow
+(`translations/live-*` branches) must be switched off or limited to `--lang` values this job does
+not cover; otherwise both pay for the same new items and their derived `<lang>.json` bundles
+conflict (they are derived: resolve by `translate_items.py bundle`).
 
 #### Backfill of the older items
 
@@ -85,9 +101,10 @@ py -3 scripts/translate_items.py backfill             # needs ANTHROPIC_API_KEY
 ```
 
 `backfill` translates only the missing or stale pairs, through Message Batches in chunks of
-`--chunk` requests (default 1000), and waits for each. It is idempotent and resumable: submitted
-batches are recorded in `var/translate/pending.json` and collected first on the next run, and
-the pairs to send are always recomputed from the records on disk. A pair that fails the checks is
+`--chunk` requests (default 1000), and waits for each. Run it on a machine that keeps `var/`, not in
+CI. It is idempotent and resumable: submitted batches are recorded in `var/translate/pending.json`
+and collected first on the next run, and the pairs to send are always recomputed from the records
+on disk. If a whole chunk is rejected it stops (cost guard) and the next run meets the same chunk. A pair that fails the checks is
 kept under `var/translate/rejected/` and retried by the next run. When it has finished, drop
 `--since` from both steps of the `translate` job so older items are gated too.
 

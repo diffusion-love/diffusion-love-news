@@ -304,11 +304,14 @@ def validate_record(lang: str, item_id: str, rec: dict) -> list[str]:
     return errors
 
 
+class ApiError(Exception):
+    """The API cannot be used right now (no key, refused, unreachable). Nothing was accepted from it."""
+
+
 def api(method: str, url: str, body: dict | None = None):
     key = os.environ.get("ANTHROPIC_API_KEY")
     if not key:
-        print("ANTHROPIC_API_KEY is not set: not checked")
-        sys.exit(2)
+        raise ApiError("ANTHROPIC_API_KEY is not set: not checked")
     data = json.dumps(body).encode() if body is not None else None
     req = urllib.request.Request(url, data=data, method=method, headers={
         "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
@@ -321,14 +324,12 @@ def api(method: str, url: str, body: dict | None = None):
             if e.code in (429, 500, 502, 503, 529) and attempt < 4:
                 time.sleep(10 * (attempt + 1))
                 continue
-            print(f"API {method} {url} -> {e.code}: {e.read()[:500]!r}")
-            sys.exit(2)
+            raise ApiError(f"API {method} {url} -> {e.code}: {e.read()[:500]!r}") from None
         except urllib.error.URLError as e:
             if attempt < 4:
                 time.sleep(10 * (attempt + 1))
                 continue
-            print(f"API unreachable: {e}")
-            sys.exit(2)
+            raise ApiError(f"API unreachable: {e}") from None
 
 
 def published_since(corpus: dict[str, dict], since: str | None) -> dict[str, dict]:
@@ -343,17 +344,47 @@ def published_since(corpus: dict[str, dict], since: str | None) -> dict[str, dic
     return {i: item for i, item in corpus.items() if (days.get(i, {}).get("published") or since) >= since}
 
 
-def missing_pairs(langs, corpus: dict[str, dict], only=None) -> list[tuple[str, str]]:
+MAX_ATTEMPTS = 3  # a pair rejected this many times for the same English text is parked, not re-sent
+
+
+def parked_path() -> Path:
+    return OUT / "_rejected.json"
+
+
+def load_parked() -> dict[str, dict]:
+    path = parked_path()
+    return load_json(path) if path.is_file() else {}
+
+
+def missing_pairs(langs, corpus: dict[str, dict], only=None, since: str | None = None) -> list[tuple[str, str]]:
     """(lang, item id) pairs that have no record or a stale one, for items with translatable text.
 
-    This is the single selection used by publish and backfill: running either twice is a no-op.
+    `since` limits only the MISSING pairs to items published on or after that day; an edited (stale)
+    item is always selected, however old. A pair rejected MAX_ATTEMPTS times for the current English
+    text is parked (news/translations/_rejected.json) and not selected until the English changes or
+    --retry-parked clears the file. This is the single selection used by publish, backfill and the gate.
     """
+    scope = published_since(corpus, since)
+    parked = load_parked()
     pairs = []
     for lang in langs:
         p = plan(lang, corpus)
-        todo = only if only else p["missing"] + p["stale"]
-        pairs += [(lang, i) for i in todo if i in corpus and source_fields(corpus[i])]
+        todo = only if only else [i for i in p["missing"] if i in scope] + p["stale"]
+        for i in todo:
+            if i not in corpus or not source_fields(corpus[i]):
+                continue
+            entry = parked.get(f"{lang}/{i}")
+            if entry and entry.get("sha") == source_hash(source_fields(corpus[i])) and entry.get("attempts", 0) >= MAX_ATTEMPTS:
+                continue
+            pairs.append((lang, i))
     return pairs
+
+
+def rebuild_bundles(langs, corpus: dict[str, dict]) -> None:
+    """Derived files of every language that has records, so records and bundles never disagree."""
+    for lang in langs:
+        if (OUT / lang).is_dir():
+            bundle(lang, corpus)
 
 
 # Cost estimate. Price: Claude Haiku 5.5, $0.10 input / $0.50 output per million tokens for prompts
@@ -387,26 +418,38 @@ def request_params(lang: str, fields: dict[str, str]) -> dict:
 
 
 def translate_sync(pairs, corpus: dict[str, dict], run: "Run") -> None:
-    """Translate pairs through the synchronous Messages API (full price, answers at once)."""
+    """Translate pairs through the synchronous Messages API (full price, answers at once).
+
+    After the first ApiError the remaining pairs are skipped (no point paying retries against a
+    refusing API); they are reported as failures without counting as rejected attempts.
+    """
+    import threading
     from concurrent.futures import ThreadPoolExecutor
+
+    stop = threading.Event()
 
     def one(pair):
         lang, item_id = pair
         fields = source_fields(corpus[item_id])
+        if stop.is_set():
+            return pair, None, None, None, None, "skipped after an API error", False
         text = None
         try:
             msg = api("POST", MESSAGES_API, request_params(lang, fields))
             if msg.get("stop_reason") != "end_turn":
                 raise ValueError(f"stop_reason {msg.get('stop_reason')}")
             text = "".join(c.get("text", "") for c in msg["content"])
-            return pair, source_hash(fields), parse_answer(text), msg.get("model", MODEL), text, None
+            return pair, source_hash(fields), parse_answer(text), msg.get("model", MODEL), text, None, True
+        except ApiError as e:
+            stop.set()
+            return pair, None, None, None, None, str(e), False
         except (ValueError, KeyError) as e:
-            return pair, None, None, None, text, str(e)
+            return pair, None, None, None, text, str(e), True
 
     with ThreadPoolExecutor(max_workers=4) as pool:
-        for (lang, item_id), sha, answer, model, text, error in pool.map(one, pairs):
+        for (lang, item_id), sha, answer, model, text, error, attempt in pool.map(one, pairs):
             if error:
-                run.fail(lang, item_id, error, text)
+                run.fail(lang, item_id, error, text, attempt=attempt)
             else:
                 run.accept(lang, item_id, sha, answer, model, text)
 
@@ -458,8 +501,12 @@ def collect_pending(args, corpus: dict[str, dict]) -> int:
     return 1 if failures else 0
 
 
-def report_gap(langs, corpus: dict[str, dict]) -> int:
-    left = missing_pairs(langs, corpus)
+def report_gap(langs, corpus: dict[str, dict], since: str | None = None) -> int:
+    left = missing_pairs(langs, corpus, since=since)
+    parked = {k for k, v in load_parked().items() if v.get("attempts", 0) >= MAX_ATTEMPTS}
+    if parked:
+        print(f"WARNING: {len(parked)} pairs parked after {MAX_ATTEMPTS} rejections (see "
+              f"news/translations/_rejected.json; --retry-parked tries them again): {sorted(parked)[:10]}")
     if left:
         by_lang = Counter(lang for lang, _ in left)
         print(f"INCOMPLETE: {len(left)} pairs without a fresh translation: {dict(sorted(by_lang.items()))}")
@@ -472,30 +519,42 @@ def cmd_publish(args) -> int:
     """Publish-time step: every missing or stale pair of the feed is translated into all languages.
 
     Few pairs (new items) go through the synchronous API and are ready when this returns; more than
-    --max-sync pairs go through a batch that this command waits for. Exit 1 while any pair is
-    missing, so a publish job that runs it cannot succeed with a gap.
+    --max-sync pairs go through a batch that this command waits for (the batch id lives only in
+    var/translate/pending.json, so use --mode sync where var/ does not survive, as in CI). Exit 1
+    while any pair is missing, 2 if the API could not be used. Whatever happens, the derived bundles
+    of every language are rebuilt from the records on disk before returning, so a failed run never
+    leaves records and bundles disagreeing.
     """
     corpus = items()
     langs = args.lang or list(LANGS)
-    scope = published_since(corpus, args.since)
-    pairs = missing_pairs(langs, scope, args.only)
+    if args.retry_parked and parked_path().is_file():
+        write_json(parked_path(), {})
+    pairs = missing_pairs(langs, corpus, args.only, args.since)
     if args.dry_run:
         print(json.dumps(estimate(pairs, corpus)))
         return 0
     code = 0
-    if pairs:
-        run = Run(corpus)
-        mode = args.mode if args.mode != "auto" else ("sync" if len(pairs) <= args.max_sync else "batch")
-        print(f"{len(pairs)} pairs to translate ({mode})")
-        if mode == "sync":
-            translate_sync(pairs, corpus, run)
-            code = run.finish(STATE / "publish.result.json")
-        else:
-            submit_batch(pairs, corpus)
+    try:
+        if pairs:
+            run = Run(corpus)
+            mode = args.mode if args.mode != "auto" else ("sync" if len(pairs) <= args.max_sync else "batch")
+            print(f"{len(pairs)} pairs to translate ({mode})")
+            if mode == "sync":
+                translate_sync(pairs, corpus, run)
+                code = run.finish(STATE / "publish.result.json")
+                if any(not f.get("attempt", True) for f in run.failed):
+                    code = 2
+            else:
+                submit_batch(pairs, corpus)
+                code = collect_pending(args, corpus)
+        elif pending_batches():
             code = collect_pending(args, corpus)
-    elif pending_batches():
-        code = collect_pending(args, corpus)
-    gap = report_gap(langs, scope) if not args.only else 0
+    except ApiError as e:
+        print(e)
+        code = 2
+    finally:
+        rebuild_bundles(langs, corpus)
+    gap = report_gap(langs, corpus, args.since) if not args.only else 0
     return code if code == 2 else (1 if code or gap else 0)
 
 
@@ -503,14 +562,28 @@ def cmd_backfill(args) -> int:
     """Translate only the missing or stale pairs through batches, chunk by chunk, resumably.
 
     Safe to interrupt and to rerun: a submitted batch is recorded in var/translate/pending.json and is
-    collected first on the next run; the selection of pairs reads the records on disk.
+    collected first on the next run; the selection of pairs reads the records on disk. If a whole
+    chunk comes back rejected the run stops (cost guard); the order is deterministic, so the next run
+    meets the same chunk first: fix the cause, or rejected pairs park after MAX_ATTEMPTS tries.
     """
     corpus = items()
     langs = args.lang or list(LANGS)
+    if args.retry_parked and parked_path().is_file():
+        write_json(parked_path(), {})
     if args.dry_run:
         pairs = missing_pairs(langs, corpus)
         print(json.dumps({**estimate(pairs, corpus), "by_lang": dict(sorted(Counter(l for l, _ in pairs).items()))}))
         return 0
+    try:
+        return backfill_loop(args, corpus, langs)
+    except ApiError as e:
+        print(e)
+        return 2
+    finally:
+        rebuild_bundles(langs, items())
+
+
+def backfill_loop(args, corpus: dict[str, dict], langs) -> int:
     code = collect_pending(args, corpus)
     if code == 2:
         return 2
@@ -621,6 +694,7 @@ class Run:
         self.ok = 0
         self.failed: list[dict] = []
         self.langs: set[str] = set()
+        self.accepted: list[tuple[str, str]] = []
 
     def accept(self, lang: str, item_id: str, sha: str, answer, model: str, raw: str | None = None) -> None:
         try:
@@ -638,18 +712,37 @@ class Run:
             "translated_at": dt.date.today().isoformat(), "source_sha256": sha, **fields,
         })
         self.langs.add(lang)
+        self.accepted.append((lang, item_id))
         self.ok += 1
 
-    def fail(self, lang: str, item_id: str, reason: str, raw: str | None = None) -> None:
-        self.failed.append({"lang": lang, "id": item_id, "reason": reason})
+    def fail(self, lang: str, item_id: str, reason: str, raw: str | None = None, attempt: bool = True) -> None:
+        """`attempt` False = the API was unusable, not the answer rejected: not counted towards parking."""
+        self.failed.append({"lang": lang, "id": item_id, "reason": reason, "attempt": attempt})
         if raw is not None:
             rejected = STATE / "rejected" / lang / f"{item_id}.txt"
             rejected.parent.mkdir(parents=True, exist_ok=True)
             rejected.write_text(raw, encoding="utf-8")
 
+    def park(self) -> None:
+        """Count rejected attempts per pair for the current English text; forget pairs that succeeded."""
+        parked = load_parked()
+        before = json.dumps(parked, sort_keys=True)
+        for lang, item_id in self.accepted:
+            parked.pop(f"{lang}/{item_id}", None)
+        for f in self.failed:
+            if not f["attempt"] or f["id"] not in self.corpus:
+                continue
+            sha = source_hash(source_fields(self.corpus[f["id"]]))
+            entry = parked.get(f"{f['lang']}/{f['id']}")
+            attempts = entry["attempts"] + 1 if entry and entry.get("sha") == sha else 1
+            parked[f"{f['lang']}/{f['id']}"] = {"sha": sha, "attempts": attempts, "reason": f["reason"][:200]}
+        if json.dumps(parked, sort_keys=True) != before:
+            write_json(parked_path(), parked)
+
     def finish(self, report: Path) -> int:
         for lang in sorted(self.langs):
             bundle(lang, self.corpus)
+        self.park()
         report.parent.mkdir(parents=True, exist_ok=True)
         report.write_text(json.dumps({"written": self.ok, "failed": self.failed}, indent=1, ensure_ascii=False),
                           encoding="utf-8")
@@ -714,8 +807,7 @@ def cmd_bundle(args) -> int:
 
 def incomplete(corpus: dict[str, dict], since: str | None) -> list[str]:
     """The publish gate: items (published on/after `since`, default all) lacking a fresh record in any language."""
-    return [f"{lang}/{item_id}: no fresh translation"
-            for lang, item_id in missing_pairs(list(LANGS), published_since(corpus, since))]
+    return [f"{lang}/{item_id}: no fresh translation" for lang, item_id in missing_pairs(list(LANGS), corpus, since=since)]
 
 
 def cmd_check(args) -> int:
@@ -771,7 +863,7 @@ def cmd_import_legacy(args) -> int:
     return 0
 
 
-def main() -> int:
+def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("plan")
@@ -783,6 +875,7 @@ def main() -> int:
     for name in ("publish", "backfill"):
         s = sub.add_parser(name)
         s.add_argument("--lang", action="append", choices=sorted(LANGS), help="default: all languages")
+        s.add_argument("--retry-parked", action="store_true", help="forget pairs parked after repeated rejections")
         s.add_argument("--dry-run", action="store_true", help="count pairs and estimate the cost; no API call")
         s.add_argument("--poll", type=int, default=60, help="seconds between batch status checks")
         s.add_argument("--timeout", type=int, default=6 * 3600, help="seconds to wait for one batch")
@@ -811,7 +904,15 @@ def main() -> int:
     s = sub.add_parser("import-legacy")
     s.add_argument("path")
     s.add_argument("--lang", action="append", choices=sorted(LANGS), required=True)
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
+    try:
+        return run_command(args)
+    except ApiError as e:
+        print(e)
+        return 2
+
+
+def run_command(args) -> int:
     return {"plan": cmd_plan, "submit": cmd_submit, "status": cmd_status, "collect": cmd_collect,
             "jobs": cmd_jobs, "ingest": cmd_ingest, "publish": cmd_publish, "backfill": cmd_backfill,
             "bundle": cmd_bundle, "check": cmd_check, "import-legacy": cmd_import_legacy}[args.cmd](args)

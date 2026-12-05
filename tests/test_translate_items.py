@@ -179,7 +179,7 @@ class PublishGate(unittest.TestCase):
 
     def args(self, **kw):
         import argparse
-        base = dict(lang=None, only=None, since=None, dry_run=False, mode="auto", max_sync=120, poll=0, timeout=5, chunk=1000)
+        base = dict(lang=None, only=None, since=None, retry_parked=False, dry_run=False, mode="auto", max_sync=120, poll=0, timeout=5, chunk=1000)
         return argparse.Namespace(**{**base, **kw})
 
     def test_missing_pairs_selects_only_the_gaps(self):
@@ -265,6 +265,82 @@ class PublishGate(unittest.TestCase):
         self.assertEqual(posts(), 1)  # resumed: collected, did not submit the same pairs again
         self.assertEqual(ti.pending_batches(), [])
         self.assertEqual(set(ti.records("pl")), {self.ID1, self.ID2})
+
+
+def namespace(**kw):
+    import argparse
+    return argparse.Namespace(**kw)
+
+
+class FailureModes(PublishGate):
+    """R1 / Y1 / Y3 / Y4 of the PR review. Inherits the fake API and the fixture; the inherited tests run again."""
+
+    def test_api_error_midway_leaves_records_and_bundles_consistent(self):
+        real, state = self.fake_api, {"n": 0}
+
+        def fails_from_the_fifth_call(method, url, body=None):
+            state["n"] += 1
+            if state["n"] >= 5:
+                raise ti.ApiError("API POST -> 400: credit balance too low")
+            return real(method, url, body)
+        ti.api = fails_from_the_fifth_call
+        self.assertEqual(ti.cmd_publish(self.args()), 2)
+        written = sum(len(ti.records(lang)) for lang in ti.LANGS)
+        self.assertGreater(written, 0)
+        self.assertLess(written, 24)
+        self.assertEqual(ti.cmd_check(None), 0)  # bundles and indexes match the records
+        ti.api = real
+        self.assertEqual(ti.cmd_publish(self.args()), 0)  # the next run only fills the gap
+        self.assertEqual(ti.cmd_check(namespace(complete=True, since=None)), 0)
+
+    def test_missing_key_is_exit_2_not_a_crash(self):
+        import os
+        ti.api = self.saved[4]
+        os.environ.pop("ANTHROPIC_API_KEY", None)
+        self.assertEqual(ti.main(["publish"]), 2)
+        self.assertEqual(ti.cmd_check(None), 0)
+
+    def test_batch_mode_is_chosen_past_max_sync(self):
+        self.assertEqual(ti.cmd_publish(self.args(max_sync=5)), 0)
+        self.assertTrue(any(m == "POST" and u == ti.API for m, u in self.calls))
+        self.assertFalse(any(u == ti.MESSAGES_API for _, u in self.calls))
+        self.assertEqual(ti.pending_batches(), [])
+
+    def test_rejected_pair_is_parked_after_three_tries_and_the_gate_goes_green(self):
+        real = self.fake_api
+
+        def bad_polish(method, url, body=None):
+            if url == ti.MESSAGES_API and "into Polish." in body["system"]:
+                return {"stop_reason": "end_turn", "content": [{"type": "text", "text": '{"title": "x", "summary": "y"}'}]}
+            return real(method, url, body)
+        ti.api = bad_polish
+        for attempt in (1, 2, 3):
+            self.assertEqual(ti.cmd_publish(self.args()), 1, attempt)
+        self.assertEqual(ti.load_parked()[f"pl/{self.ID1}"]["attempts"], 3)
+        calls = len(self.calls)
+        self.assertEqual(ti.cmd_publish(self.args()), 0)  # parked: not sent again, the run is green
+        self.assertEqual(len(self.calls), calls)
+        self.assertEqual(ti.cmd_check(namespace(complete=True, since=None)), 0)
+        # an English edit makes the pair selectable again, and --retry-parked clears the file
+        path = ti.ITEMS / f"{self.ID1}.json"
+        path.write_text(path.read_text(encoding="utf-8").replace("Black Forest Labs", "BFL"), encoding="utf-8")
+        self.assertIn(("pl", self.ID1), ti.missing_pairs(["pl"], ti.items()))
+        ti.api = real
+        ti.cmd_publish(self.args(retry_parked=True))
+        self.assertEqual(set(ti.records("pl")), {self.ID1, self.ID2})
+        self.assertNotIn(f"pl/{self.ID1}", ti.load_parked())
+
+    def test_edited_old_item_is_retranslated_even_with_since(self):
+        ti.write_json(ti.ROOT / "news" / "_published.json", {"schema": "published-v1", "items": {
+            self.ID1: {"published": "2026-01-01", "modified": "2026-01-01", "locales": {}},
+            self.ID2: {"published": "2026-01-01", "modified": "2026-01-01", "locales": {}}}})
+        self.assertEqual(ti.missing_pairs(["de"], ti.items(), since="2026-12-06"), [])  # old and missing: backfill's job
+        ti.cmd_publish(self.args(lang=["de"]))
+        path = ti.ITEMS / f"{self.ID1}.json"
+        path.write_text(path.read_text(encoding="utf-8").replace("Black Forest Labs", "BFL"), encoding="utf-8")
+        self.assertEqual(ti.missing_pairs(["de"], ti.items(), since="2026-12-06"), [("de", self.ID1)])
+        self.assertEqual(ti.cmd_publish(self.args(lang=["de"], since="2026-12-06")), 0)
+        self.assertEqual(ti.missing_pairs(["de"], ti.items(), since="2026-12-06"), [])
 
 
 class StoredTranslations(unittest.TestCase):

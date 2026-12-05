@@ -60,7 +60,7 @@ jobs:
           git config user.email "noreply@diffusion.love"
           git add -- news
           git commit -qm "indexes: rebuild after approval"
-          # This push starts one more run; that run finds no drift and commits nothing.
+          # A push made with GITHUB_TOKEN starts no further run; the job's own final checks cover it.
           git push origin HEAD:main
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
@@ -126,17 +126,21 @@ jobs:
 
   # Publish gate: after items reach main (the approval commit), every item is translated into all
   # twelve site languages in this same run, and the run is red while any translation is missing.
-  # The translation commit is a push to main, so the validate, purge and live-check jobs run again
-  # for it; that second run finds nothing to translate. The daily schedule retries a failed run.
+  #
+  # This job is the single writer of news/translations (the pipeline's own six-language flow must
+  # stay off, see news/README.md). It never blocks the site feed: validate has already committed
+  # the feed indexes, and a translation failure only turns this job red; the next run catches up.
+  # Pushes made with GITHUB_TOKEN start no workflow run, so the translation commit is checked here
+  # (unit tests and the --check steps) before it is pushed. Several runs can queue: the slot is
+  # held at most 60 minutes, and the batch path is not used here because a runner keeps no state.
   translate:
     needs: validate
     if: always() && github.event_name != 'pull_request' && (needs.validate.result == 'success' || needs.validate.result == 'skipped')
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     concurrency:
       group: translate-news
       cancel-in-progress: false
-    env:
-      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -146,27 +150,66 @@ jobs:
         with:
           python-version: "3.11"
       - name: Translate every missing or stale (item, language) pair
-        run: python scripts/translate_items.py publish --since 2026-12-06
-      - name: Rebuild the derived indexes
+        id: publish
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python scripts/translate_items.py publish --mode sync --since 2026-12-06
+      - name: Keep the translated files
         if: always()
         run: |
-          python scripts/build_news.py
-          python scripts/build_published.py
+          git ls-files -m -o --exclude-standard -z -- news/translations > "$RUNNER_TEMP/changed.z"
+          if [ -s "$RUNNER_TEMP/changed.z" ]; then
+            xargs -0 tar -cf "$RUNNER_TEMP/translations.tar" < "$RUNNER_TEMP/changed.z"
+          fi
+      # Only news/translations goes into the commit. Main may have moved while we translated (the
+      # next approval commits its own indexes), so: reset to the current main, put the translated
+      # files back, rebuild every derived file from that tree, check it, push; retry on a race.
       - name: Commit the translations
         if: always()
         run: |
-          if git diff --quiet -- news; then
+          if [ ! -f "$RUNNER_TEMP/translations.tar" ]; then
             echo "no new translations"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- news
-          git commit -qm "translations: publish-time translation into all languages"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          for attempt in 1 2 3; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            tar -xf "$RUNNER_TEMP/translations.tar"
+            python scripts/translate_items.py bundle
+            python scripts/build_news.py
+            python scripts/build_published.py
+            python -m unittest discover -s tests -p "test_*.py"
+            python scripts/build_news.py --check
+            python scripts/build_published.py --check
+            git add -- news
+            if git diff --cached --quiet; then
+              echo "nothing to commit"
+              exit 0
+            fi
+            git commit -qm "translations: publish-time translation into all languages"
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "push raced with another commit (attempt $attempt)"
+          done
+          exit 1
+      - name: Keep the rejected answers
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: translate-state
+          path: var/translate
+          if-no-files-found: ignore
       # Items published from 2026-12-06 on must be complete in every language (same day as in the
       # publish step above). Older items are filled by "translate_items.py backfill"; once it has
-      # finished, drop --since from both steps.
+      # finished, drop --since from both steps. A pair rejected three times is parked (listed in
+      # news/translations/_rejected.json) so that it cannot keep this gate red for ever.
       - name: Gate - no published item without all translations
+        if: always()
         run: python scripts/translate_items.py check --complete --since 2026-12-06
+      - name: Fail the job if the translation step failed
+        if: steps.publish.outcome == 'failure'
+        run: exit 1
