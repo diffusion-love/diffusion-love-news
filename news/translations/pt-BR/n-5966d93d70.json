@@ -1,0 +1,11 @@
+{
+ "id": "n-5966d93d70",
+ "lang": "pt-BR",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Identifique o regime tolerante a cache na trajetória de amostragem do modelo de difusão audiovisual conjunto, normalmente correspondente a passos de tempo intermediários da difusão.\n\nConfigure o loop de amostragem para armazenar em cache e reutilizar as saídas do denoiser de áudio e ignorar a atenção cross-modal durante a fase intermediária, mantendo a execução completa e sem cache do denoiser de vídeo.\n\nRestaure o denoising audiovisual conjunto completo nas duas modalidades nos passos terminais finais, para eliminar a deriva cross-modal e travar a sincronização audiovisual.\n\nEvite armazenar em cache as saídas do denoiser de vídeo entre passos intermediários de amostragem, pois as representações de vídeo não têm a recuperabilidade assimétrica do áudio e sofrem borrão temporal e degradação de movimento irrecuperáveis.\n\nGaranta que uma janela suficiente de passos terminais de denoising conjunto seja preservada no fim da trajetória de amostragem, para garantir a fidelidade do áudio e o alinhamento temporal preciso com a dinâmica do vídeo.",
+ "source_sha256": "d683c660960255d4e1e9b7cbe06eaba93f387457e92c51969067fc5daec53cd7",
+ "summary": "O preprint 2610.30854 apresenta o CAVC, um framework de cache sem treinamento para geração audiovisual por difusão, que armazena em cache os passos intermediários de denoising de áudio enquanto continua o refinamento do vídeo, finalizando com passos conjuntos terminais.",
+ "title": "Framework de cache assimétrico por modalidade CAVC é apresentado para difusão audiovisual",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

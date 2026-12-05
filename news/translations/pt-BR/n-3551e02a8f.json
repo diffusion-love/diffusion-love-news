@@ -1,0 +1,11 @@
+{
+ "id": "n-3551e02a8f",
+ "lang": "pt-BR",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Parta de um backbone de agente GUI omnimodal congelado e mantenha inalterados seus encoders, decodificador e cabeça de modelo de linguagem; acople o adaptador FocusGUI, que é o único componente treinado.\n\nMapeie os sete canais (texto/histórico, tela, áudio, vídeo, estado de interação, features ocultas de modalidade completa, features espaciais da tela) para um espaço compartilhado de 128 dimensões, e calcule pesos de canal específicos por etapa em relação a uma referência de decisão derivada da observação atual.\n\nAgregue os canais ponderados em um latente de 64 dimensões, projete-o no espaço de embeddings do decodificador e adicione-o como resíduo inicializado com zero em quatro posições de prompt existentes, antes do limite da ação.\n\nTreine por três épocas com AdamW (taxa de aprendizado 2e-4, weight decay 1e-3), usando como única supervisão a log-verossimilhança negativa do próximo token de ação.\n\nTreine apenas com supervisão de ação; a página afirma que não são necessários nem rótulos de relevância de modalidade nem fine-tuning do backbone.\n\nMantenha intactos a observação original completa e os parâmetros do backbone, injetando apenas um pequeno resíduo nos embeddings de prompt existentes, de modo que o agente nativo seja preservado (o princípio não intrusivo).\n\nUse divisões disjuntas por episódio ao avaliar no OmniGUI, como fazem os autores.",
+ "source_sha256": "66d33aab741f058fdc363f04c612ab9ff2de737c58879f2d086d6a448b46240f",
+ "summary": "O FocusGUI é um adaptador leve que pondera sete canais de entrada por etapa, comprime-os em um latente de 64 dimensões e os injeta nos embeddings de um decodificador congelado. Apenas o adaptador é treinado, com supervisão de próxima ação sem rótulos de relevância; os autores relatam Type Match 33,2 pontos acima, em média, dos backbones congelados.",
+ "title": "Anunciado o FocusGUI, adaptador leve para agentes GUI omnimodais",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}
