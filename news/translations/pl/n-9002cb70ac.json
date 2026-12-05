@@ -1,0 +1,11 @@
+{
+ "id": "n-9002cb70ac",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Załaduj `mistralai/Mistral-Multimodal-Embed-1B` z opublikowanym kodem niestandardowym, tokenizerem i processorem obrazów; implementacja referencyjna wymaga `trust_remote_code=True`.\n\nKoduj każdy element tekstowy, obrazowy lub wideo osobno, następnie przechowuj znormalizowane 1,024-wymiarowe wektory w indeksie najbliższych sąsiadów i szereguj kandydatów iloczynem skalarnym, czyli podobieństwem cosinusowym dla zwróconych wektorów.\n\nW przypadku wideo dekoduj klatki w kolejności chronologicznej i przesyłaj klip; przykład referencyjny pobiera 16 równomiernie rozmieszczonych klatek przed wywołaniem `get_video_features`.\n\nPytaj ten sam indeks tekstem, osadzeniem obrazu lub wideo, aby wykonać wyszukiwanie międzymodalne; jako lokalnego punktu odniesienia integracji użyj dostarczonego dema lub notebooka.\n\nZachowuj domyślne wstępne przetwarzanie z zachowaniem proporcji, gdy obrazy źródłowe mają różne kształty; używaj listy tensorów zamiast wymuszać jeden zestawiony batch.\n\nZachowuj kolejność klatek wideo i używaj listy klipów, gdy klipy mają różną liczbę klatek lub rozdzielczości.\n\nTraktuj deklaracje benchmarków dostawcy jako wyniki zero-shot w opublikowanym protokole 37 benchmarków, a nie jako ogólną zamianę większych enkoderów.\n\nOceń model na zamierzonym korpusie wyszukiwania przed użyciem produkcyjnym; jego opublikowany zakres obejmuje naturalne obrazy i krótkie wideo, a nie dokumenty silnie oparte na OCR ani kod.",
+ "source_sha256": "b0420adfe1bb458577096f19297f8d3fd5d4b5fcae28492888c0190fc8538b8d",
+ "summary": "Clipstral Mistrala to otwarty model 1.24B, który tworzy wspólne wektory dla obrazów, wideo i wielojęzycznego tekstu, przeznaczony do wyszukiwania międzymodalnego i indeksowania mediów.",
+ "title": "Mistral Multimodal Embed staje się dostępny jako Clipstral",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

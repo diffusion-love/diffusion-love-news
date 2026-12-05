@@ -1,0 +1,11 @@
+{
+ "id": "n-9423618e29",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Przeczytaj kartę modelu i README upstream, a następnie wybierz ścieżkę integracji zgodną z wstępnie wytrenowanym modelem bazowym, a nie z przepływem szablonu czatu.\n\nW Transformers zainstaluj udokumentowany stos referencyjny, załaduj tokenizer i checkpoint causal-LM z włączonym remote code, wagami BF16 i automatycznym device map.\n\nDo serwowania użyj obsługiwanej konfiguracji vLLM lub SGLang i wysyłaj żądania completion; zweryfikuj zachowanie generacji na reprezentatywnych promptach, zanim podłączysz interfejs dla użytkownika.\n\nDo eksperymentów na Apple silicon pobierz osobną konwersję MLX do odizolowanego środowiska, sprawdź jej kod niestandardowy i uruchom jej ograniczony przykład inferencji przed użyciem.\n\nTraktuj wyjście jako surowe completiony modelu bazowego: dodaj kontrole post-treningowe i behawioralne dla docelowego zadania, a następnie je przetestuj przed użyciem produkcyjnym.\n\nUżywaj opublikowanych protokołów WikiWebFacts i HardMultiQA jako odtwarzalnych wejść do ewaluacji faktograficznej po rosyjsku, ale dodaj niezależną ewaluację dla zamierzonej dziedziny.\n\nPrzypinaj i przeglądaj kod konwersji społeczności oraz rewizję źródła osobno od wag upstream; konwersja MLX wykonuje lokalny kod modelu i nie implementuje MTP.",
+ "source_sha256": "b90e6fc36ca907a8b3dff325dfd97acff76310225b756297b9c97ffd2e34f4e7",
+ "summary": "Dokumentacja upstream określa bazowy model hybrydowego MoE o łącznie 80B parametrach, z których 3B są aktywne na token, trenowany od zera.",
+ "title": "Wydano model bazowy AliceAI-Foundation-80B-A3B-Base",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

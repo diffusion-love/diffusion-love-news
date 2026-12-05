@@ -1,0 +1,11 @@
+{
+ "id": "n-7b5ed97158",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Wybierz Opus 5.5 do długotrwałego rozwoju agentowego, złożonej analizy lub wieloetapowej pracy z narzędziami; do tanich, masowych zapytań porównaj Sonnet i Haiku.\n\nW Claude API podaj stały identyfikator modelu claude-opus-5-5 bez sufiksu daty; w Bedrock, Google Cloud i Microsoft Foundry użyj identyfikatora odpowiedniej platformy.\n\nNie podawaj ręcznego budżetu myślenia i nie wyłączaj myślenia: zostaw pole thinking puste lub ustaw je na adaptive, a głębokość reguluj parametrem effort od low do max.\n\nUżywaj tool_choice auto lub none; model odrzuca wymuszone any i tool. Dla gwarantowanego schematu narzędzi użyj strict tool use.\n\nDla użycia komputera w Claude API i Google Cloud przełącz się na computer_toolset_20260801; stare computer_20251124 zwraca tam błąd 400, choć nadal działa w Bedrock.\n\nDla powtarzanych długich kontekstów włącz prompt caching; minimalna część promptu, którą można zcachować, to 512 tokenów, a odczyt z cache kosztuje 0.20 USD za milion tokenów.\n\nPo migracji uruchom ponownie własne ewaluacje na różnych poziomach effort: rozkład obliczeń się zmienił, a domyślny effort dla Opus 5.5 to medium.\n\nPrzy kontynuowaniu rozmowy zachowuj bloki thinking razem z odpowiedziami: rozumowanie modelu jest powiązane z historią dialogu i musi być poprawnie przekazywane między turami.\n\nDo tanego przetwarzania asynchronicznego używaj Message Batches; tryb fast włączaj tylko tam, gdzie skrócenie opóźnienia uzasadnia podwojoną cenę tokenów.\n\nZaktualizuj Claude Code przynajmniej do wersji wymaganej przez serwer modelu; użytkownicy starych stabilnych buildów dostali claude_code_version_too_old i błąd 400.\n\nW zadaniach bezpieczeństwa zaplanuj obsługę odmów i zapasową ręczną weryfikację: użytkownik zgłosił, że model znalazł możliwą lukę, ale dalsze badanie zatrzymały zabezpieczenia cyber.",
+ "source_sha256": "531c0a4468dd253555a23e4431b347a38faa60b1b970549ad48a811e99b35eb2",
+ "summary": "Oficjalne materiały potwierdzają wizję, użycie komputera i długie zadania agentowe, ale nie potwierdzają podanych 39 minut, modelu egzoszkieletu ani zużycia prawie sześciu milionów tokenów.",
+ "title": "Demonstracja Blendera z Opus 5.5 pozostaje niepotwierdzona",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-90cc1d82af",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Przygotuj środowisko Python 3.9+ z PaddleOCR 3.8 i PaddleX 3.8.x.\n\nSparsuj obraz lub PDF za pomocą CLI document-parser i jawnie wybierz pipeline w wersji v1.8; zapisz wygenerowany katalog wyjściowy.\n\nDo integracji w aplikacji utwórz PaddleOCRVL z pipeline_version ustawionym na v1.8, wywołaj predict, a następnie zapisz wyniki w JSON lub Markdown.\n\nDla dokumentów wielostronicowych uruchom restructure_pages na wynikach stron, aby scalić kontynuowane tabele, połączyć akapity i wyrównać poziomy nagłówków.\n\nPrzy produkcyjnej przepustowości podłącz pipeline do dedykowanej, zgodnej usługi inferencji VLM; nie traktuj ścieżki quick-start jako wdrożenia produkcyjnego.\n\nWłączaj use_layout_deform dla zdjętych lub geometrycznie zniekształconych stron dopiero po sprawdzeniu jego efektu na reprezentatywnych danych; domyślnie jest wyłączony.\n\nWykresy i pieczęcie zostawiaj jako obrazy, chyba że aplikacja wymaga ich rozpoznawania; wtedy jawnie włącz odpowiednie opcje.\n\nUżywaj restructure_pages dla dokumentów z co najmniej dwiema stronami, gdy ważne są tabele przechodzące między stronami i hierarchia nagłówków.\n\nPrzy zdalnym backendzie inferencji dopasuj wersję pipeline klienta do wersji modelu usługi VLM.",
+ "source_sha256": "2f180188d7f9ceefa69dfd4faaf889ec5d83ad7e68ac16a178d16c85edbb6f3c",
+ "summary": "PaddleOCR-VL-1.8 staje się domyślnym pipeline'em parsowania dokumentów w PaddleOCR 3.8; dodaje wykrywanie układu czworokątnego, przewidywanie kolejności czytania i opcjonalną korektę geometrii strony przed rozpoznawaniem regionów modelem 0.9B.",
+ "title": "PaddleOCR-VL-1.8 dodaje parsowanie dokumentów PP-DocLayoutV4",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

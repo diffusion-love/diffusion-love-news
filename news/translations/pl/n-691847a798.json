@@ -1,0 +1,11 @@
+{
+ "id": "n-691847a798",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Zainstaluj pakiet poleceniem `pip install inworld-voice-isolation`; wagi pobierają się przy pierwszym użyciu.\n\nDla nagrania mono 48 kHz uruchom `voice-isolate input.wav clean.wav`; zapisze ono wyizolowany głos i domyślnie osobną pozostałość tła.\n\nDla strumieniowania utwórz `VoiceIsolator(..., mode=\"streaming\", lookahead_frames=2)`, wysyłaj fragmenty po 20 ms do sesji, a po zakończeniu źródła opróżnij (flush) sesję.\n\nPrzetestuj reprezentatywne trudne nagrania względem bazowego rozwiązania przed wdrożeniem; jeden praktyk zgłosił halucynacje słów w bardzo hałaśliwej próbce i w tym przypadku wolał Demucs.",
+ "source_sha256": "5849fa435119551d28f8e1f991ec8b6cc4f2b20d9754052d191ff0c9090f44f1",
+ "summary": "Voice Isolator to pakiet na licencji Apache-2.0, działający z częstotliwością próbkowania 48 kHz, z checkpointami offline i przyczynowymi (causal) do strumieniowania, służący do oddzielania głosu pierwszego planu od dźwięku tła. Oczyszcza audio, ale nie odtwarza szczegółów, których brakuje w nagraniu.",
+ "title": "Inworld wydaje otwarty Voice Isolator do odszumiania mowy offline i w strumieniu",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

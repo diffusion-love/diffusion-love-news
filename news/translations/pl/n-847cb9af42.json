@@ -1,0 +1,11 @@
+{
+ "id": "n-847cb9af42",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Zainstaluj oficjalną implementację i wymienione w niej zależności w środowisku Python 3.10.\n\nPobierz model bazowy Wan2.1-T2V-1.3B oraz checkpointy Mask Forcing do udokumentowanych w repozytorium ścieżek modeli.\n\nUruchom dołączony punkt wejścia inferencji po fragmentach; traktuj integrację z treningiem jako niedostępną, dopóki obiecany kod treningowy nie zostanie opublikowany.\n\nW istniejącym pipeline treningowym DMD stosuj maskowanie podwójnego szumu tylko w self-rollout i zachowaj zaplanowaną procedurę odszumiania w czasie inferencji.\n\nOceniaj jakość wizualną i ruch łącznie przy dostrajaniu maski: domyślna konfiguracja raportowana przez autorów używa współczynnika maski 0.2 i okna timestepów 250, a inne ustawienia wymieniają dynamikę ruchu na wyniki jakości wizualnej.\n\nPrzy stosowaniu raportowanej domyślnej konfiguracji używaj niezależnie próbkowanych masek przestrzennych i czasowych, a nie jednej maski dla całego rollout.\n\nNie traktuj każdego wzrostu metryk ruchu jako poprawy jakości: autorzy raportują, że wynik dynamic-degree LongLive spadł w jednym wyniku chunk-wise, mimo zysków w ich pozostałych metrykach.",
+ "source_sha256": "bdbcaccb279888e8ea5b93347abdb4583c07d1fae05524dbc1d36001401cf9d8",
+ "summary": "Oficjalne repozytorium Mask Forcing udostępnia checkpointy Wan2.1-T2V-1.3B oraz instrukcje inferencji po fragmentach; kod treningowy jest wciąż oczekiwany.",
+ "title": "Implementacja Mask Forcing do destylacji wideo Wan2.1",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

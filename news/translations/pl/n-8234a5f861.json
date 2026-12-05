@@ -1,0 +1,11 @@
+{
+ "id": "n-8234a5f861",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Utwórz workspace QwenCloud/Model Studio i trzymaj długoterminowy klucz API na serwerze aplikacji.\n\nOtwórz regionalne połączenie WebSocket z identyfikatorem modelu `qwen3.8-livetranslate-flash-realtime`, a następnie poczekaj na `session.created` przed wysłaniem `session.update`.\n\nUstaw język docelowy i `output_modalities`; dla samego audio użyj wejścia audio, a audio plus wideo włączaj tylko wtedy, gdy potrzebny jest kontekst wizualny.\n\nStrumieniuj dźwięk przez `input_audio_buffer.append`, odbieraj `response.text.delta` lub `response.audio_transcript.delta` w kolejności i dekoduj fragmenty audio, gdy włączone jest wyjście mowy.\n\nPo ostatnim fragmencie audio wyślij `session.finish` i utrzymuj połączenie otwarte, aż nadejdzie `session.finished`.\n\nDługoterminowe klucze API trzymaj na serwerze; nie wbudowuj ich w aplikację przeglądarkową ani mobilną.\n\nPoczekaj na `session.updated` przed wysłaniem mediów i traktuj zdarzenia serwera, a nie samo udane połączenie, jako sygnał zakończenia.\n\nUżywaj schematu zdarzeń specyficznego dla wersji 3.8, zamiast ponownie wykorzystywać pola żądań Qwen3.5 lub Omni; udokumentowane nazwy pól się różnią.\n\nDla domyślnej ścieżki PCM 3.8 podawaj wejście 16 kHz i odtwarzaj przetłumaczone audio jako PCM 24 kHz; w demach z mikrofonem używaj słuchawek, aby przetłumaczona mowa nie wracała na wejście.\n\nDla stałej terminologii użyj krótkiej, wyselekcjonowanej listy hotwords; przewodnik zaleca nie więcej niż 1,000 hotwords.",
+ "source_sha256": "9b20310ec8a2a786627ff4ad3e5076e12ae14a1de4ef5bb629b4c6ded62b3086",
+ "summary": "Qwen3.8-LiveTranslate obsługuje tłumaczenie z rozpoznawaniem mówcy i klonowanie głosu źródłowego w tłumaczonej mowie; mowa wyjściowa jest ograniczona do 29 języków.",
+ "title": "Qwen3.8-LiveTranslate dodaje tłumaczenie ustne z zachowaniem głosu",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-7b9f9d9dc6",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Przygotuj folder z tokenizowanymi danymi zawierający train.bin, val.bin i byte_lengths.npy w udokumentowanych formatach.\n\nZainstaluj udokumentowane zależności Python 3.11 JAX/CUDA i wybierz dołączoną konfigurację standardową lub pętlową.\n\nUruchom wybraną konfigurację jako bazowy model pełnej głębokości, a następnie powtórz ją z flagą --carving, aby trenować z uczeniem topologii.\n\nSprawdź metrics.jsonl i carved.json; w razie przerwania przebiegu użyj punktów kontrolnych i --resume.\n\nPorównuj przebiegi carved i bazowy przy tym samym całkowitym budżecie FLOP treningu, ponieważ deklarowana przewaga straty jest zdefiniowana przy takim rozliczeniu.\n\nTraktuj końcowy przycięty graf jako model statyczny i mierz docelowe ustawienie inferencji; artykuł rekompiluje model po wyzerowaniu bramek, zamiast polegać na rzadkim wykonaniu podczas inferencji.\n\nZachowaj przebieg bazowy i przebieg carved w tej samej dołączonej konfiguracji, a wynik zapisz razem z carved.json, aby zachowane podwarstwy dało się zweryfikować.",
+ "source_sha256": "98b8f480f401d53bfc55db3f0b751f0b0a9f6f135cf74a6cd4c032ff156f90c2",
+ "summary": "Model Carving to publiczny kod badawczy do łącznego trenowania wag Transformera i bramek podwarstw, a następnie usuwania wyzerowanych podwarstw w trakcie pretreningu. Artykuł podaje wyniki dla standardowych modeli do 2.7B parametrów i modeli pętlowych do 1.3B; podane wyniki efektywności i jakości pozostają ewaluacjami badawczymi.",
+ "title": "Model Carving udostępnia uczenie topologii Transformera w czasie treningu",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}
