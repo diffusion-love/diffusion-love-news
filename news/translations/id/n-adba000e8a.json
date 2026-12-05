@@ -1,0 +1,11 @@
+{
+ "id": "n-adba000e8a",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Baca model card dan README hulu, lalu pilih jalur integrasi yang kompatibel dengan model dasar pralatih, bukan alur kerja chat-template.\n\nUntuk Transformers, pasang stack referensi yang terdokumentasi, muat tokenizer dan checkpoint causal-LM dengan remote code diaktifkan, bobot BF16, dan device map otomatis.\n\nUntuk serving, gunakan pengaturan vLLM atau SGLang yang didukung dan kirim permintaan completion; validasi perilaku generasi pada prompt representatif sebelum memasang antarmuka yang dihadapi pengguna.\n\nUntuk eksperimen di Apple silicon, unduh konversi MLX yang terpisah ke lingkungan terisolasi, periksa kode kustomnya, dan jalankan contoh inferensi terbatasnya sebelum mengandalkannya.\n\nPerlakukan output sebagai completion model dasar mentah: tambahkan kontrol pascalatih dan perilaku untuk tugas target, lalu uji sebelum penggunaan produksi.\n\nGunakan protokol WikiWebFacts dan HardMultiQA yang dirilis sebagai input evaluasi faktual bahasa Rusia yang dapat direproduksi, tetapi tambahkan evaluasi independen untuk domain yang dituju.\n\nPin dan tinjau kode konversi komunitas serta revisi sumbernya secara terpisah dari bobot hulu; konversi MLX menjalankan kode model kustom lokal dan tidak mengimplementasikan MTP.",
+ "source_sha256": "53c7d66a1d10a2598452b721a39e47cd7a72262b56cc36c076a0a06ad4887afc",
+ "summary": "Rilis ini menyediakan aset riset WikiWebFacts dan HardMultiQA serta protokol evaluasi faktual bahasa Rusia.",
+ "title": "Aset riset AliceAI-Foundation-80B-A3B-Base dirilis",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}
