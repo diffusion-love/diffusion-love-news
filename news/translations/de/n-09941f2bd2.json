@@ -1,0 +1,11 @@
+{
+ "id": "n-09941f2bd2",
+ "lang": "de",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Für den BF16-Einsatz laden Sie RecursiveSI/flint-v1.1 herunter und betreiben es mit dem mitgelieferten SGLang-Kit auf einem kompatiblen Replikat mit B300- oder H200-GPU.\n\nRufen Sie den OpenAI-kompatiblen Endpunkt mit der Chat-Vorlage des Checkpoints auf; behalten Sie das zurückgegebene reasoning_content im Gesprächsverlauf, wenn Sie eine Sitzung mit Tool-Nutzung fortsetzen.\n\nFür lokale Inferenz auf Apple Silicon verwenden Sie die separat veröffentlichten Flint-1.1-INT4-MLX-Gewichte über mlx-lm oder einen OpenAI-kompatiblen MLX-Server.\n\nVerwenden Sie die dokumentierten Sampling-Standardwerte, sofern keine Workload-Evaluierung eine Änderung rechtfertigt: temperature 1.0, top-p 0.95, top-k 20 und mindestens 32,768 Ausgabe-Token für schwierige Aufgaben, einschließlich Reasoning.\n\nTesten Sie generierten Code, bevor Sie ihn anwenden, prüfen Sie folgenreiche Änderungen und erzwingen Sie anwendungsseitig die Berechtigungen und Ausführungsgrenzen für Tools.\n\nEvaluieren Sie die exakte Checkpoint-Präzision und die Inferenz-Laufzeit, die Sie betreiben wollen; die dokumentierte Kontextkapazität garantiert nicht dieselbe Genauigkeit bei jeder Sequenzlänge.",
+ "source_sha256": "d38311d746ffdda91689cd43338e5092fe70595d000472c4df087a0e21344fea",
+ "summary": "Flint 1.1 ist ein Apache-2.0-Coding-Mixture-of-Experts-Modell mit 39.8B Gesamtparametern, etwa 2.5B aktiven Parametern pro Token, einer Kontextkonfiguration von 262,144 Token und OpenAI-kompatiblen Tool-Aufrufen.",
+ "title": "Recursive veröffentlicht das Coding-Modell Flint 1.1",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

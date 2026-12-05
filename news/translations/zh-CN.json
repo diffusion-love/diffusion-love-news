@@ -42,6 +42,11 @@
   "summary": "Nunchux AI 的 VC-Attention 是一种免训练的 8 位注意力机制，结合了 V-Smooth 与 ExpCast-FP8。在搭载 MiniMax-H3 的 B200 上，它的运行速度约为 BF16 FlashAttention-4 的 1.6 倍；公告还称，在 RTX 5090 上完整生成速度最高可提升 1.7 倍。",
   "title": "VC-Attention 将视频生成速度提升至 1.7 倍"
  },
+ "n-00b6dfd5f9": {
+  "research_notes": "在 Claude、ChatGPT、Gemini 或 Cursor 中，使用远程服务器端点 URL https://api.suno.com/mcp 配置 MCP 客户端。\n\n完成 OAuth 登录流程，以关联您的 Suno 账户并授权积分使用。\n\n向助手提供音乐风格描述、流派偏好或歌词草稿，即可生成完整曲目、扩展曲目或视频剪辑。\n\n在助手中发起 OAuth 之前，请确保已登录目标 Suno 账户，以防止关联到错误的账户。\n\n在聊天提示中指定明确的流派关键词、速度和人声偏好，以减少重复的积分消耗。",
+  "summary": "Suno 发布了 Claude、ChatGPT、Gemini 和 Cursor 的客户端设置配置，用于连接 api.suno.com/mcp。无需 API 密钥，生成的歌曲即可自动同步到用户的网页资料库中。",
+  "title": "Suno 发布带账户资料库同步功能的 MCP 服务器连接器"
+ },
  "n-00c9c3996b": {
   "summary": "2026-06-27，HATCHA 的一份带日期的来源资料中包含了该项目 GitHub 仓库的链接。这记录了 HATCHA 历史中一次公开仓库引用，但并不能确定该仓库的创建日期、发布版本或任何具体能力。",
   "title": "HATCHA 的 GitHub 仓库被引用"
@@ -364,6 +369,11 @@
   "research_notes": "对于 BF16 部署，请下载 RecursiveSI/flint-v1.1，并在兼容的 B300 或 H200 GPU 副本上使用随附的 SGLang 工具包提供服务。\n\n调用 OpenAI 兼容端点时，使用检查点的聊天模板；在继续使用工具的会话时，应将返回的 reasoning_content 保留在对话历史中。\n\n对于 Apple Silicon 本地推理，请通过 mlx-lm 或 OpenAI 兼容的 MLX 服务器，使用单独发布的 Flint 1.1 INT4 MLX 权重。\n\n除非工作负载评估支持更改，否则请使用文档中记载的采样默认值：temperature 为 1.0，top-p 为 0.95，top-k 为 20，并且对于包括推理在内的高难度问题，输出 token 数至少为 32,768。\n\n在应用生成的代码之前进行测试，审查影响重大的更改，并为工具强制实施应用侧的权限和执行边界。\n\n请评估您计划运行的确切检查点精度和推理运行时；文档中记载的上下文容量并不保证在每种序列长度下都具有同等的准确性。",
   "summary": "Flint 1.1 是一款采用 Apache-2.0 许可的编程混合专家模型，总参数量为 39.8B，每个 token 约激活 2.5B 参数，上下文配置为 262,144 个 token，并支持 OpenAI 兼容的工具调用。",
   "title": "Recursive 发布 Flint 1.1 编程模型"
+ },
+ "n-09b2711c4c": {
+  "research_notes": "安装 Node.js，然后克隆 SuperSplat（git clone https://github.com/playcanvas/supersplat.git），进入文件夹并运行 npm install。该 README 针对的是 SuperSplat v2.27.3。\n\n克隆 supersplat-snap 仓库，并将 src/tools/align-tool.ts、src/camera.ts、src/main.ts 和 src/ui/bottom-toolbar.ts 复制到 SuperSplat 克隆中对应的文件夹。\n\n在 SuperSplat 文件夹中运行 npm run develop，打开 http://localhost:3000，然后强制刷新（Ctrl+Shift+R）。\n\n通过 SuperSplat 的 Open 菜单加载两个或更多 splat 文件，然后点击底部工具栏中的 ⊕（Align）图标。该图标出现在标尺/测量工具之后。\n\n在 Scene Manager 中选择 Splat A（基准/参考），然后在视口中点击可识别的特征，放置点 A1、A2、A3……接着选择 Splat B，并按相同顺序点击对应特征，放置 B1、B2、B3……对任何其他 splat 重复此操作。\n\n点击 Align，使 B（以及 C、D……）变换到与 A 对齐。检查面板中的残差。如果残差较大，请添加更多点，或使用 X/Y/Z 拖动输入框调整点，然后使用 SuperSplat 内置的导出功能导出。\n\n不要将所有控制点放在地面等平面上。三个共面点无法确定唯一的3D旋转。\n\n将点放在不同高度（例如柱子或结构的顶部、地面点、长椅或墙壁的顶部、树根与较高的树枝）。点在3D空间中分布越开，对齐越准确；4–6 个分布良好的点最为理想。\n\n在次要 splat 上按与 Splat A 相同的顺序放置点，使 A1↔B1、A2↔B2 等一一对应。",
+  "summary": "Supersplat-snap 是 SuperSplat v2.27.3 的附加补丁，通过成对控制点和 Umeyama 方法对齐两个或多个高斯 splat 场景。它支持迭代重新对齐、完整撤销，并支持 .splat 和 .ply 文件。",
+  "title": "Supersplat-snap：基于控制点的高斯泼溅多场景对齐"
  },
  "n-09c692d16f": {
   "research_notes": "使用图像扩展功能安装 Sentence Transformers，加载 FRIDA-Embeddings-V2-2B，然后使用文档规定的查询路径和文档路径对查询与文档进行编码。\n\n将文本、页面图像或图文混合文档放入同一批次中发送；若使用传统向量索引，可采用仅稠密向量，若用于重排序，则保留词元向量。\n\n对于决策任务，需提供共享的文档状态、问题以及允许的候选项，然后使用返回的候选项分数，而非期望模型生成文字说明。\n\n当索引规模和延迟至关重要时使用稠密检索；当能够承担词元级匹配的开销时使用后期交互；当稠密的第一轮检索可将重排序限制在候选子集上时，使用两阶段检索。\n\n将决策问题和候选选项保留在共享的请求上下文之内，并对后续关键操作进行验证，因为该模型只对所提供的选项进行排序。",
@@ -4187,6 +4197,11 @@
   "summary": "OpenRouter 通过多个提供方提供 amazon/ergo-1.0；所列的定价、速度和可用性因提供方而异。",
   "title": "Amazon Ergo 1.0 现已登陆 OpenRouter"
  },
+ "n-8e3efa648d": {
+  "research_notes": "直接通过 pip 从 GitHub 安装该软件包和 CLI 工具：pip install git+https://github.com/kobimusic/dettato。\n\n使用 dettato <input_file> -o <output_directory> 对音频文件进行转录，生成分轨的多轨 MIDI 文件和 JSON 描述文件。\n\n使用 --device 标志指定执行硬件目标（例如没有加速器的系统使用 --device cpu）。\n\n转录长篇复调音频或整批歌曲时，使用 GPU 加速以接近实时的速度完成；CPU 模式仅保留给轻量级评估。\n\n将生成的 JSON 元数据与 MIDI 轨道一起检查，以核对音符置信度分数、时间边界和乐器分组。",
+  "summary": "KobiMusic 发布了 Dettato，这是一个采用 Apache-2.0 许可的音频转 MIDI 转录系统，可将复调音频转换为带有乐器分组和鼓谱转录的多轨 MIDI 及 JSON 音符描述。该系统由四个模块化模型组成的链条构成，训练数据为合成音频和知识共享（Creative Commons）音频，未使用商业录音。",
+  "title": "KobiMusic 发布 Dettato 开源音频转 MIDI 转录系统"
+ },
  "n-8e75dd0767": {
   "summary": "2026年8月2日，Chronosplat开发线将其GitHub源代码仓库与一个托管的交互式查看器建立了链接。这些带日期的链接确立了项目层面的公开参考和可运行的演示端点，但该日期具体的发布范围和变更内容尚不清楚。",
   "title": "Chronosplat源代码仓库与交互式查看器已建立链接"
@@ -5003,6 +5018,11 @@
   "summary": "INSID3 是一种免训练的高性能目标分割框架，利用 Meta 的 DINOv3 视觉基础模型的涌现特性。它通过对稠密特征进行凝聚聚类来识别目标区域，并通过简单的正交投影消除位置偏差。",
   "title": "INSID3：基于 DINOv3 的快速上下文分割"
  },
+ "n-a8b97f5feb": {
+  "research_notes": "前提条件：Python 3.10+、uv，以及 OpenAI API 密钥（export OPENAI_API_KEY=...）。默认配方面向可用内存约 40 GB 的加速器。\n\n将描述编译为程序，例如：uv run compile.py \"Classify sentiment. Return only positive, negative, or neutral.\" -o sentiment.paw。脚本会保存 .paw 文件，将其安装到本地 PAW 缓存中，并输出其程序 ID。\n\n使用 pip install programasweights --extra-index-url https://pypi.programasweights.com/simple/ 安装运行时，然后使用 paw.function(\"<program-id>\") 加载程序，并对输入字符串调用它。\n\n可选地通过 --teacher gpt-5.4-mini=800、--steps、--batch-size、--micro-batch-size 和 --learning-rate 等标志自定义配方。使用 --print-config 查看默认值。\n\n如果设备内存少于默认配方假设的约 40 GB，请降低 --micro-batch-size 或启用 --gradient-checkpointing。\n\n按照仓库自带示例的做法，将规范写成明确的输入到输出函数，并包含确切的输出格式（例如 'Return only positive, negative, or neutral'）。\n\n可以随意重新运行相同的规范和配方：映射资产和已完成的教师合成结果会被缓存，因此已完成的工作会被复用。设置 PAW_API_KEY 是可选的，它可提高托管编译的限额。",
+  "summary": "PAW（Program-as-Weights）项目发布了 Compile by Training，这是一个采用 MIT 许可的编译器。它利用教师模型生成的示例微调共享的 0.6B 解释器，并生成可在本地运行的可复用 .paw 函数。代码和演示平台已公开，配套论文计划收录于 EMNLP 2026 System Demonstrations。",
+  "title": "Compile-by-Training 将文本描述转化为小型本地神经函数"
+ },
  "n-a943bfa902": {
   "research_notes": "使用 open_clip 加载音频与文本特征提取流水线，并以预训练的 CLAP2 checkpoint 初始化多模态嵌入空间。\n\n对本地音乐库中的音频波形进行处理，通过可变长度音频编码器提取归一化音频嵌入，无需手动进行固定长度填充。\n\n将流派、情绪或乐器描述等自然语言搜索查询编码到共享嵌入空间中，并与预先计算的曲目向量计算点积相似度，返回排名靠前的结果。\n\n在目标音乐流派上，将推理延迟和检索准确率与专用的 LAION-CLAP 音乐 checkpoint 进行基准测试，然后再部署更大的 CLAP2 变体，因为较旧的专用权重可能带来更优的零样本精度。\n\n对于丰富的元数据标注和描述性字幕生成，应保留 TinyMU 等生成式音乐-语言架构，而不是将其用于大型音乐库的高吞吐向量相似度检索。",
   "summary": "对 2,986 首音乐曲目进行的 165 条自然语言查询实证评估发现，较旧的 LAION-CLAP checkpoint 在准确率和推理速度上仍可与 CLAP2 相媲美。",
@@ -5338,6 +5358,11 @@
   "evolution_summary": "该新闻帖报道了个性化、细节/提示词改进、注意力区域与参考 latent 控制，以及低显存模式。",
   "summary": "该新闻帖报道了个性化、细节/提示词改进、注意力区域与参考 latent 控制，以及低显存模式。",
   "title": "Flux2Klein Enhancer 扩展其控制套件"
+ },
+ "n-b66a6f3d1a": {
+  "research_notes": "克隆仓库并创建环境：git clone https://github.com/jsxzs/LIFT.git，创建 Python 3.12 conda 环境，并安装 requirements.txt（使用 cu126 PyTorch 索引）以及 flash-attention。也可以从 env.def 构建 Apptainer 镜像。\n\n使用 Hugging Face CLI 下载权重：获取 Wan2.1-Fun-V1.1-1.3B-Control-Camera 基础模型、LIFT 检查点（hf download Overdog/LIFT），以及可选的 LIFT-Vista 数据集（Overdog/LIFT-Vista）。\n\n准备输入：首帧、相机轨迹，以及带有局部文本提示的边界框形式的末帧布局。从提供的 examples/example1 文件夹开始，然后生成镜头。\n\n当需要控制新露出区域中出现的内容时，使用双条件模式（相机轨迹加末帧布局）。当只关心相机路径时，使用单条件模式。一个检查点同时支持两种模式。\n\n为每个对象使用边界框加局部文本提示来指定末帧布局。这正是模型训练时所用的接口，在大幅视角变化下效果最明显。",
+  "summary": "LIFT 在图像转视频生成中，为相机轨迹控制增加了末帧布局控制，布局以对象边界框和局部文本提示的形式给出。它在大幅视角变化下仍然有效，并提供仅相机和相机加布局两种模式。代码、权重、LIFT-Vista 数据集和演示均已公开。",
+  "title": "LIFT 框架发布：面向可控视频生成，支持未来布局控制"
  },
  "n-b66c6b5fe8": {
   "summary": "2026年7月28日，Obsidian Mind 讨论串中一位带有日期标记的 The source 成员链接到该项目的 GitHub 仓库。这确立了该项目在当天存在一个公开仓库引用，但现有封存证据并未说明具体的发布、功能或代码变更。",
@@ -6540,6 +6565,11 @@
   "summary": "Manga2Animate 是一个多智能体流水线，通过剧本、分镜和视频三个阶段将漫画页面转化为动画，并由审核智能体将每个阶段与原始分镜格进行核对。代码已在 GitHub 上开源，评估数据也已公开，包括一项 37 人的用户研究，以及基于 13 项标准的分镜两两对比评估。",
   "title": "Manga2Animate 智能体式漫画转动画流水线开源发布"
  },
+ "n-e023bc2664": {
+  "research_notes": "在 Claude、ChatGPT、Gemini 或 Cursor 中，使用远程服务器端点 URL https://api.suno.com/mcp 配置 MCP 客户端。\n\n完成 OAuth 登录流程，以关联您的 Suno 账户并授权积分使用。\n\n向助手提供音乐风格描述、流派偏好或歌词草稿，即可生成完整曲目、扩展曲目或视频剪辑。\n\n在助手中发起 OAuth 之前，请确保已登录目标 Suno 账户，以防止关联到错误的账户。\n\n在聊天提示中指定明确的流派关键词、速度和人声偏好，以减少重复的积分消耗。",
+  "summary": "Suno 推出了面向 AI 助手和 IDE 的官方 Model Context Protocol 服务器（api.suno.com/mcp）。用户可通过 OAuth 认证并使用现有账户积分，直接在 Claude、ChatGPT、Gemini、Claude Code 和 Cursor 中生成曲目和创建 Suno Visuals 视频。",
+  "title": "Suno 推出面向 AI 助手和 IDE 的公开 Model Context Protocol 服务器"
+ },
  "n-e0564df707": {
   "research_notes": "使用vLLM等受支持的推理引擎，直接从thinkingmachines/Inkling-2-Mini仓库加载模型权重，用于API服务或本地编排。\n\n对于显存受限的消费级工作站，请下载AtomicChat/Inkling-2-Mini-Uncensored-GGUF的量化GGUF文件，并在llama.cpp或兼容的桌面界面中运行。\n\n量化执行至少需要为统一内存分配20 GB，并使用支持循环递归Transformer层的运行时进行部署，以防止深度推理循环期间出现执行故障。\n\n根据可用的主机内存，在中间量化档位（8.67 GB至16.53 GB之间）中进行选择，以在解码吞吐量与评测精度保持之间取得平衡。",
   "summary": "Thinking Machines Lab发布了Inkling 2 Mini，这是一款开源多模态Transformer模型，总参数量为26.4B。该架构对每个token将12个中间层循环三次，并结合了从每层384个专家剪枝至128个专家的方法，同时采用了蒸馏和强化学习。",
@@ -7150,6 +7180,11 @@
   "research_notes": "由于 Google 的 AI Edge Gallery 对该平台的官方支持推迟，本项目被定位为 iOS 上 Gemma 4 的主要参考实现；要获得最佳性能，需要 iPhone 15 Pro 或更新机型。",
   "summary": "一款开源 iOS 应用，借助 LiteRT-LM 和 Metal 加速在本地运行 Gemma 4 模型，实现离线推理。它支持多模态视觉、与原生 iOS 应用结合的智能体式工具调用，以及经过优化的投机解码（speculative decoding）。",
   "title": "PhoneClaw：在 iOS 设备端本地运行 Gemma 4 的智能体"
+ },
+ "n-f3e1cec3fd": {
+  "research_notes": "在 macOS（11+）、Windows（测试版，需要 Git for Windows）或 Linux（x86_64 或 ARM64，glibc 2.35+）上下载 OpenResearch 桌面应用。这是推荐的方式。\n\n或者，在 macOS 或 Linux 上使用 `curl -LsSf https://openresearch.sh/install.sh | sh` 安装独立 CLI，然后运行 `orx up`，在 http://127.0.0.1:4791 打开本地仪表板。\n\n选择受支持的编程智能体（Claude Code、Codex、OpenCode、Cursor 或 Google Antigravity），或通过 OpenCode 使用本地模型（LM Studio、oMLX、Rapid-MLX、Ollama 或自定义端点）。然后选择实验所用的计算资源。\n\n在受设备管理策略约束的 Mac 上，如果 install.sh 可能被阻止安装未签名的 CLI，请使用已签名并经过公证的桌面应用。随后可在“Settings → Updates → Install the orx command”中安装 orx 命令。\n\n通过 alphaXiv、bioRxiv 和 PubMed 集成，以文献为依据提出假设。让智能体查阅本地实验数据库中的过往结果，以决定下一步尝试什么。",
+  "summary": "alphaXiv 的 OpenResearch 是一个本地优先、采用 MIT 许可的工作区，可将 Claude Code、Codex、OpenCode 和 Cursor 等编程智能体转变为研究智能体。它们可以阅读文献、提出假设、运行实验并生成成果，计算资源可以是本地、SSH、Slurm、Kubernetes、Ray 及其他平台。",
+  "title": "OpenResearch：将编程智能体转变为研究者"
  },
  "n-f43e44e73f": {
   "summary": "2026-06-20，一条关于 Moebius 的消息附上了该项目的网站、GitHub 仓库和 Hugging Face 页面的链接。由于这些链接将读者引向项目面向公众的资源，该事件被视为一个重要的公开可用性里程碑；但仅凭所提供的链接，无法确定具体的发布内容或能力。",
