@@ -1,0 +1,11 @@
+{
+ "id": "n-f64d237d21",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Google AI Studio で有料課金を有効にし、Gemini API キーを作成する。\n\nモデルに genie-4 を指定して client.interactions.create でインタラクティブセッションを開始する。\n\nWebRTC または WebSocket でストリーミングセッションに接続し、シードのプロンプトまたは 16:9 の画像を含む world_setup イベントを送信する。\n\nWASD による移動やセッション途中のテキストプロンプトなど、ユーザーのリアルタイムな操作入力を送り、シミュレートされた環境を動的に移動・変更する。\n\n終了時に interaction オブジェクトの complete() を呼び出し、サーバー側の生成を止めて課金を終える。\n\n映像出力のトークン課金を止めるため、終了処理とエラー処理のブロックで interaction.complete() を明示的に呼び出し、リアルタイムのストリームを閉じる。\n\nWebRTC で Web クライアントを接続する際は、長期有効な Gemini API キーを秘匿するため、interactions.authTokens.create で使い捨てのセッショントークンを発行する。\n\n操作の応答性を保つため、クライアントセッションとバックエンドプロキシは北米、西欧、東アジアの提供リージョンの近くに配置し、往復遅延を 150 ミリ秒未満に抑える。",
+ "source_sha256": "f277faf641ffcf3aaaed0b042d6f12b65afecc8ec55aeb491ce43da344a5f718",
+ "summary": "Genie 4 は、開発者が Google AI Studio と Gemini v1beta Interactions API からアクセスできる対話型ワールドモデルである。リアルタイムのキーボード操作、実行時のテキスト条件付け、720p 24 fps の映像と同期した 48 kHz ステレオ音声に対応する。生成は WebRTC と WebSocket でストリーミングされ、SynthID の透かしが入り、セッション終了時の complete() 呼び出しが必須である。今回の公開により、対話型の世界シミュレーションが商用の開発者向け API になった。",
+ "title": "Google DeepMind、対話型ワールドモデル Genie 4 の API を公開",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}
