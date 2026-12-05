@@ -30,8 +30,9 @@ from typing import Any, Callable
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCALES = ("de", "es", "fr", "ko", "ru", "zh-CN")
-# The site serves Russian at the root and the other languages under a lowercase prefix.
-SITE_PREFIX = {"en": "/en", "ru": "", "de": "/de", "es": "/es", "fr": "/fr", "ko": "/ko", "zh-CN": "/zh-cn"}
+# The site serves English at the root and the other languages under a lowercase prefix
+# (diffusion-love-web PR 184, 2026-12-05).
+SITE_PREFIX = {"en": "", "ru": "/ru","de": "/de", "es": "/es", "fr": "/fr", "ko": "/ko", "zh-CN": "/zh-cn"}
 HREFLANG = {"en": "en", "ru": "ru", "de": "de", "es": "es", "fr": "fr", "ko": "ko", "zh-CN": "zh-CN"}
 # Owner 2026-11-25: feed.xml is the feed of fresh news; a backfilled item keeps its post date and
 # stays out. Measured on main 2026-11-25 (scripts/build_published.py): 130 items reached the
