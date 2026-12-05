@@ -1,0 +1,11 @@
+{
+ "id": "n-c43c4fd94f",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Crea un ambiente Python isolato, installa l'extra PyTorch con uv pip install \"transformers[torch]\", poi esegui il test di smoke della pipeline documentato.\n\nCarica il tokenizer di un modello di chat, rappresenta la conversazione come dizionari role/content e chiama apply_chat_template prima della generazione, così il modello riceve i suoi token di controllo attesi.\n\nUsa un ambiente virtuale ed esegui il controllo della pipeline documentato dopo l'installazione; la guida all'installazione dice che il pacchetto attuale è stato testato con Python 3.11+ e PyTorch 2.6+.\n\nUsa il chat template fornito da ciascun modello invece di inserire a mano i token di controllo, perché modelli fine-tuned dalla stessa base possono richiedere formati di chat diversi.\n\nPer la v5 o successive, controlla la documentazione della versione installata e la guida di migrazione V5 prima di usare API più vecchie; leggi anche la model card per i requisiti di versione minima e di template specifici del modello.",
+ "source_sha256": "b8575f6528b11ad07ffa08b9f8753b8977574c3a8b989e30d5c1283aeae31bb6",
+ "summary": "Transformers v5.25.1 corregge la sanitizzazione dei chat template configurata nel tokenizer, gli input tensor-parallel di Gemma 4, un default relativo alle registrazioni passate e la compatibilità con mamba-ssm, flash-attn4 e kernels.",
+ "title": "Transformers v5.25.1 corregge chat template, Gemma 4 e compatibilità dei kernel",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

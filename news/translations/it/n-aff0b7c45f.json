@@ -1,0 +1,11 @@
+{
+ "id": "n-aff0b7c45f",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Predisporre un cluster EC2 Trainium3 UltraServer configurato con il tessuto di interconnessione NeuronLink.\n\nDistribuire modelli mixture-of-experts usando l'integrazione nativa del backend Neuron di vLLM, per evitare wrapper di serving personalizzati.\n\nConfigurare un expert parallelism esteso e una precisione compressa FP4 per massimizzare il throughput sui chip UltraServer.\n\nPuntare a carichi agentici multi-turno ad alto throughput, con input di contesto esteso e prefix caching, dove domina il costo per token.\n\nTenere conto dei profili di latenza asimmetrici, bufferizzando o pre-caricando le richieste quando la time-to-first-token P90 è sensibile.\n\nUsare le interfacce di serving standard di vLLM per mantenere la portabilità dei modelli tra il silicio personalizzato di AWS e gli ambienti GPU.",
+ "source_sha256": "180402aae7d3ca88da7b9c2908e89c0de78354e7b1d883541d2f3cc562215f50",
+ "summary": "Il benchmark AgentX ha valutato un modello da 744B parametri in precisione FP4 su cluster Trainium3 UltraServer, con l'integrazione Neuron di vLLM che opera direttamente sul tessuto NeuronLink-v4 e NeuronSwitch-v1.",
+ "title": "Amazon Trainium3 UltraServer testato su AgentX con il backend Neuron di vLLM",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-b7e00c9bf7",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Installa le dipendenze documentate di Sentence Transformers, poi carica `mistralai/mistral-multimodal-embed-1B` con `trust_remote_code=True`.\n\nCodifica separatamente input di testo, immagini e video; confronta i vettori normalizzati a 1,024 dimensioni con la similarità coseno oppure indicizzali per il recupero del vicino più prossimo.\n\nPer i video, campiona i frame in ordine temporale; l'esempio di riferimento usa 16 frame equidistanti.\n\nMantieni la trasformazione predefinita `keep_ratio`, che preserva le proporzioni, a 448 px, a meno che un'esigenza misurata dell'applicazione non giustifichi un'altra trasformazione o risoluzione.\n\nSegmenta o aggrega i video più lunghi di circa un minuto, invece di considerare l'ambito dei video brevi come copertura dei video lunghi.\n\nUsa embedding separati e late fusion esplicita per i casi immagine più testo; il rilascio non codifica congiuntamente input misti.",
+ "source_sha256": "4bb891774e24c1faec86700f723e27a4760d78af300df925ef235a47d2998a41",
+ "summary": "L'annuncio di Mistral del 30 novembre ha introdotto l'encoder Apache-2.0 da 1.24B parametri per embedding condivisi di immagini, video brevi e testo multilingue.",
+ "title": "Mistral apre Mistral Multimodal Embed (Clipstral)",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-b4e85758ff",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Clona il repository StokastX/gaussian-light-transport e configura un ambiente con PyTorch, Taichi e Mitsuba 3 con supporto Dr.Jit.\n\nPrepara una rappresentazione della scena 3D che contenga mesh geometriche, descrizioni degli emettitori e proprietà di riflettanza delle superfici (albedo e roughness).\n\nEsegui lo script di ottimizzazione per inizializzare e adattare il modello a mistura gaussiana 13D, minimizzando il residuo dell'equazione del rendering.\n\nValuta la rappresentazione gaussiana ottimizzata con tiling nello spazio mondo e culling separabile, per una riproduzione interattiva e indipendente dal punto di vista dell'illuminazione globale.\n\nAggrega le geometrie disconnesse che condividono gli stessi attributi di albedo e roughness, così che singole gaussiane ad alta dimensionalità rappresentino i comportamenti comuni del trasporto della luce.\n\nUsa il tiling spaziale nello spazio mondo e il culling separabile durante la valutazione, per evitare che la sovrapposizione delle gaussiane ad alta dimensionalità riduca i frame rate nelle scene complesse.\n\nVerifica l'allineamento delle normali di superficie e la topologia delle mesh in Mitsuba 3 prima di avviare la minimizzazione del residuo, per garantire la convergenza numerica durante l'ottimizzazione in PyTorch.",
+ "source_sha256": "8f89e6800a621b139543a0668e709b5e7f8ef29cbab06fd3ee96a50535a12de6",
+ "summary": "Il paper SIGGRAPH Asia 2026 introduce Gaussian Light Transport, che formula l'illuminazione globale della scena come un modello a mistura gaussiana a 13 dimensioni che minimizza direttamente i residui dell'equazione del rendering.",
+ "title": "Tecnica di illuminazione globale Gaussian Light Transport",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}
