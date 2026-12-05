@@ -1,0 +1,11 @@
+{
+ "id": "n-ed65db83dd",
+ "lang": "ko",
+ "model": "claude-haiku-5-5",
+ "research_notes": "NVIDIA에서는 PrismML의 llama.cpp 포크와 함께 PTQ1_0을 선택하고, 문서화된 Apple Metal 경로에는 PQ2_0을, 기본 llama.cpp를 사용할 때는 Q2_0을 선택하십시오.\n\n유지 관리되는 Bonsai 데모 저장소를 클론한 뒤 플랫폼별 설정 스크립트를 실행하고, 제공되는 llama-server 런처를 시작하십시오.\n\nthinking 모드 샘플링을 사용하십시오. temperature 1.0, top-p 0.95, top-k 20, 명시적 min-p 0으로 설정하며, 더 짧은 응답과 낮은 지연 시간이 중요할 때는 medium 추론 강도를 사용하십시오.\n\n약 6 GB의 기본 가중치뿐만 아니라 KV 캐시와 런타임 버퍼용 메모리도 함께 계산하고, 기기에 맞는 컨텍스트 길이를 선택하십시오.\n\n디코드 처리량이 중요할 때는 MTP 변형을 사용하되, MTP가 프리필 처리량을 낮출 수 있으므로 프롬프트 비중이 큰 작업은 별도로 측정하십시오.\n\n최신 기본 llama.cpp 빌드에서는 Q2_0을 사용하십시오. PTQ1_0과 PQ2_0은 PrismML이 지원하는 포크를 사용하고, 구버전 로더가 필요한 변환을 구현하고 있다고 가정하지 마십시오.",
+ "source_sha256": "d329cdf605316a8d300bbc2e3da87d548fb7cef7ee6f4399eff32ace0f3f7b27",
+ "summary": "공식 RTX 5090 표에 따르면, 선택적 MTP 드래프팅을 적용하면 디코드 속도가 초당 174에서 305 토큰으로 증가하는 반면, 2K 프롬프트 프리필 속도는 초당 3,854에서 2,998 토큰으로 감소합니다.",
+ "title": "Ternary Bonsai 2.5 MTP, 벤더 측정에서 RTX 5090 디코드 성능 향상",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}
