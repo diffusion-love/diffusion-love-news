@@ -1,0 +1,11 @@
+{
+ "id": "n-9002cb70ac",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Muat `mistralai/Mistral-Multimodal-Embed-1B` dengan custom code, tokenizer, dan image processor yang dipublikasikan; implementasi referensi memerlukan `trust_remote_code=True`.\n\nEnkode setiap item teks, gambar, atau video secara terpisah, lalu simpan vektor 1,024 dimensi yang sudah dinormalisasi dalam indeks tetangga terdekat (nearest-neighbour) dan urutkan kandidat berdasarkan dot product, yang untuk vektor yang dikembalikan sama dengan cosine similarity.\n\nUntuk video, dekode frame secara berurutan menurut waktu dan kirim klip; contoh referensi mengambil 16 frame yang tersebar merata sebelum memanggil `get_video_features`.\n\nKueri indeks yang sama dengan embedding teks, gambar, atau video untuk pencarian lintas-modal (retrieval); gunakan demo atau notebook yang disediakan sebagai referensi integrasi lokal.\n\nPertahankan preprocessing yang menjaga rasio aspek sebagai default saat gambar sumber memiliki bentuk berbeda; gunakan daftar tensor, bukan memaksanya menjadi satu batch yang ditumpuk.\n\nJaga urutan frame video dan gunakan daftar klip saat jumlah frame atau resolusinya berbeda.\n\nPerlakukan klaim benchmark vendor sebagai hasil zero-shot di bawah protokol 37 benchmark yang dipublikasikan, bukan sebagai klaim penggantian total atas encoder yang lebih besar.\n\nEvaluasi model pada korpus pencarian yang dituju sebelum dipakai di produksi; cakupan yang dipublikasikan menargetkan gambar alami dan video pendek, bukan dokumen yang berat OCR atau kode.",
+ "source_sha256": "b0420adfe1bb458577096f19297f8d3fd5d4b5fcae28492888c0190fc8538b8d",
+ "summary": "Clipstral dari Mistral adalah model bobot terbuka 1.24B yang menghasilkan vektor bersama untuk gambar, video, dan teks multibahasa, dimaksudkan untuk pencarian lintas-modal dan pengindeksan media.",
+ "title": "Mistral Multimodal Embed tersedia sebagai Clipstral",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

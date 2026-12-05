@@ -1,0 +1,11 @@
+{
+ "id": "n-6db8301c60",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Klon repositori dan pasang dependensi PyTorch CPU bersama persyaratan runtime GGUF dari inference/requirements-gguf.txt.\n\nKompilasi pustaka runtime C++ native (libwepm_gguf) menggunakan CMake dan submodul llama.cpp yang sudah di-pin dan disertakan, dengan menjalankan python inference/build_gguf.py.\n\nUnduh paket checkpoint terkuantisasi yang berisi language-Q4_K_M.gguf dan multimodal-BF16.gguf menggunakan Hugging Face CLI.\n\nTetapkan direktori model ke variabel lingkungan WEPM_MODEL, lalu jalankan skrip tugas yang disediakan, seperti examples/cpu/generation/run.sh.\n\nGunakan format kuantisasi language Q4_K_M yang dipasangkan dengan bobot multimodal BF16 untuk membatasi memori residen sekitar 3.42 GB tanpa mengganggu perhitungan proyektor visual.\n\nPotong embedding Matryoshka secara dinamis ke dimensi lebih rendah seperti 256 atau 512 untuk indeks vektor mobile dengan throughput tinggi, dan sisakan vektor penuh 2048 dimensi untuk tahap re-ranking yang presisi.\n\nManfaatkan Multi-Granularity Visual Budgeting (MGVB) untuk mengalokasikan anggaran token visual secara dinamis di seluruh region kasar dan halus sesuai kompleksitas kueri teks.",
+ "source_sha256": "010c1605f88b67ba87b104c626022edb95afdc303cbd6c904b3638fb6fc75837",
+ "summary": "Tencent WeChat AI membuka sumber WePocketModel, keluarga model multimodal berlisensi Apache 2.0 dalam ukuran 2B dan 4B yang dirancang untuk perangkat edge. Arsitekturnya menyatukan generasi teks, penskalaan embedding Matryoshka dari 64 hingga 2048 dimensi, dan keluaran keputusan terstruktur dalam satu backbone, dengan multi-granularity visual budgeting untuk mencegah degradasi akibat pelatihan multi-tugas.",
+ "title": "Tencent WeChat membuka sumber keluarga multimodal on-device WePocketModel",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

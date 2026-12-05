@@ -1,0 +1,11 @@
+{
+ "id": "n-71a7d4600a",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Mulailah dari model vision-language dasar dan gunakan kegagalannya untuk mengusulkan entri scaffold, seperti prosedur atau tampilan gambar yang lebih halus.\n\nPertahankan sebuah entri hanya setelah peningkatannya tergeneralisasi di bawah uji penerimaan leave-one-benchmark-out milik proyek, pada pertanyaan validasi yang terpisah.\n\nUntuk setiap entri yang diterima, jalankan model dengan scaffold sebagai teacher dan model dengan permintaan asli sebagai student; turunkan sinyal ReGap dan latih edit ReKey, lalu terapkan checkpoint yang sudah diedit tanpa entri di dalam permintaan.\n\nValidasi setiap kandidat entri scaffold pada pertanyaan yang tidak tumpang tindih dengan pertanyaan yang dipakai untuk membuatnya, dan uji entri umum dengan satu benchmark disisihkan.\n\nPertahankan edit yang masing-masing dapat diatribusikan secara terpisah, dan evaluasi checkpoint hasil ekspor pada data held-out, alih-alih berasumsi bahwa peningkatan scaffold berpindah ke bobot.",
+ "source_sha256": "a8dd967b9730a6773826b9e63a45e2b7ce6964094d223fe87ba11f486734d81c",
+ "summary": "BaseRSI menjelaskan metode riset yang mengembangkan scaffolding prompt dan tampilan visual, lalu memindahkan perilaku yang diterima ke bobot model melalui edit berbasis forward pass. Penulis melaporkan hasil pada sepuluh benchmark penalaran visual; implementasi publiknya berupa repositori riset.",
+ "title": "BaseRSI memaparkan internalisasi harness tanpa pelatihan untuk model vision-language",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

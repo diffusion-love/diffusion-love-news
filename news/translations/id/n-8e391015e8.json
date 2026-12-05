@@ -1,0 +1,11 @@
+{
+ "id": "n-8e391015e8",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Verifikasi arsitektur CPU dan dukungan set instruksi untuk memastikan perangkat keras host mendukung ekstensi AVX-512 VBMI.\n\nPeriksa versi OpenJDK runtime di seluruh lingkungan untuk rilis yang terdampak, termasuk 17.0.6+, 21, 25, dan 27.\n\nTerapkan paket pembaruan keamanan resmi vendor yang menangani CVE-2026-114938 untuk menambal intrinsic decoder Base64 HotSpot.\n\nTambahkan flag startup -XX:-UseBASE64Intrinsics ke argumen JVM untuk menonaktifkan jalur decoding assembly yang rentan jika patch langsung tidak memungkinkan.\n\nTerapkan rilis patch runtime vendor sebagai perbaikan utama agar performa Base64 yang dioptimalkan tetap terjaga tanpa membiarkan intrinsic nonaktif secara permanen.\n\nGunakan -XX:-UseBASE64Intrinsics sebagai stopgap operasional segera di seluruh armada kontainer yang belum ditambal dan terpapar payload Base64 yang tidak tepercaya.\n\nAudit titik masuk jaringan publik seperti gateway autentikasi, endpoint SAML, dan reverse proxy yang menangani token Base64 tanpa autentikasi.",
+ "source_sha256": "1413e3409c7b6535011d92fccead0b167a9e49014eacf8e8d90c757e27dbff66",
+ "summary": "Peneliti mengidentifikasi CVE-2026-114938 pada intrinsic assembly Base64 AVX-512 VBMI di OpenJDK, yang memungkinkan remote code execution melalui underflow input yang dibuat secara berbahaya.",
+ "title": "Celah korupsi memori Java4Shell diungkap pada decoder Base64 OpenJDK",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

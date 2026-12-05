@@ -1,0 +1,11 @@
+{
+ "id": "n-8725666ad0",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Pilih Bedrock terkelola atau self-hosting. Untuk Bedrock, panggil inference profile seperti `global.amazon.ergo-1.0`, bukan ID model dasar; inferensi dalam Region tidak didukung.\n\nUntuk klien coding-agent, berikan `bedrock:InvokeModel` dan `bedrock:InvokeModelWithResponseStream`, konfigurasikan bearer token Bedrock, dan atur reasoning effort selain `none` dengan batas output minimal 8,192 token.\n\nUntuk self-hosting, unduh varian presisi yang didokumentasikan dan sajikan `Amazon-FMR/Ergo` dengan vLLM atau SGLang melalui endpoint chat-completions yang kompatibel dengan OpenAI.\n\nPeriksa Amazon Ergo Open-Weights License sebelum redistribusi atau inferensi hosting: ketentuan $20 juta berlaku untuk bisnis Model-as-a-Service, sedangkan penggunaan internal dan fitur produk biasa dikecualikan.\n\nHitung kapasitas penyimpanan dan layanan sebelum self-hosting: Amazon mencantumkan unduhan 626 GB untuk MXFP4, 1.17 TB untuk MXFP8, dan 2.22 TB untuk BF16.\n\nUntuk sesi agen multi-giliran yang panjang di SGLang, gunakan prefix caching agar system prompt, definisi tool, dan konteks repositori dipakai ulang, tidak dihitung ulang.",
+ "source_sha256": "b85793c91cddfcf9622bef05e8b3567f705231109a46bd454f5eb58e1360a6ce",
+ "summary": "Amazon merilis Ergo-1.0, model mixture-of-experts bobot terbuka untuk coding agen dan pekerjaan perangkat lunak yang berjalan lama. Model ini tersedia melalui Bedrock dan bobot yang dapat diunduh; penyedia layanan model yang di-hosting dengan pendapatan agregat di atas $20 juta memerlukan perjanjian terpisah dengan Amazon.",
+ "title": "Amazon merilis model bobot terbuka Ergo untuk agen coding",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

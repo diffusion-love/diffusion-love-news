@@ -1,0 +1,11 @@
+{
+ "id": "n-85e8b8ec92",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Rekam beberapa pengulangan suara dari frasa wake kustom yang dipilih pada perangkat klien.\n\nEkstrak embedding akustik target referensi dari lapisan terakhir encoder Streaming Conformer tanpa memanggil decoder klasifikasi.\n\nJalankan pipeline inferensi streaming pada frame audio 40 ms yang masuk dengan key-value cache aktif untuk menghitung kemiripan terhadap embedding yang terdaftar secara real time.\n\nGunakan key-value caching selama inferensi Streaming Conformer untuk mencegah overhead self-attention kuadratik pada CPU edge berdaya rendah.\n\nBandingkan ambang keyword spotter kustom dengan korpus audio negatif yang luas dan log aktivasi palsu untuk menyeimbangkan sensitivitas pemicu dengan alarm palsu.",
+ "source_sha256": "962f48905269c91e987afaf4cf5ff35eb0df15b3de3165cc2dfd5b7b669c4d8e",
+ "summary": "GigaEdge KWS adalah model keyword spotting yang menggantikan frasa pemicu tetap dengan wake word yang ditentukan pengguna pada perangkat edge. Kemampuannya: memproses audio streaming melalui encoder Streaming Conformer dengan key-value cache pada frame 40 ms, mengekstrak embedding target dari sampel pengulangan suara tanpa decoder klasifikasi, dan berjalan langsung pada prosesor perangkat berdaya rendah. Model ini berskala dari 6 juta hingga 30 juta parameter dan membutuhkan sampel pendaftaran untuk mengonfigurasi embedding target. Model ini menyediakan personalisasi di perangkat untuk speaker pintar tanpa mengirim audio pribadi.",
+ "title": "GigaEdge KWS: Pendeteksi Wake Word Buatan Pengguna Berbasis Streaming Conformer",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}
