@@ -1,0 +1,11 @@
+{
+ "id": "n-d5737703ea",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Wybierz docelowy backbone dyfuzyjny text-to-image, np. Stable Diffusion lub SANA, i określ atrybuty demograficzne przeznaczone do debiasingu.\n\nWstępnie oblicz wektory sterujące atrybutami, używając sparowanych kontrastowych promptów tekstowych odzwierciedlających wybrane wymiary demograficzne.\n\nWbuduj mechanizm bramkowania świadomy promptu w warstwy cross-attention modelu podczas próbkowania inferencji w odwrotnym procesie dyfuzji.\n\nGeneruj obrazy standardowymi promptami; bramka pozostawia jawne prompty atrybutowe bez zmian, a w neutralne prompty wstrzykuje wektory sterujące.\n\nPrzy obliczaniu wektorów sterujących używaj ukierunkowanych par kontrastowych, a nie szerokich opisów semantycznych, aby nie rozmywać podstawowego dopasowania tekstu do obrazu.\n\nPolegaj na bramkowaniu świadomym promptu, by pominąć interwencję, gdy prompt zawiera już jawne deskryptory atrybutów, unikając konfliktujących korekt aktywacji.\n\nSprawdź redukcję luki parytetu na domenowych neutralnych promptach ról przed wdrożeniem produkcyjnym na różnych backbone'ach dyfuzyjnych.",
+ "source_sha256": "586b68230c23477ef59f54c9c095803e1e6969ed9c23446206760ca2e06480b2",
+ "summary": "EquiSteer wprowadza framework sterowania w cross-attention działający w czasie inferencji, który ogranicza stronniczość demograficzną w modelach dyfuzyjnych text-to-image nawet o 87% bez ponownego trenowania modelu.",
+ "title": "EquiSteer: debiasing dyfuzji bez treningu",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-e010b3ff51",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Utwórz środowisko poleceniem conda (python 3.12) i uruchom pip install -r requirements.txt.\n\nSkonfiguruj dostęp do Gemini przez Vertex AI (gcloud auth application-default login) lub zwykły GEMINI_API_KEY. Skopiuj .env.example do .env i uzupełnij dane uwierzytelniające. Klucz jest potrzebny tylko dla używanych modeli wideo: ARK_API_KEY dla seedance, MINIMAX_API_KEY dla minimax-api, DASHSCOPE_API_KEY dla wan, a także IMGBB_API_KEY do hostowania obrazów przy seedance lub wan.\n\nPrzygotuj każdy przypadek jako folder target/<case>/ zawierający manga_page.jpg (lub manga_page1.jpg, manga_page2.jpg... w kolejności czytania) oraz arkusz referencyjny postaci ref.png. Alternatywnie umieść jeden obraz na postać w folderze characters/.\n\nUruchom trzy etapy po kolei. Etap 1 przycina strony na kadry w kolejności czytania (python src/croppanels.py -t <case>) i wyodrębnia transkrypcję. Etap 2 uruchamia udoskonalanie scenariusza i storyboardu (src/run_all.py). Etap 3 generuje wideo (src/create_video.py).\n\nPrzejrzyj scenariusz i storyboard przed wygenerowaniem wideo, a recenzent niech sprawdzi każdy etap względem kadrów źródłowych. Strona projektu pokazuje, że kandydujący scenariusz potrafi precyzyjnie opisać jeden kadr, a następnie błędnie odczytać kolejny, dlatego Script Reviewer wybiera najlepsze fragmenty klip po klipie spośród trzech kandydatów.\n\nPodaj obraz referencyjny postaci, ponieważ służy on do pisania opisów tożsamości postaci, które utrzymują spójność postaci i stylu. Skorzystaj z opcji obrazów dla poszczególnych postaci, jeśli jeden arkusz nie obejmuje wszystkich postaci.",
+ "source_sha256": "be8a242523529ffc50ece9c120c7cfc0f91525b05b8d63e36bebdafd39a58393",
+ "summary": "Manga2Animate to wieloagentowy pipeline, który zamienia strony mangi w animację w etapach scenariusza, storyboardu i wideo; agent-recenzent sprawdza każdy etap względem kadrów źródłowych. Kod jest otwarty na GitHubie, a dane ewaluacyjne są opublikowane, w tym badanie użytkowników z 37 osobami oraz porównanie storyboardów w parach według 13 kryteriów.",
+ "title": "Wydano jako open source pipeline agentowy Manga2Animate do animacji mangi",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

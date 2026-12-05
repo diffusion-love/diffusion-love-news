@@ -1,0 +1,11 @@
+{
+ "id": "n-f0729c5c16",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Przeczytaj kartę modelu i README upstream, a następnie wybierz ścieżkę integracji zgodną z wstępnie wytrenowanym modelem bazowym, a nie z przepływem opartym na szablonie czatu.\n\nW przypadku Transformers zainstaluj udokumentowany stos referencyjny, załaduj tokenizer i checkpoint causal-LM z włączonym remote code, wagami BF16 i automatycznym device map.\n\nDo serwowania użyj obsługiwanej konfiguracji vLLM lub SGLang i wysyłaj żądania completion; zweryfikuj zachowanie generacji na reprezentatywnych promptach, zanim podłączysz interfejs dla użytkowników.\n\nPrzy eksperymentach na Apple silicon pobierz osobną konwersję MLX do izolowanego środowiska, sprawdź jej kod niestandardowy i uruchom jej ograniczony przykład inferencji, zanim na niej oprzesz pracę.\n\nTraktuj wyjście jako surowe dokończenia modelu bazowego: dodaj kontrolę po treningu i zachowania dla docelowego zadania, a następnie ją przetestuj przed użyciem produkcyjnym.\n\nUżywaj opublikowanych protokołów WikiWebFacts i HardMultiQA jako odtwarzalnych wejść do rosyjskiej ewaluacji faktograficznej, ale dodaj niezależną ewaluację dla zamierzonej dziedziny.\n\nPrzypinaj i recenzuj społecznościowy kod konwersji oraz rewizję źródłową osobno od wag upstream; konwersja MLX wykonuje lokalny kod modelu i nie implementuje MTP.",
+ "source_sha256": "27b46114782cee3e5dae694efdf1092e42ca3fa3d8332fd8771baf1673159a95",
+ "summary": "Strona modelu upstream stwierdza, że checkpoint jest wstępnie wytrenowany i nie ma post-treningu ani alignmentu.",
+ "title": "Udokumentowano checkpoint bazowy AliceAI-Foundation-80B-A3B-Base",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

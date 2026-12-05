@@ -1,0 +1,11 @@
+{
+ "id": "n-dd6e6e29d3",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Zainstaluj rozszerzenie ComfyUI-Steppe przez ComfyUI-Manager lub wykonując w terminalu polecenie comfy node install steppe.\n\nPobierz wybrany checkpoint (steppe_wan_2_1_200M_1step.safetensors, steppe_wan_2_1_200M_base.safetensors lub steppe_wan_2_1_20M_1step.safetensors) do katalogu ComfyUI/models/latent_upscale_models.\n\nWstaw węzeł Steppe Upscale Latent w ComfyUI bezpośrednio między wyjściem latent z KSamplera a węzeł VAE Decode.\n\nUstaw współczynnik skali na 2x i w razie potrzeby dostosuj warunkowanie cech wysokiej częstotliwości (HFF), jeśli przed dekodowaniem do przestrzeni pikseli wymagana jest regulacja ostrości.\n\nUżywaj steppe_wan_2_1_200M_1step.safetensors jako domyślnego modelu w standardowych przepływach generowania, ponieważ w jednym przejściu w przód dorównuje wiernością generowania modelowi bazowemu.\n\nWybierz steppe_wan_2_1_20M_1step.safetensors, gdy generujesz bardzo wysokorozdzielcze płótna lub przetwarzasz strumieniowe klatki wideo w czasie rzeczywistym przy ścisłych limitach VRAM.\n\nPołącz dwa kolejne przejścia 2x skalowania latent, aby uzyskać łączne skalowanie 4x bez pośrednich kodowań i dekodowań VAE w przestrzeni pikseli.",
+ "source_sha256": "bf6cfc0d4513a5b9570c19d599000027bda840650c9ad349ede59ab1000e269a",
+ "summary": "TensorForger wydał Steppe-Wan2.1, generatywny skaler latent 2x działający bezpośrednio w przestrzeni VAE Wan 2.1, z wariantami 222M (bazowy), 222M (destylowany do jednego kroku) oraz lekkim 19.5M.",
+ "title": "Wydano skaler latent Steppe-Wan2.1 działający w przestrzeni latent",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

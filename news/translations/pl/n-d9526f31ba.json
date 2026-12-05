@@ -1,0 +1,11 @@
+{
+ "id": "n-d9526f31ba",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Załaduj pipeline ekstrakcji cech audio i tekstu, używając open_clip z przeszkolonym checkpointem CLAP2, aby zainicjalizować wielomodalną przestrzeń osadzeń.\n\nWyodrębnij znormalizowane osadzenia audio z lokalnej biblioteki muzycznej, przepuszczając fale dźwiękowe przez enkoder audio o zmiennej długości, bez ręcznego dopełniania do stałej długości.\n\nZakoduj naturalnojęzykowe zapytania wyszukiwania, takie jak gatunek, nastrój lub opis instrumentu, we wspólnej przestrzeni osadzeń i oblicz podobieństwo iloczynu skalarnego z wcześniej wyliczonymi wektorami utworów, aby zwrócić najlepiej ocenione wyniki.\n\nZmierz opóźnienie inferencji i trafność wyszukiwania dla docelowych gatunków muzycznych względem wyspecjalizowanych checkpointów LAION-CLAP dla muzyki, zanim wdrożysz większe warianty CLAP2, ponieważ starsze, wyspecjalizowane wagi mogą dać lepszą precyzję zero-shot.\n\nZarezerwuj generatywne architektury język-muzyka, takie jak TinyMU, do bogatego tagowania metadanych i opisowych podpisów, a nie do wysokoprzepustowego wyszukiwania wektorowego w dużych bibliotekach muzycznych.",
+ "source_sha256": "2a07302126c5db646184b4825b3b81a267fbe4aa972c13200b3fe7e995738f9a",
+ "summary": "Testy na 2,986 oznaczonych utworach wykazały, że modele kontrastywne, takie jak LAION-CLAP i CLAP2, zapewniają szybsze wyszukiwanie wektorowe niż generatywne modele język-muzyka, takie jak TinyMU.",
+ "title": "Ocena CLAP2 i TinyMU do wyszukiwania muzyki na podstawie tekstu",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}
