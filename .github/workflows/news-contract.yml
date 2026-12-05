@@ -123,3 +123,50 @@ jobs:
         run: >-
           python scripts/purge_jsdelivr.py
           --paths-file "$RUNNER_TEMP/changed-news-files.txt"
+
+  # Publish gate: after items reach main (the approval commit), every item is translated into all
+  # twelve site languages in this same run, and the run is red while any translation is missing.
+  # The translation commit is a push to main, so the validate, purge and live-check jobs run again
+  # for it; that second run finds nothing to translate. The daily schedule retries a failed run.
+  translate:
+    needs: validate
+    if: always() && github.event_name != 'pull_request' && (needs.validate.result == 'success' || needs.validate.result == 'skipped')
+    runs-on: ubuntu-latest
+    concurrency:
+      group: translate-news
+      cancel-in-progress: false
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Translate every missing or stale (item, language) pair
+        run: python scripts/translate_items.py publish --since 2026-12-06
+      - name: Rebuild the derived indexes
+        if: always()
+        run: |
+          python scripts/build_news.py
+          python scripts/build_published.py
+      - name: Commit the translations
+        if: always()
+        run: |
+          if git diff --quiet -- news; then
+            echo "no new translations"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- news
+          git commit -qm "translations: publish-time translation into all languages"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      # Items published from 2026-12-06 on must be complete in every language (same day as in the
+      # publish step above). Older items are filled by "translate_items.py backfill"; once it has
+      # finished, drop --since from both steps.
+      - name: Gate - no published item without all translations
+        run: python scripts/translate_items.py check --complete --since 2026-12-06
