@@ -1,0 +1,11 @@
+{
+ "id": "n-1b28d58410",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Individua la versione corrente dell'istanza GitLab self-managed, controllando la dashboard di amministrazione o eseguendo gitlab-rake gitlab:env:info sull'host.\n\nScegli la release di patch corrispondente alla linea di versione attiva: aggiorna 19.5.x a 19.5.1, 19.4.x a 19.4.3, 19.3.x a 19.3.6, 19.2.x a 19.2.9, 19.1.x a 19.1.9, 19.0.x a 19.0.10, oppure la linea legacy da 7.0 fino a 18.11.x a 18.11.13.\n\nEsegui il comando di aggiornamento del package manager o il pull dell'immagine container per applicare la patch di sicurezza, e riavvia i servizi GitLab perché i binari aggiornati abbiano effetto.\n\nControlla i log dei worker Puma e i log degli errori applicativi per individuare errori del compilatore di espressioni regolari o terminazioni anomale dei worker, che indicano tentativi di sfruttamento passati.\n\nApplica subito le release di sicurezza alle istanze GitLab self-managed esposte su internet, perché la remote code execution non autenticata non richiede credenziali né interazione dell'utente.\n\nAggiorna direttamente alla release di patch designata all'interno del ramo minore attivo, per evitare migrazioni di database non necessarie e ridurre i tempi di inattività.\n\nNon affidarti solo alle regole del web application firewall perimetrale o ad altri workaround di configurazione, perché pattern malevoli di espressioni regolari possono essere elaborati attraverso vari percorsi di rendering dei documenti.",
+ "source_sha256": "3260980ac476416dbf01519ee745742759a4c39907daef5733d2aa1508e43e7e",
+ "summary": "GitLab ha pubblicato la release di patch d'emergenza 19.5.1, insieme ai backport fino alla versione 18.11.13, per risolvere la CVE-2026-110264: un integer overflow di gravità massima nel compilatore di espressioni regolari che consente la remote code execution non autenticata sui server self-managed.",
+ "title": "GitLab corregge una vulnerabilità critica di RCE non autenticata nelle versioni da 7.0 a 19.5",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

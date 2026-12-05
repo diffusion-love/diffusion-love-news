@@ -1,0 +1,11 @@
+{
+ "id": "n-128d7dba17",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Ottieni i pesi del modello base DeepSeek-R1-Distill-Qwen-1.5B in formato safetensors.\n\nApplica la patch di rotazione delle colonne da 603 KB direttamente alle 205 colonne dei pesi mlp.down_proj designate, senza modificare l'architettura del modello né il codice di inferenza.\n\nEsegui la valutazione del modello con decodifica greedy (temperature=0, presence_penalty=0) per generare tracce di ragionamento concise senza loop di limite dei token.\n\nValuta i modelli con decodifica greedy deterministica (temperature=0, presence_penalty=0) anziché affidarti alle penalità di campionamento, poiché SGNE-CC è ottimizzata specificamente per stabilizzare i percorsi di ragionamento greedy.\n\nVerifica che le norme euclidee delle colonne in mlp.down_proj restino preservate entro lo 0.16% di varianza dopo l'arrotondamento BF16, per garantire la stabilità numerica e prevenire il degrado delle rappresentazioni interne.",
+ "source_sha256": "f1b7b35fb78e80c94a02b3e31a187c26734b808213279c8a94f367430df5f5a2",
+ "summary": "La tecnica di modifica dei pesi SGNE-CC (Spherical Gated Norm-preserving Edit, Column-Constrained) è stata applicata a DeepSeek-R1-Distill-Qwen-1.5B ruotando 205 colonne di proiezione down nei livelli MLP. La patch da 603 KB, senza addestramento, preserva le norme euclidee delle colonne e riduce i loop di auto-verifica ripetitiva e la lunghezza delle tracce di ragionamento in decodifica greedy deterministica.",
+ "title": "Modifica dei pesi SGNE-CC v2 a colonne vincolate portata su DeepSeek-R1-Distill-Qwen-1.5B",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

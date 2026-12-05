@@ -1,0 +1,11 @@
+{
+ "id": "n-06424c567d",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Clona il repository (git clone git@github.com:ramazan793/AGORA.git), poi crea un ambiente Python 3.10 con uv venv e installa le dipendenze pure Python con uv sync --inexact.\n\nCompila o installa le estensioni CUDA che uv non risolve (gsplat, i fork diff_gaussian_rasterization, simple_knn, pytorch3d, nvdiffrast, tra le altre) rispetto al tuo toolkit CUDA; gli autori hanno usato CUDA 11.8. Se hai già un ambiente GGHead/EG3D compatibile, esegui scripts/setup_cuda_deps.sh con SRC che punti al suo site-packages.\n\nEsegui gli script con uv run --no-sync. Usa il percorso di inferenza del repository per generare un avatar da un latente casuale e riprodurlo con un video guida.\n\nNon eseguire mai un uv sync nudo dopo aver installato le estensioni CUDA: rimuove i pacchetti non dichiarati in pyproject.toml e cancellerebbe i fork compilati installati a parte. Usa uv sync --inexact o uv pip install quando aggiungi una dipendenza.\n\nMantieni NumPy alla versione fissata 1.24.3. Le estensioni compilate sono costruite contro NumPy 1.x e NumPy 2.x le rompe. Gli autori hanno testato con Python 3.10.14 e PyTorch 2.4.1 (CUDA 11.8) su GPU NVIDIA RTX 6000 Ada.",
+ "source_sha256": "1482854474144d485533fc401ff96fea8cbab95e01b16a81af808a3f2d44aeac",
+ "summary": "Un treno autonomo cinese porterebbe un finto conducente seduto in cabina senza alcun comando, solo per calmare i passeggeri. La morale è che il lavoro umano resta, ma è piuttosto noioso.",
+ "title": "Finto conducente siede su un treno autonomo cinese per rassicurare i passeggeri",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

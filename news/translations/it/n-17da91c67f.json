@@ -1,0 +1,11 @@
+{
+ "id": "n-17da91c67f",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Parti da una policy di base addestrata su dati di teleoperazione (la pagina usa π0.5). Raccogli traiettorie reali e conserva gli stati salvati del world model per i suoi punti decisionali.\n\nEsegui una ricerca con backtracking dell'esperienza: ripristina gli stati salvati del world model da tentativi reali e simulati, prova altri chunk di azioni e lascia che MCTS concentri più risorse sulle decisioni in cui azioni diverse portano a esiti diversi.\n\nConfronta gli esiti dei rami fratelli che partono dallo stesso stato e usa i confronti come etichette a livello di azione per migliorare la policy, senza un modello di valore.\n\nContinua a raccogliere dati reali mentre la policy si addestra e usali per fare fine-tuning del world model (GE-Sim 2.0), così le ricerche successive girano su un simulatore più accurato.\n\nAggiorna il world model con i nuovi dati reali mentre la policy si addestra. Gli autori riportano un errore open-loop più basso (da 19.52 a 12.96) e un tasso di successo più alto nel Ball Tossing (da 26.67% a 40.00%) rispetto a un world model congelato.\n\nQuando confronti con i metodi precedenti, eseguili sullo stesso world model e con la stessa policy di partenza. Gli autori hanno reimplementato RISE su GE-Sim 2.0, così il divario riflette la ricerca con backtracking e la supervisione strutturata ad albero.",
+ "source_sha256": "a802204a339b647b866db2786e2ba828f1b78b7e85704db09be603716ad983ca",
+ "summary": "Rollback ripristina gli stati salvati del world model, si ramifica in chunk di azioni alternativi e usa MCTS e i confronti tra rami fratelli per produrre etichette a livello di azione senza un modello di valore. Su un robot bimanuale Genie-02 ha superato la baseline più forte di 10.67 a 11.85 punti in Jenga, Ball Tossing e Tabletop Curling.",
+ "title": "AgiBot Research presenta Rollback, RL basato su world model senza modello di valore",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

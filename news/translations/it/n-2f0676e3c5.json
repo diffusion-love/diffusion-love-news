@@ -1,0 +1,11 @@
+{
+ "id": "n-2f0676e3c5",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Fornisci un'immagine RGB di input insieme a un trimap corrispondente, generato dall'utente o dal modello, che specifichi le zone di primo piano certo, di sfondo certo e di transizione sconosciuta.\n\nConcatena i canali RGB, la maschera trimap e l'alpha rumoroso iniziale in un unico tensore di token spaziali, allineato al patch embedding nativo del transformer di diffusione nel pixel space.\n\nEsegui un singolo passaggio in avanti attraverso il backbone del transformer di diffusione nel pixel space per prevedere il matte alpha, senza cicli di campionamento iterativi.\n\nElabora il matte previsto tramite il modulo LayerShift per calibrare l'opacità regionale e l'High-Pass Refiner per ripristinare i dettagli ad alta frequenza dei bordi.\n\nUsa la diffusione nel pixel space anziché i modelli di diffusione latente (LDM) quando esegui il matting di dettagli fini come i capelli e i tessuti trasparenti, per evitare artefatti irreversibili della compressione VAE.\n\nAssicurati che i trimap definiscano chiaramente le regioni certe di primo piano e di sfondo, così che il modulo di calibrazione LayerShift possa stimare e normalizzare con precisione l'opacità regionale.\n\nUsa l'inferenza con un solo passaggio in avanti anziché il campionamento di diffusione in più passaggi, per ridurre al minimo la latenza computazionale nei flussi di elaborazione delle immagini in produzione.",
+ "source_sha256": "02a0df0d8847a582777e339d13de39421c6ab6e5b274150b8273899d24e40626",
+ "summary": "PixelMatte abbina i transformer di diffusione nel pixel space a LayerShift e al raffinamento high-pass per ridurre gli errori SAD e di gradiente dal 24% al 44% rispetto a RenderMatte su P3M-500-NP e AM-2K.",
+ "title": "PixelMatte dimostra benchmark di matting con diffusione in un solo passaggio",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}
