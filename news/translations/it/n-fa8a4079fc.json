@@ -1,0 +1,11 @@
+{
+ "id": "n-fa8a4079fc",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Installa uno stack Diffusers aggiornato e una versione compatibile di Transformers prima di caricare il modello.\n\nCarica Qwen/Qwen-Image-Edit-2511 con QwenImageEditPlusPipeline su CUDA, poi passa la lista delle immagini di input e un prompt di modifica esplicito.\n\nPer l'adapter di terze parti esaminato, carica i pesi LoRA solo dopo aver caricato il modello base 2511, e rispetta le sue restrizioni separate di accesso e di contenuto.\n\nPer correzioni difficili del testo, marca la regione di destinazione e fai correzioni successive e piccole, invece di aspettarti che una sola modifica risolva ogni dettaglio.\n\nUsa il modello 2511 quando la modifica richiede più immagini sorgente; tieni gli input immagine in una lista, anche per una chiamata con una sola immagine nelle implementazioni che richiedono una lista.\n\nScrivi esplicitamente i vincoli di conservazione: indica cosa deve restare invariato, come identità, posa, illuminazione, tipografia o sfondo.\n\nDividi le trasformazioni complesse in due o tre modifiche più piccole per ridurre la deriva non voluta.\n\nNon dare per scontato che un modello da 20B fortemente quantizzato più l'encoder di testo funzioni bene con 6 GB di VRAM; i professionisti consigliano una precisione meno aggressiva o hardware più capace per le modifiche impegnative.",
+ "source_sha256": "f3a05207adc92296eee9da85f56ddeb896a1fd53f59b66131c00438708b52064",
+ "summary": "Esiste uno Space di Hugging Face per una demo di Qwen Image Edit.",
+ "title": "Demo Space di Qwen Image Edit",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}
