@@ -1,0 +1,11 @@
+{
+ "id": "n-880d196e75",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Choisissez PTQ1_0 sur NVIDIA avec le fork llama.cpp de PrismML, PQ2_0 pour la voie Apple Metal documentée, ou Q2_0 si vous utilisez llama.cpp standard.\n\nClonez le dépôt de démonstration Bonsai maintenu, exécutez son script de configuration pour votre plateforme, puis lancez le lanceur llama-server fourni.\n\nUtilisez l'échantillonnage en mode raisonnement avec une température de 1.0, top-p 0.95, top-k 20 et un min-p explicite à 0 ; utilisez un effort de raisonnement moyen lorsque des réponses plus courtes et une latence plus faible comptent.\n\nDimensionnez la mémoire pour le cache KV et les tampons d'exécution, et pas seulement pour les environ 6 GB de poids de base ; choisissez une longueur de contexte adaptée à la machine.\n\nUtilisez la variante MTP lorsque le débit de décodage compte, mais mesurez séparément les charges de travail riches en prompt, car MTP peut réduire le débit de préremplissage.\n\nUtilisez Q2_0 avec une version récente de llama.cpp standard ; utilisez le fork supporté de PrismML pour PTQ1_0 et PQ2_0 plutôt que de supposer qu'un chargeur plus ancien implémente les transformations requises.",
+ "source_sha256": "34aa5e191940dcb05f38196fac8d725a1cea9ef50145234142a99bbf42661347",
+ "summary": "Le modèle a été publié le 24 novembre comme modèle d'agent local de 27B avec un contexte natif de 262K ; le chiffre de 5.93 GB ne couvre que les poids PTQ1_0 et non la mémoire complète nécessaire au service.",
+ "title": "Ternary Bonsai 2.5 : une version ternaire de 5.93 GB de Qwen3.8-27B",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

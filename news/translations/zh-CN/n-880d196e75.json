@@ -1,0 +1,11 @@
+{
+ "id": "n-880d196e75",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "在 NVIDIA 上使用 PrismML 的 llama.cpp 分支时选择 PTQ1_0；如果走官方文档中的 Apple Metal 路线，则选择 PQ2_0；若使用原版 llama.cpp，则选择 Q2_0。\n\n克隆维护中的 Bonsai 演示仓库，运行其平台安装脚本，然后启动所提供的 llama-server 启动器。\n\n使用思考模式采样，temperature 设为 1.0，top-p 为 0.95，top-k 为 20，并显式将 min-p 设为 0；当更看重较短的回复和更低的延迟时，使用中等推理强度。\n\n内存预算需要同时考虑 KV cache 和运行时缓冲区，而不仅仅是约 6 GB 的基础权重；选择与机器内存相匹配的上下文长度。\n\n当解码吞吐量很重要时使用 MTP 变体，但要单独测量提示词较多的工作负载，因为 MTP 可能降低预填充（prefill）吞吐量。\n\n使用 Q2_0 时请搭配较新的原版 llama.cpp 构建；使用 PTQ1_0 和 PQ2_0 时请采用 PrismML 支持的分支，不要假设较旧的加载器已经实现了所需的转换。",
+ "source_sha256": "34aa5e191940dcb05f38196fac8d725a1cea9ef50145234142a99bbf42661347",
+ "summary": "该模型于 11 月 24 日发布，是一款可本地运行的 27B 智能体模型，原生上下文长度为 262K；5.93 GB 这一数字仅涵盖 PTQ1_0 权重，并不代表完整的服务部署内存占用。",
+ "title": "Ternary Bonsai 2.5：基于 Qwen3.8-27B 的 5.93 GB 三值模型发布",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

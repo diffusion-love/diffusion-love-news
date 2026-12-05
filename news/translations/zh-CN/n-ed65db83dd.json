@@ -1,0 +1,11 @@
+{
+ "id": "n-ed65db83dd",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "在 NVIDIA 上选择 PTQ1_0，并使用 PrismML 的 llama.cpp 分支；若使用文档记载的 Apple Metal 路线，则选择 PQ2_0；若使用原版 llama.cpp，则选择 Q2_0。\n\n克隆维护中的 Bonsai 演示仓库，运行其平台对应的安装脚本，然后启动随附的 llama-server 启动器。\n\n使用思考模式采样，设置 temperature 为 1.0、top-p 为 0.95、top-k 为 20，并明确将 min-p 设为 0；如果更看重较短的回复和较低的延迟，则使用中等强度的推理（medium reasoning effort）。\n\n内存预算需要同时计入 KV 缓存和运行时缓冲区，而不仅仅是约 6 GB 的基础权重；请选择与机器相匹配的上下文长度。\n\n如果更关注解码吞吐量，可以使用 MTP 变体，但应单独测试以提示词为主的工作负载，因为 MTP 可能会降低预填充（prefill）吞吐量。\n\n对于原版 llama.cpp 的当前构建版本，请使用 Q2_0；对于 PTQ1_0 和 PQ2_0，请使用 PrismML 支持的分支，而不要假定旧版加载器已实现所需的变换。",
+ "source_sha256": "d329cdf605316a8d300bbc2e3da87d548fb7cef7ee6f4399eff32ace0f3f7b27",
+ "summary": "官方 RTX 5090 数据表显示，启用可选的 MTP 草稿生成后，解码速度从每秒 174 个词元提升至 305 个词元，而 2K 提示词的预填充速度则从每秒 3,854 个词元降至 2,998 个词元。",
+ "title": "Ternary Bonsai 2.5 MTP 在厂商测试中提升了 RTX 5090 的解码性能",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}
