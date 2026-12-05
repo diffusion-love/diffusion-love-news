@@ -1,0 +1,11 @@
+{
+ "id": "n-f5383f6970",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Instalirajte ekstenziju iz ComfyUI Manager-a, zatim ponovo pokrenite ComfyUI; alternativno, klonirajte je u `ComfyUI/custom_nodes` i instalirajte `requirements.txt` pomoću sopstvenog Python interpretera ComfyUI-ja.\n\nZa uvećavanje povežite IMAGE batch sa RTX Video Super Resolution, izaberite metodu promene veličine i režim kvaliteta, zatim pošaljite `upscaled_images` na čuvanje ili na naredni čvor.\n\nZa interpolaciju kadrova dostavite najmanje dva uređena kadra čvoru RTX Video Frame Generation i enkodirajte izlaz u režimu množioca na brzini izvornih kadrova pomnoženoj odabranim množiocem, kako bi se sačuvalo trajanje.\n\nZa konverziju iz SDR u HDR pošaljite dekodirane kadrove kroz RTX Video HDR i podesite naredni enkoder ili alat za slike da rezultat tumači kao BT.2020/HLG ili BT.2020/PQ, a ne kao SDR.\n\nKada su potrebna sva tri efekta, koristite dokumentovani redosled završne obrade: Super Resolution, zatim Frame Generation, pa HDR.\n\nZa duge HDR poslove obrađujte kadrove u delovima i spajajte rezultate kako bi se ograničila upotreba memorije.\n\nNemojte tretirati izlaz HDR čvora kao obične SDR/sRGB podatke; sačuvajte izabranu HDR transfer funkciju u narednom enkoderu.\n\nZa višegrafički rad sa različitim tipovima NvVFX efekata, jedan praktičar preporučuje fazno procesiranje: završite jedan tip efekta, zatvorite ga, pa pokrenite sledeći, jer se izbor GPU-a prijavljuje kao globalan za ceo SDK.",
+ "source_sha256": "fe5c20a3ed1deb7818bcdfefb357e0fb2595733889d1ad239f6d1d6dbc09e830",
+ "summary": "Ekstenzija za ComfyUI donosi čvorove RTX Video Super Resolution, Frame Generation i HDR za lokalne RTX tokove rada; dokumentovano ograničenje za Super Resolution je 4× uvećanje ili ciljne dimenzije od 8192 piksela.",
+ "title": "NVIDIA RTX VFX čvorovi za ComfyUI donose lokalno uvećavanje, generisanje kadrova i konverziju u HDR",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

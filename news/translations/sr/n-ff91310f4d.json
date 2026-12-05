@@ -1,0 +1,11 @@
+{
+ "id": "n-ff91310f4d",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Izaberite Client režim kada aplikacija mora sama da pokreće svoje agente ili poslovni tok; izaberite Responses režim kada QwenCloud treba da poziva konfigurisani osnovni model. Poslovne alate definišite preko function calling-a.\n\nOtvorite WebSocket sesiju na krajnjoj tački `/api-ws/v1/live` u Singapuru ili Pekingu sa `model=qwen-audio-3.1-live` i Bearer DashScope API ključem.\n\nPošaljite `session.update`, sačekajte `session.updated`, zatim šaljite 16 kHz, 16-bitni mono PCM kodiran u Base64 preko `session.input_audio.append`; dekodirajte vraćene 24 kHz, 16-bitne mono PCM audio delte.\n\nKoristite model za razgovore u realnom vremenu koji zahtevaju delegiranje zadataka, a ne kao podrazumevani izbor za obične jeftine glasovne razgovore.\n\nMigrirajte integracije sa `/api-ws/v1/realtime` na `/api-ws/v1/live`; stara ruta i dalje radi, ali se više ne održava.\n\nEksplicitno završavajte ili izbegavajte neaktivne sesije, jer su tišina i neaktivno vreme naplatljivo trajanje sesije, uz minimum od tri sekunde po konekciji.\n\nRezervišite Qwen-Audio-3.1-Live za glasovne razgovore sa delegiranjem zadataka; vodič QwenCloud-a za izbor modela razlikuje ga od njegovih Realtime modela za obične glasovne asistente i korisničku podršku.",
+ "source_sha256": "6e0ec08649198e8919a5ceab59bb7f6a7e53a52016f0e23fecc0f85e36f6aab5",
+ "summary": "QwenCloud navodi Qwen-Audio-3.1-Live po ceni od 0.000710 USD po sekundi u Singapuru, uz minimalnu naplatu sesije od tri sekunde i do pet istovremenih WebSocket konekcija.",
+ "title": "Qwen-Audio-3.1-Live dokumentuje naplatu sesija i ograničenja konekcija",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}
