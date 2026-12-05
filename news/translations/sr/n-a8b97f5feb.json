@@ -1,0 +1,11 @@
+{
+ "id": "n-a8b97f5feb",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Preduslovi: Python 3.10+, uv i OpenAI API ključ (export OPENAI_API_KEY=...). Podrazumevani recept cilja akcelerator sa oko 40 GB dostupne memorije.\n\nPrevedite opis u program, na primer: uv run compile.py \"Classify sentiment. Return only positive, negative, or neutral.\" -o sentiment.paw. Skripta čuva fajl .paw, instalira ga u lokalni PAW keš i ispisuje njegov ID programa.\n\nInstalirajte izvršno okruženje naredbom pip install programasweights --extra-index-url https://pypi.programasweights.com/simple/, zatim učitajte program pomoću paw.function(\"<program-id>\") i pozovite ga nad ulaznim stringom.\n\nPo želji prilagodite recept zastavicama kao što su --teacher gpt-5.4-mini=800, --steps, --batch-size, --micro-batch-size i --learning-rate. Koristite --print-config da vidite podrazumevane vrednosti.\n\nNa uređajima sa manje memorije od oko 40 GB, koliko podrazumevani recept pretpostavlja, smanjite --micro-batch-size ili uključite --gradient-checkpointing.\n\nSpecifikaciju napišite kao eksplicitnu funkciju ulaz-izlaz, uključujući tačan format izlaza (na primer 'Return only positive, negative, or neutral'), kao što to radi primer iz repozitorijuma.\n\nPonovo pokrećite istu specifikaciju i recept slobodno: mapper resursi i završena sinteza nastavnika se keširaju, pa se gotov rad ponovo koristi. Postavljanje PAW_API_KEY je opciono i podiže limite hostovane kompilacije.",
+ "source_sha256": "e83ffed5d8606afb4b5cd53c5c741b9f4a84a03d4dab8d6a57ff07d921cd4f08",
+ "summary": "Projekat PAW (Program-as-Weights) objavio je Compile by Training, MIT licencirani kompajler. On koristi primere koje generiše nastavnik da bi fino podesio zajednički tumač od 0.6B i proizvodi višekratno upotrebljivu .paw funkciju koja radi lokalno. Kod i playground su javni, a prateći rad je predviđen za sekciju System Demonstrations na EMNLP 2026.",
+ "title": "Compile-by-Training pretvara tekstualne opise u male lokalne neuronske funkcije",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

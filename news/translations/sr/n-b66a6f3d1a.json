@@ -1,0 +1,11 @@
+{
+ "id": "n-b66a6f3d1a",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Klonirajte repozitorijum i napravite okruženje: git clone https://github.com/jsxzs/LIFT.git, napravite Python 3.12 conda okruženje i instalirajte requirements.txt (sa cu126 PyTorch indeksom) plus flash-attention. Apptainer image može se umesto toga napraviti iz fajla env.def.\n\nPreuzmite težine pomoću Hugging Face CLI-ja: osnovni model Wan2.1-Fun-V1.1-1.3B-Control-Camera, LIFT checkpoint (hf download Overdog/LIFT) i, po želji, skup podataka LIFT-Vista (Overdog/LIFT-Vista).\n\nPripremite ulaze: prvi kadar, trajektoriju kamere i raspored poslednjeg kadra kao okvire (bounding box) sa lokalnim tekstualnim promptovima. Počnite od priloženog primera examples/example1, pa generišite snimak.\n\nKoristite režim sa dvostrukim uslovom (trajektorija kamere plus raspored poslednjeg kadra) kada treba da kontrolišete šta se pojavljuje u novootkrivenim oblastima. Koristite režim sa jednim uslovom kada je važna samo putanja kamere. Jedan checkpoint pokriva oba.\n\nNavedite raspored poslednjeg kadra pomoću okvira i lokalnih tekstualnih promptova za svaki objekat. To je interfejs na kojem je model treniran i najviše pomaže pri velikim promenama ugla gledanja.",
+ "source_sha256": "a9f38f10d3e50161b76da79174d05be1d4b9238cf2f4314329c8bdb7796eed4f",
+ "summary": "LIFT dodaje kontrolu rasporeda poslednjeg kadra, zadatu kao okviri objekata i lokalni tekstualni promptovi, kontroli trajektorije kamere u generisanju videa iz slike. Radi pri velikim promenama ugla gledanja i ima režime samo za kameru i za kameru plus raspored. Kod, težine, skup podataka LIFT-Vista i demo su javni.",
+ "title": "Objavljen LIFT okvir za kontrolisano generisanje videa sa kontrolom budućeg rasporeda",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}
