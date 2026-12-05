@@ -91,6 +91,182 @@ class JobsAndIngest(unittest.TestCase):
         self.assertEqual(set(ti.load_json(ti.OUT / "de.json")), {"n-0000000001"})
 
 
+SITE_LOCALES = {"ru", "sr", "es", "pt-BR", "de", "id", "it", "fr", "ja", "pl", "zh-CN", "ko"}
+FILL = {"ru": "я", "zh-CN": "字", "ko": "한", "ja": "あ"}
+
+
+def fake_answer(lang, fields):
+    """A translation that passes check_translation for `lang` without calling any model."""
+    if lang in FILL:
+        return {k: FILL[lang] * len(v) + " " + v for k, v in fields.items()}
+    return {k: "Zdravo " + v for k, v in fields.items()}
+
+
+class Languages(unittest.TestCase):
+    def test_every_site_language_and_only_those(self):
+        self.assertEqual(set(ti.LANGS), SITE_LOCALES)
+        self.assertEqual(len(ti.LANGS), 12)
+
+    def test_every_language_has_an_estimate_ratio(self):
+        self.assertEqual(set(ti.OUT_RATIO), set(ti.LANGS))
+
+    def test_prompt_names_the_language_and_serbian_is_latin(self):
+        self.assertIn("into Brazilian Portuguese", ti.system_prompt("pt-BR"))
+        self.assertIn("Latin script", ti.system_prompt("sr"))
+        self.assertIn("Simplified", ti.system_prompt("zh-CN"))
+        self.assertNotIn("Latin script", ti.system_prompt("de"))
+
+    def test_serbian_in_cyrillic_is_refused(self):
+        source = {"title": "FLUX.2 klein ships"}
+        self.assertEqual(ti.check_translation("sr", source, {"title": "FLUX.2 klein stize"}),
+                         {"title": "FLUX.2 klein stize"})
+        with self.assertRaises(ValueError):
+            ti.check_translation("sr", source, {"title": "FLUX.2 klein стиже"})
+
+    def test_japanese_must_be_japanese(self):
+        source = {"title": "FLUX.2 klein ships"}
+        ti.check_translation("ja", source, {"title": "FLUX.2 klein が登場"})
+        with self.assertRaises(ValueError):
+            ti.check_translation("ja", source, {"title": "FLUX.2 klein ships now"})
+
+
+class PublishGate(unittest.TestCase):
+    """Missing-pair selection, the publish step and the completeness gate, with the API mocked."""
+
+    ID1, ID2 = "n-0000000001", "n-0000000002"
+
+    def setUp(self):
+        import json
+        import tempfile
+        self.tmp = Path(tempfile.mkdtemp())
+        self.saved = (ti.ITEMS, ti.OUT, ti.STATE, ti.ROOT, ti.api)
+        ti.ROOT = self.tmp
+        ti.ITEMS, ti.OUT, ti.STATE = self.tmp / "news" / "items", self.tmp / "news" / "translations", self.tmp / "var"
+        ti.ITEMS.mkdir(parents=True)
+        for item_id in (self.ID1, self.ID2):
+            (ti.ITEMS / f"{item_id}.json").write_text(json.dumps({"id": item_id, **SOURCE}), encoding="utf-8")
+        self.calls = []
+        ti.api = self.fake_api
+
+    def tearDown(self):
+        import shutil
+        ti.ITEMS, ti.OUT, ti.STATE, ti.ROOT, ti.api = self.saved
+        shutil.rmtree(self.tmp)
+
+    def fake_api(self, method, url, body=None):
+        import json
+        self.calls.append((method, url))
+        if url == ti.MESSAGES_API:
+            lang = next(k for k, v in ti.LANGS.items() if f"into {v}." in body["system"])
+            fields = json.loads(body["messages"][0]["content"])
+            text = json.dumps(fake_answer(lang, fields), ensure_ascii=False)
+            return {"stop_reason": "end_turn", "model": ti.MODEL, "content": [{"type": "text", "text": text}]}
+        if method == "POST" and url == ti.API:
+            self.batch = body["requests"]
+            return {"id": "msgbatch_1"}
+        if url == f"{ti.API}/msgbatch_1":
+            return {"id": "msgbatch_1", "processing_status": "ended", "results_url": "results"}
+        if url == "results":
+            lines = []
+            for r in self.batch:
+                lang = next(k for k, v in ti.LANGS.items() if f"into {v}." in r["params"]["system"])
+                fields = json.loads(r["params"]["messages"][0]["content"])
+                text = json.dumps(fake_answer(lang, fields), ensure_ascii=False)
+                lines.append(json.dumps({"custom_id": r["custom_id"], "result": {"type": "succeeded", "message": {
+                    "stop_reason": "end_turn", "model": ti.MODEL, "content": [{"type": "text", "text": text}]}}}))
+            return "\n".join(lines).encode("utf-8")
+        raise AssertionError(f"unexpected call {method} {url}")
+
+    def args(self, **kw):
+        import argparse
+        base = dict(lang=None, only=None, since=None, dry_run=False, mode="auto", max_sync=120, poll=0, timeout=5, chunk=1000)
+        return argparse.Namespace(**{**base, **kw})
+
+    def test_missing_pairs_selects_only_the_gaps(self):
+        corpus = ti.items()
+        sha = ti.source_hash(ti.source_fields(corpus[self.ID1]))
+        for lang, item_id, source_sha in (("de", self.ID1, sha), ("fr", self.ID1, "0" * 64), ("de", self.ID2, sha)):
+            ti.write_json(ti.record_path(lang, item_id), {
+                "id": item_id, "lang": lang, "translation": "machine", "model": "m",
+                "translated_at": "2026-12-05", "source_sha256": source_sha, **GOOD_DE})
+        pairs = ti.missing_pairs(list(ti.LANGS), corpus)
+        self.assertEqual(len(pairs), 12 * 2 - 2)
+        self.assertNotIn(("de", self.ID1), pairs)
+        self.assertNotIn(("de", self.ID2), pairs)
+        self.assertIn(("fr", self.ID1), pairs)  # stale: the English changed
+        self.assertEqual(ti.missing_pairs(["de"], corpus), [])
+        self.assertEqual(ti.missing_pairs(["ja"], corpus, only=[self.ID2]), [("ja", self.ID2)])
+
+    def test_dry_run_estimates_and_calls_nothing(self):
+        self.assertEqual(ti.cmd_publish(self.args(dry_run=True)), 0)
+        self.assertEqual(self.calls, [])
+        est = ti.estimate(ti.missing_pairs(list(ti.LANGS), ti.items()), ti.items())
+        self.assertEqual(est["pairs"], 24)
+        self.assertAlmostEqual(est["usd_batch"], est["usd_standard"] / 2, places=2)
+
+    def test_publish_translates_every_language_and_is_idempotent(self):
+        self.assertEqual(ti.cmd_publish(self.args()), 0)
+        for lang in ti.LANGS:
+            self.assertEqual(set(ti.records(lang)), {self.ID1, self.ID2}, lang)
+            self.assertEqual(set(ti.load_json(ti.OUT / f"{lang}.json")), {self.ID1, self.ID2}, lang)
+        self.assertEqual(len(self.calls), 24)
+        self.assertEqual(ti.cmd_publish(self.args()), 0)
+        self.assertEqual(len(self.calls), 24)  # nothing missing: no further API call
+
+    def test_publish_fails_while_a_pair_is_missing(self):
+        real = self.fake_api
+
+        def refuse_japanese(method, url, body=None):
+            if url == ti.MESSAGES_API and "into Japanese." in body["system"]:
+                return {"stop_reason": "end_turn", "content": [{"type": "text", "text": '{"title": "x", "summary": "y"}'}]}
+            return real(method, url, body)
+        ti.api = refuse_japanese
+        self.assertEqual(ti.cmd_publish(self.args()), 1)
+        self.assertEqual(ti.records("ja"), {})
+        self.assertEqual(set(ti.records("ko")), {self.ID1, self.ID2})
+        ti.api = real
+        self.assertEqual(ti.cmd_publish(self.args()), 0)  # the next run fills only the gap
+        self.assertEqual(set(ti.records("ja")), {self.ID1, self.ID2})
+
+    def test_gate_fails_until_translations_exist(self):
+        import argparse
+        ti.write_json(ti.ROOT / "news" / "_published.json", {"schema": "published-v1", "items": {
+            self.ID1: {"published": "2026-12-06", "modified": "2026-12-06", "locales": {}},
+            self.ID2: {"published": "2026-11-01", "modified": "2026-11-01", "locales": {}}}})
+        gate = argparse.Namespace(complete=True, since="2026-12-06")
+        self.assertEqual(ti.cmd_check(gate), 1)
+        self.assertEqual(ti.incomplete(ti.items(), "2026-12-06"), [f"{lang}/{self.ID1}: no fresh translation" for lang in ti.LANGS])
+        ti.cmd_publish(self.args(only=[self.ID1]))
+        self.assertEqual(ti.incomplete(ti.items(), "2026-12-06"), [])
+        self.assertEqual(ti.cmd_check(gate), 0)  # the older item is outside --since
+        self.assertEqual(len(ti.incomplete(ti.items(), None)), 12)  # without --since the older item counts
+        # publish --since leaves the older item to the backfill
+        self.assertEqual(ti.cmd_publish(self.args(since="2026-12-06")), 0)
+        self.assertEqual(ti.cmd_publish(self.args(since="2026-12-06")), 0)
+        self.assertEqual(ti.records("de").keys(), {self.ID1})
+
+    def test_backfill_uses_batches_and_resumes(self):
+        self.assertEqual(ti.cmd_backfill(self.args(chunk=10)), 0)
+        for lang in ti.LANGS:
+            self.assertEqual(set(ti.records(lang)), {self.ID1, self.ID2}, lang)
+        self.assertEqual(ti.pending_batches(), [])
+        self.assertFalse(any(url == ti.MESSAGES_API for _, url in self.calls))
+        before = len(self.calls)
+        self.assertEqual(ti.cmd_backfill(self.args(chunk=10)), 0)
+        self.assertEqual(len(self.calls), before)
+
+    def test_backfill_collects_a_batch_left_pending_by_an_interrupted_run(self):
+        corpus = ti.items()
+        pairs = ti.missing_pairs(list(ti.LANGS), corpus)
+        ti.submit_batch(pairs, corpus)  # the run was cut after submitting
+        self.assertEqual(ti.pending_batches(), ["msgbatch_1"])
+        posts = lambda: sum(1 for m, u in self.calls if m == "POST" and u == ti.API)
+        self.assertEqual(ti.cmd_backfill(self.args()), 0)
+        self.assertEqual(posts(), 1)  # resumed: collected, did not submit the same pairs again
+        self.assertEqual(ti.pending_batches(), [])
+        self.assertEqual(set(ti.records("pl")), {self.ID1, self.ID2})
+
+
 class StoredTranslations(unittest.TestCase):
     def test_committed_translations_are_valid_and_bundles_current(self):
         if not ti.OUT.is_dir():

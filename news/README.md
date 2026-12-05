@@ -48,8 +48,10 @@ the newest news of those tags. A work that exists only in a Telegram channel lin
 ### Translations
 
 The items are written in English. `translations/` holds machine translations into the site's
-other languages (`ru`, `zh-CN`, `es`, `de`, `fr`, `ko`), made by
-`scripts/translate_items.py` with the Anthropic Message Batches API. Only `title`, `summary`,
+other languages (all twelve non-English locales of the site: `ru`, `sr`, `es`, `pt-BR`, `de`,
+`id`, `it`, `fr`, `ja`, `pl`, `zh-CN`, `ko`), made by `scripts/translate_items.py` with the
+Anthropic API (`claude-haiku-5-5`). Serbian is written in Latin script, Portuguese is Brazilian,
+Chinese is Simplified; the checks refuse Cyrillic Serbian. Only `title`, `summary`,
 `research_notes` and `evolution.summary` (stored as `evolution_summary`) are translated; every
 other field is read from the English item. Each record carries `translation: "machine"`, the
 `model`, `translated_at` and `source_sha256` — the SHA-256 of the English fields it was made
@@ -58,6 +60,36 @@ matches the item is stale: it is still served, `_index.json` marks it `fresh: fa
 next `submit` replaces it. A translation is written only if URLs, inline code and model/version
 names survived unchanged. `tests/test_translate_items.py` checks the records and that both
 derived files are current.
+
+#### Translation is part of publishing
+
+An item is not finished until it exists in all twelve languages. The `translate` job of
+`.github/workflows/news-contract.yml` runs after every push to main (and on the daily schedule):
+
+1. `translate_items.py publish --since 2026-12-06` translates every missing or stale
+   (item, language) pair. A few pairs (new items) go through the synchronous Messages API and are
+   ready when the command returns; more than 120 pairs go through a batch that the command waits
+   for. It exits 1 while any pair is still missing.
+2. The derived indexes are rebuilt and the translations are committed to main.
+3. `translate_items.py check --complete --since 2026-12-06` fails the run if an item published from
+   that day on lacks a fresh translation in any language. The key is the repository secret
+   `ANTHROPIC_API_KEY`; without it the job is red ("not checked", exit 2), never silently green.
+
+An English edit changes the source hash, so the same job re-translates the changed item.
+
+#### Backfill of the older items
+
+```
+py -3 scripts/translate_items.py backfill --dry-run   # pairs, tokens and the cost estimate; no API call
+py -3 scripts/translate_items.py backfill             # needs ANTHROPIC_API_KEY
+```
+
+`backfill` translates only the missing or stale pairs, through Message Batches in chunks of
+`--chunk` requests (default 1000), and waits for each. It is idempotent and resumable: submitted
+batches are recorded in `var/translate/pending.json` and collected first on the next run, and
+the pairs to send are always recomputed from the records on disk. A pair that fails the checks is
+kept under `var/translate/rejected/` and retried by the next run. When it has finished, drop
+`--since` from both steps of the `translate` job so older items are gated too.
 
 ## Item schema (v1.4)
 
