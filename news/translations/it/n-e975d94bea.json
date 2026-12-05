@@ -1,0 +1,11 @@
+{
+ "id": "n-e975d94bea",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Usa una GPU consumer Blackwell (GB10, sm_121, o serie RTX 50, sm_120). Clona il fork con `git clone https://github.com/IST-DASLab/disaggregated-llama.cpp.git llama.cpp && cd llama.cpp`.\n\nCompila con CUDA: `cmake -B build -DLLAMA_BUILD_BORINGSSL=ON -DGGML_CUDA=ON -DCMAKE_BUILD_TYPE=Release`, poi `cmake --build build -j`.\n\nAvvia il server con un decoder e il repo di prefill: `./build/bin/llama-server -ngl 99 -hf unsloth/Qwen3.8-27B-GGUF:IQ1_S --odp-blocks ISTA-DASLab/Qwen3.8-27B-disaggregated-NVFP4-prefill`. Entrambe le metà vengono scaricate dall'Hub, e la variante di prefill viene scelta in base al decoder. Per un decoder locale, sostituisci `-hf ...` con `-m path/to/decoder.gguf`.\n\nAbbina ogni variante di prefiller al decoder GGUF con cui è stata addestrata, perché ciascun prefiller completa uno specifico checkpoint di decodifica. Controlla la riga di log del server 'odp: prefill variant ...' per confermare quale variante è stata scelta.\n\nNon toccare il micro-batch (-ub). È stato portato a 8192 così che il checkpoint venga letto in streaming una volta per batch, e un batch più piccolo significa più caricamenti dall'SSD.\n\nPer il benchmark, passa `-cram 0 -ctxcp 0`. Altrimenti il server divide i prompt per salvare lo stato ricorrente, e ogni divisione rilegge in streaming l'intero checkpoint dall'SSD.\n\nSe fissi un'architettura CUDA, usa 120a o 121a. I target 120/121 semplici o la famiglia 120f non riescono ad assemblare la MMA FP4 a scala a blocchi.",
+ "source_sha256": "a01e960f53458afd97218bfb3fa725f9fde160f722690d1b4afb04e61cedad00",
+ "summary": "I ricercatori hanno rilasciato un checkpoint di prefill NVFP4 per Qwen3.8-27B che viene letto in streaming dall'SSD e si abbina a decoder GGUF da 1–2 bit. La model card indica che i kernel rilasciati danno circa 1.3x di speedup e che il prefiller recupera circa la metà dell'accuratezza persa con una quantizzazione aggressiva.",
+ "title": "La quantizzazione disaggregata separa prefill e decodifica su quantizzazioni diverse",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

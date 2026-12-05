@@ -1,0 +1,11 @@
+{
+ "id": "n-d9526f31ba",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Carica la pipeline di estrazione delle feature audio e testo usando open_clip con il checkpoint preaddestrato CLAP2, per inizializzare lo spazio di embedding multimodale.\n\nEstrai gli embedding audio normalizzati dell'intera libreria musicale locale, elaborando le forme d'onda tramite l'encoder audio a lunghezza variabile, senza padding manuale a lunghezza fissa.\n\nCodifica le query di ricerca in linguaggio naturale, come descrizioni di genere, mood o strumento, nello spazio di embedding condiviso e calcola la similarità a prodotto scalare rispetto ai vettori delle tracce precalcolati, per restituire i risultati in cima alla classifica.\n\nConfronta latenza di inferenza e accuratezza di retrieval sui generi musicali target con i checkpoint specializzati LAION-CLAP per la musica, prima di distribuire varianti CLAP2 più grandi, perché pesi più vecchi e specializzati possono dare una precisione zero-shot superiore.\n\nRiserva le architetture generative musica-linguaggio come TinyMU al tagging ricco di metadati e alla didascalia descrittiva, anziché alla ricerca vettoriale ad alto throughput su grandi librerie musicali.",
+ "source_sha256": "2a07302126c5db646184b4825b3b81a267fbe4aa972c13200b3fe7e995738f9a",
+ "summary": "Il benchmark su 2,986 tracce etichettate ha mostrato che i modelli contrastivi come LAION-CLAP e CLAP2 offrono una ricerca vettoriale più veloce rispetto ai modelli generativi musica-linguaggio come TinyMU.",
+ "title": "Valutazione di CLAP2 e TinyMU per il retrieval musicale basato su testo",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

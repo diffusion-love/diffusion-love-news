@@ -1,0 +1,11 @@
+{
+ "id": "n-d8c58ce3d2",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Installa l'extra PyTorch stabile con `uv pip install \"transformers[torch]\"`, oppure segui le indicazioni di installazione per un altro backend.\n\nAvvia l'inferenza con una pipeline per task e un modello dell'Hub; sostituiscila con le API specifiche di modello e processore quando il carico di lavoro richiede più controllo.\n\nCarica un'architettura compatibile tramite `AutoModel`, `AutoConfig` o `AutoTokenizer` con `from_pretrained()`; le classi Auto deducono l'architettura dal modello fornito.\n\nPer un aggiornamento che deve preservare il comportamento precedente dei kernel, passa `use_kernels=False` a `from_pretrained`; altrimenti verifica il nuovo default sull'hardware di destinazione.\n\nPrima di scrivere o aggiornare codice v5, controlla la versione installata, leggi la documentazione versionata corrispondente e la guida alla migrazione v5, invece di affidarti alle API più vecchie.\n\nLeggi la model card sull'Hub di ogni modello selezionato, perché i modelli possono richiedere argomenti specifici o una versione minima di Transformers.\n\nRigenera le cache video di Molmo2 dopo l'aggiornamento, perché il campionamento dei frame può dare risultati diversi dalle release precedenti.",
+ "source_sha256": "f150258312997749edc9d39e53d007b9c60024550eda95c9ca461bce7fbb6f65",
+ "summary": "Transformers v5.25.0 amplia le architetture supportate, rende il pacchetto kernels e il caricamento dei kernel il percorso di installazione normale e modifica il comportamento di Molmo2 per i frame video e per gli indici di pooling.",
+ "title": "Transformers v5.25.0 cambia i default dei kernel e il comportamento di Molmo2",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

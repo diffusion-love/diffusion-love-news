@@ -1,0 +1,11 @@
+{
+ "id": "n-c780b6eaa2",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Clonare il repository (git clone git@github.com:ramazan793/AGORA.git), quindi creare un ambiente Python 3.10 con uv venv e installare le dipendenze pure-Python con uv sync --inexact.\n\nCompilare o installare le estensioni CUDA che uv non risolve (gsplat, i fork diff_gaussian_rasterization, simple_knn, pytorch3d, nvdiffrast, tra le altre) rispetto al proprio toolkit CUDA; gli autori hanno usato CUDA 11.8. Se si dispone già di un ambiente GGHead/EG3D compatibile, eseguire scripts/setup_cuda_deps.sh con SRC che punta alla sua site-packages.\n\nEseguire gli script con uv run --no-sync. Usare il percorso di inferenza del repository per generare un avatar da un latente casuale e riprodurlo con un video guida.\n\nNon eseguire mai un uv sync nudo dopo aver installato le estensioni CUDA: rimuove i pacchetti non dichiarati in pyproject.toml e cancellerebbe i fork compilati installati a parte. Usare uv sync --inexact o uv pip install quando si aggiunge una dipendenza.\n\nMantenere NumPy alla versione fissata 1.24.3: le estensioni compilate sono costruite con NumPy 1.x e NumPy 2.x le fa fallire. Gli autori hanno testato con Python 3.10.14 e PyTorch 2.4.1 (CUDA 11.8) su GPU NVIDIA RTX 6000 Ada.",
+ "source_sha256": "8efb4c6c6b8b863ddc5802847871de5868b8a97dad50ae533cea1455b87b33cf",
+ "summary": "L'implementazione ufficiale di AGORA è su GitHub e copre inferenza, metriche e addestramento GAN. Riporta 250 FPS su GPU e circa 9 FPS su CPU, e il lavoro è descritto come accettato all'ECCV 2026 ISA Workshop.",
+ "title": "Rilasciato il codice di AGORA, avatar di testa 3D gaussiani animabili in tempo reale",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

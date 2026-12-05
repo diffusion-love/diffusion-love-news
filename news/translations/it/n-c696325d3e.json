@@ -1,0 +1,11 @@
+{
+ "id": "n-c696325d3e",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Preparare i dataset di addestramento per almeno due identità distinte, in cartelle separate nella scheda Subjects all'interno della scheda Fizgig Training.\n\nAnnotare ogni immagine iniziando con il token trigger unico, seguito da una virgola e dal descrittore di classe (ad esempio 'zwxem, a woman smiling'), per consentire a Fizgig di generare token fusi interni.\n\nAbilitare LoRA Isolation nella configurazione di addestramento, combinando Differential Output Preservation con l'abbinamento automatico di immagini sintetiche di estranei.\n\nGenerare le immagini di inferenza usando il token trigger fuso insieme alle descrizioni di altri soggetti nella scena, per preservare i confini delle identità senza fusione dei volti.\n\nAddestrare con almeno due identità di personaggi distinte contemporaneamente, anche quando si punta a un solo personaggio principale, per costringere la rete a separare i token di identità dai token di classe umana di base.\n\nOmettere del tutto il token trigger quando si richiedono personaggi di sfondo o folle, per lasciare che il modello base generi volti diversi predefiniti senza perdite.\n\nStrutturare le didascalie in ordine causale, con i descrittori degli estranei collocati per primi quando si abbinano composizioni negative di più persone durante l'addestramento.",
+ "source_sha256": "fb1d0168a8af7673ae44ab665ecc4848e5885d004acacf25593c31ff82699576",
+ "summary": "Fizgig v8.4.0 ha introdotto LoRA Isolation, che combina preservazione differenziale dell'output, disaccoppiamento della classe tramite token fusi e addestramento su coppie negative, per evitare la fusione dei volti quando si generano scene con più personaggi.",
+ "title": "Fizgig rilascia LoRA Isolation per l'addestramento multi-identità",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}
