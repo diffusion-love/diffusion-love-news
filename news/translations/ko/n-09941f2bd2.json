@@ -1,0 +1,11 @@
+{
+ "id": "n-09941f2bd2",
+ "lang": "ko",
+ "model": "claude-haiku-5-5",
+ "research_notes": "BF16 배포의 경우, RecursiveSI/flint-v1.1을 다운로드하여 제공된 SGLang 키트로 호환되는 B300 또는 H200 GPU 복제본에서 서빙하십시오.\n\nOpenAI 호환 엔드포인트를 호출할 때는 체크포인트 채팅 템플릿을 사용하십시오. 도구를 사용하는 세션을 이어갈 때는 반환된 reasoning_content를 대화 기록에 유지하십시오.\n\nApple Silicon 로컬 추론에는 별도로 공개된 Flint 1.1 INT4 MLX 가중치를 mlx-lm 또는 OpenAI 호환 MLX 서버를 통해 사용하십시오.\n\n워크로드 평가에서 변경을 뒷받침하지 않는 한 문서화된 샘플링 기본값을 사용하십시오: temperature 1.0, top-p 0.95, top-k 20, 그리고 추론을 포함한 어려운 문제에는 최소 32,768개의 출력 토큰을 사용하십시오.\n\n생성된 코드는 적용하기 전에 테스트하고, 중대한 변경 사항은 검토하며, 도구에 대해 애플리케이션 측의 권한 및 실행 경계를 강제하십시오.\n\n운영할 정확한 체크포인트 정밀도와 추론 런타임을 평가하십시오. 문서화된 컨텍스트 용량이 모든 시퀀스 길이에서 동일한 정확도를 보장하지는 않습니다.",
+ "source_sha256": "d38311d746ffdda91689cd43338e5092fe70595d000472c4df087a0e21344fea",
+ "summary": "Flint 1.1은 Apache-2.0 라이선스의 코딩용 혼합 전문가(mixture-of-experts) 모델로, 총 39.8B 파라미터에 토큰당 약 2.5B 활성 파라미터, 262,144토큰 컨텍스트 구성, 그리고 OpenAI 호환 도구 호출을 제공합니다.",
+ "title": "Recursive, 코딩 모델 Flint 1.1 출시",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}
