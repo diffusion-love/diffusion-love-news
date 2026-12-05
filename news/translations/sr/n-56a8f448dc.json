@@ -1,0 +1,11 @@
+{
+ "id": "n-56a8f448dc",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Omogućite plaćeno naplaćivanje na Google AI Studio nalogu i kreirajte Gemini API ključ.\n\nPokrenite interaktivnu sesiju pozivom client.interactions.create uz model genie-4.\n\nPovežite se sa strimom sesije preko WebRTC-a ili WebSocket-a i pošaljite događaj world_setup koji sadrži početni prompt ili sliku 16:9.\n\nStrimujte korisničke komande u realnom vremenu, poput WASD navigacije i tekstualnih promptova tokom sesije, da biste dinamički menjali okruženje.\n\nPozovite complete() na objektu interakcije kada završite, da bi se zaustavilo generisanje na serverskoj strani i prekinulo naplaćivanje.\n\nEksplicitno pozivajte interaction.complete() u blokovima za završetak i obradu grešaka, da bi se zatvorio strim u realnom vremenu i sprečilo neprekidno naplaćivanje tokena video izlaza.\n\nGenerišite jednokratne sesijske tokene preko interactions.authTokens.create kada veb-klijenti uspostavljaju WebRTC vezu, da bi dugotrajni Gemini API ključevi ostali privatni.\n\nSmestite klijentske sesije i backend proksije blizu regiona usluge u Severnoj Americi, Zapadnoj Evropi ili Istočnoj Aziji, da bi kašnjenje u oba smera ostalo ispod 150 milisekundi radi odzivnog upravljanja.",
+ "source_sha256": "dea628b2cd8bb831f01940ee70d82acaca726a52ab9d8605fe8ae483108f3ac3",
+ "summary": "Genie 4 je interaktivni endpoint za generativnu simulaciju za plaćene Gemini API naloge. Izlaz troši približno 240 video tokena po kadru, odnosno 5,760 tokena u sekundi pri 24 fps sa stereo zvukom. Cena je približno $0.10 po sekundi ($6.05 po minutu), a potrebno je omogućiti naplatu u Google AI Studio-u. Model uvodi namenske cenovnike za interaktivni strim videa za programerske aplikacije.",
+ "title": "Google pokreće Genie 4 API sa naplatom tokena za strim",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

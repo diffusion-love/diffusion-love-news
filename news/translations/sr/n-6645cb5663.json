@@ -1,0 +1,11 @@
+{
+ "id": "n-6645cb5663",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Klonirajte javni repozitorijum, instalirajte navedene zavisnosti PyTorch, torchvision, timm, SciPy, Pillow i NumPy, zatim pokrenite priloženu komandu za obuku nad podržanim skupom podataka ili direktorijumom train/test u formatu ImageFolder.\n\nObucite podrazumevanu konfiguraciju sa izborom pažnje pri K=64, zatim evaluirajte checkpoint za više vrednosti K da izmerite kompromis između tačnosti i računanja na ciljnim podacima.\n\nZa inferencu sa gejtom zasnovanim na pouzdanosti kalibrišite prag na zadržanom (held-out) podskupu za ciljni budžet računanja; koristite dobijeni prag po slici, a ne rang gejt nad test skupom.\n\nUporedite FoVT sa uniformnim baseline-om od 448 piksela usklađenim po obuci, koji uključuje pomoćni gubitak glance; inače se izmerena razlika u tačnosti može pripisati nadzoru obuke, a ne foveaciji.\n\nKoristite class attention poslednjeg bloka kao selektor pre dodavanja ponovne upotrebe features-a, destilacije ili rasporeda selekcije; prema proučenoj studiji, grubo ponovno korišćenje features-a nije donelo značajnu korist.\n\nKalibrišite pragove gejta pouzdanosti na zadržanim slikama, a ne na slikama za obuku, jer je pouzdanost na skupu za obuku u priloženoj implementaciji dovela do prekoračenja budžeta.",
+ "source_sha256": "fa878f045746149e05f91618f6c8b96b164a091dbdbf80ac4a0498708543993f",
+ "summary": "FoVT koristi glance od 224 piksela vođen pažnjom da izabere regione za doradu na 448 piksela. Njegov preprint prijavljuje 44% manje operacija transformera u odnosu na uniformni baseline od 448 piksela usklađen po obuci, bez značajne razlike u tačnosti na četiri od pet testiranih benchmarkova.",
+ "title": "FoVT prijavljuje selektivno doterivanje ViT-a visoke rezolucije",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

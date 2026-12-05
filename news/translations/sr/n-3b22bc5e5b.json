@@ -1,0 +1,11 @@
+{
+ "id": "n-3b22bc5e5b",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Izaberite Opus 5.5 za dugotrajni agentni razvoj, složene analize ili višekoračni rad sa alatima; za jeftin masovni saobraćaj uporedite Sonnet i Haiku.\n\nU Claude API-ju navedite fiksni identifikator modela `claude-opus-5-5` bez datuma; za Bedrock, Google Cloud i Microsoft Foundry koristite identifikator odgovarajuće platforme.\n\nNe prosleđujte ručni budžet za razmišljanje i ne isključujte thinking: ostavite polje thinking prazno ili postavite adaptive, a dubinu prilagodite pomoću effort od low do max.\n\nKoristite tool_choice auto ili none; model odbija forsirane any i tool. Za zagarantovanu šemu alata koristite strict tool use.\n\nZa computer use u Claude API-ju i Google Cloud-u prebacite se na `computer_toolset_20260801`; stari `computer_20251124` tamo vraća grešku 400, iako i dalje radi u Bedrock-u.\n\nZa ponovljene duge kontekste uključite keširanje promptova; minimalni deo prompta koji se može keširati iznosi 512 tokena, a čitanje keša košta 0,20 $ po milionu tokena.\n\nNakon migracije ponovo pokrenite sopstvene evaluacije na svim nivoima effort: raspodela računanja se promenila, a podrazumevani effort za Opus 5.5 je medium.\n\nPri nastavku razgovora čuvajte thinking blokove zajedno sa odgovorima: razmišljanje modela vezano je za istoriju dijaloga i mora se ispravno prosleđivati između koraka.\n\nZa jeftinu asinhronu obradu koristite Message Batches, a fast mode uključujte samo tamo gde smanjenje kašnjenja opravdava dvostruku cenu tokena.\n\nAžurirajte Claude Code bar na verziju koju zahteva server modela; korisnici starih stabilnih verzija dobijali su `claude_code_version_too_old` i grešku 400.\n\nZa bezbednosne zadatke predvidite obradu odbijanja i rezervni ručni pregled: korisnik je prijavio da je model pronašao moguću ranjivost, ali je dalju istragu zaustavila cyber zaštita.",
+ "source_sha256": "92b6e7f26ef6dd94e61c655dd2b8be3e1b870f75a95e1d6255a10ce7155596c1",
+ "summary": "Osnovne cene su 4 $ po milionu ulaznih tokena i 20 $ po milionu izlaznih tokena, a Anthropic navodi brži izlaz za više od 30 odsto u poređenju sa Opus 5.",
+ "title": "Claude Opus 5.5 snizio je cenu i ubrzao izlaz",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

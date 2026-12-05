@@ -1,0 +1,11 @@
+{
+ "id": "n-6245767962",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Klonirajte repozitorijum za inferenciju, instalirajte njegove zahteve i paket u editable režimu, zatim učitajte Hugging Face checkpoint.\n\nPokrenite infer.py sa slikom i instrukcijom za grounding; zatražite okvire i maske kada je potreban izlaz za regione.\n\nKoristite sačuvani overlay ili izlaz po maski da pregledate predviđene regione pre integrisanja u naredni tok rada.\n\nZa posluživanje pokrenite odvojene procese vLLM za generisanje teksta i za dekodiranje maski, zatim ih upitajte kroz isporučeni klijent.\n\nObezbedite CUDA hardver sa podrškom za bfloat16 i FlashAttention-2 pre pokušaja inferencije.\n\nZadržite istu vrednost MAX_PIXELS na obe vLLM usluge i pokrenite klijent na istoj mašini, jer prosleđuje putanju slike servisu za maske.\n\nMaske finalnog odgovora validirajte odvojeno od maski koje se emituju tokom razmišljanja: isporučeni put inferencije izostavlja maske unutar think blokova iz završnog overlay-a.\n\nZa svaki eksperiment dotreniravanja koristite svež izlazni direktorijum i zadržite zabeleženu reviziju osnovnog modela kada nastavljate trening ili spajate adaptere.",
+ "source_sha256": "74da53846b896a32a44bb2b86e634cabe03fd1e929fe4a6f4174edf2e23ca897",
+ "summary": "Javni materijali projekta opisuju Xiaomi Lens-0 kao model zasnovan na Qwen3.5 koji može da vrati okvire i piksel-maske za regione slike; težine i kod se objavljuju zasebno.",
+ "title": "Materijali o Xiaomi Lens-0 opisuju model za grounding od 4B",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

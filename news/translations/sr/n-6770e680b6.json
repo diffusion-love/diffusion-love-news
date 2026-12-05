@@ -1,0 +1,11 @@
+{
+ "id": "n-6770e680b6",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Preuzmite kompletan 14-slojni safetensors checkpoint (sa tokenizatorom i preprocesorom) sa stranice modela XPENG-AI/X-AuT i pokrenite samostalnu skriptu za zaključivanje (infer_xaut.py u GitHub repozitorijumu) da biste transkribovali lokalni zvuk.\n\nZa prilagođavanje modela koristite minimalni recept za LoRA dotreniranje i primere manifesta u repozitorijumu (fascikla xaut-ft-simple). Reč je o receptu u stilu Stage-2, a ne o celom privatnom trening cevovodu.\n\nEksplicitno ispitajte kandidatske parove slojeva kratkim oporavnim pokretanjima na fiksnom razvojnom skupu. Interakcije parova nisu bile aditivne, pa se ne sme pretpostaviti poredak po pojedinačnim slojevima ili pravilo da su susedni slojevi bezbedniji.\n\nSmanjujte model postepeno (18 na 16 na 14), a ne u jednom koraku. Pri istom nominalnom budžetu oporavka to je dalo 5,75% makro greške naspram 6,73% za direktno smanjivanje.\n\nPazite na greške brisanja i preuranjena predviđanja kraja sekvence nakon uklanjanja slojeva. Uklanjanje menja ugrađivanja koja dekoder koristi, pa oporavak treba da cilja taj interfejs.\n\nProverite licencu pre implementacije: model na Hugging Face-u označen je cc-by-nc-4.0, što je nekomercijalno.",
+ "source_sha256": "0fe1bb3fcd39b8481f689f75c3c9c7bab2e83c6429981803bfee8b92a390dd81",
+ "summary": "X-AuT kompanije XPeng uklanja četiri enkoder bloka i vraća kvalitet destilacijom iz Qwen3-ASR-1.7B. Parametri audio-tower-a smanjuju se za 20,70%, a latencija PPU enkodera u vozilu za 21,4%, dok makro greška raste sa 5,61% na 5,75%. Checkpoint sa 14 slojeva i LoRA primer su javno dostupni.",
+ "title": "X-AuT sabija audio enkoder Qwen3-ASR-0.6B sa 18 na 14 slojeva",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}
