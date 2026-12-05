@@ -1,0 +1,11 @@
+{
+ "id": "n-b4240c10c7",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "请安装当前版本的 ComfyUI-piFlow，并加载当前的 pi-H3 1.5 工作流，而不是旧版 1.0 工作流。\n\n使用 MiniMax H3 FL2VA 基础模型，并在 pi-H3 Adapter 节点中选择 2 步或 4 步的 pi-H3 1.5 适配器。\n\n对于 DWD 输出，请使用共享的 1.5 调度器参数 max_raw_t 1.0 和 final_step_size_scale 0.5；提示词请采用官方 MiniMax H3 格式的详细描述。\n\n除非某个镜头需要与 VAE 解码输出进行对比，否则优先使用 DWD 适配器；项目推荐 DWD，并表示其工作流会跳过视频 VAE 解码器。\n\n请使用详细、结构化的 MiniMax H3 提示词；简短或格式松散的提示词可能使 1.5 版本的结果比 1.0 版本更差。\n\n如有对应 GPU 架构的 Spark-Attn 工作流，请优先使用；官方工作流文档指出，在其稀疏注意力选项中，它与稠密注意力最为接近。",
+ "source_sha256": "3059f48049a00635f569c84644678659817b90a4013ee66b5936467a385cdcab",
+ "summary": "Pi H3 1.5 提供 2 步和 4 步适配器，可输出 DWD 或 VAE 解码的视频，更新了共享采样调度，并推荐使用详细的 MiniMax H3 格式提示词。",
+ "title": "面向 MiniMax H3 的 Pi H3 1.5 更新",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}
