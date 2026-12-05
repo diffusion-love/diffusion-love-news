@@ -1,0 +1,11 @@
+{
+ "id": "n-5966d93d70",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Zidentyfikuj reżim odporny na cache w trajektorii próbkowania łącznego modelu dyfuzji audio-wideo, zwykle odpowiadający pośrednim krokom czasowym dyfuzji.\n\nSkonfiguruj pętlę próbkowania tak, aby cachować i ponownie wykorzystywać wyjścia denoisera audio oraz pomijać uwagę międzymodalną w fazie pośredniej, przy zachowaniu pełnego, niecachowanego wykonania denoisera wideo.\n\nPrzywróć pełne łączne odszumianie audio-wideo w obu modalnościach dla końcowych kroków, aby wyeliminować dryf międzymodalny i zablokować synchronizację audio-wideo.\n\nNie cachuj wyjść denoisera wideo między pośrednimi krokami próbkowania, ponieważ reprezentacje wideo nie mają asymetrycznej odwracalności audio i cierpią na nieodwracalne rozmycie czasowe oraz degradację ruchu.\n\nZachowaj wystarczające okno końcowych kroków łącznego odszumiania na końcu trajektorii próbkowania, aby zagwarantować wierność audio i precyzyjne dopasowanie czasowe do dynamiki wideo.",
+ "source_sha256": "d683c660960255d4e1e9b7cbe06eaba93f387457e92c51969067fc5daec53cd7",
+ "summary": "Preprint 2610.30854 wprowadza CAVC, beztreningową ramę cachowania dla dyfuzyjnej generacji audio-wideo, która cachuje pośrednie kroki odszumiania audio, podczas gdy udoskonalanie wideo trwa dalej, a kończy łącznymi krokami końcowymi.",
+ "title": "Ramę cachowania z asymetrią modalności CAVC zaprezentowano dla dyfuzji audio-wideo",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

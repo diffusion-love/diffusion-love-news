@@ -1,0 +1,11 @@
+{
+ "id": "n-436409d46d",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Sprawdź architekturę CPU i wsparcie zestawu instrukcji, aby ustalić, czy sprzęt obsługuje rozszerzenia AVX-512 VBMI.\n\nSprawdź wersje OpenJDK uruchomione w środowiskach dla dotkniętych wydań, w tym 17.0.6+, 21, 25 i 27.\n\nWdróż oficjalne pakiety poprawek bezpieczeństwa od dostawcy, usuwające CVE-2026-114938 w dekoderze Base64 intrinsic w HotSpot.\n\nDodaj flagę startową -XX:-UseBASE64Intrinsics do argumentów JVM, aby wyłączyć podatną ścieżkę dekodowania w asemblerze, jeśli natychmiastowe łatanie nie jest możliwe.\n\nStosuj poprawki wydań runtime dostawcy jako główne rozwiązanie, aby zachować zoptymalizowaną wydajność Base64 bez trwałego wyłączania intrinsics.\n\nUżywaj -XX:-UseBASE64Intrinsics jako natychmiastowego środka tymczasowego we flotach kontenerów bez poprawek, narażonych na niezaufane ładunki Base64.\n\nAudytuj publiczne punkty wejściowe sieci, takie jak bramy uwierzytelniania, endpointy SAML i reverse proxy obsługujące nieuwierzytelnione tokeny Base64.",
+ "source_sha256": "008d7dd26a4cef225922cf2170c149b7308923e2a349f8cb1db8157114e8b40b",
+ "summary": "OpenJDK wydaje oficjalne poprawki dla błędu w intrinsic Base64; operatorzy, którzy nie mogą od razu zaktualizować, mogą zastosować flagę runtime -XX:-UseBASE64Intrinsics.",
+ "title": "Poprawki dostawcy i obejścia runtime dla luki Java4Shell",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

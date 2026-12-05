@@ -1,0 +1,11 @@
+{
+ "id": "n-3ea587526f",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Wdróż bazowy model Qwen 3.8 122B w silniku inferencji Strata na stacji roboczej z co najmniej 16 GB VRAM i 64 GB pamięci RAM systemu.\n\nZamroź 48 głównych warstw transformera i kieruj dialogi treningowe przez przebieg w przód na GPU, aby zbuforować pośrednie aktywacje.\n\nWykonuj trening SFT i DPO wyłącznie na CPU, celując w moduł wyjściowy o rozmiarze 12.54 MiB.\n\nSprawdzaj aktualizacje zachowania na agencie laboratoryjnym i utrzymuj skrypt rollbacku, który cofa zmiany modułu wyjściowego w razie regresji.\n\nBuforuj aktywacje przebiegu w przód na GPU przed rozpoczęciem treningu na CPU, aby zapobiec wyczerpaniu VRAM i uniknąć pełnej propagacji wstecznej przez zamrożone warstwy.\n\nUtrzymuj zautomatyzowane skrypty rollbacku, które natychmiast przywracają bazowe wagi modułu wyjściowego, jeśli oceny wyspecjalizowanych agentów się pogorszą.\n\nOgranicz lokalne iteracje dostrajania na CPU do lekkich przebiegów wyrównania, takich jak SFT i DPO, aby cykl trwał około minuty.",
+ "source_sha256": "11bb02ee6d506717ce2de91adba6c7303d50805795af82a3ebf022de0d539114",
+ "summary": "Adaptacja Qwen 3.8 122B lokalnie wykorzystuje buforowanie aktywacji w przód na GPU, aby w ok. minutę wytrenować na CPU moduł wyjściowy o rozmiarze 12.54 MiB w przebiegach SFT i DPO, z zabezpieczeniem rollbackiem.",
+ "title": "Trening modułu wyjściowego Strata umożliwia SFT i DPO dla modelu 122B na sprzęcie konsumenckim",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

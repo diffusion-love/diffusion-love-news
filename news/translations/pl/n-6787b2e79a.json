@@ -1,0 +1,11 @@
+{
+ "id": "n-6787b2e79a",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Wybierz checkpoint do obciążenia: wydanie pozycjonuje 0.8B i 2B do dużego wolumenu, 4B i 9B jako ogólne punkty wyjścia, a 27B tam, gdzie błędna decyzja jest droższa.\n\nUruchamiaj wagi BF16 zgodnie z udokumentowaną konfiguracją SGLang albo użyj obsługiwanego backendu vLLM lub llama.cpp przez adapter.\n\nPrzekazuj kontekst w polu state oraz jedno lub więcej pytań Choice, Noul lub Score z kryteriami należącymi do aplikacji; odczytaj wybrany klucz i pełny rozkład prawdopodobieństwa z odpowiedzi.\n\nDo lokalnego wdrożenia skwantyzowanego użyj pasujących wag GGUF, projektora i tokenizera; uruchamiaj jeden serwer naraz, ponieważ udokumentowane przykłady SGLang i llama.cpp używają tego samego portu.\n\nTraktuj etykiety, kryteria i schematy promptów jako wersjonowaną logikę aplikacji; niejednoznaczne kryteria i brak kontekstu nadal mogą prowadzić do pewnych, ale błędnych wyników.\n\nUstawiaj progi automatycznego routingu na podstawie reprezentatywnych oznaczonych danych z usługi, mierz pokrycie automatyzacji i wskaźnik błędów dla każdego progu, a następnie zweryfikuj wybrany próg na świeżych przypadkach.\n\nPrzypadki o niskiej pewności kieruj do przeglądu przez człowieka i ponownie weryfikuj progi po zmianie checkpointu, kwantyzacji, schematu promptu, backendu lub mieszanki ruchu.\n\nOceniaj skwantyzowane checkpointy osobno: wynik ogólnej dokładności może maskować zmiany w kalibracji prawdopodobieństw lub zachowaniu dla poszczególnych etykiet.",
+ "source_sha256": "4c585c3fc210b4d7fa8336c9a46b48dd151a8adf63ee02a526eec9bc58fb5bfd",
+ "summary": "T-Decision-1 publikuje pięć modeli decyzyjnych, które zwracają klucz opcji i prawdopodobieństwa; wydanie raportuje też ocenę decyzji wizualnych dla zachowanego kodera wizualnego Qwen.",
+ "title": "Opublikowano otwarte modele T-Decision-1",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

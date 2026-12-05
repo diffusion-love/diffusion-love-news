@@ -1,0 +1,11 @@
+{
+ "id": "n-5051cdd5f4",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Przygotuj udokumentowane środowisko Linux z Conda, sterownikiem NVIDIA zgodnym z CUDA 12.4, trzema fizycznymi GPU oraz uwierzytelnionym plikiem wykonywalnym zgodnym z Codex, który obsługuje app-server --stdio.\n\nSklonuj repozytorium, utwórz środowisko Conda z environment.yml i aktywuj środowisko gander.\n\nPobierz MiniCPM-o 4.5, parę checkpointów Gander oraz faster-whisper large-v3; wybierz pasującą parę Thinker i Talker.\n\nSkopiuj serve.example.yaml do serve.local.yaml i zamień ścieżki do modelu, checkpointów, ASR, workspace oraz pliku wykonywalnego Brain na absolutne ścieżki lokalne.\n\nUruchom ./scripts/serve.sh --check-config przed załadowaniem wag, następnie uruchom usługę i sprawdź gotowość runtime oraz ASR przez udokumentowane lokalne endpointy zdrowia.\n\nZachowaj pasujące checkpointy MiniCPM-o 4.5 i pary Thinker/Talker Gander; bezpośrednie podstawienie MiniCPM-o-4_5-awq jest nieobsługiwane, ponieważ obecny skład checkpointów i zmiana rozmiaru embeddingów nie są zgodne z jego spakowanymi warstwami kwantyzowanymi.\n\nPrzy zdalnym dostępie z przeglądarki przekieruj zarówno trasy HTTP, jak i WebSocket przez HTTPS, aby uprawnienia mediów w przeglądarce i połączenia strumieniowe działały poprawnie.\n\nPrzy długich sesjach zaktualizuj do poprawki sliding-window, zachowaj udokumentowane ustawienia kontekstu 128 jednostek i skonfiguruj keepalive WebSocket oraz limity czasu upstream proxy lub load balancera na czas trwania sesji.",
+ "source_sha256": "2b97ff79375f9d5c15e8cb20ac59cf062eddedffcf94c433fec0c7f1aabef131",
+ "summary": "Gander wydał swój system interakcji multimodalnej oparty na MiniCPM-o 4.5, z pełnym dupleksem, obsługujący ciągłe wejście mowy, wideo i tekstu, z osobnym runtime agenta do dłuższych zadań.",
+ "title": "Wydano agenta interakcji multimodalnej Gander",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

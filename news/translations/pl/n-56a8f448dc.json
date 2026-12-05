@@ -1,0 +1,11 @@
+{
+ "id": "n-56a8f448dc",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Włącz płatne rozliczenia na koncie Google AI Studio i utwórz klucz API Gemini.\n\nRozpocznij sesję interaktywną wywołaniem client.interactions.create z modelem genie-4.\n\nPołącz się ze strumieniową sesją przez WebRTC lub WebSocket i wyślij zdarzenie world_setup zawierające prompt startowy lub obraz 16:9.\n\nStrumieniuj wejścia sterujące użytkownika w czasie rzeczywistym, takie jak nawigacja WASD i prompty tekstowe w trakcie sesji, aby dynamicznie poruszać się po symulowanym środowisku i je zmieniać.\n\nWywołaj complete() na obiekcie interakcji po zakończeniu, aby zakończyć generowanie po stronie serwera i zamknąć rozliczenie.\n\nJawnie wywołuj interaction.complete() w blokach zakończenia i obsługi błędów, aby zamknąć strumień w czasie rzeczywistym i uniknąć ciągłego naliczania opłat za tokeny wideo.\n\nGeneruj jednorazowe, efemeryczne tokeny sesji przez interactions.authTokens.create, gdy łączysz klientów webowych przez WebRTC, aby klucze API Gemini pozostawały prywatne.\n\nUmieszczaj sesje klienckie i serwery proxy backendu blisko regionów obsługi w Ameryce Północnej, Europie Zachodniej lub Azji Wschodniej, aby utrzymać opóźnienia round-trip poniżej 150 milisekund dla responsywnego sterowania.",
+ "source_sha256": "dea628b2cd8bb831f01940ee70d82acaca726a52ab9d8605fe8ae483108f3ac3",
+ "summary": "Genie 4 to interaktywny endpoint generatywnej symulacji dla płatnych kont Gemini API. Wyjście zużywa około 240 tokenów wideo na klatkę, czyli 5,760 tokenów na sekundę przy 24 fps z dźwiękiem stereo. Koszt wynosi około $0.10 na sekundę ($6.05 na minutę) i wymaga włączenia płatności w Google AI Studio. Model cenowy wprowadza dedykowane taryfy strumieniowania interaktywnego wideo dla aplikacji deweloperskich.",
+ "title": "Google uruchamia API Genie 4 z rozliczaniem tokenów strumieniowego wideo",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

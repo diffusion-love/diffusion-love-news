@@ -1,0 +1,11 @@
+{
+ "id": "n-592618ec4a",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Przygotuj wideo wejściowe i zgrubną ścieżkę maski dla podmiotu; model przyjmuje klatki RGB i maskę jako osobne strumienie tokenów, a na wyjściu daje matę alfa, którą można też nałożyć na zielony ekran (greenscreen).\n\nW przypadku długich wideo uruchom wnioskowanie w przesuwanym oknie. Nakładające się klatki niosą matę poprzedniego fragmentu pod tokenem preserve, a każdemu fragmentowi dostarcza się wspólną kotwicę referencyjną. Nie jest wymagane dodatkowe dostrajanie.\n\nPropaguj gotowe maty przez granice fragmentów i zachowaj globalną kotwicę referencyjną dla każdego fragmentu, aby błędy nie kumulowały się w długich sekwencjach.\n\nPorównując metody matowania, podaj wszystkim metodom sterowanym maską tę samą ścieżkę maski (autorzy używają identycznej ścieżki SAM3), aby żadna metoda nie miała uprzywilejowanej maski.",
+ "source_sha256": "cd5bb0f1b98427981708c5e37c220eb6ce4d3605c45c698b476bc6836cf610dc",
+ "summary": "VideoMaMa++ generuje maty alfa z wideo i zgrubnej maski, w tym dla włosów i drobnych krawędzi. Używa oddzielnych strumieni tokenów RGB i maski, tokenów preserve/refine oraz wnioskowania w przesuwanym oknie, aby zachować spójność między fragmentami długich wideo bez dodatkowego trenowania.",
+ "title": "Zapowiedziano model alpha-matting wideo VideoMaMa++ na NeurIPS 2026",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

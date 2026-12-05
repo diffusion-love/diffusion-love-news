@@ -1,0 +1,11 @@
+{
+ "id": "n-40ab0f9401",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Podaj obraz RGB wejściowy wraz z odpowiadającą mu trimapą wygenerowaną przez użytkownika lub model, określającą pewny pierwszy plan, pewne tło oraz strefy przejścia o nieznanej wartości.\n\nPołącz kanały RGB, maskę trimapy i początkowy zaszumiony kanał alfa w jeden tensor tokenów przestrzennych, dopasowany do natywnego patch embeddingu transformera dyfuzyjnego w przestrzeni pikseli.\n\nWykonaj jeden przebieg w przód przez backbone transformera dyfuzyjnego w przestrzeni pikseli, aby przewidzieć macierz alfa bez iteracyjnych pętli próbkowania.\n\nPrzepuść przewidzianą macierz przez moduł LayerShift, aby skalibrować nieprzezroczystość regionów, oraz przez High-Pass Refiner, aby odtworzyć wysokoczęstotliwościowe detale granic.\n\nStosuj dyfuzję w przestrzeni pikseli zamiast modeli dyfuzji latentnej (LDM), gdy wycinasz drobne detale, takie jak pasma włosów i przezroczyste tkaniny, aby uniknąć nieodwracalnych artefaktów kompresji VAE.\n\nDbaj, aby trimapy jasno określały pewny pierwszy plan i tło, tak aby moduł kalibracji LayerShift mógł dokładnie oszacować i znormalizować nieprzezroczystość regionów.\n\nUżywaj wnioskowania w jednym przebiegu w przód zamiast wieloetapowego próbkowania dyfuzyjnego, aby zminimalizować opóźnienie obliczeniowe w produkcyjnych przepływach przetwarzania obrazów.",
+ "source_sha256": "58d9211bf6a64a0249297bc189111e8888a228165a5776076c360250036fa6fb",
+ "summary": "PixelMatte stosuje jednoprzebiegową dyfuzję w przestrzeni pikseli do matowania prowadzonego trimapą na fundamentalnych backbone'ach o 7B i 8B parametrów, zachowując drobne włosy i półprzezroczyste granice; oficjalne repozytoria czekają na publikację.",
+ "title": "PixelMatte potwierdza matowanie alfa bez VAE na modelach 7B i 8B parametrów",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

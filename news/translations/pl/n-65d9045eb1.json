@@ -1,0 +1,11 @@
+{
+ "id": "n-65d9045eb1",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Zainstaluj oficjalną implementację i jej wymienione zależności w środowisku Python 3.10.\n\nPobierz model bazowy Wan2.1-T2V-1.3B oraz checkpointy Mask Forcing do udokumentowanych ścieżek modeli w repozytorium.\n\nUruchom dostarczony punkt wejścia do inferencji po fragmentach; traktuj integrację treningu jako niedostępną, dopóki obiecany kod treningowy nie zostanie opublikowany.\n\nW istniejącym pipeline treningowym DMD stosuj maskowanie dwuszumowe tylko w self-rollout i zachowaj zaplanowaną procedurę odszumiania w czasie inferencji.\n\nOceniaj jakość wizualną i ruch razem, dostrajając maskę: domyślna wartość w raporcie to współczynnik maski 0.2 i okno timestepów 250, a inne ustawienia wymieniają dynamikę ruchu na wyniki jakości wizualnej.\n\nUżywaj niezależnie próbkowanych masek przestrzennych i czasowych, zamiast jednej maski dla całego rolloutu, gdy stosujesz raportowaną domyślną konfigurację.\n\nNie traktuj każdego wzrostu metryki ruchu jako poprawy jakości: autorzy podają, że wynik dynamic-degree modelu LongLive spadł w jednym wyniku chunk-wise, mimo zysków w ich pozostałych metrykach.",
+ "source_sha256": "9b74ab3fbb5c30448864060e91ecf84b8eb8444b2f893b56d873dbd66b08c754",
+ "summary": "Mask Forcing dodaje maskowanie dwuszumowe do self-rollout w DMD dla przyczynowych autoregresywnych generatorów wideo, bez zmiany architektury ani procedury inferencji.",
+ "title": "Mask Forcing dla destylacji autoregresywnego wideo",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-3551e02a8f",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Zacznij od zamrożonego, wielomodalnego backbone'u agenta GUI i zachowaj jego enkodery, dekoder oraz głowę modelu językowego bez zmian; dołącz adapter FocusGUI, który jest jedynym trenowanym komponentem.\n\nZmapuj siedem kanałów (tekst/historia, ekran, audio, wideo, stan interakcji, ukryte cechy full-modal, cechy przestrzenne ekranu) do wspólnej przestrzeni 128-wymiarowej i oblicz wagi kanałów specyficzne dla kroku względem referencji decyzyjnej wyprowadzonej z bieżącej obserwacji.\n\nZagreguj ważone kanały w latent 64-wymiarowy, zrzutuj go do przestrzeni osadzeń dekodera i dodaj jako resztkową składową zainicjalizowaną zerami w czterech istniejących pozycjach promptu przed granicą akcji.\n\nTrenuj przez trzy epoki z AdamW (learning rate 2e-4, weight decay 1e-3), używając jako jedynego nadzoru straty log-likelihood następnego tokenu akcji.\n\nTrenuj wyłącznie na nadzorze akcji; strona podaje, że nie są potrzebne ani etykiety istotności modalności, ani dostrajanie backbone'u.\n\nZachowaj pełną oryginalną obserwację i parametry backbone'u, a wstrzykuj tylko niewielką resztkę do istniejących osadzeń promptu, aby zachować natywnego agenta (zasada nieinwazyjności).\n\nPrzy ewaluacji na OmniGUI używaj podziałów rozłącznych po epizodach, jak robią autorzy.",
+ "source_sha256": "66d33aab741f058fdc363f04c612ab9ff2de737c58879f2d086d6a448b46240f",
+ "summary": "FocusGUI to lekki adapter, który waży siedem kanałów wejściowych na każdy krok, kompresuje je do latentu 64-wymiarowego i wstrzykuje do osadzeń zamrożonego dekodera. Trenowany jest tylko adapter, z nadzorem następnej akcji bez etykiet istotności; autorzy podają wzrost Type Match średnio o 33,2 punktu względem zamrożonych backboneów.",
+ "title": "Zapowiedziano FocusGUI, lekki adapter dla wielomodalnych agentów GUI",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}
