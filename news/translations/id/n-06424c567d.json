@@ -1,0 +1,11 @@
+{
+ "id": "n-06424c567d",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Kloning repositori (git clone git@github.com:ramazan793/AGORA.git), lalu buat lingkungan Python 3.10 dengan uv venv dan pasang dependensi pure-Python dengan uv sync --inexact.\n\nBangun atau pasang ekstensi terkompilasi CUDA yang tidak diselesaikan oleh uv (gsplat, fork diff_gaussian_rasterization, simple_knn, pytorch3d, nvdiffrast, dan lainnya) terhadap toolkit CUDA Anda; penulis menggunakan CUDA 11.8. Jika Anda sudah memiliki lingkungan GGHead/EG3D yang kompatibel, jalankan scripts/setup_cuda_deps.sh dengan SRC yang mengarah ke site-packages-nya.\n\nJalankan skrip dengan uv run --no-sync. Gunakan jalur inferensi repositori untuk membuat avatar dari latent acak dan melakukan reenact dengan video penggerak.\n\nJangan pernah menjalankan uv sync polos setelah ekstensi CUDA dipasang. Perintah itu memangkas paket yang tidak dideklarasikan di pyproject.toml dan akan menghapus fork terkompilasi yang dipasang di luar jalur tersebut. Gunakan uv sync --inexact atau uv pip install saat menambahkan dependensi.\n\nPertahankan NumPy pada versi yang dipatok 1.24.3. Ekstensi terkompilasi dibangun untuk NumPy 1.x dan NumPy 2.x akan merusaknya. Penulis menguji dengan Python 3.10.14 dan PyTorch 2.4.1 (CUDA 11.8) pada GPU NVIDIA RTX 6000 Ada.",
+ "source_sha256": "1482854474144d485533fc401ff96fea8cbab95e01b16a81af808a3f2d44aeac",
+ "summary": "Kereta otonom Tiongkok dilaporkan membawa pengemudi palsu yang duduk di kabin tanpa kendali apa pun, hanya untuk menenangkan penumpang. Pesannya: pekerjaan manusia tetap ada, tetapi cukup membosankan.",
+ "title": "Pengemudi palsu duduk di kereta otonom Tiongkok untuk menenangkan penumpang",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

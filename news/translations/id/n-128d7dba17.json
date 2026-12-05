@@ -1,0 +1,11 @@
+{
+ "id": "n-128d7dba17",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Dapatkan bobot model dasar DeepSeek-R1-Distill-Qwen-1.5B dalam format safetensors.\n\nTerapkan patch rotasi kolom 603 KB langsung ke 205 kolom bobot mlp.down_proj yang ditentukan tanpa mengubah arsitektur model atau kode inferensi.\n\nJalankan evaluasi model dengan greedy decoding (temperature=0, presence_penalty=0) untuk menghasilkan jejak penalaran yang ringkas tanpa loop yang membatasi token.\n\nEvaluasi model di bawah greedy decoding deterministik (temperature=0, presence_penalty=0) alih-alih mengandalkan penalti sampling, karena SGNE-CC secara khusus dioptimalkan untuk menstabilkan jalur penalaran greedy.\n\nVerifikasi bahwa norma kolom Euclidean di mlp.down_proj tetap terjaga dalam selisih 0.16% setelah pembulatan BF16 agar stabilitas numerik terjaga dan representasi internal tidak menurun.",
+ "source_sha256": "f1b7b35fb78e80c94a02b3e31a187c26734b808213279c8a94f367430df5f5a2",
+ "summary": "Teknik pengeditan bobot SGNE-CC (Spherical Gated Norm-preserving Edit, Column-Constrained) diterapkan pada DeepSeek-R1-Distill-Qwen-1.5B dengan memutar 205 kolom down-projection di lapisan MLP. Patch 603 KB tanpa pelatihan ini menjaga norma kolom Euclidean sekaligus mengurangi loop verifikasi diri yang berulang dan panjang jejak penalaran di bawah greedy decoding deterministik.",
+ "title": "Edit bobot kolom-terkendali SGNE-CC v2 di-port ke DeepSeek-R1-Distill-Qwen-1.5B",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

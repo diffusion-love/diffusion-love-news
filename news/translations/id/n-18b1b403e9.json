@@ -1,0 +1,11 @@
+{
+ "id": "n-18b1b403e9",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Ambil kode dari repositori GitHub dan letakkan file GAE-D64-1B (codec, checkpoint flow) di ckpts/. Lalu jalankan scripts/run_demo.sh, atau jalankan: python scripts/generate.py --image examples/scenes/forest_lake_trail.jpg --prompt-file examples/scenes/forest_lake_trail.txt --flow-ckpt ckpts/flow_gae64.pt --codec-ckpt ckpts/gae_64.pt --output results/forest\n\nGunakan gae/ untuk inferensi dan scripts/demo/, scripts/train/, scripts/eval/ serta scripts/data/ untuk alat baris perintah. Resep ada di configs/.\n\nUntuk image-ke-video, gunakan pengaturan yang terdokumentasi yaitu 50 langkah Euler dan classifier-free guidance 2 dengan satu tampilan referensi.\n\nAmbil encoder DA3-GIANT yang dibekukan dan DPT head secara terpisah dari depth-anything/DA3-GIANT-1.1, karena repo model tidak menyertakannya.",
+ "source_sha256": "26cf8732e3a785f2e5e7857ae5d4d2ae53f92208d53f982ad54a8347d3b3a4b8",
+ "summary": "GAE memampatkan fitur geometri 3,072 dimensi menjadi latent 128 dimensi yang ringkas. Satu latent yang dihasilkan didekode menjadi RGB, kedalaman, pose kamera, dan point cloud 3D, dengan kontrol teks, frame referensi, dan ray kamera metrik. Kode dan checkpoint GAE-64 berukuran ~1B parameter tersedia publik.",
+ "title": "Tencent ARC dan HKUST merilis autoencoder geometris GAE",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

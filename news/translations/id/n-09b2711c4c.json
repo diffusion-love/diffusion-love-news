@@ -1,0 +1,11 @@
+{
+ "id": "n-09b2711c4c",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Pasang Node.js, lalu clone SuperSplat (git clone https://github.com/playcanvas/supersplat.git), masuk ke folder tersebut dan jalankan npm install. README menargetkan SuperSplat v2.27.3.\n\nClone repositori supersplat-snap dan salin src/tools/align-tool.ts, src/camera.ts, src/main.ts, dan src/ui/bottom-toolbar.ts ke folder yang sesuai di clone SuperSplat.\n\nJalankan npm run develop di folder SuperSplat, buka http://localhost:3000 dan lakukan hard-refresh (Ctrl+Shift+R).\n\nMuat dua atau lebih file splat melalui menu Open SuperSplat, lalu klik ikon ⊕ (Align) di bottom toolbar, yang muncul setelah alat ruler/measure.\n\nDi Scene Manager, pilih Splat A (dasar/referensi) dan klik fitur yang dapat dikenali di viewport untuk menempatkan titik A1, A2, A3…. Lalu pilih Splat B dan klik fitur yang cocok dalam urutan yang sama untuk menempatkan B1, B2, B3…. Ulangi untuk setiap splat tambahan.\n\nKlik Align agar B (dan C, D…) bertransformasi menyesuaikan A. Periksa residual error di panel. Jika tinggi, tambahkan lebih banyak titik atau sesuaikan dengan input drag X/Y/Z, lalu ekspor dengan fitur ekspor bawaan SuperSplat.\n\nJangan menempatkan semua titik kontrol pada bidang datar seperti tanah. Tiga titik yang sebidang tidak dapat mendefinisikan rotasi 3D yang unik.\n\nTempatkan titik pada ketinggian yang berbeda (misalnya puncak tiang atau struktur, titik tanah, puncak bangku atau dinding, pangkal pohon dibandingkan cabang yang lebih tinggi). Semakin tersebar dalam 3D, semakin akurat penyelarasannya; 4–6 titik yang tersebar dengan baik adalah ideal.\n\nTempatkan titik pada splat sekunder dalam urutan yang sama seperti di Splat A, sehingga A1↔B1, A2↔B2, dan seterusnya saling berpadanan.",
+ "source_sha256": "0f63052e7c3f68b9e0aa3b4b2c27b8b1d9d855d6ac3839f0edd2a09403b47d92",
+ "summary": "Supersplat-snap adalah patch add-on untuk SuperSplat v2.27.3 yang menyelaraskan dua atau lebih adegan Gaussian splat menggunakan pasangan titik kontrol dan metode Umeyama. Mendukung penyelarasan ulang secara iteratif, undo penuh, serta file .splat dan .ply.",
+ "title": "Supersplat-snap: penyelarasan banyak adegan lewat titik kontrol dalam Gaussian splatting",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

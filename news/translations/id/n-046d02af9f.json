@@ -1,0 +1,11 @@
+{
+ "id": "n-046d02af9f",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Pasang ekstensi dengan meng-clone-nya ke ComfyUI/custom_nodes dan instal requirements-nya menggunakan environment Python yang menjalankan ComfyUI.\n\nUnduh file ONNX encoder dan decoder dari repositori model yang ditautkan pengelola, termasuk file .data pendampingnya jika disediakan. Letakkan di ComfyUI/models/vae.\n\nBangun engine dengan MiniMax-H3 TRT VAE Compiler, lalu muat dengan MiniMax-H3 TRT VAE Loader.\n\nDi bawah 12GB VRAM, pengelola menyarankan decoder w4a16_awq. Anggap ini sebagai rekomendasi penulis, bukan jaminan bahwa seluruh alur kerja video akan muat di GPU Anda.\n\nBandingkan latent yang sama pada resolusi target Anda dan ukur waktu decode VAE secara terpisah dari total waktu generasi. Uji independen menemukan peningkatan yang jauh lebih kecil pada 768p dibanding 2.0MP.",
+ "source_sha256": "16f5d69ecd955fd252764766409e13166cda7e6b683c5a69cd7a5b36e338199c",
+ "summary": "ComfyUI-H3VAE_TRT menambahkan rute TensorRT pihak ketiga untuk encoding dan decoding VAE MiniMax-H3. Pengelolanya melaporkan peningkatan kecepatan hingga 1.7x untuk tahap tersebut, bukan untuk seluruh generasi video. Node pack ini terpisah dari ComfyUI core maupun dari model MiniMax-H3.",
+ "title": "Node VAE TensorRT untuk alur kerja MiniMax-H3 di ComfyUI",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-0b30f2208e",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Coba model tanpa memasang apa pun dengan menggunakan demo hosted yang ditautkan dari halaman proyek dan repositori.\n\nUntuk penggunaan lokal, kloning repositori dan buat lingkungan conda Python 3.10. Pasang PyTorch 2.8.0 dan torchvision 0.23.0 untuk CUDA 12.9, lalu torch_scatter dan dependensi yang tercantum. Tambahkan direktori induk repositori ke PYTHONPATH. Inferensi tidak memerlukan apa pun lagi.\n\nJalankan demo.py untuk melacak video dan memvisualisasikan hasilnya (penampil 3D Rerun, video MP4 overlay 2D, logging Weights & Biases opsional). Gunakan demo_hf.py untuk API Python dan CLI ringan yang mengekstrak dan menyimpan tensor track tanpa dependensi visualisasi.\n\nBerikan kedalaman dan pose kamera jika tersedia. Jika tidak, alat ini memperkirakannya secara langsung dengan model rekonstruksi 3D feedforward seperti VGGT-Ω.\n\nHarapkan pelacakan menurun pada gerakan cepat dengan perpindahan besar dan pada latar belakang yang berulang atau bertekstur rendah, dan periksa hasil pada rekaman seperti itu.\n\nHanya jika melakukan pelatihan, bangun ekstensi CUDA deformable-attention. Atur TORCH_CUDA_ARCH_LIST ke arsitektur GPU Anda dan CUDA_HOME ke toolkit yang cocok dengan build Torch.",
+ "source_sha256": "447a8003708d2c2dd74e990efe2133f074ddad65e8a720bd4c503f09281a22fa",
+ "summary": "TrackEverything melacak semua titik yang terlihat pada video lebih dari 1000 frame sebagai lintasan 3D persisten dalam koordinat dunia, dengan klasifikasi statis/dinamis per jendela dan penghapusan duplikat pada representasi 3D. Ia melaporkan APD lebih dari 20% lebih tinggi dibanding pelacak 3D dense open-source pada TAPVid-3D dengan memori GPU kurang dari 40 GB, dan kodenya kini tersedia di GitHub.",
+ "title": "CMU dan Meta memperkenalkan TrackEverything, pelacak 3D dense untuk video panjang",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

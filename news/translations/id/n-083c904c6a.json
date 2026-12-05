@@ -1,0 +1,11 @@
+{
+ "id": "n-083c904c6a",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Pilih teacher model difusi atau flow yang sudah dilatih, lalu konfigurasikan jaringan student stokastik agar cocok dengan rata-rata posterior teacher di seluruh grid timestep target.\n\nLatih student dengan mencocokkan rata-rata sampel yang di-tilt secara eksponensial dengan rata-rata posterior bersyarat teacher yang dihitung melalui satu evaluasi bergeser di bawah korupsi Gaussian.\n\nTerapkan student yang sudah dilatih untuk sampling beberapa langkah di seluruh jadwal yang dilatih tanpa pelatihan ulang untuk anggaran langkah tertentu.\n\nGunakan lintasan sampling empat langkah untuk menyeimbangkan keragaman generatif dan FID yang rendah pada arsitektur seperti SDXL dan FLUX.2 klein 4B.\n\nAndalkan keluarga batasan rata-rata tilt untuk mengawasi distribusi bersyarat secara langsung, tanpa jaringan skor student tambahan.",
+ "source_sha256": "ac27a75f5a1fd8de3576e8237766bf931baa14d1b0e2ea268ceeaea5cc398ec2",
+ "summary": "Posterior Matching Distillation (PMD) mendistilasi model difusi menjadi generator student stokastik beberapa langkah dengan mencocokkan rata-rata posterior yang di-tilt secara eksponensial, menghindari mode collapse reverse-KL dan mencapai FID empat langkah yang kuat pada SDXL dan FLUX.2 klein 4B.",
+ "title": "NVIDIA dan Virginia Tech merilis Posterior Matching Distillation untuk difusi beberapa langkah",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}
