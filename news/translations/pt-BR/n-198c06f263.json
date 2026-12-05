@@ -1,0 +1,11 @@
+{
+ "id": "n-198c06f263",
+ "lang": "pt-BR",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Escolha a rota gerenciada quando precisar dos controles do Bedrock: selecione us.amazon.ergo-1.0 para inferência US Geo ou global.amazon.ergo-1.0 para inferência Global; inferência in-Region não é suportada.\n\nChame o Ergo pelo endpoint bedrock-runtime com Responses, Chat Completions, Converse ou InvokeModel e depois integre seus recursos de uso de ferramentas e de saída estruturada do lado do cliente ao loop do agente.\n\nPara self-hosting, selecione a precisão do checkpoint que cabe no orçamento de implantação e sirva o modelo com vLLM ou SGLang; use o chat template publicado em vez de montar um formato de prompt de forma ad hoc.\n\nTrate os pesos como open-weight, não irrestritos: revise os termos de uso aceitável, o limiar de receita para Model-as-a-Service e a proibição de reconstruir dados de treinamento antes de redistribuir ou oferecer o modelo como serviço hospedado.\n\nUse os limites documentados de 1M tokens de contexto e 128K tokens de saída para delimitar as tarefas do agente, e comece os experimentos locais com as configurações de temperatura 1.0 e top_p 0.99 do model card.\n\nConsidere a residência de dados antes da implantação: US Geo restringe o roteamento às regiões listadas dos EUA, enquanto Global pode rotear entre regiões habilitadas; nenhuma das duas opções é um endpoint in-Region.",
+ "source_sha256": "d86eff6dfc881c9d9dd8cb789aaffdd804de7e3090aa1030c65bcdcd486e91da",
+ "summary": "O model card do Ergo da Amazon documenta as APIs do Bedrock e os caminhos de serving com vLLM e SGLang; os pesos publicados em MXFP4 aparecem como um download de 626 GB.",
+ "title": "A Amazon documenta caminhos de implantação local e gerenciada do Ergo",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

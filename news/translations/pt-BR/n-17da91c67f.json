@@ -1,0 +1,11 @@
+{
+ "id": "n-17da91c67f",
+ "lang": "pt-BR",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Parta de uma política base treinada com dados de teleoperação (a página usa π0.5). Colete trajetórias reais e mantenha os estados salvos do modelo de mundo para os pontos de decisão delas.\n\nExecute uma busca com retrocesso de experiência: restaure estados salvos do modelo de mundo de tentativas reais e simuladas, teste outros blocos de ações e deixe o MCTS destinar mais orçamento às decisões em que ações diferentes levam a resultados diferentes.\n\nCompare os resultados de ramos irmãos que partem do mesmo estado e use as comparações como rótulos no nível de ação para melhorar a política, sem modelo de valor.\n\nContinue coletando dados reais enquanto a política treina e use-os para ajustar o modelo de mundo (GE-Sim 2.0), para que as buscas seguintes rodem em um simulador mais preciso.\n\nContinue atualizando o modelo de mundo com dados reais recém-coletados enquanto a política treina. Os autores relatam erro open-loop menor (de 19.52 para 12.96) e taxa de sucesso maior no Ball Tossing (de 26.67% para 40.00%) do que com um modelo de mundo congelado.\n\nAo comparar com métodos anteriores, execute-os no mesmo modelo de mundo e com a mesma política inicial. Os autores reimplementaram o RISE no GE-Sim 2.0, para que a diferença reflita a busca com retrocesso e a supervisão em estrutura de árvore.",
+ "source_sha256": "a802204a339b647b866db2786e2ba828f1b78b7e85704db09be603716ad983ca",
+ "summary": "O Rollback restaura estados salvos do modelo de mundo, ramifica para blocos de ações alternativos e usa MCTS e comparações entre ramos irmãos para produzir rótulos no nível de ação, sem modelo de valor. Em um robô bibraço Genie-02, superou a linha de base mais forte em 10.67 a 11.85 pontos em Jenga, Ball Tossing e Tabletop Curling.",
+ "title": "AgiBot Research apresenta o Rollback, RL com modelo de mundo sem modelo de valor",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}
