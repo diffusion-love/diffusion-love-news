@@ -1,0 +1,11 @@
+{
+ "id": "n-ff91310f4d",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Pilih mode Client saat aplikasi harus menjalankan agen atau alur kerja bisnisnya sendiri; pilih mode Responses saat QwenCloud harus memanggil model backend yang dikonfigurasi. Definisikan tool bisnis melalui function calling.\n\nBuka sesi WebSocket ke endpoint `/api-ws/v1/live` di Singapura atau Beijing dengan `model=qwen-audio-3.1-live` dan API key DashScope sebagai Bearer.\n\nKirim `session.update`, tunggu `session.updated`, lalu alirkan PCM mono 16 kHz, 16-bit yang di-encode Base64 melalui `session.input_audio.append`; decode delta audio PCM mono 24 kHz, 16-bit yang dikembalikan.\n\nGunakan model ini untuk percakapan real-time yang memerlukan delegasi tugas, bukan sebagai pilihan default untuk obrolan suara biasa yang berbiaya rendah.\n\nMigrasikan integrasi dari `/api-ws/v1/realtime` ke `/api-ws/v1/live`; rute lama masih tersedia tetapi tidak lagi dipelihara.\n\nAkhiri atau hindari sesi menganggur secara eksplisit, karena keheningan dan waktu menganggur termasuk durasi sesi yang ditagih, dengan minimum tiga detik per koneksi.\n\nSimpan Qwen-Audio-3.1-Live untuk percakapan suara dengan delegasi tugas; panduan pemilihan model QwenCloud membedakannya dari model Realtime-nya untuk percakapan asisten suara dan layanan pelanggan biasa.",
+ "source_sha256": "6e0ec08649198e8919a5ceab59bb7f6a7e53a52016f0e23fecc0f85e36f6aab5",
+ "summary": "QwenCloud mencantumkan Qwen-Audio-3.1-Live seharga $0.000710 per detik di Singapura, dengan biaya sesi minimum tiga detik dan hingga lima koneksi WebSocket bersamaan.",
+ "title": "Qwen-Audio-3.1-Live mendokumentasikan penagihan sesi dan batas koneksi",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

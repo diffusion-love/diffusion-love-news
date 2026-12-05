@@ -1,0 +1,11 @@
+{
+ "id": "n-d9526f31ba",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Muat pipeline ekstraksi fitur audio dan teks menggunakan open_clip dengan checkpoint CLAP2 pralatih untuk menginisialisasi ruang embedding multi-modal.\n\nEkstrak embedding audio ternormalisasi di seluruh perpustakaan musik lokal dengan memproses gelombang audio melalui encoder audio panjang variabel tanpa padding panjang tetap secara manual.\n\nEncode kueri pencarian bahasa alami seperti genre, suasana hati, atau deskripsi instrumen ke dalam ruang embedding bersama, lalu hitung kemiripan dot-product terhadap vektor trek yang sudah dihitung untuk mengembalikan hasil peringkat teratas.\n\nBenchmark latensi inferensi dan akurasi retrieval pada genre musik target terhadap checkpoint LAION-CLAP khusus musik sebelum menerapkan varian CLAP2 yang lebih besar, karena bobot lama yang khusus dapat menghasilkan presisi zero-shot yang lebih unggul.\n\nSisihkan arsitektur bahasa-musik generatif seperti TinyMU untuk penandaan metadata kaya dan captioning deskriptif, bukan untuk retrieval kemiripan vektor berthroughput tinggi di perpustakaan musik besar.",
+ "source_sha256": "2a07302126c5db646184b4825b3b81a267fbe4aa972c13200b3fe7e995738f9a",
+ "summary": "Benchmark terhadap 2,986 trek berlabel menunjukkan bahwa model kontrastif seperti LAION-CLAP dan CLAP2 memberikan pencarian vektor yang lebih cepat dibanding model bahasa-musik generatif seperti TinyMU.",
+ "title": "Evaluasi CLAP2 dan TinyMU untuk retrieval musik berbasis teks",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

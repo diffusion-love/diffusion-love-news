@@ -1,0 +1,11 @@
+{
+ "id": "n-d4678fd961",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Identifikasi rezim yang toleran terhadap cache di lintasan sampling model diffusion audio-visual bersama, yang biasanya berada pada timestep diffusion menengah.\n\nAtur loop sampling untuk menyimpan dan menggunakan ulang output denoiser audio serta melewati cross-modal attention selama fase menengah, sambil tetap menjalankan denoiser video tanpa cache secara penuh.\n\nPulihkan denoising audio-visual bersama secara penuh untuk kedua modalitas pada langkah terminal akhir guna menghilangkan drift lintas-modal dan mengunci sinkronisasi audio-visual.\n\nHindari menyimpan output denoiser video di antara langkah sampling menengah, karena representasi video tidak memiliki kemampuan pemulihan asimetris seperti audio dan mengalami blur temporal serta degradasi gerak yang tidak dapat dipulihkan.\n\nPastikan jendela langkah denoising bersama terminal yang cukup dipertahankan di akhir lintasan sampling untuk menjamin fidelitas audio dan penyelarasan temporal yang tepat dengan dinamika video.",
+ "source_sha256": "5895891a9df8d23a437ed507d035e73099c35d4db081ce4b2e6710f2767c36cd",
+ "summary": "Benchmark dalam preprint 2610.30854 melaporkan akselerasi wall-clock 1.10x hingga 1.35x pada benchmark publik menggunakan caching asimetris-modalitas, sambil mempertahankan fidelitas audio dan sinkronisasi lintas-modal.",
+ "title": "CAVC menunjukkan akselerasi inferensi 1.10-1.35x pada generasi audio-visual",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

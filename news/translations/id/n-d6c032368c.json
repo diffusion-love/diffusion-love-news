@@ -1,0 +1,11 @@
+{
+ "id": "n-d6c032368c",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Rekam beberapa pengucapan suara dari frasa aktivasi kustom yang dipilih pada perangkat klien.\n\nEkstrak embedding akustik target referensi dari lapisan terakhir encoder Streaming Conformer tanpa memanggil decoder klasifikasi.\n\nJalankan pipeline inferensi streaming pada frame audio 40 ms yang masuk dengan key-value cache diaktifkan untuk menghitung kemiripan terhadap embedding yang terdaftar secara real time.\n\nGunakan key-value caching selama inferensi Streaming Conformer untuk mencegah overhead self-attention kuadratik pada CPU edge berdaya rendah.\n\nBenchmark ambang batas spotter kata kunci kustom terhadap korpus audio negatif yang besar dan log aktivasi palsu untuk menyeimbangkan sensitivitas pemicu dengan alarm palsu.",
+ "source_sha256": "e21663ec305c4066020b8ac3144de93ef62621ca92b4932e7a7e126a6eafacda",
+ "summary": "GigaEdge KWS adalah arsitektur deteksi wake-word on-device yang diterapkan pada SberBoom 2.0 dan SberBoom Track. Kemampuannya: melakukan klasifikasi frame bertahap melalui pseudo-alignment, mengekstrak embedding referensi langsung dari lapisan encoder terakhir, dan mengkalibrasi terhadap 1.5 juta rekaman audio pemicu palsu negatif untuk meminimalkan positif palsu. Model beroperasi secara lokal dalam batas memori perangkat dan memerlukan audio pendaftaran secara offline. Ini memungkinkan aktivasi akustik yang dipersonalisasi pada perangkat pintar konsumen.",
+ "title": "Sber Developers memperkenalkan arsitektur spotter kustom GigaEdge KWS untuk speaker pintar",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

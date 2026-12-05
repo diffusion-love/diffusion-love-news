@@ -1,0 +1,11 @@
+{
+ "id": "n-fa8a4079fc",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Pasang stack Diffusers terkini dan versi Transformers yang kompatibel sebelum memuat model.\n\nMuat Qwen/Qwen-Image-Edit-2511 dengan QwenImageEditPlusPipeline di CUDA, lalu berikan daftar gambar input dan prompt edit yang eksplisit.\n\nUntuk adapter pihak ketiga yang telah ditinjau, muat bobot LoRA-nya hanya setelah model dasar 2511 dimuat, dan terapkan pembatasan akses serta konten yang terpisah dari adapter tersebut.\n\nUntuk koreksi teks yang sulit, tandai area target dan lakukan koreksi kecil berurutan, alih-alih berharap satu edit memperbaiki setiap detail.\n\nGunakan model 2511 ketika edit memerlukan beberapa gambar sumber; simpan input gambar dalam sebuah daftar, termasuk panggilan dengan satu gambar pada implementasi yang mewajibkan input berupa daftar.\n\nTuliskan batasan pelestarian secara eksplisit: nyatakan apa yang harus tetap tidak berubah, seperti identitas, pose, pencahayaan, tipografi, atau latar belakang.\n\nPecah transformasi kompleks menjadi dua atau tiga edit yang lebih kecil untuk mengurangi drift yang tidak diinginkan.\n\nJangan berasumsi bahwa model 20B yang dikuantisasi berat ditambah text encoder akan berfungsi baik pada VRAM 6 GB; praktisi merekomendasikan pilihan presisi yang kurang agresif atau perangkat keras yang lebih mumpuni untuk edit yang berat.",
+ "source_sha256": "f3a05207adc92296eee9da85f56ddeb896a1fd53f59b66131c00438708b52064",
+ "summary": "Ada Hugging Face Space untuk demo Qwen Image Edit.",
+ "title": "Space demo Qwen Image Edit",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}
