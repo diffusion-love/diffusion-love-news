@@ -1,0 +1,11 @@
+{
+ "id": "n-9188a2f181",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Installa tramite il gestore delle estensioni di ComfyUI: apri Manager → Custom Nodes Manager, cerca ComfyUI-OutpaintMask (autore: zaum), clicca Install e riavvia ComfyUI. In alternativa copia o crea un link simbolico della cartella in ComfyUI/custom_nodes/ComfyUI-OutpaintMask e riavvia. Non servono dipendenze Python aggiuntive oltre al core di ComfyUI.\n\nSeleziona o carica un'immagine sul nodo, poi clicca sull'immagine o sul pulsante largo Outpaint Editor per aprire l'editor. Trascina gli 8 handle per disegnare la cornice di outpaint, eventualmente usando i preset di proporzione.\n\nUsa cropped_image e cropped_mask come tile di rendering e la sua maschera di inpaint. Per riportare il tile generato nella tela completa, componilo su original_image usando crop_x e crop_y con il nodo Composite, come nel workflow di esempio Flux2 Klein.\n\nTieni premuto Shift solo quando vuoi un ridimensionamento libero (non proporzionale), poiché gli handle d'angolo mantengono le proporzioni per impostazione predefinita. Affidati allo snap a multipli di 16 px e allo slider del limite di megapixel, i cui step seguono le dimensioni native del modello, per mantenere la cornice entro dimensioni che il modello gestisce bene.\n\nQuando lavori su una sezione ritagliata di un'immagine ad alta risoluzione, conserva le uscite original_image e original_mask e gli offset crop_x/crop_y, così il tile generato può essere ricomposto nella tela completa.",
+ "source_sha256": "2a358339a4603e29a5a567ecb8c32f525c994450d41f59f7fb7cff922b746fdb",
+ "summary": "Un nuovo custom node per ComfyUI permette agli utenti di disegnare la cornice di outpaint direttamente sull'immagine e vedere cosa verrà renderizzato. Restituisce un tile di rendering, le maschere e le coordinate di ritaglio, così che i risultati generati possano essere ricomposti nella tela completa.",
+ "title": "Il custom node ComfyUI-OutpaintMask aggiunge un editor interattivo della maschera di outpaint",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

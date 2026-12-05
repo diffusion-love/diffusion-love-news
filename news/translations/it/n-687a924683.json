@@ -1,0 +1,11 @@
+{
+ "id": "n-687a924683",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Identificare la versione attuale dell'istanza GitLab self-managed controllando la dashboard di amministrazione oppure eseguendo gitlab-rake gitlab:env:info sull'host.\n\nScegliere il target di patch per la linea di versione attiva: aggiornare 19.5.x a 19.5.1, 19.4.x a 19.4.3, 19.3.x a 19.3.6, 19.2.x a 19.2.9, 19.1.x a 19.1.9, 19.0.x a 19.0.10, oppure le versioni legacy da 7.0 fino a 18.11.x a 18.11.13.\n\nEseguire il comando di aggiornamento del gestore pacchetti o il pull dell'immagine container per applicare la patch di sicurezza, e riavviare i servizi GitLab affinché i binari aggiornati entrino in funzione.\n\nIspezionare i log dei worker Puma e i log degli errori applicativi alla ricerca di errori del compilatore di espressioni regolari o di terminazioni anomale dei worker, per individuare eventuali tentativi di sfruttamento passati.\n\nApplicare subito le release di sicurezza alle istanze GitLab self-managed esposte su internet, perché l'esecuzione di codice remota non autenticata non richiede credenziali né interazione dell'utente.\n\nEseguire l'aggiornamento direttamente alla release patch indicata all'interno della linea minor attiva, per evitare migrazioni di database non necessarie e ridurre i tempi di inattività.\n\nNon affidarsi solo alle regole del web application firewall perimetrale o ad altri workaround di configurazione, poiché pattern di espressioni regolari malevoli possono essere elaborati lungo diversi percorsi di rendering dei documenti.",
+ "source_sha256": "0ca3169f3f4816717804ada73462aa3ddef43de11b210cfad05b34f0a72fdc82",
+ "summary": "Alle istanze GitLab self-managed con versioni a partire dalla 7.0 è stato consigliato di aggiornare subito alla patch 19.5.1 o alle release di backport indicate, dopo che il ricercatore di sicurezza joaxcar ha divulgato una vulnerabilità di esecuzione di codice non autenticata con punteggio CVSS 10.0.",
+ "title": "GitLab rilascia aggiornamenti di sicurezza per una grave falla di esecuzione di codice remota",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

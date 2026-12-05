@@ -1,0 +1,11 @@
+{
+ "id": "n-7b9f9d9dc6",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Prepara una cartella di dati tokenizzati che contenga train.bin, val.bin e byte_lengths.npy nei formati documentati.\n\nInstalla le dipendenze Python 3.11 JAX/CUDA documentate e scegli una configurazione standard o a loop tra quelle fornite.\n\nEsegui la configurazione scelta come baseline a profondità piena, poi rieseguila con --carving per addestrare con il topology learning.\n\nIspeziona metrics.jsonl e carved.json; usa i checkpoint e --resume per una run interrotta.\n\nConfronta le run carved e baseline allo stesso budget di FLOP di addestramento totali, perché il vantaggio di loss dichiarato è definito con questa contabilità.\n\nTratta il grafo carved finale come un modello statico e misura l'impostazione di inferenza target; l'articolo ricompila dopo i gate azzerati invece di affidarsi all'esecuzione sparsa in inferenza.\n\nMantieni la run di baseline e quella carved con la stessa configurazione fornita, e conserva carved.json insieme al risultato, così che i sottolivelli mantenuti siano verificabili.",
+ "source_sha256": "98b8f480f401d53bfc55db3f0b751f0b0a9f6f135cf74a6cd4c032ff156f90c2",
+ "summary": "Model Carving è un codice di ricerca pubblico per addestrare insieme pesi del Transformer e gate dei sottolivelli, rimuovendo in pretraining i sottolivelli azzerati. L'articolo riporta risultati su modelli standard fino a 2.7B di parametri e su modelli a loop fino a 1.3B; i risultati di efficienza e qualità restano valutazioni di ricerca.",
+ "title": "Model Carving rilascia il topology learning del Transformer durante l'addestramento",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

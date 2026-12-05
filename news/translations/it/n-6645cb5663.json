@@ -1,0 +1,11 @@
+{
+ "id": "n-6645cb5663",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Clona il repository pubblico, installa le dipendenze elencate PyTorch, torchvision, timm, SciPy, Pillow e NumPy, poi esegui il comando di addestramento fornito su un dataset supportato o su una directory train/test in stile ImageFolder.\n\nAddestra la configurazione predefinita con selezione tramite attenzione con K=64, poi valuta il checkpoint su diversi valori di K per misurare il compromesso tra accuratezza e calcolo sui dati di destinazione.\n\nPer l'inferenza con gate di confidenza, calibra la soglia su uno split held-out per il budget di calcolo scelto; usa la soglia risultante per ogni immagine invece di un gate basato sul rank nel pool di test.\n\nConfronta FoVT con una baseline uniforme a 448 pixel con lo stesso addestramento, che includa la auxiliary glance loss; altrimenti una differenza di accuratezza misurata potrebbe essere attribuita alla supervisione dell'addestramento invece che alla foveazione.\n\nUsa l'attenzione di classe dell'ultimo blocco come selettore prima di aggiungere riuso delle feature, distillazione o una schedule di selezione; lo studio riportato non ha trovato un beneficio significativo dal riuso delle feature a bassa risoluzione.\n\nCalibra le soglie del gate di confidenza su immagini held-out, non su immagini di addestramento, perché nell'implementazione fornita la confidenza sul training set ha causato un superamento del budget.",
+ "source_sha256": "fa878f045746149e05f91618f6c8b96b164a091dbdbf80ac4a0498708543993f",
+ "summary": "FoVT usa un'occhiata guidata dall'attenzione a 224 pixel per scegliere le regioni da raffinare a 448 pixel. La sua preprint riporta il 44% di operazioni transformer in meno rispetto a una baseline uniforme a 448 pixel con lo stesso addestramento, senza differenze significative di accuratezza su quattro dei cinque benchmark testati.",
+ "title": "FoVT riporta un raffinamento selettivo ad alta risoluzione per ViT",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}
