@@ -1,0 +1,11 @@
+{
+ "id": "n-198c06f263",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Izaberite upravljanu rutu kada su potrebne Bedrock kontrole: izaberite us.amazon.ergo-1.0 za US Geo inferencu ili global.amazon.ergo-1.0 za Global inferencu; inferenca unutar regiona nije podržana.\n\nPozivajte Ergo preko bedrock-runtime endpointa sa Responses, Chat Completions, Converse ili InvokeModel, zatim integrišite njegove klijentske funkcije za upotrebu alata i strukturisani izlaz u agentsku petlju.\n\nZa self-hosting izaberite preciznost checkpointa koja odgovara budžetu implementacije, zatim servirajte model preko vLLM-a ili SGLang-a; koristite objavljeni chat template, a ne ad hoc gradite format prompta.\n\nTretirajte težine kao open-weight, a ne kao neograničene: pregledajte uslove prihvatljive upotrebe, prag prihoda za Model-as-a-Service i zabranu rekonstrukcije podataka za obuku pre redistribucije ili hostovane ponude.\n\nKoristite dokumentovane gornje granice od 1M tokena konteksta i 128K tokena izlaza da ograničite agentske zadatke, a lokalne eksperimente počnite sa podešavanjima iz kartice modela: temperature 1.0 i top_p 0.99.\n\nPre implementacije uzmite u obzir rezidentnost podataka: US Geo ograničava rutiranje na navedene američke regione, dok Global može rutirati među omogućenim regionima; nijedan izbor nije endpoint unutar regiona.",
+ "source_sha256": "d86eff6dfc881c9d9dd8cb789aaffdd804de7e3090aa1030c65bcdcd486e91da",
+ "summary": "Amazonova kartica modela Ergo dokumentuje Bedrock API-je i putanje za serviranje preko vLLM-a i SGLang-a; objavljene MXFP4 težine navedene su kao preuzimanje od 626 GB.",
+ "title": "Amazon dokumentuje lokalnu i upravljanu implementaciju modela Ergo",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-00e5e9dd3a",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Instalirajte custom čvorove tako što ćete klonirati ComfyUI-piFlow u direktorijum custom_nodes ComfyUI-ja ili ga instalirati preko ComfyUI-Manager-a (zahteva ComfyUI v0.45.0 ili noviji).\n\nPreuzmite pi-H3 destilovane adaptere (na primer DWD kontrolne punktove sa 2 ili 4 koraka uz int8_convrot optimizaciju) sa Hugging Face-a i stavite ih u direktorijum modela ComfyUI-ja, pored težina osnovnog MiniMax H3 modela.\n\nUčitajte ugrađene šablone radnih tokova iz ComfyUI-piFlow/workflows/ (na primer pi-H3.json ili pi-H3-DWD.json) na platno ComfyUI-ja.\n\nPodesite tekstualni prompt, rezoluciju do 768p i opcione uslove prvog ili poslednjeg kadra, zatim izvedite uzorkovanje u 2 do 4 koraka da biste generisali video sa sinhronizovanim zvukom.\n\nAlternativno, testirajte model interaktivno bez lokalne instalacije preko zvaničnog Hugging Face Space-a.\n\nKoristite DWD (Decoding Without a Decoder) varijantu kontrolnog punkta da biste uklonili opterećenje dekodiranja video VAE-om i postigli najveću brzinu generisanja.\n\nBirajte int8_convrot optimizovane adaptere pri raspoređivanju u ComfyUI okruženjima da smanjite potrošnju memorije uz zadržavanje vernosti na 768p.\n\nProverite da je ComfyUI ažuriran na verziju v0.45.0 ili noviju pre pokretanja ComfyUI-piFlow radnih tokova, da biste sprečili nekompatibilnost custom čvorova.\n\nKoristite uzorkovanje u 2 koraka za brzo prototipiranje i pregled skica, a prelazite na 4 koraka kada su potrebni veća koherentnost kretanja i vremenski detalji.",
+ "source_sha256": "d8013b030710ab3e4cc92e745809aaf834b16a17cc1c5766ae0ef2f3d6bc828e",
+ "summary": "Lakonik je objavio pi-H3, otvoren projekat koji destiluje MiniMax H3 u brz generator videa u 768p sa 2 do 4 koraka uzorkovanja. Arhitektura uvodi Decoding Without a Decoder (DWD), koji zaobilazi dekodiranje video VAE-om tako što predviđa piksele direktno u poslednjem koraku; dostupni su adapter težine na Hugging Face-u, kod u LakonLab-u, custom čvorovi u ComfyUI-piFlow i interaktivni demo na Hugging Face Space-u.",
+ "title": "Lakonik objavljuje otvoreni destilovani video model pi-H3",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

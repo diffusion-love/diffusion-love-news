@@ -1,0 +1,11 @@
+{
+ "id": "n-0c3fc19ac3",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Izaberite put motora: zakrpu za povezivanje llama.cpp sa fiksiranom verzijom, instalater sa tačnim sidrom za SGLang ili konektor van stabla za keširanje prefiksa u vLLM V1.\n\nZa llama.cpp izvucite dokumentovani commit, primenite isporučenu skriptu za povezivanje, izgradite sa CUDA i pokrenite server sa `--oasiskv` zastavicama prikladnim za model i veličinu konteksta.\n\nZa vLLM V1 instalirajte paket, podesite `OasisKVConnector` preko `--kv-transfer-config` i postavite eksplicitne budžete keša za RAM i NVMe.\n\nFiksirajte dokumentovanu reviziju motora i patch za integraciju; BasinKV-ove putanje za llama.cpp i SGLang zavise od tačnih upstream sidara.\n\nObjavljenu propusnost tretirajte kao dobavljačeve benchmark-e specifične za radno opterećenje: pre dimenzionisanja hardvera reproducirajte na ciljnom modelu, dužini konteksta, GPU-u, PCIe putanji i konfiguraciji host memorije.\n\nEksplicitno postavite opciju `pcie_quant` za vLLM, jer je dokumentovani podrazumevani `wht_int4`, i namerno izaberite režim keša RAM, NVMe ili mešoviti.",
+ "source_sha256": "b056f598e8ffc97062951fc3b78442a8e42ceb3cf89bf3087e269762f801684a",
+ "summary": "BasinKV dodaje slojevito skladištenje KV keša specifično za izvršno okruženje za llama.cpp, SGLang i vLLM V1: zadržava radni skup na GPU-u, a starije podatke keša čuva u host memoriji ili na NVMe-u.",
+ "title": "BasinKV objavljen za slojevito KV keširanje dugog konteksta",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

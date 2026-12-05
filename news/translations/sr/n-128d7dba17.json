@@ -1,0 +1,11 @@
+{
+ "id": "n-128d7dba17",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Preuzmite osnovne težine modela DeepSeek-R1-Distill-Qwen-1.5B u formatu safetensors.\n\nPrimenite zakrpu rotacije kolona veličine 603 KB direktno na 205 određenih kolona težina mlp.down_proj, bez menjanja arhitekture modela ili koda za inferenciju.\n\nPokrenite evaluaciju modela sa greedy dekodiranjem (temperature=0, presence_penalty=0), da biste dobili sažete tragove zaključivanja bez petlji zbog ograničenja tokena.\n\nEvaluirajte modele pod determinističkim greedy dekodiranjem (temperature=0, presence_penalty=0), a ne oslanjajte se na kaznene parametre uzorkovanja, jer je SGNE-CC posebno optimizovan da stabilizuje putanje zaključivanja u greedy režimu.\n\nProverite da se Euklidske norme kolona u mlp.down_proj očuvaju u okviru odstupanja od 0.16% posle zaokruživanja na BF16, kako bi numerička stabilnost bila sačuvana i unutrašnja reprezentacija ne bi degradirala.",
+ "source_sha256": "f1b7b35fb78e80c94a02b3e31a187c26734b808213279c8a94f367430df5f5a2",
+ "summary": "Tehnika uređivanja težina SGNE-CC (Spherical Gated Norm-preserving Edit, Column-Constrained) primenjena je na DeepSeek-R1-Distill-Qwen-1.5B rotiranjem 205 kolona projekcije naniže u MLP slojevima. Zakrpa od 603 KB ne zahteva treniranje, čuva Euklidske norme kolona i smanjuje ponavljajuće petlje samoprovere i dužinu tragova zaključivanja pod determinističkim greedy dekodiranjem.",
+ "title": "SGNE-CC v2 uređivanje težina sa ograničenjem kolona primenjeno na DeepSeek-R1-Distill-Qwen-1.5B",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-046d02af9f",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Klonirajte ekstenziju u ComfyUI/custom_nodes i instalirajte njene zahteve koristeći Python okruženje u kojem radi ComfyUI.\n\nPreuzmite ONNX fajlove enkodera i dekodera iz povezanog repozitorijuma modela održavaoca, uključujući prateće .data fajlove ako su priloženi. Stavite ih u ComfyUI/models/vae.\n\nIzgradite engine-e pomoću MiniMax-H3 TRT VAE Compiler, pa ih učitajte pomoću MiniMax-H3 TRT VAE Loader.\n\nIspod 12GB VRAM-a održavalac predlaže w4a16_awq dekoder. Tretirajte to kao preporuku autora, a ne kao garanciju da će kompletan video workflow stati na vašu GPU.\n\nUporedite isti latent na ciljanoj rezoluciji i merite VAE decode odvojeno od ukupnog vremena generisanja. Nezavisni test je pokazao znatno manji dobitak na 768p nego na 2.0MP.",
+ "source_sha256": "16f5d69ecd955fd252764766409e13166cda7e6b683c5a69cd7a5b36e338199c",
+ "summary": "ComfyUI-H3VAE_TRT dodaje TensorRT put treće strane za enkodiranje i dekodiranje MiniMax-H3 VAE-a. Održavalac prijavljuje ubrzanje do 1.7x za tu fazu, a ne za kompletnu video generaciju. Paket čvorova je odvojen od ComfyUI jezgra i od modela MiniMax-H3.",
+ "title": "TensorRT VAE čvorovi za MiniMax-H3 workflow-e u ComfyUI",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

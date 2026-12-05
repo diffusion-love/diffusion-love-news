@@ -1,0 +1,11 @@
+{
+ "id": "n-23edf1b1a8",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Izaberite checkpoint za opterećenje: izdanje predlaže 0.8B i 2B za veliki obim, 4B i 9B kao opšte polazne tačke, a 27B tamo gde je pogrešna odluka skuplja.\n\nServirajte BF16 težine dokumentovanim SGLang podešavanjem ili koristite podržan vLLM ili llama.cpp backend kroz adapter.\n\nŠaljite kontekst u state i jedno ili više pitanja Choice, Noul ili Score sa kriterijumima u vlasništvu aplikacije; izabrani ključ i pun raspored verovatnoća čitajte iz odgovora.\n\nZa lokalnu kvantizovanu postavku koristite odgovarajuće GGUF težine, projektor i tokenizer; pokrećite samo jedan server istovremeno, jer dokumentovani SGLang i llama.cpp primeri koriste isti port.\n\nOznake, kriterijume i šeme prompta tretirajte kao verzionisanu logiku aplikacije; nejasni kriterijumi i nedostajući kontekst i dalje mogu proizvesti samouverene greške.\n\nPostavite pragove automatskog rutiranja na osnovu reprezentativnih označenih podataka servisa, izmerite pokrivenost automatizacijom i stopu grešaka na svakom pragu, zatim proverite izabrani prag na novim slučajevima.\n\nSlučajeve niske pouzdanosti prosleđujte ljudskoj proveri i ponovo validirajte pragove nakon promene checkpoint-a, kvantizacije, šeme prompta, backend-a ili mešavine saobraćaja.\n\nKvantizovane checkpoint-e evaluirajte posebno: visoka tačnost može da prikrije promene u kalibraciji verovatnoća ili ponašanju po oznakama.",
+ "source_sha256": "7945103e37061cba62b98336a4de3c95345603e00b7c54ae260bf5b7fc98314b",
+ "summary": "T-Decision-1 daje verovatnoće izbora iz ograničenog skupa u pet veličina, uključujući GGUF varijante; lokalna llama.cpp postavka zahteva dokumentovana podešavanja dvosmerne pažnje (bidirectional attention).",
+ "title": "T-Decision-1: porodica od pet modela za odlučivanje objavljena pod licencom Apache 2.0",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}
