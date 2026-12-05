@@ -44,6 +44,35 @@ class CheckTranslation(unittest.TestCase):
         with self.assertRaises(ValueError):
             ti.check_translation("ru", source, {"title": "Заметки о Kimi К3 и контекстном окне на 1M токенов"})
 
+    def test_a_word_glued_into_a_name_may_be_translated(self):
+        for src, tr in (("From 2D-to-3D worlds", "Od 2D-u-3D svetova"),
+                        ("4D-Anchor release", "Izdanje 4D-Sidro"),
+                        ("up to 200/month plans", "planovi do 200/mesec"),
+                        ("FL2VA/text input", "FL2VA/tekstualni unos")):
+            with self.subTest(src):
+                self.assertTrue(all(ti.name_survives(t, tr) for t in ti.name_tokens(src)))
+        # the letter+digit parts and whole version names are still enforced
+        self.assertFalse(ti.name_survives("2D-to-3D", "Od 2D-u-3 svetova"))
+        self.assertFalse(ti.name_survives("Qwen2.5-VL-7B", "Qwen2.5-VL-7"))
+
+    def test_a_quantity_keeps_its_number_but_may_change_its_unit(self):
+        self.assertTrue(ti.name_survives("2GB", "pamięć 2 GB"))
+        self.assertTrue(ti.name_survives("v1.5", "wersja 1.5"))
+        self.assertTrue(ti.name_survives("30s", "30秒"))
+        self.assertFalse(ti.name_survives("v1.5", "wersja 1.6"))
+        self.assertFalse(ti.name_survives("2GB", "pamięć 12 GB"))
+
+    def test_a_lower_case_word_name_may_be_capitalised(self):
+        self.assertTrue(ti.name_survives("base64", "mit einem Base64-Bild"))
+        self.assertFalse(ti.name_survives("Qwen2.5", "qwen2.5"))
+
+    def test_urls_ignore_trailing_punctuation_and_cjk_text(self):
+        self.assertEqual(ti.urls("see https://a.com/x. and (https://b.com/y)"),
+                         ["https://a.com/x", "https://b.com/y"])
+        self.assertEqual(ti.urls("访问 https://a.com/x，然后"), ["https://a.com/x"])
+        self.assertEqual(ti.urls("https://a.com/x에서"), ["https://a.com/x"])
+        self.assertNotEqual(ti.urls("https://a.com/x"), ti.urls("https://a.com/y"))
+
     def test_script_languages_must_be_in_their_script(self):
         with self.assertRaises(ValueError):
             ti.check_translation("ru", SOURCE, GOOD_DE)

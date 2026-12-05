@@ -88,7 +88,21 @@ LANG_NOTES = {
 FIELDS = ("title", "summary", "research_notes", "evolution_summary")
 LEGACY = "legacy"
 
-URL_RE = re.compile(r"https?://[^\s)\]>\"']+")
+URL_RE = re.compile(r"https?://[\x21-\x7e]+")
+URL_STOP_RE = re.compile(r"[)\]>\"'`]")
+
+
+def urls(text: str) -> list[str]:
+    """URLs of a text: ASCII only, without the punctuation that follows them.
+
+    Chinese and Korean are written without a space after a URL, so a run of
+    non-space characters would swallow the next word or a full-width mark.
+    """
+    found = []
+    for raw in URL_RE.findall(text):
+        raw = URL_STOP_RE.split(raw, maxsplit=1)[0]
+        found.append(raw.rstrip(".,;:!?"))
+    return sorted(found)
 INLINE_CODE_RE = re.compile(r"`[^`]+`")
 # A token that mixes ASCII letters and digits is a model/version name: FLUX.2, U1.5-8B, SD3.5.
 NAME_TOKEN_RE = re.compile(r"(?<![\w.\-])[A-Za-z0-9][A-Za-z0-9.\-_/+]*[A-Za-z0-9](?![\w\-])")
@@ -218,6 +232,33 @@ def name_tokens(text: str) -> list[str]:
     return out
 
 
+WORD_SEGMENT_RE = re.compile(r"[A-Za-z][a-z]+")
+QUANTITY_RE = re.compile(r"v?(\d+(?:\.\d+)*)[A-Za-z]{0,3}")
+
+
+def name_survives(token: str, translated: str) -> bool:
+    """A name token must appear byte for byte, except for the plain English words glued into it.
+
+    "2D-to-3D", "200/month" or "4D-Anchor" contain a word that a faithful translation renders
+    ("2D-u-3D", "200/mes"). When a token has such a word segment, only its letter+digit segments
+    ("2D", "3D", "4D") must survive; a token without one ("Qwen2.5-VL-7B") must survive whole.
+    """
+    if token in translated:
+        return True
+    if token.islower() and token.lower() in translated.lower():
+        return True  # a lower-case word like "base64" is capitalised by German ("Base64-Bild")
+    quantity = QUANTITY_RE.fullmatch(token)
+    if quantity:
+        # "2GB" -> "2 GB", "30s" -> "30秒", "v1.5" -> "wersja 1.5", "1D" -> "1次元": the number must stay
+        dotted = re.sub(r"(?<=\d),(?=\d)", ".", translated)  # Polish writes 18,5
+        return re.search(rf"(?<![\d.]){re.escape(quantity.group(1))}(?![\d]|\.\d)", dotted) is not None
+    segments = re.split(r"[-/]", token)
+    if not any(WORD_SEGMENT_RE.fullmatch(s) for s in segments):
+        return False
+    return all(s in translated for s in segments
+               if re.search(r"[A-Za-z]", s) and re.search(r"\d", s))
+
+
 def check_translation(lang: str, source: dict[str, str], translated) -> dict[str, str]:
     """Return the translated fields, or raise ValueError naming the first broken rule."""
     if not isinstance(translated, dict):
@@ -230,13 +271,13 @@ def check_translation(lang: str, source: dict[str, str], translated) -> dict[str
         if not isinstance(tr, str) or not tr.strip():
             raise ValueError(f"{key}: empty")
         tr = tr.strip()
-        if sorted(URL_RE.findall(src)) != sorted(URL_RE.findall(tr)):
+        if urls(src) != urls(tr):
             raise ValueError(f"{key}: URLs changed")
         lost = Counter(INLINE_CODE_RE.findall(src))
         lost.subtract(INLINE_CODE_RE.findall(tr))
         if any(n > 0 for n in lost.values()):
             raise ValueError(f"{key}: inline code lost or changed")
-        missing = [t for t in name_tokens(src) if t not in tr]
+        missing = [t for t in name_tokens(src) if not name_survives(t, tr)]
         if missing:
             raise ValueError(f"{key}: names changed {missing[:3]}")
         ratio = len(tr) / max(1, len(src))
