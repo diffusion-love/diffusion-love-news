@@ -1,0 +1,11 @@
+{
+ "id": "n-873fb04299",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "使用子模块递归克隆仓库（git clone git@github.com:Anttwo/Surflo.git --recursive）。根据你的CUDA系列（cu118、cu121或cu124），使用install/environment-cu118.yml创建conda环境。运行pip install -e \".[demo,texture,train]\"。然后运行install/activate_cuda.sh和install/build_extensions.sh --all，并使用install/verify_install.py进行检查。\n\n在Python中，通过Surflo.from_checkpoint(\"checkpoint_200.pt\", device=\"cuda\")加载检查点。调用surflo.encode(image_folder, n_images=16)获取128x512的全局状态。然后调用scene.reconstruct(mode=\"guided\", num_query_points=100000, ...)，并使用save_ply保存。可选地，调用scene.extract_mesh、color_mesh和save_mesh以获得网格。\n\n也可以使用命令行运行：python scripts/infer.py mode=guided guided=default ckpt=/path/to/checkpoint_200.pt source.image_folder=/path/to/images num_query_points=100000 output_dir=outputs/surflo。\n\n推荐使用guided=default，以兼顾质量与耗时（在H100上使用16个视角和100k个点时，约需47秒和14 GiB显存）。若需要快速且确定性的运行而不进行渲染，可使用普通mode（约8秒，8.5 GiB）。guided=long（约95秒）相比default并无改进。\n\n安装时优先使用conda，因为它提供带有独立nvcc的自包含环境，系统中的任何组件都无需与之匹配。uv方案则需要系统中安装11.8、12.1或12.4版本的CUDA工具包。\n\n尽可能提供横向图像。模型仅在横向图像上训练，因此竖向图像会被自动旋转90°。如果第一个视角为竖向，输出的点云或网格将位于旋转后的坐标系中。\n\n请将检查点和代码视为仅供非商业研究使用的成果（权重遵循CC BY-NC 4.0，代码遵循Gaussian-Splatting License），不得将其用于商业产品。",
+ "source_sha256": "2223e8b35701b60b1f4be69182a3a5d250b52e0fe519a500bd30a7cfb2f0ed52",
+ "summary": "作者发布了Surflo的代码和权重。Surflo是一种能够从少量无位姿照片构建3D表面和网格的模型。代码托管在GitHub上，检查点托管在Hugging Face上，两者均仅限非商业用途。",
+ "title": "Surflo 3D表面重建权重与代码已发布",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}
