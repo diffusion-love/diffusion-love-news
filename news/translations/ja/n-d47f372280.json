@@ -1,0 +1,11 @@
+{
+ "id": "n-d47f372280",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "エンジンの経路を選んでください。llama.cpp にはピン留めされた配線パッチを、SGLang には完全一致のアンカーを使うインストーラを、vLLM V1 のプレフィックスキャッシュには外部の connector を使います。\n\nllama.cpp の場合は、文書化されたコミットをチェックアウトし、付属の配線スクリプトを適用して、CUDA でビルドします。そのうえで、モデルとコンテキストサイズに合った `--oasiskv` フラグを指定してサーバーを起動してください。\n\nvLLM V1 の場合は、パッケージをインストールし、`--kv-transfer-config` で `OasisKVConnector` を設定して、RAM と NVMe のキャッシュ予算を明示的に指定します。\n\n文書化されたエンジンのリビジョンと統合パッチをピン留めしてください。BasinKV の llama.cpp と SGLang の経路は、上流の完全一致のアンカーに依存しています。\n\n公開されているスループットは、ワークロードごとのベンダーベンチマークとして扱ってください。ハードウェアの規模を決める前に、対象モデル、コンテキスト長、GPU、PCIe の経路、ホストメモリの構成で再現します。\n\n文書上の既定値は `wht_int4` なので、vLLM の `pcie_quant` オプションは明示的に設定してください。RAM、NVMe、混在のどのキャッシュモードにするかも意図して選びます。",
+ "source_sha256": "b056f598e8ffc97062951fc3b78442a8e42ceb3cf89bf3087e269762f801684a",
+ "summary": "BasinKV は、llama.cpp、SGLang、vLLM V1 向けに、ランタイムごとの KV キャッシュ階層化を追加します。GPU では作業用のデータセットを保持し、古いキャッシュデータはホストメモリまたは NVMe に保存します。",
+ "title": "長文コンテキスト向けの階層化 KV キャッシュ BasinKV を公開",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

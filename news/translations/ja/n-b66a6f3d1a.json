@@ -1,0 +1,11 @@
+{
+ "id": "n-b66a6f3d1a",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "リポジトリを clone し、環境を作成します：git clone https://github.com/jsxzs/LIFT.git。Python 3.12 の conda 環境を作成し、requirements.txt（cu126 の PyTorch インデックス付き）と flash-attention をインストールします。代わりに env.def から Apptainer イメージを構築することもできます。\n\nHugging Face CLI で重みをダウンロードします。ベースモデルの Wan2.1-Fun-V1.1-1.3B-Control-Camera、LIFT のチェックポイント（hf download Overdog/LIFT）、そして任意で LIFT-Vista データセット（Overdog/LIFT-Vista）を取得してください。\n\n入力を準備します：最初のフレーム、カメラの軌跡、最後のフレームのレイアウト（ローカルのテキストプロンプト付きのバウンディングボックス）。提供されている examples/example1 フォルダから始めて、ショットを生成してください。\n\n新しく現れる領域に何が映るかを制御したいときは、デュアル条件モード（カメラの軌跡と最後のフレームのレイアウト）を使ってください。カメラの経路だけが重要な場合はシングル条件モードを使います。チェックポイントは1つで両方に対応します。\n\n最後のフレームのレイアウトは、各オブジェクトについてバウンディングボックスとローカルのテキストプロンプトで指定してください。これはモデルが学習したインターフェースであり、視点が大きく変わる場合に最も効果を発揮します。",
+ "source_sha256": "a9f38f10d3e50161b76da79174d05be1d4b9238cf2f4314329c8bdb7796eed4f",
+ "summary": "LIFT は、画像から動画を生成する際に、カメラ軌跡の制御に最後のフレームのレイアウト制御を加えます。レイアウトはオブジェクトのボックスとローカルのテキストプロンプトで与えられ、大きな視点変化の下でも機能します。カメラのみのモードとカメラ＋レイアウトのモードがあります。コード、重み、LIFT-Vista データセット、デモが公開されています。",
+ "title": "制御可能な動画生成のための、将来のレイアウト制御を備えた LIFT フレームワークを公開",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

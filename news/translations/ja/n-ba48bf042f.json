@@ -1,0 +1,11 @@
+{
+ "id": "n-ba48bf042f",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "まず、`/plugin marketplace add artwist-polyakov/polyakov-claude-skills` でマーケットプレイスを追加し、`/plugin install yandex-direct` でスキルをインストールしてください。または、スキルのフォルダーを ~/.claude/skills/（グローバル）か .claude/skills/（プロジェクトごと）にコピーしてください。\n\nDirect API へのアクセスを取得してください。direct:api 権限を持つ OAuth アプリを作成し、その ClientID を保存してください。同じアカウントで Direct API の設定から申請し、フルアクセスを選んでください。その後、ユーザートークンを取得してください。\n\nconfig/.env.example を config/.env にコピーし、YANDEX_DIRECT_TOKEN を入力してください。必要であれば YANDEX_DIRECT_ACCOUNT も入力してください。アカウントの値はクライアントのログインで、例えばキャビネットの URL にある ulogin パラメーターです。その後、`uv run scripts/whoami.py` と `uv run scripts/accounts.py` で確認してください。\n\n.env ファイル、トークン、Authorization ヘッダーを、会話、デバッグログ、コマンドラインに出力しないでください。\n\n複数の広告アカウントを扱う場合や、コマンドを並列で実行する場合は、--account を明示的に渡してください。これにより、`accounts.py --use` で保存された選択に左右されなくなります。\n\nAPI の申請では、ツールの内容を正直に説明してください。推奨されているのは、書き込みの前に「変更前 → 変更後」を表示し、ユーザーが承認したタスクを実行し、データを再読み込みして実際の結果を報告する方法です。このツールは金融操作を行わず、トークンはローカルに保持します。",
+ "source_sha256": "ad3dc9d42f4f3e1b7206a1b8f7b5cf39aa2b61485219e23891da631fc8cef4c4",
+ "summary": "オープンソースの Yandex.Direct スキルが polyakov-claude-skills リポジトリに追加されました。yandex-direct プラグインとしてインストールできます。利用には、direct:api 権限を持つ登録済みの OAuth アプリ、承認された Direct API の申請、ユーザートークンが必要です。",
+ "title": "AI エージェント向けの Yandex.Direct スキルを、6か月の遅れを経て公開",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-ef6922bf2a",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Hugging Face リポジトリ ai-sage/GigaChat3.5-432B-A28B-Reasoning からオープンウェイトをダウンロードするか、GitVerse からリポジトリをクローンします。\n\nハイブリッド MLA と MoE アーキテクチャに対応した推論エンジン（vLLM や SGLang など）を使い、マルチ GPU サーバー基盤にモデルをデプロイします。\n\n推論モードを有効にした状態で多段階の分析タスクをモデルに与え、最終回答の前に思考連鎖の中間ステップを生成させます。\n\n432B MoE の重みを収容するため、十分な合計 VRAM を持つマルチノードの GPU クラスタを割り当て、完全な BF16 のメモリ上限が制約される場合は FP8 量子化を適用します。\n\n大規模な文書コレクション、法的契約書、複数ファイルのリポジトリを取り込む際は、YaRN のコンテキスト拡張スケーリングを使って 256K トークンまで拡張します。\n\n複雑な多段の論理的推論、数学的証明、プログラム検証は推論モードに回し、単純な生成は標準モデルで行ってトークン消費を最適化します。",
+ "source_sha256": "fec30cf5d6fb04273b5f3f4e5624920b4553b159484697f664c350d41cfc5a67",
+ "summary": "GigaChat 3.5 Reasoning は、YaRN スケーリングによる 256K トークンのコンテキストと、vLLM および SGLang へのデプロイに対応したオープンウェイトを提供します。Sber は多段階の推論、数学的タスク、コード検証向けに、Hugging Face と GitVerse でモデルを公開しました。",
+ "title": "GigaChat 3.5 Reasoning のオープンウェイトとデプロイ設定",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

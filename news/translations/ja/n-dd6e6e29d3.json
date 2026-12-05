@@ -1,0 +1,11 @@
+{
+ "id": "n-dd6e6e29d3",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "ComfyUI-Manager を使うか、ターミナルで comfy node install steppe を実行して ComfyUI-Steppe 拡張機能をインストールしてください。\n\n選んだチェックポイント（steppe_wan_2_1_200M_1step.safetensors、steppe_wan_2_1_200M_base.safetensors、steppe_wan_2_1_20M_1step.safetensors のいずれか）を ComfyUI/models/latent_upscale_models にダウンロードしてください。\n\nKSampler の出力潜在と VAE Decode ノードの間に、Steppe Upscale Latent ノードを直接挿入します。\n\nスケーリング係数を 2x に設定し、ピクセル空間にデコードする前にシャープネスの調整が必要な場合は、高周波特徴（HFF）の条件付けを調整します。\n\n標準的な生成ワークフローのデフォルトには steppe_wan_2_1_200M_1step.safetensors を使ってください。1 回のフォワードステップでベースモデルの生成忠実度に一致するためです。\n\n極端に高解像度のキャンバスを生成する場合や、厳しい VRAM 制限下でリアルタイムのストリーミング動画フレームを処理する場合は、steppe_wan_2_1_20M_1step.safetensors を選びます。\n\n2 回連続の 2x 潜在アップスケールを連結すると、ピクセル空間の VAE エンコード・デコードを挟まずに合計 4x のアップスケールが得られます。",
+ "source_sha256": "bf6cfc0d4513a5b9570c19d599000027bda840650c9ad349ede59ab1000e269a",
+ "summary": "TensorForger は Steppe-Wan2.1 を公開しました。これは Wan 2.1 VAE 空間で直接動作する生成型の 2x 潜在アップスケーラーで、222M のベースモデル、222M の 1 ステップ蒸留モデル、19.5M の軽量モデルの各バリアントがあります。",
+ "title": "Steppe-Wan2.1 潜在空間アップスケーラーを公開",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}
