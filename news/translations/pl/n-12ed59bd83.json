@@ -1,0 +1,11 @@
+{
+ "id": "n-12ed59bd83",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Sklonuj oficjalne repozytorium https://github.com/nv-tlabs/dvlt i zainstaluj wymagane zależności środowiska PyTorch oraz DINOv2.\n\nPobierz wstępnie wytrenowany checkpoint 117M z repozytorium Hugging Face nvidia/dvlt.\n\nUruchom skrypt inferencji wielowidokowej na nieposowanym zbiorze obrazów RGB lub klatek wideo, dobierając liczbę kroków iteracji rekurencyjnej K do dostępnego budżetu obliczeniowego.\n\nWyciągnij przewidywane mapy głębi na piksel, maski pewności, parametry kamery (wewnętrzne i zewnętrzne) oraz chmury punktów 3D wyprowadzone z promieni, do dalszego użycia w splattingu Gaussów 3D lub rekonstrukcji siatki.\n\nUstaw liczbę kroków rekurencyjnych K między 8 a 16 podczas inferencji, aby zrównoważyć precyzję rekonstrukcji z opóźnieniem, bez ładowania innych checkpointów.\n\nOdfiltruj przewidywania głębi o niskiej pewności, używając przewidywanych masek pewności na piksel, przed fuzją geometryczną wielu widoków.\n\nZadbaj, aby zestawy obrazów RGB miały odpowiednie nakładanie się widoków, co optymalizuje spójność geometryczną w kolejnych przejściach rekurencyjnego transformera.",
+ "source_sha256": "0aa2c92f30e12c4e6d08973f9540ca971f3ed7374134cda0e6e45174952c7ce7",
+ "summary": "NVIDIA Research, ETH Zurich i University of Toronto opublikowały Déjà View (DVLT), otwartoźródłowy rekurencyjny transformer do rekonstrukcji 3D z wielu widoków w trybie feed-forward. Wykorzystując architekturę ze sprzężonymi wagami o 117-milionowej liczbie parametrów z regulowaną w czasie inferencji liczbą kroków udoskonalania K, model przewiduje głębię na piksel, pewność, mapy promieni i pozy kamer; kod i wagi są dostępne na GitHubie i Hugging Face.",
+ "title": "NVIDIA Research wydaje otwarty model rekonstrukcji 3D Déjà View (DVLT)",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

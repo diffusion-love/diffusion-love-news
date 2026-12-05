@@ -1,0 +1,11 @@
+{
+ "id": "n-089fab868e",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Dostarcz obraz RGB wraz z odpowiadającą mu mapą trimap, wygenerowaną przez użytkownika lub model, określającą pewne obszary pierwszego planu, tła i strefy przejścia.\n\nPołącz kanały RGB, maskę trimap i początkowy zaszumiony alfa w jeden spójny tensor tokenów przestrzennych, dopasowany do natywnego patch embeddingu transformera dyfuzji w pikselach.\n\nWykonaj pojedyncze przejście w przód przez backbone transformera dyfuzji w pikselach, aby przewidzieć matowaną alfę bez iteracyjnych pętli próbkowania.\n\nPrzetwórz przewidzianą maskę modułem LayerShift, aby skalibrować lokalną nieprzezroczystość, a High-Pass Refiner przywróć wysokoczęstotliwościowe szczegóły granic.\n\nPrzy matowaniu drobnych detali, takich jak pasma włosów i przezroczyste tkaniny, stosuj dyfuzję w przestrzeni pikseli zamiast modeli latent diffusion (LDM), aby uniknąć nieodwracalnych artefaktów kompresji VAE.\n\nUpewnij się, że trimapy jasno określają pewne obszary pierwszego planu i tła, aby moduł kalibracji LayerShift mógł dokładnie oszacować i znormalizować lokalną nieprzezroczystość.\n\nStosuj wnioskowanie jednoprzebiegowe zamiast wieloetapowego próbkowania dyfuzji, aby zminimalizować opóźnienie obliczeniowe w produkcyjnych workflow przetwarzania obrazów.",
+ "source_sha256": "4bd55521ab604b9b25f9898381a4761fc19b99046210e336ea91f92af6e8b976",
+ "summary": "PixelMatte przedstawia metodę matowania obrazów, która adaptuje wstępnie wytrenowane transformery dyfuzji w przestrzeni pikseli, aby ominąć artefakty rekonstrukcji VAE; kod jest zapowiedziany jako nadchodzący.",
+ "title": "PixelMatte wprowadza architekturę dyfuzji w przestrzeni pikseli do matowania alfa",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

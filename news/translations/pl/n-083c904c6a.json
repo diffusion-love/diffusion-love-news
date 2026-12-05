@@ -1,0 +1,11 @@
+{
+ "id": "n-083c904c6a",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Wybierz wstępnie wytrenowany model dyfuzyjny lub flow jako nauczyciela i skonfiguruj stochastyczną sieć studenta tak, aby dopasowywała średnie posteriorów nauczyciela na docelowej siatce kroków czasowych.\n\nTrenuj studenta, dopasowując wykładniczo przesunięte średnie próbek do średnich posteriorów warunkowych nauczyciela, obliczanych przez pojedyncze przesunięte ewaluacje przy gaussowskim zaszumieniu.\n\nWdrażaj wytrenowanego studenta do próbkowania w kilku krokach na całym trenowanym harmonogramie, bez ponownego treningu pod konkretne budżety kroków.\n\nUżywaj czterokrokowych trajektorii próbkowania, aby zrównoważyć różnorodność generacji i niskie FID na architekturach takich jak SDXL i FLUX.2 klein 4B.\n\nOpieraj się na rodzinie ograniczeń średnich wykładniczo przesuniętych, aby nadzorować rozkład warunkowy bezpośrednio, bez pomocniczych sieci score studenta.",
+ "source_sha256": "ac27a75f5a1fd8de3576e8237766bf931baa14d1b0e2ea268ceeaea5cc398ec2",
+ "summary": "Posterior Matching Distillation (PMD) destyluje modele dyfuzyjne do stochastycznych studentów generujących w kilku krokach, dopasowując wykładniczo przesunięte średnie posteriorów. Unika to reverse-KL mode collapse i osiąga silne FID przy czterech krokach na SDXL i FLUX.2 klein 4B.",
+ "title": "NVIDIA i Virginia Tech publikują Posterior Matching Distillation dla dyfuzji w kilku krokach",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

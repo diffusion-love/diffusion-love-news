@@ -1,0 +1,11 @@
+{
+ "id": "n-0069da733a",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Załaduj checkpoint ControlNet zgodny z SDXL, a następnie utwórz StableDiffusionXLControlNetPipeline z modelem bazowym SDXL, ControlNetem i opcjonalnym VAE.\n\nPrzygotuj obraz kontrolny odpowiadający sygnałowi checkpointu, np. krawędzie Canny lub mapę głębi, i przekaż go wraz z promptem do pipeline'u.\n\nDla własnego adaptera SDXL trenuj skryptem train_controlnet_sdxl.py na modelu bazowym SDXL, a następnie załaduj zapisany ControlNet do pipeline'u SDXL na potrzeby inferencji.\n\nZacznij od dostrojenia controlnet_conditioning_scale; oficjalne przykłady SDXL używają 0.5, a API pozwala na osobną skalę dla każdego ControlNetu.\n\nUżywaj control_guidance_start i control_guidance_end, gdy sygnał kontrolny ma działać tylko przez część odszumiania.\n\nPrzy lokalnym treningu lub inferencji ControlNet SDXL używaj memory-efficient attention tylko wtedy, gdy jego zależność jest zainstalowana, a offloadu na CPU, gdy pamięć jest ograniczona.",
+ "source_sha256": "47a310cd72ed84a3286cadc89d1d9a6103da8d51608423ed239b84f14214c12a",
+ "summary": "Diffusers 0.39.0 rozszerza bibliotekę o nowe pipeline'y i aktualizacje rdzenia. Szczegółowe informacje o wydaniu obejmują poprawkę testu ControlNet, bez wskazania nowego pipeline'u ControlNet SDXL ani zmiany checkpointu.",
+ "title": "Diffusers 0.39.0 zawiera konserwację testów ControlNet",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

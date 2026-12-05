@@ -1,0 +1,11 @@
+{
+ "id": "n-09b2711c4c",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Zainstaluj Node.js, następnie sklonuj SuperSplat (git clone https://github.com/playcanvas/supersplat.git), wejdź do katalogu i uruchom npm install. README celuje w SuperSplat v2.27.3.\n\nSklonuj repozytorium supersplat-snap i skopiuj src/tools/align-tool.ts, src/camera.ts, src/main.ts oraz src/ui/bottom-toolbar.ts do odpowiadających katalogów w klonie SuperSplat.\n\nUruchom npm run develop w katalogu SuperSplat, otwórz http://localhost:3000 i wykonaj twarde odświeżenie (Ctrl+Shift+R).\n\nWczytaj dwa lub więcej plików splat z menu Open w SuperSplat i kliknij ikonę ⊕ (Align) na dolnym pasku narzędzi, która pojawia się po narzędziu linijki/pomiaru.\n\nW Scene Manager wybierz Splat A (bazę/referencję) i klikaj rozpoznawalne cechy w widoku, aby ustawić punkty A1, A2, A3… Następnie wybierz Splat B i klikaj odpowiadające cechy w tej samej kolejności, aby ustawić punkty B1, B2, B3… Powtórz dla kolejnych splatów.\n\nKliknij Align, aby przekształcić B (i C, D…) tak, by pasowały do A. Sprawdź błąd resztkowy w panelu. Jeśli jest wysoki, dodaj więcej punktów lub skoryguj je wejściami przeciągania X/Y/Z, a następnie wyeksportuj wbudowanym eksportem SuperSplat.\n\nNie rozmieszczaj wszystkich punktów kontrolnych na płaskiej płaszczyźnie, np. na ziemi. Trzy współpłaszczyznowe punkty nie wyznaczają jednoznacznej rotacji 3D.\n\nRozmieść punkty na różnych wysokościach (np. szczyt słupa lub konstrukcji, punkt na ziemi, szczyt ławki lub ściany, podstawa drzewa kontra wyższa gałąź). Im bardziej są rozłożone w 3D, tym dokładniejsze wyrównanie; 4–6 dobrze rozmieszczonych punktów to optimum.\n\nUmieszczaj punkty na drugorzędnych splatach w tej samej kolejności co na Splat A, tak aby A1↔B1, A2↔B2 itd. odpowiadały sobie.",
+ "source_sha256": "0f63052e7c3f68b9e0aa3b4b2c27b8b1d9d855d6ac3839f0edd2a09403b47d92",
+ "summary": "Supersplat-snap to dodatek-łatka do SuperSplat v2.27.3, który wyrównuje dwie lub więcej scen splatów gaussowskich przy użyciu sparowanych punktów kontrolnych i metody Umeyama. Obsługuje iteracyjne ponowne wyrównanie, pełne cofanie zmian oraz pliki .splat i .ply.",
+ "title": "Supersplat-snap: wyrównanie wielu scen przez punkty kontrolne w Gaussian splatting",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}
