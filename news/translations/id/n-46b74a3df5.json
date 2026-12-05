@@ -1,0 +1,11 @@
+{
+ "id": "n-46b74a3df5",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Gunakan GPU NVIDIA dengan CUDA. Persyaratan upstream FlashVSR+ mencantumkan Linux, Python 3.10, serta Conda atau venv, dan menyatakan bahwa pipeline ini tidak mendukung inferensi CPU.\n\nUntuk proyek upstream, buat lingkungan Python 3.10, jalankan pip install -r requirements.txt, lalu pip install -e . --no-deps. Flag --no-deps disengaja: ia mencegah instalasi mengubah lingkungan PyTorch/CUDA yang sudah ada.\n\nUntuk node ComfyUI yang di-tile, klon branch spatial-tiling dari fork ke folder custom_nodes ComfyUI. Lalu atur lebar tile, tinggi tile, dan overlap, serta pilih mode blending (cosine, linear, atau Gaussian).\n\nFlashVSR+ upstream mensyaratkan tinggi dan lebar masukan sama-sama habis dibagi 128. Periksa batas ini saat memilih ukuran masukan, dan periksa juga apakah node yang di-tile memiliki batas yang sama.\n\nUntuk video dengan gerakan besar, upstream menyarankan menurunkan --temporal-compression dari default 4 menjadi 2 atau 1 agar detail gerak lebih terjaga. Untuk video panjang, nilai numerik --decode-every membaca dan menulis video per segmen, alih-alih memuat seluruh masukan.\n\nAnggap node pihak ketiga belum terverifikasi: penulis upstream menyatakan bahwa integrasi komunitas tidak diuji secara resmi.",
+ "source_sha256": "805de8d394c181e58138dc2fad93f578b8e1a0f8a6ed15f7195db5671220de73",
+ "summary": "Fork FlashVSR+ untuk ComfyUI meningkatkan resolusi video dengan memecah frame menjadi tile yang tumpang-tindih, agar sesuai dengan GPU NVIDIA bermemori rendah. Tersedia ukuran dan tumpang-tindih tile yang dapat diatur, tiga mode blending tepi, serta keluaran berupa frame, audio, dan frame rate.",
+ "title": "Fork tiled FlashVSR+ untuk ComfyUI dirilis",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

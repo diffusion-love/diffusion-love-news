@@ -1,0 +1,11 @@
+{
+ "id": "n-6645cb5663",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Clone repositori publik, instal dependensi PyTorch, torchvision, timm, SciPy, Pillow, dan NumPy yang tercantum, lalu jalankan perintah pelatihan yang disediakan terhadap dataset yang didukung atau direktori train/test bergaya ImageFolder.\n\nLatih konfigurasi default yang dipilih atensinya dengan K=64, lalu evaluasi checkpoint pada berbagai nilai K untuk mengukur trade-off akurasi dan komputasi pada data target.\n\nUntuk inferensi dengan gerbang kepercayaan, kalibrasi ambang pada split held-out untuk anggaran komputasi target; gunakan ambang yang dihasilkan per gambar, bukan gerbang peringkat dari pool uji.\n\nBandingkan FoVT dengan baseline seragam 448 piksel yang dilatih dengan cara yang sama dan menyertakan auxiliary glance loss; jika tidak, selisih akurasi yang terukur dapat dikaitkan pada supervisi pelatihan, bukan foveation.\n\nGunakan class attention lapisan terakhir sebagai selector sebelum menambahkan penggunaan ulang fitur, distilasi, atau jadwal seleksi; studi yang dilaporkan tidak menemukan manfaat signifikan dari penggunaan ulang fitur kasar.\n\nKalibrasi ambang gerbang kepercayaan pada gambar held-out, bukan gambar pelatihan, karena kepercayaan pada set pelatihan menyebabkan pelampauan anggaran dalam implementasi yang disediakan.",
+ "source_sha256": "fa878f045746149e05f91618f6c8b96b164a091dbdbf80ac4a0498708543993f",
+ "summary": "FoVT menggunakan glance 224 piksel yang dipandu atensi untuk memilih wilayah bagi penyempurnaan 448 piksel. Preprint-nya melaporkan 44% operasi transformer lebih sedikit dibanding baseline seragam 448 piksel yang dilatih dengan cara yang sama, dengan tidak ada selisih akurasi yang signifikan pada empat dari lima benchmark yang diuji.",
+ "title": "FoVT melaporkan penyempurnaan ViT resolusi tinggi yang selektif",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

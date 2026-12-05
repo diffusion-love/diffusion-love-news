@@ -1,0 +1,11 @@
+{
+ "id": "n-56a8f448dc",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Aktifkan penagihan berbayar di akun Google AI Studio dan buat kunci API Gemini.\n\nMulai sesi interaktif melalui client.interactions.create dengan model yang ditentukan sebagai genie-4.\n\nHubungkan ke sesi streaming melalui WebRTC atau WebSocket dan kirim event world_setup yang berisi prompt seed atau gambar 16:9.\n\nAlirkan input kendali pengguna secara real-time seperti navigasi WASD dan prompt teks di tengah sesi untuk menavigasi serta mengubah lingkungan simulasi secara dinamis.\n\nPanggil complete() pada objek interaksi setelah selesai untuk menghentikan proses generasi di sisi server dan mengakhiri penagihan.\n\nPanggil interaction.complete() secara eksplisit di blok penghentian dan penanganan error untuk menutup stream real-time dan mencegah penagihan token output video yang terus berjalan.\n\nBuat token sesi sekali pakai yang bersifat sementara melalui interactions.authTokens.create saat menghubungkan klien web lewat WebRTC agar kunci API Gemini jangka panjang tetap privat.\n\nTempatkan sesi klien dan proxy backend dekat wilayah layanan di Amerika Utara, Eropa Barat, atau Asia Timur untuk menjaga latensi round-trip di bawah 150 milidetik agar kendali tetap responsif.",
+ "source_sha256": "dea628b2cd8bb831f01940ee70d82acaca726a52ab9d8605fe8ae483108f3ac3",
+ "summary": "Genie 4 adalah endpoint simulasi generatif interaktif untuk akun Gemini API berbayar. Output mengonsumsi sekitar 240 token video per frame atau 5,760 token per detik pada 24 fps dengan suara stereo. Biayanya sekitar $0.10 per detik ($6.05 per menit) dan memerlukan aktivasi penagihan di Google AI Studio. Model harga ini menetapkan tarif streaming video interaktif khusus bagi aplikasi developer.",
+ "title": "Google luncurkan API Genie 4 dengan penagihan token streaming",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

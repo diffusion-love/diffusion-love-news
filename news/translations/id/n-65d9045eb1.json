@@ -1,0 +1,11 @@
+{
+ "id": "n-65d9045eb1",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Pasang implementasi resmi dan dependensi yang tercantum dalam lingkungan Python 3.10.\n\nUnduh model dasar Wan2.1-T2V-1.3B dan checkpoint Mask Forcing ke jalur model yang didokumentasikan dalam repositori.\n\nJalankan entry point inferensi chunk-wise yang disediakan; anggap integrasi pelatihan belum tersedia hingga kode pelatihan yang dijanjikan dirilis.\n\nUntuk pipeline pelatihan DMD yang sudah ada, terapkan dual-noise masking hanya pada self-rollout dan pertahankan prosedur denoising terjadwal saat inferensi.\n\nEvaluasi kualitas visual dan gerakan bersamaan saat menyetel mask: default yang dilaporkan menggunakan rasio mask 0.2 dan jendela timestep 250, sementara pengaturan lain menukar dinamika gerakan dengan skor kualitas visual.\n\nGunakan masker spasial dan temporal yang diambil sampelnya secara independen, bukan satu mask untuk seluruh rollout, saat mengikuti konfigurasi default yang dilaporkan.\n\nJangan menganggap setiap kenaikan metrik gerakan sebagai peningkatan kualitas: penulis melaporkan bahwa skor dynamic-degree LongLive menurun pada satu hasil chunk-wise meskipun ada peningkatan pada metrik lain yang mereka laporkan.",
+ "source_sha256": "9b74ab3fbb5c30448864060e91ecf84b8eb8444b2f893b56d873dbd66b08c754",
+ "summary": "Mask Forcing menambahkan dual-noise masking ke self-rollout DMD untuk generator video autoregresif kausal, tanpa mengubah arsitektur maupun prosedur inferensi.",
+ "title": "Mask Forcing untuk distilasi video autoregresif",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}
