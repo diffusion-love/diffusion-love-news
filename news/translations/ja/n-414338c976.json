@@ -1,0 +1,11 @@
+{
+ "id": "n-414338c976",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "対応する AMD GPU ドライバをインストールし、文書化された vLLM の Docker 経路、または ROCm 用の互換性のある pip 環境を使ってください。\n\nMI350 対応の vLLM ビルドと ROCm 7.0 以降を使ってください。vLLM のハードウェア要件では、MI350 は gfx950 です。\n\nvLLM でモデルを提供し、モデルに合わせてメモリ使用率と同時実行数を設定してから、対象の精度とバッチ形状でレイテンシとスループットを検証してください。\n\n可能であれば、文書化された Docker での展開経路を優先してください。AMD は、対応 GPU での vLLM 提供にこれを推奨しています。\n\nMI350 は ROCm 7.0 以降を維持し、ROCm 専用の vLLM ビルドを使ってください。一般的な PyPI のインストールでは、互換性のない CUDA のホイールが選ばれる可能性があります。\n\n容量を確保する前に、対象のチェックポイントと精度をそのカードでベンチマークしてください。ある MI350P のユーザーは、テストした構成では MXFP4 の経路が INT4 W4A16 の経路よりかなり速いと確認しました。",
+ "source_sha256": "6a0aed853f1a102edf1b94463fa576e61b0636a61aa94c2f17880cc998b48707",
+ "summary": "AMD は MI350P を、144 GB HBM3E、128 コンピュートユニット、最大 4 TB/s のピーク理論メモリ帯域幅を備えた PCIe 5.0 x16 アクセラレータとして文書化しています。",
+ "title": "AMD Instinct MI350P PCIe アクセラレータが文書化される",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

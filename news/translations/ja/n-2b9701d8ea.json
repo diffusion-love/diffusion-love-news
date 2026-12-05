@@ -1,0 +1,11 @@
+{
+ "id": "n-2b9701d8ea",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "QwenCloud/Model Studioのワークスペースを作成し、長期のAPIキーはアプリケーションサーバーに保管してください。\n\nモデルID `qwen3.8-livetranslate-flash-realtime` を使って地域のWebSocket接続を開き、`session.created` を待ってから `session.update` を送信してください。\n\n対象の言語と `output_modalities` を設定します。音声のみの場合は音声入力を使い、視覚的な文脈が必要な場合にのみ音声と映像を有効にしてください。\n\n`input_audio_buffer.append` で音声をストリーミングし、`response.text.delta` または `response.audio_transcript.delta` を順番に処理してください。音声出力が有効な場合は、音声のチャンクをデコードします。\n\n最後の音声を送った後に `session.finish` を送信し、`session.finished` が届くまで接続を開いたままにしてください。\n\n長期のAPIキーはサーバーに保管し、ブラウザーやモバイルアプリケーションに埋め込まないでください。\n\nメディアを送信する前に `session.updated` を待ち、接続の成功ではなくサーバーイベントを完了の合図として扱ってください。\n\n3.8専用のイベントスキーマを使い、Qwen3.5やOmniのリクエストフィールドを流用しないでください。文書化されたフィールド名が異なります。\n\n3.8の既定のPCM経路では、16 kHzの入力を提供し、翻訳された音声は24 kHzのPCMとして再生します。マイクのデモではヘッドホンを使い、翻訳された音声が入力に戻らないようにしてください。\n\n固定の用語には、小さく厳選されたホットワードのリストを使ってください。ガイドは1,000個以下を推奨しています。",
+ "source_sha256": "ad989604fe39ce7ac1153cab1d68bad3cd1daed1d001f19722829351310caff4",
+ "summary": "Qwen3.8-LiveTranslateは、60の入力言語と29の言語での音声出力に対応した、ホスト型のリアルタイム通訳モデルです。",
+ "title": "Qwen3.8-LiveTranslateの提供が報告される",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

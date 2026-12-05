@@ -1,0 +1,11 @@
+{
+ "id": "n-46b74a3df5",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "FlashVSR+ の上流プロジェクトには、NVIDIA GPU と CUDA を使う。上流の要件は、Linux、Python 3.10、Conda または venv を挙げており、このパイプラインは CPU 推論をサポートしていないと記している。\n\n上流プロジェクトでは、Python 3.10 の環境を作成し、pip install -r requirements.txt を実行してから、pip install -e . --no-deps を実行する。--no-deps フラグは意図的なもので、既存の PyTorch/CUDA 環境を変更しないようにするためである。\n\nタイル分割の ComfyUI ノードでは、フォークの spatial-tiling ブランチを ComfyUI の custom_nodes フォルダにクローンする。その後、タイルの幅、高さ、重なり幅を設定し、ブレンド方式（cosine、linear、Gaussian）を選ぶ。\n\n上流の FlashVSR+ では、入力の高さと幅がどちらも 128 で割り切れる必要がある。入力サイズを選ぶ際にはこの点を確認し、タイル分割ノードにも同じ制限があるかを確認する。\n\n動きの大きい動画では、上流は --temporal-compression の既定値 4 を 2 または 1 に下げ、動きの細部をよりよく保つことを勧めている。長い動画では、数値を指定した --decode-every によって、入力全体を読み込まずにセグメント単位で読み書きできる。\n\nサードパーティ製ノードは未検証として扱う。上流の作者は、コミュニティによる統合が公式にはテストされていないと明記している。",
+ "source_sha256": "805de8d394c181e58138dc2fad93f578b8e1a0f8a6ed15f7195db5671220de73",
+ "summary": "ComfyUI向けのFlashVSR+フォークは、フレームを重なり合うタイルに分割して動画をアップスケールし、メモリの少ないNVIDIA GPUに適した処理を行う。タイルサイズと重なり幅を調整でき、ブレンド方式は3種類、出力はフレーム、音声、フレームレートを含む。",
+ "title": "FlashVSR+のタイル分割版（ComfyUI向けフォーク）を公開",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

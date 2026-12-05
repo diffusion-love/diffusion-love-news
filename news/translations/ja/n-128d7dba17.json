@@ -1,0 +1,11 @@
+{
+ "id": "n-128d7dba17",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "ベースとなる DeepSeek-R1-Distill-Qwen-1.5B のモデルの重みを safetensors 形式で入手してください。\n\nモデルのアーキテクチャや推論コードを変更せずに、指定された 205 個の mlp.down_proj の重み列に 603 KB の列回転パッチを直接適用します。\n\nトークン上限でのループを起こさずに簡潔な推論トレースを生成するため、貪欲デコーディング（temperature=0、presence_penalty=0）でモデルの評価を実行します。\n\nSGNE-CC は貪欲な推論パスを安定させるために特に最適化されているため、サンプリングのペナルティに頼らず、決定論的な貪欲デコーディング（temperature=0、presence_penalty=0）でモデルを評価します。\n\nBF16 への丸めの後も mlp.down_proj のユークリッド列ノルムが 0.16% の分散内に保たれることを確認し、数値的安定性を担保して内部表現の劣化を防ぎます。",
+ "source_sha256": "f1b7b35fb78e80c94a02b3e31a187c26734b808213279c8a94f367430df5f5a2",
+ "summary": "SGNE-CC（Spherical Gated Norm-preserving Edit, Column-Constrained）という重み編集手法を DeepSeek-R1-Distill-Qwen-1.5B に適用し、MLP 層の 205 本のダウンプロジェクション列を回転させました。学習を伴わない 603 KB のパッチで、ユークリッド列ノルムを保ったまま、決定論的な貪欲デコーディング下での反復的な自己検証ループと推論トレースの長さを減らします。",
+ "title": "SGNE-CC v2 の列制約付き重み編集を DeepSeek-R1-Distill-Qwen-1.5B に移植",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}
