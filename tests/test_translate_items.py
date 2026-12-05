@@ -179,7 +179,7 @@ class PublishGate(unittest.TestCase):
 
     def args(self, **kw):
         import argparse
-        base = dict(lang=None, only=None, since=None, retry_parked=False, dry_run=False, mode="auto", max_sync=120, poll=0, timeout=5, chunk=1000)
+        base = dict(lang=None, only=None, since=None, retry_parked=False, max_pairs=None, dry_run=False, mode="auto", max_sync=120, poll=0, timeout=5, chunk=1000)
         return argparse.Namespace(**{**base, **kw})
 
     def test_missing_pairs_selects_only_the_gaps(self):
@@ -329,6 +329,17 @@ class FailureModes(PublishGate):
         ti.cmd_publish(self.args(retry_parked=True))
         self.assertEqual(set(ti.records("pl")), {self.ID1, self.ID2})
         self.assertNotIn(f"pl/{self.ID1}", ti.load_parked())
+
+    def test_max_pairs_caps_a_run_newest_first_and_the_rest_continues(self):
+        ti.write_json(ti.ROOT / "news" / "_published.json", {"schema": "published-v1", "items": {
+            self.ID1: {"published": "2026-01-01", "modified": "2026-01-01", "locales": {}},
+            self.ID2: {"published": "2026-12-01", "modified": "2026-12-01", "locales": {}}}})
+        self.assertEqual(ti.cmd_publish(self.args(max_pairs=12)), 0)  # capped, not a failure
+        self.assertEqual(len(self.calls), 12)
+        self.assertEqual({lang for lang in ti.LANGS if self.ID2 in ti.records(lang)}, set(ti.LANGS))
+        self.assertEqual(sum(len(ti.records(lang)) for lang in ti.LANGS), 12)  # only the newest item
+        self.assertEqual(ti.cmd_publish(self.args(max_pairs=12)), 0)
+        self.assertEqual(ti.cmd_check(namespace(complete=True, since=None)), 0)
 
     def test_edited_old_item_is_retranslated_even_with_since(self):
         ti.write_json(ti.ROOT / "news" / "_published.json", {"schema": "published-v1", "items": {

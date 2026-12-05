@@ -61,8 +61,26 @@ jobs:
           git add -- news
           git commit -qm "indexes: rebuild after approval"
           # A push made with GITHUB_TOKEN starts no further run; the job's own final checks cover it.
-          git push origin HEAD:main
-          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          # The translate job pushes to main as well: when this push loses the race, rebuild the
+          # indexes from the new tip of main (it contains the pushed items) and push again.
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "push raced with another commit (attempt $attempt)"
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            python scripts/build_news.py
+            python scripts/build_published.py
+            if git diff --quiet -- news; then
+              echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            git add -- news
+            git commit -qm "indexes: rebuild after approval"
+          done
+          exit 1
 
       - run: |
           python scripts/build_news.py --check
@@ -152,15 +170,19 @@ jobs:
       - name: Translate every missing or stale (item, language) pair
         id: publish
         continue-on-error: true
+        # The step limit (not only the job limit) lets the steps below still run and keep the paid
+        # work; --max-pairs caps a run (newest items first), the rest continues on the next run.
+        timeout-minutes: 40
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: python scripts/translate_items.py publish --mode sync --since 2026-12-06
+        run: python scripts/translate_items.py publish --mode sync --since 2026-12-06 --max-pairs 600
       - name: Keep the translated files
         if: always()
         run: |
-          git ls-files -m -o --exclude-standard -z -- news/translations > "$RUNNER_TEMP/changed.z"
-          if [ -s "$RUNNER_TEMP/changed.z" ]; then
-            xargs -0 tar -cf "$RUNNER_TEMP/translations.tar" < "$RUNNER_TEMP/changed.z"
+          mkdir -p var/translate
+          git ls-files -m -o --exclude-standard -z -- news/translations > var/translate/changed.z
+          if [ -s var/translate/changed.z ]; then
+            xargs -0 tar -cf var/translate/translations.tar < var/translate/changed.z
           fi
       # Only news/translations goes into the commit. Main may have moved while we translated (the
       # next approval commits its own indexes), so: reset to the current main, put the translated
@@ -168,7 +190,7 @@ jobs:
       - name: Commit the translations
         if: always()
         run: |
-          if [ ! -f "$RUNNER_TEMP/translations.tar" ]; then
+          if [ ! -f var/translate/translations.tar ]; then
             echo "no new translations"
             exit 0
           fi
@@ -177,7 +199,7 @@ jobs:
           for attempt in 1 2 3; do
             git fetch -q origin main
             git reset -q --hard origin/main
-            tar -xf "$RUNNER_TEMP/translations.tar"
+            tar -xf var/translate/translations.tar
             python scripts/translate_items.py bundle
             python scripts/build_news.py
             python scripts/build_published.py

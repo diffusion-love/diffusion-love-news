@@ -380,6 +380,13 @@ def missing_pairs(langs, corpus: dict[str, dict], only=None, since: str | None =
     return pairs
 
 
+def newest_first(pairs: list[tuple[str, str]]) -> list[tuple[str, str]]:
+    """Order pairs by the item's publish day, newest first (an item the day file lacks is brand new)."""
+    path = ROOT / "news" / "_published.json"
+    days = load_json(path)["items"] if path.is_file() else {}
+    return sorted(pairs, key=lambda p: days.get(p[1], {}).get("published") or "9999-12-31", reverse=True)
+
+
 def rebuild_bundles(langs, corpus: dict[str, dict]) -> None:
     """Derived files of every language that has records, so records and bundles never disagree."""
     for lang in langs:
@@ -505,7 +512,7 @@ def report_gap(langs, corpus: dict[str, dict], since: str | None = None) -> int:
     left = missing_pairs(langs, corpus, since=since)
     parked = {k for k, v in load_parked().items() if v.get("attempts", 0) >= MAX_ATTEMPTS}
     if parked:
-        print(f"WARNING: {len(parked)} pairs parked after {MAX_ATTEMPTS} rejections (see "
+        print(f"::warning::{len(parked)} pairs parked after {MAX_ATTEMPTS} rejections (see "
               f"news/translations/_rejected.json; --retry-parked tries them again): {sorted(parked)[:10]}")
     if left:
         by_lang = Counter(lang for lang, _ in left)
@@ -530,6 +537,10 @@ def cmd_publish(args) -> int:
     if args.retry_parked and parked_path().is_file():
         write_json(parked_path(), {})
     pairs = missing_pairs(langs, corpus, args.only, args.since)
+    capped = bool(args.max_pairs) and len(pairs) > args.max_pairs
+    if capped:
+        # Newest items first; the rest (e.g. after a mass English edit) continues on the next run.
+        pairs = newest_first(pairs)[: args.max_pairs]
     if args.dry_run:
         print(json.dumps(estimate(pairs, corpus)))
         return 0
@@ -554,7 +565,12 @@ def cmd_publish(args) -> int:
         code = 2
     finally:
         rebuild_bundles(langs, corpus)
-    gap = report_gap(langs, corpus, args.since) if not args.only else 0
+    if capped:
+        print(f"CAPPED at {args.max_pairs} pairs: {len(missing_pairs(langs, corpus, args.only, args.since))} "
+              "pairs are left for the next run")
+        gap = 0
+    else:
+        gap = report_gap(langs, corpus, args.since) if not args.only else 0
     return code if code == 2 else (1 if code or gap else 0)
 
 
@@ -883,6 +899,7 @@ def main(argv=None) -> int:
             s.add_argument("--only", nargs="*", help="item ids (default: every item with a gap)")
             s.add_argument("--since", help="only items published on or after this day (YYYY-MM-DD)")
             s.add_argument("--mode", choices=("auto", "sync", "batch"), default="auto")
+            s.add_argument("--max-pairs", type=int, help="translate at most this many pairs per run, newest items first")
             s.add_argument("--max-sync", type=int, default=120,
                            help="auto mode: at most this many pairs go through the synchronous API")
         else:
