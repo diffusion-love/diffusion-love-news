@@ -1,0 +1,11 @@
+{
+ "id": "n-3ffdf107c4",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Scegli un checkpoint adatto al target di servizio: 1.8B o 7B per deployment più piccoli, oppure 30B-A3B quando il checkpoint MoE è adatto; usa la variante FP8 o GGUF fornita solo con un runtime compatibile.\n\nCostruisci un prompt solo di traduzione con i nomi completi della lingua di origine e di destinazione, poi passalo al template di chat del tokenizer; il progetto dice che non esiste un system prompt predefinito.\n\nEsegui in locale con Transformers, servi il checkpoint 30B-A3B tramite vLLM o SGLang, oppure carica un checkpoint GGUF con llama.cpp.\n\nPer le integrazioni TokenHub prima indirizzate alla serie Hy-MT2, conserva il parametro model esistente durante la migrazione del backend documentata oppure seleziona il parametro hy-mt3 supportato.\n\nMantieni le istruzioni di traduzione esplicite: richiedi solo la traduzione, indica le lingue per esteso, e usa i template forniti per terminologia, stile, delimitatori, dati strutturati o contesto di sfondo quando questi vincoli contano.\n\nRispetta il limite di contesto di 8,192 token pubblicato e le impostazioni di generazione consigliate, che differiscono tra i modelli 1.8B/7B e 30B-A3B.\n\nTratta i guadagni di benchmark riportati come risultati del fornitore: esegui una valutazione sulle coppie di lingue, sui formati e sui costi di errore del deployment previsto prima di sostituire un traduttore esistente.",
+ "source_sha256": "b3ae2536a24815b6b8f7a54eccb8189d1698208eec60c2940000aa32dae7be99",
+ "summary": "Hy-MT3 offre checkpoint di traduzione multilingue da 1.8B, 7B e 30B-A3B. Il modello 30B-A3B è di tipo mixture-of-experts con 3B parametri attivati; i guadagni di qualità riportati provengono dalla valutazione interna di Tencent.",
+ "title": "I modelli di traduzione Hy-MT3 sono pubblicati in tre dimensioni",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

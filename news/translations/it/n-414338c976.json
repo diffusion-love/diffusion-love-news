@@ -1,0 +1,11 @@
+{
+ "id": "n-414338c976",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Installa un driver GPU AMD supportato e usa il percorso Docker documentato per vLLM oppure un ambiente pip compatibile per ROCm.\n\nUsa una build vLLM compatibile con MI350 e ROCm 7.0 o successivo; MI350 è gfx950 nei requisiti hardware di vLLM.\n\nServi il modello con vLLM, imposta l'utilizzo di memoria e la concorrenza per il modello, poi valida latenza e throughput sulla precisione e sulla forma del batch di destinazione.\n\nPreferisci il percorso di deployment Docker documentato quando possibile; AMD lo raccomanda per il serving con vLLM sulle GPU supportate.\n\nMantieni MI350 su ROCm 7.0 o successivo e usa la build vLLM specifica per ROCm, perché un'installazione generica da PyPI può selezionare wheel CUDA incompatibili.\n\nFai il benchmark del checkpoint e della precisione previsti sulla scheda prima di impegnare capacità: un utente di MI350P ha riscontrato che il percorso MXFP4 è sensibilmente più veloce di un percorso INT4 W4A16 nella configurazione testata.",
+ "source_sha256": "6a0aed853f1a102edf1b94463fa576e61b0636a61aa94c2f17880cc998b48707",
+ "summary": "AMD documenta MI350P come acceleratore PCIe 5.0 x16 con 144 GB di HBM3E, 128 compute unit e una banda di memoria teorica di picco fino a 4 TB/s.",
+ "title": "Documentato l'acceleratore PCIe AMD Instinct MI350P",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

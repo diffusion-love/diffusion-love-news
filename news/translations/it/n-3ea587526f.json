@@ -1,0 +1,11 @@
+{
+ "id": "n-3ea587526f",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Distribuisci il modello base Qwen 3.8 122B nel motore di inferenza Strata su una workstation con almeno 16 GB di VRAM e 64 GB di RAM di sistema.\n\nCongela i 48 livelli trasformatori principali e instrada i dialoghi di addestramento attraverso il forward pass sulla GPU per mettere in cache le attivazioni intermedie.\n\nEsegui l'addestramento SFT e DPO esclusivamente su CPU, mirando al modulo di output da 12.54 MiB.\n\nValida gli aggiornamenti comportamentali rispetto all'agente di laboratorio e mantieni lo script di rollback per ripristinare le modifiche al modulo di output in caso di regressioni.\n\nMetti in cache le attivazioni del forward pass sulla GPU prima di avviare l'addestramento su CPU, per evitare l'esaurimento della VRAM e il backpropagation completo attraverso i livelli congelati.\n\nMantieni script di rollback automatici per ripristinare immediatamente i pesi base del modulo di output se le valutazioni dell'agente specializzato peggiorano.\n\nLimita le iterazioni di fine-tuning locale su CPU a passaggi di allineamento leggeri come SFT e DPO, per mantenere la durata del ciclo intorno a un minuto.",
+ "source_sha256": "11bb02ee6d506717ce2de91adba6c7303d50805795af82a3ebf022de0d539114",
+ "summary": "L'adattamento locale di Qwen 3.8 122B usa la cache delle attivazioni del forward pass sulla GPU per addestrare su CPU un modulo di output da 12.54 MiB in circa un minuto, tra passaggi SFT e DPO, con protezione tramite rollback.",
+ "title": "Addestramento del modulo di output Strata: SFT e DPO per un modello da 122B su hardware di consumo",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}
