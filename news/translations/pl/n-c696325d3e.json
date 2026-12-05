@@ -1,0 +1,11 @@
+{
+ "id": "n-c696325d3e",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Przygotuj zbiory treningowe dla co najmniej dwóch odrębnych tożsamości w osobnych folderach w karcie Subjects w zakładce Fizgig Training.\n\nOpisuj każdy obraz, zaczynając od unikalnego tokena wyzwalającego, po nim przecinek i deskryptor klasy (np. 'zwxem, a woman smiling'), aby Fizgig wygenerował wewnętrzne scalone tokeny.\n\nWłącz LoRA Isolation w konfiguracji treningu, łącząc Differential Output Preservation z automatycznym parowaniem syntetycznych obrazów obcych osób.\n\nGeneruj obrazy inferencji, używając scalonego tokena wyzwalającego obok opisów innych postaci w scenie, aby zachować granice tożsamości bez przenikania twarzy.\n\nTrenuj z co najmniej dwiema odrębnymi tożsamościami postaci jednocześnie, nawet gdy celujesz w jedną główną postać, aby sieć oddzieliła tokeny tożsamości od bazowych tokenów klasy człowieka.\n\nPomijaj token wyzwalający, gdy prompt dotyczy postaci w tle lub tłumów, aby model bazowy renderował domyślne, zróżnicowane twarze bez przeciekania.\n\nStrukturyzuj opisy w kolejności przyczynowej, z deskryptorami obcych osób na początku, gdy podczas treningu łączysz wielopostaciowe kompozyty negatywne.",
+ "source_sha256": "fb1d0168a8af7673ae44ab665ecc4848e5885d004acacf25593c31ff82699576",
+ "summary": "Fizgig v8.4.0 wprowadził LoRA Isolation, łącząc differential output preservation, rozdzielanie klas przez scalone tokeny i trening na parach negatywnych, aby zapobiegać przenikaniu twarzy przy generowaniu scen z wieloma postaciami.",
+ "title": "Fizgig wydaje LoRA Isolation do treningu wielu tożsamości",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

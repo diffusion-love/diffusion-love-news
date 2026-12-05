@@ -1,0 +1,11 @@
+{
+ "id": "n-9ad2353b2b",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Uruchom vLLM poleceniem `vllm serve <model>` i skonfiguruj `OffloadingConnector` jako konektor KV z `kv_role` ustawionym na `kv_both` oraz przydziałem pamięci CPU w `kv_connector_extra_config`.\n\nDla offloadu wielopoziomowego ustaw `spec_name` na `TieringOffloadingSpec` i podaj uporządkowaną konfigurację drugorzędnych poziomów; poziom CPU pozostaje jedynym poziomem z bezpośrednim dostępem do GPU.\n\nWybierz LHBNC tylko w ocenianym kandydacie wydania, a następnie przetestuj obciążenie z trafieniami w cache, które wymusza przywrócenie prefiksu z poziomu CPU na GPU, zanim zaufasz jego wynikom.\n\nUstawiaj `cpu_bytes_to_use` jako łączny przydział dla wszystkich workerów, a nie przydział na worker, i świadomie dobieraj rozmiar bloków lub chunków; opcje konfiguracji są wzajemnie ograniczone.\n\nPo włączeniu LHBNC weryfikuj wyjścia przywróconych prefiksów: wcześniejszy raport wykazał ciche, nieprawidłowe wyjścia przy trafieniach w cache na poziomie CPU przy tym układzie, więc same sukcesy zapisu i metryki trafień to za mało dowodów.",
+ "source_sha256": "5b5a040d0fcc2ee6185751f5abd5eb8655b0a588e6ae12db998e85a805a1de26",
+ "summary": "vLLM v0.35.0rc0 dodaje obsługę układu cache KV LHBNC w OffloadingConnector. Zmiana jest powiązana z zamknięciem wcześniejszego zgłoszenia poprawności natywnego offloadu CPU LHBNC; przed wdrożeniem produkcyjnym zweryfikuj wyjścia przywróconych prefiksów.",
+ "title": "vLLM v0.35.0rc0 dodaje obsługę LHBNC w OffloadingConnector",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

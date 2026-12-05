@@ -1,0 +1,11 @@
+{
+ "id": "n-b66a6f3d1a",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Sklonuj repozytorium i utwórz środowisko: git clone https://github.com/jsxzs/LIFT.git, utwórz środowisko conda Python 3.12 i zainstaluj requirements.txt (z indeksem PyTorch cu126) oraz flash-attention. Obraz Apptainer można zamiast tego zbudować z env.def.\n\nPobierz wagi przez Hugging Face CLI: model bazowy Wan2.1-Fun-V1.1-1.3B-Control-Camera, checkpoint LIFT (hf download Overdog/LIFT) i opcjonalnie zbiór LIFT-Vista (Overdog/LIFT-Vista).\n\nPrzygotuj wejścia: pierwszą klatkę, trajektorię kamery oraz układ ostatniej klatki jako ramki ograniczające z lokalnymi promptami tekstowymi. Zacznij od dostarczonego folderu examples/example1, a następnie wygeneruj ujęcie.\n\nUżyj trybu z podwójnym warunkiem (trajektoria kamery plus układ ostatniej klatki), gdy musisz kontrolować, co pojawia się w nowo odsłanianych obszarach. Użyj trybu z pojedynczym warunkiem, gdy liczy się tylko ścieżka kamery. Jeden checkpoint obsługuje oba.\n\nOkreśl układ końcowej klatki za pomocą ramek ograniczających i lokalnych promptów tekstowych dla każdego obiektu. To interfejs, na którym model był trenowany, i najbardziej pomaga przy dużych zmianach punktu widzenia.",
+ "source_sha256": "a9f38f10d3e50161b76da79174d05be1d4b9238cf2f4314329c8bdb7796eed4f",
+ "summary": "LIFT dodaje do sterowania trajektorią kamery w generowaniu wideo z obrazu sterowanie układem ostatniej klatki, podawanym jako ramki obiektów i lokalne prompty tekstowe. Działa przy dużych zmianach punktu widzenia i ma tryby tylko kamera oraz kamera z układem. Kod, wagi, zbiór LIFT-Vista i demo są publiczne.",
+ "title": "Opublikowano LIFT do kontrolowanego generowania wideo ze sterowaniem przyszłym układem",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

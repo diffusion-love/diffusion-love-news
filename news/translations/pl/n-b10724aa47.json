@@ -1,0 +1,11 @@
+{
+ "id": "n-b10724aa47",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Wybierz Opus 5.5 do długotrwałego agentowego developmentu, złożonych analiz lub wieloetapowej pracy z narzędziami; do taniego ruchu masowego porównaj Sonnet i Haiku.\n\nW Claude API podaj stały identyfikator modelu claude-opus-5-5 bez sufiksu daty; dla Bedrock, Google Cloud i Microsoft Foundry użyj identyfikatora odpowiedniej platformy.\n\nNie przekazuj ręcznego budżetu thinking i nie wyłączaj thinking: pozostaw pole thinking puste albo ustaw adaptive, a głębokość reguluj parametrem effort od low do max.\n\nUżywaj tool_choice auto lub none; model odrzuca wymuszone any i tool. Dla gwarantowanego schematu narzędzia zastosuj strict tool use.\n\nDla computer use w Claude API i Google Cloud przełącz na computer_toolset_20260801; stary computer_20251124 zwraca tam błąd 400, choć nadal działa w Bedrock.\n\nDla powtarzanych długich kontekstów włącz prompt caching; minimalna część promptu do zapisania w cache to 512 tokenów, a odczyty z cache kosztują 0,20 $ za milion tokenów.\n\nPo migracji uruchom ponownie własne ewaluacje na każdym poziomie effort, ponieważ rozkład obliczeń się zmienił, a domyślny effort dla Opus 5.5 to medium.\n\nPrzy kontynuowaniu rozmowy zachowuj bloki thinking razem z odpowiedziami: rozumowanie modelu jest powiązane z historią dialogu i musi być poprawnie przekazywane między turami.\n\nDo taniego przetwarzania asynchronicznego używaj Message Batches; fast mode włączaj tylko tam, gdzie skrócenie opóźnienia uzasadnia podwojenie ceny tokenów.\n\nZaktualizuj Claude Code przynajmniej do wersji wymaganej przez serwer modelu; użytkownicy starych stabilnych buildów dostali claude_code_version_too_old i błąd 400.\n\nDla zadań związanych z bezpieczeństwem zaplanuj obsługę odmów i awaryjny ręczny przegląd: użytkownik zgłosił, że model znalazł możliwą podatność, ale dalsze badanie zatrzymały zabezpieczenia cyber.",
+ "source_sha256": "80768bbdf62ce8078a29ed6894fb36eb8d5a57bbbfd510246bb7de5e8b14c3cb",
+ "summary": "Model uruchomiono w Claude API, Amazon Bedrock, Claude Platform on AWS, Google Cloud i Microsoft Foundry, z identyfikatorami zależnymi od platformy.",
+ "title": "Claude Opus 5.5 pojawił się w API i na platformach chmurowych",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}
