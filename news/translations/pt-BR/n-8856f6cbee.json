@@ -1,0 +1,11 @@
+{
+ "id": "n-8856f6cbee",
+ "lang": "pt-BR",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Carregue o modelo com transformers: AutoModel.from_pretrained(\"Ease3/Xiaomi-CocktailASR-1\", trust_remote_code=True, torch_dtype=\"bfloat16\").cuda().eval(). Em seguida, forneça um clipe de referência do falante-alvo junto com o áudio misturado para obter apenas a transcrição desse falante.\n\nPara testar sem instalar nada, use a demo do Hugging Face Space para reconhecimento de falante-alvo.\n\nUse um clipe de referência do mesmo falante que você quer transcrever. Uma referência de um falante não relacionado faz o modelo retornar saída vazia (taxas de rejeição de cerca de 69–80% nos testes do README). Uma pequena parcela das referências corretas também pode ser rejeitada por engano, então trate resultados vazios explicitamente.\n\nAtive o modo Chain-of-Thought quando precisar de um rastro de raciocínio interpretável. O README mostra apenas pequenos ganhos de WER com ele.",
+ "source_sha256": "4368380661fa33f61fc422dc308e745e33a3d126bf876130f90215ab943cecc0",
+ "summary": "O Xiaomi-CocktailASR-1 transcreve apenas o falante escolhido em uma mistura, usando um clipe de referência desse falante, e relata taxas de erro de palavra de estado da arte em benchmarks com vários falantes, como LibriMix, AMI e AliMeeting. Ele também pode rejeitar áudio que não contenha o falante-alvo, e o código, os pesos e a demo são públicos.",
+ "title": "Xiaomi lança o CocktailASR-1, reconhecimento de falante-alvo para áudio ruidoso com várias vozes",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

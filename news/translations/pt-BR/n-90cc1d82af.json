@@ -1,0 +1,11 @@
+{
+ "id": "n-90cc1d82af",
+ "lang": "pt-BR",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Prepare um ambiente Python 3.9+ com PaddleOCR 3.8 e PaddleX 3.8.x.\n\nAnalise uma imagem ou PDF com a CLI do document-parser e selecione explicitamente a versão do pipeline v1.8; salve o diretório de saída gerado.\n\nPara integração em aplicação, crie PaddleOCRVL com pipeline_version definido como v1.8, chame predict e, em seguida, salve os resultados em JSON ou Markdown.\n\nPara documentos de várias páginas, execute restructure_pages sobre os resultados por página para mesclar tabelas que continuam, reconectar parágrafos e reajustar os níveis dos títulos.\n\nPara vazão de produção, conecte o pipeline a um serviço de inferência VLM dedicado e compatível, em vez de tratar o caminho de início rápido como implantação de produção.\n\nAtive use_layout_deform para páginas fotografadas ou com distorção geométrica somente depois de validar o efeito em dados representativos; ele vem desativado por padrão.\n\nMantenha gráficos e selos como imagens, a menos que a aplicação exija o reconhecimento deles; então ative explicitamente as opções de reconhecimento correspondentes.\n\nUse restructure_pages para documentos de duas ou mais páginas quando tabelas entre páginas e a hierarquia de títulos forem importantes.\n\nAlinhe a versão do pipeline do cliente com a versão do modelo do serviço VLM ao usar um backend de inferência remoto.",
+ "source_sha256": "2f180188d7f9ceefa69dfd4faaf889ec5d83ad7e68ac16a178d16c85edbb6f3c",
+ "summary": "O PaddleOCR-VL-1.8 passa a ser o pipeline padrão de análise de documentos no PaddleOCR 3.8, acrescentando detecção de layout em quadrilátero, previsão da ordem de leitura e correção opcional da geometria da página antes do reconhecimento de regiões com 0.9B.",
+ "title": "PaddleOCR-VL-1.8 adiciona análise de documentos com PP-DocLayoutV4",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

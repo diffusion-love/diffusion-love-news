@@ -1,0 +1,11 @@
+{
+ "id": "n-72ac817902",
+ "lang": "pt-BR",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Clone o repositório público, instale as dependências listadas de PyTorch, torchvision, timm, SciPy, Pillow e NumPy, depois execute o comando de treinamento fornecido em um dataset suportado ou em um diretório train/test no estilo ImageFolder.\n\nTreine a configuração padrão selecionada por atenção com K=64, depois avalie o checkpoint em vários valores de K para medir o compromisso entre acurácia e computação nos dados-alvo.\n\nPara inferência com gate de confiança, calibre o limiar em um split de validação para o orçamento de computação desejado; use o limiar resultante por imagem, e não um gate de ranking sobre o conjunto de teste.\n\nCompare a FoVT com uma linha de base uniforme de 448 pixels com treinamento equivalente que inclua a perda auxiliar de glance; caso contrário, uma diferença de acurácia medida pode ser atribuída à supervisão do treinamento e não à foveação.\n\nUse a atenção de classe do último bloco como seletor antes de adicionar reutilização de features, destilação ou um cronograma de seleção; o estudo relatado não encontrou benefício significativo na reutilização de features grossas.\n\nCalibre os limiares do gate de confiança em imagens de validação, e não nas imagens de treinamento, porque a confiança no conjunto de treinamento levou a estouro de orçamento na implementação fornecida.",
+ "source_sha256": "fa878f045746149e05f91618f6c8b96b164a091dbdbf80ac4a0498708543993f",
+ "summary": "A FoVT usa um primeiro olhar (glance) de 224 pixels, guiado por atenção, para escolher regiões para refinamento em 448 pixels. Seu preprint relata 44% menos operações de transformer do que uma linha de base uniforme de 448 pixels com treinamento equivalente, sem diferença significativa de acurácia em quatro dos cinco benchmarks testados.",
+ "title": "A FoVT relata refinamento seletivo de ViT em alta resolução",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

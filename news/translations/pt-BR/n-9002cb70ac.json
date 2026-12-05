@@ -1,0 +1,11 @@
+{
+ "id": "n-9002cb70ac",
+ "lang": "pt-BR",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Carregue `mistralai/Mistral-Multimodal-Embed-1B` com o código customizado publicado, o tokenizador e o processador de imagem; a implementação de referência exige `trust_remote_code=True`.\n\nGere o embedding de cada item de texto, imagem ou vídeo separadamente e depois armazene os vetores normalizados de 1,024 dimensões em um índice de vizinhos mais próximos, ranqueando os candidatos pelo produto escalar, que é a similaridade de cosseno para os vetores retornados.\n\nPara vídeo, decodifique os quadros em ordem cronológica e envie um clipe; o exemplo de referência amostra 16 quadros igualmente espaçados antes de chamar `get_video_features`.\n\nConsulte o mesmo índice com um embedding de texto, imagem ou vídeo para recuperação cross-modal; use a demo ou o notebook fornecido como referência local de integração.\n\nMantenha o pré-processamento padrão, que preserva a proporção da imagem, quando as imagens de origem tiverem formatos diferentes; use uma lista de tensores em vez de forçá-los em um único lote empilhado.\n\nPreserve a ordem dos quadros do vídeo e use uma lista de clipes quando os clipes tiverem números de quadros ou resoluções diferentes.\n\nTrate as alegações de benchmark do fornecedor como resultados zero-shot sob o protocolo publicado de 37 benchmarks, e não como uma afirmação geral de substituição de encoders maiores.\n\nAvalie o modelo no corpus de recuperação pretendido antes do uso em produção; seu escopo publicado visa imagens naturais e vídeos curtos, não documentos com muito OCR nem código.",
+ "source_sha256": "b0420adfe1bb458577096f19297f8d3fd5d4b5fcae28492888c0190fc8538b8d",
+ "summary": "O Clipstral da Mistral é um modelo open-weight de 1.24B que gera vetores compartilhados para imagens, vídeo e texto multilíngue, voltado para recuperação cross-modal e indexação de mídia.",
+ "title": "Mistral Multimodal Embed passa a estar disponível como Clipstral",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

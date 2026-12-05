@@ -1,0 +1,11 @@
+{
+ "id": "n-6787b2e79a",
+ "lang": "pt-BR",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Escolha um checkpoint para a carga de trabalho: o lançamento indica 0.8B e 2B para alto volume, 4B e 9B como pontos de partida gerais, e 27B onde uma decisão errada custa mais caro.\n\nSirva os pesos em BF16 com a configuração documentada do SGLang, ou use um backend compatível com vLLM ou llama.cpp por meio do adaptador.\n\nEnvie o contexto em state, junto com uma ou mais perguntas Choice, Noul ou Score com critérios definidos pela aplicação; leia a chave selecionada e a distribuição completa de probabilidades na resposta.\n\nPara implantação local quantizada, use os pesos GGUF correspondentes, o projetor e o tokenizador; execute um servidor por vez, pois os exemplos documentados de SGLang e llama.cpp usam a mesma porta.\n\nTrate rótulos, critérios e esquemas de prompt como lógica de aplicação versionada; critérios ambíguos e contexto ausente ainda podem gerar erros com alta confiança.\n\nDefina os limiares de roteamento automático com dados de serviço rotulados e representativos, meça a cobertura automatizada e a taxa de erro em cada ponto de corte, e depois valide o corte escolhido em casos novos.\n\nEncaminhe casos de baixa confiança para revisão humana e revalide os limiares sempre que mudar o checkpoint, a quantização, o esquema de prompt, o backend ou o perfil de tráfego.\n\nAvalie os checkpoints quantizados separadamente: a acurácia agregada pode mascarar mudanças na calibração das probabilidades ou no comportamento por rótulo.",
+ "source_sha256": "4c585c3fc210b4d7fa8336c9a46b48dd151a8adf63ee02a526eec9bc58fb5bfd",
+ "summary": "T-Decision-1 publica cinco modelos de decisão que retornam uma chave de opção e probabilidades; o lançamento também relata a avaliação de decisão visual para o encoder visual Qwen mantido.",
+ "title": "Modelos abertos T-Decision-1 publicados",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}
