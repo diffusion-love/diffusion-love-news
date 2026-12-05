@@ -1,0 +1,11 @@
+{
+ "id": "n-952baa76f5",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "リポジトリをクローンし、PyTorch や torchvision を含む必要な依存関係をインストールします。\n\n2倍または4倍の強調の対象に合わせ、Hugging Face から事前学習済みの RelayVSR モデルの重みをダウンロードします。\n\n提供されているテストスクリプトか ComfyUI のカスタムノードを使い、ストリーミングモードで長い動画シーケンスを推論します。\n\n生成的なディテール再構成を保ちつつ高いスループットを維持するため、15フレームなどのキーフレーム間隔を使用します。\n\n長いシーケンスを処理する際はストリーミングモードと線形クロスフェードを有効にし、VRAM 使用量を安定させ、チャンク境界のアーティファクトを取り除きます。\n\nキーフレームの潜在表現を生成する際のピークメモリを賄うため、少なくとも 14 GB の VRAM を持つ GPU を割り当てます。",
+ "source_sha256": "f989a1ca0005f6db6fb01494e795c8adc69f53a087745dbb67c24da4ad8e6409",
+ "summary": "RelayVSR は、疎な生成型キーフレームのバックボーンと軽量な Dual-Memory Video Transformer を組み合わせた、オープンソースの動画超解像フレームワークです。NVIDIA A100 GPU で 1080p 時に最大 29 FPS、ピークの VRAM 使用量は約 13.8 GB で動作し、2倍と4倍の強調に対応します。ComfyUI などのローカル推論パイプラインに統合できます。",
+ "title": "動画超解像フレームワーク RelayVSR を公開",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

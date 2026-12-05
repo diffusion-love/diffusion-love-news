@@ -1,0 +1,11 @@
+{
+ "id": "n-9ad2353b2b",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "`vllm serve <model>` で vLLM を起動し、KV コネクターとして `OffloadingConnector` を設定します。`kv_role` は `kv_both` に、`kv_connector_extra_config` には CPU メモリの割り当てを指定します。\n\nマルチティアのオフロードでは、`spec_name` を `TieringOffloadingSpec` に設定し、順序付けされたセカンダリティアの設定を指定します。CPU ティアは GPU に直接アクセスできる唯一のティアのままです。\n\nLHBNC は評価中のリリース候補でのみ選択し、依存する前に、CPU ティアのプレフィックスを GPU に戻すキャッシュヒットのワークロードでテストします。\n\n`cpu_bytes_to_use` は、ワーカーごとの割り当てではなく、全ワーカーの合計割り当てとして設定します。ブロックまたはチャンクのサイズは意図的に選びます。構成オプションは互いに制約し合います。\n\nLHBNC を有効にしたら、復元されたプレフィックスの出力を検証します。以前の報告では、このレイアウトで CPU ティアのキャッシュヒット時に出力が静かに誤るケースが見つかっています。保存とヒットのメトリクスが成功しているだけでは、十分な証拠になりません。",
+ "source_sha256": "5b5a040d0fcc2ee6185751f5abd5eb8655b0a588e6ae12db998e85a805a1de26",
+ "summary": "vLLM v0.35.0rc0 は、OffloadingConnector による KV キャッシュのオフロードに向けて LHBNC の KV キャッシュレイアウトのサポートを追加します。この変更は、以前の LHBNC のネイティブ CPU オフロードの正しさに関する報告のクローズに関連しています。本番デプロイの前に、復元されたプレフィックスの出力を検証してください。",
+ "title": "vLLM v0.35.0rc0 が OffloadingConnector に LHBNC サポートを追加",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

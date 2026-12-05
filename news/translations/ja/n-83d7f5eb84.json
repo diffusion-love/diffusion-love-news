@@ -1,0 +1,11 @@
+{
+ "id": "n-83d7f5eb84",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Hugging Face の公式リポジトリから、モデルの重みまたは量子化版を直接ダウンロードします。\n\nメモリに制約のある一般消費者向けハードウェア向けに、提供されている GGUF ファイルを使い、llama.cpp や Ollama でローカルにデプロイします。\n\nvLLM や SGLang で提供し、最大 1M トークンの長いコンテキストのリクエストに対応する OpenAI 互換の API エンドポイントを提供します。\n\nリクエストごとに thinking budget パラメータ（none、low、high）を設定し、推論のレイテンシとトークン消費を調整します。\n\nエッジハードウェアや一般消費者向け GPU で動かす場合は、量子化された INT4 または GGUF 版を使い、メモリ消費を 4GB から 8GB の範囲に抑えます。\n\n単純な会話や抽出のワークロードには 'none' の thinking budget を選んで最初のトークンまでの時間を最小化し、多段階のロジックやコード生成には 'high' に切り替えます。\n\n最大 1M トークンの長いコンテキストを扱う際は、ホストメモリの割り当てを適切にした vLLM や SGLang のようなページドアテンション・ランタイムを使い、KV キャッシュの OOM を防ぎます。",
+ "source_sha256": "bbd180a82c02dcbc1e60eba59f0de3441fc94135db47a52f49cc3fd63bf8cf59",
+ "summary": "Spark-X2.6-4B のリリースには、事後学習済みの重みとベースのバリアントが含まれ、SGLang と vLLM を介した OpenAI 互換のローカル提供をサポートします。あわせて、一般消費者向けハードウェア向けの GGUF 量子化版も提供されます。",
+ "title": "Spark-X2.6-4B、vLLM と SGLang による OpenAI 互換のサービングに対応",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

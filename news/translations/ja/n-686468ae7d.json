@@ -1,0 +1,11 @@
+{
+ "id": "n-686468ae7d",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "強化学習フレームワーク（verl、NeMo RL、Prime-RL など）を、推論のロールアウト生成リクエストが NVIDIA Dynamo を経由するように構成する。\n\ndynamo-recipes の Kubernetes マニフェストを使い、vLLM や SGLang など対象のランタイム向けに、推論ロールアウトのワーカー Pod を展開する。\n\n同じシステムやコンテキストの接頭辞を持つプロンプトを、KV キャッシュを保持するワーカーに振り分けるよう、KV を考慮したルーティングを有効にする。\n\nModelExpress を有効にして、サービングのコンテナを再起動せずに、更新されたポリシーの重みを学習側から RDMA でロールアウトのワーカーにストリーミングする。\n\nプロンプトごとの複数サンプルのロールアウトやマルチターンのエージェントのトレースを生成する場合は、KV を考慮したルーティングを適用し、ワーカーのレプリカ間での接頭辞の計算の重複を減らす。\n\n単一の Pod の障害がクラスタ規模の学習ステップを止めないよう、ゼロダウンタイムの回復とリクエストの移行を有効にする。\n\n並列化とバッチ処理のパラメータを手動で構成するのではなく、ネットワークトポロジと GPU アーキテクチャに合った、検証済みの dynamo-recipes の Kubernetes ブループリントを展開する。",
+ "source_sha256": "c31d7bee3a50a6fa177d0f338f3f93cd17fb29ad06725c6bcb596cf0dd294c2f",
+ "summary": "NVIDIA Dynamo は、KV を考慮したルーティングと RDMA による重みの更新を使い、RL のロールアウト生成を学習パイプラインから切り離す分散サービング層と Kubernetes のレシピを導入する。",
+ "title": "NVIDIA Dynamo、強化学習のための分散ロールアウト・サービングを導入",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

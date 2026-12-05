@@ -1,0 +1,11 @@
+{
+ "id": "n-5051cdd5f4",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "文書化されたLinux環境を用意してください。Conda、CUDA 12.4互換のNVIDIAドライバー、3基の物理GPU、そして --stdio で app-server をサポートする認証済みのCodex互換実行ファイルが必要です。\n\nリポジトリをクローンし、environment.yml からConda環境を作成して、gander 環境を有効にしてください。\n\nMiniCPM-o 4.5、Ganderのチェックポイントのペア、faster-whisper large-v3 をダウンロードし、対応する Thinker と Talker のペアを選んでください。\n\nserve.example.yaml を serve.local.yaml にコピーし、モデル、チェックポイント、ASR、ワークスペース、Brain の実行ファイルのパスを、ローカルの絶対パスに置き換えてください。\n\n重みを読み込む前に ./scripts/serve.sh --check-config を実行し、その後サービスを起動して、文書化されたローカルのヘルスエンドポイントで、ランタイムとASRの準備状態を確認してください。\n\n文書化された MiniCPM-o 4.5 と Gander の Thinker/Talker のチェックポイントをそのまま使い続けてください。現在のチェックポイントの構成と埋め込みのリサイズが、パック済みの量子化レイヤーと互換でないため、MiniCPM-o-4_5-awq への直接置き換えはサポートされていません。\n\nリモートのブラウザからアクセスする場合は、HTTPとWebSocketの両方のルートをHTTPS経由でプロキシし、ブラウザのメディア許可とストリーミング接続が正しく動作するようにしてください。\n\n長時間のセッションでは、sliding-window の修正を適用し、文書化された128単位のコンテキスト設定を維持し、想定するセッション時間に合わせて WebSocket のキープアライブと、上流のプロキシまたはロードバランサーのタイムアウトを設定してください。",
+ "source_sha256": "2b97ff79375f9d5c15e8cb20ac59cf062eddedffcf94c433fec0c7f1aabef131",
+ "summary": "Ganderは、MiniCPM-o 4.5 を基盤とする全二重の対話システムを公開しました。連続した音声、映像、テキストの入力に対応し、長いタスクのための独立したエージェント・ランタイムを備えています。",
+ "title": "マルチモーダル対話エージェント Gander を公開",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

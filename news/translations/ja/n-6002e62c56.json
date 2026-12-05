@@ -1,0 +1,11 @@
+{
+ "id": "n-6002e62c56",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "リポジトリをクローンするか、vLLM や Transformers などの対応する推論ランタイムをインストールする。\n\n目的のバリアントの重みを Hugging Face からダウンロードする。例えば、汎用の指示追従には tencent/Hy4-flash、メモリ効率のよい展開には tencent/Hy4-flash-FP8 を使う。\n\n一般的なマルチ GPU やメモリの多いローカル環境では、AngelSlim/Hy4-flash-GGUF から量子化された GGUF の重みをダウンロードし、対応する llama.cpp やテキスト生成ローダーで実行する。\n\nFP8 の量子化チェックポイントを展開するか、DFly のドラフトヘッドで投機的デコーディングを有効にし、VRAM の消費を管理しながら 150 トークン/秒を超えるスループットを引き出す。\n\n1M のコンテキストウィンドウを読み込む際は十分な GPU メモリを確保する。ハイブリッドアテンションにより、KV キャッシュのサイズは Hy4 の 1/6 に最適化されている。\n\nローカルのワークステーションでは、オフロード中のメモリ不足を防ぐため、IQ2 量子化形式を使う場合は GPU 全体で少なくとも 126 GB の VRAM を確保する。",
+ "source_sha256": "597795c77f80b54ad24d76cafc0985409fddc7d644825cba0e231e18f48fc8a8",
+ "summary": "Hy4 Flash のベース、指示調整、FP8 の各バリアントのオープンウェイトと展開スクリプトが、Tencent Hy License の下で Hugging Face と GitHub に公開された。",
+ "title": "Hy4 Flash のコードとウェイトを Hugging Face と GitHub で公開",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

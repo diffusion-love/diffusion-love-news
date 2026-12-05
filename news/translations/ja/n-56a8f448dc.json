@@ -1,0 +1,11 @@
+{
+ "id": "n-56a8f448dc",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "有料の Gemini API アカウントで、Google AI Studio の課金を有効にし、Gemini API キーを作成します。\n\nmodel に genie-4 を指定して client.interactions.create を呼び出し、対話型セッションを開始します。\n\nWebRTC または WebSocket でストリーミングセッションに接続し、シードのプロンプトまたは 16:9 の画像を含む world_setup イベントを送信します。\n\nWASD による移動やセッション中のテキストプロンプトといった、ユーザーのリアルタイムな操作入力をストリーミングし、シミュレートされた環境を動的に移動・変更します。\n\n完了時には interaction オブジェクトの complete() を呼び出し、サーバー側の生成処理を終了させ、課金を止めます。\n\n連続した動画出力のトークン課金を避けるため、終了処理とエラー処理のブロック内で interaction.complete() を明示的に呼び出し、リアルタイムのストリームを閉じてください。\n\nWebRTC で Web クライアントを接続する際は、interactions.authTokens.create で使い捨てのセッショントークンを発行し、長期的な Gemini API キーを秘匿します。\n\nリアルタイム操作の応答性を保つため、クライアントセッションとバックエンドのプロキシは、北米、西ヨーロッパ、東アジアのサービス地域の近くに配置し、往復の遅延を 150 ミリ秒未満に抑えてください。",
+ "source_sha256": "dea628b2cd8bb831f01940ee70d82acaca726a52ab9d8605fe8ae483108f3ac3",
+ "summary": "Genie 4 は、有料の Gemini API アカウント向けのインタラクティブな生成シミュレーションのエンドポイントです。出力は 1 フレームあたり約 240 動画トークン、24 fps・ステレオ音声では毎秒 5,760 トークンを消費します。料金は 1 秒あたり約 0.10 ドル（1 分あたり 6.05 ドル）で、Google AI Studio での課金の有効化が必要です。この料金体系は、開発者向けアプリケーションのための専用のインタラクティブ動画ストリーミング料金を定めるものです。",
+ "title": "Google、ストリーミングのトークン課金を伴う Genie 4 API を公開",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

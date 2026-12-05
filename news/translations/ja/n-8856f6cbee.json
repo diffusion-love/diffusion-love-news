@@ -1,0 +1,11 @@
+{
+ "id": "n-8856f6cbee",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "transformers で次のように読み込みます: AutoModel.from_pretrained(\"Ease3/Xiaomi-CocktailASR-1\", trust_remote_code=True, torch_dtype=\"bfloat16\").cuda().eval()。その後、目的の話者の参照クリップと混合音声を渡すと、その話者の書き起こしだけが得られます。\n\nインストールせずに試すには、Hugging Face Space の対象話者認識デモを使ってください。\n\n書き起こしたい話者と同じ話者の参照クリップを使ってください。無関係な話者の参照では、モデルは空の出力を返します（README の試験では約 69〜80% の拒否率）。正しい参照でも少数が誤って拒否されることがあるため、空の結果は明示的に扱ってください。\n\n解釈可能な推論の痕跡が必要な場合は、Chain-of-Thought モードを有効にします。README が示す WER の改善はわずかです。",
+ "source_sha256": "4368380661fa33f61fc422dc308e745e33a3d126bf876130f90215ab943cecc0",
+ "summary": "Xiaomi-CocktailASR-1 は、参照クリップで指定した話者の発話だけを混合音声から書き起こします。LibriMix、AMI、AliMeeting などの複数話者ベンチマークで最先端の単語誤り率を報告しています。目的の話者を含まない音声を拒否することもでき、コード、重み、デモは公開されています。",
+ "title": "Xiaomi、複数話者の騒がしい音声向けの対象話者認識 CocktailASR-1 を公開",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}
