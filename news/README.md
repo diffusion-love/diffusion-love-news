@@ -84,7 +84,7 @@ the news was originally surfaced.
 | `schema_version` | `"1.2"`, `"1.3"`, or `"1.4"` — version pin |
 | `id` | Opaque identifier, `n-{10-char-hex}` |
 | `entry_type` | `project` / `news` / `paper` / `opinion` / `misc` |
-| `category` | One of 11 fixed categories (`vlm`, `diffusion-image`, etc.) |
+| `category` | One topic slug from the list in "Categories" below |
 | `lang` | `"en"` |
 | `title`, `summary`, `research_notes` | English content |
 | `project` | Family / model / adaptation hierarchy (see below) |
@@ -149,6 +149,35 @@ Agent Brief URL does not expose internal provider prompts or transcripts.
 
 `lora`, `controlnet`, `ip-adapter`, `dreambooth`, `textual-inversion`,
 `fine-tune`, `checkpoint-merge`, `hypernetwork`.
+
+
+## Categories
+
+Every item has one `category`; the same slug is in `facets.category` and in `tags`. The list was widened on 2026-12-06 from 11 to 21 when the 970 `misc` items were reclassified (misc 63% -> under 1%; `unclassified` = the item says too little to tell what the project is).
+
+| Slug | Name | What belongs there |
+|---|---|---|
+| `llm` | LLM | Large language models: releases, versions, pricing, context, API availability, fine-tunes, distills, abliterated/uncensored variants, text embeddings, and research specific to how LLMs reason or are post-trained. |
+| `vlm` | VLM | Vision-language and omni models that read images, video or documents and answer in text: multimodal chat models, OCR/document parsing, visual grounding, video understanding, multimodal embeddings. |
+| `diffusion-image` | Diffusion: images | Image generation and image editing models and their adapters: text-to-image, image edit, inpaint/outpaint, upscaling and restoration of still images, identity/style transfer, LoRAs for image models. |
+| `diffusion-video` | Diffusion: video | Video generation and video editing models: text/image-to-video, video LoRAs, video edit/relight, video upscaling, distillation and streaming/real-time video generation. |
+| `audio-music` | Audio & music | Speech and sound: TTS, ASR/transcription, voice cloning and conversion, real-time voice and translation, speech enhancement, music and sound-effect generation, DAWs and audio nodes. |
+| `3d` | 3D | 3D generation and reconstruction other than Gaussian splatting: meshes, textures/PBR, point clouds, scene reconstruction, 4D, rendering research, 3D tooling. |
+| `gaussian-splatting` | Gaussian splatting | Methods, models, viewers and plugins built on 3D/4D Gaussian splats. |
+| `animation-motion` | Animation & motion | Human and character motion: motion generation and retargeting, pose, body/hand reconstruction, human-object interaction, dance, talking heads and character animation. |
+| `tools-frontend` | Tools | Software people use to run, manage or present generative models: ComfyUI and its node packs, model managers/downloaders/launchers, captioning and dataset utilities, creative apps and editors, browser extensions. |
+| `papers-theory` | Papers & theory | Modality-agnostic machine-learning research: architectures, training and distillation methods, interpretability, weight editing, model compression theory, reasoning theory, essays on what models are. |
+| `ai-agents` | AI agents & coding | Agents that act: coding agents and agentic IDEs, computer-use and browser agents, deep-research agents, agent frameworks, harnesses, memory, MCP servers and connectors, agent benchmarks. |
+| `inference-hardware` | Inference & hardware | Running models fast and cheap: serving engines and libraries, quantization formats and methods, KV cache, attention kernels, local runtimes, GPUs/accelerators and AI data-center hardware. |
+| `industry-business` | AI industry & business | Companies rather than models: funding rounds, valuations, acquisitions, executive changes, lawsuits between companies, financial reports, shutdowns, partnerships, conferences and industry reports. |
+| `safety-policy` | AI safety & policy | Risk, governance and provenance of AI: lab safety frameworks and release pauses, alignment and evaluation research, government regulation and courts, export controls, military use, AI-content labeling and detection. |
+| `security` | Cybersecurity | Software and cryptographic security in or around AI: vulnerabilities and patches, malware in model hubs, cyber-defense models and programs, cryptanalysis results and their assessment. |
+| `science-math` | AI for science & math | AI applied to science: machine-assisted math proofs and Lean formalization, biology and medicine models, neuroscience, chemistry/olfaction, weather and climate, quantum computing. |
+| `robotics-world-models` | Robotics & world models | Embodied AI: robots, robot foundation models, driving/drone simulators, and interactive world models that generate explorable environments. |
+| `vision-perception` | Computer vision | Seeing without generating or chatting: segmentation, matting, tracking, depth and stereo, detection, vision backbones and representation learning, efficient ViTs. |
+| `assistants-apps` | AI assistants & apps | End-user AI products: assistant apps and their features (ChatGPT, Claude, Gemini, Grok, Alice, Siri, Copilot), devices, office and productivity suites with AI, subscription plans, regional access. |
+| `misc` | Misc | The item clearly says what it is about, but no category above fits (e.g. |
+| `unclassified` | Unclassified | Neither the item text nor the link evidence says what the project is. |
 
 ## Cross-linking primitives
 
