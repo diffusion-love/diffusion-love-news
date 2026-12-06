@@ -12,17 +12,22 @@ from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 
-PURGE_ROOT = (
-    "https://purge.jsdelivr.net/gh/"
-    "AnastasiyaW/diffusion-love-news@main/"
+PURGE_HOST = "https://purge.jsdelivr.net"
+# The canonical owner is first. The former owner path is still served by jsDelivr
+# (verified: both return HTTP 200 for the same file), so it is purged as well.
+REPO_PREFIXES = (
+    "/gh/diffusion-love/diffusion-love-news@main/",
+    "/gh/AnastasiyaW/diffusion-love-news@main/",
 )
 CRITICAL_PATHS = (
     "news/_aliases.json",
     "news/_categories.json",
+    "news/_community.json",
     "news/_index.json",
     "news/_meta.json",
     "news/_organizations.json",
     "news/_projects.json",
+    "news/_published.json",
     "news/_tags.json",
     "news/_years.json",
     "news/all.json",
@@ -80,16 +85,16 @@ def validate_purge_response(payload: object, expected_path: str) -> tuple[str, .
 
 def purge_path(path: str) -> tuple[str, ...]:
     encoded_path = quote(path, safe="/")
-    expected_path = (
-        "/gh/AnastasiyaW/diffusion-love-news@main/" + encoded_path
-    )
-    request = Request(
-        PURGE_ROOT + encoded_path,
-        headers={"User-Agent": "diffusion-love-news-release/1.0"},
-    )
-    with urlopen(request, timeout=30) as response:  # nosec B310: fixed HTTPS host
-        payload = json.load(response)
-    return validate_purge_response(payload, expected_path)
+    providers: set[str] = set()
+    for prefix in REPO_PREFIXES:
+        request = Request(
+            PURGE_HOST + prefix + encoded_path,
+            headers={"User-Agent": "diffusion-love-news-release/1.0"},
+        )
+        with urlopen(request, timeout=30) as response:  # nosec B310: fixed HTTPS host
+            payload = json.load(response)
+        providers.update(validate_purge_response(payload, prefix + encoded_path))
+    return tuple(sorted(providers))
 
 
 def parse_args() -> argparse.Namespace:
