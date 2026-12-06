@@ -119,6 +119,56 @@ class NewsContractTest(unittest.TestCase):
         with self.assertRaisesRegex(build_news.ContractError, "conflicting family displays on date"):
             build_news.aggregate_project("aggregation-test", [newest, left, right])
 
+    def family_member(self, item_id, posted_at, *, vendor=None, base_model=None, summary=None):
+        item = self.item(item_id, posted_at, "Aggregation Test")
+        item["project"].update(vendor=vendor, vendor_slug=vendor.lower() if vendor else None,
+                               base_model=base_model, adaptation=None)
+        item["project"].pop("summary", None)
+        if summary is not None:
+            item["project"]["summary"] = summary
+        return item
+
+    def test_family_developer_and_summary_ignore_a_fine_tune_of_the_family(self):
+        # 2026-12-05: the LTX page named TenStrip, author of one LTX 2.3 fine-tune, as developer.
+        fine_tune = self.family_member("n-6666666661", "2026-01-01", vendor="TenStrip",
+                                       base_model="Aggregation-Test 2.3",
+                                       summary="TenStrip published a fine-tune of the family.")
+        own = self.family_member("n-6666666662", "2026-01-02", vendor="Lightricks")
+
+        project = build_news.aggregate_project("aggregation-test", [own, fine_tune])
+
+        self.assertEqual((project["vendor"], project["vendor_slug"]), ("Lightricks", "lightricks"))
+        self.assertIsNone(project["summary"])
+
+    def test_family_display_drops_the_article_thread_suffix(self):
+        # 2026-12-05: "Vllm: v0-29-0rc5" and "Claude Opus 5.5: claude-opus-5-5" on project pages.
+        item = self.v14_item("n-6666666663", "2026-01-03", thread_slug="v0-29-0rc5")
+        item["project"]["family_display"] = "Aggregation Test: v0-29-0rc5"
+
+        project = build_news.aggregate_project("aggregation-test", [item])
+
+        self.assertEqual(project["family_display"], "Aggregation Test")
+
+    def test_reviewed_identity_names_credits_and_describes_the_family(self):
+        identity = {
+            "family_slug": "aggregation-test", "display": "AggTest",
+            "developer": {"display": "Example Lab", "slug": "example-lab"},
+            "summary": "AggTest is an open video generation model family made by Example Lab.",
+            "sources": ["https://example.test/aggtest"],
+        }
+        self.assertEqual(build_news.validate_project_identity(identity, "aggregation-test"), [])
+        record = self.family_member("n-6666666664", "2026-01-04", summary="One release of the family.")
+
+        outputs = build_news.build_outputs([record], [], {"aggregation-test": identity})
+
+        project = json.loads(outputs["_projects.json"])["aggregation-test"]
+        self.assertEqual(
+            (project["family_display"], project["vendor"], project["vendor_slug"], project["summary"]),
+            ("AggTest", "Example Lab", "example-lab", identity["summary"]),
+        )
+        with self.assertRaises(build_news.ContractError):
+            build_news.build_outputs([record], [], {"missing-family": {**identity, "family_slug": "missing-family"}})
+
     def test_link_rejects_incompatible_shared_metadata(self):
         left = self.item("n-4444444444", "2026-01-01", "Link Test")
         right = self.item("n-5555555555", "2026-01-02", "Link Test")

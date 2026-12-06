@@ -1,0 +1,11 @@
+{
+ "id": "n-5016eec3bd",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "ワークロード、構成、暗号化キーのうち、回復可能な唯一のコピーが 1 つの Region にしかないものを特定し、複数データセンターまたは Region 全体の喪失に対する復旧要件を定義します。\n\n対応リソース向けに、コピー先の Region と vault へのコピールールを含む AWS Backup プランを作成します。そのリソースタイプが Region 間コピーに対応しているか確認してください。\n\nS3 では Region 間レプリケーションを設定します。フェイルオーバーが必要な場合は、Multi-Region Access Point のフェイルオーバー制御を伴う双方向レプリケーションを使います。\n\n代表的な復旧ポイントを移行先 Region にリストアし、プランを頼りにする前に、アプリケーション設定、ID、キーがそこで機能することを検証します。\n\nMulti-AZ 構成はゾーン障害からの保護であり、Region 全体の喪失からの復旧を保証するものではありません。そのリスクが重要な場合は、データとインフラ定義を別の Region に置いてください。\n\nスケジュール実行またはオンデマンドの Region 間バックアップコピーを使えますが、リソースの対応状況、コールドティアの制約、初回のフルコピーを考慮してください。\n\n誤削除や上書きからの保護には S3 Versioning と Object Lock を使い、別に復旧可能なコピーを持つにはレプリケーションまたは AWS Backup を使います。\n\nデータ所在地、契約、鍵管理の規則が、影響を受ける管轄の外で実用的な復旧コピーを認めるかを確認してください。例外があれば残留リスクとして記録します。",
+ "source_sha256": "6091c4ee2d1adb87f8df891ce68c107434a8260f39b7da10fd455d6f97aefa23",
+ "summary": "AWS のブリーフィングでは、Amazon Ergo、Trainium3SR、プレビュー中の AWS Greenlight、Bedrock Gateway と限定プレビュー中のスマートルーティング、プレビュー中の DuckDB を活用した Athena、一般提供中の AWS Context が挙げられています。中東のデータ損失インシデントに関する新たな更新は報告されていません。",
+ "title": "AWS re:Invent 2026 の AI 発表：Ergo、Trainium3SR、Greenlight、DuckDB 活用の Athena など",
+ "translated_at": "2026-12-06",
+ "translation": "machine"
+}

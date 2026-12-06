@@ -546,6 +546,11 @@
   "summary": "2026年8月18日，一篇带日期的帖子链接了 EVIE-Preview-4.5B 的 GitHub 仓库和 Hugging Face 页面。这一对配套项目参考资料为该研发路线提供了一个公开的发现入口。现有证据无法确定该模型的能力、内容、发布状态或许可信息。",
   "title": "EVIE-Preview-4.5B 的带日期公开参考资料"
  },
+ "n-0f7b252863": {
+  "research_notes": "安装或更新 comfyui-AGSoft 自定义节点包，然后重启 ComfyUI。\n\n从 AGSoft/Audio 中添加 AGSoft Audio Concatenate Plus，并连接两个或更多的音频、文件路径或视频轨道输入。\n\n选择 concat 或 crossfade，设置输出格式和 save_mode，然后运行工作流；如果结果只需临时保留，请使用 preview。\n\n对工作流中的中间音频使用 preview 模式，避免 ComfyUI 输出存储被临时渲染文件占满。\n\n淡入淡出交叉时长应短于最短的片段；早期实现会将过长的交叉时长截断，以避免无效拼接。",
+  "summary": "AGSoft Audio Concatenate Plus 新增最多 20 个通用 audio_N 输入、仅预览保存功能以及自动文件名索引。它仍支持 concat 或 crossfade 拼接、响度归一化、淡入淡出以及多种导出格式。",
+  "title": "AGSoft Audio Concatenate Plus 新增通用输入与预览保存功能"
+ },
  "n-0fd23f1e2c": {
   "research_notes": "查阅 Anthropic 的公司文件和股东披露材料，核实其为公益基金划拨 5% 股权的决定是否已获得追认。\n\n梳理符合条件的项目领域，包括依据有限责任公司运营指南指定的非营利研究支持和劳动力替代相关项目。\n\n在审计企业风险与安全合规时，应将公益治理框架与商业 AI 产品路线图分开独立评估。\n\n在依赖企业股权授予承诺作为机构资金安排之前，先核实这些承诺是否已获得正式的股东批准。",
   "summary": "Anthropic 承诺拿出公司 5% 的股份设立 Anthropic Public Benefit Fund LLC（公益基金有限责任公司），该承诺尚待股东批准；同时董事会将设有动态条款，每当估值上涨 50%，即额外增发 2% 股权，用于支持非营利组织和缓解劳动力转型影响。",
@@ -2399,6 +2404,11 @@
   "summary": "面向 ComfyUI 的高级 3D 视口与动画系统，支持交互式角色摆姿和场景合成。它可直接从带动画的 3D 资产生成多通道 ControlNet 数据，包括 Depth、Normal 和 OpenPose。",
   "title": "ComfyUI Yedp Action Director — 3D 场景合成器"
  },
+ "n-5016eec3bd": {
+  "research_notes": "识别那些唯一可恢复副本仅位于单一区域的工作负载、配置和加密密钥，并定义在多个数据中心或整个区域丢失时的恢复要求。\n\n为支持的资源创建 AWS Backup 计划，并设置一条复制规则，将备份复制到目标区域和保管库；确认该资源类型支持跨区域复制。\n\n对于 S3，配置跨区域复制；如需故障切换，则结合 Multi-Region Access Point 故障切换控制使用双向复制。\n\n在目标区域恢复一个具有代表性的恢复点，并在依赖该计划之前，验证该区域中的应用配置、身份和密钥。\n\n将 Multi-AZ 部署视为针对可用区故障的保护，而不是整个区域丢失后可恢复的证明；当此类风险需要纳入考虑时，将数据和基础设施定义放置在另一个区域中。\n\n可以使用定期或按需的跨区域备份副本，但需要考虑资源支持情况、冷存储层限制以及初始全量复制。\n\n使用 S3 Versioning 和 Object Lock 防止意外删除或覆盖；使用复制或 AWS Backup 生成一份可单独恢复的副本。\n\n检查数据驻留、合同和密钥管理规则是否允许在受影响的司法辖区之外保留可用的恢复副本；任何例外情况都应记录为剩余风险。",
+  "summary": "AWS 的简报列出了 Amazon Ergo、Trainium3SR、AWS Greenlight（预览版）、Bedrock Gateway 与智能路由（受限预览），DuckDB 驱动的 Athena（预览版），以及已正式发布的 AWS Context。简报未报告中东数据丢失事件的新进展。",
+  "title": "AWS re:Invent 2026 AI 发布包括 Ergo、Trainium3SR、Greenlight 以及 DuckDB 驱动的 Athena"
+ },
  "n-5051cdd5f4": {
   "research_notes": "按照文档配置 Linux 环境：使用 Conda、兼容 CUDA 12.4 的 NVIDIA 驱动、三块物理 GPU，以及支持 app-server --stdio 的已认证 Codex 兼容可执行文件。\n\n克隆代码仓库，使用 environment.yml 创建 Conda 环境，并激活 gander 环境。\n\n下载 MiniCPM-o 4.5、Gander 检查点（checkpoint）对以及 faster-whisper large-v3；选择匹配的 Thinker 与 Talker 组合。\n\n将 serve.example.yaml 复制为 serve.local.yaml，并将其中的模型、检查点、ASR、工作区和 Brain 可执行文件路径替换为本地绝对路径。\n\n在加载权重之前运行 ./scripts/serve.sh --check-config，然后启动服务，并通过文档中的本地健康检查端点验证运行时和 ASR 就绪状态。\n\n请保留文档中匹配的 MiniCPM-o 4.5 与 Gander Thinker/Talker 检查点。由于当前检查点组成和嵌入层调整与其打包的量化层不兼容，不支持直接替换为 MiniCPM-o-4_5-awq。\n\n若需远程浏览器访问，请通过 HTTPS 代理 HTTP 和 WebSocket 路由，以确保浏览器的媒体权限和流式连接正常工作。\n\n对于长时间会话，请更新到滑动窗口修复版本，保留文档中 128 单位的上下文设置，并为预期的会话时长配置 WebSocket 保活（keepalive）以及上游代理或负载均衡器的超时时间。",
   "summary": "Gander 发布了基于 MiniCPM-o 4.5 的全双工交互系统，支持连续的语音、视频和文本输入，并附带独立的智能体运行时，用于处理更长时间的任务。",
@@ -2938,6 +2948,11 @@
   "research_notes": "推理代码以及需要授权的 FP8/NF4 权重已公开，并支持通过结构化 JSON 控制文本、调色板和边界框布局；ComfyUI 宣布了首日（day-zero）支持。",
   "summary": "2026年6月4日，带日期的链接集合将 Ideogram 4 与一个源代码仓库、多个模型分发版本以及一则 ComfyUI 集成公告关联起来。这是一个实质性的进展，因为它同时记录了模型分发和一条集成途径。这些链接还标明了低精度变体和带有转换标签的变体，但并未确定它们的确切状态或行为。",
   "title": "Ideogram 4 源代码、模型变体与 ComfyUI 集成已被记录"
+ },
+ "n-63a190bf82": {
+  "research_notes": "在 Playground 中尝试一个提示词，无需编写代码或配置 API 密钥即可评估输出结果。\n\n如需在应用中使用，请在控制台中创建 API 密钥，并将其保存在服务器端，然后提交生成请求并获取生成完成的 HTML。\n\n如需使用智能体工作流，请连接 Juice MCP 端点，完成浏览器 OAuth 授权，并让编程智能体在构建实现之前获取 Juice 设计稿。\n\n向模型提供具体的产品信息、必需内容和受众约束，而不是笼统地要求生成一个页面。\n\n附加徽标、截图或其他图像参考，并在提示词中说明其预期用途；使用已完成的生成 ID 可以保持某个流程的视觉方向。\n\n重试创建请求时请使用 Idempotency-Key，并且只重试临时性故障，例如网络错误、500、503，或在遵循 Retry-After 后重试 429。",
+  "summary": "Juice-1 可通过研究预览版应用、API 以及面向编程智能体的 MCP 集成来生成网站和应用设计。其与其他方案的对比设计结论来自厂商的基准测试结果，并非独立评估。",
+  "title": "Juice-1 推出面向编程智能体的设计生成功能"
  },
  "n-63cbd51a4a": {
   "evolution_summary": "该项目从 macOS 桌面客户端发展为全栈平台，具备用于多智能体协作的 “Squads” 系统，以及标准化的智能体客户端协议（Agent Client Protocol，ACP）。近期新增了用于封装智能体模式的技能框架，以及支持一键部署的模板目录。",
@@ -5286,6 +5301,11 @@
  "n-b3f3b611a3": {
   "summary": "2026年7月26日，一条开发动态链接了 Nanbeige4.2-3B 的 Hugging Face 模型页面、一份相关量化基础模型条目的筛选列表，以及一个推理空间（inference space）。这为该模型及其相关部署选项确立了一个带日期的公开访问入口。",
   "title": "Nanbeige4.2-3B 公开模型与推理资源已链接"
+ },
+ "n-b4240c10c7": {
+  "research_notes": "请安装当前版本的 ComfyUI-piFlow，并加载当前的 pi-H3 1.5 工作流，而不是旧版 1.0 工作流。\n\n使用 MiniMax H3 FL2VA 基础模型，并在 pi-H3 Adapter 节点中选择 2 步或 4 步的 pi-H3 1.5 适配器。\n\n对于 DWD 输出，请使用共享的 1.5 调度器参数 max_raw_t 1.0 和 final_step_size_scale 0.5；提示词请采用官方 MiniMax H3 格式的详细描述。\n\n除非某个镜头需要与 VAE 解码输出进行对比，否则优先使用 DWD 适配器；项目推荐 DWD，并表示其工作流会跳过视频 VAE 解码器。\n\n请使用详细、结构化的 MiniMax H3 提示词；简短或格式松散的提示词可能使 1.5 版本的结果比 1.0 版本更差。\n\n如有对应 GPU 架构的 Spark-Attn 工作流，请优先使用；官方工作流文档指出，在其稀疏注意力选项中，它与稠密注意力最为接近。",
+  "summary": "Pi H3 1.5 提供 2 步和 4 步适配器，可输出 DWD 或 VAE 解码的视频，更新了共享采样调度，并推荐使用详细的 MiniMax H3 格式提示词。",
+  "title": "面向 MiniMax H3 的 Pi H3 1.5 更新"
  },
  "n-b438d99dc2": {
   "summary": "2026-03-24，Astrolabe 项目主页与其 GitHub 代码仓库被相互关联。这为该项目及其源代码位置提供了一个带日期的公开参考节点，但并未断言所提供证据中不存在的发布、功能变更或实现细节。",

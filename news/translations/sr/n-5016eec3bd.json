@@ -1,0 +1,11 @@
+{
+ "id": "n-5016eec3bd",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Identifikujte opterećenja, konfiguraciju i šifrovacke ključeve čija je jedina kopija za oporavak u jednom regionu; definišite zahtev za oporavak u slučaju gubitka više podatkovnih centara ili čitavog regiona.\n\nKreirajte AWS Backup plan sa pravilom kopiranja u odredišni region i trezor za podržane resurse; potvrdite da tip resursa podržava međuregionalno kopiranje.\n\nZa S3 konfigurišite međuregionalnu replikaciju, a tamo gde je potreban failover koristite dvosmernu replikaciju sa kontrolama failover-a Multi-Region Access Point.\n\nVratite reprezentativnu tačku oporavka u odredišnom regionu i proverite konfiguraciju aplikacije, identitete i ključeve tamo pre oslanjanja na plan.\n\nTretirajte Multi-AZ implementaciju kao zaštitu od ispada zone, a ne kao dokaz oporavka od gubitka čitavog regiona; podatke i definicije infrastrukture stavite u drugi region kada je taj rizik bitan.\n\nKoristite zakazane ili ad hoc međuregionalne kopije rezervnih podataka, ali uzmite u obzir podršku resursa, ograničenja hladnog sloja i početno potpuno kopiranje.\n\nKoristite S3 Versioning i Object Lock za zaštitu od slučajnog brisanja ili prepisivanja, a replikaciju ili AWS Backup za zasebnu kopiju za oporavak.\n\nProverite da li propisi o lokaciji podataka, ugovorna pravila i pravila o upravljanju ključevima dozvoljavaju upotrebljivu kopiju za oporavak van pogođene jurisdikcije; svaki izuzetak zabeležite kao preostali rizik.",
+ "source_sha256": "6091c4ee2d1adb87f8df891ce68c107434a8260f39b7da10fd455d6f97aefa23",
+ "summary": "AWS-ov pregled identifikuje Amazon Ergo, Trainium3SR, AWS Greenlight u pretpregledu, Bedrock Gateway i pametno usmeravanje u ograničenom pretpregledu, Athena sa DuckDB-om u pretpregledu i opšte dostupan AWS Context. Ne izveštava o novom ažuriranju incidenta gubitka podataka na Bliskom istoku.",
+ "title": "AWS re:Invent 2026 AI najave uključuju Ergo, Trainium3SR, Greenlight i Athena sa DuckDB-om",
+ "translated_at": "2026-12-06",
+ "translation": "machine"
+}

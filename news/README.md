@@ -24,6 +24,8 @@ news/
 │   └── cw-{slug}.json         # one community work (workflow, node pack, LoRA), see below
 ├── items/
 │   └── n-{10-char-hex}.json   # one file per news, schema v1.2-v1.4
+├── project-identity/
+│   └── {family_slug}.json     # reviewed name, developer and description of a project, see below
 └── translations/              # machine translations of the English text (see below)
     ├── {lang}.json            # derived bundle: id → {title, summary, research_notes, evolution_summary}
     └── {lang}/
@@ -44,6 +46,18 @@ the newest news of those tags. A work that exists only in a Telegram channel lin
 (`https://t.me/<channel>/<post>`); private chats, invite links and tracking parameters are refused.
 `scripts/build_news.py` validates every record and writes `_community.json`; `_meta.json`
 `counts.community` says how many there are.
+
+### Project identity
+
+`_projects.json` builds each project from its news items. Who makes a project and what it is
+come only from the project's own items: an item whose base model belongs to the same family
+(a LoRA or fine-tune of LTX, say) never names the family's developer, description or homepage.
+A display name of the form `<name>: <thread slug>` (an article title) is cut back to `<name>`.
+
+`project-identity/{family_slug}.json` is the reviewed identity of one project and wins over the
+items: `display` (the project's name, without `: `), `developer{display, slug}`, `summary` (what
+the project is and who makes it, 40-600 characters, never one release) and `sources` (HTTPS pages
+the facts come from). `scripts/build_news.py` refuses a file whose slug has no items.
 
 ### Translations
 
