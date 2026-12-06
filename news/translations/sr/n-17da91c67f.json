@@ -1,0 +1,11 @@
+{
+ "id": "n-17da91c67f",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Počnite od osnovne politike obučene na podacima teleoperacije (stranica koristi π0.5). Prikupite stvarne trajektorije i sačuvajte stanja svetskog modela za njihove tačke odlučivanja.\n\nPokrenite pretragu povratnim praćenjem (experience-backtracking): vratite sačuvana stanja svetskog modela iz stvarnih i simuliranih pokušaja, isprobajte druge blokove akcija i dozvolite da MCTS većim budžetom obradi odluke u kojima različite akcije vode do različitih ishoda.\n\nUporedite ishode sestrinskih grana koje polaze od istog stanja i koristite poređenja kao oznake na nivou akcija za poboljšanje politike, bez modela vrednosti.\n\nNastavite prikupljanje stvarnih podataka dok se politika trenira i koristite ih za fino podešavanje svetskog modela (GE-Sim 2.0), kako bi kasnije pretrage radile na preciznijem simulatoru.\n\nNastavite da ažurirate svetski model novim stvarnim podacima dok se politika trenira. Autori navode nižu grešku u otvorenoj petlji (sa 19.52 na 12.96) i veći uspeh u zadatku Ball Tossing (sa 26.67% na 40.00%) nego sa zamrznutim svetskim modelom.\n\nKada poredite sa ranijim metodama, pokrenite ih nad istim svetskim modelom i istom početnom politikom. Autori su ponovo implementirali RISE na GE-Sim 2.0, pa razlika odražava pretragu povratnim praćenjem i nadzor zasnovan na stablu.",
+ "source_sha256": "a802204a339b647b866db2786e2ba828f1b78b7e85704db09be603716ad983ca",
+ "summary": "Rollback vraća sačuvana stanja svetskog modela, grana se u alternativne blokove akcija i koristi MCTS i poređenje sestrinskih grana da bi proizveo oznake na nivou akcija bez modela vrednosti. Na dvoručnom robotu Genie-02 pobedio je najjači bazni metod za 10.67 do 11.85 poena u zadacima Jenga, Ball Tossing i Tabletop Curling.",
+ "title": "AgiBot Research predstavlja Rollback, RL nad svetskim modelom bez modela vrednosti",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

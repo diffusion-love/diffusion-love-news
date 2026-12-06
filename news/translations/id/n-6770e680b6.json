@@ -1,0 +1,11 @@
+{
+ "id": "n-6770e680b6",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Unduh checkpoint safetensors 14-lapis yang lengkap (dengan tokenizer dan preprocessor) dari halaman model XPENG-AI/X-AuT dan jalankan skrip inferensi mandiri (infer_xaut.py di repositori GitHub) untuk mentranskripsi audio lokal.\n\nUntuk mengadaptasi model, gunakan resep LoRA finetuning minimal dan contoh manifest di repositori (folder xaut-ft-simple). Ini adalah resep bergaya Stage-2, bukan pipeline pelatihan privat lengkap.\n\nUji pasangan lapisan kandidat secara eksplisit dengan run pemulihan berbudget pendek pada set pengembangan tetap. Interaksi pasangan bersifat non-aditif, sehingga peringkat lapisan tunggal atau aturan bahwa lapisan yang berdekatan lebih aman tidak boleh diasumsikan.\n\nPangkas secara bertahap (18 ke 16 ke 14) alih-alih dalam satu langkah. Dengan budget pemulihan nominal yang sama, cara ini menghasilkan error makro 5.75% dibandingkan 6.73% untuk pemangkasan langsung.\n\nWaspadai error penghapusan dan prediksi end-of-sequence yang prematur setelah penghapusan lapisan. Penghapusan mengubah embedding yang dikonsumsi decoder, sehingga pemulihan sebaiknya menargetkan antarmuka tersebut.\n\nPeriksa lisensi sebelum deployment: model Hugging Face diberi tag cc-by-nc-4.0, yang bersifat non-komersial.",
+ "source_sha256": "0fe1bb3fcd39b8481f689f75c3c9c7bab2e83c6429981803bfee8b92a390dd81",
+ "summary": "X-AuT dari XPeng menghapus empat blok encoder dan memulihkan kualitas dengan distilasi dari Qwen3-ASR-1.7B. Parameter audio-tower turun 20.70% dan latensi encoder PPU di dalam kendaraan turun 21.4%, sedangkan error makro naik dari 5.61% menjadi 5.75%. Checkpoint 14-lapis dan contoh LoRA bersifat publik.",
+ "title": "X-AuT memampatkan encoder audio Qwen3-ASR-0.6B dari 18 menjadi 14 lapis",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

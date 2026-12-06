@@ -1,0 +1,11 @@
+{
+ "id": "n-4ab69441e8",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Izaberite Opus 5.5 za dugotrajni agentni razvoj, složene analize ili višekoračni rad sa alatima; za jeftin masovni saobraćaj uporedite Sonnet i Haiku.\n\nU Claude API-ju navedite fiksni identifikator modela `claude-opus-5-5` bez datuma; za Bedrock, Google Cloud i Microsoft Foundry koristite identifikator odgovarajuće platforme.\n\nNe prosleđujte ručni budžet za razmišljanje i ne isključujte thinking: ostavite polje thinking prazno ili postavite adaptive, a dubinu prilagodite pomoću effort od low do max.\n\nKoristite tool_choice auto ili none; model odbija forsirane any i tool. Za zagarantovanu šemu alata koristite strict tool use.\n\nZa computer use u Claude API-ju i Google Cloud-u prebacite se na `computer_toolset_20260801`; stari `computer_20251124` tamo vraća grešku 400, iako i dalje radi u Bedrock-u.\n\nZa ponovljene duge kontekste uključite keširanje promptova; minimalni deo prompta koji se može keširati iznosi 512 tokena, a čitanje keša košta 0,20 $ po milionu tokena.\n\nNakon migracije ponovo pokrenite sopstvene evaluacije na svim nivoima effort: raspodela računanja se promenila, a podrazumevani effort za Opus 5.5 je medium.\n\nPri nastavku razgovora čuvajte thinking blokove zajedno sa odgovorima: razmišljanje modela vezano je za istoriju dijaloga i mora se ispravno prosleđivati između koraka.\n\nZa jeftinu asinhronu obradu koristite Message Batches, a fast mode uključujte samo tamo gde smanjenje kašnjenja opravdava dvostruku cenu tokena.\n\nAžurirajte Claude Code bar na verziju koju zahteva server modela; korisnici starih stabilnih verzija dobijali su `claude_code_version_too_old` i grešku 400.\n\nZa bezbednosne zadatke predvidite obradu odbijanja i rezervni ručni pregled: korisnik je prijavio da je model pronašao moguću ranjivost, ali je dalju istragu zaustavila cyber zaštita.",
+ "source_sha256": "fe477e62fb788f8950dfdc09f9c8f8340a13cd4b39faeb60d1e9c1ba82f8dc44",
+ "summary": "Model podržava do 1 milion tokena konteksta, izlaz do 128 hiljada tokena i podrazumevani effort medium.",
+ "title": "Claude Opus 5.5 dobija kontekst od 1 milion tokena",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

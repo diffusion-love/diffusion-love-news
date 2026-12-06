@@ -1,0 +1,11 @@
+{
+ "id": "n-d4678fd961",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Zidentyfikuj reżim odporny na cache w trajektorii próbkowania łącznego modelu dyfuzji audio-wideo, zwykle odpowiadający pośrednim krokom czasowym dyfuzji.\n\nSkonfiguruj pętlę próbkowania tak, aby cachować i ponownie wykorzystywać wyjścia denoisera audio oraz pomijać uwagę międzymodalną w fazie pośredniej, przy zachowaniu pełnego, niecachowanego wykonania denoisera wideo.\n\nPrzywróć pełne łączne odszumianie audio-wideo w obu modalnościach dla końcowych kroków, aby wyeliminować dryf międzymodalny i zablokować synchronizację audio-wideo.\n\nNie cachuj wyjść denoisera wideo między pośrednimi krokami próbkowania, ponieważ reprezentacje wideo nie mają asymetrycznej odwracalności audio i cierpią na nieodwracalne rozmycie czasowe oraz degradację ruchu.\n\nZachowaj wystarczające okno końcowych kroków łącznego odszumiania na końcu trajektorii próbkowania, aby zagwarantować wierność audio i precyzyjne dopasowanie czasowe do dynamiki wideo.",
+ "source_sha256": "5895891a9df8d23a437ed507d035e73099c35d4db081ce4b2e6710f2767c36cd",
+ "summary": "Benchmarki w preprincie 2610.30854 pokazują przyspieszenie zegarowe o 1,10–1,35x na publicznych benchmarkach przy użyciu cachowania z asymetrią modalności, z zachowaniem wierności audio i synchronizacji międzymodalnej.",
+ "title": "CAVC demonstruje przyspieszenie inferencji o 1,10–1,35x w generacji audio-wideo",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

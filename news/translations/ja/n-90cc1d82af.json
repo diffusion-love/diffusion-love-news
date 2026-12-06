@@ -1,0 +1,11 @@
+{
+ "id": "n-90cc1d82af",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Python 3.9 以上の環境に、PaddleOCR 3.8 と PaddleX 3.8.x を用意してください。\n\n画像または PDF を document-parser CLI で解析し、パイプラインのバージョン v1.8 を明示的に選んで、生成された出力ディレクトリを保存します。\n\nアプリケーションに組み込む場合は、pipeline_version を v1.8 に設定した PaddleOCRVL を作成し、predict を呼び出して、JSON または Markdown の結果を保存してください。\n\n複数ページの文書では、ページごとの結果に restructure_pages を実行し、継続する表の結合、段落の再接続、見出しレベルの調整を行います。\n\n本番のスループットを求める場合は、クイックスタートの経路を本番デプロイとみなさず、専用の対応 VLM 推論サービスに接続してください。\n\n撮影された、または幾何学的に歪んだページには use_layout_deform を有効にしてください。既定では無効であり、代表的なデータで効果を検証してから使います。\n\nグラフと印章は、アプリケーションが認識を必要としない限り画像のままにし、必要な場合は対応する認識オプションを明示的に有効にします。\n\n2 ページ以上の文書で、ページをまたぐ表と見出しの階層が重要な場合は restructure_pages を使ってください。\n\nリモートの推論バックエンドを使う場合は、クライアントのパイプラインバージョンを VLM サービスのモデルバージョンに合わせてください。",
+ "source_sha256": "2f180188d7f9ceefa69dfd4faaf889ec5d83ad7e68ac16a178d16c85edbb6f3c",
+ "summary": "PaddleOCR 3.8 では、PaddleOCR-VL-1.8 が既定の文書解析パイプラインになりました。0.9B の領域認識の前に、四角形のレイアウト検出、読み順の予測、任意のページ幾何補正を追加します。",
+ "title": "PaddleOCR-VL-1.8、PP-DocLayoutV4 による文書解析を追加",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

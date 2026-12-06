@@ -1,0 +1,11 @@
+{
+ "id": "n-5966d93d70",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Individua il regime tollerante alla cache nella traiettoria di campionamento del modello di diffusione audio-visivo congiunto, tipicamente corrispondente a timestep di diffusione intermedi.\n\nConfigura il ciclo di campionamento per mettere in cache e riutilizzare gli output del denoiser audio, saltando l'attenzione cross-modale nella fase intermedia e mantenendo però il denoiser video completamente non in cache.\n\nRipristina il denoising audio-visivo congiunto completo su entrambe le modalità per gli ultimi passi finali, per eliminare la deriva cross-modale e agganciare la sincronizzazione audio-video.\n\nEvita di mettere in cache gli output del denoiser video tra i passi di campionamento intermedi, perché le rappresentazioni video non hanno la recuperabilità asimmetrica dell'audio e subiscono sfocatura temporale e degradazione del movimento irreversibili.\n\nAssicurati di conservare una finestra sufficiente di passi di denoising congiunto terminali alla fine della traiettoria di campionamento, per garantire la fedeltà audio e un allineamento temporale preciso con la dinamica video.",
+ "source_sha256": "d683c660960255d4e1e9b7cbe06eaba93f387457e92c51969067fc5daec53cd7",
+ "summary": "Il preprint 2610.30854 introduce CAVC, un framework di caching senza addestramento per la generazione audio-visiva con diffusione, che mette in cache i passi intermedi di denoising audio mentre il video continua a essere raffinato, concludendosi con passi congiunti terminali.",
+ "title": "Presentato il framework di caching modality-asymmetric CAVC per la diffusione audio-visiva",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

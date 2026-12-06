@@ -1,0 +1,11 @@
+{
+ "id": "n-008730edb5",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Izaberite Opus 5.5 za dugotrajan agentski razvoj, složene analize ili višekoračni rad sa alatima; za jeftin saobraćaj velikog obima uporedite Sonnet i Haiku.\n\nU Claude API-ju navedite fiksni identifikator modela claude-opus-5-5 bez sufiksa datuma; za Bedrock, Google Cloud i Microsoft Foundry koristite identifikator odgovarajuće platforme.\n\nNe prosleđujte ručni budžet za razmišljanje i ne isključujte razmišljanje: ostavite polje thinking prazno ili ga postavite na adaptive, a dubinu prilagodite sa effort od low do max.\n\nKoristite tool_choice auto ili none; forsirani any i tool model odbija. Za zagarantovanu šemu alata primenite strict tool use.\n\nZa korišćenje računara u Claude API-ju i Google Cloud-u prebacite se na computer_toolset_20260801; stari computer_20251124 tamo vraća grešku 400, iako i dalje radi na Bedrock-u.\n\nZa ponovljene duge kontekste uključite keširanje prompta; minimalni deo prompta koji se može keširati iznosi 512 tokena, a čitanje iz keša košta $0.20 po milionu tokena.\n\nNakon migracije ponovo pokrenite sopstvene evale na svakom nivou effort-a: raspodela računarske snage se promenila, a podrazumevani effort za Opus 5.5 je medium.\n\nKada nastavljate razgovor, držite blokove razmišljanja zajedno sa odgovorima: model-ov razlog vezan je za istoriju dijaloga i mora se ispravno prosleđivati između obrta.\n\nZa jeftinu asinhronu obradu koristite Message Batches; brzi režim uključujte samo tamo gde smanjenje latencije opravdava dvostruku cenu tokena.\n\nAžurirajte Claude Code bar na verziju koju serverska strana modela zahteva; korisnici na starim stabilnim verzijama dobijali su claude_code_version_too_old i grešku 400.\n\nZa bezbednosne zadatke planirajte obradu odbijanja i rezervni ručni pregled: jedan korisnik je prijavio da je model pronašao moguću ranjivost, ali je dalju istragu zaustavila sajber zaštita.",
+ "source_sha256": "790dd249a7c8425feefbc5783c783abf3951f278145b707add6a78fdddbe449e",
+ "summary": "Claude Opus 5.5 namenjen je dugotrajnom agentskom programiranju i radu sa znanjem; model ima kontekst od 1M tokena i uvek uključeno adaptivno razmišljanje.",
+ "title": "Anthropic objavljuje Claude Opus 5.5",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

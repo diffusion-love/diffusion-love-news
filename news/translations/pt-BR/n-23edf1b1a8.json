@@ -1,0 +1,11 @@
+{
+ "id": "n-23edf1b1a8",
+ "lang": "pt-BR",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Escolha um checkpoint para a carga de trabalho: a release posiciona 0.8B e 2B para alto volume, 4B e 9B como pontos de partida gerais e 27B onde uma decisão errada custa mais.\n\nSirva os pesos BF16 com a configuração SGLang documentada ou use um backend vLLM ou llama.cpp compatível por meio do adaptador.\n\nEnvie o contexto em state, com uma ou mais perguntas Choice, Noul ou Score, com critérios próprios da aplicação; leia a chave selecionada e a distribuição de probabilidade completa na resposta.\n\nPara implantação local quantizada, use os pesos GGUF correspondentes, o projector e o tokenizer; execute um servidor por vez, pois os exemplos documentados de SGLang e llama.cpp usam a mesma porta.\n\nTrate rótulos, critérios e esquemas de prompt como lógica de aplicação versionada; critérios ambíguos e contexto ausente ainda podem gerar erros confiantes.\n\nDefina os limiares de roteamento automático com dados rotulados e representativos do serviço, meça a cobertura automatizada e a taxa de erro em cada corte e valide o corte escolhido com casos novos.\n\nEncaminhe os casos de baixa confiança para revisão humana e revalide os limiares após trocar o checkpoint, a quantização, o esquema de prompt, o backend ou o perfil de tráfego.\n\nAvalie os checkpoints quantizados separadamente: a acurácia principal pode mascarar mudanças na calibração de probabilidades ou no comportamento por rótulo.",
+ "source_sha256": "7945103e37061cba62b98336a4de3c95345603e00b7c54ae260bf5b7fc98314b",
+ "summary": "O T-Decision-1 oferece probabilidades de escolha restrita em cinco tamanhos, incluindo variantes GGUF; a implantação local no llama.cpp exige as configurações de atenção bidirecional documentadas.",
+ "title": "Família T-Decision-1 de cinco modelos de decisão é lançada sob Apache 2.0",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

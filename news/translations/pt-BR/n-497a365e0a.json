@@ -1,0 +1,11 @@
+{
+ "id": "n-497a365e0a",
+ "lang": "pt-BR",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Escolha o checkpoint FP8 para inferência, ou a variante BF16 quando for fazer fine-tuning ou quantização personalizada.\n\nInstale a revisão do SGLang ou do vLLM indicada no model card, porque o caminho de lançamento documentado depende do suporte ao GigaChat 3.5 nos pull requests upstream vinculados.\n\nInicie com a configuração documentada de paralelismo de tensor e de especialistas em oito H100 e ative os parsers de raciocínio e de tool-call do GigaChat.\n\nChame o endpoint de chat-completions compatível com OpenAI resultante; leia o campo de raciocínio analisado separadamente do conteúdo final quando o parser de raciocínio estiver ativo.\n\nUse os pesos FP8 para servir e os pesos BF16 publicados separadamente para fine-tuning ou quantização personalizada; não trate o checkpoint de inferência como o artefato de fine-tuning.\n\nUse os parsers de raciocínio e de tool-call documentados para que o raciocínio oculto e a resposta final sejam retornados em campos de resposta distintos.\n\nTrate as comparações de benchmark publicadas como medições do fornecedor: o model card documenta juízes específicos do benchmark, pontuação corrigida e timeouts de agente.",
+ "source_sha256": "73bdc349a7499ed01ef527f1abb31fa0096c0a600635ddbbe7729e055583397f",
+ "summary": "O checkpoint publicado GigaChat3.5-432B-A28B-Reasoning tem 432B de parâmetros totais, 28B ativos, limite de contexto de 262K tokens e caminhos de serving documentados para SGLang e vLLM.",
+ "title": "Checkpoint GigaChat 3.5 Reasoning publicado para hospedagem própria",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

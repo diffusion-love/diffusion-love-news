@@ -1,0 +1,11 @@
+{
+ "id": "n-71a7d4600a",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Parti da un modello base vision-language e usa i suoi errori per proporre voci di scaffold, come procedure o viste più fini dell'immagine.\n\nMantieni una voce solo dopo che il suo guadagno si generalizza sotto il test di accettazione leave-one-benchmark-out del progetto, su domande di validazione disgiunte.\n\nPer ogni voce accettata, esegui il modello con scaffold come insegnante e il modello con la richiesta originale come allievo; ricava i segnali ReGap e adatta una modifica ReKey, quindi distribuisci il checkpoint modificato senza la voce nella richiesta.\n\nValida ogni voce candidata di scaffold su domande disgiunte da quelle usate per crearla, e testa le voci generali con un benchmark escluso.\n\nMantieni le modifiche individualmente attribuibili e valuta il checkpoint esportato su dati held-out, invece di dare per scontato che il guadagno dello scaffold passi ai pesi.",
+ "source_sha256": "a8dd967b9730a6773826b9e63a45e2b7ce6964094d223fe87ba11f486734d81c",
+ "summary": "BaseRSI descrive un metodo di ricerca che fa evolvere lo scaffolding di prompt e viste visive, poi trasferisce il comportamento accettato nei pesi del modello tramite modifiche basate sul forward pass. Gli autori riportano risultati su dieci benchmark di ragionamento visivo; l'implementazione pubblica è un repository di ricerca.",
+ "title": "BaseRSI presenta l'internalizzazione dell'harness senza addestramento per modelli vision-language",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

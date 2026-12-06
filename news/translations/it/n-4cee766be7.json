@@ -1,0 +1,11 @@
+{
+ "id": "n-4cee766be7",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Clonare il repository da https://github.com/mdlm-steprefine/mdlm-steprefine e installare le dipendenze del pacchetto.\n\nCaricare un checkpoint di modello linguistico di diffusione multimodale pre-addestrato e supportato, come LLaDA-V, LLaDA-o, Dream-VL o LaViDa.\n\nAgganciare il wrapper di decodifica step-aware StepRefine per sostituire il programma di impegno dei token discreti predefinito.\n\nConfigurare le soglie di rilevamento delle anomalie di entropia, il numero massimo di passaggi di raffinamento latente e i criteri di arresto per stabilità basati sulla divergenza KL.\n\nEseguire l'inferenza, lasciando che il controller attivi dinamicamente il raffinamento latente continuo durante i picchi di entropia rilevati.\n\nAbilitare la compensazione del budget durante il raffinamento latente, per mantenere latenza complessiva e numero di passaggi forward comparabili alla decodifica di diffusione di base.\n\nCalibrare la dimensione della finestra temporale per il rilevamento dei picchi di entropia in base al numero totale di passi di denoising del backbone scelto, per evitare falsi passaggi di raffinamento.\n\nUsare la soglia basata sulla divergenza KL anziché un numero fisso di iterazioni di raffinamento, per terminare in anticipo l'ottimizzazione continua quando le distribuzioni semantiche si stabilizzano.",
+ "source_sha256": "e4a382868c22c14023d1b6d8bb8b4b9b02e30892ab55ad42073c491f4a870244",
+ "summary": "Il codice di StepRefine è stato pubblicato nel repository mdlm-steprefine. L'implementazione prevede il rilevamento di anomalie di entropia, un raffinamento latente continuo multi-round con controlli di stabilità basati sulla divergenza KL e la compensazione del budget per mitigare le allucinazioni nelle architetture di diffusione multimodali.",
+ "title": "Pubblicato il repository StepRefine per ridurre le allucinazioni negli LLM di diffusione",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

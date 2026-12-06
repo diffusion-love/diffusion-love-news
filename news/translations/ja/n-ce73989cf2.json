@@ -1,0 +1,11 @@
+{
+ "id": "n-ce73989cf2",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "QwenCloud/Model Studio のワークスペースを作成し、長期の API キーはアプリケーションサーバー上に保管してください。\n\nモデル ID `qwen3.8-livetranslate-flash-realtime` を使い、地域の WebSocket 接続を開いて、`session.created` を待ってから `session.update` を送信してください。\n\n翻訳先の言語と `output_modalities` を設定してください。音声のみの場合は音声入力を使い、視覚的な文脈が必要な場合にのみ音声と映像を有効にしてください。\n\n`input_audio_buffer.append` で音声をストリーミングし、`response.text.delta` または `response.audio_transcript.delta` を順番に処理してください。音声出力が有効な場合は、音声チャンクをデコードしてください。\n\n最後の音声を送信した後に `session.finish` を送り、`session.finished` が届くまで接続を開いたままにしてください。\n\n長期の API キーはサーバー上に保管し、ブラウザやモバイルアプリに埋め込まないでください。\n\nメディアを送る前に `session.updated` を待ち、接続の成功ではなくサーバーのイベントを完了の合図として扱ってください。\n\n3.8 専用のイベントスキーマを使ってください。Qwen3.5 や Omni のリクエストフィールドを流用してはいけません。ドキュメントのフィールド名が異なります。\n\n3.8 の既定の PCM 経路では、入力を 16 kHz で与え、翻訳された音声は 24 kHz の PCM で再生してください。マイクを使うデモではヘッドホンを使い、翻訳された音声が入力に戻ることを防いでください。\n\n固定の用語には、小さく整理されたホットワードのリストを使ってください。ガイドでは、ホットワードは 1,000 個以下を推奨しています。",
+ "source_sha256": "b937de67c7362645f532c042f47faf9321b8b0f2c508454a4421e6d2e869b35c",
+ "summary": "Qwen3.8-LiveTranslate は、`qwen3.8-livetranslate-flash-realtime` として提供され、WebSocket 経由の音声と、任意で画像を補助に使った翻訳に対応します。",
+ "title": "Qwen3.8-LiveTranslate、リアルタイム API を公開",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

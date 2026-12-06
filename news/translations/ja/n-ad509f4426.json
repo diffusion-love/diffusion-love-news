@@ -1,0 +1,11 @@
+{
+ "id": "n-ad509f4426",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "アクセラレータに対応したインストール経路を選び、vLLMをインストールする前に独立したPython環境を作成する。\n\nオフライン作業では、Python APIで対応モデルを読み込み、プロンプトのバッチを投入する。\n\nオンライン作業では、文書化されたOpenAI互換サーバーを起動し、対応するクライアントAPIエンドポイントを使う。\n\n展開時には、バージョンのない成果物に頼らず、リリースのイメージまたはwheelを固定する。\n\nインストール経路は対象のアクセラレータに合わせる。vLLMは、NVIDIA CUDA、AMD ROCm、Intel XPU、Apple Silicon、CPU、プラグインごとに別々の経路を文書化している。\n\n起動時間が重要な場合は、新しいNVIDIA GPUでコンパイル済みカーネルを事前にダウンロードしておく。そうしないと、vLLMは起動時にダウンロードとコンパイルを行うことがある。\n\nランナー、キャッシュ、環境変数の変更はアップグレード作業として扱う。v0.30.0では、以前に非推奨となった環境変数が削除され、いくつかのサービング用インターフェースが変更された。",
+ "source_sha256": "9a91b6fadbba32627f9f0a695051ff11b3edd199a0134d47bc5441aa6d96ba4a",
+ "summary": "このリリース候補は、補助的なFlashInfer BF16オートチューニングを専用の経路に限定する。",
+ "title": "vLLM v0.30.0rc1、FlashInfer BF16オートチューニングを分離",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

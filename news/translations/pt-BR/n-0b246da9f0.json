@@ -1,0 +1,11 @@
+{
+ "id": "n-0b246da9f0",
+ "lang": "pt-BR",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Clone o repositório e instale as dependências de CPU do PyTorch junto com os requisitos de runtime GGUF de inference/requirements-gguf.txt.\n\nCompile a biblioteca nativa de runtime em C++ (libwepm_gguf) usando CMake e o submódulo llama.cpp fixado incluído, executando python inference/build_gguf.py.\n\nBaixe o pacote de checkpoint quantizado que contém language-Q4_K_M.gguf e multimodal-BF16.gguf usando a CLI do Hugging Face.\n\nAtribua o diretório do modelo à variável de ambiente WEPM_MODEL e execute os scripts de tarefa fornecidos, como examples/cpu/generation/run.sh.\n\nUse o formato de quantização Q4_K_M para a linguagem, combinado com os pesos multimodais em BF16, para limitar a memória residente a cerca de 3,42 GB sem desestabilizar os cálculos do projetor visual.\n\nTrunque dinamicamente os embeddings Matryoshka para dimensões menores, como 256 ou 512, em índices vetoriais móveis de alto throughput, reservando os vetores completos de 2048 dimensões para as etapas de reranqueamento preciso.\n\nAproveite o Multi-Granularity Visual Budgeting (MGVB) para alocar orçamentos de tokens visuais de forma dinâmica entre regiões grossas e finas, conforme a complexidade da consulta de texto.",
+ "source_sha256": "ec68d347c466931d92a11d8afcb4957e7195bd2a456d89cadf16d44877c0c386",
+ "summary": "A Tencent WeChat publicou pacotes de quantização GGUF para o WePocketModel 1.0 4B, separando os pesos de linguagem em 4 bits (~3,42 GB) dos pesos multimodais em 16 bits. A versão inclui uma integração nativa de build em C++ baseada no llama.cpp para permitir execução em CPU sem conectividade com a nuvem.",
+ "title": "WePocketModel 4B publica pacotes GGUF divididos e runtime para CPU",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

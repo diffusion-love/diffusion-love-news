@@ -1,0 +1,11 @@
+{
+ "id": "n-78647b2547",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "モデル ID HiDream-O1-Video-1.0 を指定して、動画生成リクエストのエンドポイントに生成タスクを送信します。参照画像1枚を、公開アクセス可能な URL または Base64 エンコードされたデータとして、テキストプロンプトとともに渡します。\n\nレスポンスから result.task_id を読み取り、result.status が 1 になるまで、その task_id で動画結果のエンドポイントを繰り返し呼び出します。\n\nHiDream-O1-Video-1.1 では、task_type に t2v、i2v、dual、ref のいずれかを指定して生成モードを選びます。\n\nHiDream-O1-Video-1.1 のモードごとの入力規則に従ってください。t2v はテキストプロンプトのみを受け付けます。i2v は最初のフレーム画像1枚とテキストを受け付けます。dual は2枚の画像（最初と最後のフレーム）とテキストを受け付けます。この3モードでは動画と音声を渡さず、t2v では画像も渡しません。ref は最大10枚の画像と最大1本の動画を受け付け、そのうち少なくとも1つを含めます。任意で音声とテキストも渡せます。\n\nwh_ratio は、HiDream-O1-Video-1.1 の t2v と ref のタスクでのみ渡します。i2v と dual では送らないでください。\n\nAPI は非同期なので、1回のレスポンスを待つのではなく、ポーリングのループを使ってください。",
+ "source_sha256": "4a5144470998857f4411bb401c775b82c1f527dd7921f034064ac3c0c94f1630",
+ "summary": "HiDream は動画モデル HiDream-O1-Video-1.0（HD-V1）を発表しました。ネイティブな音声と映像の同期により、シネマティックな1080p クリップを生成します。同社初のネイティブなオムニモーダル動画モデルとされ、Artificial Analysis と Arena.ai の画像→動画リーダーボードでそれぞれ4位と8位です。API のみで提供されます。",
+ "title": "HiDream、API 経由で動画モデル HiDream-O1-Video-1.0 を公開",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

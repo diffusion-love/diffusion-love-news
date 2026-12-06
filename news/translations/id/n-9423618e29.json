@@ -1,0 +1,11 @@
+{
+ "id": "n-9423618e29",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Baca model card dan README upstream, lalu pilih jalur integrasi yang kompatibel dengan model dasar pretrained, bukan workflow chat-template.\n\nUntuk Transformers, pasang stack referensi yang didokumentasikan, muat tokenizer dan checkpoint causal-LM dengan remote code diaktifkan, bobot BF16, dan device map otomatis.\n\nUntuk serving, gunakan setup vLLM atau SGLang yang didukung dan kirim permintaan completion; validasi perilaku generasi pada prompt yang representatif sebelum memasang antarmuka yang dihadapi pengguna.\n\nUntuk eksperimen di Apple silicon, unduh konversi MLX terpisah ke lingkungan terisolasi, periksa custom code-nya, dan jalankan contoh inferensi terbatasnya sebelum mengandalkannya.\n\nPerlakukan output sebagai completion model dasar mentah: tambahkan kontrol pascapelatihan dan perilaku untuk tugas target, lalu uji sebelum penggunaan produksi.\n\nGunakan protokol WikiWebFacts dan HardMultiQA yang dirilis sebagai input evaluasi faktual Rusia yang dapat direproduksi, tetapi tambahkan evaluasi independen untuk domain yang dituju.\n\nPin dan tinjau kode konversi komunitas serta revisi sumbernya secara terpisah dari bobot upstream; konversi MLX menjalankan custom code model lokal dan tidak mengimplementasikan MTP.",
+ "source_sha256": "b90e6fc36ca907a8b3dff325dfd97acff76310225b756297b9c97ffd2e34f4e7",
+ "summary": "Dokumentasi upstream mengidentifikasi model dasar hybrid MoE dengan total 80B parameter, 3B aktif per token, yang dilatih dari awal.",
+ "title": "Model dasar AliceAI-Foundation-80B-A3B-Base dirilis",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

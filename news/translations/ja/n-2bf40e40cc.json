@@ -1,0 +1,11 @@
+{
+ "id": "n-2bf40e40cc",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "CUDA対応のPyTorchビルドをインストールし、続けて公式リポジトリからプロジェクトのパイプライン・パッケージをインストールする。\n\nモデルリポジトリから KandinskyImageSRPipeline を読み込み、CUDA に移し、入力画像を与えて、upscale_factor を 2 または 4 に選ぶ。\n\nComfyUI では、コミュニティ製の KSR-Unofficial ノードパッケージをインストールし、transformer と FLUX.1 VAE を文書に定められたモデル・フォルダに配置する。その後、Load Image、モデルローダー、VAE、アップスケール・ノード、Save Image を接続する。\n\none_step_t の値を任意に決めず、校正済みの creativity プリセットを使う。レベル4が文書化された既定値である。\n\n大きな処理は、1024ピクセルの出力タイルと重なりブレンドを前提に計画する。タイルのバッチサイズは、利用可能なVRAMが許す場合にのみ増やす。\n\n顔の画像については、ある実務者が、より高い値を試す前に creativity を 0〜4 の範囲で試すことを推奨している。高い値では、元画像にない細部が生じることがあるためである。",
+ "source_sha256": "5f9d32521cefd25cc874db489f3a0334c7a7fdd2d6fe2f4e4d5910a1b3aa3120",
+ "summary": "Kandinsky ImageSR 2.0は、5Bの1ステップDiffusersモデルとして提供される。x2とx4の画像アップスケール用に単一のtransformerチェックポイントを持ち、1024ピクセルのタイル単位で出力を処理する。",
+ "title": "Kandinsky ImageSR 2.0公開、ローカルでのx2/x4画像アップスケールに対応",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

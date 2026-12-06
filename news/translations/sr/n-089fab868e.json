@@ -1,0 +1,11 @@
+{
+ "id": "n-089fab868e",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Obezbedite RGB ulaznu sliku uz odgovarajuću trimap mapu, koju generiše korisnik ili model, sa jasno određenim oblastima prednjeg plana, pozadine i prelaznim zonama.\n\nSpojite RGB kanale, masku trimap i početni šumni alfa kanal u jedinstven prostorni tenzor tokena poravnat za nativni patch embedding pixel difuzionog transformera.\n\nIzvedite jedan prolaz unapred kroz osnovu pixel difuzionog transformera da predvidite alfa matu bez iterativnih petlji uzorkovanja.\n\nPredviđenu matu obradite kroz modul LayerShift da kalibrišete regionalnu neprozirnost i kroz High-Pass Refiner da vratite visokofrekventne detalje granica.\n\nZa maskiranje sitnih detalja, kao što su vlasi kose i prozirne tkanine, koristite pixel-prostornu difuziju, a ne latentne difuzione modele (LDM), da izbegnete nepovratne artefakte VAE kompresije.\n\nProverite da trimap jasno određuje oblasti prednjeg plana i pozadine, kako bi modul LayerShift mogao tačno da proceni i normalizuje regionalnu neprozirnost.\n\nKoristite inferenciju sa jednim prolazom umesto višekoračnog difuzionog uzorkovanja da smanjite računarsku latenciju u produkcijskim radnim tokovima obrade slika.",
+ "source_sha256": "4bd55521ab604b9b25f9898381a4761fc19b99046210e336ea91f92af6e8b976",
+ "summary": "PixelMatte predstavlja metodu za matting slika koja prilagođava unapred trenirane pixel-prostorne difuzione transformere da zaobiđe artefakte VAE rekonstrukcije, uz najavljen kod koji još nije objavljen.",
+ "title": "PixelMatte uvodi pixel-prostornu difuzionu arhitekturu za alfa matting",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

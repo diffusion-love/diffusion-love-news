@@ -1,0 +1,11 @@
+{
+ "id": "n-fb563bd0db",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Installa l'estensione ComfyUI-Steppe tramite ComfyUI-Manager oppure eseguendo nel terminale comfy node install steppe.\n\nScarica il checkpoint scelto (steppe_wan_2_1_200M_1step.safetensors, steppe_wan_2_1_200M_base.safetensors o steppe_wan_2_1_20M_1step.safetensors) in ComfyUI/models/latent_upscale_models.\n\nInserisci il nodo Steppe Upscale Latent in ComfyUI direttamente tra il latent in uscita da KSampler e il nodo VAE Decode.\n\nImposta il fattore di scala a 2x e regola il condizionamento delle feature ad alta frequenza (HFF) se serve regolare la nitidezza prima della decodifica nello spazio pixel.\n\nUsa steppe_wan_2_1_200M_1step.safetensors come modello predefinito per i workflow di generazione standard, perché in un singolo passo forward eguaglia la fedeltà di generazione del modello base.\n\nScegli steppe_wan_2_1_20M_1step.safetensors quando generi canvas ad altissima risoluzione o elabori frame video in streaming in tempo reale con limiti di VRAM stretti.\n\nConcatena due passaggi di upscaling latent consecutivi da 2x per ottenere un upscaling totale di 4x, senza codifiche e decodifiche VAE intermedie nello spazio pixel.",
+ "source_sha256": "bd421107208b5e6e5e02c5aa6827e286f5581c9b9846a9854cd9d11133889cdb",
+ "summary": "TensorForger ha pubblicato ComfyUI-Steppe, che fornisce il nodo Steppe Upscale Latent per l'upscaling spaziale a passaggio singolo e l'interpolazione temporale dei frame direttamente prima della decodifica VAE.",
+ "title": "Pubblicata l'integrazione ComfyUI-Steppe",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

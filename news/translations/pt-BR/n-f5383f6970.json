@@ -1,0 +1,11 @@
+{
+ "id": "n-f5383f6970",
+ "lang": "pt-BR",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Instale a extensão pelo ComfyUI Manager e depois reinicie o ComfyUI; alternativamente, clone-a em `ComfyUI/custom_nodes` e instale o `requirements.txt` com o próprio interpretador Python do ComfyUI.\n\nPara upscaling, conecte um lote de IMAGE ao RTX Video Super Resolution, escolha o método de redimensionamento e o modo de qualidade, e depois envie `upscaled_images` para um nó de salvamento ou para o nó seguinte.\n\nPara interpolação de quadros, forneça pelo menos dois quadros ordenados ao RTX Video Frame Generation e codifique a saída no modo multiplicador com a taxa de quadros da fonte multiplicada pelo multiplicador selecionado, para preservar a duração.\n\nPara conversão de SDR para HDR, envie os quadros decodificados pelo RTX Video HDR e configure o codificador ou a ferramenta de imagem a jusante para interpretar o resultado como BT.2020/HLG ou BT.2020/PQ, e não como SDR.\n\nUse a ordem de finalização documentada — Super Resolution, depois Frame Generation, depois HDR — quando os três efeitos forem necessários.\n\nPara trabalhos HDR longos, processe os quadros em blocos e una os resultados para limitar o uso de memória.\n\nNão trate a saída do nó HDR como dados SDR/sRGB comuns; preserve a função de transferência HDR selecionada no codificador a jusante.\n\nPara trabalhos com múltiplas GPUs envolvendo diferentes tipos de efeito NvVFX, um praticante recomenda processamento em fases — conclua um tipo de efeito, feche-o e depois execute o próximo —, porque a seleção de GPU é reportada como global ao SDK.",
+ "source_sha256": "fe5c20a3ed1deb7818bcdfefb357e0fb2595733889d1ad239f6d1d6dbc09e830",
+ "summary": "A extensão para ComfyUI oferece nós de RTX Video Super Resolution, Frame Generation e HDR para fluxos locais em RTX; o limite documentado do Super Resolution é escala de 4× ou dimensões-alvo de 8192 pixels.",
+ "title": "Nós RTX VFX para ComfyUI trazem upscaling local, geração de quadros e conversão para HDR",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

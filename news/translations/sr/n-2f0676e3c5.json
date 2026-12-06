@@ -1,0 +1,11 @@
+{
+ "id": "n-2f0676e3c5",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Priložite RGB ulaznu sliku uz odgovarajuću trimap masku koju generiše korisnik ili model, a koja označava definitivne zone prednjeg plana, pozadine i prelaznu nepoznatu zonu.\n\nSpojite RGB kanale, trimap masku i početni šumni alfa kanal u jedinstven prostorni tenzor tokena poravnat za nativni patch embedding pikselskog difuzionog transformera.\n\nIzvršite jedan prolaz unapred kroz osnovnu strukturu pikselskog difuzionog transformera da biste predvideli alfa matu bez petlji iterativnog uzorkovanja.\n\nPredvidenu matu obradite kroz modul LayerShift za kalibraciju regionalne neprozračnosti i kroz High-Pass Refiner za vraćanje visokofrekventnih detalja granica.\n\nKoristite difuziju u pikselskom prostoru umesto modela latentne difuzije (LDM) kada matirate sitne detalje, kao što su pramenovi kose i providne tkanine, da biste izbegli nepovratne artefakte VAE kompresije.\n\nObezbedite da trimape jasno definišu zone definitivnog prvog plana i pozadine, kako bi modul LayerShift mogao tačno da proceni i normalizuje regionalnu neprozračnost.\n\nKoristite zaključivanje u jednom prolazu unapred umesto višekoračnog uzorkovanja difuzijom da biste smanjili računsku latenciju u produkcionim tokovima obrade slika.",
+ "source_sha256": "02a0df0d8847a582777e339d13de39421c6ab6e5b274150b8273899d24e40626",
+ "summary": "PixelMatte spaja pikselske difuzione transformere sa LayerShift-om i visokopropusnim doradom da bi smanjio SAD i greške gradijenta za 24% do 44% u poređenju sa RenderMatte na P3M-500-NP i AM-2K.",
+ "title": "PixelMatte pokazuje benčmarke matiranja jednim prolazom difuzije",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

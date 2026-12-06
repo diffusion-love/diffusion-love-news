@@ -1,0 +1,11 @@
+{
+ "id": "n-7b9f9d9dc6",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Siapkan folder data yang sudah ditokenisasi, berisi train.bin, val.bin, dan byte_lengths.npy dalam format yang didokumentasikan.\n\nPasang dependensi Python 3.11 JAX/CUDA yang didokumentasikan dan pilih konfigurasi standar atau looped yang disediakan.\n\nJalankan konfigurasi terpilih sebagai baseline kedalaman penuh, lalu jalankan ulang dengan --carving untuk melatih dengan pembelajaran topologi.\n\nPeriksa metrics.jsonl dan carved.json; gunakan checkpoint dan --resume untuk run yang terputus.\n\nBandingkan run carved dan baseline pada anggaran FLOP pelatihan total yang sama, karena keunggulan loss yang diklaim didefinisikan dengan akuntansi tersebut.\n\nPerlakukan graf carved akhir sebagai model statis dan ukur pengaturan inferensi target; paper ini melakukan kompilasi ulang setelah gate bernilai nol, bukan mengandalkan eksekusi sparse saat inferensi.\n\nSimpan run baseline dan run carved di bawah konfigurasi yang sama, lalu simpan carved.json bersama hasilnya agar sublayer yang dipertahankan dapat diaudit.",
+ "source_sha256": "98b8f480f401d53bfc55db3f0b751f0b0a9f6f135cf74a6cd4c032ff156f90c2",
+ "summary": "Model Carving adalah kode riset publik untuk melatih bersama bobot Transformer dan gate sublayer, lalu menghapus sublayer bernilai nol selama pretraining. Paper-nya melaporkan hasil pada model standar hingga 2.7B parameter dan model looped hingga 1.3B parameter; hasil efisiensi dan kualitas yang dilaporkan tetap berupa evaluasi riset.",
+ "title": "Model Carving merilis pembelajaran topologi Transformer pada saat pelatihan",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

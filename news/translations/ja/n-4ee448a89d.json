@@ -1,0 +1,11 @@
+{
+ "id": "n-4ee448a89d",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "必要なライブラリをインストールします: pip install -U diffusers transformers accelerate.\n\nベースのパイプラインを読み込みます: DiffusionPipeline.from_pretrained(\"Qwen/Qwen-Image-Edit-2511\", dtype=torch.bfloat16, device_map=\"cuda\")。リポジトリには、Appleデバイスでは \"mps\" を使えると記載されています。\n\nアダプターを適用します: pipe.load_lora_weights(\"ScottzillaSystems/qwen-image-edit-plus-nsfw-lora\")。その後、load_imageで入力画像を読み込み、編集プロンプトを書いて、pipe(image=input_image, prompt=prompt).images[0] を呼び出します。\n\nローカル環境を用意せずに試すには、ホストされているデモSpaceを使ってください。このSpaceはセンシティブなコンテンツとしてフラグが付いており、その旨の確認が必要です。\n\nリポジトリ自身の例と同じく、LoRAは別のQwen Image Editバージョンではなく、Qwen/Qwen-Image-Edit-2511ベースモデルと組み合わせてください。\n\nリポジトリとデモはいずれもNot-For-All-Audiencesとマークされているため、利用と出力は公開または共有の場から遠ざけてください。アダプターを使う前に、記載されているopenrail++のライセンス条件を確認してください。",
+ "source_sha256": "67653f78450ce1c3b6267cc8cfe7eb1793ca6d237293d5c0c9091d9aa5288c85",
+ "summary": "Qwen Image Edit 2511向けのコミュニティ製LoRAが、NSFWコンテンツとしてマークされた状態で公開されました。ホスト型のデモSpaceもあります。Hugging Faceのリポジトリには、DiffusersでQwen/Qwen-Image-Edit-2511の上に読み込む方法が示されています。",
+ "title": "Qwen Image Edit 2511向けの無検閲な多概念LoRA「MCNL v1」が公開",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

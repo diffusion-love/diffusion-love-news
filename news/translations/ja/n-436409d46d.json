@@ -1,0 +1,11 @@
+{
+ "id": "n-436409d46d",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "CPUのアーキテクチャと命令セットの対応を確認し、ホストのハードウェアが AVX-512 VBMI 拡張をサポートしているかを判断する。\n\n影響を受ける 17.0.6+、21、25、27 などのリリースについて、各環境の実行時 OpenJDK のバージョンを調べる。\n\nCVE-2026-114938 に対応する公式ベンダーのセキュリティ更新パッケージを展開し、HotSpot の Base64 デコーダーのintrinsicに対する修正を適用する。\n\n即座のパッチ適用ができない場合は、JVM の引数に起動フラグ -XX:-UseBASE64Intrinsics を追加し、脆弱なアセンブリによるデコード経路を無効にする。\n\nベンダーのランタイム・パッチ・リリースを第一の修正として適用する。こうすれば、intrinsicを恒久的に無効にせず、最適化された Base64 の性能を維持できる。\n\n信頼できない Base64 ペイロードにさらされている、パッチ未適用のコンテナ群では、-XX:-UseBASE64Intrinsics を即時の運用上の暫定措置として使う。\n\n認証ゲートウェイ、SAML エンドポイント、リバースプロキシなど、認証されていない Base64 トークンを扱う公開ネットワークの入口を監査する。",
+ "source_sha256": "008d7dd26a4cef225922cf2170c149b7308923e2a349f8cb1db8157114e8b40b",
+ "summary": "OpenJDKは、Base64 intrinsicの欠陥に対する公式パッチを公開した。直ちにアップグレードできない運用者は、ランタイムフラグ -XX:-UseBASE64Intrinsics を適用できる。",
+ "title": "Java4Shell脆弱性について、ベンダーがパッチとランタイムの回避策を公開",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

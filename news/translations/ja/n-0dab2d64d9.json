@@ -1,0 +1,11 @@
+{
+ "id": "n-0dab2d64d9",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "アプリケーションが独自のエージェントやビジネスワークフローを実行する必要がある場合はClientモードを選び、QwenCloudに設定済みのバックエンドモデルを呼び出させる場合はResponsesモードを選んでください。ビジネス用のツールは関数呼び出しで定義します。\n\nシンガポールまたは北京の`/api-ws/v1/live`エンドポイントに対してWebSocketセッションを開き、`model=qwen-audio-3.1-live`とBearer形式のDashScope APIキーを指定します。\n\n`session.update`を送信し、`session.updated`を待ってから、Base64エンコードされた16 kHz、16ビットのモノラルPCMを`session.input_audio.append`でストリーミングします。返される24 kHz、16ビットのモノラルPCMの音声デルタはデコードしてください。\n\nこのモデルは、タスクの委任を必要とするリアルタイムの対話に使ってください。通常の低コストな音声チャットの既定の選択肢として扱わないでください。\n\n連携は`/api-ws/v1/realtime`から`/api-ws/v1/live`へ移行してください。古いルートは引き続き利用できますが、もう保守されていません。\n\n無音や待機時間も課金対象のセッション時間になるため、アイドル状態のセッションは明示的に終了するか、作らないようにしてください。接続ごとの最低時間は3秒です。\n\nQwen-Audio-3.1-Liveは、タスクの委任を伴う音声対話のためにだけ使ってください。QwenCloudのモデル選択ガイドでは、通常の音声アシスタントやカスタマーサービスの対話向けのRealtimeモデルとは区別されています。",
+ "source_sha256": "1eb3cfa385e91f060391ca5d59c142dda4f4b98e92f7a34b83ae2db4e7874875",
+ "summary": "QwenCloudは、Qwen-Audio-3.1-Liveを、アプリケーションやバックエンドモデルが作業を処理している間も会話を続けられる全二重の音声サービスとして文書化しています。フロントエンドの指示と関数の設定は65,536トークンに制限されています。",
+ "title": "Qwen-Audio-3.1-Live、ホスト型のタスク認識型音声セッションを追加",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

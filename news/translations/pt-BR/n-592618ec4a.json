@@ -1,0 +1,11 @@
+{
+ "id": "n-592618ec4a",
+ "lang": "pt-BR",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Prepare o vídeo de entrada e uma faixa de máscara grosseira para o sujeito; o modelo recebe os quadros RGB e a máscara como fluxos de tokens separados e gera um matte alfa, que também pode ser composto sobre um fundo verde.\n\nPara vídeos longos, execute inferência em janelas deslizantes. Os quadros sobrepostos carregam o matte do bloco anterior sob o token de preservação, e uma âncora de referência compartilhada é fornecida a cada bloco. Não é necessário ajuste fino adicional.\n\nPropague os mattes finalizados pelos limites dos blocos e mantenha uma âncora de referência global para cada bloco, para que os erros não se acumulem em sequências longas.\n\nAo comparar métodos de matting, forneça a todos os métodos guiados por máscara a mesma faixa de máscara (os autores usam a mesma faixa de máscara do SAM3), para que nenhum método tenha uma máscara privilegiada.",
+ "source_sha256": "cd5bb0f1b98427981708c5e37c220eb6ce4d3605c45c698b476bc6836cf610dc",
+ "summary": "O VideoMaMa++ gera mattes alfa a partir de um vídeo e de uma máscara grosseira, incluindo cabelo e bordas finas. Ele usa fluxos de tokens separados para RGB e máscara, tokens de preservação e refinamento e inferência em janelas deslizantes para manter a consistência entre blocos de vídeos longos, sem treinamento extra.",
+ "title": "Modelo de matting alfa de vídeo VideoMaMa++ é anunciado para o NeurIPS 2026",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

@@ -60,9 +60,27 @@ jobs:
           git config user.email "noreply@diffusion.love"
           git add -- news
           git commit -qm "indexes: rebuild after approval"
-          # This push starts one more run; that run finds no drift and commits nothing.
-          git push origin HEAD:main
-          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          # A push made with GITHUB_TOKEN starts no further run; the job's own final checks cover it.
+          # The translate job pushes to main as well: when this push loses the race, rebuild the
+          # indexes from the new tip of main (it contains the pushed items) and push again.
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "push raced with another commit (attempt $attempt)"
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            python scripts/build_news.py
+            python scripts/build_published.py
+            if git diff --quiet -- news; then
+              echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            git add -- news
+            git commit -qm "indexes: rebuild after approval"
+          done
+          exit 1
 
       - run: |
           python scripts/build_news.py --check
@@ -123,3 +141,97 @@ jobs:
         run: >-
           python scripts/purge_jsdelivr.py
           --paths-file "$RUNNER_TEMP/changed-news-files.txt"
+
+  # Publish gate: after items reach main (the approval commit), every item is translated into all
+  # twelve site languages in this same run, and the run is red while any translation is missing.
+  #
+  # This job is the single writer of news/translations (the pipeline's own six-language flow must
+  # stay off, see news/README.md). It never blocks the site feed: validate has already committed
+  # the feed indexes, and a translation failure only turns this job red; the next run catches up.
+  # Pushes made with GITHUB_TOKEN start no workflow run, so the translation commit is checked here
+  # (unit tests and the --check steps) before it is pushed. Several runs can queue: the slot is
+  # held at most 60 minutes, and the batch path is not used here because a runner keeps no state.
+  translate:
+    needs: validate
+    if: always() && github.event_name != 'pull_request' && (needs.validate.result == 'success' || needs.validate.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    concurrency:
+      group: translate-news
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Translate every missing or stale (item, language) pair
+        id: publish
+        continue-on-error: true
+        # The step limit (not only the job limit) lets the steps below still run and keep the paid
+        # work; --max-pairs caps a run (newest items first), the rest continues on the next run.
+        timeout-minutes: 40
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python scripts/translate_items.py publish --mode sync --since 2026-12-06 --max-pairs 600
+      - name: Keep the translated files
+        if: always()
+        run: |
+          mkdir -p var/translate
+          git ls-files -m -o --exclude-standard -z -- news/translations > var/translate/changed.z
+          if [ -s var/translate/changed.z ]; then
+            xargs -0 tar -cf var/translate/translations.tar < var/translate/changed.z
+          fi
+      # Only news/translations goes into the commit. Main may have moved while we translated (the
+      # next approval commits its own indexes), so: reset to the current main, put the translated
+      # files back, rebuild every derived file from that tree, check it, push; retry on a race.
+      - name: Commit the translations
+        if: always()
+        run: |
+          if [ ! -f var/translate/translations.tar ]; then
+            echo "no new translations"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            tar -xf var/translate/translations.tar
+            python scripts/translate_items.py bundle
+            python scripts/build_news.py
+            python scripts/build_published.py
+            python -m unittest discover -s tests -p "test_*.py"
+            python scripts/build_news.py --check
+            python scripts/build_published.py --check
+            git add -- news
+            if git diff --cached --quiet; then
+              echo "nothing to commit"
+              exit 0
+            fi
+            git commit -qm "translations: publish-time translation into all languages"
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "push raced with another commit (attempt $attempt)"
+          done
+          exit 1
+      - name: Keep the rejected answers
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: translate-state
+          path: var/translate
+          if-no-files-found: ignore
+      # Items published from 2026-12-06 on must be complete in every language (same day as in the
+      # publish step above). Older items are filled by "translate_items.py backfill"; once it has
+      # finished, drop --since from both steps. A pair rejected three times is parked (listed in
+      # news/translations/_rejected.json) so that it cannot keep this gate red for ever.
+      - name: Gate - no published item without all translations
+        if: always()
+        run: python scripts/translate_items.py check --complete --since 2026-12-06
+      - name: Fail the job if the translation step failed
+        if: steps.publish.outcome == 'failure'
+        run: exit 1

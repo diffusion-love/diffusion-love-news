@@ -1,0 +1,11 @@
+{
+ "id": "n-5051cdd5f4",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Pasang lingkungan Linux dengan Conda, driver NVIDIA yang kompatibel dengan CUDA 12.4, tiga GPU fisik, dan executable yang kompatibel dengan Codex yang sudah diautentikasi dan mendukung app-server --stdio.\n\nClone repositori, buat lingkungan Conda dari environment.yml, lalu aktifkan lingkungan gander.\n\nUnduh MiniCPM-o 4.5, pasangan checkpoint Gander, dan faster-whisper large-v3; pilih pasangan Thinker dan Talker yang cocok.\n\nSalin serve.example.yaml menjadi serve.local.yaml dan ganti jalur model, checkpoint, ASR, workspace, dan executable Brain dengan jalur absolut lokal.\n\nJalankan ./scripts/serve.sh --check-config sebelum memuat bobot, lalu mulai layanan dan verifikasi kesiapan runtime serta ASR melalui endpoint kesehatan lokal yang didokumentasikan.\n\nPertahankan checkpoint MiniCPM-o 4.5 dan pasangan Thinker/Talker Gander yang cocok sesuai dokumentasi; substitusi langsung ke MiniCPM-o-4_5-awq tidak didukung karena komposisi checkpoint saat ini dan pengubahan ukuran embedding tidak kompatibel dengan lapisan terkuantisasi yang dikemas.\n\nUntuk akses browser jarak jauh, proksikan rute HTTP dan WebSocket melalui HTTPS agar izin media browser dan koneksi streaming berfungsi dengan benar.\n\nUntuk sesi panjang, perbarui ke perbaikan sliding-window, pertahankan pengaturan konteks 128 unit yang didokumentasikan, dan konfigurasikan keepalive WebSocket serta timeout proxy hulu atau load balancer sesuai durasi sesi yang dituju.",
+ "source_sha256": "2b97ff79375f9d5c15e8cb20ac59cf062eddedffcf94c433fec0c7f1aabef131",
+ "summary": "Gander merilis sistem interaksi full-duplex berbasis MiniCPM-o 4.5 untuk input ucapan, video, dan teks yang berkelanjutan, dengan runtime agen terpisah untuk tugas yang lebih panjang.",
+ "title": "Agen interaksi multimodal Gander dirilis",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

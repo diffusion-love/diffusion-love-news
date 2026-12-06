@@ -1,0 +1,11 @@
+{
+ "id": "n-90cc1d82af",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Siapkan lingkungan Python 3.9+ dengan PaddleOCR 3.8 dan PaddleX 3.8.x.\n\nParsing gambar atau PDF dengan CLI document-parser dan pilih secara eksplisit versi pipeline v1.8; simpan direktori output yang dihasilkan.\n\nUntuk integrasi aplikasi, buat PaddleOCRVL dengan pipeline_version diatur ke v1.8, panggil predict, lalu simpan hasil dalam JSON atau Markdown.\n\nUntuk dokumen multi-halaman, jalankan restructure_pages pada hasil per halaman untuk menggabungkan tabel yang berlanjut, menyambungkan kembali paragraf, dan menyetel ulang level judul.\n\nUntuk throughput produksi, hubungkan pipeline ke layanan inferensi VLM khusus yang kompatibel, alih-alih menganggap jalur quick-start sebagai deployment produksi.\n\nAktifkan use_layout_deform untuk halaman hasil foto atau halaman dengan distorsi geometris hanya setelah memvalidasi efeknya pada data yang representatif; opsi ini nonaktif secara default.\n\nBiarkan bagan dan stempel sebagai gambar kecuali aplikasi membutuhkan pengenalannya, lalu aktifkan secara eksplisit opsi pengenalan yang sesuai.\n\nGunakan restructure_pages untuk dokumen dua halaman atau lebih ketika tabel lintas halaman dan hierarki judul penting.\n\nSamakan versi pipeline klien dengan versi model layanan VLM ketika menggunakan backend inferensi jarak jauh.",
+ "source_sha256": "2f180188d7f9ceefa69dfd4faaf889ec5d83ad7e68ac16a178d16c85edbb6f3c",
+ "summary": "PaddleOCR-VL-1.8 menjadi pipeline parsing dokumen default di PaddleOCR 3.8, dengan deteksi tata letak bersegi empat, prediksi urutan baca, dan koreksi geometri halaman opsional sebelum pengenalan region 0.9B.",
+ "title": "PaddleOCR-VL-1.8 menambahkan parsing dokumen PP-DocLayoutV4",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

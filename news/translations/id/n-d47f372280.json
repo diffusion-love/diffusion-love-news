@@ -1,0 +1,11 @@
+{
+ "id": "n-d47f372280",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Pilih jalur engine: gunakan patch wiring yang di-pin untuk llama.cpp, installer dengan anchor persis untuk SGLang, atau konektor out-of-tree untuk prefix caching vLLM V1.\n\nUntuk llama.cpp, checkout commit yang terdokumentasi, terapkan skrip wiring yang disediakan, build dengan CUDA, lalu jalankan server dengan flag `--oasiskv` yang sesuai dengan model dan ukuran konteks.\n\nUntuk vLLM V1, instal paket, konfigurasi `OasisKVConnector` melalui `--kv-transfer-config`, dan tetapkan anggaran cache RAM/NVMe secara eksplisit.\n\nPin revisi engine dan patch integrasi yang terdokumentasi; jalur llama.cpp dan SGLang BasinKV bergantung pada anchor upstream yang persis.\n\nPerlakukan throughput yang dipublikasikan sebagai benchmark vendor yang spesifik untuk beban kerja: reproduksi pada model, panjang konteks, GPU, jalur PCIe, dan konfigurasi memori host target sebelum menentukan ukuran perangkat keras.\n\nAtur opsi `pcie_quant` vLLM secara eksplisit, karena default yang terdokumentasi adalah `wht_int4`, dan pilih mode cache RAM, NVMe, atau campuran dengan sengaja.",
+ "source_sha256": "b056f598e8ffc97062951fc3b78442a8e42ceb3cf89bf3087e269762f801684a",
+ "summary": "BasinKV menambahkan tiering KV-cache spesifik-runtime untuk llama.cpp, SGLang, dan vLLM V1, dengan mempertahankan working set GPU sementara data cache lama disimpan di memori host atau NVMe.",
+ "title": "BasinKV dirilis untuk caching KV konteks panjang yang bertingkat",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

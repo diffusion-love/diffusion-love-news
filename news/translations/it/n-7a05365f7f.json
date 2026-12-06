@@ -1,0 +1,11 @@
+{
+ "id": "n-7a05365f7f",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Scegliete un checkpoint per il carico di lavoro: la release posiziona 0.8B e 2B per grandi volumi, 4B e 9B come punti di partenza generali e 27B dove una decisione sbagliata costa di più.\n\nServite i pesi BF16 con la configurazione SGLang documentata, oppure usate un backend vLLM o llama.cpp supportato tramite l'adattatore.\n\nInviate il contesto nello state insieme a una o più domande Choice, Noul o Score con criteri definiti dall'applicazione; leggete la chiave selezionata e l'intera distribuzione di probabilità dalla risposta.\n\nPer il deployment locale quantizzato, usate i pesi GGUF corrispondenti, il projector e il tokenizer; eseguite un solo server alla volta, perché gli esempi documentati di SGLang e llama.cpp usano la stessa porta.\n\nTrattate etichette, criteri e schemi dei prompt come logica applicativa versionata; criteri ambigui e contesto mancante possono generare errori con grande sicurezza.\n\nImpostate le soglie di instradamento automatico usando dati di servizio etichettati e rappresentativi, misurate la copertura automatica e il tasso di errore a ogni soglia, poi validate la soglia scelta su casi nuovi.\n\nInstradate i casi a bassa confidenza alla revisione umana e rivalidate le soglie dopo aver cambiato checkpoint, quantizzazione, schema dei prompt, backend o mix di traffico.\n\nValutate i checkpoint quantizzati separatamente: un'accuratezza complessiva può mascherare variazioni nella calibrazione delle probabilità o nel comportamento per etichetta.",
+ "source_sha256": "e8749610eb25cae857ded9f5e496a7aeb7271a2264ce44cbd42d4ea083f8effa",
+ "summary": "T-Decision-1 è una famiglia di cinque modelli Apache-2.0 per la scelta tra opzioni definite dal servizio; il risultato di throughput del modello 4B è specifico per la configurazione BF16 SGLang del fornitore su una singola H100.",
+ "title": "Rilasciata la famiglia aperta di modelli decisionali T-Decision-1",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

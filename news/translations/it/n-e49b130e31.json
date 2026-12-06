@@ -1,0 +1,11 @@
+{
+ "id": "n-e49b130e31",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Scegli un checkpoint per il carico di lavoro: la release indica 0.8B e 2B per volumi elevati, 4B e 9B come punti di partenza generali, e 27B dove una decisione sbagliata costa di più.\n\nServi i pesi BF16 con la configurazione SGLang documentata, oppure usa un backend supportato vLLM o llama.cpp tramite l'adapter.\n\nInvia il contesto in state più una o più domande Choice, Noul o Score con criteri definiti dall'applicazione; leggi la chiave selezionata e la distribuzione di probabilità completa dalla risposta.\n\nPer il deployment locale quantizzato, usa i pesi GGUF, il projector e il tokenizer corrispondenti; esegui un server alla volta, perché gli esempi documentati di SGLang e llama.cpp usano la stessa porta.\n\nTratta etichette, criteri e schemi di prompt come logica applicativa versionata; criteri ambigui e contesto mancante possono comunque produrre errori sicuri di sé.\n\nImposta le soglie di auto-routing usando dati di servizio etichettati e rappresentativi, misura copertura automatica e tasso di errore a ogni soglia, poi valida la soglia scelta su casi nuovi.\n\nInstrada i casi a bassa confidenza verso una revisione umana e riconvalida le soglie dopo aver cambiato checkpoint, quantizzazione, schema di prompt, backend o mix di traffico.\n\nValuta i checkpoint quantizzati separatamente: l'accuratezza complessiva può mascherare variazioni nella calibrazione delle probabilità o nel comportamento per singola etichetta.",
+ "source_sha256": "a3d3194ba08205bc1d6cd9e972971c68f0c66a2906144df0b38ce6e0f033ddc5",
+ "summary": "T-Decision-1 rilascia cinque modelli decisionali Apache-2.0 per decisioni aziendali vincolate; il vendor descrive un mix di addestramento pubblico finale di 10.24 milioni di decisioni.",
+ "title": "Famiglia di modelli open T-Decision-1 per decisioni rilasciata",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-8725666ad0",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Bedrock の推論プロファイル（例：`global.amazon.ergo-1.0`）を呼び出します。ベースモデル ID では呼び出せません。リージョン内の推論はサポートされていません。\n\nコーディングエージェントのクライアントでは、`bedrock:InvokeModel` と `bedrock:InvokeModelWithResponseStream` を付与し、Bedrock のベアラートークンを設定し、推論の努力レベル（reasoning effort）を `none` 以外に設定し、出力上限を 8,192 トークン以上にします。\n\n自前でホストする場合は、文書化された精度のバリアントをダウンロードし、OpenAI 互換のチャット補完エンドポイント経由で vLLM または SGLang により `Amazon-FMR/Ergo` を提供します。\n\n再配布やホスト型の推論の前に Amazon Ergo Open-Weights License を確認します。$20 million の条件は、モデルを提供するサービス事業（Model-as-a-Service）に適用され、社内利用や通常の製品機能は対象外です。\n\n自前でホストする前にストレージと提供能力を見積もります。Amazon の公表では、ダウンロードサイズは MXFP4 が 626 GB、MXFP8 が 1.17 TB、BF16 が 2.22 TB です。\n\nSGLang で長いマルチターンのエージェントセッションを行う場合は、プレフィックスキャッシュを使い、システムプロンプト、ツール定義、リポジトリのコンテキストを再計算せずに再利用します。",
+ "source_sha256": "b85793c91cddfcf9622bef05e8b3567f705231109a46bd454f5eb58e1360a6ce",
+ "summary": "Amazon Ergo-1.0 は、エージェント型のコーディングと長時間のソフトウェア作業向けのオープンウェイトの Mixture-of-Experts モデルです。Bedrock と、ダウンロード可能な重みで利用できます。総収益が $20 million を超えるホスト型モデルサービスの提供事業者は、Amazon との別途の契約が必要です。",
+ "title": "Amazon が Ergo オープンウェイトモデルを公開、コーディングエージェント向け",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

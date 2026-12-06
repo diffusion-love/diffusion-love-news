@@ -1,0 +1,11 @@
+{
+ "id": "n-fe4f4bd442",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Sprawdź architekturę CPU i obsługę zestawu instrukcji, aby ustalić, czy sprzęt obsługuje rozszerzenia AVX-512 VBMI.\n\nSprawdź wersje OpenJDK działające w środowiskach dotkniętych wydań, w tym 17.0.6+, 21, 25 i 27.\n\nWdróż oficjalne pakiety aktualizacji bezpieczeństwa od dostawcy, usuwające CVE-2026-114938 z dekodera Base64 intrinsic w HotSpot.\n\nDodaj flagę startową -XX:-UseBASE64Intrinsics do argumentów JVM, aby wyłączyć podatną ścieżkę dekodowania asemblerowego, jeśli natychmiastowe łatanie nie jest możliwe.\n\nStosuj wydania poprawek środowiska uruchomieniowego od dostawcy jako główną poprawkę, aby zachować zoptymalizowaną wydajność Base64 bez trwałego wyłączania intrinsics.\n\nUżywaj -XX:-UseBASE64Intrinsics jako natychmiastowego doraźnego zabezpieczenia w niezałatanych flotach kontenerów wystawionych na niezaufane ładunki Base64.\n\nAudytuj publiczne punkty wejścia sieciowego, takie jak bramy uwierzytelniające, endpointy SAML i reverse proxy obsługujące nieuwierzytelnione tokeny Base64.",
+ "source_sha256": "0cce30c753fecec7e731597b6883ab66e49231dd832a609ff0b76c94ce14d953",
+ "summary": "Błąd dotyczy OpenJDK 17.0.6+ na procesorach x86-64 z AVX-512 VBMI, narażając aplikacje takie jak Keycloak i Jenkins na uszkodzenie sterty; środki zaradcze obejmują wyłączenie intrinsics Base64.",
+ "title": "Krytyczna luka AVX-512 Base64 w OpenJDK dotyka głównych usług Java",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

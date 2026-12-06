@@ -1,0 +1,11 @@
+{
+ "id": "n-0e8985f53e",
+ "lang": "pt-BR",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Provisione o ambiente Linux documentado com Conda, um driver NVIDIA compatível com CUDA 12.4, três GPUs físicas e um executável compatível com Codex, autenticado e com suporte a app-server --stdio.\n\nClone o repositório, crie o ambiente Conda a partir de environment.yml e ative o ambiente gander.\n\nBaixe o MiniCPM-o 4.5, o par de checkpoints do Gander e o faster-whisper large-v3; selecione um par Thinker e Talker compatível.\n\nCopie serve.example.yaml para serve.local.yaml e substitua os caminhos do modelo, do checkpoint, do ASR, do workspace e do executável do Brain por caminhos absolutos locais.\n\nExecute ./scripts/serve.sh --check-config antes de carregar os pesos, depois inicie o serviço e verifique a prontidão do runtime e do ASR pelos endpoints locais de saúde documentados.\n\nMantenha os checkpoints correspondentes do MiniCPM-o 4.5 e os pares Thinker/Talker do Gander; a substituição direta pelo MiniCPM-o-4_5-awq não é suportada, pois a composição atual dos checkpoints e o redimensionamento dos embeddings são incompatíveis com as suas camadas quantizadas empacotadas.\n\nPara acesso remoto pelo navegador, faça proxy das rotas HTTP e WebSocket por HTTPS, para que as permissões de mídia do navegador e as conexões de streaming funcionem corretamente.\n\nPara sessões longas, atualize para a correção de janela deslizante, mantenha as configurações de contexto de 128 unidades documentadas e configure o keepalive de WebSocket e os timeouts do proxy ou do balanceador de carga upstream para a duração de sessão pretendida.",
+ "source_sha256": "826d1bdb43150308cdb271c66cd05bdb2b5dd01ea74e12d2c8d6d34d2b1d4131",
+ "summary": "A Gander publicou sob Apache-2.0 o código de um agente de interação multimodal duplex, com front end de streaming, runtime de orquestração e backend de raciocínio plugável.",
+ "title": "Código do agente de interação Gander Omni é publicado",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

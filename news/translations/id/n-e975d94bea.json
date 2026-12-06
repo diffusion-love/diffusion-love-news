@@ -1,0 +1,11 @@
+{
+ "id": "n-e975d94bea",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Gunakan GPU konsumen Blackwell (GB10, sm_121, atau seri RTX 50, sm_120). Clone fork dengan `git clone https://github.com/IST-DASLab/disaggregated-llama.cpp.git llama.cpp && cd llama.cpp`.\n\nBuild dengan CUDA: `cmake -B build -DLLAMA_BUILD_BORINGSSL=ON -DGGML_CUDA=ON -DCMAKE_BUILD_TYPE=Release` lalu `cmake --build build -j`.\n\nJalankan server dengan decoder dan repo prefill: `./build/bin/llama-server -ngl 99 -hf unsloth/Qwen3.8-27B-GGUF:IQ1_S --odp-blocks ISTA-DASLab/Qwen3.8-27B-disaggregated-NVFP4-prefill`. Kedua bagian diunduh dari Hub, dan varian prefill dipilih berdasarkan decoder. Untuk decoder lokal, ganti `-hf ...` dengan `-m path/to/decoder.gguf`.\n\nPasangkan setiap varian prefiller dengan GGUF decoder yang dilatih untuknya, karena setiap prefiller melengkapi satu checkpoint decode tertentu. Periksa baris log server 'odp: prefill variant ...' untuk memastikan varian mana yang dipilih.\n\nBiarkan micro-batch (-ub) apa adanya. Nilainya dinaikkan menjadi 8192 agar checkpoint di-stream sekali per batch, dan batch yang lebih kecil berarti lebih banyak pemuatan dari SSD.\n\nUntuk benchmark, gunakan `-cram 0 -ctxcp 0`. Jika tidak, server akan memecah prompt untuk menyimpan state rekuren, dan setiap pemecahan men-stream ulang seluruh checkpoint dari SSD.\n\nJika Anda mematok arsitektur CUDA, gunakan 120a atau 121a. Target 120/121 biasa atau keluarga 120f gagal merakit block-scaled FP4 MMA.",
+ "source_sha256": "a01e960f53458afd97218bfb3fa725f9fde160f722690d1b4afb04e61cedad00",
+ "summary": "Peneliti merilis checkpoint prefill NVFP4 untuk Qwen3.8-27B yang di-stream dari SSD dan dipasangkan dengan decoder GGUF 1–2-bit. Model card menyatakan bahwa kernel yang dirilis memberikan percepatan sekitar 1.3x, dan prefiller memulihkan sekitar separuh akurasi yang hilang akibat kuantisasi agresif.",
+ "title": "Kuantisasi terdisagregasi memisahkan prefill dan decode pada kuantisasi yang berbeda",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

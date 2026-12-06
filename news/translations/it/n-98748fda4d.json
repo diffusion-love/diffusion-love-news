@@ -1,0 +1,11 @@
+{
+ "id": "n-98748fda4d",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Crea un'interazione Managed Agent per il lavoro su sandbox remota; imposta background: true per il lavoro che deve proseguire dopo la richiesta iniziale, e conserva l'ID di interazione restituito per interrogare, fare streaming o riconnettersi.\n\nAllega solo i server MCP remoti e gli strumenti integrati richiesti dal task; usa funzioni personalizzate quando la logica di business locale deve essere eseguita sul client.\n\nSeleziona o fissa esplicitamente il modello del Managed Agent quando contano riproducibilità, latenza o costo; il default di luglio è Gemini 3.6 Flash, e Flash-Lite è l'opzione a costo inferiore.\n\nPer i robot, abbina un VLA di livello inferiore che esegue il controllo motorio a Gemini Robotics ER 2 per la comprensione delle istruzioni, la pianificazione dei task, il monitoraggio del progresso basato su video e l'uso di strumenti.\n\nUsa l'esecuzione in background per le interazioni di lunga durata, anziché tenere aperta una connessione HTTP; conserva l'ID di interazione e gestisci esplicitamente gli stati terminali.\n\nUsa gli hook dell'ambiente per applicare controlli pre- o post-chiamata agli strumenti nella sandbox, come blocco, linting o audit delle azioni.\n\nTratta Flash Cyber come un workflow di sicurezza riservato tramite CodeMender, non come un endpoint di patching generalmente disponibile; il suo primo deployment è limitato a governi e partner fidati.\n\nUsa Flash-Lite per i task sensibili al throughput e valuta il suo costo rispetto alle versioni precedenti di Flash-Lite, senza presumere che il solo nome Lite determini la scelta operativa più economica.",
+ "source_sha256": "bb6042890e81e05dacdd688f2377b2b7494ee8d766656a54eadbbe851d188b58",
+ "summary": "Gemini Robotics ER 2 pianifica task robotici multi-step, monitora video continui per il progresso e il recupero e coordina più robot.",
+ "title": "Gemini Robotics ER 2 aggiunge il tracciamento dei task basato su video",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

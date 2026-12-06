@@ -1,0 +1,11 @@
+{
+ "id": "n-98f1db2d9c",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Baca model card dan README upstream, lalu pilih jalur integrasi yang kompatibel dengan model dasar pretrained, bukan workflow chat-template.\n\nUntuk Transformers, pasang stack referensi yang didokumentasikan, muat tokenizer dan checkpoint causal-LM dengan remote code diaktifkan, bobot BF16, dan device map otomatis.\n\nUntuk serving, gunakan setup vLLM atau SGLang yang didukung dan kirim permintaan completion; validasi perilaku generasi pada prompt yang representatif sebelum memasang antarmuka yang dihadapi pengguna.\n\nUntuk eksperimen di Apple silicon, unduh konversi MLX terpisah ke lingkungan terisolasi, periksa custom code-nya, dan jalankan contoh inferensi terbatasnya sebelum mengandalkannya.\n\nPerlakukan output sebagai completion model dasar mentah: tambahkan kontrol pascapelatihan dan perilaku untuk tugas target, lalu uji sebelum penggunaan produksi.\n\nGunakan protokol WikiWebFacts dan HardMultiQA yang dirilis sebagai input evaluasi faktual Rusia yang dapat direproduksi, tetapi tambahkan evaluasi independen untuk domain yang dituju.\n\nPin dan tinjau kode konversi komunitas serta revisi sumbernya secara terpisah dari bobot upstream; konversi MLX menjalankan custom code model lokal dan tidak mengimplementasikan MTP.",
+ "source_sha256": "df9d17fcb853aae7774e2963dcb74c6053da96a2f8896374c2fbf67d76311c38",
+ "summary": "Checkpoint MoE 80B parameter yang sudah dilatih dipublikasikan di bawah Apache 2.0; klaim benchmark dari vendor tetap berupa laporan vendor.",
+ "title": "Bobot model dasar AliceAI-Foundation-80B-A3B-Base dirilis",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

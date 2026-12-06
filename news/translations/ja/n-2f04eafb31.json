@@ -1,0 +1,11 @@
+{
+ "id": "n-2f04eafb31",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "GigaChat3.5-432B-A28B-Reasoning を、vLLM または SGLang の推論エンジンで、FP8 量子化とマルチ GPU のテンソル並列を使ってデプロイしてください。Multi-head Latent Attention（MLA）と GatedDeltaNet レイヤーに対応しています。\n\nネイティブの 262K トークンのコンテキストウィンドウを活かすよう推論ランタイムのパラメータを設定し、投機的デコードの高速化のために多トークン予測ヘッドを有効にしてください。\n\n長いコンテキストの生成中にメモリが枯渇しないよう、低ランクの Multi-head Latent Attention（MLA）の Key-Value キャッシュ圧縮と、交互に配置された線形アテンションのレイヤーを組み合わせて使ってください。\n\nトークンごとにスパースに 28B だけが活性化されるとはいえ、432B のパラメータの重みを載せられるよう、十分な合計 VRAM を持つ分散型の企業向けハードウェアクラスターを用意してください。",
+ "source_sha256": "f5361803c3c86ed9c5a78340fb6d5398575ecaa5656c6a195db1c25928c70d9a",
+ "summary": "Sber は、Hugging Face で GigaChat3.5-432B-A28B-Reasoning の重みを公開しました。432B の Mixture-of-Experts モデルで、活性化されるのは 28B、Multi-head Latent Attention と GatedDeltaNet のレイヤーを交互に配置し、コンテキストウィンドウは 262K です。",
+ "title": "GigaChat 3.5 Reasoning の重みと、ハイブリッド MLA アーキテクチャを公開",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

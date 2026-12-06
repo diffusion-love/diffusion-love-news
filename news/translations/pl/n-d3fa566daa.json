@@ -1,0 +1,11 @@
+{
+ "id": "n-d3fa566daa",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Utwórz interakcję Managed Agent dla pracy w zdalnym sandboxie; ustaw background: true dla zadań, które mają działać dalej po początkowym żądaniu, i zachowaj zwrócony identyfikator interakcji, aby odpytywać, strumieniować lub ponownie się łączyć.\n\nDołączaj tylko zdalne serwery MCP i wbudowane narzędzia wymagane przez zadanie; użyj niestandardowych funkcji, gdy lokalna logika biznesowa musi być wykonana po stronie klienta.\n\nWybierz lub przypnij jawnie model Managed Agent, gdy liczy się powtarzalność, opóźnienie lub koszt; domyślnym modelem w lipcu był Gemini 3.6 Flash, a tańszą opcją jest Flash-Lite.\n\nW przypadku robotów połącz niskopoziomowy VLA, który steruje ruchem, z Gemini Robotics ER 2, odpowiedzialnym za rozumienie instrukcji, planowanie zadań, śledzenie postępu na podstawie wideo i użycie narzędzi.\n\nDo długo trwających interakcji używaj wykonania w tle zamiast trzymania otwartego połączenia HTTP; zachowaj identyfikator interakcji i jawnie obsługuj statusy końcowe.\n\nUżyj hooków środowiska, aby stosować kontrolę przed lub po wywołaniu narzędzia w sandboxie, np. blokowanie, linting lub audyt działań.\n\nTraktuj Flash Cyber jako ograniczony przepływ pracy bezpieczeństwa przez CodeMender, a nie jako ogólnie dostępny endpoint do łatania; jego wstępne wdrożenie jest ograniczone do rządów i zaufanych partnerów.\n\nUżywaj Flash-Lite do zadań wrażliwych na przepustowość i oceniaj jego koszt względem poprzednich wersji Flash-Lite, zamiast zakładać, że sama nazwa Lite decyduje o tańszym wyborze operacyjnym.",
+ "source_sha256": "4f390b4ac2ee95fc4a6a3bd90251114dbb692f20916fe1f34a4e8629e35a7073",
+ "summary": "Managed Agents ma teraz domyślny model Gemini 3.6 Flash i dodaje wybór modelu, hooki środowiska, kontrolę budżetu, zaplanowane wyzwalacze oraz dostęp w darmowym planie.",
+ "title": "Managed Agents dodaje domyślne Gemini 3.6 Flash i hooki sandboxa",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

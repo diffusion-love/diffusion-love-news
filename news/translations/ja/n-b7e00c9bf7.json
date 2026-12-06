@@ -1,0 +1,11 @@
+{
+ "id": "n-b7e00c9bf7",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "文書化されている Sentence Transformers の依存関係をインストールし、`trust_remote_code=True` を指定して `mistralai/mistral-multimodal-embed-1B` を読み込みます。\n\nテキスト、画像、動画の入力はそれぞれ別々にエンコードします。正規化された 1,024 次元のベクトルは、コサイン類似度で比較するか、最近傍検索のためにインデックス化します。\n\n動画では、フレームを時間順にサンプリングします。参考例では、等間隔の 16 フレームを使用しています。\n\n測定に基づく用途上の必要性から別の変換や解像度を正当化できない限り、既定の、縦横比を保つ `keep_ratio` 変換を 448 px のまま使用します。\n\n約 1 分を超える動画は分割するか集約して処理します。短い動画向けのモデルの適用範囲を、長い動画まで対応しているとみなしてはいけません。\n\n画像とテキストを組み合わせる場合は、埋め込みを別々に作成し、明示的な後期融合を使います。このリリースでは、混在した入力を一緒にエンコードすることはできません。",
+ "source_sha256": "4bb891774e24c1faec86700f723e27a4760d78af300df925ef235a47d2998a41",
+ "summary": "Mistral が 11 月 30 日に発表したのは、画像、短い動画、多言語テキストを共通の空間に埋め込むための、1.24B パラメータの Apache-2.0 エンコーダです。",
+ "title": "Mistral、Mistral Multimodal Embed（Clipstral）を公開",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

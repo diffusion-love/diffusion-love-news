@@ -1,0 +1,11 @@
+{
+ "id": "n-de48ccdd34",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Wybierz checkpoint do obciążenia: wydanie wskazuje 0.8B i 2B do dużych wolumenów, 4B i 9B jako ogólne punkty startowe, a 27B tam, gdzie błędna decyzja kosztuje więcej.\n\nUdostępniaj wagi BF16 zgodnie z udokumentowaną konfiguracją SGLang albo użyj obsługiwanego backendu vLLM lub llama.cpp przez adapter.\n\nPrzesyłaj kontekst w polu state oraz jedno lub więcej pytań Choice, Noul lub Score z kryteriami należącymi do aplikacji; odczytaj wybrany klucz i pełny rozkład prawdopodobieństwa z odpowiedzi.\n\nDla lokalnego wdrożenia skwantyzowanego użyj pasujących wag GGUF, projektora i tokenizera; uruchamiaj jeden serwer naraz, ponieważ udokumentowane przykłady SGLang i llama.cpp używają tego samego portu.\n\nTraktuj etykiety, kryteria i schematy promptów jako wersjonowaną logikę aplikacji; niejednoznaczne kryteria i brak kontekstu nadal mogą generować pewne, ale błędne odpowiedzi.\n\nUstawiaj progi automatycznego kierowania na podstawie reprezentatywnych, oznaczonych danych serwisowych, mierz pokrycie automatyczne i wskaźnik błędów przy każdym progu, a następnie waliduj wybrany próg na nowych przypadkach.\n\nKieruj przypadki o niskiej pewności do przeglądu przez człowieka i ponownie waliduj progi po zmianie checkpointu, kwantyzacji, schematu promptu, backendu lub mieszanki ruchu.\n\nOceniaj skwantyzowane checkpointy osobno: wynik dokładności ogólnej może maskować zmiany w kalibracji prawdopodobieństw lub w zachowaniu dla poszczególnych etykiet.",
+ "source_sha256": "a3c919ce54292b06bd7bb11ea0cb31b648e5700296dc44e051082895af901811",
+ "summary": "T-Decision-1 to pięciorozmiarowa rodzina na licencji Apache-2.0 wybierająca z opcji dostarczonych przez aplikację i zwracająca prawdopodobieństwa; podane wyniki przepustowości dotyczą jednego H100 w BF16 w SGLang.",
+ "title": "Wydano otwarte modele decyzyjne T-Decision-1",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

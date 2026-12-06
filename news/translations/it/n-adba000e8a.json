@@ -1,0 +1,11 @@
+{
+ "id": "n-adba000e8a",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Leggere la model card e il README a monte, quindi scegliere un'integrazione compatibile con un modello base pre-addestrato anziché con un flusso basato su chat template.\n\nPer Transformers, installare lo stack di riferimento documentato, caricare il tokenizer e il checkpoint causal-LM con remote code abilitato, pesi BF16 e device map automatica.\n\nPer il serving, usare una configurazione supportata di vLLM o SGLang e inviare richieste di completamento; validare il comportamento di generazione su prompt rappresentativi prima di collegare un'interfaccia rivolta agli utenti.\n\nPer gli esperimenti su Apple silicon, scaricare la conversione MLX separata in un ambiente isolato, ispezionare il suo codice personalizzato ed eseguire il suo esempio di inferenza limitato prima di farvi affidamento.\n\nTrattare l'output come completamenti grezzi del modello base: aggiungere controlli di post-addestramento e comportamentali per il compito di destinazione, quindi testarli prima dell'uso in produzione.\n\nUsare i protocolli WikiWebFacts e HardMultiQA rilasciati come input riproducibili per la valutazione fattuale in russo, ma aggiungere una valutazione indipendente per il dominio previsto.\n\nFissare e rivedere separatamente dai pesi a monte il codice di conversione della comunità e la revisione del sorgente; la conversione MLX esegue codice modello personalizzato locale e non implementa MTP.",
+ "source_sha256": "53c7d66a1d10a2598452b721a39e47cd7a72262b56cc36c076a0a06ad4887afc",
+ "summary": "La release include gli asset di valutazione fattuale in russo WikiWebFacts e HardMultiQA e i relativi protocolli.",
+ "title": "Pubblicati gli asset di ricerca di AliceAI-Foundation-80B-A3B-Base",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

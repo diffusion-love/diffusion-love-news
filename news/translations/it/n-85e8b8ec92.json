@@ -1,0 +1,11 @@
+{
+ "id": "n-85e8b8ec92",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Registra un piccolo set di ripetizioni vocali della parola di attivazione personalizzata scelta, sul dispositivo client.\n\nEstrai gli embedding acustici target di riferimento dallo strato finale dell'encoder Streaming Conformer, senza invocare il decoder di classificazione.\n\nEsegui la pipeline di inferenza in streaming su frame audio da 40 ms in arrivo con la cache key-value attiva, per calcolare in tempo reale la similarità rispetto agli embedding registrati.\n\nUsa la cache key-value durante l'inferenza Streaming Conformer per evitare l'overhead quadratico dell'auto-attenzione sulle CPU edge a basso consumo.\n\nConfronta le soglie del keyword spotter personalizzato con ampi corpora audio negativi e log di falsi attivazioni, per bilanciare la sensibilità di attivazione con i falsi allarmi.",
+ "source_sha256": "962f48905269c91e987afaf4cf5ff35eb0df15b3de3165cc2dfd5b7b669c4d8e",
+ "summary": "GigaEdge KWS è un modello di keyword spotting che sostituisce le frasi di attivazione fisse con parole di attivazione definite dall'utente sui dispositivi edge. Funzionalità: elabora l'audio in streaming tramite un encoder Streaming Conformer con cache key-value su frame da 40 ms, estrae gli embedding target da campioni vocali ripetuti senza il decoder di classificazione e funziona direttamente sui processori a basso consumo dei dispositivi. Il modello scala da 6 milioni a 30 milioni di parametri e richiede campioni di registrazione per configurare gli embedding target. Offre personalizzazione on-device per gli smart speaker senza trasmettere audio privato.",
+ "title": "GigaEdge KWS: rilevatore di parole di attivazione definite dall'utente basato su Streaming Conformer",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

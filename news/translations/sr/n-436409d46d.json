@@ -1,0 +1,11 @@
+{
+ "id": "n-436409d46d",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Proverite arhitekturu procesora i podršku skupa instrukcija da biste utvrdili da li hardver podržava AVX-512 VBMI proširenja.\n\nPregledajte verzije OpenJDK-a u radnim okruženjima za pogođena izdanja, uključujući 17.0.6+, 21, 25 i 27.\n\nInstalirajte zvanične bezbednosne pakete za ažuriranje dobavljača koji rešavaju CVE-2026-114938 i krpe HotSpot Base64 intrinsic za dekodiranje.\n\nDodajte startni flag -XX:-UseBASE64Intrinsics u JVM argumente da biste isključili ranjivu putanju dekodiranja u asemblerju ako odmah krpljenje nije moguće.\n\nKao primarno rešenje primenjujte ispravke runtime-a dobavljača, da biste sačuvali optimizovane performanse Base64 bez trajnog isključenja intrinsic-a.\n\nKoristite -XX:-UseBASE64Intrinsics kao hitnu operativnu privremenu meru u nekrpljenim kontejnerskim flotama izloženim nepoverljivim Base64 payload-ima.\n\nRevidirajte javne ulazne tačke mreže, kao što su autentifikacioni gateway-i, SAML endpoint-i i reverse proxy-ji koji obrađuju neautentifikovane Base64 tokene.",
+ "source_sha256": "008d7dd26a4cef225922cf2170c149b7308923e2a349f8cb1db8157114e8b40b",
+ "summary": "OpenJDK objavljuje zvanične krpe za grešku u Base64 intrinsic-u; operateri koji ne mogu odmah da nadograde mogu primeniti runtime flag -XX:-UseBASE64Intrinsics.",
+ "title": "Objavljene zvanične krpe i zaobilazna rešenja za Java4Shell ranjivost",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-6770e680b6",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Pobierz kompletny 14-warstwowy checkpoint safetensors (z tokenizerem i preprocesorem) ze strony modelu XPENG-AI/X-AuT i uruchom samodzielny skrypt wnioskowania (infer_xaut.py w repozytorium GitHub), aby transkrybować lokalne audio.\n\nAby dostosować model, użyj minimalnego przepisu LoRA do fine-tuningu i przykładowych manifestów z repozytorium (folder xaut-ft-simple). To przepis w stylu Stage-2, a nie pełny prywatny pipeline treningowy.\n\nJawnie sprawdzaj pary warstw krótkimi przebiegami odzyskiwania na ustalonym zbiorze deweloperskim. Interakcje w parach nie były addytywne, więc nie zakładaj, że rankingi pojedynczych warstw ani reguła, że sąsiednie warstwy są bezpieczniejsze, są wiarygodne.\n\nPrzycinaj stopniowo (18 do 16 do 14), a nie jednym krokiem. Przy tym samym nominalnym budżecie odzyskiwania dało to 5.75% błędu makro wobec 6.73% przy bezpośrednim przycinaniu.\n\nUważaj na błędy usunięcia i przedwczesne przewidywania końca sekwencji po usunięciu warstw. Usunięcie zmienia osadzenia, które konsumuje dekoder, więc odzyskiwanie powinno celować w ten interfejs.\n\nSprawdź licencję przed wdrożeniem: model na Hugging Face jest oznaczony jako cc-by-nc-4.0, czyli do użytku niekomercyjnego.",
+ "source_sha256": "0fe1bb3fcd39b8481f689f75c3c9c7bab2e83c6429981803bfee8b92a390dd81",
+ "summary": "X-AuT firmy XPeng usuwa cztery bloki enkodera, a jakość odzyskuje przez destylację z Qwen3-ASR-1.7B. Parametry audio-towera spadają o 20.70%, a opóźnienie enkodera PPU w pojeździe o 21.4%, podczas gdy błąd makro rośnie z 5.61% do 5.75%. Checkpoint 14-warstwowy i przykład LoRA są publiczne.",
+ "title": "X-AuT kompresuje enkoder audio Qwen3-ASR-0.6B z 18 do 14 warstw",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

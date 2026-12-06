@@ -1,0 +1,11 @@
+{
+ "id": "n-6c8fdcc4b5",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Foundation-1 のチェックポイントと model_config.json をダウンロードし、両方を同じモデル用サブフォルダに置いてから、RC Stable Audio Tools でそのモデルを選択します。\n\nPython 3.10 と固定版の依存関係で RC Stable Audio Tools をローカル実行し、python run_gradio.py で Gradio インターフェースを起動します。\n\n楽器またはサブファミリー、音色、音楽的な振る舞い、FX、キー、小節数、BPM からプロンプトを組み立てます。小節数と BPM を含めると、要求された長さが意図したループ構造と一致します。\n\n演奏可能な楽器にする場合は、Keybed ワークフローで音程ごとのサンプルを生成し、組み上がったキーベッドを DecentSampler または SFZ として書き出します。\n\n広いジャンル表現ではなく、構造化された語彙を使います。明確な楽器の識別子から始め、音色を表す記述子を1〜3個加え、その後に音楽的構造、キー、小節数、BPM を書きます。\n\n生成時間は要求された小節数と BPM に合わせます。公開元は、タイミングの整合を扱うため RC Stable Audio Tools を推奨しています。\n\n短いループやワンショットの品質が重要な場合は Samples チェックポイントを、音程をまたぐ音色の一貫性が必要な場合は Keybeds チェックポイントを使います。公開元によると、キーベッド向けの長い学習は、その一貫性と引き換えに幅広いループ品質を一部犠牲にします。",
+ "source_sha256": "d21c0a630534a16725f8e8e9746b6c22643d45208f4651e8cab6d7463a1e0daa",
+ "summary": "Foundation-1 は、プロデューサー向けの構造化されたオーディオ・サンプル生成を提供します。ループ素材と、サンプラー音源への書き出し手順が文書化されています。",
+ "title": "音楽制作向けモデルファミリー Foundation-1 が公開",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

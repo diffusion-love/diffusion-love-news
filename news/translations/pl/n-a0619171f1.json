@@ -1,0 +1,11 @@
+{
+ "id": "n-a0619171f1",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Wybierz Opus 5.5 do długotrwałego agentowego developmentu, złożonych analiz lub wieloetapowej pracy z narzędziami; do tanich masowych zapytań porównaj Sonnet i Haiku.\n\nW Claude API podaj stały identyfikator modelu claude-opus-5-5 bez sufiksu daty; dla Bedrock, Google Cloud i Microsoft Foundry użyj identyfikatora odpowiedniej platformy.\n\nNie przekazuj ręcznego budżetu thinking i nie wyłączaj thinking: pozostaw pole thinking puste albo ustaw adaptive, a głębokość reguluj parametrem effort od low do max.\n\nUżywaj tool_choice auto lub none; model odrzuca wymuszone any i tool. Dla gwarantowanego schematu narzędzia zastosuj strict tool use.\n\nDla computer use w Claude API i Google Cloud przełącz się na computer_toolset_20260801; stary computer_20251124 zwraca tam błąd 400, choć nadal działa w Bedrock.\n\nDla powtarzanych długich kontekstów włącz prompt caching; minimalna część promptu do zapisania w cache to 512 tokenów, a odczyt z cache kosztuje 0,20 $ za milion tokenów.\n\nPo migracji ponownie uruchom własne ewaluacje na każdym poziomie effort, ponieważ rozkład obliczeń się zmienił, a domyślny effort dla Opus 5.5 to medium.\n\nPrzy kontynuowaniu rozmowy zachowuj bloki thinking razem z odpowiedziami: rozumowanie modelu jest powiązane z historią dialogu i musi być poprawnie przekazywane między turami.\n\nDo taniego przetwarzania asynchronicznego użyj Message Batches, a fast mode włączaj tylko tam, gdzie skrócenie opóźnienia uzasadnia podwojone ceny tokenów.\n\nZaktualizuj Claude Code przynajmniej do wersji wymaganej przez serwer modelu; użytkownicy starych stabilnych buildów dostawali claude_code_version_too_old i błąd 400.\n\nDla zadań związanych z bezpieczeństwem zaplanuj obsługę odmów i rezerwowy ręczny przegląd: użytkownik zgłosił, że model znalazł możliwą podatność, ale dalsze badanie zatrzymały zabezpieczenia cyber.",
+ "source_sha256": "d7923cce3b9e76ca77739a28faa5445cb1a11867a2aa7b4d112fb484377bd85e",
+ "summary": "Standardowe API kosztuje 4 $ / 20 $ za milion tokenów, a fast mode 8 $ / 40 $; zabezpieczenia obejmują cyberbezpieczeństwo, biologię i ochronę przed destylacją.",
+ "title": "Claude Opus 5.5 dostaje tryby standardowy i fast",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

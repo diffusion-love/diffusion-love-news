@@ -1,0 +1,11 @@
+{
+ "id": "n-d8c58ce3d2",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "`uv pip install \"transformers[torch]\"` で PyTorch の stable extra をインストールするか、別のバックエンド向けのインストール手順に従ってください。\n\nタスクパイプラインと Hub のモデルで推論を開始し、ワークロードに制御が必要になった時点で、タスク固有のモデルおよびプロセッサ API に置き換えてください。\n\n互換性のあるアーキテクチャは、`from_pretrained()` を使って `AutoModel`、`AutoConfig`、`AutoTokenizer` 経由で読み込んでください。Auto クラスは指定されたモデルからアーキテクチャを推定します。\n\n以前のカーネル動作を維持する必要があるアップグレードでは、`from_pretrained` に `use_kernels=False` を渡してください。そうでなければ、対象ハードウェア上で新しいデフォルトをテストしてください。\n\nv5 のコードを書く、またはアップグレードする前に、インストール済みのバージョンを確認し、対応するバージョン別ドキュメントと v5 移行ガイドを読んでください。古い API に頼らないでください。\n\n選択した各モデルの Hub モデルカードを読んでください。モデルには特定の引数や最低限の Transformers バージョンが必要な場合があります。\n\nアップグレード後は Molmo2 の動画キャッシュを再生成してください。フレームサンプリングの結果が以前のリリースと異なることがあるためです。",
+ "source_sha256": "f150258312997749edc9d39e53d007b9c60024550eda95c9ca461bce7fbb6f65",
+ "summary": "Transformers v5.25.0 は、対応アーキテクチャを拡充し、kernels パッケージとカーネル読み込みを通常のインストール経路にし、Molmo2 の動画フレームとプーリングインデックスの動作を変更しました。",
+ "title": "Transformers v5.25.0、カーネルの既定値と Molmo2 の動作を変更",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

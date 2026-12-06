@@ -1,0 +1,11 @@
+{
+ "id": "n-e975d94bea",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Blackwell コンシューマ GPU（GB10、sm_121、または RTX 50 シリーズ、sm_120）を使用してください。`git clone https://github.com/IST-DASLab/disaggregated-llama.cpp.git llama.cpp && cd llama.cpp` でフォークをクローンします。\n\nCUDA でビルドします: `cmake -B build -DLLAMA_BUILD_BORINGSSL=ON -DGGML_CUDA=ON -DCMAKE_BUILD_TYPE=Release` を実行し、続けて `cmake --build build -j` を実行します。\n\nデコーダと prefill リポジトリを指定してサーバーを起動します: `./build/bin/llama-server -ngl 99 -hf unsloth/Qwen3.8-27B-GGUF:IQ1_S --odp-blocks ISTA-DASLab/Qwen3.8-27B-disaggregated-NVFP4-prefill`。両方の部分は Hub からダウンロードされ、prefill の亜種はデコーダに応じて選ばれます。ローカルのデコーダを使う場合は、`-hf ...` を `-m path/to/decoder.gguf` に置き換えてください。\n\n各 prefiller の亜種は、学習に使われたデコーダの GGUF と組み合わせてください。各 prefiller は特定のデコードのチェックポイント 1 つを補完するためです。サーバーログの 'odp: prefill variant ...' の行を確認し、どの亜種が選ばれたかを確かめてください。\n\nマイクロバッチ（-ub）はそのままにしてください。チェックポイントをバッチごとに 1 回ストリーミングするため 8192 に引き上げられており、バッチを小さくすると SSD からの読み込みが増えます。\n\nベンチマーク時は `-cram 0 -ctxcp 0` を指定してください。指定しないと、サーバーは再帰状態をスナップショットするためにプロンプトを分割し、分割のたびに SSD からチェックポイント全体が再ストリーミングされます。\n\nCUDA アーキテクチャを固定する場合は 120a または 121a を使ってください。単なる 120/121 や 120f ファミリーでは、ブロックスケール付き FP4 MMA のアセンブルに失敗します。",
+ "source_sha256": "a01e960f53458afd97218bfb3fa725f9fde160f722690d1b4afb04e61cedad00",
+ "summary": "研究者たちは、SSD からストリーミングし、1–2ビットの GGUF デコーダと組み合わせる Qwen3.8-27B 用の NVFP4 prefill チェックポイントを公開しました。モデルカードによると、公開されたカーネルでおよそ 1.3x の高速化が得られ、prefiller は強い量子化で失われた精度のおよそ半分を回復します。",
+ "title": "分離型量子化：prefill と decode を異なる量子化で分割",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

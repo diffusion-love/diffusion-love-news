@@ -1,0 +1,11 @@
+{
+ "id": "n-5051cdd5f4",
+ "lang": "pt-BR",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Prepare o ambiente Linux documentado com Conda, um driver NVIDIA compatível com CUDA 12.4, três GPUs físicas e um executável compatível com Codex que suporte app-server --stdio, já autenticado.\n\nClone o repositório, crie o ambiente Conda a partir de environment.yml e ative o ambiente gander.\n\nBaixe o MiniCPM-o 4.5, o par de checkpoints do Gander e o faster-whisper large-v3; selecione um par Thinker e Talker compatível.\n\nCopie serve.example.yaml para serve.local.yaml e substitua os caminhos de modelo, checkpoint, ASR, workspace e executável do Brain por caminhos absolutos locais.\n\nExecute ./scripts/serve.sh --check-config antes de carregar os pesos, depois inicie o serviço e verifique a prontidão do runtime e do ASR pelos endpoints de saúde locais documentados.\n\nMantenha os checkpoints Thinker/Talker correspondentes do MiniCPM-o 4.5 e do Gander documentados; a substituição direta por MiniCPM-o-4_5-awq não é suportada, porque a composição atual dos checkpoints e o redimensionamento dos embeddings são incompatíveis com suas camadas quantizadas empacotadas.\n\nPara acesso remoto pelo navegador, faça proxy das rotas HTTP e WebSocket por HTTPS, para que as permissões de mídia do navegador e as conexões de streaming funcionem corretamente.\n\nPara sessões longas, atualize para a correção de sliding window, mantenha as configurações de contexto de 128 unidades documentadas e configure keepalive de WebSocket e os timeouts do proxy upstream ou do load balancer para a duração pretendida da sessão.",
+ "source_sha256": "2b97ff79375f9d5c15e8cb20ac59cf062eddedffcf94c433fec0c7f1aabef131",
+ "summary": "O Gander lançou seu sistema de interação multimodal full-duplex, baseado no MiniCPM-o 4.5, para entrada contínua de fala, vídeo e texto, com um runtime de agente separado para tarefas mais longas.",
+ "title": "Agente de interação multimodal Gander lançado",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

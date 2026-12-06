@@ -1,0 +1,11 @@
+{
+ "id": "n-00e5e9dd3a",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Zainstaluj węzły niestandardowe, klonując ComfyUI-piFlow do katalogu custom_nodes ComfyUI albo instalując go przez ComfyUI-Manager (wymaga ComfyUI v0.45.0 lub nowszego).\n\nPobierz destylowane adaptery pi-H3 z Hugging Face (np. checkpointy DWD 2-krokowe lub 4-krokowe z optymalizacją int8_convrot) i umieść je w katalogu models ComfyUI obok wag bazowego modelu MiniMax H3.\n\nZaładuj dołączone szablony workflow z ComfyUI-piFlow/workflows/ (np. pi-H3.json lub pi-H3-DWD.json) na kanwę ComfyUI.\n\nUstaw prompt tekstowy, rozdzielczość do 768p i opcjonalne warunki pierwszej lub ostatniej klatki, a następnie wykonaj próbkowanie w 2–4 krokach, aby wygenerować wideo z dźwiękiem zsynchronizowanym z obrazem.\n\nAlternatywnie przetestuj model interaktywnie, bez lokalnej konfiguracji, używając oficjalnego Space na Hugging Face.\n\nUżywaj wariantu DWD (Decoding Without a Decoder), aby wyeliminować narzut dekodowania VAE wideo i uzyskać maksymalną szybkość generacji.\n\nPrzy wdrożeniu w środowiskach ComfyUI wybieraj adaptery zoptymalizowane przez int8_convrot, aby zmniejszyć zużycie pamięci przy zachowaniu wierności 768p.\n\nPrzed uruchomieniem workflow ComfyUI-piFlow upewnij się, że ComfyUI jest zaktualizowany do wersji v0.45.0 lub wyższej, aby uniknąć niezgodności węzłów niestandardowych.\n\nDo szybkiego prototypowania i przeglądów wersji roboczych używaj próbkowania 2-krokowego, a przy wyższej spójności ruchu i szczegółach czasowych przełączaj się na 4-krokowe.",
+ "source_sha256": "d8013b030710ab3e4cc92e745809aaf834b16a17cc1c5766ae0ef2f3d6bc828e",
+ "summary": "Lakonik opublikował pi-H3, otwarty projekt destylujący MiniMax H3 do szybkiego generatora wideo 768p działającego w 2–4 krokach próbkowania. Architektura wprowadza Decoding Without a Decoder (DWD), które omija dekodowanie VAE wideo, przewidując piksele bezpośrednio w ostatnim kroku. Wagi adapterów są na Hugging Face, kod w LakonLab, węzły w ComfyUI-piFlow, a demo jako interaktywne Space na Hugging Face.",
+ "title": "Lakonik publikuje otwarty, destylowany model wideo pi-H3",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-00e5e9dd3a",
+ "lang": "pt-BR",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Instale os nós personalizados clonando o ComfyUI-piFlow no diretório custom_nodes do ComfyUI ou instalando-o via ComfyUI-Manager (requer ComfyUI v0.45.0 ou posterior).\n\nBaixe os adaptadores destilados pi-H3 (como os checkpoints DWD de 2 ou 4 passos com otimização int8_convrot) do Hugging Face e coloque-os no diretório de modelos do ComfyUI, junto com os pesos do modelo base MiniMax H3.\n\nCarregue os templates de workflow incluídos em ComfyUI-piFlow/workflows/ (como pi-H3.json ou pi-H3-DWD.json) na tela do ComfyUI.\n\nConfigure o prompt de texto, a resolução de até 768p e as condições opcionais de imagem do primeiro ou último quadro, e depois execute a amostragem com 2 a 4 passos para gerar vídeo com áudio sincronizado.\n\nComo alternativa, teste o modelo de forma interativa, sem configuração local, usando o Space oficial no Hugging Face.\n\nUse a variante de checkpoint DWD (Decoding Without a Decoder) para eliminar o custo da decodificação VAE de vídeo e obter a máxima velocidade de geração.\n\nSelecione os adaptadores otimizados com int8_convrot ao implantar em ambientes ComfyUI para reduzir o consumo de memória e manter a fidelidade de 768p.\n\nGaranta que o ComfyUI esteja atualizado para a versão v0.45.0 ou superior antes de executar os workflows do ComfyUI-piFlow, para evitar incompatibilidades dos nós personalizados.\n\nUse amostragem de 2 passos para prototipagem rápida e revisões de rascunho, e mude para 4 passos quando for necessária maior coerência de movimento e detalhe temporal.",
+ "source_sha256": "d8013b030710ab3e4cc92e745809aaf834b16a17cc1c5766ae0ef2f3d6bc828e",
+ "summary": "A Lakonik publicou o pi-H3, um projeto aberto que destila o MiniMax H3 em um gerador de vídeo rápido em 768p, operando em 2 a 4 passos de amostragem. A arquitetura introduz o Decoding Without a Decoder (DWD), que contorna a decodificação VAE de vídeo ao prever os pixels diretamente no passo final. O projeto disponibiliza pesos de adaptadores no Hugging Face, código no LakonLab, nós personalizados no ComfyUI-piFlow e uma demonstração interativa em Space do Hugging Face.",
+ "title": "Lakonik lança o modelo de vídeo destilado pi-H3, de código aberto",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

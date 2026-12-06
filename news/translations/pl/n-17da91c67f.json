@@ -1,0 +1,11 @@
+{
+ "id": "n-17da91c67f",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Zacznij od bazowej polityki wytrenowanej na danych z teleoperacji (strona używa π0.5). Zbieraj rzeczywiste trajektorie i zachowuj zapisane stany modelu świata dla ich punktów decyzyjnych.\n\nUruchom przeszukiwanie z cofaniem doświadczeń: przywracaj zapisane stany modelu świata z rzeczywistych i symulowanych prób, testuj inne porcje akcji i pozwól MCTS przeznaczyć więcej budżetu na decyzje, w których różne akcje prowadzą do różnych wyników.\n\nPorównuj wyniki gałęzi rodzeństwa startujących z tego samego stanu i wykorzystuj te porównania jako etykiety na poziomie akcji do poprawy polityki, bez modelu wartości.\n\nKontynuuj zbieranie rzeczywistych danych podczas trenowania polityki i używaj ich do dostrajania modelu świata (GE-Sim 2.0), aby późniejsze przeszukiwania działały na dokładniejszym symulatorze.\n\nAktualizuj model świata nowo zebranymi rzeczywistymi danymi podczas trenowania polityki. Autorzy podają niższy błąd open-loop (19.52 do 12.96) i wyższy wskaźnik sukcesu w Ball Tossing (26.67% do 40.00%) niż przy zamrożonym modelu świata.\n\nPorównując z wcześniejszymi metodami, uruchamiaj je na tym samym modelu świata i tej samej polityce startowej. Autorzy zreimplementowali RISE na GE-Sim 2.0, aby różnica wynikała z przeszukiwania z cofaniem i nadzoru o strukturze drzewa.",
+ "source_sha256": "a802204a339b647b866db2786e2ba828f1b78b7e85704db09be603716ad983ca",
+ "summary": "Rollback przywraca zapisane stany modelu świata, rozgałęzia się na alternatywne porcje akcji i korzysta z MCTS oraz porównań gałęzi rodzeństwa, aby uzyskać etykiety na poziomie akcji bez modelu wartości. Na dwuramiennym robocie Genie-02 pokonał najsilniejszy baseline o 10.67 do 11.85 punktu w Jenga, Ball Tossing i Tabletop Curling.",
+ "title": "AgiBot Research przedstawia Rollback, RL w modelu świata bez modelu wartości",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

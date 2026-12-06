@@ -1,0 +1,11 @@
+{
+ "id": "n-d8c58ce3d2",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Pasang extra PyTorch yang stabil dengan `uv pip install \"transformers[torch]\"`, atau ikuti panduan instalasi untuk backend lain.\n\nMulai inferensi dengan pipeline tugas dan model dari Hub, lalu ganti dengan API model dan processor khusus tugas ketika beban kerja membutuhkan kontrol.\n\nMuat arsitektur yang kompatibel melalui `AutoModel`, `AutoConfig` atau `AutoTokenizer` dengan `from_pretrained()`; kelas Auto menyimpulkan arsitektur dari model yang diberikan.\n\nUntuk peningkatan yang harus mempertahankan perilaku kernel sebelumnya, berikan `use_kernels=False` ke `from_pretrained`; jika tidak, uji default baru pada perangkat keras target.\n\nSebelum menulis atau meningkatkan kode v5, periksa versi yang terpasang, baca dokumentasi versi yang sesuai dan panduan migrasi v5, alih-alih mengandalkan API lama.\n\nBaca model card di Hub untuk setiap model yang dipilih, karena model dapat memerlukan argumen tertentu atau versi Transformers minimum.\n\nBangkitkan ulang cache video Molmo2 setelah peningkatan, karena hasil pengambilan frame dapat berbeda dari rilis sebelumnya.",
+ "source_sha256": "f150258312997749edc9d39e53d007b9c60024550eda95c9ca461bce7fbb6f65",
+ "summary": "Transformers v5.25.0 memperluas arsitektur yang didukung, menjadikan paket kernels dan pemuatan kernel sebagai jalur pemasangan normal, serta mengubah perilaku frame video dan indeks pooling Molmo2.",
+ "title": "Transformers v5.25.0 mengubah default kernel dan perilaku Molmo2",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

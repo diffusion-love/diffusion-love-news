@@ -1,0 +1,11 @@
+{
+ "id": "n-0069da733a",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "SDXL互換のControlNetチェックポイントを読み込み、SDXLベースモデル、ControlNet、必要に応じてVAEを指定して StableDiffusionXLControlNetPipeline を構築してください。\n\nチェックポイントが対象とする信号（Cannyエッジや深度マップなど）に合った制御画像を用意し、プロンプトとともにパイプラインに渡します。\n\nカスタムのSDXLアダプターを作る場合は、SDXLベースモデルに対して train_controlnet_sdxl.py で学習し、保存したControlNetをSDXLパイプラインに読み込んで推論します。\n\nまず controlnet_conditioning_scale を調整してください。公式のSDXLの例では0.5が使われており、APIでは各ControlNetに個別のスケールを指定できます。\n\n制御信号をノイズ除去の一部の区間だけに適用したい場合は、control_guidance_start と control_guidance_end を使ってください。\n\nローカルでSDXL ControlNetの学習または推論を行う際は、依存関係がインストールされている場合にのみメモリ効率の良いアテンションを使い、メモリが不足する場合はCPUオフロードを使ってください。",
+ "source_sha256": "47a310cd72ed84a3286cadc89d1d9a6103da8d51608423ed239b84f14214c12a",
+ "summary": "Diffusers 0.39.0は、新しいパイプラインとコアの更新でライブラリを拡張しました。詳細な注記にはControlNetのテストの修正が含まれますが、ControlNet SDXLのパイプラインやチェックポイントの変更については明記されていません。",
+ "title": "Diffusers 0.39.0、ControlNetのテスト保守を含む",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

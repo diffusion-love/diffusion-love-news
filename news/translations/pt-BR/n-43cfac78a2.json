@@ -1,0 +1,11 @@
+{
+ "id": "n-43cfac78a2",
+ "lang": "pt-BR",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Clone o repositório de inferência, instale seus requisitos e o pacote em modo editável e, em seguida, carregue o checkpoint do Hugging Face.\n\nExecute o infer.py com uma imagem e uma instrução de grounding; solicite caixas e máscaras quando for necessária a saída por região.\n\nUse a sobreposição salva ou a saída por máscara para inspecionar as regiões previstas antes de integrá-las a um fluxo posterior.\n\nPara servir o modelo, inicie processos separados do vLLM para geração de texto e para decodificação de máscaras e, depois, consulte ambos pelo cliente fornecido.\n\nProvisione hardware CUDA com suporte a bfloat16 e FlashAttention-2 antes de tentar a inferência.\n\nMantenha o mesmo valor de MAX_PIXELS nos dois serviços vLLM e execute o cliente na mesma máquina, pois ele passa o caminho da imagem para o serviço de máscaras.\n\nValide as máscaras da resposta final separadamente das máscaras emitidas durante o raciocínio: o caminho de inferência fornecido exclui do overlay final as máscaras dentro de blocos think.\n\nUse um diretório de saída novo para cada experimento de fine-tuning e preserve a revisão registrada do modelo-base ao retomar ou mesclar adaptadores.",
+ "source_sha256": "74da53846b896a32a44bb2b86e634cabe03fd1e929fe4a6f4174edf2e23ca897",
+ "summary": "Os materiais públicos do projeto descrevem o Xiaomi Lens-0 como um modelo baseado no Qwen3.5 que pode devolver caixas delimitadoras e máscaras de pixel para regiões de imagem; os pesos e o código são publicados separadamente.",
+ "title": "Materiais do Xiaomi Lens-0 descrevem um modelo de grounding de 4B",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

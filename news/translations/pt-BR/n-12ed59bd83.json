@@ -1,0 +1,11 @@
+{
+ "id": "n-12ed59bd83",
+ "lang": "pt-BR",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Clone o repositório oficial em https://github.com/nv-tlabs/dvlt e instale as dependências de ambiente necessárias de PyTorch e DINOv2.\n\nBaixe o checkpoint pré-treinado de 117M do repositório nvidia/dvlt no Hugging Face.\n\nExecute o script de inferência multivista em um conjunto não posicionado de imagens RGB ou quadros de vídeo, escolhendo o número de passos recorrentes K de acordo com o orçamento de computação disponível.\n\nExtraia os mapas de profundidade por pixel, as máscaras de confiança, os parâmetros intrínsecos e extrínsecos da câmera e as nuvens de pontos 3D derivadas dos raios, para uso posterior em splatting de Gaussianas 3D ou reconstrução de malhas.\n\nConfigure o número de passos recorrentes K entre 8 e 16 no momento da inferência, para equilibrar precisão da reconstrução e latência sem carregar checkpoints diferentes.\n\nFiltre as previsões de profundidade de baixa confiança usando as máscaras de confiança por pixel antes da fusão geométrica multivista.\n\nGaranta que os conjuntos de imagens RGB mantenham sobreposição visual adequada entre as vistas, para otimizar a consistência geométrica entre as passagens recorrentes do transformer.",
+ "source_sha256": "0aa2c92f30e12c4e6d08973f9540ca971f3ed7374134cda0e6e45174952c7ce7",
+ "summary": "NVIDIA Research, ETH Zurich e Universidade de Toronto lançaram o Déjà View (DVLT), um transformer recorrente de código aberto para reconstrução 3D multivista feed-forward. Com arquitetura de 117 milhões de parâmetros, pesos amarrados e um número de passos de refinamento K ajustável em tempo de inferência, o modelo prevê profundidade por pixel, confiança, mapas de raios e poses de câmera; código e pesos estão disponíveis no GitHub e no Hugging Face.",
+ "title": "NVIDIA Research lança o modelo aberto de reconstrução 3D Déjà View (DVLT)",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

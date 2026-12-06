@@ -1,0 +1,11 @@
+{
+ "id": "n-5051cdd5f4",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Prepara l'ambiente Linux documentato con Conda, un driver NVIDIA compatibile con CUDA 12.4, tre GPU fisiche e un eseguibile compatibile con Codex che supporti app-server --stdio, già autenticato.\n\nClona il repository, crea l'ambiente Conda da environment.yml e attiva l'ambiente gander.\n\nScarica MiniCPM-o 4.5, la coppia di checkpoint Gander e faster-whisper large-v3; seleziona una coppia Thinker e Talker corrispondente.\n\nCopia serve.example.yaml in serve.local.yaml e sostituisci i percorsi di modello, checkpoint, ASR, workspace ed eseguibile Brain con percorsi assoluti locali.\n\nEsegui ./scripts/serve.sh --check-config prima di caricare i pesi, poi avvia il servizio e verifica la prontezza di runtime e ASR tramite gli endpoint di health locali documentati.\n\nMantieni la coppia di checkpoint MiniCPM-o 4.5 e Gander Thinker/Talker corrispondenti documentati; la sostituzione diretta con MiniCPM-o-4_5-awq non è supportata, perché la composizione attuale dei checkpoint e il ridimensionamento degli embedding sono incompatibili con i suoi layer quantizzati impacchettati.\n\nPer l'accesso da browser remoto, fai passare entrambe le rotte HTTP e WebSocket attraverso HTTPS, così i permessi multimediali del browser e le connessioni in streaming funzionano correttamente.\n\nPer le sessioni estese, aggiorna alla correzione della sliding window, mantieni le impostazioni di contesto documentate a 128 unità e configura il keepalive WebSocket e i timeout del proxy upstream o del load balancer per la durata prevista della sessione.",
+ "source_sha256": "2b97ff79375f9d5c15e8cb20ac59cf062eddedffcf94c433fec0c7f1aabef131",
+ "summary": "Gander ha rilasciato il suo sistema di interazione multimodale full-duplex basato su MiniCPM-o 4.5, per input continuo di voce, video e testo, con un runtime agente separato per compiti più lunghi.",
+ "title": "Rilasciato l'agente di interazione multimodale Gander",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

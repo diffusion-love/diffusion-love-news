@@ -1,0 +1,11 @@
+{
+ "id": "n-eeaac394a0",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Hugging FaceからYue2-3B GGUFリポジトリをダウンロードし、audio.cppをビルドしてください。audiocpp_cliを --task gen --family yue2 --model <YUE2_GGUF> --backend cuda で実行し、スタイルと歌詞は --request-option と --text で渡します。\n\nVRAMの少ないQ4_0の重みを使う場合は、--session-option yue2.model_gguf=yue2-3b-q4_0.gguf と --session-option yue2.vae_gguf=yue2-vae-f16.gguf を追加してください。Q8_0を使う場合は、同じF16 VAEと組み合わせて yue2-3b-q8_0.gguf を指定します。\n\n測定されたVRAMの削減効果を得るには、量子化された本体モデル（Q8_0またはQ4_0）をF16 VAEと組み合わせてください。モデルカードでは、同じプロンプトとシードでの量子化出力とBF16を比較しています。量子化方式を選ぶ前に、その比較ファイルを聴き比べてください。\n\n商用利用の前にライセンスを確認してください。モデルカードでは、GGUFリポジトリは cc-by-nc-4.0 とされ、上流のライセンスが参照されています。",
+ "source_sha256": "4c4620daeedba1857e0f8942475f1b2c454f5fffd17276794d740c9e90984fa4",
+ "summary": "audio.cppがYuE2-3Bに対応し、Q8_0とQ4_0のGGUF重みが利用可能になりました。プロジェクトのRTX 5090でのテストでは、ピークVRAMが約12.5GB（BF16）から約8.9GB（Q8_0）、約7.8GB（Q4_0）に減少しました。",
+ "title": "YuE2音楽モデル、audio.cppでGGUF版が動作しVRAM使用量を削減",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

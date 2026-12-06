@@ -1,0 +1,11 @@
+{
+ "id": "n-ba48bf042f",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Dodaj marketplace poleceniem `/plugin marketplace add artwist-polyakov/polyakov-claude-skills`, a następnie zainstaluj skill poleceniem `/plugin install yandex-direct`. Alternatywnie skopiuj folder skilla do ~/.claude/skills/ (globalnie) lub .claude/skills/ (dla projektu).\n\nUzyskaj dostęp do Direct API. Utwórz aplikację OAuth z uprawnieniem direct:api i zapisz jej ClientID. Na tym samym koncie złóż wniosek w ustawieniach Direct API, wybierając pełny dostęp. Następnie uzyskaj token użytkownika.\n\nSkopiuj config/.env.example do config/.env i uzupełnij YANDEX_DIRECT_TOKEN oraz, jeśli to potrzebne, YANDEX_DIRECT_ACCOUNT. Wartość konta to login klienta, na przykład parametr ulogin w adresie kabinetu. Następnie zweryfikuj poleceniami `uv run scripts/whoami.py` i `uv run scripts/accounts.py`.\n\nNigdy nie wypisuj pliku .env, tokenu ani nagłówka Authorization w rozmowie, logach debugowania ani w linii poleceń.\n\nPracując z kilkoma kontami reklamowymi lub uruchamiając polecenia równolegle, przekazuj jawnie --account. Dzięki temu polecenia nie zależą od zapisanego wyboru ustawionego przez `accounts.py --use`.\n\nW wniosku do API opisz narzędzie uczciwie. Sugerowany wzorzec: przed każdym zapisem pokazuje 'było → będzie', wykonuje zadanie zatwierdzone przez użytkownika, ponownie odczytuje dane i raportuje rzeczywisty wynik. Nie wykonuje operacji finansowych i trzyma token lokalnie.",
+ "source_sha256": "ad3dc9d42f4f3e1b7206a1b8f7b5cf39aa2b61485219e23891da631fc8cef4c4",
+ "summary": "Do repozytorium polyakov-claude-skills dodano otwartoźródłowy skill Yandex.Direct. Można go zainstalować jako plugin yandex-direct. Jego użycie wymaga zarejestrowanej aplikacji OAuth z uprawnieniem direct:api, zatwierdzonego wniosku do Direct API oraz tokenu użytkownika.",
+ "title": "Skill Yandex.Direct dla agentów AI opublikowany po sześciu miesiącach opóźnienia",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

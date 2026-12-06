@@ -1,0 +1,11 @@
+{
+ "id": "n-00765ae6ae",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Sklonuj repozytorium i zainstaluj zależności projektu, aby przygotować lokalne środowisko ewaluacyjne.\n\nPobierz wstępnie wytrenowane wagi detektora Whisper-small base lub v3-lite z oficjalnej kolekcji Hugging Face.\n\nPrzekaż pliki audio z mową po angielsku lub rosyjsku do potoku wnioskowania z przesuwnym oknem, aby uzyskać predykcje wielozadaniowych degradacji dla każdej klatki z rozdzielczością 20 ms.\n\nFiltruj lub segmentuj zbiory danych mowy progami sigmoidalnymi właściwymi dla każdej kategorii przed trenowaniem modeli ASR lub TTS.\n\nUżywaj modelu Whisper-small o 88M parametrach, gdy priorytetem jest dokładność klasyfikacji subtelnych degradacji, a model v3-lite o 1.3M parametrach zarezerwuj dla potoków filtrowania o dużej przepustowości lub ograniczonych zasobach.\n\nStosuj niezależne progowanie prawdopodobieństwa dla każdej kategorii degradacji zamiast polegać na zagregowanym wyniku, ponieważ wiele wad występuje jednocześnie w tym samym segmencie audio.\n\nOgranicz ocenę mowy wejściowej do angielskiego i rosyjskiego albo zweryfikuj wydajność domenową przed wdrożeniem dla nieobsługiwanych języków.",
+ "source_sha256": "f7762be5f808c4cd5d9b836cd6785d4523387937c84add04c8465a68033345f8",
+ "summary": "AADD publikuje na otwartej licencji klasyfikator jakości mowy, który wykrywa 12 typów degradacji co 20 ms w nagraniach po angielsku i rosyjsku; oferuje checkpointy Whisper-small i v3-lite o 1.3M parametrach.",
+ "title": "Opublikowano otwarty detektor degradacji mowy AADD",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

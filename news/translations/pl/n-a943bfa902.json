@@ -1,0 +1,11 @@
+{
+ "id": "n-a943bfa902",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Załaduj potok ekstrakcji cech audio i tekstu za pomocą open_clip z wstępnie wytrenowanym checkpointem CLAP2, aby zainicjować wielomodalną przestrzeń osadzeń.\n\nWyodrębnij znormalizowane osadzenia audio z lokalnej biblioteki muzycznej, przetwarzając przebiegi audio przez enkoder audio o zmiennej długości bez ręcznego dopełniania do stałej długości.\n\nZakoduj zapytania w języku naturalnym, takie jak gatunek, nastrój czy opis instrumentu, we wspólnej przestrzeni osadzeń i oblicz podobieństwo iloczynem skalarnym względem wcześniej obliczonych wektorów utworów, aby zwrócić wyniki w kolejności trafności.\n\nPrzeprowadź benchmark opóźnienia wnioskowania i trafności wyszukiwania dla docelowych gatunków muzycznych względem wyspecjalizowanych checkpointów LAION-CLAP, zanim wdrożysz większe warianty CLAP2, ponieważ starsze, wyspecjalizowane wagi mogą dawać lepszą precyzję zero-shot.\n\nZostaw architektury generatywne łączące muzykę i język, takie jak TinyMU, do bogatego tagowania metadanymi i opisowego podpisywania, a nie do wysokoprzepustowego wyszukiwania po podobieństwie wektorów w dużych bibliotekach muzycznych.",
+ "source_sha256": "2e00259d8eec027e80db3d95b00576ba4e8a0712a0ccda0fc379576a6beb3c7f",
+ "summary": "Empiryczna ocena na 165 zapytaniach w języku naturalnym nad 2,986 utworami muzycznymi wykazała, że starsze checkpointy LAION-CLAP zachowują konkurencyjną dokładność i szybkość wnioskowania w porównaniu z CLAP2.",
+ "title": "Benchmark CLAP2 do wyszukiwania tekstu w muzyce na tle LAION-CLAP",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

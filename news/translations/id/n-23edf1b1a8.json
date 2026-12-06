@@ -1,0 +1,11 @@
+{
+ "id": "n-23edf1b1a8",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Pilih checkpoint untuk beban kerja: rilis ini memposisikan 0.8B dan 2B untuk volume tinggi, 4B dan 9B sebagai titik awal umum, dan 27B untuk kasus ketika keputusan yang salah lebih mahal.\n\nSajikan bobot BF16 dengan pengaturan SGLang yang terdokumentasi, atau gunakan backend vLLM atau llama.cpp yang didukung melalui adapter.\n\nKirim konteks dalam state beserta satu atau lebih pertanyaan Choice, Noul, atau Score dengan kriteria milik aplikasi; baca kunci yang dipilih dan distribusi probabilitas lengkap dari respons.\n\nUntuk deployment lokal terkuantisasi, gunakan bobot GGUF, projector, dan tokenizer yang cocok; jalankan satu server pada satu waktu karena contoh SGLang dan llama.cpp yang terdokumentasi memakai port yang sama.\n\nPerlakukan label, kriteria, dan skema prompt sebagai logika aplikasi yang diberi versi; kriteria yang ambigu dan konteks yang hilang tetap dapat menghasilkan kesalahan yang yakin.\n\nTetapkan ambang perutean otomatis menggunakan data layanan berlabel yang representatif, ukur cakupan otomatis dan tingkat kesalahan pada setiap batas, lalu validasi batas yang dipilih pada kasus baru.\n\nArahkan kasus berkeyakinan rendah ke tinjauan manusia dan validasi ulang ambang setelah mengubah checkpoint, kuantisasi, skema prompt, backend, atau campuran lalu lintas.\n\nEvaluasi checkpoint terkuantisasi secara terpisah: akurasi utama dapat menutupi perubahan dalam kalibrasi probabilitas atau perilaku per label.",
+ "source_sha256": "7945103e37061cba62b98336a4de3c95345603e00b7c54ae260bf5b7fc98314b",
+ "summary": "T-Decision-1 menyediakan probabilitas pilihan terbatas dalam lima ukuran, termasuk varian GGUF; deployment llama.cpp lokal memerlukan pengaturan bidirectional-attention yang terdokumentasi.",
+ "title": "Keluarga T-Decision-1 berisi lima model keputusan, dirilis di bawah Apache 2.0",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

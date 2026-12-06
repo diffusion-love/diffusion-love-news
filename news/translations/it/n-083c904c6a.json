@@ -1,0 +1,11 @@
+{
+ "id": "n-083c904c6a",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Seleziona un modello teacher di diffusione o di flusso pre-addestrato e configura la rete studente stocastica per far coincidere le medie posteriori del teacher lungo la griglia di timestep target.\n\nAddestra lo studente facendo coincidere le medie campionarie esponenzialmente tilted con le medie posteriori condizionali del teacher, calcolate tramite singole valutazioni shifted sotto corruzione gaussiana.\n\nDistribuisci lo studente addestrato per il campionamento a pochi step lungo tutta la schedule addestrata, senza riaddestrarlo per budget di step specifici.\n\nUsa traiettorie di campionamento a quattro step per bilanciare diversità generativa e FID basso su architetture come SDXL e FLUX.2 klein 4B.\n\nAffidati alla famiglia di vincoli sulle medie tilted per supervisionare direttamente la distribuzione condizionale, evitando reti di score ausiliarie per lo studente.",
+ "source_sha256": "ac27a75f5a1fd8de3576e8237766bf931baa14d1b0e2ea268ceeaea5cc398ec2",
+ "summary": "Posterior Matching Distillation (PMD) distilla modelli di diffusione in generatori stocastici studente a pochi step, abbinando medie posteriori esponenzialmente tilted, evitando il collasso dei modi da reverse-KL e ottenendo un FID a quattro step molto buono su SDXL e FLUX.2 klein 4B.",
+ "title": "NVIDIA e Virginia Tech rilasciano Posterior Matching Distillation per la diffusione in pochi step",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

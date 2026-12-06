@@ -1,0 +1,11 @@
+{
+ "id": "n-78647b2547",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Wyślij żądanie generacji do endpointu generacji wideo z identyfikatorem modelu HiDream-O1-Video-1.0. Podaj jeden obraz referencyjny jako publicznie dostępny URL lub dane zakodowane w Base64 oraz prompt tekstowy.\n\nOdczytaj result.task_id z odpowiedzi, a następnie wielokrotnie wywołuj endpoint wyniku wideo z tym task_id, aż result.status będzie równy 1.\n\nDla HiDream-O1-Video-1.1 ustaw task_type na t2v, i2v, dual lub ref, aby wybrać tryb generacji.\n\nStosuj zasady wejścia dla każdego trybu w HiDream-O1-Video-1.1. t2v przyjmuje tylko prompt tekstowy. i2v przyjmuje jeden obraz pierwszej klatki i tekst. dual przyjmuje dwa obrazy (pierwszą i ostatnią klatkę) i tekst. W tych trzech trybach nie przekazuj wideo ani audio, a w t2v nie przekazuj także obrazów. ref przyjmuje maksymalnie 10 obrazów i maksymalnie 1 wideo, z co najmniej jednym z nich, opcjonalnie audio i tekst.\n\nPrzekazuj wh_ratio tylko dla zadań t2v i ref w HiDream-O1-Video-1.1. Nie wysyłaj go dla i2v ani dual.\n\nUżyj pętli odpytywania zamiast czekania na pojedynczą odpowiedź, ponieważ API jest asynchroniczne.",
+ "source_sha256": "4a5144470998857f4411bb401c775b82c1f527dd7921f034064ac3c0c94f1630",
+ "summary": "HiDream zapowiedział HiDream-O1-Video-1.0 (HD-V1), model wideo generujący kinowe klipy 1080p z natywną synchronizacją audio i wideo. Reklamowany jest jako pierwszy natywnie omni-modalny model wideo firmy; zajmuje 4. miejsce w rankingu Artificial Analysis i 8. w rankingu Arena.ai dla image-to-video. Jest dostępny wyłącznie przez API.",
+ "title": "HiDream wydaje model wideo HiDream-O1-Video-1.0 przez API",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

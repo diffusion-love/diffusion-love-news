@@ -1,0 +1,11 @@
+{
+ "id": "n-686468ae7d",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Configurare il framework di reinforcement learning (come verl, NeMo RL o Prime-RL) per instradare le richieste di generazione dei rollout di inferenza attraverso NVIDIA Dynamo.\n\nDistribuire i pod worker per i rollout di inferenza usando i manifest Kubernetes di dynamo-recipes configurati per il runtime di destinazione, come vLLM o SGLang.\n\nAbilitare il routing KV-aware per indirizzare i prompt con prefissi di sistema o di contesto identici verso i worker che hanno già la cache KV residente.\n\nAttivare ModelExpress per trasmettere i pesi di policy aggiornati dal trainer direttamente ai worker di rollout tramite RDMA, senza riavviare i container di serving.\n\nApplicare il routing KV-aware quando si generano più campioni di rollout per prompt o tracce di agenti multi-turno, per ridurre il calcolo ridondante dei prefissi tra le repliche dei worker.\n\nAbilitare il recupero senza downtime e la migrazione delle richieste, per evitare che il guasto di un singolo pod worker blocchi i passi di addestramento su scala di cluster.\n\nDistribuire i blueprint Kubernetes validati di dynamo-recipes che corrispondono alla topologia di rete e all'architettura GPU specifiche, anziché configurare manualmente parallelismi e parametri di batching.",
+ "source_sha256": "c31d7bee3a50a6fa177d0f338f3f93cd17fb29ad06725c6bcb596cf0dd294c2f",
+ "summary": "NVIDIA Dynamo introduce un livello di serving distribuito e ricette Kubernetes per separare la generazione dei rollout RL dalle pipeline di addestramento, usando il routing KV-aware e gli aggiornamenti dei pesi via RDMA.",
+ "title": "NVIDIA Dynamo introduce il serving distribuito dei rollout per il reinforcement learning",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

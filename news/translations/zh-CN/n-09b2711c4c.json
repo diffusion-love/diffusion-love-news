@@ -1,0 +1,11 @@
+{
+ "id": "n-09b2711c4c",
+ "lang": "zh-CN",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "安装 Node.js，然后克隆 SuperSplat（git clone https://github.com/playcanvas/supersplat.git），进入文件夹并运行 npm install。该 README 针对的是 SuperSplat v2.27.3。\n\n克隆 supersplat-snap 仓库，并将 src/tools/align-tool.ts、src/camera.ts、src/main.ts 和 src/ui/bottom-toolbar.ts 复制到 SuperSplat 克隆中对应的文件夹。\n\n在 SuperSplat 文件夹中运行 npm run develop，打开 http://localhost:3000，然后强制刷新（Ctrl+Shift+R）。\n\n通过 SuperSplat 的 Open 菜单加载两个或更多 splat 文件，然后点击底部工具栏中的 ⊕（Align）图标。该图标出现在标尺/测量工具之后。\n\n在 Scene Manager 中选择 Splat A（基准/参考），然后在视口中点击可识别的特征，放置点 A1、A2、A3……接着选择 Splat B，并按相同顺序点击对应特征，放置 B1、B2、B3……对任何其他 splat 重复此操作。\n\n点击 Align，使 B（以及 C、D……）变换到与 A 对齐。检查面板中的残差。如果残差较大，请添加更多点，或使用 X/Y/Z 拖动输入框调整点，然后使用 SuperSplat 内置的导出功能导出。\n\n不要将所有控制点放在地面等平面上。三个共面点无法确定唯一的3D旋转。\n\n将点放在不同高度（例如柱子或结构的顶部、地面点、长椅或墙壁的顶部、树根与较高的树枝）。点在3D空间中分布越开，对齐越准确；4–6 个分布良好的点最为理想。\n\n在次要 splat 上按与 Splat A 相同的顺序放置点，使 A1↔B1、A2↔B2 等一一对应。",
+ "source_sha256": "0f63052e7c3f68b9e0aa3b4b2c27b8b1d9d855d6ac3839f0edd2a09403b47d92",
+ "summary": "Supersplat-snap 是 SuperSplat v2.27.3 的附加补丁，通过成对控制点和 Umeyama 方法对齐两个或多个高斯 splat 场景。它支持迭代重新对齐、完整撤销，并支持 .splat 和 .ply 文件。",
+ "title": "Supersplat-snap：基于控制点的高斯泼溅多场景对齐",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

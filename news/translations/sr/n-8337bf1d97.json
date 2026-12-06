@@ -1,0 +1,11 @@
+{
+ "id": "n-8337bf1d97",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Izaberite Client mode kada aplikacija mora sama da pokreće svoje agente ili poslovni tok rada; izaberite Responses mode kada QwenCloud treba da pozove konfigurisani backend model. Poslovne alate definišite preko function calling-a.\n\nOtvorite WebSocket sesiju prema endpointu Singapore ili Beijing `/api-ws/v1/live` sa `model=qwen-audio-3.1-live` i Bearer DashScope API ključem.\n\nPošaljite `session.update`, sačekajte `session.updated`, pa strimujte Base64 kodiran 16 kHz, 16-bitni mono PCM kroz `session.input_audio.append`; dekodirajte primljene 24 kHz, 16-bitne mono PCM audio delta.\n\nKoristite model za razgovore u realnom vremenu koji zahtevaju delegiranje zadataka, a ne kao podrazumevani izbor za običan jeftin glasovni razgovor.\n\nPrelazite sa `/api-ws/v1/realtime` na `/api-ws/v1/live`; stara ruta i dalje radi, ali se više ne održava.\n\nEksplicitno završavajte ili izbegavajte neaktivne sesije, jer tišina i vreme mirovanja naplaćuju se kao trajanje sesije, uz minimum od tri sekunde po vezi.\n\nQwen-Audio-3.1-Live rezervišite za glasovne razgovore sa delegiranjem zadataka; vodič QwenCloud za izbor modela razlikuje ga od Realtime modela za obične glasovne asistente i korisničku podršku.",
+ "source_sha256": "39b755bbd4ab8c706930bcb7c73cd1fddedecd1a72e9526c243e518d7a9b17e1",
+ "summary": "QwenCloud dokumentuje `qwen-audio-3.1-live` kao model za servisni endpoint i bira prednji govorni model nakon povezivanja preko `session.update`. Javna dokumentacija modela ne objavljuje rezultate benchmarka.",
+ "title": "Qwen-Audio-3.1-Live koristi prednji glasovni model izabran u sesiji",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

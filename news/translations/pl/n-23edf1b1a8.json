@@ -1,0 +1,11 @@
+{
+ "id": "n-23edf1b1a8",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Wybierz checkpoint dla obciążenia: wydanie pozycjonuje 0.8B i 2B do dużych wolumenów, 4B i 9B jako ogólne punkty startowe, a 27B tam, gdzie błędna decyzja kosztuje więcej.\n\nUruchom wagi BF16 w udokumentowanej konfiguracji SGLang albo użyj wspieranego backendu vLLM lub llama.cpp przez adapter.\n\nPrzekaż kontekst w state oraz jedno lub więcej pytań Choice, Noul lub Score z kryteriami należącymi do aplikacji; z odpowiedzi odczytaj wybrany klucz i pełny rozkład prawdopodobieństwa.\n\nDo lokalnego wdrożenia skwantyzowanego użyj pasujących wag GGUF, projektora i tokenizera; uruchamiaj jeden serwer naraz, bo udokumentowane przykłady SGLang i llama.cpp używają tego samego portu.\n\nTraktuj etykiety, kryteria i schematy promptów jako wersjonowaną logikę aplikacji; niejednoznaczne kryteria i brakujący kontekst nadal mogą dawać pewne, lecz błędne wyniki.\n\nUstaw progi automatycznego routingu na podstawie reprezentatywnych oznaczonych danych z usługi, zmierz pokrycie automatyzacji i wskaźnik błędów przy każdym progu, a wybrany próg zwaliduj na świeżych przypadkach.\n\nPrzypadki o niskiej pewności kieruj do przeglądu przez człowieka, a progi ponownie waliduj po zmianie checkpointu, kwantyzacji, schematu promptu, backendu lub mieszanki ruchu.\n\nOceniaj skwantyzowane checkpointy osobno: dokładność w nagłówku może maskować zmiany w kalibracji prawdopodobieństw lub w zachowaniu dla poszczególnych etykiet.",
+ "source_sha256": "7945103e37061cba62b98336a4de3c95345603e00b7c54ae260bf5b7fc98314b",
+ "summary": "T-Decision-1 dostarcza prawdopodobieństwa wyborów z ograniczonego zbioru w pięciu rozmiarach, w tym w wariantach GGUF; lokalne wdrożenie w llama.cpp wymaga udokumentowanych ustawień dwukierunkowej uwagi.",
+ "title": "Rodzina pięciu modeli decyzyjnych T-Decision-1 wydana na licencji Apache 2.0",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

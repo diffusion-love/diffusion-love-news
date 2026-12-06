@@ -1,0 +1,11 @@
+{
+ "id": "n-aff0b7c45f",
+ "lang": "pt-BR",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Provisione um cluster EC2 Trainium3 UltraServer configurado com a malha de interconexão NeuronLink.\n\nImplante modelos mixture-of-experts usando a integração nativa do backend Neuron do vLLM, evitando wrappers de serving customizados.\n\nConfigure paralelismo amplo de especialistas e precisão comprimida FP4 para maximizar a vazão entre os chips do UltraServer.\n\nDirecione cargas agênticas multi-turno de alta vazão, com contexto de entrada extenso e prefix caching, onde o custo por token domina.\n\nLeve em conta os perfis de latência assimétricos, armazenando em buffer ou fazendo prefetch de requisições quando o P90 do time-to-first-token for sensível.\n\nUse as interfaces padrão de serving do vLLM para manter a portabilidade dos modelos entre o silício customizado da AWS e ambientes com GPU.",
+ "source_sha256": "180402aae7d3ca88da7b9c2908e89c0de78354e7b1d883541d2f3cc562215f50",
+ "summary": "A avaliação do benchmark AgentX testou um modelo de 744B parâmetros em precisão FP4 em clusters Trainium3 UltraServer, com a integração vLLM Neuron operando diretamente sobre a malha NeuronLink-v4 e NeuronSwitch-v1.",
+ "title": "Amazon Trainium3 UltraServer avaliado no AgentX com o backend vLLM Neuron",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

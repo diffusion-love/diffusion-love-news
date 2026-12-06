@@ -1,0 +1,11 @@
+{
+ "id": "n-8337bf1d97",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Scegli Client mode quando l'applicazione deve eseguire i propri agenti o il flusso di lavoro aziendale; scegli la modalità Responses quando QwenCloud deve invocare il modello backend configurato. Definisci gli strumenti aziendali tramite function calling.\n\nApri una sessione WebSocket verso l'endpoint `/api-ws/v1/live` di Singapore o Pechino con `model=qwen-audio-3.1-live` e una chiave API DashScope come Bearer.\n\nInvia `session.update`, attendi `session.updated`, poi trasmetti audio PCM mono a 16 kHz e 16 bit codificato in Base64 tramite `session.input_audio.append`; decodifica i delta audio PCM mono a 24 kHz e 16 bit restituiti.\n\nUsa il modello per conversazioni in tempo reale che richiedono la delega di compiti, invece di considerarlo la scelta predefinita per la normale chat vocale a basso costo.\n\nMigra le integrazioni da `/api-ws/v1/realtime` a `/api-ws/v1/live`; la vecchia rotta resta disponibile ma non è più mantenuta.\n\nChiudi esplicitamente o evita le sessioni inattive, perché silenzio e tempo di inattività sono durata di sessione fatturabile, con un minimo di tre secondi per connessione.\n\nRiserva Qwen-Audio-3.1-Live alle conversazioni vocali con delega di compiti; la guida alla scelta dei modelli di QwenCloud lo distingue dai suoi modelli Realtime per assistenti vocali ordinari e conversazioni di assistenza clienti.",
+ "source_sha256": "39b755bbd4ab8c706930bcb7c73cd1fddedecd1a72e9526c243e518d7a9b17e1",
+ "summary": "QwenCloud documenta `qwen-audio-3.1-live` come modello dell'endpoint di servizio e seleziona il modello vocale frontend dopo la connessione tramite `session.update`. La documentazione pubblica del modello non riporta risultati di benchmark.",
+ "title": "Qwen-Audio-3.1-Live usa un modello vocale frontend scelto nella sessione",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

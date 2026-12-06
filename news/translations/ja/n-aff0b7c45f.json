@@ -1,0 +1,11 @@
+{
+ "id": "n-aff0b7c45f",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "EC2 Trainium3 UltraServerクラスターを、NeuronLink相互接続ファブリックを備えた構成でプロビジョニングする。\n\nカスタムのサービングラッパーを介さないよう、ネイティブのvLLM Neuronバックエンド統合を使ってMixture-of-Expertsモデルを展開する。\n\nUltraServerのチップ全体でスループットを最大化するため、広範なエキスパート並列処理とFP4の圧縮精度を構成する。\n\nコストがトークン単位で支配的になる、入力コンテキストが長くプレフィックスキャッシュを活用する高スループットのマルチターンのエージェント型ワークロードを対象とする。\n\nP90のtime-to-first-tokenが重要な場合は、遅延特性の非対称性を考慮し、リクエストをバッファリングまたは先読みする。\n\nAWSのカスタムシリコンとGPU環境の間でモデルの移植性を保つため、標準のvLLMサービングインターフェースを使う。",
+ "source_sha256": "180402aae7d3ca88da7b9c2908e89c0de78354e7b1d883541d2f3cc562215f50",
+ "summary": "AgentXベンチマークの評価では、FP4精度の744Bパラメータモデルを、Trainium3 UltraServerクラスター上で評価した。vLLM Neuron統合は、NeuronLink-v4およびNeuronSwitch-v1ファブリック上で直接動作した。",
+ "title": "Amazon Trainium3 UltraServer、vLLM Neuronバックエンドを用いてAgentXで性能測定",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

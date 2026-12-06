@@ -1,0 +1,11 @@
+{
+ "id": "n-cb0846b088",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Clone repositori resmi atau pasang runtime inferensi yang didukung seperti vLLM dan Transformers.\n\nUnduh bobot model dari Hugging Face untuk varian yang diinginkan, misalnya tencent/Hy4-flash untuk pengikutan instruksi umum atau tencent/Hy4-flash-FP8 untuk penerapan yang hemat memori.\n\nUntuk sistem lokal multi-GPU konsumen atau sistem lokal dengan memori besar, unduh bobot GGUF terkuantisasi dari AngelSlim/Hy4-flash-GGUF dan jalankan melalui llama.cpp atau pemuat text-generation yang kompatibel.\n\nTerapkan checkpoint FP8 terkuantisasi atau aktifkan speculative decoding dengan kepala draf DFly untuk memaksimalkan throughput di atas 150 token per detik sambil mengelola konsumsi VRAM.\n\nPastikan alokasi memori GPU memadai saat memuat jendela konteks 1M, dengan catatan bahwa ukuran KV cache dioptimalkan menjadi 1/6 dari Hy4 melalui atensi hibrid.\n\nUntuk workstation lokal, alokasikan minimal 126 GB VRAM agregat di seluruh GPU saat menggunakan format kuantisasi IQ2 untuk mencegah galat kehabisan memori selama offload.",
+ "source_sha256": "0bd19d3a12f3463d828608be4cee05692b53e45ec9570181991b5fb0bdaec43f",
+ "summary": "Tencent merilis bobot model Hy4 Flash yang mendukung pemahaman dokumen multimodal, penalaran konteks panjang, dan tugas agen penggunaan komputer, dengan beban KV cache yang lebih rendah.",
+ "title": "Hy4 Flash dirilis untuk alur kerja agen dengan throughput tinggi",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

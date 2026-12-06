@@ -1,0 +1,11 @@
+{
+ "id": "n-519faa055d",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Sprawdź architekturę CPU i obsługę zestawu instrukcji, aby ustalić, czy sprzęt hosta obsługuje rozszerzenia AVX-512 VBMI.\n\nSprawdź wersje OpenJDK działające w środowiskach dla dotkniętych wydań, w tym 17.0.6+, 21, 25 i 27.\n\nWdróż oficjalne pakiety aktualizacji bezpieczeństwa dostawcy, które usuwają CVE-2026-114938 i łatają intrinsic dekodera Base64 w HotSpot.\n\nDodaj flagę startową -XX:-UseBASE64Intrinsics do argumentów JVM, aby wyłączyć podatną ścieżkę dekodowania w asemblerze, jeśli natychmiastowa łatka jest niemożliwa.\n\nJako główną poprawkę stosuj wydania łatek środowiska uruchomieniowego dostawcy, aby zachować zoptymalizowaną wydajność Base64 bez trwałego wyłączania intrinsics.\n\nUżyj -XX:-UseBASE64Intrinsics jako natychmiastowego doraźnego zabezpieczenia w niezałatanych flotach kontenerów wystawionych na niezaufane ładunki Base64.\n\nZaudytuj publiczne punkty wejścia sieciowego, takie jak bramy uwierzytelniania, endpointy SAML i reverse proxy obsługujące nieuwierzytelnione tokeny Base64.",
+ "source_sha256": "06e6a9993bafa2148c4cb2fbbf2559ec25afce886ce659c56063887a1c04e668",
+ "summary": "Komunikaty dotyczące bezpieczeństwa potwierdzają, że CVE-2026-114938 pozwala na zdalne wykonanie kodu przed uwierzytelnieniem w standardowych usługach dekodujących dane Base64; opublikowano upstreamowe łatki bezpieczeństwa.",
+ "title": "Zademonstrowano zdalne wykonanie kodu przed uwierzytelnieniem w intrinsic Base64 OpenJDK",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-592618ec4a",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Preparare il video di input e una traccia di maschera grossolana per il soggetto; il modello riceve i frame RGB e la maschera come flussi di token separati e produce un alpha matte, che può anche essere composto su uno sfondo verde.\n\nPer i video lunghi, eseguire l'inferenza con finestra scorrevole. I frame di sovrapposizione trasportano il matte del blocco precedente sotto il token preserve, e a ogni blocco viene fornita un'ancora di riferimento condivisa. Non è richiesto alcun fine-tuning aggiuntivo.\n\nPropagare i matte completati attraverso i confini dei blocchi e mantenere un'ancora di riferimento globale per ogni blocco, in modo che gli errori non si accumulino nelle sequenze lunghe.\n\nQuando si confrontano i metodi di matting, dare a tutti i metodi guidati da maschera la stessa traccia di maschera (gli autori usano la traccia SAM3 identica), in modo che nessun metodo ottenga una maschera privilegiata.",
+ "source_sha256": "cd5bb0f1b98427981708c5e37c220eb6ce4d3605c45c698b476bc6836cf610dc",
+ "summary": "VideoMaMa++ genera alpha matte da un video e da una maschera grossolana, inclusi capelli e bordi fini. Usa flussi di token separati per RGB e maschera, token preserve/refine e inferenza a finestra scorrevole per mantenere la coerenza tra i blocchi di video lunghi, senza addestramento aggiuntivo.",
+ "title": "Annunciato il modello di alpha matting video VideoMaMa++ per NeurIPS 2026",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

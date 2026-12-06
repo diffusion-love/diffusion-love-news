@@ -1,0 +1,11 @@
+{
+ "id": "n-686468ae7d",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Skonfiguruj framework uczenia przez wzmocnienie (np. verl, NeMo RL lub Prime-RL), aby kierować żądania generowania rolloutów wnioskowania przez NVIDIA Dynamo.\n\nWdrażaj pody workerów rolloutów wnioskowania przy użyciu manifestów Kubernetes z dynamo-recipes, skonfigurowanych dla docelowego runtime, takiego jak vLLM lub SGLang.\n\nWłącz routing świadomy KV, aby kierować prompty o identycznych prefiksach systemowych lub kontekstowych do workerów z rezydentnym cache KV.\n\nAktywuj ModelExpress, aby strumieniować zaktualizowane wagi polityki od trenera bezpośrednio do workerów rolloutów przez RDMA, bez restartowania kontenerów serwujących.\n\nStosuj routing świadomy KV przy generowaniu wielu próbek rolloutów na prompt lub wieloturowych śladów agentów, aby zminimalizować nadmiarowe obliczenia prefiksów między replikami workerów.\n\nWłącz odzyskiwanie bez przestojów i migrację żądań, aby pojedyncze awarie podów workerów nie blokowały kroków treningu w skali klastra.\n\nWdrażaj zweryfikowane blueprinty Kubernetes z dynamo-recipes pasujące do konkretnej topologii sieci i architektury GPU, zamiast ręcznie konfigurować równoległości i parametry batchingu.",
+ "source_sha256": "c31d7bee3a50a6fa177d0f338f3f93cd17fb29ad06725c6bcb596cf0dd294c2f",
+ "summary": "NVIDIA Dynamo wprowadza rozproszoną warstwę serwowania i przepisy Kubernetes, które oddzielają generowanie rolloutów RL od potoków treningowych, wykorzystując routing świadomy KV i aktualizacje wag przez RDMA.",
+ "title": "NVIDIA Dynamo wprowadza rozproszone serwowanie rolloutów dla uczenia przez wzmocnienie",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

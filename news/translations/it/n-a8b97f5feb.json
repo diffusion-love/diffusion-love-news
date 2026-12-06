@@ -1,0 +1,11 @@
+{
+ "id": "n-a8b97f5feb",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Prerequisiti: Python 3.10+, uv e una chiave API di OpenAI (export OPENAI_API_KEY=...). La ricetta predefinita è pensata per un acceleratore con circa 40 GB di memoria disponibile.\n\nCompilare una descrizione in un programma, ad esempio: uv run compile.py \"Classify sentiment. Return only positive, negative, or neutral.\" -o sentiment.paw. Lo script salva il file .paw, lo installa nella cache PAW locale e stampa il suo ID programma.\n\nInstallare il runtime con pip install programasweights --extra-index-url https://pypi.programasweights.com/simple/, quindi caricare il programma con paw.function(\"<program-id>\") e richiamarlo su una stringa di input.\n\nPersonalizzare facoltativamente la ricetta con flag come --teacher gpt-5.4-mini=800, --steps, --batch-size, --micro-batch-size e --learning-rate. Usare --print-config per vedere i valori predefiniti.\n\nSu dispositivi con meno memoria dei circa 40 GB previsti dalla ricetta predefinita, abbassare --micro-batch-size oppure attivare --gradient-checkpointing.\n\nScrivere la specifica come funzione esplicita da input a output, includendo il formato di output esatto (ad esempio 'Return only positive, negative, or neutral'), come fa l'esempio del repository.\n\nRieseguire la stessa specifica e la stessa ricetta liberamente: gli asset del mapper e la sintesi completata del teacher sono in cache, quindi il lavoro già terminato viene riutilizzato. Impostare PAW_API_KEY è facoltativo e alza i limiti di compilazione ospitata.",
+ "source_sha256": "e83ffed5d8606afb4b5cd53c5c741b9f4a84a03d4dab8d6a57ff07d921cd4f08",
+ "summary": "Il progetto PAW (Program-as-Weights) ha rilasciato Compile by Training, un compilatore con licenza MIT. Usa esempi generati dal teacher per mettere a punto un interprete condiviso da 0.6B e produce una funzione .paw riutilizzabile che gira in locale. Il codice e un playground sono pubblici, e un articolo correlato è previsto per la sezione System Demonstrations di EMNLP 2026.",
+ "title": "Compile-by-Training trasforma descrizioni testuali in piccole funzioni neurali locali",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

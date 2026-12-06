@@ -1,0 +1,11 @@
+{
+ "id": "n-8856f6cbee",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Załaduj model przez transformers: AutoModel.from_pretrained(\"Ease3/Xiaomi-CocktailASR-1\", trust_remote_code=True, torch_dtype=\"bfloat16\").cuda().eval(). Następnie podaj klip referencyjny docelowego mówcy razem z miksowanym audio, aby otrzymać transkrypt wyłącznie tego mówcy.\n\nAby wypróbować bez instalowania czegokolwiek, użyj demo Hugging Face Space do rozpoznawania docelowego mówcy.\n\nUżywaj klipu referencyjnego od tego samego mówcy, którego chcesz transkrybować. Referencja od niepowiązanego mówcy powoduje pusty wynik modelu (odsetek odrzuceń około 69–80% w testach z README). Niewielka część poprawnych referencji może też zostać błędnie odrzucona, więc obsługuj puste wyniki jawnie.\n\nWłącz tryb Chain-of-Thought, gdy potrzebujesz interpretowalnego śladu rozumowania. README pokazuje jedynie niewielkie zyski WER z tego trybu.",
+ "source_sha256": "4368380661fa33f61fc422dc308e745e33a3d126bf876130f90215ab943cecc0",
+ "summary": "Xiaomi-CocktailASR-1 transkrybuje wyłącznie wybranego mówcę z miksu, korzystając z klipu referencyjnego tego mówcy, i podaje najnowocześniejsze wyniki WER na benchmarkach wielomówcowych, takich jak LibriMix, AMI i AliMeeting. Może też odrzucać audio niezawierające docelowego mówcy; kod, wagi i demo są publiczne.",
+ "title": "Xiaomi wydaje CocktailASR-1, rozpoznawanie mowy docelowego mówcy w hałaśliwym audio wielu rozmówców",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

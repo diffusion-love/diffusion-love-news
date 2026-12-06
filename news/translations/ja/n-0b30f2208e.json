@@ -1,0 +1,11 @@
+{
+ "id": "n-0b30f2208e",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "プロジェクトページとリポジトリにあるホスト型デモを使えば、何もインストールせずにモデルを試せます。\n\nローカルで使うには、リポジトリをクローンし、Python 3.10 の conda 環境を作成してください。CUDA 12.9 向けに PyTorch 2.8.0 と torchvision 0.23.0 をインストールし、その後 torch_scatter と記載された依存関係を入れてください。リポジトリの親ディレクトリを PYTHONPATH に追加します。推論に必要なのはこれだけです。\n\ndemo.py を実行すると、動画を追跡して結果を可視化します（Rerun 3D ビューア、2D オーバーレイの MP4 動画、任意で Weights & Biases へのログ記録）。demo_hf.py は、可視化の依存関係なしにトラックのテンソルを抽出して保存する、Python API と軽量な CLI です。\n\n深度とカメラ姿勢が利用できる場合は与えてください。利用できない場合は、VGGT-Ω などのフィードフォワード型 3D 再構成モデルで、その場で推定されます。\n\n高速で大きく移動する動きや、反復的で模様の少ない背景では、追跡精度が落ちることを想定し、そのような映像で結果を確認してください。\n\n学習を行う場合のみ、Deformable attention の CUDA 拡張をビルドしてください。TORCH_CUDA_ARCH_LIST に使用する GPU アーキテクチャを、CUDA_HOME には Torch ビルドに合う toolkit を設定します。",
+ "source_sha256": "447a8003708d2c2dd74e990efe2133f074ddad65e8a720bd4c503f09281a22fa",
+ "summary": "TrackEverything は、1000 フレーム以上の動画にわたって、見えているすべての点を世界座標の持続的な 3D 軌跡として追跡します。各ウィンドウで静的/動的な分類を行い、3D 表現内の重複を取り除きます。TAPVid-3D で、オープンソースの密な 3D トラッカーより APD が 20% 以上高く、40 GB 未満の GPU メモリで動作すると報告されています。コードは GitHub で公開されています。",
+ "title": "CMU と Meta、長尺動画向けの密な 3D トラッカー TrackEverything を発表",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

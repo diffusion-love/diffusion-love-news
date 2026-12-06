@@ -1,0 +1,11 @@
+{
+ "id": "n-d4678fd961",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Individua il regime tollerante alla cache nella traiettoria di campionamento del modello di diffusione audio-visivo congiunto, tipicamente corrispondente a timestep di diffusione intermedi.\n\nConfigura il ciclo di campionamento per mettere in cache e riutilizzare gli output del denoiser audio, saltando l'attenzione cross-modale nella fase intermedia e mantenendo però il denoiser video completamente non in cache.\n\nRipristina il denoising audio-visivo congiunto completo su entrambe le modalità per gli ultimi passi finali, per eliminare la deriva cross-modale e agganciare la sincronizzazione audio-video.\n\nEvita di mettere in cache gli output del denoiser video tra i passi di campionamento intermedi, perché le rappresentazioni video non hanno la recuperabilità asimmetrica dell'audio e subiscono sfocatura temporale e degradazione del movimento irreversibili.\n\nAssicurati di conservare una finestra sufficiente di passi di denoising congiunto terminali alla fine della traiettoria di campionamento, per garantire la fedeltà audio e un allineamento temporale preciso con la dinamica video.",
+ "source_sha256": "5895891a9df8d23a437ed507d035e73099c35d4db081ce4b2e6710f2767c36cd",
+ "summary": "I benchmark del preprint 2610.30854 riportano accelerazioni del tempo di esecuzione tra 1,10x e 1,35x su benchmark pubblici, usando il caching modality-asymmetric e mantenendo la fedeltà audio e la sincronizzazione cross-modale.",
+ "title": "CAVC dimostra un'accelerazione dell'inferenza di 1,10-1,35x nella generazione audio-visiva",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

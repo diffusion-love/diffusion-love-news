@@ -1,0 +1,11 @@
+{
+ "id": "n-8234a5f861",
+ "lang": "pt-BR",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Crie um workspace no QwenCloud/Model Studio e mantenha a chave de API de longo prazo no servidor da aplicação.\n\nAbra uma conexão WebSocket regional usando o ID de modelo `qwen3.8-livetranslate-flash-realtime`, depois aguarde `session.created` antes de enviar `session.update`.\n\nDefina o idioma de destino e `output_modalities`; para somente áudio, use entrada de áudio, e ative áudio mais vídeo apenas quando precisar de contexto visual.\n\nTransmita áudio com `input_audio_buffer.append`, consuma `response.text.delta` ou `response.audio_transcript.delta` em ordem e decodifique os chunks de áudio quando a saída de fala estiver ativa.\n\nDepois do áudio final, envie `session.finish` e mantenha a conexão aberta até chegar `session.finished`.\n\nMantenha as chaves de API de longo prazo no servidor; não as incorpore em navegador ou aplicativo móvel.\n\nAguarde `session.updated` antes de enviar mídia e trate os eventos do servidor, e não a conexão bem-sucedida, como sinal de conclusão.\n\nUse o esquema de eventos específico da versão 3.8, e não reaproveite campos de requisição do Qwen3.5 ou do Omni; os nomes dos campos documentados são diferentes.\n\nPara o caminho PCM padrão da 3.8, forneça entrada de 16 kHz e reproduza o áudio traduzido como PCM de 24 kHz; use fones de ouvido em demonstrações de microfone para evitar que a fala traduzida volte para a entrada.\n\nUse uma lista curta e curada de hotwords para terminologia fixa; o guia recomenda no máximo 1,000 hotwords.",
+ "source_sha256": "9b20310ec8a2a786627ff4ad3e5076e12ae14a1de4ef5bb629b4c6ded62b3086",
+ "summary": "O Qwen3.8-LiveTranslate oferece tradução com reconhecimento de falante e clonagem da voz original para a fala traduzida; a saída falada é limitada a 29 idiomas.",
+ "title": "Qwen3.8-LiveTranslate adiciona interpretação que preserva a voz",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-8725666ad0",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Wybierz zarządzane wnioskowanie w Bedrock lub self-hosting. W Bedrock wywołaj profil wnioskowania, taki jak `global.amazon.ergo-1.0`, a nie bazowy identyfikator modelu; wnioskowanie w regionie nie jest obsługiwane.\n\nDla klienta agenta kodującego przyznaj `bedrock:InvokeModel` i `bedrock:InvokeModelWithResponseStream`, skonfiguruj token bearer Bedrock i ustaw poziom rozumowania inny niż `none` z limitem wyjścia co najmniej 8,192 tokenów.\n\nPrzy self-hostingu pobierz udokumentowany wariant precyzji i uruchom `Amazon-FMR/Ergo` w vLLM lub SGLang przez endpoint chat-completions kompatybilny z OpenAI.\n\nPrzed redystrybucją lub hostowanym wnioskowaniem sprawdź Amazon Ergo Open-Weights License: warunek 20 milionów dolarów dotyczy biznesu Model-as-a-Service, a użycie wewnętrzne i zwykłe funkcje produktu są wyłączone.\n\nPrzed self-hostingiem dobierz magazyn i pojemność serwowania: Amazon podaje pobieranie 626 GB dla MXFP4, 1.17 TB dla MXFP8 i 2.22 TB dla BF16.\n\nW długich wieloturowych sesjach agentowych na SGLang używaj cache prefiksów, aby ponownie wykorzystywać prompty systemowe, definicje narzędzi i kontekst repozytorium zamiast ich przeliczania.",
+ "source_sha256": "b85793c91cddfcf9622bef05e8b3567f705231109a46bd454f5eb58e1360a6ce",
+ "summary": "Amazon wydał Ergo-1.0, model open-weight typu mixture-of-experts do kodowania agentowego i długotrwałej pracy nad oprogramowaniem. Jest dostępny w Bedrock oraz jako wagi do pobrania; dostawcy hostowanych usług modelowych o łącznych przychodach powyżej 20 milionów dolarów potrzebują osobnej umowy z Amazonem.",
+ "title": "Amazon wydaje otwarty model Ergo dla agentów kodujących",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

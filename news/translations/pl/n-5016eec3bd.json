@@ -1,0 +1,11 @@
+{
+ "id": "n-5016eec3bd",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Określ obciążenia, konfigurację i klucze szyfrowania, których jedyna możliwa do odzyskania kopia znajduje się w jednym regionie; zdefiniuj wymóg odtworzenia na wypadek utraty kilku centrów danych lub całego regionu.\n\nUtwórz plan AWS Backup z regułą kopiowania do regionu docelowego i skarbca (vault) dla obsługiwanych zasobów; upewnij się, że dany typ zasobu obsługuje kopiowanie między regionami.\n\nW przypadku S3 skonfiguruj replikację międzyregionalną, a tam gdzie wymagane jest przełączenie awaryjne, użyj replikacji dwukierunkowej z kontrolkami przełączania awaryjnego Multi-Region Access Point.\n\nPrzywróć reprezentatywny punkt odtworzenia w regionie docelowym i zweryfikuj tam konfigurację aplikacji, tożsamości i klucze, zanim polegasz na planie.\n\nTraktuj wdrożenie Multi-AZ jako ochronę przed awarią strefy, a nie jako dowód możliwości odtworzenia po utracie całego regionu; gdy to ryzyko ma znaczenie, umieść dane i definicje infrastruktury w innym regionie.\n\nStosuj zaplanowane lub jednorazowe kopie międzyregionalne, ale uwzględnij obsługę zasobów, ograniczenia klas cold-tier i początkową pełną kopię.\n\nDo ochrony przed przypadkowym usunięciem lub nadpisaniem używaj S3 Versioning i Object Lock, a do osobnej, odzyskiwalnej kopii — replikacji lub AWS Backup.\n\nSprawdź, czy przepisy o rezydencji danych, umowy i zasady zarządzania kluczami pozwalają na użyteczną kopię odtworzeniową poza dotkniętą jurysdykcją; każdy wyjątek zapisz jako ryzyko szczątkowe.",
+ "source_sha256": "6091c4ee2d1adb87f8df891ce68c107434a8260f39b7da10fd455d6f97aefa23",
+ "summary": "Zestawienie AWS wymienia Amazon Ergo, Trainium3SR, AWS Greenlight w podglądzie, Bedrock Gateway i inteligentne routowanie w ograniczonym podglądzie, Athena napędzaną przez DuckDB w podglądzie oraz ogólnie dostępny AWS Context. Nie podaje nowej aktualizacji incydentu utraty danych na Bliskim Wschodzie.",
+ "title": "Ogłoszenia AI z re:Invent 2026: Ergo, Trainium3SR, Greenlight i Athena napędzana przez DuckDB",
+ "translated_at": "2026-12-06",
+ "translation": "machine"
+}

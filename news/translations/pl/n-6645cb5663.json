@@ -1,0 +1,11 @@
+{
+ "id": "n-6645cb5663",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Sklonuj publiczne repozytorium, zainstaluj wymienione zależności PyTorch, torchvision, timm, SciPy, Pillow i NumPy, a następnie uruchom dostarczoną komendę treningu na obsługiwanym zbiorze danych albo katalogu train/test w stylu ImageFolder.\n\nWytrenuj domyślną konfigurację z selekcją uwagi przy K=64, a następnie oceń checkpoint dla kolejnych wartości K, aby zmierzyć kompromis dokładności i obliczeń na docelowych danych.\n\nDo wnioskowania z bramką pewności kalibruj próg na wydzielonym zbiorze walidacyjnym dla docelowego budżetu obliczeń; stosuj wynikowy próg dla każdego obrazu, a nie bramkę opartą na rankingu w puli testowej.\n\nPorównuj FoVT z uniform-baseline 448 pikseli dopasowanym do treningu, który zawiera pomocniczą stratę glance; w przeciwnym razie zmierzona różnica dokładności może być przypisana nadzorowi treningowemu, a nie foweacji.\n\nUżywaj uwagi klasy z ostatniego bloku jako selektora, zanim dodasz ponowne wykorzystanie cech, destylację lub harmonogram selekcji; raport badania nie wykazał istotnej korzyści z ponownego użycia grubych cech.\n\nKalibruj progi bramki pewności na obrazach walidacyjnych, a nie treningowych, ponieważ pewność na zbiorze treningowym prowadziła w dostarczonej implementacji do przekroczenia budżetu.",
+ "source_sha256": "fa878f045746149e05f91618f6c8b96b164a091dbdbf80ac4a0498708543993f",
+ "summary": "FoVT wykorzystuje 224-pikselowy glance sterowany uwagą, aby wybrać regiony do dopracowania w rozdzielczości 448 pikseli. Jego preprint podaje o 44% mniej operacji transformera niż dopasowany do treningu uniform-baseline 448 pikseli, bez istotnej różnicy dokładności w czterech z pięciu testowanych benchmarków.",
+ "title": "FoVT opisuje selektywne dopracowanie ViT w wysokiej rozdzielczości",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

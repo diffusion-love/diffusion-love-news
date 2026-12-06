@@ -1,0 +1,11 @@
+{
+ "id": "n-ab9fb003d6",
+ "lang": "pt-BR",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Clone o repositório oficial em https://github.com/mdlm-steprefine/mdlm-steprefine e instale as dependências do pacote.\n\nCarregue um checkpoint pré-treinado compatível de modelo de linguagem de difusão multimodal, como LLaDA-V, LLaDA-o, Dream-VL ou LaViDa.\n\nAcople o wrapper de decodificação consciente de etapas StepRefine para substituir o cronograma padrão de comprometimento discreto de tokens.\n\nConfigure os limiares de detecção de anomalias de entropia, o número máximo de passagens de refinamento latente e os critérios de parada por estabilidade de divergência KL.\n\nExecute a inferência, permitindo que o controlador acione dinamicamente o refinamento latente contínuo durante picos de entropia detectados.\n\nHabilite a compensação de orçamento durante o refinamento latente, para manter a latência total da inferência e a contagem de passagens forward comparáveis à decodificação de difusão de referência.\n\nCalibre o tamanho da janela temporal para a detecção de picos de entropia com base no total de etapas de denoising do backbone escolhido, para evitar trocas de refinamento por falsos positivos.\n\nUse o limiar de divergência KL em vez de iterações fixas de refinamento, para encerrar a otimização contínua mais cedo quando as distribuições semânticas se estabilizarem.",
+ "source_sha256": "f414213fd99fbd38ed3db6071ff123cb18698bd6ea58339eb9712c6999aad7d2",
+ "summary": "O StepRefine introduz decodificação consciente de etapas para modelos de linguagem de difusão multimodais. O método monitora picos de entropia durante a geração iterativa de tokens e troca a determinação discreta de tokens por refinamento latente contínuo, usando embeddings ponderados por probabilidade. O método não requer treinamento e tem como alvo modelos como LLaDA-V, LLaDA-o, Dream-VL e LaViDa.",
+ "title": "Decodificação sem treinamento StepRefine é lançada para LLMs de difusão multimodais",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

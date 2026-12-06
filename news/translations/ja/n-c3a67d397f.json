@@ -1,0 +1,11 @@
+{
+ "id": "n-c3a67d397f",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "EC2 Trainium3 UltraServerクラスターを、NeuronLink相互接続ファブリックを備えた構成でプロビジョニングする。\n\nカスタムのサービングラッパーを介さないよう、ネイティブのvLLM Neuronバックエンド統合を使ってMixture-of-Expertsモデルを展開する。\n\nUltraServerのチップ全体でスループットを最大化するため、広範なエキスパート並列処理とFP4の圧縮精度を構成する。\n\nコストがトークン単位で支配的になる、入力コンテキストが長くプレフィックスキャッシュを活用する高スループットのマルチターンのエージェント型ワークロードを対象とする。\n\nP90のtime-to-first-tokenが重要な場合は、遅延特性の非対称性を考慮し、リクエストをバッファリングまたは先読みする。\n\nAWSのカスタムシリコンとGPU環境の間でモデルの移植性を保つため、標準のvLLMサービングインターフェースを使う。",
+ "source_sha256": "d661ce3c4efea07ff0525a2e14cf232a81d1c77cf49238e11e63d5e14b3a04d2",
+ "summary": "SemiAnalysisのモデル化では、112チップのTrainium3クラスターが、長文コンテキストのエージェント型ワークロードにおいて、NVIDIA GB300 NVL72に対しドルあたりのスループットで2.28倍の優位性を持つと報告された。チップ時間あたりの単価は$1.05である。一方で、P90のtime-to-first-token遅延にはトレードオフがある。",
+ "title": "SemiAnalysisのモデルで、Trainium3 UltraServerが推論のドルあたり性能で2.28倍を達成",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

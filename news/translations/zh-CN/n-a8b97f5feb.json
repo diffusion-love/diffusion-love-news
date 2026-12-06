@@ -1,0 +1,11 @@
+{
+ "id": "n-a8b97f5feb",
+ "lang": "zh-CN",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "前提条件：Python 3.10+、uv，以及 OpenAI API 密钥（export OPENAI_API_KEY=...）。默认配方面向可用内存约 40 GB 的加速器。\n\n将描述编译为程序，例如：uv run compile.py \"Classify sentiment. Return only positive, negative, or neutral.\" -o sentiment.paw。脚本会保存 .paw 文件，将其安装到本地 PAW 缓存中，并输出其程序 ID。\n\n使用 pip install programasweights --extra-index-url https://pypi.programasweights.com/simple/ 安装运行时，然后使用 paw.function(\"<program-id>\") 加载程序，并对输入字符串调用它。\n\n可选地通过 --teacher gpt-5.4-mini=800、--steps、--batch-size、--micro-batch-size 和 --learning-rate 等标志自定义配方。使用 --print-config 查看默认值。\n\n如果设备内存少于默认配方假设的约 40 GB，请降低 --micro-batch-size 或启用 --gradient-checkpointing。\n\n按照仓库自带示例的做法，将规范写成明确的输入到输出函数，并包含确切的输出格式（例如 'Return only positive, negative, or neutral'）。\n\n可以随意重新运行相同的规范和配方：映射资产和已完成的教师合成结果会被缓存，因此已完成的工作会被复用。设置 PAW_API_KEY 是可选的，它可提高托管编译的限额。",
+ "source_sha256": "e83ffed5d8606afb4b5cd53c5c741b9f4a84a03d4dab8d6a57ff07d921cd4f08",
+ "summary": "PAW（Program-as-Weights）项目发布了 Compile by Training，这是一个采用 MIT 许可的编译器。它利用教师模型生成的示例微调共享的 0.6B 解释器，并生成可在本地运行的可复用 .paw 函数。代码和演示平台已公开，配套论文计划收录于 EMNLP 2026 System Demonstrations。",
+ "title": "Compile-by-Training 将文本描述转化为小型本地神经函数",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

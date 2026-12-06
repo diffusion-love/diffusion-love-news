@@ -1,0 +1,11 @@
+{
+ "id": "n-d684acf3ae",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Periksa file konfigurasi server untuk memastikan apakah HTTP/2 diaktifkan melalui direktif listen atau direktif konfigurasi http2.\n\nPerbarui instalasi NGINX Open Source ke versi Stable 1.30.7 atau Mainline 1.31.9, atau terapkan pembaruan vendor yang sesuai.\n\nJika peningkatan biner langsung belum bisa dijadwalkan, nonaktifkan parameter http2 di semua blok listen dan muat ulang konfigurasi server.\n\nTerapkan audit kerentanan otomatis di seluruh ingress controller dan reverse proxy tepi untuk memastikan rilis NGINX yang sudah ditambal telah dipasang.\n\nTerapkan isolasi proses tanpa hak istimewa yang ketat dan profil keamanan kontainer untuk membatasi dampak jika terjadi korupsi memori di tingkat worker.",
+ "source_sha256": "0d0ff78a57aeb9aec700847120a73679bc737307015d20163f60d7093139b89a",
+ "summary": "NGINX versi 1.30.7 dan 1.31.9 menutup kerentanan korupsi memori dan use-after-free pada modul HTTP/2 yang dapat memungkinkan eksekusi kode jarak jauh tanpa autentikasi pada server dengan HTTP/2 aktif.",
+ "title": "NGINX merilis patch keamanan untuk kerentanan HTTP/2 CVE-2026-123007 dan CVE-2026-123633",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

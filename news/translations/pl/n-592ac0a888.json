@@ -1,0 +1,11 @@
+{
+ "id": "n-592ac0a888",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Wybierz Opus 5.5 do długotrwałego agentowego programowania, złożonych analiz lub wieloetapowej pracy z narzędziami; do tanich zapytań o dużej objętości porównaj Sonneta i Haiku.\n\nW Claude API podaj stały identyfikator modelu claude-opus-5-5 bez sufiksu daty; w Bedrock, Google Cloud i Microsoft Foundry użyj identyfikatora odpowiedniej platformy.\n\nNie przekazuj ręcznego budżetu myślenia i nie wyłączaj myślenia: zostaw pole thinking puste lub ustaw je na adaptive, a głębokość reguluj parametrem effort od low do max.\n\nUżywaj tool_choice auto lub none; model odrzuca wymuszone any i tool. Dla gwarantowanego schematu narzędzia zastosuj strict tool use.\n\nW użyciu komputera w Claude API i Google Cloud przełącz się na computer_toolset_20260801; stary computer_20251124 zwraca tam błąd 400, choć w Bedrock nadal działa.\n\nPrzy powtarzanych długich kontekstach włącz prompt caching; minimalna część promptu, którą można zbuforować, to 512 tokenów, a odczyt z cache kosztuje 0,20 USD za milion tokenów.\n\nPo migracji uruchom własne ewaluacje na każdym poziomie effort: rozkład obliczeń się zmienił, a domyślny effort dla Opus 5.5 to medium.\n\nPrzy kontynuowaniu rozmowy zachowuj bloki thinking razem z odpowiedziami: rozumowanie modelu jest związane z historią dialogu i musi być poprawnie przekazywane między turami.\n\nDo taniego przetwarzania asynchronicznego używaj Message Batches; tryb fast włączaj tylko tam, gdzie skrócenie opóźnienia uzasadnia podwojoną cenę tokenów.\n\nZaktualizuj Claude Code przynajmniej do wersji, której wymaga serwer modelu; użytkownicy starych stabilnych buildów dostawali claude_code_version_too_old i błąd 400.\n\nW zadaniach bezpieczeństwa zaplanuj obsługę odmów i rezerwową ręczną weryfikację: użytkownik zgłosił, że model znalazł możliwą podatność, ale dalsze badanie zostało zatrzymane przez zabezpieczenia cybernetyczne.",
+ "source_sha256": "94553809303320ffe6578a9bfb8ad15450c443a0791fbe7c445582a6e932a76b",
+ "summary": "Publiczna dokumentacja potwierdza programowanie i wizję, ale nie łączy modelu z opisaną animacją klatka po klatce ani z konkretnymi scenami.",
+ "title": "32-sekundowa animacja Opus 5.5 pozostaje niepotwierdzona",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

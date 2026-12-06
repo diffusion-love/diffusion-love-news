@@ -1,0 +1,11 @@
+{
+ "id": "n-78647b2547",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Kirim permintaan generasi ke endpoint permintaan video dengan model ID HiDream-O1-Video-1.0. Sertakan satu gambar referensi sebagai URL yang dapat diakses publik atau data berenkode Base64, plus prompt teks.\n\nBaca result.task_id dari respons, lalu panggil endpoint hasil video dengan task_id tersebut berulang kali hingga result.status bernilai 1.\n\nUntuk HiDream-O1-Video-1.1, atur task_type ke t2v, i2v, dual, atau ref untuk memilih mode generasi.\n\nIkuti aturan input per mode untuk HiDream-O1-Video-1.1. t2v hanya menerima prompt teks. i2v menerima satu gambar frame pertama plus teks. dual menerima dua gambar (frame pertama dan terakhir) plus teks. Untuk ketiga mode ini, jangan kirim video atau audio, dan untuk t2v jangan kirim gambar juga. ref menerima paling banyak 10 gambar dan paling banyak 1 video, dengan minimal salah satunya, ditambah audio dan teks secara opsional.\n\nKirim wh_ratio hanya untuk tugas t2v dan ref di HiDream-O1-Video-1.1. Jangan kirimkan untuk i2v atau dual.\n\nGunakan loop polling, bukan menunggu satu respons, karena API bersifat asinkron.",
+ "source_sha256": "4a5144470998857f4411bb401c775b82c1f527dd7921f034064ac3c0c94f1630",
+ "summary": "HiDream mengumumkan HiDream-O1-Video-1.0 (HD-V1), model video yang menghasilkan klip sinematik 1080p dengan sinkronisasi audio-video native. Model ini dipasarkan sebagai model video omni-modal native pertama perusahaan, berada di peringkat #4 pada papan peringkat Artificial Analysis dan #8 pada papan peringkat image-to-video Arena.ai. Model ini tersedia melalui API saja.",
+ "title": "HiDream merilis model video HiDream-O1-Video-1.0 melalui API",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

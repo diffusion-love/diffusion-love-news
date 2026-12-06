@@ -16,18 +16,27 @@ A result is written only after it passes the checks below; anything else is repo
   - every name/version token that mixes letters and digits (FLUX.2, U1.5-8B, SDXL) survives;
   - the text is actually in the target script/language and has a sane length.
 
-  py -3 scripts/translate_items.py plan    --lang de [--lang fr ...]
+  py -3 scripts/translate_items.py publish [--lang de ...] [--only n-xxxxxxxxxx ...] [--since YYYY-MM-DD] [--mode auto|sync|batch] [--dry-run]
+  py -3 scripts/translate_items.py backfill [--lang ja ...] [--chunk N] [--dry-run]
+  py -3 scripts/translate_items.py plan    [--lang de ...]
   py -3 scripts/translate_items.py submit  --lang de [--limit N] [--only n-xxxxxxxxxx ...]
   py -3 scripts/translate_items.py status  <batch_id>
   py -3 scripts/translate_items.py collect <batch_id>
   py -3 scripts/translate_items.py jobs    --lang de [...] --out var/translate/jobs/<run> [--size N]
   py -3 scripts/translate_items.py ingest  var/translate/jobs/<run> --model <model id>
   py -3 scripts/translate_items.py bundle  [--lang de ...]
-  py -3 scripts/translate_items.py check
+  py -3 scripts/translate_items.py check [--complete [--since YYYY-MM-DD]]
   py -3 scripts/translate_items.py import-legacy <translations.json> --lang ru
 
-submit/status/collect need ANTHROPIC_API_KEY and use the Message Batches API (asynchronous,
-half price). Exit codes: 0 ok, 1 failures or invalid data, 2 not checked.
+`publish` is the publish-time step: it translates every missing or stale (item, language) pair
+into ALL languages in LANGS and fails (exit 1) if any pair is still missing afterwards.
+`backfill` does the same through the Message Batches API in resumable chunks, for a large gap
+(a newly added language). Both only touch missing or stale pairs, so they are idempotent.
+`check --complete` fails when a published item lacks a fresh translation in any language.
+
+submit/status/collect/publish/backfill need ANTHROPIC_API_KEY. submit/collect/backfill use the
+Message Batches API (asynchronous, half price); publish uses the synchronous Messages API for a
+few pairs. Exit codes: 0 ok, 1 failures or invalid data, 2 not checked.
 """
 from __future__ import annotations
 
@@ -49,23 +58,51 @@ ITEMS = ROOT / "news" / "items"
 OUT = ROOT / "news" / "translations"
 STATE = ROOT / "var" / "translate"
 API = "https://api.anthropic.com/v1/messages/batches"
+MESSAGES_API = "https://api.anthropic.com/v1/messages"
 # Owner routing rule 2026-10-13: execution work runs on Claude Haiku 5.5.
 MODEL = "claude-haiku-5-5"
 MAX_TOKENS = 4096  # longest item is ~2.8k characters of English across all fields
 
-# The site's language set (diffusion-love-web src/lib/i18n/locales.ts); English is the source.
+# The site's language set (diffusion-love-web src/lib/i18n/locales.ts, every locale except the
+# English source). The keys are the exact codes the site loads: translations/<code>.json.
 LANGS = {
     "ru": "Russian",
-    "zh-CN": "Simplified Chinese",
+    "sr": "Serbian",
     "es": "Spanish",
+    "pt-BR": "Brazilian Portuguese",
     "de": "German",
+    "id": "Indonesian",
+    "it": "Italian",
     "fr": "French",
+    "ja": "Japanese",
+    "pl": "Polish",
+    "zh-CN": "Simplified Chinese",
     "ko": "Korean",
+}
+# Extra instruction appended to the prompt of a language that needs one.
+LANG_NOTES = {
+    "sr": "Write Serbian in Latin script (latinica) only. Never use Cyrillic letters.",
+    "pt-BR": "Use Brazilian Portuguese spelling and vocabulary, not European Portuguese.",
+    "zh-CN": "Use Simplified Chinese characters only, never Traditional.",
 }
 FIELDS = ("title", "summary", "research_notes", "evolution_summary")
 LEGACY = "legacy"
 
-URL_RE = re.compile(r"https?://[^\s)\]>\"']+")
+URL_RE = re.compile(r"https?://[\x21-\x7e]+")
+URL_STOP_RE = re.compile(r"[)\]>\"'`]")
+
+
+def urls(text: str) -> list[str]:
+    """URLs of a text: ASCII only, without the punctuation that follows them.
+
+    Chinese and Korean are written without a space after a URL, so a run of
+    non-space characters would swallow the next word or a full-width mark.
+    """
+    found = []
+    for raw in URL_RE.findall(text):
+        raw = URL_STOP_RE.split(raw, maxsplit=1)[0]
+        found.append(raw.rstrip(".,;:!?"))
+    return sorted(found)
 INLINE_CODE_RE = re.compile(r"`[^`]+`")
 # A token that mixes ASCII letters and digits is a model/version name: FLUX.2, U1.5-8B, SD3.5.
 NAME_TOKEN_RE = re.compile(r"(?<![\w.\-])[A-Za-z0-9][A-Za-z0-9.\-_/+]*[A-Za-z0-9](?![\w\-])")
@@ -89,11 +126,20 @@ Established English technical terms that {language}-speaking engineers normally 
 The input is a JSON object. Answer with one JSON object with exactly the same keys, each value
 the translation of the input value. Return only that JSON object, nothing before or after it."""
 
+
+def system_prompt(lang: str) -> str:
+    text = SYSTEM.format(language=LANGS[lang])
+    note = LANG_NOTES.get(lang)
+    return f"{text}\n\n{note}" if note else text
+
 SCRIPT_CHECK = {
     "ru": re.compile(r"[Ѐ-ӿ]"),
     "zh-CN": re.compile(r"[一-鿿]"),
     "ko": re.compile(r"[가-힯]"),
+    "ja": re.compile(r"[぀-ヿ一-鿿]"),
 }
+# Scripts that must not appear in a language (Serbian is written in Latin script on this site).
+SCRIPT_FORBIDDEN = {"sr": re.compile(r"[Ѐ-ӿ]")}
 
 
 def sha256(data: bytes) -> str:
@@ -186,6 +232,33 @@ def name_tokens(text: str) -> list[str]:
     return out
 
 
+WORD_SEGMENT_RE = re.compile(r"[A-Za-z][a-z]+")
+QUANTITY_RE = re.compile(r"v?(\d+(?:\.\d+)*)[A-Za-z]{0,3}")
+
+
+def name_survives(token: str, translated: str) -> bool:
+    """A name token must appear byte for byte, except for the plain English words glued into it.
+
+    "2D-to-3D", "200/month" or "4D-Anchor" contain a word that a faithful translation renders
+    ("2D-u-3D", "200/mes"). When a token has such a word segment, only its letter+digit segments
+    ("2D", "3D", "4D") must survive; a token without one ("Qwen2.5-VL-7B") must survive whole.
+    """
+    if token in translated:
+        return True
+    if token.islower() and token.lower() in translated.lower():
+        return True  # a lower-case word like "base64" is capitalised by German ("Base64-Bild")
+    quantity = QUANTITY_RE.fullmatch(token)
+    if quantity:
+        # "2GB" -> "2 GB", "30s" -> "30秒", "v1.5" -> "wersja 1.5", "1D" -> "1次元": the number must stay
+        dotted = re.sub(r"(?<=\d),(?=\d)", ".", translated)  # Polish writes 18,5
+        return re.search(rf"(?<![\d.]){re.escape(quantity.group(1))}(?![\d]|\.\d)", dotted) is not None
+    segments = re.split(r"[-/]", token)
+    if not any(WORD_SEGMENT_RE.fullmatch(s) for s in segments):
+        return False
+    return all(s in translated for s in segments
+               if re.search(r"[A-Za-z]", s) and re.search(r"\d", s))
+
+
 def check_translation(lang: str, source: dict[str, str], translated) -> dict[str, str]:
     """Return the translated fields, or raise ValueError naming the first broken rule."""
     if not isinstance(translated, dict):
@@ -198,13 +271,13 @@ def check_translation(lang: str, source: dict[str, str], translated) -> dict[str
         if not isinstance(tr, str) or not tr.strip():
             raise ValueError(f"{key}: empty")
         tr = tr.strip()
-        if sorted(URL_RE.findall(src)) != sorted(URL_RE.findall(tr)):
+        if urls(src) != urls(tr):
             raise ValueError(f"{key}: URLs changed")
         lost = Counter(INLINE_CODE_RE.findall(src))
         lost.subtract(INLINE_CODE_RE.findall(tr))
         if any(n > 0 for n in lost.values()):
             raise ValueError(f"{key}: inline code lost or changed")
-        missing = [t for t in name_tokens(src) if t not in tr]
+        missing = [t for t in name_tokens(src) if not name_survives(t, tr)]
         if missing:
             raise ValueError(f"{key}: names changed {missing[:3]}")
         ratio = len(tr) / max(1, len(src))
@@ -212,6 +285,9 @@ def check_translation(lang: str, source: dict[str, str], translated) -> dict[str
             raise ValueError(f"{key}: length ratio {ratio:.2f}")
         out[key] = tr
     prose = " ".join(out.values())
+    forbidden = SCRIPT_FORBIDDEN.get(lang)
+    if forbidden is not None and forbidden.search(prose):
+        raise ValueError(f"{lang} must not contain Cyrillic letters")
     pattern = SCRIPT_CHECK.get(lang)
     if pattern is not None:
         letters = [c for c in prose if c.isalpha()]
@@ -269,11 +345,14 @@ def validate_record(lang: str, item_id: str, rec: dict) -> list[str]:
     return errors
 
 
+class ApiError(Exception):
+    """The API cannot be used right now (no key, refused, unreachable). Nothing was accepted from it."""
+
+
 def api(method: str, url: str, body: dict | None = None):
     key = os.environ.get("ANTHROPIC_API_KEY")
     if not key:
-        print("ANTHROPIC_API_KEY is not set: not checked")
-        sys.exit(2)
+        raise ApiError("ANTHROPIC_API_KEY is not set: not checked")
     data = json.dumps(body).encode() if body is not None else None
     req = urllib.request.Request(url, data=data, method=method, headers={
         "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
@@ -286,19 +365,305 @@ def api(method: str, url: str, body: dict | None = None):
             if e.code in (429, 500, 502, 503, 529) and attempt < 4:
                 time.sleep(10 * (attempt + 1))
                 continue
-            print(f"API {method} {url} -> {e.code}: {e.read()[:500]!r}")
-            sys.exit(2)
+            raise ApiError(f"API {method} {url} -> {e.code}: {e.read()[:500]!r}") from None
         except urllib.error.URLError as e:
             if attempt < 4:
                 time.sleep(10 * (attempt + 1))
                 continue
-            print(f"API unreachable: {e}")
-            sys.exit(2)
+            raise ApiError(f"API unreachable: {e}") from None
+
+
+def published_since(corpus: dict[str, dict], since: str | None) -> dict[str, dict]:
+    """The items published on or after `since` (news/_published.json); all of them when since is empty.
+
+    An item the day file does not know yet is brand new, so it is kept.
+    """
+    path = ROOT / "news" / "_published.json"
+    if not since:
+        return corpus
+    days = load_json(path)["items"] if path.is_file() else {}
+    return {i: item for i, item in corpus.items() if (days.get(i, {}).get("published") or since) >= since}
+
+
+MAX_ATTEMPTS = 3  # a pair rejected this many times for the same English text is parked, not re-sent
+
+
+def parked_path() -> Path:
+    return OUT / "_rejected.json"
+
+
+def load_parked() -> dict[str, dict]:
+    path = parked_path()
+    return load_json(path) if path.is_file() else {}
+
+
+def missing_pairs(langs, corpus: dict[str, dict], only=None, since: str | None = None) -> list[tuple[str, str]]:
+    """(lang, item id) pairs that have no record or a stale one, for items with translatable text.
+
+    `since` limits only the MISSING pairs to items published on or after that day; an edited (stale)
+    item is always selected, however old. A pair rejected MAX_ATTEMPTS times for the current English
+    text is parked (news/translations/_rejected.json) and not selected until the English changes or
+    --retry-parked clears the file. This is the single selection used by publish, backfill and the gate.
+    """
+    scope = published_since(corpus, since)
+    parked = load_parked()
+    pairs = []
+    for lang in langs:
+        p = plan(lang, corpus)
+        todo = only if only else [i for i in p["missing"] if i in scope] + p["stale"]
+        for i in todo:
+            if i not in corpus or not source_fields(corpus[i]):
+                continue
+            entry = parked.get(f"{lang}/{i}")
+            if entry and entry.get("sha") == source_hash(source_fields(corpus[i])) and entry.get("attempts", 0) >= MAX_ATTEMPTS:
+                continue
+            pairs.append((lang, i))
+    return pairs
+
+
+def newest_first(pairs: list[tuple[str, str]]) -> list[tuple[str, str]]:
+    """Order pairs by the item's publish day, newest first (an item the day file lacks is brand new)."""
+    path = ROOT / "news" / "_published.json"
+    days = load_json(path)["items"] if path.is_file() else {}
+    return sorted(pairs, key=lambda p: days.get(p[1], {}).get("published") or "9999-12-31", reverse=True)
+
+
+def rebuild_bundles(langs, corpus: dict[str, dict]) -> None:
+    """Derived files of every language that has records, so records and bundles never disagree."""
+    for lang in langs:
+        if (OUT / lang).is_dir():
+            bundle(lang, corpus)
+
+
+# Cost estimate. Price: Claude Haiku 5.5, $0.10 input / $0.50 output per million tokens for prompts
+# up to 100K tokens (claude-api skill model table, cached 2026-11-03); Message Batches API bills half
+# of that (Anthropic batch pricing, 50%). Verify against https://platform.claude.com/docs/en/about-claude/pricing
+PRICE_IN_PER_MTOK = 0.10
+PRICE_OUT_PER_MTOK = 0.50
+BATCH_DISCOUNT = 0.5
+CHARS_PER_TOKEN = 4.8  # English source JSON: 1,267,318 chars = 264,832 tokens (cl100k proxy, 2026-12-05)
+# Output tokens per source token, measured on the existing records of ru/zh-CN/es/de/fr/ko
+# (cl100k proxy tokenizer, 2026-12-05); the other languages are analogues, not measurements.
+OUT_RATIO = {"ru": 2.19, "zh-CN": 1.60, "es": 1.47, "de": 1.61, "fr": 1.56, "ko": 2.18,
+             "pt-BR": 1.47, "it": 1.47, "id": 1.47, "pl": 1.70, "sr": 2.19, "ja": 2.18}
+
+
+def estimate(pairs, corpus: dict[str, dict]) -> dict:
+    tin = tout = 0
+    for lang, item_id in pairs:
+        user = json.dumps(source_fields(corpus[item_id]), ensure_ascii=False, indent=1)
+        src_tokens = len(user) / CHARS_PER_TOKEN
+        tin += (len(system_prompt(lang)) / CHARS_PER_TOKEN) + src_tokens
+        tout += src_tokens * OUT_RATIO[lang]
+    standard = tin / 1e6 * PRICE_IN_PER_MTOK + tout / 1e6 * PRICE_OUT_PER_MTOK
+    return {"pairs": len(pairs), "input_tokens": round(tin), "output_tokens": round(tout),
+            "usd_standard": round(standard, 2), "usd_batch": round(standard * BATCH_DISCOUNT, 2)}
+
+
+def request_params(lang: str, fields: dict[str, str]) -> dict:
+    return {"model": MODEL, "max_tokens": MAX_TOKENS, "system": system_prompt(lang),
+            "messages": [{"role": "user", "content": json.dumps(fields, ensure_ascii=False, indent=1)}]}
+
+
+def translate_sync(pairs, corpus: dict[str, dict], run: "Run") -> None:
+    """Translate pairs through the synchronous Messages API (full price, answers at once).
+
+    After the first ApiError the remaining pairs are skipped (no point paying retries against a
+    refusing API); they are reported as failures without counting as rejected attempts.
+    """
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
+
+    stop = threading.Event()
+
+    def one(pair):
+        lang, item_id = pair
+        fields = source_fields(corpus[item_id])
+        if stop.is_set():
+            return pair, None, None, None, None, "skipped after an API error", False
+        text = None
+        try:
+            msg = api("POST", MESSAGES_API, request_params(lang, fields))
+            if msg.get("stop_reason") != "end_turn":
+                raise ValueError(f"stop_reason {msg.get('stop_reason')}")
+            text = "".join(c.get("text", "") for c in msg["content"])
+            return pair, source_hash(fields), parse_answer(text), msg.get("model", MODEL), text, None, True
+        except ApiError as e:
+            stop.set()
+            return pair, None, None, None, None, str(e), False
+        except (ValueError, KeyError) as e:
+            return pair, None, None, None, text, str(e), True
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for (lang, item_id), sha, answer, model, text, error, attempt in pool.map(one, pairs):
+            if error:
+                run.fail(lang, item_id, error, text, attempt=attempt)
+            else:
+                run.accept(lang, item_id, sha, answer, model, text)
+
+
+def pending_batches() -> list[str]:
+    path = STATE / "pending.json"
+    return load_json(path) if path.is_file() else []
+
+
+def set_pending(ids: list[str]) -> None:
+    write_json(STATE / "pending.json", ids)
+
+
+def submit_batch(pairs, corpus: dict[str, dict]) -> str:
+    STATE.mkdir(parents=True, exist_ok=True)
+    manifest, requests = {}, []
+    for lang, item_id in pairs:
+        fields = source_fields(corpus[item_id])
+        cid = f"{lang}-{item_id}"
+        manifest[cid] = {"lang": lang, "id": item_id, "sha": source_hash(fields)}
+        requests.append({"custom_id": cid, "params": request_params(lang, fields)})
+    batch = api("POST", API, {"requests": requests})
+    (STATE / f"{batch['id']}.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
+    set_pending(pending_batches() + [batch["id"]])
+    return batch["id"]
+
+
+def wait_for_batch(batch_id: str, poll: int, timeout: int) -> bool:
+    deadline = time.monotonic() + timeout
+    while True:
+        status = api("GET", f"{API}/{batch_id}")["processing_status"]
+        if status == "ended":
+            return True
+        if time.monotonic() >= deadline:
+            return False
+        time.sleep(poll)
+
+
+def collect_pending(args, corpus: dict[str, dict]) -> int:
+    """Collect every submitted batch that has not been collected yet; this is what makes a run resumable."""
+    failures = 0
+    for batch_id in pending_batches():
+        print(f"waiting for batch {batch_id}")
+        if not wait_for_batch(batch_id, args.poll, args.timeout):
+            print(f"batch {batch_id} still running: rerun the same command to resume")
+            return 2
+        failures += cmd_collect(argparse.Namespace(batch=batch_id)) == 1
+        set_pending([b for b in pending_batches() if b != batch_id])
+    return 1 if failures else 0
+
+
+def report_gap(langs, corpus: dict[str, dict], since: str | None = None) -> int:
+    left = missing_pairs(langs, corpus, since=since)
+    parked = {k for k, v in load_parked().items() if v.get("attempts", 0) >= MAX_ATTEMPTS}
+    if parked:
+        print(f"::warning::{len(parked)} pairs parked after {MAX_ATTEMPTS} rejections (see "
+              f"news/translations/_rejected.json; --retry-parked tries them again): {sorted(parked)[:10]}")
+    if left:
+        by_lang = Counter(lang for lang, _ in left)
+        print(f"INCOMPLETE: {len(left)} pairs without a fresh translation: {dict(sorted(by_lang.items()))}")
+        return 1
+    print(f"complete: every item translated into {len(langs)} languages")
+    return 0
+
+
+def cmd_publish(args) -> int:
+    """Publish-time step: every missing or stale pair of the feed is translated into all languages.
+
+    Few pairs (new items) go through the synchronous API and are ready when this returns; more than
+    --max-sync pairs go through a batch that this command waits for (the batch id lives only in
+    var/translate/pending.json, so use --mode sync where var/ does not survive, as in CI). Exit 1
+    while any pair is missing, 2 if the API could not be used. Whatever happens, the derived bundles
+    of every language are rebuilt from the records on disk before returning, so a failed run never
+    leaves records and bundles disagreeing.
+    """
+    corpus = items()
+    langs = args.lang or list(LANGS)
+    if args.retry_parked and parked_path().is_file():
+        write_json(parked_path(), {})
+    pairs = missing_pairs(langs, corpus, args.only, args.since)
+    capped = bool(args.max_pairs) and len(pairs) > args.max_pairs
+    if capped:
+        # Newest items first; the rest (e.g. after a mass English edit) continues on the next run.
+        pairs = newest_first(pairs)[: args.max_pairs]
+    if args.dry_run:
+        print(json.dumps(estimate(pairs, corpus)))
+        return 0
+    code = 0
+    try:
+        if pairs:
+            run = Run(corpus)
+            mode = args.mode if args.mode != "auto" else ("sync" if len(pairs) <= args.max_sync else "batch")
+            print(f"{len(pairs)} pairs to translate ({mode})")
+            if mode == "sync":
+                translate_sync(pairs, corpus, run)
+                code = run.finish(STATE / "publish.result.json")
+                if any(not f.get("attempt", True) for f in run.failed):
+                    code = 2
+            else:
+                submit_batch(pairs, corpus)
+                code = collect_pending(args, corpus)
+        elif pending_batches():
+            code = collect_pending(args, corpus)
+    except ApiError as e:
+        print(e)
+        code = 2
+    finally:
+        rebuild_bundles(langs, corpus)
+    if capped:
+        print(f"CAPPED at {args.max_pairs} pairs: {len(missing_pairs(langs, corpus, args.only, args.since))} "
+              "pairs are left for the next run")
+        gap = 0
+    else:
+        gap = report_gap(langs, corpus, args.since) if not args.only else 0
+    return code if code == 2 else (1 if code or gap else 0)
+
+
+def cmd_backfill(args) -> int:
+    """Translate only the missing or stale pairs through batches, chunk by chunk, resumably.
+
+    Safe to interrupt and to rerun: a submitted batch is recorded in var/translate/pending.json and is
+    collected first on the next run; the selection of pairs reads the records on disk. If a whole
+    chunk comes back rejected the run stops (cost guard); the order is deterministic, so the next run
+    meets the same chunk first: fix the cause, or rejected pairs park after MAX_ATTEMPTS tries.
+    """
+    corpus = items()
+    langs = args.lang or list(LANGS)
+    if args.retry_parked and parked_path().is_file():
+        write_json(parked_path(), {})
+    if args.dry_run:
+        pairs = missing_pairs(langs, corpus)
+        print(json.dumps({**estimate(pairs, corpus), "by_lang": dict(sorted(Counter(l for l, _ in pairs).items()))}))
+        return 0
+    try:
+        return backfill_loop(args, corpus, langs)
+    except ApiError as e:
+        print(e)
+        return 2
+    finally:
+        rebuild_bundles(langs, items())
+
+
+def backfill_loop(args, corpus: dict[str, dict], langs) -> int:
+    code = collect_pending(args, corpus)
+    if code == 2:
+        return 2
+    corpus = items()
+    pairs = missing_pairs(langs, corpus)
+    while pairs:
+        chunk = pairs[: args.chunk]
+        print(f"submitting {len(chunk)} of {len(pairs)} pairs")
+        submit_batch(chunk, corpus)
+        code = collect_pending(args, corpus) or code
+        if code == 2:
+            return 2
+        left = missing_pairs(langs, corpus)
+        if len(left) >= len(pairs):  # nothing was accepted: stop instead of paying for the same failure
+            break
+        pairs = left
+    gap = report_gap(langs, corpus)
+    return 1 if code or gap else 0
 
 
 def cmd_plan(args) -> int:
     corpus = items()
-    for lang in args.lang:
+    for lang in args.lang or list(LANGS):
         p = plan(lang, corpus)
         print(f"{lang}: missing {len(p['missing'])}, stale {len(p['stale'])}, "
               f"fresh {len(p['fresh'])}, orphan {len(p['orphan'])}")
@@ -325,7 +690,7 @@ def cmd_submit(args) -> int:
             manifest[cid] = {"lang": lang, "id": item_id, "sha": source_hash(fields)}
             requests.append({"custom_id": cid, "params": {
                 "model": MODEL, "max_tokens": MAX_TOKENS,
-                "system": SYSTEM.format(language=LANGS[lang]),
+                "system": system_prompt(lang),
                 "messages": [{"role": "user", "content": json.dumps(fields, ensure_ascii=False, indent=1)}],
             }})
     if not requests:
@@ -386,6 +751,7 @@ class Run:
         self.ok = 0
         self.failed: list[dict] = []
         self.langs: set[str] = set()
+        self.accepted: list[tuple[str, str]] = []
 
     def accept(self, lang: str, item_id: str, sha: str, answer, model: str, raw: str | None = None) -> None:
         try:
@@ -403,18 +769,37 @@ class Run:
             "translated_at": dt.date.today().isoformat(), "source_sha256": sha, **fields,
         })
         self.langs.add(lang)
+        self.accepted.append((lang, item_id))
         self.ok += 1
 
-    def fail(self, lang: str, item_id: str, reason: str, raw: str | None = None) -> None:
-        self.failed.append({"lang": lang, "id": item_id, "reason": reason})
+    def fail(self, lang: str, item_id: str, reason: str, raw: str | None = None, attempt: bool = True) -> None:
+        """`attempt` False = the API was unusable, not the answer rejected: not counted towards parking."""
+        self.failed.append({"lang": lang, "id": item_id, "reason": reason, "attempt": attempt})
         if raw is not None:
             rejected = STATE / "rejected" / lang / f"{item_id}.txt"
             rejected.parent.mkdir(parents=True, exist_ok=True)
             rejected.write_text(raw, encoding="utf-8")
 
+    def park(self) -> None:
+        """Count rejected attempts per pair for the current English text; forget pairs that succeeded."""
+        parked = load_parked()
+        before = json.dumps(parked, sort_keys=True)
+        for lang, item_id in self.accepted:
+            parked.pop(f"{lang}/{item_id}", None)
+        for f in self.failed:
+            if not f["attempt"] or f["id"] not in self.corpus:
+                continue
+            sha = source_hash(source_fields(self.corpus[f["id"]]))
+            entry = parked.get(f"{f['lang']}/{f['id']}")
+            attempts = entry["attempts"] + 1 if entry and entry.get("sha") == sha else 1
+            parked[f"{f['lang']}/{f['id']}"] = {"sha": sha, "attempts": attempts, "reason": f["reason"][:200]}
+        if json.dumps(parked, sort_keys=True) != before:
+            write_json(parked_path(), parked)
+
     def finish(self, report: Path) -> int:
         for lang in sorted(self.langs):
             bundle(lang, self.corpus)
+        self.park()
         report.parent.mkdir(parents=True, exist_ok=True)
         report.write_text(json.dumps({"written": self.ok, "failed": self.failed}, indent=1, ensure_ascii=False),
                           encoding="utf-8")
@@ -442,7 +827,7 @@ def cmd_jobs(args) -> int:
             chunk = {i: source_fields(corpus[i]) for i in todo[n:n + args.size]}
             name = f"{lang}-{n // args.size:03d}"
             write_json(folder / f"{name}.json", {
-                "lang": lang, "instructions": SYSTEM.format(language=LANGS[lang]), "items": chunk})
+                "lang": lang, "instructions": system_prompt(lang), "items": chunk})
             manifest[name] = {"lang": lang, "sha": {i: source_hash(f) for i, f in chunk.items()}}
             count += len(chunk)
     write_json(folder / "manifest.json", manifest)
@@ -477,6 +862,11 @@ def cmd_bundle(args) -> int:
     return 0
 
 
+def incomplete(corpus: dict[str, dict], since: str | None) -> list[str]:
+    """The publish gate: items (published on/after `since`, default all) lacking a fresh record in any language."""
+    return [f"{lang}/{item_id}: no fresh translation" for lang, item_id in missing_pairs(list(LANGS), corpus, since=since)]
+
+
 def cmd_check(args) -> int:
     """Records valid, derived files current. Runs offline; for CI."""
     corpus = items()
@@ -496,6 +886,8 @@ def cmd_check(args) -> int:
         index_path = lang_dir / "_index.json"
         if not index_path.is_file() or set(load_json(index_path)) != set(expected):
             errors.append(f"{lang}/_index.json is not current: run `bundle --lang {lang}`")
+    if getattr(args, "complete", False):
+        errors += incomplete(corpus, args.since)
     for e in errors[:50]:
         print(f"  {e}")
     print(f"translations: {'invalid' if errors else 'valid'} ({len(errors)} errors)")
@@ -528,15 +920,31 @@ def cmd_import_legacy(args) -> int:
     return 0
 
 
-def main() -> int:
+def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name in ("plan", "submit"):
+    s = sub.add_parser("plan")
+    s.add_argument("--lang", action="append", choices=sorted(LANGS))
+    s = sub.add_parser("submit")
+    s.add_argument("--lang", action="append", choices=sorted(LANGS), required=True)
+    s.add_argument("--limit", type=int)
+    s.add_argument("--only", nargs="*")
+    for name in ("publish", "backfill"):
         s = sub.add_parser(name)
-        s.add_argument("--lang", action="append", choices=sorted(LANGS), required=True)
-        if name == "submit":
-            s.add_argument("--limit", type=int)
-            s.add_argument("--only", nargs="*")
+        s.add_argument("--lang", action="append", choices=sorted(LANGS), help="default: all languages")
+        s.add_argument("--retry-parked", action="store_true", help="forget pairs parked after repeated rejections")
+        s.add_argument("--dry-run", action="store_true", help="count pairs and estimate the cost; no API call")
+        s.add_argument("--poll", type=int, default=60, help="seconds between batch status checks")
+        s.add_argument("--timeout", type=int, default=6 * 3600, help="seconds to wait for one batch")
+        if name == "publish":
+            s.add_argument("--only", nargs="*", help="item ids (default: every item with a gap)")
+            s.add_argument("--since", help="only items published on or after this day (YYYY-MM-DD)")
+            s.add_argument("--mode", choices=("auto", "sync", "batch"), default="auto")
+            s.add_argument("--max-pairs", type=int, help="translate at most this many pairs per run, newest items first")
+            s.add_argument("--max-sync", type=int, default=120,
+                           help="auto mode: at most this many pairs go through the synchronous API")
+        else:
+            s.add_argument("--chunk", type=int, default=1000, help="requests per batch")
     for name in ("status", "collect"):
         sub.add_parser(name).add_argument("batch")
     s = sub.add_parser("jobs")
@@ -548,13 +956,23 @@ def main() -> int:
     s.add_argument("folder")
     s.add_argument("--model", required=True)
     sub.add_parser("bundle").add_argument("--lang", action="append", choices=sorted(LANGS))
-    sub.add_parser("check")
+    s = sub.add_parser("check")
+    s.add_argument("--complete", action="store_true", help="also fail when an item lacks a fresh translation")
+    s.add_argument("--since", help="with --complete: only items published on or after this day (YYYY-MM-DD)")
     s = sub.add_parser("import-legacy")
     s.add_argument("path")
     s.add_argument("--lang", action="append", choices=sorted(LANGS), required=True)
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
+    try:
+        return run_command(args)
+    except ApiError as e:
+        print(e)
+        return 2
+
+
+def run_command(args) -> int:
     return {"plan": cmd_plan, "submit": cmd_submit, "status": cmd_status, "collect": cmd_collect,
-            "jobs": cmd_jobs, "ingest": cmd_ingest,
+            "jobs": cmd_jobs, "ingest": cmd_ingest, "publish": cmd_publish, "backfill": cmd_backfill,
             "bundle": cmd_bundle, "check": cmd_check, "import-legacy": cmd_import_legacy}[args.cmd](args)
 
 

@@ -1,0 +1,11 @@
+{
+ "id": "n-00e5e9dd3a",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "ComfyUI-piFlowをComfyUIのcustom_nodesディレクトリにクローンするか、ComfyUI-Manager経由でインストールしてください（ComfyUI v0.45.0以降が必要です）。\n\nHugging Faceからpi-H3の蒸留アダプター（int8_convrot最適化を施した2ステップまたは4ステップのDWDチェックポイントなど）をダウンロードし、MiniMax H3のベースモデルの重みと並べて、ComfyUIのmodelsディレクトリに配置してください。\n\nComfyUI-piFlow/workflows/ にあるバンドルのワークフローテンプレート（pi-H3.json や pi-H3-DWD.json など）をComfyUIのキャンバスに読み込んでください。\n\nテキストプロンプト、最大768pの解像度、必要に応じて先頭または末尾フレームの画像条件を設定し、2〜4ステップでサンプリングを実行すると、同期した音声付きの動画が生成されます。\n\nローカルの環境構築をせずに試したい場合は、公式のHugging Face Spaceを使って対話的にモデルを試せます。\n\n最大の生成速度を得るには、DWD（Decoding Without a Decoder）のチェックポイントを使ってください。動画VAEのデコードの負荷がなくなります。\n\nComfyUI環境に展開する際は、int8_convrot最適化のアダプターを選ぶと、768pの忠実度を保ちつつメモリ消費を抑えられます。\n\nComfyUI-piFlowのワークフローを実行する前に、ComfyUIをv0.45.0以上に更新して、カスタムノードの互換性の問題を防いでください。\n\n迅速なプロトタイピングや下書きの確認には2ステップのサンプリングを使い、動きの一貫性と時間方向のディテールが必要になったら4ステップに切り替えてください。",
+ "source_sha256": "d8013b030710ab3e4cc92e745809aaf834b16a17cc1c5766ae0ef2f3d6bc828e",
+ "summary": "Lakonikは、MiniMax H3を蒸留して2〜4のサンプリングステップで動作する高速な768p動画生成器にした、オープンなプロジェクトのpi-H3を公開しました。このアーキテクチャは Decoding Without a Decoder（DWD）を導入し、最終ステップでピクセルを直接予測することで動画VAEのデコードを省きます。Hugging Faceのアダプターの重み、LakonLabのコード、ComfyUI-piFlowのカスタムノード、対話型のHugging Face Spaceのデモが提供されています。",
+ "title": "Lakonik、オープンな蒸留動画モデル pi-H3 を公開",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

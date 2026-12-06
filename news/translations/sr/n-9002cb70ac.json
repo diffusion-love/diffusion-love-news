@@ -1,0 +1,11 @@
+{
+ "id": "n-9002cb70ac",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Učitajte `mistralai/Mistral-Multimodal-Embed-1B` pomoću objavljenog prilagođenog koda, tokenizatora i procesora slika; referentna implementacija zahteva `trust_remote_code=True`.\n\nKodirajte svaku stavku teksta, slike ili videa zasebno, zatim normalizovane vektore od 1,024 dimenzije čuvajte u indeksu najbližih suseda i rangirajte kandidate skalarnim proizvodom, što je za vraćene vektore kosinusna sličnost.\n\nZa video dekodirajte kadrove hronološkim redom i pošaljite klip; referentni primer uzorkuje 16 ravnomerno raspoređenih kadrova pre poziva `get_video_features`.\n\nUpitajte isti indeks tekstom, slikom ili video vektorom za međumodalno pretraživanje; koristite isporučeni demo ili notebook kao lokalnu referencu za integraciju.\n\nZadržite podrazumevanu predobradu koja čuva odnos stranica kada se izvorne slike razlikuju po obliku; koristite listu tenzora umesto nasilnog slaganja u jedan batch.\n\nOčuvajte redosled kadrova videa i koristite listu klipova kada klipovi imaju različit broj kadrova ili rezoluciju.\n\nTvrdnje dobavljača o benchmarku tretirajte kao zero-shot rezultate po objavljenom protokolu od 37 benchmarka, a ne kao opštu zamenu za veće enkodere.\n\nPre upotrebe u produkciji procenite model na ciljanom korpusu za pretraživanje; objavljeni opseg su prirodne slike i kratki video-zapisi, a ne dokumenti bogati OCR-om ili kod.",
+ "source_sha256": "b0420adfe1bb458577096f19297f8d3fd5d4b5fcae28492888c0190fc8538b8d",
+ "summary": "Mistralov Clipstral je otvoreni model sa težinama od 1.24B parametara koji pravi zajedničke vektore za slike, video i višejezični tekst, namenjen međumodalnom pretraživanju i indeksiranju medija.",
+ "title": "Mistral Multimodal Embed postaje dostupan kao Clipstral",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

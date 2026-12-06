@@ -1,0 +1,11 @@
+{
+ "id": "n-9188a2f181",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "ComfyUIの拡張マネージャーからインストールします。Manager → Custom Nodes Managerを開き、ComfyUI-OutpaintMask（作者：zaum）を検索して「Install」をクリックし、ComfyUIを再起動します。または、フォルダをComfyUI/custom_nodes/ComfyUI-OutpaintMaskにコピーするかシンボリックリンクを作成し、再起動します。ComfyUIのコア以外に、追加のPythonの依存関係は必要ありません。\n\nノードで画像を選択するかアップロードし、画像またはワイドのOutpaint Editorボタンをクリックしてエディタを開きます。8つのハンドルをドラッグしてアウトペイントの枠を描きます。必要に応じてアスペクト比のプリセットを使用してください。\n\nレンダリングのタイルとそのインペイントマスクとして、cropped_imageとcropped_maskを使用します。生成されたタイルを全体のキャンバスに戻すには、Flux2 Kleinのサンプルワークフローと同様に、Compositeノードを使ってcrop_xとcrop_yでoriginal_imageに合成します。\n\nShiftキーは、比率を固定しない自由なリサイズを行いたいときだけ押してください。角のハンドルは初期状態で比率を維持します。16pxの倍数へのスナップと、ネイティブのモデルサイズに合わせて段階が決まるメガピクセル上限のスライダーを使って、モデルがうまく扱えるサイズに枠を収めてください。\n\n高解像度画像の切り抜いた部分で作業する場合は、original_imageとoriginal_maskの出力、およびcrop_x/crop_yのオフセットを保持してください。これにより、生成されたタイルを全体のキャンバスに合成し直せます。",
+ "source_sha256": "2a358339a4603e29a5a567ecb8c32f525c994450d41f59f7fb7cff922b746fdb",
+ "summary": "新しいComfyUIのカスタムノードにより、ユーザーは画像上でアウトペイントの枠を直接描き、レンダリングされる結果を確認できます。レンダリングのタイル、マスク、切り抜きの座標を出力するので、生成された結果を全体のキャンバスに合成し直せます。",
+ "title": "ComfyUI-OutpaintMaskカスタムノードが、対話型のアウトペイントマスクエディタを追加",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

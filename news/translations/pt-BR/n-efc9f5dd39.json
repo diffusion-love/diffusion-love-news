@@ -1,0 +1,11 @@
+{
+ "id": "n-efc9f5dd39",
+ "lang": "pt-BR",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Leia o model card e o README upstream, e depois escolha um caminho de integração compatível com um modelo base pré-treinado, e não com um fluxo de template de chat.\n\nPara Transformers, instale a stack de referência documentada, carregue o tokenizer e o checkpoint de causal LM com código remoto habilitado, pesos em BF16 e device map automático.\n\nPara servir o modelo, use uma configuração suportada de vLLM ou SGLang e envie requisições de completion; valide o comportamento de geração com prompts representativos antes de adicionar uma interface voltada ao usuário.\n\nPara experimentos em Apple silicon, baixe a conversão MLX separada em um ambiente isolado, inspecione seu código customizado e execute o exemplo de inferência limitado antes de depender dele.\n\nTrate a saída como completions brutas de modelo base: adicione controles de pós-treinamento e comportamentais para a tarefa-alvo, e teste-os antes do uso em produção.\n\nUse os protocolos WikiWebFacts e HardMultiQA publicados como entradas reproduzíveis de avaliação factual em russo, mas adicione uma avaliação independente para o domínio pretendido.\n\nFixe e revise o código de conversão da comunidade e a revisão da fonte separadamente dos pesos upstream; a conversão MLX executa código de modelo local customizado e não implementa MTP.",
+ "source_sha256": "78c495be6aaa6b9a64190450db29d731e26ffef45c48870a43d05a95b96387da",
+ "summary": "Um projeto comunitário separado lançou uma conversão MLX experimental de precisão mista; ela não é uma revisão oficial do modelo upstream.",
+ "title": "Conversão MLX do AliceAI-Foundation-80B-A3B-Base é publicada",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

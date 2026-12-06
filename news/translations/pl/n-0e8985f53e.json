@@ -1,0 +1,11 @@
+{
+ "id": "n-0e8985f53e",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Przygotuj udokumentowane środowisko Linux z Conda, sterownikiem NVIDIA zgodnym z CUDA 12.4, trzema fizycznymi GPU oraz uwierzytelnionym plikiem wykonywalnym zgodnym z Codex, który obsługuje app-server --stdio.\n\nSklonuj repozytorium, utwórz środowisko Conda z environment.yml i aktywuj środowisko gander.\n\nPobierz MiniCPM-o 4.5, parę checkpointów Gander oraz faster-whisper large-v3; wybierz pasującą parę Thinker i Talker.\n\nSkopiuj serve.example.yaml do serve.local.yaml i zamień ścieżki do modelu, checkpointu, ASR, workspace oraz pliku wykonywalnego Brain na absolutne ścieżki lokalne.\n\nUruchom ./scripts/serve.sh --check-config przed załadowaniem wag, następnie uruchom usługę i zweryfikuj gotowość runtime oraz ASR przez udokumentowane lokalne endpointy zdrowia.\n\nZachowaj pasujące checkpointy MiniCPM-o 4.5 oraz Gander Thinker/Talker; bezpośrednie podstawienie MiniCPM-o-4_5-awq nie jest obsługiwane, ponieważ obecny skład checkpointu i zmiana rozmiaru embeddingów są niezgodne z jego spakowanymi warstwami skwantyzowanymi.\n\nPrzy zdalnym dostępie z przeglądarki przepuszczaj zarówno trasy HTTP, jak i WebSocket przez HTTPS, aby uprawnienia do mediów w przeglądarce i połączenia strumieniowe działały poprawnie.\n\nPrzy długich sesjach zaktualizuj do poprawki sliding-window, zachowaj udokumentowane ustawienia kontekstu 128 jednostek i skonfiguruj keepalive WebSocket oraz timeouty upstream proxy lub load balancera na czas trwania sesji.",
+ "source_sha256": "826d1bdb43150308cdb271c66cd05bdb2b5dd01ea74e12d2c8d6d34d2b1d4131",
+ "summary": "Gander opublikował na licencji Apache-2.0 kod multimodalnego agenta do dwukierunkowej interakcji, z przesyłającym strumieniowo frontendem, środowiskiem orkiestracji i wymiennym backendem rozumowania.",
+ "title": "Opublikowano kod Gander Omni Interaction Agent",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-e010b3ff51",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "conda（Python 3.12）で環境を作成し、pip install -r requirements.txt を実行してください。\n\nVertex AI 経由（gcloud auth application-default login）、またはプレーンな GEMINI_API_KEY で Gemini にアクセスできるようにします。.env.example を .env にコピーして認証情報を入力してください。キーが必要なのは使用する動画モデルのみです。seedance には ARK_API_KEY、minimax-api には MINIMAX_API_KEY、wan には DASHSCOPE_API_KEY を設定します。seedance または wan と併用する画像ホスティング用には IMGBB_API_KEY も設定します。\n\n各ケースを target/<case>/ フォルダとして用意し、manga_page.jpg（または読み順の manga_page1.jpg、manga_page2.jpg…）と、キャラクターの参照シート ref.png を入れてください。または characters/ フォルダにキャラクターごとに 1 枚ずつ画像を入れることもできます。\n\n3 つのステージを順番に実行します。ステージ 1 はページを読み順でコマに切り出し（python src/croppanels.py -t <case>）、台詞を抽出します。ステージ 2 はスクリプトとストーリーボードの改良を行います（src/run_all.py）。ステージ 3 で動画を生成します（src/create_video.py）。\n\n動画を生成する前にスクリプトとストーリーボードを完成させ、各ステージをレビュー担当が元のコマと照合してください。プロジェクトページによると、候補スクリプトはあるコマを正確に描写しても次のコマを読み違えることがあるため、Script Reviewer は 3 つの候補からクリップごとに最良の部分を選びます。\n\nキャラクターの参照画像を用意してください。キャラクターを特定する記述を書くのに使われ、キャラクターとスタイルの一貫性を保ちます。1 枚のシートで全キャラクターを網羅できない場合は、キャラクターごとの画像オプションを使ってください。",
+ "source_sha256": "be8a242523529ffc50ece9c120c7cfc0f91525b05b8d63e36bebdafd39a58393",
+ "summary": "Manga2Animate は、マンガのページをスクリプト、ストーリーボード、動画の各ステージを経てアニメーションに変換するマルチエージェントのパイプラインです。各ステージは元のコマと照合するレビューエージェントによって確認されます。コードは GitHub で公開され、評価データも公開されています。37人のユーザー調査と、13 の基準にわたるストーリーボードの一対比較が含まれます。",
+ "title": "マンガからアニメへのエージェント型パイプライン Manga2Animate をオープンソースで公開",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

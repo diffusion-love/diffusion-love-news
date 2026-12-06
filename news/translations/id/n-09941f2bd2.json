@@ -1,0 +1,11 @@
+{
+ "id": "n-09941f2bd2",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Untuk deployment BF16, unduh RecursiveSI/flint-v1.1 dan jalankan dengan kit SGLang yang disediakan pada replika GPU B300 atau H200 yang kompatibel.\n\nPanggil endpoint yang kompatibel dengan OpenAI menggunakan chat template checkpoint; simpan reasoning_content yang dikembalikan dalam riwayat percakapan saat melanjutkan sesi yang menggunakan alat.\n\nUntuk inferensi lokal di Apple Silicon, gunakan bobot Flint 1.1 INT4 MLX yang dipublikasikan secara terpisah melalui mlx-lm atau server MLX yang kompatibel dengan OpenAI.\n\nGunakan default sampling yang terdokumentasi kecuali evaluasi beban kerja mendukung perubahan: temperature 1.0, top-p 0.95, top-k 20, dan minimal 32,768 token keluaran untuk soal sulit termasuk penalaran.\n\nUji kode yang dihasilkan sebelum menerapkannya, tinjau perubahan yang berdampak besar, dan terapkan izin serta batas eksekusi di sisi aplikasi untuk alat.\n\nEvaluasi presisi checkpoint yang tepat dan runtime inferensi yang akan Anda jalankan; kapasitas konteks yang terdokumentasi tidak menjamin akurasi yang sama pada setiap panjang urutan.",
+ "source_sha256": "d38311d746ffdda91689cd43338e5092fe70595d000472c4df087a0e21344fea",
+ "summary": "Flint 1.1 adalah model coding mixture-of-experts berlisensi Apache-2.0 dengan total 39.8B parameter, sekitar 2.5B parameter aktif per token, konfigurasi konteks 262,144 token, dan tool calls yang kompatibel dengan OpenAI.",
+ "title": "Recursive merilis model coding Flint 1.1",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

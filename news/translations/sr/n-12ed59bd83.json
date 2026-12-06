@@ -1,0 +1,11 @@
+{
+ "id": "n-12ed59bd83",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Klonirajte zvanični repozitorijum https://github.com/nv-tlabs/dvlt i instalirajte potrebne zavisnosti za PyTorch i DINOv2 okruženje.\n\nPreuzmite unapred istrenirani checkpoint modela od 117M sa Hugging Face repozitorijuma nvidia/dvlt.\n\nPokrenite skriptu za inferenciju iz više pogleda nad neuparenim skupom RGB slika ili kadrova videa, birajući broj rekurentnih koraka K u skladu sa dostupnim računarskim budžetom.\n\nIzvucite predviđene mape dubine po pikselu, maske pouzdanosti, unutrašnje i spoljašnje parametre kamere i 3D oblake tačaka dobijene iz zraka za naknadni 3D Gaussian splatting ili rekonstrukciju mreže.\n\nPodesite broj rekurentnih koraka K između 8 i 16 pri inferenciji da biste razmenili preciznost rekonstrukcije za latenciju, bez učitavanja drugih checkpoint-a.\n\nFiltrirajte predviđanja dubine sa niskom pouzdanošću pomoću predviđenih maski pouzdanosti po pikselu pre geometrijske fuzije iz više pogleda.\n\nObezbedite da skupovi RGB slika imaju dovoljno vizuelnog preklapanja između pogleda da bi se optimizovala geometrijska konzistentnost kroz rekurentne prolaze transformera.",
+ "source_sha256": "0aa2c92f30e12c4e6d08973f9540ca971f3ed7374134cda0e6e45174952c7ce7",
+ "summary": "NVIDIA Research, ETH Zurich i University of Toronto objavili su Déjà View (DVLT), otvoreni rekurentni transformer za feed-forward 3D rekonstrukciju iz više pogleda. Koristeći arhitekturu sa 117 miliona parametara i deljenim težinama (weight-tied), uz podesivi broj koraka usavršavanja K pri inferenciji, model predviđa dubinu po pikselu, pouzdanost, mape zraka i položaje kamera; kod i težine dostupni su na GitHub-u i Hugging Face-u.",
+ "title": "NVIDIA Research objavljuje otvoreni model za 3D rekonstrukciju Déjà View (DVLT)",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

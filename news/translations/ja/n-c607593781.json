@@ -1,0 +1,11 @@
+{
+ "id": "n-c607593781",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "公式リポジトリをクローンするか、vLLMやTransformersなど対応する推論ランタイムをインストールする。\n\n用途に応じたバリアントのモデル重みをHugging Faceからダウンロードする。例えば、一般的な指示追従にはtencent/Hy4-flash、メモリ効率を重視したデプロイにはtencent/Hy4-flash-FP8を使う。\n\n一般消費者向けのマルチGPU環境や大容量メモリのローカル環境では、AngelSlim/Hy4-flash-GGUFから量子化GGUF重みをダウンロードし、対応するllama.cppやテキスト生成ローダーで実行する。\n\nVRAM消費を抑えつつ毎秒150トークンを超えるスループットを得るため、FP8量子化チェックポイントをデプロイするか、DFlyドラフトヘッドによる投機的デコーディングを有効にする。\n\n1Mコンテキストウィンドウを読み込む際は十分なGPUメモリを確保する。ハイブリッドアテンションによりKVキャッシュのサイズはHy4の1/6に最適化されている。\n\nローカルのワークステーションでIQ2量子化形式を使う場合は、オフロード中のメモリ不足エラーを防ぐため、GPU全体で合計126 GB以上のVRAMを確保する。",
+ "source_sha256": "aae131827e272fb95fe1053fbb785678f055e1510bfce46582d643dfe223fa14",
+ "summary": "Tencentは、224Bパラメータのマルチモーダル混合エキスパート（MoE）モデルHy4 Flashの重みを公開した。トークンごとに12Bパラメータを活性化し、1Mトークンのコンテキストウィンドウと FP8チェックポイントを備える。",
+ "title": "Tencent、オープンウェイトのMoEモデルHy4 Flashを公開",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

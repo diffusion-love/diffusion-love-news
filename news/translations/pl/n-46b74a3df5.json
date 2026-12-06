@@ -1,0 +1,11 @@
+{
+ "id": "n-46b74a3df5",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Użyj GPU NVIDIA z CUDA. Upstreamowe wymagania FlashVSR+ wskazują Linux, Python 3.10 oraz Conda lub venv i stwierdzają, że pipeline nie obsługuje wnioskowania na CPU.\n\nW przypadku projektu upstream utwórz środowisko Python 3.10, uruchom pip install -r requirements.txt, a następnie pip install -e . --no-deps. Flaga --no-deps jest zamierzona: zapobiega zmianie istniejącego środowiska PyTorch/CUDA.\n\nDla kafelkowego węzła ComfyUI sklonuj gałąź spatial-tiling forka do folderu custom_nodes ComfyUI. Następnie ustaw szerokość kafelka, wysokość kafelka i nakładanie oraz wybierz tryb blendingu (cosine, linear lub Gaussian).\n\nUpstreamowy FlashVSR+ wymaga, aby wysokość i szerokość wejścia były podzielne przez 128. Sprawdź to przy wyborze rozmiarów wejściowych i sprawdź, czy węzeł kafelkowy ma to samo ograniczenie.\n\nDla wideo z dużym ruchem upstream sugeruje obniżenie --temporal-compression z domyślnej wartości 4 do 2 lub 1, aby lepiej zachować szczegóły ruchu. Dla długich wideo liczbowa wartość --decode-every odczytuje i zapisuje wideo w segmentach zamiast ładować całe wejście.\n\nTraktuj węzły firm trzecich jako niezweryfikowane: autorzy upstreamu zaznaczają, że integracje społecznościowe nie są oficjalnie testowane.",
+ "source_sha256": "805de8d394c181e58138dc2fad93f578b8e1a0f8a6ed15f7195db5671220de73",
+ "summary": "Fork FlashVSR+ dla ComfyUI powiększa wideo, dzieląc klatki na nakładające się kafelki, z myślą o GPU NVIDIA o niewielkiej pamięci. Oferuje regulowany rozmiar i nakładanie kafelków, trzy tryby łączenia krawędzi oraz wyjścia dla klatek, audio i liczby klatek na sekundę.",
+ "title": "Wydano kafelkowy fork FlashVSR+ dla ComfyUI",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-affaded3ec",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Crea un workspace QwenCloud/Model Studio e conserva la sua chiave API a lungo termine sul server dell'applicazione.\n\nApri una connessione WebSocket regionale usando l'ID modello `qwen3.8-livetranslate-flash-realtime`, poi attendi `session.created` prima di inviare `session.update`.\n\nImposta la lingua di destinazione e `output_modalities`; per il solo audio usa l'input audio, e attiva audio più video solo quando serve il contesto visivo.\n\nTrasmetti l'audio con `input_audio_buffer.append`, elabora in ordine `response.text.delta` o `response.audio_transcript.delta` e decodifica i blocchi audio quando è attivo l'output vocale.\n\nDopo l'ultimo audio, invia `session.finish` e tieni aperta la connessione finché non arriva `session.finished`.\n\nTieni le chiavi API a lungo termine sul server; non inserirle in un'applicazione browser o mobile.\n\nAttendi `session.updated` prima di inviare i media, e considera come segnale di completamento gli eventi del server, non il semplice successo della connessione.\n\nUsa lo schema di eventi specifico della 3.8 invece di riutilizzare i campi di richiesta di Qwen3.5 o Omni; i nomi dei campi documentati sono diversi.\n\nPer il percorso PCM predefinito della 3.8, fornisci un input a 16 kHz e riproduci l'audio tradotto come PCM a 24 kHz; nelle dimostrazioni con microfono usa le cuffie, per evitare che il parlato tradotto torni nell'input.\n\nPer la terminologia fissa usa un elenco di hotword breve e curato; la guida consiglia non più di 1,000 hotword.",
+ "source_sha256": "66ad944410a3e46fc86c2022feede42bf59fb2e9c8128f2fcfb327cce4136752",
+ "summary": "Qwen3.8-LiveTranslate offre la separazione dei parlanti, la traduzione bilingue di testo e parlato e il contesto visivo facoltativo tramite la API realtime di QwenCloud.",
+ "title": "Rilascio di Qwen3.8-LiveTranslate per l'interpretazione in tempo reale",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-686468ae7d",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Konfigurasikan framework reinforcement learning (seperti verl, NeMo RL, atau Prime-RL) untuk merutekan permintaan generasi rollout inferensi melalui NVIDIA Dynamo.\n\nTerapkan pod pekerja rollout inferensi menggunakan manifest Kubernetes dynamo-recipes yang dikonfigurasi untuk runtime target, misalnya vLLM atau SGLang.\n\nAktifkan routing sadar-KV untuk mengarahkan prompt dengan prefiks sistem atau konteks yang identik ke pekerja yang memiliki KV cache residen.\n\nAktifkan ModelExpress untuk mengalirkan bobot kebijakan yang diperbarui dari trainer langsung ke pekerja rollout melalui RDMA, tanpa memulai ulang kontainer serving.\n\nTerapkan routing sadar-KV saat menghasilkan rollout multi-sampel per prompt atau jejak agen multi-giliran, untuk meminimalkan komputasi prefiks yang berlebihan di seluruh replika pekerja.\n\nAktifkan pemulihan tanpa downtime dan migrasi permintaan, agar kegagalan satu pod pekerja tidak menghentikan langkah pelatihan skala klaster.\n\nTerapkan cetak biru Kubernetes tervalidasi dari dynamo-recipes yang sesuai dengan topologi jaringan dan arsitektur GPU tertentu, alih-alih mengonfigurasi paralelisme dan parameter batching secara manual.",
+ "source_sha256": "c31d7bee3a50a6fa177d0f338f3f93cd17fb29ad06725c6bcb596cf0dd294c2f",
+ "summary": "NVIDIA Dynamo memperkenalkan lapisan serving terdistribusi dan resep Kubernetes untuk memisahkan generasi rollout RL dari pipeline pelatihan, dengan memakai routing sadar-KV dan pembaruan bobot melalui RDMA.",
+ "title": "NVIDIA Dynamo memperkenalkan serving rollout terdistribusi untuk reinforcement learning",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

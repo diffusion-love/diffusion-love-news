@@ -1,0 +1,11 @@
+{
+ "id": "n-fe4f4bd442",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Verifikasi arsitektur CPU dan dukungan set instruksi untuk memastikan apakah perangkat keras host mendukung ekstensi AVX-512 VBMI.\n\nPeriksa versi OpenJDK runtime di seluruh environment untuk rilis yang terdampak, termasuk 17.0.6+, 21, 25, dan 27.\n\nPasang paket pembaruan keamanan resmi dari vendor yang menangani CVE-2026-114938 untuk memperbaiki intrinsic decoder Base64 HotSpot.\n\nTambahkan flag startup -XX:-UseBASE64Intrinsics ke argumen JVM untuk menonaktifkan jalur decoding assembly yang rentan jika patch langsung tidak memungkinkan.\n\nTerapkan rilis patch runtime dari vendor sebagai perbaikan utama agar optimasi Base64 tetap berfungsi tanpa intrinsics yang dinonaktifkan secara permanen.\n\nGunakan -XX:-UseBASE64Intrinsics sebagai langkah penahan operasional segera di armada container yang belum diperbarui dan terpapar payload Base64 yang tidak tepercaya.\n\nAudit titik masuk jaringan publik seperti gateway autentikasi, endpoint SAML, dan reverse proxy yang menangani token Base64 tanpa autentikasi.",
+ "source_sha256": "0cce30c753fecec7e731597b6883ab66e49231dd832a609ff0b76c94ce14d953",
+ "summary": "Celah ini memengaruhi OpenJDK 17.0.6+ pada CPU x86-64 dengan AVX-512 VBMI dan mengekspos aplikasi seperti Keycloak dan Jenkins pada korupsi heap; mitigasinya mencakup penonaktifan intrinsics Base64.",
+ "title": "Kerentanan Base64 AVX-512 OpenJDK kritis memengaruhi layanan Java utama",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

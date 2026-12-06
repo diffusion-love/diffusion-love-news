@@ -1,0 +1,11 @@
+{
+ "id": "n-f64d237d21",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Aktifkan penagihan berbayar pada akun Google AI Studio dan buat kunci API Gemini.\n\nMulai sesi interaktif melalui client.interactions.create dengan model yang ditetapkan sebagai genie-4.\n\nHubungkan ke sesi streaming melalui WebRTC atau WebSocket, lalu kirim peristiwa world_setup yang berisi prompt awal atau gambar 16:9.\n\nAlirkan masukan kendali pengguna secara real time, seperti navigasi WASD dan prompt teks di tengah sesi, untuk menavigasi dan mengubah lingkungan simulasi secara dinamis.\n\nPanggil complete() pada objek interaksi saat selesai, untuk menghentikan proses generasi di sisi server dan mengakhiri penagihan.\n\nPanggil interaction.complete() secara eksplisit di dalam blok penghentian dan penanganan error untuk menutup aliran real-time dan mencegah penagihan token video yang terus berjalan.\n\nBuat token sesi sekali pakai melalui interactions.authTokens.create ketika klien web terhubung melalui WebRTC, agar kunci API Gemini jangka panjang tetap privat.\n\nTempatkan sesi klien dan proxy backend dekat wilayah layanan di Amerika Utara, Eropa Barat, atau Asia Timur, agar latensi round-trip di bawah 150 milidetik untuk kendali yang responsif.",
+ "source_sha256": "f277faf641ffcf3aaaed0b042d6f12b65afecc8ec55aeb491ce43da344a5f718",
+ "summary": "Genie 4 adalah model dunia interaktif yang dapat diakses lewat Google AI Studio dan Gemini v1beta Interactions API untuk pengembang. Model ini menyediakan kendali keyboard real-time, pengondisian teks saat runtime, serta audio stereo 48 kHz yang tersinkron pada 720p 24 fps. Generasi dialirkan melalui WebRTC dan WebSocket, dengan watermark SynthID dan panggilan penyelesaian sesi yang wajib. Rilis ini mengubah simulasi dunia interaktif menjadi API pengembang yang tersedia secara komersial.",
+ "title": "Google DeepMind merilis API model dunia interaktif Genie 4",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

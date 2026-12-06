@@ -1,0 +1,11 @@
+{
+ "id": "n-e975d94bea",
+ "lang": "pt-BR",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Use uma GPU Blackwell de consumo (GB10, sm_121, ou série RTX 50, sm_120). Clone o fork com `git clone https://github.com/IST-DASLab/disaggregated-llama.cpp.git llama.cpp && cd llama.cpp`.\n\nCompile com CUDA: `cmake -B build -DLLAMA_BUILD_BORINGSSL=ON -DGGML_CUDA=ON -DCMAKE_BUILD_TYPE=Release` e depois `cmake --build build -j`.\n\nInicie o servidor com um decodificador e o repositório de prefill: `./build/bin/llama-server -ngl 99 -hf unsloth/Qwen3.8-27B-GGUF:IQ1_S --odp-blocks ISTA-DASLab/Qwen3.8-27B-disaggregated-NVFP4-prefill`. As duas metades são baixadas do Hub, e a variante de prefill é escolhida a partir do decodificador. Para um decodificador local, substitua `-hf ...` por `-m path/to/decoder.gguf`.\n\nCombine cada variante de prefiller com o GGUF do decodificador com o qual ela foi treinada, pois cada prefiller complementa um checkpoint de decode específico. Verifique a linha 'odp: prefill variant ...' no log do servidor para confirmar qual variante foi escolhida.\n\nNão altere o micro-batch (-ub). Ele é elevado para 8192 para que o checkpoint seja transmitido uma vez por lote, e um lote menor significa mais carregamentos do SSD.\n\nPara benchmark, passe `-cram 0 -ctxcp 0`. Caso contrário, o servidor divide os prompts para salvar o estado recorrente, e cada divisão retransmite o checkpoint completo do SSD.\n\nSe você fixar uma arquitetura CUDA, use 120a ou 121a. Os alvos 120/121 simples ou a família 120f não conseguem montar o MMA FP4 de escala em bloco.",
+ "source_sha256": "a01e960f53458afd97218bfb3fa725f9fde160f722690d1b4afb04e61cedad00",
+ "summary": "Pesquisadores lançaram um checkpoint de prefill NVFP4 para o Qwen3.8-27B que transmite do SSD e se combina com decodificadores GGUF de 1–2 bits. O model card afirma que os kernels liberados dão um ganho de cerca de 1.3x e que o prefiller recupera cerca de metade da acurácia perdida na quantização agressiva.",
+ "title": "Quantização desagregada divide prefill e decode entre quantizações diferentes",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

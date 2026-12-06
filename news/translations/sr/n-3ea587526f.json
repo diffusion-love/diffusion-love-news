@@ -1,0 +1,11 @@
+{
+ "id": "n-3ea587526f",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Pokrenite osnovni model Qwen 3.8 122B u mašini za inferenciju Strata na radnoj stanici sa najmanje 16 GB VRAM-a i 64 GB sistemske RAM memorije.\n\nZamrznite 48 glavnih transformer slojeva i usmerite trening dijaloga kroz forward prolaz na GPU-u, da bi se međuaktivacije keširale.\n\nIzvodite SFT i DPO trening isključivo na CPU-u, ciljajući izlazni modul od 12.54 MiB.\n\nProveravajte ponašanje posle ažuriranja na laboratorijskom agentu i održavajte rollback skriptu koja vraća izmene izlaznog modula ako dođe do regresije.\n\nKeširajte aktivacije forward prolaza na GPU-u pre početka treninga na CPU-u, da bi se sprečilo iscrpljivanje VRAM-a i izbegla puna propagacija unazad kroz zamrznute slojeve.\n\nMinimalno održavajte automatske rollback skripte koje odmah vraćaju težine osnovnog izlaznog modula ako se degradiraju evaluacije specijalizovanih agenata.\n\nOgraničite lokalne CPU iteracije fine-tuninga na lagane prolaze poravnanja, kao što su SFT i DPO, da trajanje ciklusa ostane oko jednog minuta.",
+ "source_sha256": "11bb02ee6d506717ce2de91adba6c7303d50805795af82a3ebf022de0d539114",
+ "summary": "Prilagođavanje modela Qwen 3.8 122B lokalno koristi keširanje GPU aktivacija za trening izlaznog modula od 12.54 MiB na CPU-u, za oko jedan minut kroz SFT i DPO prolaze, uz zaštitu povratkom na prethodno stanje.",
+ "title": "Trening izlaznog modula u Strata-i omogućava SFT i DPO za model od 122B na potrošačkom hardveru",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

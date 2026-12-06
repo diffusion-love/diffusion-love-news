@@ -1,0 +1,11 @@
+{
+ "id": "n-3551e02a8f",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Krenite od zamrznutog omnimodalnog backbone-a GUI agenta; zadržite njegove enkodere, dekoder i jezičku glavu nepromenjenima, i dodajte FocusGUI adapter, jedinu obučavanu komponentu.\n\nMapirajte sedam kanala (tekst/istorija, ekran, audio, video, stanje interakcije, skriveni features punog modaliteta, prostorni features ekrana) u zajednički 128-dimenzionalni prostor, i izračunajte težine kanala specifične za korak u odnosu na referencu odluke izvedenu iz trenutnog posmatranja.\n\nAgregirajte ponderisane kanale u 64-dimenzionalni latentni prostor, projektujte ga u prostor ugrađivanja dekodera i dodajte ga kao rezidual inicijalizovan nulama na četiri postojeće pozicije prompta pre granice akcije.\n\nTrenirajte tri epohe sa AdamW (stopa učenja 2e-4, weight decay 1e-3), koristeći jedino gubitak negativne log-verodostojnosti sledećeg tokena akcije kao nadzor.\n\nTrenirajte samo na nadzoru akcija; stranica navodi da nisu potrebne ni oznake relevantnosti modaliteta ni fino podešavanje backbone-a.\n\nZadržite celo originalno posmatranje i parametre backbone-a netaknutim, i ubacujte samo mali rezidual u postojeća ugrađivanja prompta, tako da se nativni agent sačuva (princip neintruzivnosti).\n\nPri evaluaciji na OmniGUI koristite podele bez preklapanja epizoda, kao što to rade autori.",
+ "source_sha256": "66d33aab741f058fdc363f04c612ab9ff2de737c58879f2d086d6a448b46240f",
+ "summary": "FocusGUI je lagani adapter koji u svakom koraku ponderiše sedam ulaznih kanala, sažima ih u 64-dimenzionalni latent i ubacuje ga u ugrađivanja zamrznutog dekodera. Trenira se samo adapter, uz nadzor sledeće akcije bez oznaka relevantnosti; autori prijavljuju da Type Match u proseku raste za 33.2 poena u odnosu na zamrznute backbone-ove.",
+ "title": "Najavljen lagani adapter FocusGUI za omnimodalne GUI agente",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

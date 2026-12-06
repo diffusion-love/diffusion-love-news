@@ -1,0 +1,11 @@
+{
+ "id": "n-128d7dba17",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Pobierz wagi bazowego modelu DeepSeek-R1-Distill-Qwen-1.5B w formacie safetensors.\n\nZastosuj 603 KB łatę rotacji kolumn bezpośrednio do wskazanych 205 kolumn wag mlp.down_proj, bez zmiany architektury modelu ani kodu inferencji.\n\nUruchom ewaluację modelu z dekodowaniem zachłannym (temperature=0, presence_penalty=0), aby generować zwięzłe ślady rozumowania bez pętli przekraczających limit tokenów.\n\nOceniaj modele w deterministycznym dekodowaniu zachłannym (temperature=0, presence_penalty=0), zamiast polegać na karach za próbkowanie, ponieważ SGNE-CC jest zoptymalizowany właśnie pod stabilizację zachłannych ścieżek rozumowania.\n\nSprawdź, czy normy euklidesowe kolumn w mlp.down_proj pozostają zachowane w granicach 0.16% wariancji po zaokrągleniu do BF16, aby zapewnić stabilność numeryczną i zapobiec degradacji reprezentacji wewnętrznych.",
+ "source_sha256": "f1b7b35fb78e80c94a02b3e31a187c26734b808213279c8a94f367430df5f5a2",
+ "summary": "Technikę edycji wag SGNE-CC (Spherical Gated Norm-preserving Edit, Column-Constrained) zastosowano do DeepSeek-R1-Distill-Qwen-1.5B, rotując 205 kolumn projekcji w dół w warstwach MLP. Łata 603 KB, nie wymagająca treningu, zachowuje normy euklidesowe kolumn i ogranicza powtarzające się pętle samoweryfikacji oraz długość śladów rozumowania przy dekodowaniu deterministycznym.",
+ "title": "Edycja wag SGNE-CC v2 z zachowaniem kolumn przeniesiona na DeepSeek-R1-Distill-Qwen-1.5B",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

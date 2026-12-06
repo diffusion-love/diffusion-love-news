@@ -1,0 +1,11 @@
+{
+ "id": "n-e010b3ff51",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Buat environment dengan conda (python 3.12) dan jalankan pip install -r requirements.txt.\n\nSiapkan akses Gemini melalui Vertex AI (gcloud auth application-default login) atau GEMINI_API_KEY biasa. Salin .env.example ke .env dan isi kredensial. Hanya model video yang Anda gunakan yang memerlukan kunci: ARK_API_KEY untuk seedance, MINIMAX_API_KEY untuk minimax-api, DASHSCOPE_API_KEY untuk wan, serta IMGBB_API_KEY untuk hosting gambar dengan seedance atau wan.\n\nSiapkan setiap kasus sebagai folder target/<case>/ yang berisi manga_page.jpg (atau manga_page1.jpg, manga_page2.jpg... sesuai urutan baca) dan lembar referensi karakter ref.png. Sebagai alternatif, letakkan satu gambar per karakter dalam folder characters/.\n\nJalankan tiga tahap secara berurutan. Tahap 1 memotong halaman menjadi panel sesuai urutan baca (python src/croppanels.py -t <case>) dan mengekstrak transkrip. Tahap 2 menjalankan penyempurnaan skrip dan storyboard (src/run_all.py). Tahap 3 menghasilkan video (src/create_video.py).\n\nKerjakan skrip dan storyboard sebelum menghasilkan video, dan minta reviewer memeriksa setiap tahap terhadap panel sumber. Halaman proyek menunjukkan bahwa skrip kandidat dapat menggambarkan satu panel dengan tepat lalu salah membaca panel berikutnya, sehingga Script Reviewer memilih bagian terbaik klip demi klip dari tiga kandidat.\n\nSediakan gambar referensi karakter, karena digunakan untuk menulis deskripsi karakter yang menentukan identitas agar karakter dan gaya tetap konsisten. Gunakan opsi gambar per karakter jika satu lembar tidak mencakup semua karakter.",
+ "source_sha256": "be8a242523529ffc50ece9c120c7cfc0f91525b05b8d63e36bebdafd39a58393",
+ "summary": "Manga2Animate adalah pipeline multi-agen yang mengubah halaman manga menjadi animasi melalui tahap skrip, storyboard, dan video, dengan agen reviewer yang memeriksa setiap tahap terhadap panel sumber. Kodenya bersifat terbuka di GitHub dan data evaluasinya dipublikasikan, termasuk studi pengguna dengan 37 orang dan perbandingan storyboard berpasangan pada 13 kriteria.",
+ "title": "Pipeline agentic manga-ke-animasi Manga2Animate dirilis sebagai open source",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

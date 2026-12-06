@@ -1,0 +1,11 @@
+{
+ "id": "n-3551e02a8f",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Parti da un backbone GUI-agent omni-modale congelato e mantieni invariati i suoi encoder, il decoder e la testa del modello linguistico; collega l'adattatore FocusGUI, che è l'unico componente addestrato.\n\nMappa i sette canali (testo/storia, schermo, audio, video, stato di interazione, feature nascoste full-modal, feature spaziali dello schermo) su uno spazio condiviso a 128 dimensioni, e calcola pesi dei canali specifici per step rispetto a un riferimento decisionale derivato dall'osservazione corrente.\n\nAggrega i canali pesati in un latente a 64 dimensioni, proiettalo nello spazio di embedding del decoder e aggiungilo come residuo inizializzato a zero in quattro posizioni del prompt esistenti prima del confine dell'azione.\n\nAddestra per tre epoche con AdamW (learning rate 2e-4, weight decay 1e-3), usando come unica supervisione la negative log-likelihood del token della prossima azione.\n\nAddestra solo sulla supervisione delle azioni; la pagina afferma che non sono richieste né etichette di rilevanza delle modalità né il fine-tuning del backbone.\n\nMantieni intatti i parametri originali dell'osservazione completa e del backbone, e inietta solo un piccolo residuo negli embedding del prompt esistenti, così l'agente nativo viene preservato (il principio non intrusivo).\n\nUsa split disgiunti per episodio quando valuti su OmniGUI, come fanno gli autori.",
+ "source_sha256": "66d33aab741f058fdc363f04c612ab9ff2de737c58879f2d086d6a448b46240f",
+ "summary": "FocusGUI è un adattatore leggero che pesa sette canali di input per ogni step, li comprime in un latente a 64 dimensioni e lo inietta negli embedding di un decoder congelato. Solo l'adattatore viene addestrato, con supervisione sulla prossima azione e senza etichette di rilevanza; secondo gli autori, Type Match cresce in media di 33.2 punti rispetto ai backbone congelati.",
+ "title": "Annunciato FocusGUI, un adattatore leggero per agenti GUI omni-modali",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

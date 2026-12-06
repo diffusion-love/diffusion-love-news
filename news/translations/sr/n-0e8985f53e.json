@@ -1,0 +1,11 @@
+{
+ "id": "n-0e8985f53e",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Pripremite dokumentovano Linux okruženje sa Conda-om, NVIDIA drajverom kompatibilnim sa CUDA 12.4, tri fizička GPU-a i ovlašćenim Codex-kompatibilnim izvršnim fajlom koji podržava app-server --stdio.\n\nKlonirajte repozitorijum, napravite Conda okruženje iz environment.yml i aktivirajte okruženje gander.\n\nPreuzmite MiniCPM-o 4.5, par checkpoint-a Gander i faster-whisper large-v3; izaberite odgovarajući par Thinker i Talker.\n\nKopirajte serve.example.yaml u serve.local.yaml i zamenite putanje do modela, checkpoint-a, ASR-a, radnog prostora i izvršnog fajla Brain apsolutnim lokalnim putanjama.\n\nPokrenite ./scripts/serve.sh --check-config pre učitavanja težina, zatim pokrenite servis i proverite spremnost runtime-a i ASR-a kroz dokumentovane lokalne health endpoint-e.\n\nDržite se odgovarajućih checkpoint-a MiniCPM-o 4.5 i Gander Thinker/Talker; direktna zamena MiniCPM-o-4_5-awq nije podržana, jer su trenutni sastav checkpoint-a i promena veličine embedinga nekompatibilni sa njegovim spakovanim kvantizovanim slojevima.\n\nZa daljinski pristup pregledaču proksirajte obe rute, HTTP i WebSocket, kroz HTTPS, da bi dozvole za medije u pregledaču i strimovanje konekcije ispravno radili.\n\nZa duže sesije primenite popravku za sliding window, zadržite dokumentovana podešavanja konteksta od 128 jedinica i konfigurišite WebSocket keepalive i tajmaute upstream proksija ili load balancera za predviđeno trajanje sesije.",
+ "source_sha256": "826d1bdb43150308cdb271c66cd05bdb2b5dd01ea74e12d2c8d6d34d2b1d4131",
+ "summary": "Gander je objavio kod pod Apache-2.0 licencom za multimodalnog agenta za dupleksnu interakciju, sa frontendom za strimovanje, runtime-om za orkestraciju i zamenjivim backendom za razmišljanje.",
+ "title": "Objavljen kod Gander Omni Interaction Agent",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

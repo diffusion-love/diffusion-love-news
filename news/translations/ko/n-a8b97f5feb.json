@@ -1,0 +1,11 @@
+{
+ "id": "n-a8b97f5feb",
+ "lang": "ko",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "사전 요구 사항: Python 3.10 이상, uv, OpenAI API 키(export OPENAI_API_KEY=...). 기본 레시피는 사용 가능 메모리가 약 40GB인 가속기를 대상으로 합니다.\n\n설명을 프로그램으로 컴파일합니다. 예: uv run compile.py \"Classify sentiment. Return only positive, negative, or neutral.\" -o sentiment.paw. 스크립트는 .paw 파일을 저장하고, 로컬 PAW 캐시에 설치한 뒤 프로그램 ID를 출력합니다.\n\n런타임은 pip install programasweights --extra-index-url https://pypi.programasweights.com/simple/로 설치한 다음, paw.function(\"<program-id>\")로 프로그램을 불러와 입력 문자열에 호출합니다.\n\n선택 사항으로 --teacher gpt-5.4-mini=800, --steps, --batch-size, --micro-batch-size, --learning-rate 같은 플래그로 레시피를 맞춤 설정할 수 있습니다. 기본값은 --print-config로 확인하세요.\n\n기본 레시피가 가정하는 약 40GB보다 메모리가 적은 기기에서는 --micro-batch-size를 낮추거나 --gradient-checkpointing을 켜세요.\n\n저장소의 예제처럼, 정확한 출력 형식(예: 'Return only positive, negative, or neutral')을 포함해 명시적인 입력-출력 함수로 사양을 작성하세요.\n\n같은 사양과 레시피는 자유롭게 다시 실행해도 됩니다. 매퍼 자산과 완료된 교사 합성 결과가 캐시되므로 끝난 작업은 재사용됩니다. PAW_API_KEY 설정은 선택 사항이며, 호스팅 컴파일 한도를 높입니다.",
+ "source_sha256": "e83ffed5d8606afb4b5cd53c5c741b9f4a84a03d4dab8d6a57ff07d921cd4f08",
+ "summary": "PAW(Program-as-Weights) 프로젝트가 MIT 라이선스 컴파일러 Compile by Training을 공개했습니다. 교사 모델이 생성한 예시로 공유 0.6B 인터프리터를 파인튜닝하고, 로컬에서 실행되는 재사용 가능한 .paw 함수를 만듭니다. 코드와 플레이그라운드가 공개되었고, 관련 논문은 EMNLP 2026 System Demonstrations에 실릴 예정입니다.",
+ "title": "Compile-by-Training: 텍스트 설명을 작은 로컬 신경망 함수로 바꾸다",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-6db8301c60",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Klonirajte repozitorijum i instalirajte PyTorch zavisnosti za CPU zajedno sa zahtevima za GGUF runtime iz inference/requirements-gguf.txt.\n\nPrevedite nativnu C++ runtime biblioteku (libwepm_gguf) pomoću CMake-a i priloženog fiksiranog llama.cpp submodula, pokretanjem python inference/build_gguf.py.\n\nPreuzmite paket kvantizovanih checkpoint-a koji sadrži language-Q4_K_M.gguf i multimodal-BF16.gguf pomoću Hugging Face CLI-ja.\n\nPostavite direktorijum modela u promenljivu okruženja WEPM_MODEL i pokrenite priložene skripte zadataka, npr. examples/cpu/generation/run.sh.\n\nKoristite format kvantizacije Q4_K_M za jezički deo uparen sa BF16 multimodalnim težinama, čime rezidentna memorija ostaje na oko 3.42 GB, bez narušavanja proračuna vizuelnog projektora.\n\nDinamički skraćujte Matryoshka embeddinge na niže dimenzije, poput 256 ili 512, za vektorske indekse visoke propusnosti na mobilnim uređajima, a pune 2048-dimenzionalne vektore čuvajte za precizno ponovno rangiranje.\n\nKoristite Multi-Granularity Visual Budgeting (MGVB) da dinamički raspodelite budžete vizuelnih tokena između grubih i finih regiona u skladu sa složenošću tekstualnog upita.",
+ "source_sha256": "010c1605f88b67ba87b104c626022edb95afdc303cbd6c904b3638fb6fc75837",
+ "summary": "Tencent WeChat AI je objavio WePocketModel, multimodalnu porodicu modela licenciranu pod Apache 2.0, u veličinama 2B i 4B, namenjenu uređajima na ivici mreže. Arhitektura objedinjuje generisanje teksta, Matryoshka embeddinge sa dimenzijama od 64 do 2048 i strukturisane odluke u jednoj osnovi, uz višegranularni vizuelni budžet koji sprečava degradaciju pri višezadatnom treniranju.",
+ "title": "Tencent WeChat objavio je WePocketModel, multimodalnu porodicu za uređaje",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

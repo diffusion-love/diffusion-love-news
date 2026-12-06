@@ -1,0 +1,11 @@
+{
+ "id": "n-bf6160a74b",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Pasang dependensi Sentence Transformers yang terdokumentasi, lalu muat `mistralai/mistral-multimodal-embed-1B` dengan `trust_remote_code=True`.\n\nEnkode input teks, gambar, dan video secara terpisah; bandingkan vektor ternormalisasi berdimensi 1,024 dengan cosine similarity atau indeks untuk pencarian tetangga terdekat.\n\nUntuk video, ambil frame dalam urutan waktu; contoh referensinya memakai 16 frame berjarak merata.\n\nPertahankan transformasi `keep_ratio` bawaan yang menjaga rasio aspek pada 448 px, kecuali kebutuhan aplikasi yang terukur membenarkan transformasi atau resolusi lain.\n\nPotong atau agregasikan video yang lebih panjang dari sekitar satu menit, alih-alih menganggap cakupan model untuk video pendek sebagai cakupan video panjang.\n\nGunakan embedding terpisah dan late fusion yang eksplisit untuk kasus gambar plus teks; rilis ini tidak mengenkode input campuran secara bersama.",
+ "source_sha256": "4bb891774e24c1faec86700f723e27a4760d78af300df925ef235a47d2998a41",
+ "summary": "Pengumuman Mistral tanggal 30 November memperkenalkan encoder Apache-2.0 dengan 1.24B parameter untuk embedding bersama gambar, video pendek, dan teks multibahasa.",
+ "title": "Mistral buka Mistral Multimodal Embed (Clipstral)",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

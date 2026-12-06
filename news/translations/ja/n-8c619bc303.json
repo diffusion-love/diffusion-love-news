@@ -1,0 +1,11 @@
+{
+ "id": "n-8c619bc303",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "comfyui-AGSoftをComfyUI Managerでインストールするか、ComfyUI/custom_nodesディレクトリにリポジトリをクローンします。\n\n入力の画像またはバッチを、ComfyUIのキャンバス上のAGSoft Crop Faceノードに接続します。\n\nconfidence_threshold、number_of_faces、scale_factor、aspect_ratioを設定して、目標の顔のバウンディングボックスを切り出します。\n\n切り出した顔の画像を後段の処理に渡し、crop_dataと顔マスクの出力をCrop Stitchに接続して合成します。\n\n切り出した顔の寸法を、標準のVAEと拡散モデルのテンソルの要件に合わせるため、divisible_byは8のままにしてください。\n\n顔の輪郭に厳密に合わせて切り抜くのではなく、周囲の髪や頭部の文脈を残すため、scale_factorを2.0に設定してください。\n\n画像の端近くに顔がある場合に座標のクリッピングによるエラーを避けるため、edge_modeはshift_insideに設定してください。",
+ "source_sha256": "f43a63f306c2eeda6d3ab455a5ec29c02976eb40118e8766a899036c9fc2ae3b",
+ "summary": "AGSoftは、ComfyUIのCrop Faceノードを更新しました。調整可能な柔らかさの顔形のマスク、パラメータ調整時にRetinaFaceを再実行しないための検出キャッシュ、Crop Stitch用のcrop_dataの出力、並べ替え、端の境界処理を追加しています。",
+ "title": "AGSoft Crop Faceの更新で、顔マスク、検出キャッシュ、Crop Stitchとの連携を追加",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

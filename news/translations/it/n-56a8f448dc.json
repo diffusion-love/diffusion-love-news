@@ -1,0 +1,11 @@
+{
+ "id": "n-56a8f448dc",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Attiva la fatturazione a pagamento su un account Google AI Studio e crea una chiave API Gemini.\n\nAvvia una sessione interattiva con client.interactions.create, specificando il modello genie-4.\n\nCollegati alla sessione in streaming tramite WebRTC o WebSocket e trasmetti un evento world_setup contenente un prompt iniziale di scena o un'immagine 16:9.\n\nTrasmetti in tempo reale gli input di guida dell'utente, come la navigazione WASD e i prompt testuali durante la sessione, per navigare e modificare dinamicamente l'ambiente simulato.\n\nChiama complete() sull'oggetto interaction al termine, per interrompere il processo di generazione lato server e chiudere la fatturazione.\n\nChiama esplicitamente interaction.complete() nei blocchi di terminazione e di gestione degli errori, per chiudere lo stream in tempo reale ed evitare l'addebito continuo dei token del flusso video.\n\nGenera token di sessione monouso effimeri tramite interactions.authTokens.create quando colleghi client web via WebRTC, per mantenere private le chiavi API Gemini a lungo termine.\n\nColloca le sessioni client e i proxy backend vicino alle regioni di servizio in Nord America, Europa occidentale o Asia orientale, per mantenere la latenza di andata e ritorno sotto i 150 millisecondi e una guida reattiva.",
+ "source_sha256": "dea628b2cd8bb831f01940ee70d82acaca726a52ab9d8605fe8ae483108f3ac3",
+ "summary": "Genie 4 è un endpoint interattivo di simulazione generativa per account Gemini API a pagamento. L'output consuma circa 240 token video per fotogramma, ovvero 5,760 token al secondo a 24 fps con audio stereo. Il costo è di circa $0.10 al secondo ($6.05 al minuto) e richiede l'attivazione della fatturazione in Google AI Studio. Il modello tariffario prevede listini dedicati allo streaming video interattivo per le applicazioni degli sviluppatori.",
+ "title": "Google lancia l'API di Genie 4 con fatturazione dei token dello streaming",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

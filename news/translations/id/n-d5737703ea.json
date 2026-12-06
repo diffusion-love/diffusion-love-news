@@ -1,0 +1,11 @@
+{
+ "id": "n-d5737703ea",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Pilih backbone diffusion text-to-image yang menjadi target, seperti Stable Diffusion atau SANA, dan tentukan atribut demografis yang akan di-debias.\n\nHitung terlebih dahulu vektor steering atribut menggunakan pasangan prompt teks kontrastif yang mencerminkan dimensi demografis yang dipilih.\n\nIntegrasikan mekanisme gating yang sadar-prompt ke dalam lapisan cross-attention model selama proses sampling inferensi diffusion terbalik.\n\nHasilkan gambar menggunakan prompt standar; gate membiarkan prompt atribut eksplisit tetap utuh, sementara vektor steering disuntikkan ke prompt netral.\n\nGunakan pasangan kontrastif yang tertarget, bukan deskripsi semantik yang luas, saat menghitung vektor steering agar keselarasan teks-gambar utama tidak terencerkan.\n\nAndalkan gating yang sadar-prompt untuk melewati intervensi ketika prompt sudah memuat deskriptor atribut eksplisit, sehingga penyesuaian aktivasi yang saling bertentangan terhindar.\n\nValidasi penurunan parity gap pada prompt peran netral yang spesifik domain sebelum deployment produksi pada backbone diffusion yang berbeda.",
+ "source_sha256": "586b68230c23477ef59f54c9c095803e1e6969ed9c23446206760ca2e06480b2",
+ "summary": "EquiSteer memperkenalkan kerangka steering cross-attention saat inferensi yang mengurangi bias demografis pada model diffusion text-to-image hingga 87% tanpa perlu melatih ulang model.",
+ "title": "EquiSteer: Debiasing Diffusion tanpa Pelatihan",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

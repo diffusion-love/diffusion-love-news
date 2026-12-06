@@ -1,0 +1,11 @@
+{
+ "id": "n-4cee766be7",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Clone repositori resmi dari https://github.com/mdlm-steprefine/mdlm-steprefine dan pasang dependensi paketnya.\n\nMuat checkpoint model difusi bahasa multimodal yang sudah dilatih dan didukung, misalnya LLaDA-V, LLaDA-o, Dream-VL, atau LaViDa.\n\nPasang pembungkus decoding sadar-langkah StepRefine untuk menggantikan jadwal komitmen token diskret bawaan.\n\nKonfigurasikan ambang deteksi anomali entropi, jumlah maksimum lintasan refinement latent, dan kriteria penghentian stabilitas divergensi KL.\n\nJalankan inferensi, dengan membiarkan pengontrol secara dinamis memicu refinement latent kontinu saat lonjakan entropi terdeteksi.\n\nAktifkan kompensasi anggaran selama refinement latent agar latensi inferensi keseluruhan dan jumlah forward pass tetap sebanding dengan decoding difusi baseline.\n\nKalibrasi ukuran jendela temporal untuk deteksi lonjakan entropi berdasarkan total langkah denoising backbone yang dipilih, agar tidak terjadi peralihan refinement yang salah deteksi.\n\nGunakan thresholding divergensi KL, bukan iterasi refinement tetap, untuk menghentikan optimisasi kontinu lebih awal ketika distribusi semantik sudah stabil.",
+ "source_sha256": "e4a382868c22c14023d1b6d8bb8b4b9b02e30892ab55ad42073c491f4a870244",
+ "summary": "Kode StepRefine dipublikasikan di repositori mdlm-steprefine. Implementasinya menyediakan deteksi anomali entropi, refinement latent kontinu multi-putaran dengan pemeriksaan stabilitas divergensi KL, serta kompensasi anggaran untuk mengurangi halusinasi pada arsitektur difusi multimodal.",
+ "title": "Repositori StepRefine dipublikasikan untuk mitigasi halusinasi pada LLM difusi",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

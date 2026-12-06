@@ -1,0 +1,11 @@
+{
+ "id": "n-f5383f6970",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Zainstaluj rozszerzenie z ComfyUI Manager, a następnie zrestartuj ComfyUI; alternatywnie sklonuj je do `ComfyUI/custom_nodes` i zainstaluj `requirements.txt` interpreterem Pythona ComfyUI.\n\nDo upscalingu podłącz batch IMAGE do RTX Video Super Resolution, wybierz metodę zmiany rozmiaru i tryb jakości, a następnie wyślij `upscaled_images` do zapisu lub dalszego węzła.\n\nDo interpolacji klatek podaj co najmniej dwie uporządkowane klatki do RTX Video Frame Generation i koduj wyjście w trybie mnożnika przy współczynniku klatek źródła pomnożonym przez wybrany mnożnik, aby zachować czas trwania.\n\nDo konwersji SDR na HDR wyślij zdekodowane klatki przez RTX Video HDR i skonfiguruj dalszy koder lub narzędzie do obrazu, aby interpretowało wynik jako BT.2020/HLG lub BT.2020/PQ, a nie SDR.\n\nGdy wymagane są wszystkie trzy efekty, zachowaj udokumentowaną kolejność finiszowania: Super Resolution, następnie Frame Generation, potem HDR.\n\nPrzy długich zadaniach HDR przetwarzaj klatki w częściach i łącz wyniki, aby ograniczyć zużycie pamięci.\n\nNie traktuj wyjścia węzła HDR jak zwykłych danych SDR/sRGB; zachowaj wybraną funkcję transferu HDR w dalszym enkoderze.\n\nPrzy pracy na wielu GPU z różnymi typami efektów NvVFX jeden praktyk zaleca przetwarzanie etapowe: dokończ jeden typ efektu, zamknij go, a dopiero potem uruchom kolejny, ponieważ wybór GPU jest raportowany jako globalny dla SDK.",
+ "source_sha256": "fe5c20a3ed1deb7818bcdfefb357e0fb2595733889d1ad239f6d1d6dbc09e830",
+ "summary": "Rozszerzenie ComfyUI udostępnia węzły RTX Video Super Resolution, Frame Generation i HDR do lokalnych przepływów pracy na RTX; udokumentowany limit Super Resolution to skalowanie 4× lub docelowe wymiary 8192 piksele.",
+ "title": "Węzły NVIDIA RTX VFX dla ComfyUI dodają lokalne skalowanie w górę, generowanie klatek i konwersję HDR",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

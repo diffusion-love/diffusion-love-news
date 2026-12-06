@@ -1,0 +1,11 @@
+{
+ "id": "n-8e391015e8",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Verifica l'architettura della CPU e il supporto del set di istruzioni, per stabilire se l'hardware host supporta le estensioni AVX-512 VBMI.\n\nControlla le versioni di OpenJDK in esecuzione negli ambienti per le release interessate, tra cui 17.0.6+, 21, 25 e 27.\n\nInstalla i pacchetti di aggiornamento di sicurezza ufficiali del fornitore che risolvono CVE-2026-114938 nell'intrinsic del decoder Base64 di HotSpot.\n\nAggiungi il flag di avvio -XX:-UseBASE64Intrinsics agli argomenti JVM per disattivare il percorso di decodifica assembly vulnerabile, se non è possibile applicare subito la patch.\n\nApplica le release di patch runtime del fornitore come correzione principale, per preservare le prestazioni ottimizzate di Base64 senza lasciare gli intrinsic permanentemente disattivati.\n\nUsa -XX:-UseBASE64Intrinsics come misura operativa temporanea immediata nelle flotte di container non aggiornate, esposte a payload Base64 non attendibili.\n\nVerifica i punti di ingresso di rete pubblici, come gateway di autenticazione, endpoint SAML e reverse proxy che gestiscono token Base64 non autenticati.",
+ "source_sha256": "1413e3409c7b6535011d92fccead0b167a9e49014eacf8e8d90c757e27dbff66",
+ "summary": "I ricercatori hanno individuato CVE-2026-114938 nell'intrinsic assembly Base64 AVX-512 VBMI di OpenJDK, che consente l'esecuzione remota di codice tramite un underflow da input malformato.",
+ "title": "Divulgata una corruzione di memoria Java4Shell nel decoder Base64 di OpenJDK",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

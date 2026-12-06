@@ -1,0 +1,11 @@
+{
+ "id": "n-c3a67d397f",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Udostępnij klaster EC2 Trainium3 UltraServer skonfigurowany z tkaniną połączeń NeuronLink.\n\nWdróż modele mixture-of-experts z natywną integracją backendu vLLM Neuron, aby ominąć niestandardowe wrappery serwowania.\n\nSkonfiguruj szeroki równoległy przydział ekspertów oraz skompresowaną precyzję FP4, aby zmaksymalizować przepustowość na chipach UltraServer.\n\nCeluj w wysokoprzepustowe, wieloturowe obciążenia agentowe z dużym kontekstem wejściowym i prefix caching tam, gdzie dominującym kosztem jest koszt tokena.\n\nUwzględnij asymetryczne profile opóźnień, buforując lub prefetchując żądania, gdy czas time-to-first-token w percentylu P90 ma znaczenie.\n\nUżywaj standardowych interfejsów serwowania vLLM, aby zachować przenośność modeli między niestandardowym krzemem AWS a środowiskami GPU.",
+ "source_sha256": "d661ce3c4efea07ff0525a2e14cf232a81d1c77cf49238e11e63d5e14b3a04d2",
+ "summary": "Modelowanie SemiAnalysis wykazało 2.28x wyższą przepustowość na dolara klastra 112 chipów Trainium3 względem NVIDIA GB300 NVL72 w długokontekstowych obciążeniach agentowych przy cenie $1.05 za godzinę chipa, z kompromisem w opóźnieniu time-to-first-token w P90.",
+ "title": "Trainium3 UltraServer osiąga 2.28x lepszą wydajność inferencji na dolara w modelu SemiAnalysis",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

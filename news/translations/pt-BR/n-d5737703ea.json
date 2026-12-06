@@ -1,0 +1,11 @@
+{
+ "id": "n-d5737703ea",
+ "lang": "pt-BR",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Selecione o backbone de difusão texto-imagem de destino, como o Stable Diffusion ou o SANA, e defina os atributos demográficos a serem tratados na mitigação de viés.\n\nCalcule previamente os vetores de direcionamento de atributos usando pares contrastivos de prompts de texto que reflitam as dimensões demográficas escolhidas.\n\nIntegre o mecanismo de gating consciente do prompt às camadas de cross-attention do modelo durante o processo de amostragem da difusão reversa.\n\nGere imagens com prompts padrão; o gate mantém intactos os prompts com atributos explícitos e injeta os vetores de direcionamento nos prompts neutros.\n\nUse pares contrastivos direcionados em vez de descrições semânticas amplas ao calcular os vetores de direcionamento, para não diluir o alinhamento principal entre texto e imagem.\n\nConfie no gating consciente do prompt para desativar a intervenção quando os prompts de entrada já contiverem descritores explícitos de atributos, evitando ajustes de ativação conflitantes.\n\nValide a redução da lacuna de paridade em prompts de papéis neutros específicos do domínio antes de implantar em produção, em diferentes backbones de difusão.",
+ "source_sha256": "586b68230c23477ef59f54c9c095803e1e6969ed9c23446206760ca2e06480b2",
+ "summary": "O EquiSteer apresenta um framework de direcionamento por cross-attention em tempo de inferência que mitiga o viés demográfico em modelos de difusão texto-imagem em até 87%, sem necessidade de retreinar o modelo.",
+ "title": "EquiSteer: desvio de viés em difusão sem treinamento",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

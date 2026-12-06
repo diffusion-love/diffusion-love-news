@@ -1,0 +1,11 @@
+{
+ "id": "n-8234a5f861",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Buat workspace QwenCloud/Model Studio dan simpan kunci API jangka panjangnya di server aplikasi.\n\nBuka koneksi WebSocket regional menggunakan model ID `qwen3.8-livetranslate-flash-realtime`, lalu tunggu `session.created` sebelum mengirim `session.update`.\n\nAtur bahasa target dan `output_modalities`; untuk audio saja gunakan input audio, dan aktifkan audio-plus-video hanya ketika konteks visual diperlukan.\n\nAlirkan audio dengan `input_audio_buffer.append`, konsumsi `response.text.delta` atau `response.audio_transcript.delta` secara berurutan, dan decode potongan audio ketika keluaran ucapan diaktifkan.\n\nSetelah audio terakhir, kirim `session.finish` dan biarkan koneksi terbuka hingga `session.finished` tiba.\n\nSimpan kunci API jangka panjang di server; jangan menanamkannya ke aplikasi browser atau mobile.\n\nTunggu `session.updated` sebelum mengirim media, dan perlakukan event server, bukan koneksi yang berhasil, sebagai sinyal penyelesaian.\n\nGunakan skema event khusus 3.8 alih-alih menggunakan ulang field request Qwen3.5 atau Omni; nama field yang didokumentasikan berbeda.\n\nUntuk jalur PCM default 3.8, berikan input 16 kHz dan putar audio terjemahan sebagai PCM 24 kHz; gunakan headphone dalam demo mikrofon agar ucapan terjemahan tidak masuk kembali ke input.\n\nGunakan daftar hotword kecil yang dikurasi untuk terminologi tetap; panduan merekomendasikan tidak lebih dari 1,000 hotword.",
+ "source_sha256": "9b20310ec8a2a786627ff4ad3e5076e12ae14a1de4ef5bb629b4c6ded62b3086",
+ "summary": "Qwen3.8-LiveTranslate mendukung terjemahan yang sadar pembicara dan kloning suara sumber untuk ucapan terjemahan; keluaran ucapan dibatasi pada 29 bahasa.",
+ "title": "Qwen3.8-LiveTranslate menambahkan interpretasi yang mempertahankan suara",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

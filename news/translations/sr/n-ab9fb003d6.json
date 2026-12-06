@@ -1,0 +1,11 @@
+{
+ "id": "n-ab9fb003d6",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Klonirajte zvanični repozitorijum sa https://github.com/mdlm-steprefine/mdlm-steprefine i instalirajte zavisnosti paketa.\n\nUčitajte podržani unapred obučeni checkpoint multimodalnog modela difuzijskog jezika, kao što su LLaDA-V, LLaDA-o, Dream-VL ili LaViDa.\n\nPriključite StepRefine omotač za dekodiranje sa svesnošću o koracima, kako biste zamenili podrazumevani raspored diskretnog obavezivanja tokena.\n\nKonfigurišite pragove za detekciju entropijskih anomalija, maksimalan broj prolaza za osvežavanje latenta i kriterijume zaustavljanja zasnovane na stabilnosti KL-divergencije.\n\nPokrenite inferencu, dozvoljavajući kontroleru da dinamički aktivira kontinuirano osvežavanje latenta pri detektovanim skokovima entropije.\n\nUključite kompenzaciju budžeta tokom osvežavanja latenta, kako bi ukupna latencija inferencije i broj prolaza unapred ostali uporedivi sa baznim difuzijskim dekodiranjem.\n\nKalibrišite veličinu vremenskog prozora za detekciju skokova entropije u odnosu na ukupan broj koraka uklanjanja šuma (denoising) izabranog osnovnog modela (backbone), kako bi se izbegla lažna prebacivanja na osvežavanje.\n\nKoristite pragove KL-divergencije umesto fiksnog broja iteracija osvežavanja, kako biste kontinuiranu optimizaciju rano zaustavili kada se semantičke distribucije stabilizuju.",
+ "source_sha256": "f414213fd99fbd38ed3db6071ff123cb18698bd6ea58339eb9712c6999aad7d2",
+ "summary": "StepRefine uvodi dekodiranje sa svesnošću o koracima za multimodalne difuzijske jezičke modele. Prati skokove entropije tokom iterativnog generisanja tokena i prelazi sa diskretnog obavezivanja tokena na kontinuirano osvežavanje latenta, koristeći ugrađivanja ponderisana verovatnoćom. Metod ne zahteva treniranje, a namenjen je modelima kao što su LLaDA-V, LLaDA-o, Dream-VL i LaViDa.",
+ "title": "Objavljen StepRefine dekodiranje bez treniranja za multimodalne difuzijske LLM-ove",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

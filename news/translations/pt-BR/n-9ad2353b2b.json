@@ -1,0 +1,11 @@
+{
+ "id": "n-9ad2353b2b",
+ "lang": "pt-BR",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Inicie o vLLM com `vllm serve <model>` e configure o `OffloadingConnector` como conector de KV, com `kv_role` definido como `kv_both` e uma alocação de memória da CPU em `kv_connector_extra_config`.\n\nPara offload em múltiplos níveis, defina `spec_name` como `TieringOffloadingSpec` e forneça a configuração ordenada dos níveis secundários; o nível da CPU continua sendo o único com acesso direto à GPU.\n\nSelecione o LHBNC somente na release candidate que estiver sendo avaliada e depois teste uma carga com cache hit que force um prefixo a voltar do nível da CPU para a GPU antes de confiar na saída.\n\nDimensione `cpu_bytes_to_use` como alocação total entre os workers, e não por worker, e escolha o tamanho de bloco ou de chunk com cuidado; as opções de configuração são mutuamente limitadas.\n\nValide as saídas dos prefixos restaurados depois de ativar o LHBNC: um relato anterior encontrou saídas incorretas silenciosas de cache hit no nível da CPU nesse layout, portanto métricas de armazenamento e de hit bem-sucedidas não são evidência suficiente.",
+ "source_sha256": "5b5a040d0fcc2ee6185751f5abd5eb8655b0a588e6ae12db998e85a805a1de26",
+ "summary": "O vLLM v0.35.0rc0 adiciona suporte ao layout de cache KV LHBNC para offload de KV via OffloadingConnector. A mudança está ligada ao fechamento de um relato anterior de correção do offload nativo para CPU do LHBNC; valide as saídas dos prefixos restaurados antes da implantação em produção.",
+ "title": "vLLM v0.35.0rc0 adiciona suporte LHBNC ao OffloadingConnector",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

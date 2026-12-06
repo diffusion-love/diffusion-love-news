@@ -1,0 +1,11 @@
+{
+ "id": "n-6770e680b6",
+ "lang": "pt-BR",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Baixe o checkpoint safetensors completo de 14 camadas (com tokenizer e preprocessor) na página do modelo XPENG-AI/X-AuT e execute o script de inferência autônomo (infer_xaut.py no repositório do GitHub) para transcrever áudio local.\n\nPara adaptar o modelo, use a receita mínima de ajuste fino com LoRA e os manifestos de exemplo do repositório (pasta xaut-ft-simple). É uma receita no estilo Stage-2, e não o pipeline completo de treinamento privado.\n\nTeste explicitamente pares de camadas candidatos com execuções curtas de recuperação em um conjunto de desenvolvimento fixo. As interações entre pares não foram aditivas, então não se deve presumir rankings de camada única nem a regra de que camadas adjacentes são mais seguras.\n\nFaça a poda progressivamente (18 para 16 para 14), em vez de em uma única etapa. Com o mesmo orçamento nominal de recuperação, isso resultou em 5.75% de erro macro, contra 6.73% da poda direta.\n\nFique atento a erros de deleção e a previsões prematuras de fim de sequência após a remoção de camadas. A remoção altera os embeddings que o decodificador consome, então a recuperação deve atacar essa interface.\n\nVerifique a licença antes da implantação: o modelo no Hugging Face está marcado como cc-by-nc-4.0, que é não comercial.",
+ "source_sha256": "0fe1bb3fcd39b8481f689f75c3c9c7bab2e83c6429981803bfee8b92a390dd81",
+ "summary": "A X-AuT da XPeng remove quatro blocos do encoder e recupera a qualidade por destilação do Qwen3-ASR-1.7B. Os parâmetros da torre de áudio caem 20.70% e a latência do encoder PPU embarcado no veículo cai 21.4%, enquanto o erro macro sobe de 5.61% para 5.75%. O checkpoint de 14 camadas e um exemplo de LoRA são públicos.",
+ "title": "X-AuT comprime o encoder de áudio do Qwen3-ASR-0.6B de 18 para 14 camadas",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

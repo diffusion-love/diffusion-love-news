@@ -1,0 +1,11 @@
+{
+ "id": "n-18b1b403e9",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "GitHubのリポジトリからコードを取得し、GAE-D64-1Bのファイル（コーデック、フローのチェックポイント）をckpts/に配置してください。その後、scripts/run_demo.shを実行するか、次のコマンドを実行します: python scripts/generate.py --image examples/scenes/forest_lake_trail.jpg --prompt-file examples/scenes/forest_lake_trail.txt --flow-ckpt ckpts/flow_gae64.pt --codec-ckpt ckpts/gae_64.pt --output results/forest\n\n推論にはgae/を、コマンドラインツールにはscripts/demo/、scripts/train/、scripts/eval/、scripts/data/を使ってください。レシピはconfigs/にあります。\n\n画像から動画へには、参照ビューを1つ使い、文書化された設定である50回のEulerステップとclassifier-free guidance 2を使ってください。\n\nモデルリポジトリには含まれていないため、凍結されたDA3-GIANTエンコーダーとDPTヘッドは、depth-anything/DA3-GIANT-1.1から別途取得してください。",
+ "source_sha256": "26cf8732e3a785f2e5e7857ae5d4d2ae53f92208d53f982ad54a8347d3b3a4b8",
+ "summary": "GAEは、3,072次元の幾何学的特徴量をコンパクトな128次元の潜在表現に圧縮します。1つの生成された潜在表現は、RGB、深度、カメラの姿勢、3Dの点群にデコードでき、テキスト、参照フレーム、メートル単位のカメラ光線による制御が可能です。コードと約1BパラメータのGAE-64チェックポイントが公開されています。",
+ "title": "Tencent ARCとHKUST、幾何学的オートエンコーダーGAEを公開",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

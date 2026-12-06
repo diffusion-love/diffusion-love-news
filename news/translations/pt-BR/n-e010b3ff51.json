@@ -1,0 +1,11 @@
+{
+ "id": "n-e010b3ff51",
+ "lang": "pt-BR",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Crie o ambiente com conda (python 3.12) e execute pip install -r requirements.txt.\n\nConfigure o acesso ao Gemini pelo Vertex AI (gcloud auth application-default login) ou por uma GEMINI_API_KEY simples. Copie .env.example para .env e preencha as credenciais. Só os modelos de vídeo que você usar precisam de chave: ARK_API_KEY para o seedance, MINIMAX_API_KEY para o minimax-api, DASHSCOPE_API_KEY para o wan, além de IMGBB_API_KEY para hospedagem de imagens com seedance ou wan.\n\nPrepare cada caso como uma pasta target/<case>/ contendo manga_page.jpg (ou manga_page1.jpg, manga_page2.jpg... em ordem de leitura) e uma folha de referência de personagem ref.png. Alternativamente, coloque uma imagem por personagem em uma pasta characters/.\n\nExecute as três etapas em ordem. A etapa 1 recorta as páginas em painéis na ordem de leitura (python src/croppanels.py -t <case>) e extrai a transcrição. A etapa 2 executa o refinamento de roteiro e storyboard (src/run_all.py). A etapa 3 gera o vídeo (src/create_video.py).\n\nRevise o roteiro e o storyboard antes de gerar o vídeo, e faça um revisor conferir cada etapa contra os painéis de origem. A página do projeto mostra que um roteiro candidato pode descrever um painel com precisão e interpretar mal o seguinte; por isso, o Script Reviewer escolhe, clipe por clipe, as melhores partes entre três candidatos.\n\nForneça uma imagem de referência do personagem, pois ela é usada para escrever descrições de identidade que mantêm personagens e estilo consistentes. Use a opção de imagens por personagem se uma única folha não cobrir todos os personagens.",
+ "source_sha256": "be8a242523529ffc50ece9c120c7cfc0f91525b05b8d63e36bebdafd39a58393",
+ "summary": "O Manga2Animate é um pipeline multiagente que transforma páginas de mangá em animação por meio das etapas de roteiro, storyboard e vídeo, com um agente revisor que confere cada etapa contra os painéis de origem. O código está aberto no GitHub e os dados de avaliação foram publicados, incluindo um estudo com 37 pessoas e uma comparação pareada de storyboards em 13 critérios.",
+ "title": "Pipeline agentivo Manga2Animate, de mangá para animação, é lançado como código aberto",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

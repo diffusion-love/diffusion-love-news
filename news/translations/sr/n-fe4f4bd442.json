@@ -1,0 +1,11 @@
+{
+ "id": "n-fe4f4bd442",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Proverite podršku CPU arhitekture i skupa instrukcija da biste utvrdili da li host hardver podržava AVX-512 VBMI proširenja.\n\nProverite verzije OpenJDK-a u radnim okruženjima za pogođena izdanja, uključujući 17.0.6+, 21, 25 i 27.\n\nInstalirajte zvanične bezbednosne ispravke dobavljača, koje rešavaju CVE-2026-114938 u HotSpot Base64 decoder intrinsic-u.\n\nDodajte startup flag -XX:-UseBASE64Intrinsics u JVM argumente da biste isključili ranjivu asembler putanju dekodiranja ako odmah nije moguće zakrpiti.\n\nPrimenite zvanične ispravke runtime-a dobavljača kao primarnu meru, kako biste sačuvali optimizovane performanse Base64 bez trajnog isključenih intrinsic-a.\n\nKoristite -XX:-UseBASE64Intrinsics kao hitnu operativnu privremenu meru na nezakrpljenim flotama kontejnera izloženim nepouzdanim Base64 payload-ima.\n\nProverite javne ulazne tačke mreže, kao što su autentifikacioni gateway-i, SAML endpoint-i i reverse proxy-ji koji obrađuju neautentifikovane Base64 tokene.",
+ "source_sha256": "0cce30c753fecec7e731597b6883ab66e49231dd832a609ff0b76c94ce14d953",
+ "summary": "Propust pogađa OpenJDK 17.0.6+ na x86-64 procesorima sa AVX-512 VBMI, izlažući aplikacije kao što su Keycloak i Jenkins oštećenju heap memorije; mere ublažavanja uključuju isključivanje Base64 intrinsic-a.",
+ "title": "Kritična ranjivost AVX-512 Base64 u OpenJDK-u pogađa velike Java servise",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

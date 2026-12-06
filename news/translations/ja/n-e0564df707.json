@@ -1,0 +1,11 @@
+{
+ "id": "n-e0564df707",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "thinkingmachines/Inkling-2-Mini リポジトリからモデルの重みを直接読み込み、API サービング用には vLLM など、サポートされた推論エンジンを使ってください。ローカルで運用する場合も同様です。\n\nVRAM が限られた一般的なワークステーションでは、AtomicChat/Inkling-2-Mini-Uncensored-GGUF から量子化 GGUF を取得し、llama.cpp や互換のデスクトップ・インターフェースで実行します。\n\n量子化モデルの実行には統合メモリを少なくとも 20 GB 割り当て、深い推論サイクル中の実行失敗を防ぐため、再帰的なループ型 Transformer 層をサポートするランタイムでデプロイしてください。\n\nデコードのスループットと評価精度の維持のバランスを取るため、利用可能なホストメモリに応じて中間の量子化ティア（8.67 GB から 16.53 GB の間）を選びます。",
+ "source_sha256": "d542865afbb4eb9fda4ed268f9f04182a2b85c16e3ea0c5b7adfd4706196faeb",
+ "summary": "Thinking Machines Lab は、オープンなマルチモーダル Transformer である Inkling 2 Mini を公開しました。総パラメータ数は 26.4B です。アーキテクチャでは、トークンごとに中間の 12 層を 3 回ループさせ、各層のエキスパートを 384 から 128 に剪定し、蒸留と強化学習を組み合わせています。",
+ "title": "Thinking Machines Lab、オープンなループ型マルチモーダルモデル Inkling 2 Mini を公開",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

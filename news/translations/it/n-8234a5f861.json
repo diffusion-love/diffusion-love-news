@@ -1,0 +1,11 @@
+{
+ "id": "n-8234a5f861",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Crea un workspace QwenCloud/Model Studio e conserva la chiave API a lungo termine sul server dell'applicazione.\n\nApri una connessione WebSocket regionale usando l'ID modello `qwen3.8-livetranslate-flash-realtime`, poi attendi `session.created` prima di inviare `session.update`.\n\nImposta la lingua di destinazione e `output_modalities`; per solo audio usa l'input audio, e attiva audio più video solo quando serve il contesto visivo.\n\nTrasmetti l'audio con `input_audio_buffer.append`, consuma in ordine `response.text.delta` o `response.audio_transcript.delta`, e decodifica i blocchi audio quando è attivo l'output vocale.\n\nDopo l'ultimo audio, invia `session.finish` e mantieni la connessione aperta finché non arriva `session.finished`.\n\nConserva le chiavi API a lungo termine sul server; non incorporarle in un'applicazione browser o mobile.\n\nAttendi `session.updated` prima di inviare media, e considera come segnale di completamento gli eventi del server, non il semplice successo della connessione.\n\nUsa lo schema di eventi specifico della 3.8 invece di riutilizzare i campi di richiesta di Qwen3.5 od Omni; i nomi dei campi documentati differiscono.\n\nPer il percorso PCM predefinito della 3.8, fornisci in ingresso 16 kHz e riproduci l'audio tradotto come PCM a 24 kHz; nelle demo con microfono usa le cuffie, per evitare che il parlato tradotto torni nell'input.\n\nUsa una lista piccola e curata di hotword per la terminologia fissa; la guida raccomanda non più di 1,000 hotword.",
+ "source_sha256": "9b20310ec8a2a786627ff4ad3e5076e12ae14a1de4ef5bb629b4c6ded62b3086",
+ "summary": "Qwen3.8-LiveTranslate supporta la traduzione consapevole dei parlanti e la clonazione della voce originale per il parlato tradotto; l'output vocale è limitato a 29 lingue.",
+ "title": "Qwen3.8-LiveTranslate aggiunge l'interpretariato che conserva la voce",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

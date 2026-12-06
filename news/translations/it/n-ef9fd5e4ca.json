@@ -1,0 +1,11 @@
+{
+ "id": "n-ef9fd5e4ca",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Distribuire il modello base Qwen 3.8 122B nel motore di inferenza Strata su una workstation con almeno 16 GB di VRAM e 64 GB di RAM di sistema.\n\nBloccare i 48 livelli transformer principali e instradare i dialoghi di addestramento attraverso il passaggio in avanti sulla GPU, per mettere in cache le attivazioni intermedie.\n\nEseguire l'addestramento SFT e DPO esclusivamente su CPU, puntando al modulo di output da 12,54 MiB.\n\nValidare gli aggiornamenti comportamentali rispetto all'agente di laboratorio e mantenere lo script di rollback per ripristinare le modifiche al modulo di output in caso di regressioni.\n\nMettere in cache sulla GPU le attivazioni del passaggio in avanti prima di avviare l'addestramento su CPU, per evitare l'esaurimento della VRAM e la retropropagazione completa attraverso i livelli bloccati.\n\nMantenere script di rollback automatici per ripristinare immediatamente i pesi base del modulo di output se le valutazioni dell'agente specializzato peggiorano.\n\nLimitare le iterazioni di fine-tuning locale su CPU a passaggi di allineamento leggeri come SFT e DPO, per mantenere la durata del ciclo intorno a un minuto.",
+ "source_sha256": "df6a26cfbffe755c743a3ad6785551cc2e2e2e3aabfba549e9a90089b8da6567",
+ "summary": "Un flusso di lavoro di fine-tuning locale esegue Qwen 3.8 122B su 16 GB di VRAM e 64 GB di RAM, bloccando 48 livelli principali, mettendo in cache le attivazioni sulla GPU e addestrando su CPU un modulo di output da 12,54 MiB.",
+ "title": "Fine-tuning locale del solo modulo di output dimostrato per Qwen 3.8 122B in Strata",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

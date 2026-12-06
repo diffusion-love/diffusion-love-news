@@ -1,0 +1,11 @@
+{
+ "id": "n-ef9fd5e4ca",
+ "lang": "pt-BR",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Implante o modelo base Qwen 3.8 122B no mecanismo de inferência Strata em uma estação de trabalho com pelo menos 16 GB de VRAM e 64 GB de RAM do sistema.\n\nCongele as 48 camadas transformer principais e direcione os diálogos de treinamento pelo passe forward da GPU para armazenar em cache as ativações intermediárias.\n\nExecute o treinamento SFT e DPO exclusivamente na CPU, com foco no módulo de saída de 12.54 MiB.\n\nValide as atualizações de comportamento com o agente de laboratório e mantenha o script de rollback para reverter as modificações do módulo de saída caso ocorram regressões.\n\nArmazene em cache as ativações do passe forward na GPU antes de iniciar o treinamento na CPU, para evitar o esgotamento da VRAM e a retropropagação completa pelas camadas congeladas.\n\nMantenha scripts de rollback automatizados para restaurar imediatamente os pesos originais do módulo de saída caso as avaliações do agente especializado se degradem.\n\nLimite as iterações de fine-tuning local na CPU a passes leves de alinhamento, como SFT e DPO, para manter a duração de cada ciclo em cerca de um minuto.",
+ "source_sha256": "df6a26cfbffe755c743a3ad6785551cc2e2e2e3aabfba549e9a90089b8da6567",
+ "summary": "Um fluxo de trabalho de fine-tuning local executa o Qwen 3.8 122B com 16 GB de VRAM e 64 GB de RAM, congelando 48 camadas principais, armazenando ativações em cache na GPU e treinando um módulo de saída de 12.54 MiB na CPU.",
+ "title": "Fine-tuning local do módulo de saída demonstrado para o Qwen 3.8 122B no Strata",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

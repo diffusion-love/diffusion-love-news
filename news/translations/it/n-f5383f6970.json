@@ -1,0 +1,11 @@
+{
+ "id": "n-f5383f6970",
+ "lang": "it",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Installa l'estensione da ComfyUI Manager, poi riavvia ComfyUI; in alternativa clonala in `ComfyUI/custom_nodes` e installa `requirements.txt` con l'interprete Python di ComfyUI.\n\nPer l'upscaling, collega un batch IMAGE a RTX Video Super Resolution, scegli il metodo di resize e la modalità di qualità, poi invia `upscaled_images` a un nodo di salvataggio o a valle.\n\nPer l'interpolazione dei frame, fornisci almeno due frame ordinati a RTX Video Frame Generation e codifica l'output in modalità moltiplicatore alla frequenza di frame sorgente moltiplicata per il moltiplicatore scelto, per preservare la durata.\n\nPer la conversione SDR-HDR, invia i frame decodificati a RTX Video HDR e configura l'encoder o lo strumento d'immagine a valle per interpretare il risultato come BT.2020/HLG o BT.2020/PQ anziché come SDR.\n\nUsa l'ordine di finitura documentato — Super Resolution, poi Frame Generation, poi HDR — quando servono tutti e tre gli effetti.\n\nPer i job HDR lunghi, elabora i frame a blocchi e unisci i risultati per limitare l'uso di memoria.\n\nNon trattare l'output del nodo HDR come dati SDR/sRGB ordinari: mantieni la funzione di trasferimento HDR scelta nell'encoder a valle.\n\nPer i lavori multi-GPU con diversi tipi di effetto NvVFX, un utente esperto consiglia l'elaborazione a fasi — completa un tipo di effetto, chiudilo, poi esegui il successivo — perché la selezione della GPU è riportata come globale all'SDK.",
+ "source_sha256": "fe5c20a3ed1deb7818bcdfefb357e0fb2595733889d1ad239f6d1d6dbc09e830",
+ "summary": "L'estensione ComfyUI fornisce i nodi RTX Video Super Resolution, Frame Generation e HDR per i workflow RTX locali; il limite documentato di Super Resolution è lo scaling 4× o dimensioni target di 8192 pixel.",
+ "title": "I nodi NVIDIA RTX VFX per ComfyUI aggiungono upscaling locale, generazione di frame e conversione HDR",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

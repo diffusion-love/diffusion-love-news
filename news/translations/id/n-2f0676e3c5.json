@@ -1,0 +1,11 @@
+{
+ "id": "n-2f0676e3c5",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Berikan gambar masukan RGB bersama trimap yang sesuai, yang dibuat pengguna atau model, dengan zona foreground pasti, background pasti, dan transisi yang tidak diketahui.\n\nGabungkan kanal RGB, mask trimap, dan alpha noisy awal menjadi satu tensor token spasial yang selaras dengan patch embedding native dari pixel diffusion transformer.\n\nJalankan satu forward pass melalui backbone pixel diffusion transformer untuk memprediksi alpha matte tanpa loop sampling iteratif.\n\nProses matte hasil prediksi melalui modul LayerShift untuk mengkalibrasi opasitas regional, dan melalui High-Pass Refiner untuk memulihkan detail batas frekuensi tinggi.\n\nGunakan difusi ruang piksel, bukan model difusi laten (LDM), saat melakukan matting pada detail halus seperti helai rambut dan kain transparan, agar terhindar dari artefak kompresi VAE yang tidak dapat dipulihkan.\n\nPastikan trimap mendefinisikan dengan jelas zona foreground dan background pasti, agar modul kalibrasi LayerShift dapat mengestimasi dan menormalkan opasitas regional secara akurat.\n\nGunakan inferensi satu forward pass, bukan sampling difusi multi-langkah, untuk meminimalkan latensi komputasi dalam alur kerja pemrosesan gambar produksi.",
+ "source_sha256": "02a0df0d8847a582777e339d13de39421c6ab6e5b274150b8273899d24e40626",
+ "summary": "PixelMatte menggabungkan pixel diffusion transformer dengan LayerShift dan high-pass refinement untuk mengurangi error SAD dan gradien sebesar 24% hingga 44% dibanding RenderMatte pada P3M-500-NP dan AM-2K.",
+ "title": "PixelMatte menunjukkan hasil benchmark matting difusi dalam satu forward pass",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-687a924683",
+ "lang": "id",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Identifikasi versi instance GitLab self-managed saat ini dengan memeriksa dasbor administrasi atau menjalankan gitlab-rake gitlab:env:info di host.\n\nPilih target patch untuk garis versi aktif: tingkatkan 19.5.x ke 19.5.1, 19.4.x ke 19.4.3, 19.3.x ke 19.3.6, 19.2.x ke 19.2.9, 19.1.x ke 19.1.9, 19.0.x ke 19.0.10, atau versi lama 7.0 hingga 18.11.x ke 18.11.13.\n\nJalankan perintah pembaruan package manager atau tarik image container untuk menerapkan patch keamanan, lalu mulai ulang layanan GitLab agar binary yang diperbarui berlaku.\n\nPeriksa log worker Puma dan log error aplikasi untuk error compiler regular expression atau terminasi worker yang tidak normal guna mendeteksi upaya eksploitasi di masa lalu.\n\nTerapkan rilis keamanan segera pada instance GitLab self-managed yang terpapar internet, karena remote code execution tanpa autentikasi tidak memerlukan kredensial maupun interaksi pengguna.\n\nTingkatkan langsung ke rilis patch yang ditetapkan dalam cabang minor versi aktif untuk menghindari migrasi database yang tidak perlu dan mengurangi downtime layanan.\n\nJangan hanya mengandalkan aturan web application firewall di perimeter atau solusi konfigurasi, karena pola regular expression berbahaya dapat diproses melalui berbagai jalur rendering dokumen.",
+ "source_sha256": "0ca3169f3f4816717804ada73462aa3ddef43de11b210cfad05b34f0a72fdc82",
+ "summary": "Instance GitLab self-managed sejak versi 7.0 dianjurkan untuk segera meningkatkan ke patch 19.5.1 atau rilis backport yang ditetapkan, setelah peneliti keamanan joaxcar mengungkap kerentanan eksekusi kode tanpa autentikasi dengan skor CVSS 10.0.",
+ "title": "GitLab merilis pembaruan keamanan untuk celah remote code execution kritis",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

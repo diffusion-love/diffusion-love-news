@@ -1,0 +1,11 @@
+{
+ "id": "n-c607593781",
+ "lang": "pt-BR",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Clone o repositório oficial ou instale runtimes de inferência compatíveis, como vLLM e Transformers.\n\nBaixe os pesos do modelo no Hugging Face para a variante desejada, como tencent/Hy4-flash para seguimento geral de instruções ou tencent/Hy4-flash-FP8 para implantação com uso econômico de memória.\n\nPara sistemas locais com múltiplas GPUs de consumo ou com muita memória, baixe os pesos GGUF quantizados de AngelSlim/Hy4-flash-GGUF e execute-os com carregadores compatíveis com llama.cpp ou text-generation.\n\nImplante o checkpoint FP8 quantizado ou habilite a decodificação especulativa com a cabeça de rascunho DFly para maximizar a vazão acima de 150 tokens por segundo, controlando o consumo de VRAM.\n\nGaranta alocação adequada de memória de GPU ao carregar a janela de contexto de 1M, observando que o tamanho do cache KV é otimizado para 1/6 do Hy4 por meio de atenção híbrida.\n\nEm estações de trabalho locais, aloque pelo menos 126 GB de VRAM agregada entre as GPUs ao usar o formato de quantização IQ2, para evitar erros de falta de memória durante o offload.",
+ "source_sha256": "aae131827e272fb95fe1053fbb785678f055e1510bfce46582d643dfe223fa14",
+ "summary": "A Tencent publicou pesos abertos do Hy4 Flash, um modelo multimodal Mixture-of-Experts de 224B parâmetros que ativa 12B parâmetros por token, com janela de contexto de 1M e checkpoints em FP8.",
+ "title": "Tencent lança o modelo MoE Hy4 Flash com pesos abertos",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

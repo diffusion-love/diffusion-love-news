@@ -1,0 +1,11 @@
+{
+ "id": "n-80c44bf250",
+ "lang": "pl",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Wybierz checkpoint FP8 do inferencji lub wariant BF16, gdy trenujesz dalej albo wykonujesz własną kwantyzację.\n\nZainstaluj rewizję SGLang lub vLLM wskazaną w karcie modelu, ponieważ udokumentowana ścieżka uruchomienia zależy od wsparcia GigaChat 3.5 w powiązanych pull requestach upstream.\n\nUruchom z udokumentowaną konfiguracją ośmiu kart H100 z równoległością tensorową i ekspertową oraz włącz parsery reasoning i tool-call GigaChat.\n\nWywołaj powstały endpoint chat-completions kompatybilny z OpenAI; gdy parser rozumowania jest włączony, odczytuj sparsowane pole reasoning osobno od końcowej treści.\n\nDo serwowania używaj wag FP8, a osobno opublikowanych wag BF16 do dalszego trenowania lub własnej kwantyzacji; nie traktuj checkpointu inferencyjnego jako artefaktu do fine-tuningu.\n\nUżywaj udokumentowanych parserów reasoning i tool-call, aby ukryte rozumowanie i końcowa odpowiedź wracały w osobnych polach odpowiedzi.\n\nTraktuj publikowane porównania benchmarków jako pomiary producenta: karta modelu dokumentuje sędziów specyficznych dla benchmarku, poprawione punktowanie i limity czasu agentów.",
+ "source_sha256": "4703901666ff559d34aeaa5490f562de35eac00e2a85c6fab069f3001bb4fcb7",
+ "summary": "GigaChat 3.5 Reasoning to checkpoint z otwartymi wagami, wytrenowany metodą uczenia ze wzmocnieniem online i wyspecjalizowanymi modelami eksperckimi; wagi są dostępne na licencji MIT.",
+ "title": "Wydano otwarte wagi GigaChat 3.5 Reasoning na licencji MIT",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

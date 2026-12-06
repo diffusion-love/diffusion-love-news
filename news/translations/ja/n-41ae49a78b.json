@@ -1,0 +1,11 @@
+{
+ "id": "n-41ae49a78b",
+ "lang": "ja",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Managed Agentのインタラクションを作成して、リモートサンドボックスでの作業を行う。初回リクエストの後も処理を継続させる作業には background: true を設定し、返された interaction ID を保持して、ポーリング、ストリーミング、再接続に使う。\n\nタスクに必要なリモートMCPサーバーと組み込みツールのみを接続する。ローカルのビジネスロジックをクライアント側で実行する必要がある場合は、カスタム関数を使う。\n\n再現性、遅延、コストが重要な場合は、Managed Agentのモデルを明示的に選択するか固定する。7月の既定は Gemini 3.6 Flash で、Flash-Lite はより低コストな選択肢である。\n\nロボットでは、モーター制御を担う下位のVLAと、指示理解、タスク計画、動画ベースの進捗追跡、ツール利用のための Gemini Robotics ER 2 を組み合わせる。\n\n長時間実行されるインタラクションには、HTTP接続を開いたままにするのではなく、バックグラウンド実行を使う。interaction ID を保持し、終了ステータスを明示的に処理する。\n\n環境フックを使い、サンドボックス内でツール呼び出しの前後に、ブロック、リント、監査などの制御を適用する。\n\nFlash Cyber は、一般向けのパッチ適用エンドポイントではなく、CodeMender を通じて提供される制限付きのセキュリティ・ワークフローとして扱う。初期展開は政府と信頼されたパートナーに限られる。\n\nスループットが重要なタスクには Flash-Lite を使う。Lite という名前だけで安い運用選択肢と判断せず、以前のFlash-Liteバージョンとコストを比較して評価する。",
+ "source_sha256": "96f7271be69bfadc4b6f965dc9c92c59a717c3d5c79ba4674b0ff4b7d5e84895",
+ "summary": "Geminiは、汎用エージェント作業、高スループットで低遅延のワークフロー、CodeMenderによるセキュリティ修正のために、Flashファミリーの個別の選択肢を導入した。",
+ "title": "Geminiに3.6 Flash、3.5 Flash-Lite、Flash Cyberが追加",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-85e8b8ec92",
+ "lang": "sr",
+ "model": "claude-haiku (Claude Code subagent)",
+ "research_notes": "Snimite mali skup glasovnih ponavljanja izabrane prilagođene wake fraze na klijentskom uređaju.\n\nIzvucite referentne ciljne akustične embedinge iz poslednjeg sloja Streaming Conformer enkodera, bez pozivanja decodera za klasifikaciju.\n\nPokrenite streaming inferencijski pipeline nad ulaznim audio frejmovima od 40 ms, uz uključeno key-value keširanje, da u realnom vremenu izračunate sličnost sa upisanim embedinzima.\n\nKoristite key-value keširanje tokom Streaming Conformer inferencije, da sprečite kvadratni overhead self-attention-a na energetski štedljivim edge CPU-ovima.\n\nMerite pragove prepoznavanja prilagođenih ključnih reči na opsežnim korpusima negativnog audija i logovima lažnih aktivacija, da uravnotežite osetljivost okidanja i broj lažnih uzbuna.",
+ "source_sha256": "962f48905269c91e987afaf4cf5ff35eb0df15b3de3165cc2dfd5b7b669c4d8e",
+ "summary": "GigaEdge KWS je model za prepoznavanje ključnih reči koji fiksne okidačke fraze zamenjuje korisnički definisanim wake word-ovima na edge uređajima. Obrađuje streaming audio kroz Streaming Conformer enkoder sa key-value keš memorijom nad frejmovima od 40 ms, izvlači ciljne embedinge iz uzoraka glasa bez decodera za klasifikaciju i radi direktno na procesorima uređaja male potrošnje. Model se skalira od 6 miliona do 30 miliona parametara i zahteva uzorke za upis radi podešavanja ciljnih embedinga. Omogućava personalizaciju na uređaju za pametne zvučnike bez slanja privatnog audija.",
+ "title": "GigaEdge KWS: detektor wake word-a koji definiše korisnik, zasnovan na Streaming Conformer-u",
+ "translated_at": "2026-12-05",
+ "translation": "machine"
+}

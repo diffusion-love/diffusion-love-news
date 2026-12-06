@@ -42,6 +42,11 @@
   "summary": "Nunchux AI의 VC-Attention은 V-Smooth와 ExpCast-FP8을 결합한 학습이 필요 없는(training-free) 8비트 어텐션이다. MiniMax-H3를 사용한 B200에서 BF16 FlashAttention-4보다 약 1.6배 빠르며, 발표에 따르면 RTX 5090에서는 전체 생성 속도가 최대 1.7배 빨라진다.",
   "title": "VC-Attention, 비디오 생성 최대 1.7배 가속"
  },
+ "n-00b6dfd5f9": {
+  "research_notes": "Claude, ChatGPT, Gemini 또는 Cursor의 MCP 클라이언트에서 원격 서버 엔드포인트 URL https://api.suno.com/mcp를 설정하세요.\n\nOAuth 로그인 절차를 완료해 Suno 계정을 연결하고 크레딧 사용을 승인하세요.\n\n어시스턴트에 음악 스타일 설명, 장르 선호, 가사 초안을 입력해 전체 트랙, 확장 곡 또는 비디오 클립을 생성하세요.\n\n어시스턴트에서 OAuth를 시작하기 전에 대상 Suno 계정에 로그인되어 있는지 확인하세요. 잘못된 프로필이 연결되는 것을 막기 위해서입니다.\n\n채팅 프롬프트에 장르 키워드, 템포, 보컬 선호를 구체적으로 적으면 불필요한 크레딧 소모를 줄일 수 있습니다.",
+  "summary": "Suno가 Claude, ChatGPT, Gemini, Cursor에서 api.suno.com/mcp에 연결하는 클라이언트 설정을 공개했습니다. API 키 없이 생성된 곡이 사용자의 웹 라이브러리에 자동으로 동기화됩니다.",
+  "title": "Suno, 계정 라이브러리 동기화를 갖춘 MCP 서버 커넥터 출시"
+ },
  "n-00c9c3996b": {
   "summary": "2026-06-27자 한 출처에 HATCHA 프로젝트의 GitHub 저장소 링크가 포함되어 있었습니다. 이는 HATCHA의 이력에서 공개 저장소가 언급된 기록일 뿐이며, 저장소의 생성 날짜, 릴리스 또는 특정 기능을 확인해 주지는 않습니다.",
   "title": "HATCHA의 GitHub 저장소가 언급되었습니다"
@@ -5028,6 +5033,11 @@
   "summary": "INSID3는 Meta의 DINOv3 비전 파운데이션 모델의 창발적 특성을 활용하는 고성능 객체 분할을 위한 학습 불필요 프레임워크입니다. 밀집 특징의 응집형 군집화로 객체 영역을 식별하고, 단순한 직교 투영으로 위치 편향을 제거합니다.",
   "title": "INSID3: DINOv3를 이용한 빠른 인-컨텍스트 분할"
  },
+ "n-a8b97f5feb": {
+  "research_notes": "사전 요구 사항: Python 3.10 이상, uv, OpenAI API 키(export OPENAI_API_KEY=...). 기본 레시피는 사용 가능 메모리가 약 40GB인 가속기를 대상으로 합니다.\n\n설명을 프로그램으로 컴파일합니다. 예: uv run compile.py \"Classify sentiment. Return only positive, negative, or neutral.\" -o sentiment.paw. 스크립트는 .paw 파일을 저장하고, 로컬 PAW 캐시에 설치한 뒤 프로그램 ID를 출력합니다.\n\n런타임은 pip install programasweights --extra-index-url https://pypi.programasweights.com/simple/로 설치한 다음, paw.function(\"<program-id>\")로 프로그램을 불러와 입력 문자열에 호출합니다.\n\n선택 사항으로 --teacher gpt-5.4-mini=800, --steps, --batch-size, --micro-batch-size, --learning-rate 같은 플래그로 레시피를 맞춤 설정할 수 있습니다. 기본값은 --print-config로 확인하세요.\n\n기본 레시피가 가정하는 약 40GB보다 메모리가 적은 기기에서는 --micro-batch-size를 낮추거나 --gradient-checkpointing을 켜세요.\n\n저장소의 예제처럼, 정확한 출력 형식(예: 'Return only positive, negative, or neutral')을 포함해 명시적인 입력-출력 함수로 사양을 작성하세요.\n\n같은 사양과 레시피는 자유롭게 다시 실행해도 됩니다. 매퍼 자산과 완료된 교사 합성 결과가 캐시되므로 끝난 작업은 재사용됩니다. PAW_API_KEY 설정은 선택 사항이며, 호스팅 컴파일 한도를 높입니다.",
+  "summary": "PAW(Program-as-Weights) 프로젝트가 MIT 라이선스 컴파일러 Compile by Training을 공개했습니다. 교사 모델이 생성한 예시로 공유 0.6B 인터프리터를 파인튜닝하고, 로컬에서 실행되는 재사용 가능한 .paw 함수를 만듭니다. 코드와 플레이그라운드가 공개되었고, 관련 논문은 EMNLP 2026 System Demonstrations에 실릴 예정입니다.",
+  "title": "Compile-by-Training: 텍스트 설명을 작은 로컬 신경망 함수로 바꾸다"
+ },
  "n-a943bfa902": {
   "research_notes": "open_clip을 사용하여 사전 학습된 CLAP2 체크포인트로 텍스트 및 오디오 특징 추출 파이프라인을 로드하고, 멀티모달 임베딩 공간을 초기화합니다.\n\n고정 길이 패딩을 수동으로 적용하지 않고 가변 길이 오디오 인코더에 오디오 파형을 입력하여 로컬 음악 라이브러리 전체에 대해 정규화된 오디오 임베딩을 추출합니다.\n\n장르, 분위기, 악기 설명과 같은 자연어 검색어를 공유 임베딩 공간에 인코딩한 뒤, 사전 계산된 트랙 벡터와의 내적 유사도를 계산하여 상위 순위 결과를 반환합니다.\n\n대상 음악 장르에서 추론 지연 시간과 검색 정확도를 벤치마크하여, 더 큰 CLAP2 변형 모델을 배포하기 전에 특화된 LAION-CLAP 음악 체크포인트와 비교합니다. 구형 특화 가중치가 우수한 제로샷 정밀도를 보일 수 있기 때문입니다.\n\nTinyMU와 같은 생성형 음악-언어 아키텍처는 대규모 음악 라이브러리에 대한 고처리량 벡터 유사도 검색보다는 풍부한 메타데이터 태깅과 설명형 캡션 생성에 사용하는 것이 적합합니다.",
   "summary": "165개의 자연어 질의와 2,986개의 음악 트랙을 대상으로 한 실증 평가에서, 구형 LAION-CLAP 체크포인트가 정확도와 추론 속도 면에서 CLAP2와 여전히 대등한 경쟁력을 유지하는 것으로 나타났습니다.",
@@ -6575,6 +6585,11 @@
   "summary": "Manga2Animate는 만화 페이지를 스크립트, 스토리보드, 비디오 단계를 거쳐 애니메이션으로 바꾸는 멀티 에이전트 파이프라인이며, 리뷰어 에이전트가 각 단계를 원본 패널과 대조해 점검합니다. 코드는 GitHub에 공개되어 있으며, 37명이 참여한 사용자 연구와 13개 기준에 따른 스토리보드 쌍별 비교를 포함한 평가 데이터도 함께 공개되었습니다.",
   "title": "Manga2Animate, 에이전트 기반 만화-애니메이션 파이프라인 오픈소스로 공개"
  },
+ "n-e023bc2664": {
+  "research_notes": "Claude, ChatGPT, Gemini 또는 Cursor의 MCP 클라이언트에서 원격 서버 엔드포인트 URL https://api.suno.com/mcp를 설정하세요.\n\nOAuth 로그인 절차를 완료해 Suno 계정을 연결하고 크레딧 사용을 승인하세요.\n\n어시스턴트에 음악 스타일 설명, 장르 선호, 가사 초안을 입력해 전체 트랙, 확장 곡 또는 비디오 클립을 생성하세요.\n\n어시스턴트에서 OAuth를 시작하기 전에 대상 Suno 계정에 로그인되어 있는지 확인하세요. 잘못된 프로필이 연결되는 것을 막기 위해서입니다.\n\n채팅 프롬프트에 장르 키워드, 템포, 보컬 선호를 구체적으로 적으면 불필요한 크레딧 소모를 줄일 수 있습니다.",
+  "summary": "Suno가 공식 Model Context Protocol 서버를 api.suno.com/mcp에 출시했습니다. OAuth 인증과 기존 계정 크레딧을 사용해 Claude, ChatGPT, Gemini, Claude Code, Cursor 안에서 바로 트랙 생성과 Suno Visuals 제작을 할 수 있습니다.",
+  "title": "Suno, AI 어시스턴트와 IDE를 위한 공개 Model Context Protocol 서버 출시"
+ },
  "n-e0564df707": {
   "research_notes": "vLLM 같은 지원 추론 엔진을 사용해 API 서빙 또는 로컬 오케스트레이션 용도로 thinkingmachines/Inkling-2-Mini 저장소에서 모델 가중치를 직접 불러오세요.\n\nVRAM이 제한된 일반 워크스테이션의 경우, AtomicChat/Inkling-2-Mini-Uncensored-GGUF에서 양자화된 GGUF 아티팩트를 내려받아 llama.cpp 또는 호환되는 데스크톱 인터페이스에서 실행하세요.\n\n양자화 실행을 위해 통합 메모리를 최소 20GB 할당하고, 심층 추론 주기 중 실행 실패를 막기 위해 순환 루프 트랜스포머 레이어를 지원하는 런타임으로 배포하세요.\n\n디코딩 처리량과 평가 정확도 유지 사이의 균형을 맞추기 위해, 사용 가능한 호스트 메모리에 따라 중간 양자화 등급(8.67GB에서 16.53GB 사이)을 선택하세요.",
   "summary": "Thinking Machines Lab이 총 264억(26.4B) 파라미터를 갖춘 오픈 멀티모달 트랜스포머 Inkling 2 Mini를 공개했습니다. 이 아키텍처는 토큰마다 중간 레이어 12개를 세 번 순환시키며, 레이어당 전문가(expert) 384개를 128개로 줄이는 전문가 가지치기를 적용하고 증류와 강화학습을 결합했습니다.",
@@ -7185,6 +7200,11 @@
   "research_notes": "Google의 AI Edge Gallery에서 해당 플랫폼용 공식 지원이 늦어짐에 따라 iOS에서 Gemma 4를 다루는 대표적인 참고 자료로 자리매김하고 있습니다. 최적의 성능을 위해서는 iPhone 15 Pro 이상 기기가 필요합니다.",
   "summary": "LiteRT-LM과 Metal 가속을 사용해 Gemma 4 모델을 로컬에서 실행하여 오프라인 추론을 지원하는 오픈소스 iOS 애플리케이션입니다. 멀티모달 비전, 네이티브 iOS 앱을 활용한 에이전트 도구 사용(agentic tool-use), 최적화된 추측 디코딩(speculative decoding)을 지원합니다.",
   "title": "PhoneClaw: iOS용 로컬 Gemma 4 온디바이스 에이전트"
+ },
+ "n-f3e1cec3fd": {
+  "research_notes": "macOS (11+), Windows (베타, Git for Windows 필요) 또는 Linux (x86_64 또는 ARM64, glibc 2.35+)용 OpenResearch 데스크톱 앱을 내려받으세요. 이 방법을 권장합니다.\n\n또는 macOS나 Linux에서 `curl -LsSf https://openresearch.sh/install.sh | sh`로 독립 실행형 CLI를 설치한 뒤 `orx up`을 실행하면 http://127.0.0.1:4791에서 로컬 대시보드가 열립니다.\n\n지원되는 코딩 에이전트(Claude Code, Codex, OpenCode, Cursor 또는 Google Antigravity)를 고르거나, OpenCode를 통해 LM Studio, oMLX, Rapid-MLX, Ollama 또는 사용자 지정 엔드포인트의 로컬 모델을 고르세요. 그다음 실험에 사용할 컴퓨팅 자원을 선택합니다.\n\n기기 관리 정책 때문에 install.sh로 설치한 서명되지 않은 CLI가 차단되는 관리형 Mac에서는 서명되고 공증된 데스크톱 앱을 사용하세요. 이후 설정 → 업데이트 → orx 명령 설치에서 orx 명령을 설치할 수 있습니다.\n\nalphaXiv, bioRxiv, PubMed 연동을 통해 가설의 근거를 문헌에서 찾으세요. 에이전트가 다음에 무엇을 시도할지 정할 때 로컬 실험 데이터베이스의 과거 결과를 참고하게 하세요.",
+  "summary": "alphaXiv의 OpenResearch는 로컬 우선의 MIT 라이선스 작업 공간으로, Claude Code, Codex, OpenCode, Cursor 같은 코딩 에이전트를 연구 에이전트로 바꿉니다. 에이전트는 문헌을 검토하고, 가설을 세우고, 실험을 실행해 결과물을 만들며, 로컬, SSH, Slurm, Kubernetes, Ray 등 다양한 컴퓨팅 환경에서 작동합니다.",
+  "title": "OpenResearch: 코딩 에이전트를 연구자로 바꾸다"
  },
  "n-f43e44e73f": {
   "summary": "2026-06-20, Moebius에 관한 메시지가 프로젝트 웹사이트, GitHub 저장소, Hugging Face 페이지를 연결했습니다. 이는 독자를 프로젝트의 공개 자료로 안내한다는 점에서 중요한 공개 가용성 이정표로 간주되지만, 제공된 링크만으로는 정확한 릴리스 내용이나 기능을 확인할 수 없습니다.",
