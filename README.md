@@ -37,6 +37,21 @@ Or directly from GitHub raw:
 https://raw.githubusercontent.com/AnastasiyaW/diffusion-love-news/main/news/...
 ```
 
+## R2 mirror
+
+CI mirrors `news/` of every commit on `main` to a private Cloudflare R2 bucket (`diffusion-love-news`) that the
+diffusion.love Worker reads (`scripts/publish_r2.py`; a small standard-library S3 client in `scripts/r2_s3.py`).
+Layout, content-addressed by git ids:
+
+- `b/<blob-sha1>`: file bytes, gzip, `Content-Encoding: gzip`, immutable
+- `t/<tree-sha1>`: `{"<name>": ["blob"|"tree", "<id>"]}` for one directory
+- `c/<commit>`: `{sha, tree, published_at, spa}`; `spa` maps the files the site needs at start to blob ids
+- `refs/main`: `{sha, published_at}`, moved forward only
+
+Only objects missing from the previously published commit are uploaded. `scripts/gc_r2.py` runs daily and keeps what the
+last three days of commits reach. Credentials: `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` (repository
+secrets); `publish_r2.py --dry-run --sha HEAD --base HEAD~3` lists objects without touching R2.
+
 ## Schema highlights
 
 Each item exposes:
