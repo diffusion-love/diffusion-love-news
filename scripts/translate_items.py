@@ -325,7 +325,19 @@ def bundle(lang: str, corpus: dict[str, dict]) -> int:
         }
     write_json(OUT / f"{lang}.json", full)
     write_json(OUT / lang / "_index.json", index)
+    views = _load_views()
+    order = views.ordered_ids(corpus.values())
+    for name, content in views.translation_views(lang, full, order).items():
+        (OUT / lang / name).write_bytes(content)
     return len(full)
+
+
+def _load_views():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("build_views", Path(__file__).with_name("build_views.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 def validate_record(lang: str, item_id: str, rec: dict) -> list[str]:
