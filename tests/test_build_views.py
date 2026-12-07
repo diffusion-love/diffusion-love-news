@@ -103,6 +103,21 @@ class TranslationViewsTest(unittest.TestCase):
         self.assertNotIn("n-ffffffffff", cards["items"])
 
 
+class DumpsTest(unittest.TestCase):
+    def test_one_row_per_line_and_same_document(self):
+        for doc in ({"view": "cards", "cards": [{"id": "a"}, {"id": "b"}]}, {"lang": "ru", "items": {"a": {"title": "т"}}},
+                    {"view": "head", "cards": []}):
+            raw = bv.dumps(doc)
+            self.assertEqual(json.loads(raw), doc)
+            self.assertEqual(list(json.loads(raw)), list(doc))
+            rows = doc.get("cards", doc.get("items"))
+            self.assertEqual(raw.count(b"\n"), max(len(rows), 1) + 2)
+
+    def test_rows_must_be_last(self):
+        with self.assertRaises(ValueError):
+            bv.dumps({"cards": [], "view": "head"})
+
+
 class CommittedViewsTest(unittest.TestCase):
     """The committed files are exactly what the builders derive from the committed aggregates."""
 

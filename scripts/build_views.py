@@ -34,9 +34,31 @@ FEED_VIEW_NAMES = ("head.json", "cards.json")
 TRANSLATION_VIEW_NAMES = ("head.json", "cards.json")
 
 
-def dumps(value: Any) -> bytes:
-    """Compact and deterministic: these files exist to be small on the wire."""
-    return (json.dumps(value, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
+ROW_KEYS = ("cards", "items")
+
+
+def _compact(value: Any) -> str:
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+
+
+def dumps(value: dict[str, Any]) -> bytes:
+    """Compact and deterministic, one card per line.
+
+    A single-line view turned every translation commit into a rewrite of the whole file
+    (2026-12-07: 7.5M characters for six translated items, over the public pre-push scan limit).
+    The row collection must be the last key, so the parsed document keeps its key order.
+    """
+    key = next(k for k in ROW_KEYS if k in value)
+    if list(value)[-1] != key:
+        raise ValueError(f"view rows {key!r} must be the last key")
+    rows = value[key]
+    head = _compact({k: v for k, v in value.items() if k != key})[:-1]
+    if isinstance(rows, dict):
+        body, opening, closing = ",\n".join(f"{_compact(k)}:{_compact(v)}" for k, v in rows.items()), "{", "}"
+    else:
+        body, opening, closing = ",\n".join(_compact(r) for r in rows), "[", "]"
+    joiner = "," if len(head) > 1 else ""
+    return f"{head}{joiner}{_compact(key)}:{opening}\n{body}\n{closing}}}\n".encode("utf-8")
 
 
 def order_key(record: dict[str, Any]) -> tuple[str, str]:
