@@ -236,7 +236,7 @@ class SigV4Test(unittest.TestCase):
     def test_aws_documented_get_object_example(self):
         out = r2.sign("GET", "/test.txt", "", {"host": "examplebucket.s3.amazonaws.com", "range": "bytes=0-9"},
                       "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "20130524T000000Z",
-                      "AKIA" + "IOSFODNN7EXAMPLE"  # the key id from the AWS SigV4 documentation, "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY", region="us-east-1")
+                      "AKIA" + "IOSFODNN7EXAMPLE", "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY", region="us-east-1")
         self.assertIn("Signature=f0e8bdb87c964420e857bd35b5d6ed310bd44f0170aba48dd91039c6036bdb41", out["authorization"])
 
 
