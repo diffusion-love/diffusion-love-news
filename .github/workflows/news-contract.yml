@@ -90,10 +90,10 @@ jobs:
   # After the push: the live site serves this commit, and every touched item is whole there
   # (pages on every language, head tags, sitemap lastmod, Atom feeds, MCP, knowledge base).
   live-check:
-    needs: [validate]
-    # validate is skipped on the daily schedule; always() keeps this job then, the result test
-    # keeps it off a red validate.
-    if: always() && github.event_name != 'pull_request' && (needs.validate.result == 'success' || needs.validate.result == 'skipped')
+    needs: [validate, publish-r2]
+    # validate and publish-r2 are skipped on the daily schedule; always() keeps this job then, the
+    # result tests keep it off a red validate or a failed R2 publish.
+    if: always() && github.event_name != 'pull_request' && (needs.validate.result == 'success' || needs.validate.result == 'skipped') && (needs.publish-r2.result == 'success' || needs.publish-r2.result == 'skipped')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -110,6 +110,75 @@ jobs:
           else
             python scripts/publish_paths.py live --recent-days 3
           fi
+
+  # R2 mirror read by the diffusion.love Worker (scripts/publish_r2.py). Pushes made with
+  # GITHUB_TOKEN start no workflow run, so the commits that validate and translate push themselves
+  # are published by these two jobs with the sha each one pushed. Both share one concurrency group:
+  # a single writer of refs/main (the ref is forward-only anyway, and the object diff is taken
+  # against the published commit, so a skipped or superseded run loses nothing). Secrets reach the
+  # script through env only.
+  publish-r2:
+    if: github.event_name == 'push'
+    needs: validate
+    runs-on: ubuntu-latest
+    concurrency:
+      group: publish-r2
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ needs.validate.outputs.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Publish news/ to R2
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: python scripts/publish_r2.py --sha "$(git rev-parse HEAD)"
+
+  publish-r2-translations:
+    if: always() && github.event_name == 'push' && needs.translate.outputs.sha != ''
+    needs: translate
+    runs-on: ubuntu-latest
+    concurrency:
+      group: publish-r2
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ needs.translate.outputs.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Publish news/ to R2
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: python scripts/publish_r2.py --sha "$(git rev-parse HEAD)"
+
+  # Daily: delete R2 objects that no commit of the last three days can reach (scripts/gc_r2.py).
+  gc-r2:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: publish-r2
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Collect garbage in R2
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: python scripts/gc_r2.py
 
   purge-jsdelivr:
     if: github.event_name == 'push'
@@ -154,6 +223,8 @@ jobs:
   # held at most 60 minutes, and the batch path is not used here because a runner keeps no state.
   translate:
     needs: validate
+    outputs:
+      sha: ${{ steps.commit.outputs.sha }}
     if: always() && github.event_name != 'pull_request' && (needs.validate.result == 'success' || needs.validate.result == 'skipped')
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -189,6 +260,7 @@ jobs:
       # next approval commits its own indexes), so: reset to the current main, put the translated
       # files back, rebuild every derived file from that tree, check it, push; retry on a race.
       - name: Commit the translations
+        id: commit
         if: always()
         run: |
           if [ ! -f var/translate/translations.tar ]; then
@@ -214,6 +286,7 @@ jobs:
             fi
             git commit -qm "translations: publish-time translation into all languages"
             if git push origin HEAD:main; then
+              echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
               exit 0
             fi
             echo "push raced with another commit (attempt $attempt)"
