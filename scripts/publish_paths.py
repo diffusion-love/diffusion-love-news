@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import hashlib
 import re
 import subprocess
 import sys
@@ -278,7 +279,71 @@ def fetch(url: str, *, data: bytes | None = None, timeout: int = 30) -> tuple[in
         with urllib.request.urlopen(req, timeout=timeout) as r:
             return r.status, r.read().decode("utf-8", "replace")
     except urllib.error.HTTPError as e:
+        if e.code in THROTTLE_CODES:
+            raise Throttled(url, e.code, retry_after_seconds(e.headers.get("Retry-After"))) from e
         return e.code, ""
+
+
+class Throttled(OSError):
+    """The server refused to answer (429/503 rate limit, 403 edge or CDN refusal): not a verdict on the item."""
+
+    def __init__(self, url: str, code: int, retry_after: float | None = None):
+        super().__init__(f"{url}: HTTP {code} (rate limited or refused, not checked)")
+        self.code, self.retry_after = code, retry_after
+
+
+THROTTLE_CODES = (403, 429, 503)
+
+
+def retry_after_seconds(value: str | None) -> float | None:
+    """Retry-After in seconds (the HTTP-date form is not used by our edge; ignored)."""
+    try:
+        return max(0.0, float(value)) if value is not None else None
+    except ValueError:
+        return None
+
+
+def backoff_delay(attempt: int, retry_after: float | None) -> float:
+    """Seconds to wait before retry number `attempt` (0-based): Retry-After wins, else 2, 4, 8, ... capped at 60."""
+    if retry_after is not None:
+        return min(retry_after, 120.0)
+    return min(2.0 * 2 ** attempt, 60.0)
+
+
+def polite(get: Callable, *, retries: int = 3, pause: float = 0.3,
+           sleep: Callable[[float], None] = time.sleep) -> Callable:
+    """Wrap `get`: one request at a time with a pause between them; Throttled is retried with backoff
+    and, when it persists, raised (callers file it as "not checked", never as lost/wrong)."""
+    def wrapped(url: str, **kw: Any) -> tuple[int, str]:
+        for attempt in range(retries + 1):
+            sleep(pause)
+            try:
+                return get(url, **kw)
+            except Throttled as exc:
+                if attempt == retries:
+                    raise
+                sleep(backoff_delay(attempt, exc.retry_after))
+        raise AssertionError("unreachable")
+    return wrapped
+
+
+# A release can touch about a thousand items (2026-12-07: 961), and one item costs up to nine
+# requests (seven language pages, the feed JSON on the CDN, one MCP call). Checking them all sent
+# ~7600 requests to production in one run and tripped its own rate limiting (5713 x 503, 825 x 429).
+# 40 items is at most ~360 requests, about two minutes at the 0.3 s pause; a normal publish tick is
+# a handful of items, so every normal release is still checked in full.
+MAX_LIVE_ITEMS = 40
+
+
+def sample_ids(ids: list[str], limit: int, seed: str = "") -> list[str]:
+    """All ids when there are at most `limit`; otherwise a deterministic sample of `limit`.
+    The seed (the feed commit) changes which items a release samples, so successive big releases
+    do not keep checking the same items; the same release always samples the same ones."""
+    ids = sorted(set(ids))
+    if len(ids) <= limit:
+        return ids
+    ranked = sorted(ids, key=lambda i: hashlib.sha256(f"{seed}:{i}".encode()).hexdigest())
+    return sorted(ranked[:limit])
 
 
 def check_kb_links(touched: list[tuple[str, dict]], report: Report, get: Callable = fetch) -> None:
@@ -354,8 +419,15 @@ def head_facts(html: str) -> dict:
             "date_published": published.group(1) if published else None, "item_links": links}
 
 
-def run_live(root: Path, ids: list[str], sha: str | None, *, wait_min: int = 0, get: Callable = fetch) -> Report:
+def run_live(root: Path, ids: list[str], sha: str | None, *, wait_min: int = 0, get: Callable | None = None,
+             max_items: int = MAX_LIVE_ITEMS) -> Report:
     report = Report()
+    get = get or polite(fetch)
+    sampled = sample_ids(ids, max_items, sha or "")
+    if len(sampled) < len(set(ids)):
+        report.notes.append(f"[NOTE] release changed {len(set(ids))} items; checked a deterministic sample of "
+                            f"{len(sampled)} (index files, sitemap and feeds are always checked)")
+    ids = sampled
     today = datetime.now(timezone.utc).date()
     allowed = load_allowed(root, report)
     items = {}
@@ -436,9 +508,13 @@ def run_live(root: Path, ids: list[str], sha: str | None, *, wait_min: int = 0, 
                 if fresh and not present and (p or "") > oldest:
                     report.fail("S8.feed_fresh", item_id, f"fresh item missing from {lang} feed.xml")
         if sha:
-            code, _ = get(f"{CDN}{sha}/news/items/{item_id}.json")
-            if code != 200:
-                report.fail("G1.json", item_id, f"feed JSON at {sha[:9]} answered {code}")
+            try:
+                code, _ = get(f"{CDN}{sha}/news/items/{item_id}.json")
+            except OSError as exc:
+                report.unk("G1.json", item_id, str(exc))
+            else:
+                if code != 200:
+                    report.fail("G1.json", item_id, f"feed JSON at {sha[:9]} answered {code}")
         touched.append((item_id, item))
         report.checked += 1
     check_mcp(touched, report, get)
@@ -492,6 +568,8 @@ def main(argv: list[str] | None = None) -> int:
     live.add_argument("--recent-days", type=int, default=0,
                       help="also check every item published or changed in the last N days (_published.json)")
     live.add_argument("--wait-min", type=int, default=0)
+    live.add_argument("--max-items", type=int, default=MAX_LIVE_ITEMS,
+                      help="check at most this many items (deterministic sample); all when fewer changed")
     parser.add_argument("--root", type=Path, default=ROOT)
     args = parser.parse_args(argv)
     root = args.root.resolve()
@@ -505,7 +583,7 @@ def main(argv: list[str] | None = None) -> int:
             since = (datetime.now(timezone.utc).date() - timedelta(days=args.recent_days)).isoformat()
             ledger = (Tree(root).read("news/_published.json") or {}).get("items", {})
             ids += [i for i, e in ledger.items() if max([e["modified"], *e["locales"].values()]) >= since]
-        report = run_live(root, sorted(set(ids)), args.sha, wait_min=args.wait_min)
+        report = run_live(root, sorted(set(ids)), args.sha, wait_min=args.wait_min, max_items=args.max_items)
     report.print()
     return report.code()
 
