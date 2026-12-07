@@ -146,6 +146,13 @@ def main(argv: list[str]) -> int:
     if "--self-test" in argv:
         return self_test()
     fails = check(ROOT)
+    news = ROOT / "news"
+    langs = len(list((news / "translations").glob("*.json")))
+    files = len(bv.FEED_VIEW_NAMES) + langs * len(bv.TRANSLATION_VIEW_NAMES)
+    # Crossweft's runner needs proof the validator examined something; it accepts exactly
+    # "SCANNED: files=N items=M" (runner.SCANNED_RE), so the language count goes on its own line.
+    print(f"SCANNED: files={files} items={len(_load(news / '_index.json'))}")
+    print(f"languages: {langs}")
     for line in fails:
         print(f"[FAIL] {line}")
     print("feed views: " + ("invalid" if fails else "valid"))
