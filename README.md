@@ -18,6 +18,9 @@ Quick summary:
   `news/_organizations.json`, etc — derived
   reverse-lookup indexes
 - `news/all.json` — full bundle for batch consumers
+- `news/head.json` (newest 60 cards, `_index.json` order), `news/cards.json` (all cards, no article body),
+  `news/translations/<lang>/head.json` and `cards.json` (title/summary level, one language): small views the
+  site loads first, built by `scripts/build_views.py` (called from `build_news.py` and `translate_items.py`)
 
 ## How to use
 

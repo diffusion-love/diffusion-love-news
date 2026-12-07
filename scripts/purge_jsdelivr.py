@@ -22,8 +22,10 @@ REPO_PREFIXES = (
 CRITICAL_PATHS = (
     "news/_aliases.json",
     "news/_categories.json",
+    "news/cards.json",
     "news/_community.json",
     "news/_index.json",
+    "news/head.json",
     "news/_meta.json",
     "news/_organizations.json",
     "news/_projects.json",

@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import os
 import re
@@ -1602,6 +1603,27 @@ def check_schema_document(news_dir: Path) -> None:
         raise ContractError("schema-v1.4.json has an unexpected canonical $id")
 
 
+def load_views_module():
+    spec = importlib.util.spec_from_file_location("build_views", Path(__file__).with_name("build_views.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def build_view_outputs(records: list[dict[str, Any]], news_dir: Path) -> dict[str, bytes]:
+    """head/cards views of the feed and of every language bundle, keyed by path under news/."""
+    views = load_views_module()
+    ordered = sorted(records, key=chronological_key, reverse=True)
+    outputs = dict(views.feed_views(ordered, deterministic_timestamp(records)))
+    order = [item["id"] for item in ordered]
+    for bundle_path in sorted((news_dir / "translations").glob("*.json")):
+        lang = bundle_path.stem
+        bundle = json.loads(bundle_path.read_text(encoding="utf-8"))
+        for name, content in views.translation_views(lang, bundle, order).items():
+            outputs[f"translations/{lang}/{name}"] = content
+    return outputs
+
+
 def atomic_write(path: Path, content: bytes) -> None:
     handle, temporary_name = tempfile.mkstemp(
         dir=path.parent, prefix=f".{path.name}.", suffix=".tmp"
@@ -1626,6 +1648,7 @@ def run(news_dir: Path, check: bool, validate_only: bool) -> int:
         print(f"validated {len(records)} canonical items and {len(community)} community works")
         return 0
     outputs = build_outputs(records, community, load_project_identities(news_dir))
+    outputs.update(build_view_outputs(records, news_dir))
     if check:
         mismatches = [
             name
