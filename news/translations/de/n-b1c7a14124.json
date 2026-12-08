@@ -1,0 +1,11 @@
+{
+ "id": "n-b1c7a14124",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Klonen Sie das Repository und bauen Sie die Engine aus dem Quellcode für die installierte HIP- oder CUDA-Architektur.\n\nBereiten Sie ein kompatibles Qwen3.8-Flash-Next-Modell mit dem Upstream-Setup vor und richten Sie die Laufkonfiguration auf die lokal gebaute ausführbare Datei.\n\nZeichnen Sie eine Routing-Trace für die vorgesehene Arbeitslast auf, erstellen Sie Expert-Masken mit dem mitgelieferten Werkzeug und beginnen Sie mit deaktivierter Floating-Stufe. Dimensionieren Sie anschließend float-extras anhand des verfügbaren RAM.\n\nLassen Sie beim Wählen von float-extras mehrere GiB RAM frei; laut Repository kostet jeder zusätzliche Slot pro Layer auf UD-IQ3_XXS etwa 94 MiB.\n\nFür Leistungsentscheidungen verwenden Sie den gemessenen Floating-Slot-Pfad; statische Masken und benutzerdefinierte Basisgrößen haben Replay-Ergebnisse, aber keine Benchmark-Ergebnisse.\n\nÄndern Sie jeweils eine opt-in-Einstellung des Forks und vergleichen Sie gegen dasselbe Modell, denselben Prompt und dieselbe Hardware, wie es die Benchmark-Zeilen des Repositories tun.",
+ "source_sha256": "9f8dd1325fdacf08719d45aed4e967543f4e0a68d8f1b82f6393f3e1dccf6b87",
+ "summary": "Der unter Linux aus dem Quellcode gebaute Strata-Fork verwendet eine opt-in Floating-Expert-Stufe, um das vollständige Qwen3.8-Flash-Next-Modell mit 512 Experten auf getesteten Consumer-Systemen auszuführen. Die Leistungswerte sind Messungen des Fork-Autors, darunter ein einzelner Desktop-Vergleich ohne Konfidenzintervall.",
+ "title": "Strata Scoria dokumentiert eine Floating-Expert-Stufe für lokale Qwen3.8-Flash-Next-Inferenz",
+ "translated_at": "2026-12-08",
+ "translation": "machine"
+}

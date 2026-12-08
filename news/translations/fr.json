@@ -2177,6 +2177,11 @@
   "summary": "FLUX 3.1 Image prend en charge les retouches par masque, les contraintes de couleur, les boîtes englobantes et les entrées multi-références pour un travail d'image contrôlé.",
   "title": "FLUX 3.1 Image ajoute l'édition d'image contrôlée"
  },
+ "n-483928d4d1": {
+  "research_notes": "Clonez le dépôt et compilez le moteur à partir des sources pour l'architecture HIP ou CUDA installée.\n\nPréparez un modèle Qwen3.8-Flash-Next compatible avec la configuration en amont, puis faites pointer la configuration d'exécution vers l'exécutable compilé localement.\n\nEnregistrez une trace de routage pour la charge de travail visée, créez les masques d'experts avec l'outil fourni, commencez avec le niveau flottant désactivé, puis dimensionnez float-extras en fonction de la RAM disponible.\n\nLaissez plusieurs GiB de RAM libres lors du choix de float-extras ; le dépôt estime que chaque emplacement supplémentaire par couche coûte environ 94 MiB sur UD-IQ3_XXS.\n\nFondez les décisions de performance sur le chemin d'emplacements flottants mesuré ; les masques statiques et les tailles de base personnalisées ont des résultats de rejeu, et non des résultats de benchmark.\n\nModifiez un seul paramètre optionnel du fork à la fois et comparez avec le même modèle, la même invite et le même matériel, comme le font les lignes de benchmark du dépôt.",
+  "summary": "Le fork documente des modifications optionnelles d'inférence et de mémoire pour une configuration testée sur un ordinateur portable RTX 5060 et un ordinateur de bureau RX 7800 XT. Il ne s'agit pas d'une version officielle de Strata, et les gains annoncés n'ont pas été reproduits de manière indépendante.",
+  "title": "Strata Scoria publie des détails de réglage de Qwen3.8-Flash-Next réservés à Linux"
+ },
  "n-49188c7915": {
   "summary": "Le 24 mars 2026, la fiche a enregistré un lien vers un dépôt Hugging Face de NVIDIA dont le chemin identifie NVPanoptix-3D v1.1 pour Matterport3D. Ce point est proposé comme une étape historique notable, car il renvoie à un artefact de modèle versionné pour le projet. Le lien seul ne permet pas de déterminer s'il s'agit d'une publication, d'une mise à jour ou d'une republication ; aucune affirmation sur les capacités ou la disponibilité n'est donc formulée.",
   "title": "Lien vers le modèle NVPanoptix-3D v1.1 pour Matterport3D enregistré"
@@ -5293,6 +5298,11 @@
   "summary": "Le 13 mai 2026, la fiche a enregistré des liens vers les dépôts Hugging Face hébergés par NVIDIA pour les variantes Diffusers FP8 et NVFP4 de Wan2.2 T2V A14B. Il s'agit d'une étape de quantification importante, car elle identifie des variantes de modèle à plus faible précision, pertinentes pour l'exécution du projet.",
   "title": "Les variantes Diffusers FP8 et NVFP4 de Wan2.2 T2V A14B ont été documentées"
  },
+ "n-b1c7a14124": {
+  "research_notes": "Clonez le dépôt et compilez le moteur à partir des sources pour l'architecture HIP ou CUDA installée.\n\nPréparez un modèle Qwen3.8-Flash-Next compatible avec la configuration amont, puis faites pointer la configuration d'exécution vers l'exécutable compilé localement.\n\nEnregistrez une trace de routage pour la charge de travail visée, créez les masques d'experts avec l'outil fourni, commencez avec le palier flottant désactivé, puis dimensionnez float-extras en fonction de la RAM disponible.\n\nLaissez plusieurs GiB de RAM libres lors du choix de float-extras ; le dépôt estime que chaque emplacement supplémentaire par couche coûte environ 94 MiB avec UD-IQ3_XXS.\n\nPour les décisions de performance, utilisez le chemin à emplacements flottants mesuré ; les masques statiques et les tailles de base personnalisées n'ont que des résultats de rejeu, et non des résultats de benchmark.\n\nModifiez un seul paramètre optionnel du fork à la fois et comparez avec le même modèle, le même prompt et le même matériel, comme le font les lignes de benchmark du dépôt.",
+  "summary": "Le fork Strata compilé depuis les sources sous Linux utilise un palier d'experts flottants activable par option pour exécuter le modèle complet Qwen3.8-Flash-Next à 512 experts sur des systèmes grand public testés. Ses chiffres de performance sont des mesures de l'auteur du fork, dont une seule comparaison sur ordinateur de bureau sans intervalle.",
+  "title": "Strata Scoria documente un palier d'experts flottants pour l'inférence locale de Qwen3.8-Flash-Next"
+ },
  "n-b1f200df41": {
   "evolution_summary": "Passé d'un projet purement de recherche à un dépôt open source actif en avril 2026. Les mises à jour récentes ont introduit la génération vidéo conditionnée par la vitesse ainsi que la publication du jeu de données SloMo-44K, comprenant 18 millions d'images.",
   "research_notes": "Utilise les décalages de hauteur audio pour superviser l'apprentissage temporel et impose une équivariance du mouvement afin de résoudre les hallucinations temporelles dans la génération vidéo.",
@@ -6182,6 +6192,11 @@
  "n-d140f3d07f": {
   "summary": "Le 30 juillet 2026, ID-V2V a été référencé via une page de projet officielle, un dépôt GitHub et une page d'organisation Hugging Face. Il s'agit d'une étape publique importante pour le projet, car elle fournit des points d'entrée officiels vers celui-ci. Les éléments disponibles ne permettent pas d'établir avec précision le statut de publication, la version ou les capacités techniques.",
   "title": "Les ressources publiques du projet ID-V2V ont été référencées"
+ },
+ "n-d15833d876": {
+  "research_notes": "Posez une question précise dans la recherche Yandex, ouvrez le chat Alice AI lorsqu'une réponse plus complète est nécessaire, puis examinez les sources liées dans la réponse générée.\n\nRédigez des requêtes détaillées et vérifiez les affirmations importantes à l'aide des sources citées dans la réponse, car Yandex indique que les réponses de l'IA peuvent contenir des inexactitudes.",
+  "summary": "Yandex indique que des spécialistes comparent les réponses des modèles, vérifient les faits et les sources, et rédigent des réponses de référence utilisées pour affiner les systèmes d'IA d'Alice AI et de la recherche.",
+  "title": "Yandex montre comment des formateurs experts améliorent Alice AI et la recherche"
  },
  "n-d182530af4": {
   "summary": "Le 2026-06-29, Cursor a annoncé une application mobile pour iOS, comme l'indiquent le billet de blog daté de Cursor et la fiche sur l'App Store. Cette annonce marque une extension notable de la présence produit de Cursor sur iOS. Les seuls liens datés ne permettent pas d'établir les fonctionnalités détaillées de l'application, sa disponibilité régionale ou son statut de publication.",

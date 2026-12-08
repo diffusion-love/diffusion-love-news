@@ -1,0 +1,11 @@
+{
+ "id": "n-b1c7a14124",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Clone el repositorio y compila el motor desde el código fuente para la arquitectura HIP o CUDA instalada.\n\nPrepara un modelo Qwen3.8-Flash-Next compatible con la configuración upstream y apunta la configuración de ejecución al ejecutable compilado localmente.\n\nRegistra una traza de enrutamiento para la carga de trabajo prevista, crea máscaras de expertos con la herramienta suministrada, empieza con el nivel flotante deshabilitado y luego dimensiona float-extras según la RAM disponible.\n\nDeja libres varios GiB de RAM al elegir float-extras; el repositorio estima que cada ranura adicional por capa cuesta unos 94 MiB en UD-IQ3_XXS.\n\nUsa la ruta medida de ranuras flotantes para tomar decisiones de rendimiento; las máscaras estáticas y los tamaños base personalizados tienen resultados de replay, no de benchmark.\n\nCambia una sola opción opt-in del fork cada vez y compara con el mismo modelo, prompt y hardware, como hacen las filas de benchmark del repositorio.",
+ "source_sha256": "9f8dd1325fdacf08719d45aed4e967543f4e0a68d8f1b82f6393f3e1dccf6b87",
+ "summary": "El fork Strata, compilado desde el código fuente en Linux, usa un nivel flotante de expertos opt-in para ejecutar el modelo Qwen3.8-Flash-Next completo, con 512 expertos, en sistemas de consumo probados. Sus cifras de rendimiento son mediciones del autor del fork, incluida una única comparación en escritorio sin intervalo.",
+ "title": "Strata Scoria documenta un nivel flotante de expertos para la inferencia local de Qwen3.8-Flash-Next",
+ "translated_at": "2026-12-08",
+ "translation": "machine"
+}

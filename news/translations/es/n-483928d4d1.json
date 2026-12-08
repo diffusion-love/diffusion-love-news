@@ -1,0 +1,11 @@
+{
+ "id": "n-483928d4d1",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Clona el repositorio y compila el motor desde el código fuente para la arquitectura HIP o CUDA instalada.\n\nPrepara un modelo Qwen3.8-Flash-Next compatible con la configuración original de upstream y apunta la configuración de ejecución al ejecutable compilado localmente.\n\nRegistra una traza de enrutamiento para la carga de trabajo prevista, crea máscaras de expertos con la herramienta incluida y empieza con el nivel flotante deshabilitado; después dimensiona float-extras según la RAM disponible.\n\nDeja libres varios GiB de RAM al elegir float-extras; el repositorio estima que cada ranura adicional por capa cuesta unos 94 MiB en UD-IQ3_XXS.\n\nUsa la ruta medida de ranuras flotantes para tomar decisiones de rendimiento; las máscaras estáticas y los tamaños base personalizados tienen resultados de reproducción (replay), no resultados de benchmark.\n\nCambia una sola opción opt-in del fork cada vez y compara con el mismo modelo, prompt y hardware, como hacen las filas de benchmark del repositorio.",
+ "source_sha256": "50edb0fe22d40469bd94d97342c09fa72b59f0e60d790d94ef510224b085d549",
+ "summary": "El fork documenta cambios opt-in de inferencia y memoria para una configuración probada en un portátil con RTX 5060 y un equipo de escritorio con RX 7800 XT. No es una versión oficial de Strata, y sus mejoras reportadas no han sido reproducidas de forma independiente.",
+ "title": "Strata Scoria publica detalles de ajuste de Qwen3.8-Flash-Next solo para Linux",
+ "translated_at": "2026-12-08",
+ "translation": "machine"
+}

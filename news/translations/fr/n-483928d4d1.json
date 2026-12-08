@@ -1,0 +1,11 @@
+{
+ "id": "n-483928d4d1",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Clonez le dépôt et compilez le moteur à partir des sources pour l'architecture HIP ou CUDA installée.\n\nPréparez un modèle Qwen3.8-Flash-Next compatible avec la configuration en amont, puis faites pointer la configuration d'exécution vers l'exécutable compilé localement.\n\nEnregistrez une trace de routage pour la charge de travail visée, créez les masques d'experts avec l'outil fourni, commencez avec le niveau flottant désactivé, puis dimensionnez float-extras en fonction de la RAM disponible.\n\nLaissez plusieurs GiB de RAM libres lors du choix de float-extras ; le dépôt estime que chaque emplacement supplémentaire par couche coûte environ 94 MiB sur UD-IQ3_XXS.\n\nFondez les décisions de performance sur le chemin d'emplacements flottants mesuré ; les masques statiques et les tailles de base personnalisées ont des résultats de rejeu, et non des résultats de benchmark.\n\nModifiez un seul paramètre optionnel du fork à la fois et comparez avec le même modèle, la même invite et le même matériel, comme le font les lignes de benchmark du dépôt.",
+ "source_sha256": "50edb0fe22d40469bd94d97342c09fa72b59f0e60d790d94ef510224b085d549",
+ "summary": "Le fork documente des modifications optionnelles d'inférence et de mémoire pour une configuration testée sur un ordinateur portable RTX 5060 et un ordinateur de bureau RX 7800 XT. Il ne s'agit pas d'une version officielle de Strata, et les gains annoncés n'ont pas été reproduits de manière indépendante.",
+ "title": "Strata Scoria publie des détails de réglage de Qwen3.8-Flash-Next réservés à Linux",
+ "translated_at": "2026-12-08",
+ "translation": "machine"
+}

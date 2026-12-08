@@ -1,0 +1,11 @@
+{
+ "id": "n-b1c7a14124",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Clonez le dépôt et compilez le moteur à partir des sources pour l'architecture HIP ou CUDA installée.\n\nPréparez un modèle Qwen3.8-Flash-Next compatible avec la configuration amont, puis faites pointer la configuration d'exécution vers l'exécutable compilé localement.\n\nEnregistrez une trace de routage pour la charge de travail visée, créez les masques d'experts avec l'outil fourni, commencez avec le palier flottant désactivé, puis dimensionnez float-extras en fonction de la RAM disponible.\n\nLaissez plusieurs GiB de RAM libres lors du choix de float-extras ; le dépôt estime que chaque emplacement supplémentaire par couche coûte environ 94 MiB avec UD-IQ3_XXS.\n\nPour les décisions de performance, utilisez le chemin à emplacements flottants mesuré ; les masques statiques et les tailles de base personnalisées n'ont que des résultats de rejeu, et non des résultats de benchmark.\n\nModifiez un seul paramètre optionnel du fork à la fois et comparez avec le même modèle, le même prompt et le même matériel, comme le font les lignes de benchmark du dépôt.",
+ "source_sha256": "9f8dd1325fdacf08719d45aed4e967543f4e0a68d8f1b82f6393f3e1dccf6b87",
+ "summary": "Le fork Strata compilé depuis les sources sous Linux utilise un palier d'experts flottants activable par option pour exécuter le modèle complet Qwen3.8-Flash-Next à 512 experts sur des systèmes grand public testés. Ses chiffres de performance sont des mesures de l'auteur du fork, dont une seule comparaison sur ordinateur de bureau sans intervalle.",
+ "title": "Strata Scoria documente un palier d'experts flottants pour l'inférence locale de Qwen3.8-Flash-Next",
+ "translated_at": "2026-12-08",
+ "translation": "machine"
+}

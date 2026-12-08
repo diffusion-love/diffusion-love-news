@@ -1,0 +1,11 @@
+{
+ "id": "n-b1c7a14124",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "克隆代码仓库，并针对已安装的 HIP 或 CUDA 架构从源码构建引擎。\n\n使用上游配置准备兼容的 Qwen3.8-Flash-Next 模型，并将运行配置指向本地构建的可执行文件。\n\n为目标工作负载记录路由轨迹，使用所提供的工具创建专家掩码，先禁用浮动层级，然后根据可用内存大小设置 float-extras。\n\n选择 float-extras 时，应为内存预留数 GiB；仓库估计，在 UD-IQ3_XXS 上，每层每增加一个槽位约占用 94 MiB。\n\n进行性能决策时，应采用实测的浮动槽位路径；静态掩码和自定义基础大小只有重放结果，而没有基准测试结果。\n\n每次只更改一个可选启用的 fork 设置，并与相同模型、提示词和硬件进行对比，正如仓库中的基准测试行所做的那样。",
+ "source_sha256": "9f8dd1325fdacf08719d45aed4e967543f4e0a68d8f1b82f6393f3e1dccf6b87",
+ "summary": "Linux 源码构建的 Strata fork 提供了一个可选启用的浮动专家层，可在经过测试的消费级系统上运行完整的 512 专家 Qwen3.8-Flash-Next 模型。其性能数据为 fork 作者的测量结果，其中包括一次未给出误差区间的单台台式机对比。",
+ "title": "Strata Scoria 记录了用于本地 Qwen3.8-Flash-Next 推理的浮动专家层",
+ "translated_at": "2026-12-08",
+ "translation": "machine"
+}
