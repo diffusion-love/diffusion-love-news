@@ -1,0 +1,132 @@
+{
+ "schema_version": "1.4",
+ "id": "n-78d5ce5942",
+ "entry_type": "news",
+ "category": "diffusion-image",
+ "lang": "en",
+ "title": "Ark introduces per-token routing between KV cache and recurrent memory",
+ "summary": "Ark is a research language-model architecture that routes each token to either softmax KV-cache storage or normalized linear recurrent state. The paper evaluates 400M to 2B models and the repository provides code, configurations, and a 2B checkpoint; its results remain limited to the tested settings.",
+ "research_notes": "Use a CUDA machine with an NVIDIA Hopper GPU for log-state prefill; install the repository in an environment matching its documented PyTorch, CUDA, and Triton requirements.\n\nLoad a trained Ark checkpoint with ArkForCausalLM and its compatible tokenizer, then generate on CUDA with the model in evaluation mode.\n\nFor direct cached calls, allocate enough cache capacity for prompt and generated tokens, prefill once, decode one token at a time, and reset the cache before reuse.\n\nBenchmark cached decoding separately after prefill, changing one of prompt length, generation length, or batch size per run.\n\nBenchmark Ark at the context length and batch shape intended for deployment; the reported speed comparison is a 64K, 2B-model measurement rather than a general serving guarantee.\n\nProvision cache capacity explicitly and reset a static cache between requests to avoid reusing state from an earlier generation.\n\nEvaluate quality and memory separately: routing preserves a recurrent summary for non-retained entries, but exact recall remains available only for retained cache entries.",
+ "project": {
+  "name": "Attention Routing Kernels (Ark)",
+  "family_slug": "attention-routing-kernels-ark",
+  "family_display": "Attention Routing Kernels (Ark)",
+  "model_slug": "attention-routing-kernels-ark",
+  "model_display": "Attention Routing Kernels (Ark)",
+  "version": null,
+  "released": null,
+  "vendor": null,
+  "vendor_slug": null,
+  "origin_region": null,
+  "license": null,
+  "base_model": null,
+  "adaptation": null
+ },
+ "organization": null,
+ "development": {
+  "scope": "project",
+  "thread_slug": "attention-routing-kernels-ark-token-routing-research",
+  "thread_display": "Attention Routing Kernels Ark Token Routing Research",
+  "predecessor_ids": []
+ },
+ "knowledge": {
+  "title": "Attention Routing Kernels (Ark): attention-routing-kernels-ark-token-routing-research",
+  "article_url": "https://happyin.space/projects/attention-routing-kernels-ark/",
+  "source_url": "https://raw.githubusercontent.com/AnastasiyaW/knowledge-space/09bfe32df2d38c7e746f11fb510b8675e561380f/docs/projects/attention-routing-kernels-ark.md",
+  "agent_context_url": "https://happyin.space/projects/attention-routing-kernels-ark/#agent-brief"
+ },
+ "lifecycle_event": {
+  "kind": "reported-update",
+  "date": "2026-12-09",
+  "title": "Ark introduces per-token routing between KV cache and recurrent memory",
+  "version": null,
+  "summary": "Ark is a research language-model architecture that routes each token to either softmax KV-cache storage or normalized linear recurrent state. The paper evaluates 400M to 2B models and the repository provides code, configurations, and a 2B checkpoint; its results remain limited to the tested settings."
+ },
+ "tags": [
+  "Attention Routing Kernels (Ark)",
+  "attention-routing-kernels-ark",
+  "attention-routing-kernels-ark-token-routing-research",
+  "diffusion-image",
+  "family:attention-routing-kernels-ark"
+ ],
+ "facets": {
+  "category": "diffusion-image",
+  "entry_type": "news",
+  "projects": [
+   "attention-routing-kernels-ark"
+  ],
+  "versions": [],
+  "features": [],
+  "formats": [],
+  "platforms": [],
+  "vendors": [],
+  "base_models": [],
+  "origin": null,
+  "license": null,
+  "year": 2026,
+  "models": [],
+  "adaptations": []
+ },
+ "links": [
+  {
+   "kind": "paper",
+   "url": "https://arxiv.org/abs/2612.06276",
+   "host": "arxiv.org",
+   "lang": "en",
+   "is_primary": true,
+   "status": "unverified",
+   "verified_at": "2026-12-10T12:14:14Z"
+  },
+  {
+   "kind": "code",
+   "url": "https://github.com/goombalab/ark",
+   "host": "github.com",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-12-10T12:14:14Z"
+  },
+  {
+   "kind": "reference",
+   "url": "https://arxiviq.substack.com/p/not-every-token-deserves-softmax",
+   "host": "arxiviq.substack.com",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-12-10T12:14:14Z"
+  },
+  {
+   "kind": "reference",
+   "url": "https://goombalab.github.io/blog/2026/ark-part1/",
+   "host": "goombalab.github.io",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-12-10T12:14:14Z"
+  }
+ ],
+ "evolution": {
+  "summary": null,
+  "latest_version": null,
+  "related_ids": [],
+  "is_latest_in_family": true
+ },
+ "media": {
+  "has_image": false,
+  "has_video": false
+ },
+ "source": {
+  "posted_at": "2026-12-09",
+  "excerpt": "Ark is a research language-model architecture that routes each token to either softmax KV-cache storage or normalized linear recurrent state. The paper evaluates 400M to 2B models and the repository provides code, configurations, and a 2B checkpoint; its results remain limited to the tested settings."
+ },
+ "_meta": {
+  "extracted_at": "2026-12-10T12:14:14Z",
+  "classified_at": "2026-12-10T12:14:14Z",
+  "enriched_at": "2026-12-10T12:14:14Z",
+  "verified_at": "2026-12-10T12:14:14Z",
+  "models_used": {
+   "research": "curated-live-material"
+  },
+  "schema_validated": true
+ }
+}

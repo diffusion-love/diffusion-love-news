@@ -1,0 +1,159 @@
+{
+ "schema_version": "1.4",
+ "id": "n-95d3bda6ba",
+ "entry_type": "news",
+ "category": "llm",
+ "lang": "en",
+ "title": "BerryLM OS weights released under Apache 2.0",
+ "summary": "BerryLM OS is now available as BF16, FP8, and GGUF weights. The model card describes a Russian-and-English hybrid MoE with about 18.3B total parameters, 3.2B active parameters, and a 256K-token context window.",
+ "research_notes": "For direct Python use, install the pinned Transformers release and load rwb-ai/BerryLM-OS with trust_remote_code=True; render messages through the supplied chat template before generation.\n\nUse enable_thinking=False in the chat template when a direct answer is preferable; the default template emits a reasoning section before the final answer.\n\nFor vLLM or SGLang serving, use the model-card branches while their BerryLM pull requests remain unmerged, then start the server with the berrylm reasoning and tool-call parsers.\n\nUse the FP8 artifact for supported accelerated serving or the GGUF artifact with a BerryLM-capable llama.cpp build; use DFlash2 only with a server configured for DFlash speculative decoding.\n\nSet the context and concurrent-sequence limits to the available GPU memory: the documented BF16 model alone takes 34 GiB, and the full-context KV cache adds about 5 GiB.\n\nInstall flash-linear-attention when long-prompt speed matters; without it, the documented Torch reference path is correct but slower.\n\nDo not assume upstream vLLM, SGLang, or llama.cpp releases support BerryLM OS until their linked pull requests are merged; use the documented source revisions or validate a newer release first.",
+ "project": {
+  "name": "BerryLM OS",
+  "family_slug": "berrylm-os",
+  "family_display": "BerryLM OS",
+  "model_slug": "berrylm-os",
+  "model_display": "BerryLM OS",
+  "version": null,
+  "released": null,
+  "vendor": null,
+  "vendor_slug": null,
+  "origin_region": null,
+  "license": null,
+  "base_model": null,
+  "adaptation": null
+ },
+ "organization": null,
+ "development": {
+  "scope": "project",
+  "thread_slug": "berrylm-os-open-release",
+  "thread_display": "Berrylm Os Open Release",
+  "predecessor_ids": []
+ },
+ "knowledge": {
+  "title": "BerryLM OS: berrylm-os-open-release",
+  "article_url": "https://happyin.space/projects/berrylm-os/",
+  "source_url": "https://raw.githubusercontent.com/AnastasiyaW/knowledge-space/b9c56bb94f27a57ed9b5698f92e242e2e007b028/docs/projects/berrylm-os.md",
+  "agent_context_url": "https://happyin.space/projects/berrylm-os/#agent-brief"
+ },
+ "lifecycle_event": {
+  "kind": "reported-update",
+  "date": "2026-12-09",
+  "title": "BerryLM OS weights released under Apache 2.0",
+  "version": null,
+  "summary": "BerryLM OS is now available as BF16, FP8, and GGUF weights. The model card describes a Russian-and-English hybrid MoE with about 18.3B total parameters, 3.2B active parameters, and a 256K-token context window."
+ },
+ "tags": [
+  "BerryLM OS",
+  "berrylm-os",
+  "berrylm-os-open-release",
+  "family:berrylm-os",
+  "llm"
+ ],
+ "facets": {
+  "category": "llm",
+  "entry_type": "news",
+  "projects": [
+   "berrylm-os"
+  ],
+  "versions": [],
+  "features": [],
+  "formats": [],
+  "platforms": [],
+  "vendors": [],
+  "base_models": [],
+  "origin": null,
+  "license": null,
+  "year": 2026,
+  "models": [],
+  "adaptations": []
+ },
+ "links": [
+  {
+   "kind": "weights",
+   "url": "https://huggingface.co/rwb-ai/BerryLM-OS",
+   "host": "huggingface.co",
+   "lang": "en",
+   "is_primary": true,
+   "status": "unverified",
+   "verified_at": "2026-12-10T12:34:53Z"
+  },
+  {
+   "kind": "weights",
+   "url": "https://huggingface.co/rwb-ai/BerryLM-OS-FP8",
+   "host": "huggingface.co",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-12-10T12:34:53Z"
+  },
+  {
+   "kind": "weights",
+   "url": "https://huggingface.co/rwb-ai/BerryLM-OS-GGUF",
+   "host": "huggingface.co",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-12-10T12:34:53Z"
+  },
+  {
+   "kind": "weights",
+   "url": "https://huggingface.co/rwb-ai",
+   "host": "huggingface.co",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-12-10T12:34:53Z"
+  },
+  {
+   "kind": "code",
+   "url": "https://github.com/sgl-project/sglang/pull/55435",
+   "host": "github.com",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-12-10T12:34:53Z"
+  },
+  {
+   "kind": "reference",
+   "url": "https://www.cnews.ru/news/line/2026-12-09_rwb_opublikovala_v_otkrytom",
+   "host": "cnews.ru",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-12-10T12:34:53Z"
+  },
+  {
+   "kind": "reference",
+   "url": "https://www.orcarouter.ai/zh-CN/blog/berrylm-os-rwb-open-weights-leak",
+   "host": "orcarouter.ai",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-12-10T12:34:53Z"
+  }
+ ],
+ "evolution": {
+  "summary": null,
+  "latest_version": null,
+  "related_ids": [],
+  "is_latest_in_family": true
+ },
+ "media": {
+  "has_image": false,
+  "has_video": false
+ },
+ "source": {
+  "posted_at": "2026-12-09",
+  "excerpt": "BerryLM OS is now available as BF16, FP8, and GGUF weights. The model card describes a Russian-and-English hybrid MoE with about 18.3B total parameters, 3.2B active parameters, and a 256K-token context window."
+ },
+ "_meta": {
+  "extracted_at": "2026-12-10T12:34:53Z",
+  "classified_at": "2026-12-10T12:34:53Z",
+  "enriched_at": "2026-12-10T12:34:53Z",
+  "verified_at": "2026-12-10T12:34:53Z",
+  "models_used": {
+   "research": "curated-live-material"
+  },
+  "schema_validated": true
+ }
+}
