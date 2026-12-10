@@ -1,0 +1,163 @@
+{
+ "schema_version": "1.4",
+ "id": "n-c454736c98",
+ "entry_type": "news",
+ "category": "audio-music",
+ "lang": "en",
+ "title": "Magenta RealTime 3 music accompaniment model released",
+ "summary": "Magenta RealTime 3 is a local audio-to-audio model that produces responsive accompaniment from live input. It outputs 40 ms stereo 48 kHz frames and supports bass, drums, and other target roles.",
+ "research_notes": "Create a Python 3.12 virtual environment and install `magenta-rt[mlx]` on an Apple Silicon Mac; use the JAX backend for offline or batch work elsewhere.\n\nDownload the shared MusicCoCa and SpectroStream resources with `mrt models init --a2a`, then download `mrt3_base` with `mrt models download mrt3_base --a2a`.\n\nGenerate an accompaniment from a WAV file with `mrt mlx generate --input-audio song.wav --prompt \"flute\" --role bass -o out.wav`.\n\nFor a continuous application, pass the returned `A2AStreamState` into each next `generate()` call while supplying 48 kHz audio chunks; prompts, role, and guidance can change between chunks.\n\nUse `mrt3_base` for real-time streaming only on a supported Apple Silicon Pro or Max machine; use offline inference when the device cannot generate faster than playback.\n\nStart with the published defaults: temperature 1.0, top-k 30, style guidance 1.4, audio guidance 0.6, and role guidance 3.6, then adjust deliberately for the input and desired musical role.\n\nUse headphones for the supplied live-input example to avoid microphone feedback, and validate latency on the intended Mac with the project's benchmark before a live session.",
+ "project": {
+  "name": "Magenta RealTime 3",
+  "family_slug": "magenta-realtime-3",
+  "family_display": "Magenta RealTime 3",
+  "model_slug": "magenta-realtime-3",
+  "model_display": "Magenta RealTime 3",
+  "version": null,
+  "released": null,
+  "vendor": null,
+  "vendor_slug": null,
+  "origin_region": null,
+  "license": null,
+  "base_model": null,
+  "adaptation": null
+ },
+ "organization": null,
+ "development": {
+  "scope": "project",
+  "thread_slug": "magenta-realtime",
+  "thread_display": "Magenta Realtime",
+  "predecessor_ids": []
+ },
+ "knowledge": {
+  "title": "Magenta RealTime 3: magenta-realtime",
+  "article_url": "https://happyin.space/projects/magenta-realtime-3/",
+  "source_url": "https://raw.githubusercontent.com/AnastasiyaW/knowledge-space/4c4f6c4dc266a71d0eaf80ffbf5255862069787a/docs/projects/magenta-realtime-3.md",
+  "agent_context_url": "https://happyin.space/projects/magenta-realtime-3/#agent-brief"
+ },
+ "lifecycle_event": {
+  "kind": "reported-update",
+  "date": "2026-12-09",
+  "title": "Magenta RealTime 3 music accompaniment model released",
+  "version": null,
+  "summary": "Magenta RealTime 3 is a local audio-to-audio model that produces responsive accompaniment from live input. It outputs 40 ms stereo 48 kHz frames and supports bass, drums, and other target roles."
+ },
+ "tags": [
+  "Magenta RealTime 3",
+  "audio-music",
+  "family:magenta-realtime-3",
+  "magenta-realtime",
+  "magenta-realtime-3"
+ ],
+ "facets": {
+  "category": "audio-music",
+  "entry_type": "news",
+  "projects": [
+   "magenta-realtime-3"
+  ],
+  "versions": [],
+  "features": [],
+  "formats": [],
+  "platforms": [],
+  "vendors": [],
+  "base_models": [],
+  "origin": null,
+  "license": null,
+  "year": 2026,
+  "models": [],
+  "adaptations": []
+ },
+ "links": [
+  {
+   "kind": "code",
+   "url": "https://github.com/magenta/magenta-realtime",
+   "host": "github.com",
+   "lang": "en",
+   "is_primary": true,
+   "status": "unverified",
+   "verified_at": "2026-12-10T09:10:56Z"
+  },
+  {
+   "kind": "weights",
+   "url": "https://huggingface.co/google/magenta-realtime-3",
+   "host": "huggingface.co",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-12-10T09:10:56Z"
+  },
+  {
+   "kind": "reference",
+   "url": "https://magenta.github.io/magenta-realtime/audio_to_audio.html",
+   "host": "magenta.github.io",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-12-10T09:10:56Z"
+  },
+  {
+   "kind": "reference",
+   "url": "https://magenta.github.io/magenta-realtime/installation.html",
+   "host": "magenta.github.io",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-12-10T09:10:56Z"
+  },
+  {
+   "kind": "reference",
+   "url": "https://magenta.tensorflow.org/magenta-realtime-3",
+   "host": "magenta.tensorflow.org",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-12-10T09:10:56Z"
+  },
+  {
+   "kind": "reference",
+   "url": "https://pypi.org/project/magenta-rt/",
+   "host": "pypi.org",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-12-10T09:10:56Z"
+  },
+  {
+   "kind": "reference",
+   "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ygxb0l/new_music_model_googlemagentarealtime3_hugging/",
+   "host": "reddit.com",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-12-10T09:10:56Z"
+  }
+ ],
+ "evolution": {
+  "summary": null,
+  "latest_version": null,
+  "related_ids": [
+   "n-092aca258b",
+   "n-4a0395bfc7",
+   "n-c025f957a9"
+  ],
+  "is_latest_in_family": true
+ },
+ "media": {
+  "has_image": false,
+  "has_video": false
+ },
+ "source": {
+  "posted_at": "2026-12-09",
+  "excerpt": "Magenta RealTime 3 is a local audio-to-audio model that produces responsive accompaniment from live input. It outputs 40 ms stereo 48 kHz frames and supports bass, drums, and other target roles."
+ },
+ "_meta": {
+  "extracted_at": "2026-12-10T09:10:56Z",
+  "classified_at": "2026-12-10T09:10:56Z",
+  "enriched_at": "2026-12-10T09:10:56Z",
+  "verified_at": "2026-12-10T09:10:56Z",
+  "models_used": {
+   "research": "curated-live-material"
+  },
+  "schema_validated": true
+ }
+}
