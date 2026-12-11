@@ -1,0 +1,141 @@
+{
+ "schema_version": "1.4",
+ "id": "n-514a6462b1",
+ "entry_type": "news",
+ "category": "misc",
+ "lang": "en",
+ "title": "MiniMax publishes MFlashKV NVMe KV-cache I/O engine",
+ "summary": "MFlashKV is MIT-licensed code for direct 4 KiB NVMe reads and writes from supported NVIDIA or Ascend accelerators; deployments require a dedicated SSD controller.",
+ "research_notes": "Select a supported path: CUDA on Linux x86-64 with Hopper-or-newer hardware, either local NVMe or RoCEv2, or Ascend 950 AIV on Linux AArch64.\n\nPrepare a dedicated offline SSD controller: unmount its filesystems, disable swap, stop I/O, and unbind the native NVMe driver before loading the target module.\n\nBuild the initiator library and target module for the selected transport, then export and exchange the target endpoint before running the supplied block-I/O examples.\n\nIntegrate requests through the native stream submit and finish stages, grouping operations by IoLink and providing application-owned payload memory.\n\nUse a dedicated offline SSD for write tests: raw 4 KiB writes can overwrite partition tables or filesystem metadata, and rebinding the driver cannot recover overwritten blocks.\n\nTreat two-layer-ahead block selection as model adaptation work; the published design relies on continued training to preserve selection quality after moving the selection point.\n\nBenchmark under the intended serving workload and hardware topology, because the published evaluation uses MiniMax-M4, 32 NVMe SSDs across four nodes, and recorded agent sessions.",
+ "project": {
+  "name": "Mflashkv",
+  "family_slug": "mflashkv",
+  "family_display": "Mflashkv",
+  "model_slug": "mflashkv",
+  "model_display": "Mflashkv",
+  "version": null,
+  "released": null,
+  "vendor": null,
+  "vendor_slug": null,
+  "origin_region": null,
+  "license": null,
+  "base_model": null,
+  "adaptation": null
+ },
+ "organization": null,
+ "development": {
+  "scope": "project",
+  "thread_slug": "mflashkv-open-source-release",
+  "thread_display": "Mflashkv Open Source Release",
+  "predecessor_ids": []
+ },
+ "knowledge": {
+  "title": "Mflashkv: mflashkv-open-source-release",
+  "article_url": "https://happyin.space/projects/mflashkv/",
+  "source_url": "https://raw.githubusercontent.com/AnastasiyaW/knowledge-space/81762f24f8c032423156e96a54f4a20f166ea377/docs/projects/mflashkv.md",
+  "agent_context_url": "https://happyin.space/projects/mflashkv/#agent-brief"
+ },
+ "lifecycle_event": {
+  "kind": "reported-update",
+  "date": "2026-12-10",
+  "title": "MiniMax publishes MFlashKV NVMe KV-cache I/O engine",
+  "version": null,
+  "summary": "MFlashKV is MIT-licensed code for direct 4 KiB NVMe reads and writes from supported NVIDIA or Ascend accelerators; deployments require a dedicated SSD controller."
+ },
+ "tags": [
+  "Mflashkv",
+  "family:mflashkv",
+  "mflashkv",
+  "mflashkv-open-source-release",
+  "misc"
+ ],
+ "facets": {
+  "category": "misc",
+  "entry_type": "news",
+  "projects": [
+   "mflashkv"
+  ],
+  "versions": [],
+  "features": [],
+  "formats": [],
+  "platforms": [],
+  "vendors": [],
+  "base_models": [],
+  "origin": null,
+  "license": null,
+  "year": 2026,
+  "models": [],
+  "adaptations": []
+ },
+ "links": [
+  {
+   "kind": "reference",
+   "url": "https://habr.com/ru/companies/selectel/articles/1117970/",
+   "host": "habr.com",
+   "lang": "en",
+   "is_primary": true,
+   "status": "unverified",
+   "verified_at": "2026-12-11T00:03:21Z"
+  },
+  {
+   "kind": "paper",
+   "url": "https://arxiv.org/abs/2612.09588",
+   "host": "arxiv.org",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-12-11T00:03:21Z"
+  },
+  {
+   "kind": "code",
+   "url": "https://github.com/MiniMax-AI/MFlashKV",
+   "host": "github.com",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-12-11T00:03:21Z"
+  },
+  {
+   "kind": "reference",
+   "url": "https://www.minimax.io/blog/mflashkv-open",
+   "host": "minimax.io",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-12-11T00:03:21Z"
+  },
+  {
+   "kind": "reference",
+   "url": "https://www.reddit.com/r/LocalLLM/comments/1yfx3bo/minimax_put_its_context_cache_on_ssd_what_would/",
+   "host": "reddit.com",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-12-11T00:03:21Z"
+  }
+ ],
+ "evolution": {
+  "summary": null,
+  "latest_version": null,
+  "related_ids": [],
+  "is_latest_in_family": true
+ },
+ "media": {
+  "has_image": false,
+  "has_video": false
+ },
+ "source": {
+  "posted_at": "2026-12-10",
+  "excerpt": "MFlashKV is MIT-licensed code for direct 4 KiB NVMe reads and writes from supported NVIDIA or Ascend accelerators; deployments require a dedicated SSD controller."
+ },
+ "_meta": {
+  "extracted_at": "2026-12-11T00:03:21Z",
+  "classified_at": "2026-12-11T00:03:21Z",
+  "enriched_at": "2026-12-11T00:03:21Z",
+  "verified_at": "2026-12-11T00:03:21Z",
+  "models_used": {
+   "research": "curated-live-material"
+  },
+  "schema_validated": true
+ }
+}
