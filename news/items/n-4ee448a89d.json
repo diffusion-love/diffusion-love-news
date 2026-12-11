@@ -4,15 +4,15 @@
  "entry_type": "news",
  "category": "diffusion-image",
  "lang": "en",
- "title": "MCNL v1 uncensored multi-concept LoRA released for Qwen Image Edit 2511",
- "summary": "A community LoRA for Qwen Image Edit 2511, marked as NSFW content, has been released with a hosted demo Space. The Hugging Face repository shows how to load it on top of Qwen/Qwen-Image-Edit-2511 with Diffusers.",
- "research_notes": "Install the libraries: pip install -U diffusers transformers accelerate.\n\nLoad the base pipeline with DiffusionPipeline.from_pretrained(\"Qwen/Qwen-Image-Edit-2511\", dtype=torch.bfloat16, device_map=\"cuda\"). The repository notes that \"mps\" can be used on Apple devices.\n\nApply the adapter with pipe.load_lora_weights(\"ScottzillaSystems/qwen-image-edit-plus-nsfw-lora\"). Then load an input image with load_image, write an edit prompt, and call pipe(image=input_image, prompt=prompt).images[0].\n\nTo try it without local setup, use the hosted demo Space. It is flagged as sensitive content and requires acknowledging that.\n\nPair the LoRA with the Qwen/Qwen-Image-Edit-2511 base model, as in the repository's own example, rather than another Qwen Image Edit version.\n\nThe repository and the demo are both marked Not-For-All-Audiences, so keep their use and outputs away from public or shared settings. Check the listed openrail++ license terms before using the adapter.",
+ "title": "MCNL v1 — LoRA adapter for Qwen Image Edit released",
+ "summary": "MCNL v1 is an adult-content LoRA adapter for Qwen/Qwen-Image-Edit-2511, distributed as an approximately 563 MB safetensors file under OpenRAIL++. It is an adapter rather than a standalone model, and the public card documents local Diffusers loading plus a linked demo. Training details and benchmark evidence are not published.",
+ "research_notes": "Install current diffusers, transformers, and accelerate; load Qwen/Qwen-Image-Edit-2511 in bfloat16 on CUDA; load qwen-image-edit-plus-nsfw-lora.safetensors with adapter name mcnl-nsfw-v1; activate that adapter; then submit an input image and prompt through QwenImageEditPlusPipeline.\n\nFor a no-code trial, use a compatible Image Editor Space and select the MCNL-NSFW-v1 adapter, subject to that Space being available and to its content controls.\n\nUse the exact documented base checkpoint, Qwen/Qwen-Image-Edit-2511, rather than treating the 563 MB adapter as a standalone model.\n\nRecord the adapter file, adapter name, inference settings, and base-model revision with each output, because the published example specifies the adapter and uses 40 inference steps with true_cfg_scale 4.0.\n\nReview the OpenRAIL++ terms and keep the workflow behind adult-only access controls; the repository and linked demo are marked Not-For-All-Audiences.",
  "project": {
-  "name": "MCNL v1 — Multi Concept NSFW LoRA for Qwen Image Edit: mcml-v1-multi-concept-nsfw-lora-for-qwen-image-edit",
+  "name": "MCNL v1 — Multi Concept NSFW LoRA for Qwen Image Edit",
   "family_slug": "mcml-v1-multi-concept-nsfw-lora-for-qwen-image-edit",
-  "family_display": "MCNL v1 — Multi Concept NSFW LoRA for Qwen Image Edit: mcml-v1-multi-concept-nsfw-lora-for-qwen-image-edit",
+  "family_display": "MCNL v1 — Multi Concept NSFW LoRA for Qwen Image Edit",
   "model_slug": "mcml-v1-multi-concept-nsfw-lora-for-qwen-image-edit",
-  "model_display": "MCNL v1 — Multi Concept NSFW LoRA for Qwen Image Edit: mcml-v1-multi-concept-nsfw-lora-for-qwen-image-edit",
+  "model_display": "MCNL v1 — Multi Concept NSFW LoRA for Qwen Image Edit",
   "version": null,
   "released": null,
   "vendor": null,
@@ -32,18 +32,18 @@
  "knowledge": {
   "title": "MCNL v1 — Multi Concept NSFW LoRA for Qwen Image Edit: mcml-v1-multi-concept-nsfw-lora-for-qwen-image-edit",
   "article_url": "https://happyin.space/projects/mcml-v1-multi-concept-nsfw-lora-for-qwen-image-edit/",
-  "source_url": "https://raw.githubusercontent.com/AnastasiyaW/knowledge-space/0034c22d0f5440fb9ffef062eafa576c126f7b57/docs/projects/mcml-v1-multi-concept-nsfw-lora-for-qwen-image-edit.md",
+  "source_url": "https://raw.githubusercontent.com/AnastasiyaW/knowledge-space/359114556a5e3888a0b578a346b77c4264f4a40c/docs/projects/mcml-v1-multi-concept-nsfw-lora-for-qwen-image-edit.md",
   "agent_context_url": "https://happyin.space/projects/mcml-v1-multi-concept-nsfw-lora-for-qwen-image-edit/#agent-brief"
  },
  "lifecycle_event": {
   "kind": "reported-update",
   "date": "2026-09-06",
-  "title": "MCNL v1 uncensored multi-concept LoRA released for Qwen Image Edit 2511",
+  "title": "MCNL v1 — LoRA adapter for Qwen Image Edit released",
   "version": null,
-  "summary": "A community LoRA for Qwen Image Edit 2511, marked as NSFW content, has been released with a hosted demo Space. The Hugging Face repository shows how to load it on top of Qwen/Qwen-Image-Edit-2511 with Diffusers."
+  "summary": "MCNL v1 is an adult-content LoRA adapter for Qwen/Qwen-Image-Edit-2511, distributed as an approximately 563 MB safetensors file under OpenRAIL++. It is an adapter rather than a standalone model, and the public card documents local Diffusers loading plus a linked demo. Training details and benchmark evidence are not published."
  },
  "tags": [
-  "MCNL v1 — Multi Concept NSFW LoRA for Qwen Image Edit: mcml-v1-multi-concept-nsfw-lora-for-qwen-image-edit",
+  "MCNL v1 — Multi Concept NSFW LoRA for Qwen Image Edit",
   "diffusion-image",
   "family:mcml-v1-multi-concept-nsfw-lora-for-qwen-image-edit",
   "mcml-v1-multi-concept-nsfw-lora-for-qwen-image-edit"
@@ -74,7 +74,7 @@
    "lang": "en",
    "is_primary": true,
    "status": "unverified",
-   "verified_at": "2026-11-25T01:28:33Z"
+   "verified_at": "2026-12-11T14:01:54Z"
   },
   {
    "kind": "weights",
@@ -83,7 +83,7 @@
    "lang": "en",
    "is_primary": false,
    "status": "unverified",
-   "verified_at": "2026-11-25T01:28:33Z"
+   "verified_at": "2026-12-11T14:01:54Z"
   },
   {
    "kind": "reference",
@@ -92,7 +92,25 @@
    "lang": "en",
    "is_primary": false,
    "status": "unverified",
-   "verified_at": "2026-11-25T01:28:33Z"
+   "verified_at": "2026-12-11T14:01:54Z"
+  },
+  {
+   "kind": "weights",
+   "url": "https://huggingface.co/Qwen/Qwen-Image-Edit-2511",
+   "host": "huggingface.co",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-12-11T14:01:54Z"
+  },
+  {
+   "kind": "weights",
+   "url": "https://huggingface.co/ScottzillaSystems/qwen-image-edit-plus-nsfw-lora?not-for-all-audiences=true",
+   "host": "huggingface.co",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-12-11T14:01:54Z"
   }
  ],
  "evolution": {
@@ -107,14 +125,13 @@
  },
  "source": {
   "posted_at": "2026-09-06",
-  "excerpt": "A community LoRA for Qwen Image Edit 2511, marked as NSFW content, has been released with a hosted demo Space. The Hugging Face repository shows how to load it on top of Qwen/Qwen-Image-Edit-2511 with Diffusers.",
-  "permalink": "https://t.me/GreenNeuralRobots/14338"
+  "excerpt": "MCNL v1 is an adult-content LoRA adapter for Qwen/Qwen-Image-Edit-2511, distributed as an approximately 563 MB safetensors file under OpenRAIL++. It is an adapter rather than a standalone model, and the public card documents local Diffusers loading plus a linked demo. Training details and benchmark evidence are not published."
  },
  "_meta": {
-  "extracted_at": "2026-11-25T01:28:33Z",
-  "classified_at": "2026-11-25T01:28:33Z",
-  "enriched_at": "2026-11-25T01:28:33Z",
-  "verified_at": "2026-11-25T01:28:33Z",
+  "extracted_at": "2026-12-11T14:01:54Z",
+  "classified_at": "2026-12-11T14:01:54Z",
+  "enriched_at": "2026-12-11T14:01:54Z",
+  "verified_at": "2026-12-11T14:01:54Z",
   "models_used": {
    "research": "curated-live-material"
   },
