@@ -1,0 +1,145 @@
+{
+ "schema_version": "1.4",
+ "id": "n-bb06faa81f",
+ "entry_type": "news",
+ "category": "misc",
+ "lang": "en",
+ "title": "MiniMax open-sources MFlashKV for accelerator-driven KV cache I/O",
+ "summary": "MFlashKV is an MIT-licensed library that lets CUDA and Ascend accelerators access 4 KiB NVMe blocks for language-model KV-cache workloads; it is a low-level serving component rather than a complete model runtime.",
+ "research_notes": "Confirm a supported deployment path: CUDA requires Linux x86-64, a Hopper-or-newer GPU and the documented CUDA and RDMA dependencies; Ascend requires the documented 950 AIV stack.\n\nBuild the matching initiator and SSD target with the repository Makefile, then configure the target controller and endpoint files.\n\nIntegrate the shared descriptor API and the CUDA or Ascend API into an application that owns payload memory and submits batched reads or writes on native streams.\n\nUse a dedicated offline SSD for write tests: the target module takes exclusive control of the NVMe controller and raw-block writes can damage filesystem metadata.\n\nBefore takeover, unmount filesystems, disable swap and stop I/O for every namespace on the selected controller; after a read-only run, stop the target, unload the module and rebind the native NVMe driver.\n\nKeep endpoint files in a fresh private directory because they contain access keys, and verify the controller identity and 4 KiB page size before loading the target.",
+ "project": {
+  "name": null,
+  "family_slug": null,
+  "family_display": null,
+  "model_slug": null,
+  "model_display": null,
+  "version": null,
+  "released": null,
+  "vendor": null,
+  "vendor_slug": null,
+  "origin_region": null,
+  "license": null,
+  "base_model": null,
+  "adaptation": null
+ },
+ "organization": {
+  "slug": "minimax",
+  "display": "MiniMax models and products",
+  "homepage": null
+ },
+ "development": {
+  "scope": "organization",
+  "thread_slug": "minimax-models-and-products",
+  "thread_display": "Minimax Models And Products",
+  "predecessor_ids": []
+ },
+ "knowledge": {
+  "title": "MiniMax models and products",
+  "article_url": "https://happyin.space/organizations/minimax/",
+  "source_url": "https://raw.githubusercontent.com/AnastasiyaW/knowledge-space/c553e1c925396c68508c80421e73838001c9916c/docs/organizations/minimax.md",
+  "agent_context_url": "https://happyin.space/organizations/minimax/#agent-brief"
+ },
+ "lifecycle_event": {
+  "kind": "reported-update",
+  "date": "2026-12-10",
+  "title": "MiniMax open-sources MFlashKV for accelerator-driven KV cache I/O",
+  "version": null,
+  "summary": "MFlashKV is an MIT-licensed library that lets CUDA and Ascend accelerators access 4 KiB NVMe blocks for language-model KV-cache workloads; it is a low-level serving component rather than a complete model runtime."
+ },
+ "tags": [
+  "MiniMax models and products",
+  "minimax",
+  "minimax-models-and-products",
+  "misc",
+  "organization:minimax"
+ ],
+ "facets": {
+  "category": "misc",
+  "entry_type": "news",
+  "projects": [],
+  "versions": [],
+  "features": [],
+  "formats": [],
+  "platforms": [],
+  "vendors": [
+   "minimax"
+  ],
+  "base_models": [],
+  "origin": null,
+  "license": null,
+  "year": 2026,
+  "models": [],
+  "adaptations": []
+ },
+ "links": [
+  {
+   "kind": "reference",
+   "url": "https://habr.com/ru/companies/selectel/articles/1117970/",
+   "host": "habr.com",
+   "lang": "en",
+   "is_primary": true,
+   "status": "unverified",
+   "verified_at": "2026-12-11T08:23:33Z"
+  },
+  {
+   "kind": "paper",
+   "url": "https://arxiv.org/abs/2612.09588",
+   "host": "arxiv.org",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-12-11T08:23:33Z"
+  },
+  {
+   "kind": "code",
+   "url": "https://github.com/MiniMax-AI/MFlashKV",
+   "host": "github.com",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-12-11T08:23:33Z"
+  },
+  {
+   "kind": "reference",
+   "url": "https://www.minimax.cn/blog/mflashkv-open",
+   "host": "minimax.cn",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-12-11T08:23:33Z"
+  },
+  {
+   "kind": "reference",
+   "url": "https://www.reddit.com/r/LLMLocal/comments/1yhib7d/minimax_opensourced_the_ssd_cache_engine_behind_m4/",
+   "host": "reddit.com",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-12-11T08:23:33Z"
+  }
+ ],
+ "evolution": {
+  "summary": null,
+  "latest_version": null,
+  "related_ids": [],
+  "is_latest_in_family": false
+ },
+ "media": {
+  "has_image": false,
+  "has_video": false
+ },
+ "source": {
+  "posted_at": "2026-12-10",
+  "excerpt": "MFlashKV is an MIT-licensed library that lets CUDA and Ascend accelerators access 4 KiB NVMe blocks for language-model KV-cache workloads; it is a low-level serving component rather than a complete model runtime."
+ },
+ "_meta": {
+  "extracted_at": "2026-12-11T08:23:33Z",
+  "classified_at": "2026-12-11T08:23:33Z",
+  "enriched_at": "2026-12-11T08:23:33Z",
+  "verified_at": "2026-12-11T08:23:33Z",
+  "models_used": {
+   "research": "curated-live-material"
+  },
+  "schema_validated": true
+ }
+}
