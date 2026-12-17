@@ -1,0 +1,11 @@
+{
+ "id": "n-86aed8a8fa",
+ "lang": "ko",
+ "model": "claude-haiku-5-5",
+ "research_notes": "배치 처리에는 `gemini-transcribe-1` 모델로 사전 녹음된 파일을 GenerateContent를 통해 전송하거나, 장시간 처리를 위해 `background=True`를 설정한 Interactions API를 사용하세요.\n\n마이크 입력의 경우 `gemini-transcribe-live-1`로 Gemini Live API에 연결하고, 작은 오디오 청크를 스트리밍하며, 중간(interim) 전사 메시지와 최종(final) 전사 메시지를 별도로 처리하세요.\n\n오디오를 전송하기 전에 Live API의 `setup_complete` 메시지를 기다리고, 연속 스트리밍이 10분짜리 단일 연결을 넘어야 할 경우 세션 재개(session resumption)를 활성화하세요.\n\n단어 단위 타임스탬프나 화자 분리(speaker diarization)가 필요하면 배치 모델을 사용하세요. 실시간 스트리밍은 이러한 배치 전용 기능을 제공하지 않습니다.\n\n분리(diarization) 작업은 15분 이하로 유지하세요. 더 긴 녹음에서는 잘림, 화자 과분할, 타임스탬프 드리프트가 발생할 수 있습니다.\n\n실시간 전사에서 SMART 모드를 사용할 때는 자동 음성 활동 감지(VAD) 대신 수동 엔드포인팅(manual endpointing)을 사용하세요. 그래야 자연스러운 멈춤으로 말하는 내용이 너무 일찍 끊기지 않습니다.",
+ "source_sha256": "9e7917756db070e5239c857e7865f7d8d0ad00d1b790b8cd98c781d0655f8278",
+ "summary": "Gemini Transcribe 1과 Gemini Transcribe Live 1은 Gemini API, Google AI Studio, Gemini for business를 통해 제공됩니다. 배치 모델과 실시간 모델은 서로 다른 전사 워크플로를 지원합니다.",
+ "title": "Google, 개발자 플랫폼을 통해 Gemini Transcribe 모델 제공 시작",
+ "translated_at": "2026-12-17",
+ "translation": "machine"
+}

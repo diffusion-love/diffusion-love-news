@@ -1,0 +1,11 @@
+{
+ "id": "n-999aa8ea5a",
+ "lang": "ko",
+ "model": "claude-haiku-5-5",
+ "research_notes": "사전 녹음된 파일은 GenerateContent를 통해 `gemini-transcribe-1`에 전송하거나, 장시간 처리의 경우 `background=True`를 설정한 Interactions API를 사용하세요.\n\n마이크 입력은 `gemini-transcribe-live-1`을 사용해 Gemini Live API에 연결하고, 작은 오디오 청크를 스트리밍하며, 중간 전사 메시지와 최종 전사 메시지를 각각 별도로 처리하세요.\n\n오디오를 보내기 전에 Live API의 `setup_complete` 메시지를 기다리고, 연속 스트리밍이 한 번의 10분 연결을 넘어야 할 경우 세션 재개를 활성화하세요.\n\n단어 단위 타임스탬프나 화자 분리가 필요하면 일괄 처리 모델을 사용하세요. 실시간 스트리밍은 이러한 일괄 처리 전용 기능을 제공하지 않습니다.\n\n화자 분리 작업은 15분 이하로 제한하세요. 더 긴 녹음에서는 잘림, 화자의 과도한 분할, 타임스탬프 드리프트가 발생할 수 있습니다.\n\n실시간 전사에서 SMART 모드를 사용할 때는 자동 음성 활동 감지(VAD) 대신 수동 엔드포인팅을 사용하세요. 그래야 자연스러운 멈춤으로 말한 내용이 너무 일찍 끊기지 않습니다.",
+ "source_sha256": "c186c7cc8e4e447afae58feabd5a8c84946e7a396d4f427ce13bdeb5d02da8b3",
+ "summary": "Gemini Transcribe 1은 `gemini-transcribe-1`을 통해 사전 녹음된 오디오를 처리하고, Gemini Transcribe Live 1은 `gemini-transcribe-live-1`과 Gemini Live API를 통해 점진적인 전사 결과를 반환합니다.",
+ "title": "Gemini Transcribe 1, 일괄 처리와 실시간 전사 경로를 분리해 제공",
+ "translated_at": "2026-12-17",
+ "translation": "machine"
+}

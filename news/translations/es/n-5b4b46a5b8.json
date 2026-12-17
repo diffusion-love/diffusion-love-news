@@ -1,0 +1,11 @@
+{
+ "id": "n-5b4b46a5b8",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Envía un archivo pregrabado a `gemini-transcribe-1` mediante GenerateContent, o usa la API de Interactions con `background=True` para el procesamiento de contenido largo.\n\nPara la entrada de micrófono, conéctate a la Live API de Gemini con `gemini-transcribe-live-1`, transmite fragmentos pequeños de audio y gestiona por separado los mensajes de transcripción provisional y final.\n\nEspera al mensaje `setup_complete` de la Live API antes de enviar audio y, después, activa la reanudación de sesión cuando la transmisión continua deba superar una conexión de diez minutos.\n\nUsa el modelo por lotes cuando necesites marcas de tiempo a nivel de palabra o diarización de hablantes; la transcripción en directo no ofrece estas funciones exclusivas del modo por lotes.\n\nLimita los trabajos de diarización a 15 minutos o menos, porque las grabaciones más largas pueden provocar truncamiento, sobrefragmentación de hablantes o deriva de las marcas de tiempo.\n\nCuando uses el modo SMART en la transcripción en directo, emplea detección manual de fin de turno en lugar de detección automática de actividad de voz, para que las pausas naturales no interrumpan prematuramente un pensamiento hablado.",
+ "source_sha256": "d3d91e8647b24604bbe4dbafe247d0c069961c51fa63d1dd05eecc5c950833cb",
+ "summary": "Google ha lanzado un modelo de transcripción por lotes para audio grabado y un modelo en directo para audio en streaming. El límite documentado para el procesamiento por lotes es de ocho horas, mientras que la diarización de ocho hablantes se limita a grabaciones de menos de 15 minutos.",
+ "title": "Google lanza Gemini Transcribe 1 y Gemini Transcribe Live 1",
+ "translated_at": "2026-12-17",
+ "translation": "machine"
+}

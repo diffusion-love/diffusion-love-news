@@ -1,0 +1,11 @@
+{
+ "id": "n-5b4b46a5b8",
+ "lang": "ko",
+ "model": "claude-haiku-5-5",
+ "research_notes": "`gemini-transcribe-1`에는 GenerateContent로 사전 녹음된 파일을 보내거나, 장시간 처리가 필요하면 `background=True`를 설정한 Interactions API를 사용하세요.\n\n마이크 입력의 경우 `gemini-transcribe-live-1`을 사용해 Gemini Live API에 연결하고, 작은 오디오 청크를 스트리밍하면서 중간(interim) 전사 메시지와 최종(final) 전사 메시지를 별도로 처리하세요.\n\n오디오를 보내기 전에 Live API의 `setup_complete` 메시지를 기다리고, 연속 스트리밍이 10분짜리 단일 연결을 넘어야 할 때는 세션 재개(session resumption)를 활성화하세요.\n\n단어 단위 타임스탬프나 화자 분리(speaker diarization)가 필요하면 배치 모델을 사용하세요. 실시간 스트리밍은 이러한 배치 전용 기능을 제공하지 않습니다.\n\n화자 분리 작업은 15분 이하로 제한하세요. 더 긴 녹음에서는 잘림, 화자 과분할, 타임스탬프 드리프트가 발생할 수 있습니다.\n\n실시간 전사에서 SMART 모드를 사용할 때는 자동 음성 활동 감지(VAD) 대신 수동 엔드포인팅을 사용하세요. 그래야 자연스러운 멈춤 때문에 말하던 생각이 너무 일찍 끊기는 일을 막을 수 있습니다.",
+ "source_sha256": "d3d91e8647b24604bbe4dbafe247d0c069961c51fa63d1dd05eecc5c950833cb",
+ "summary": "Google이 녹음된 오디오를 위한 배치 전사 모델과 스트리밍 오디오를 위한 실시간 모델을 공개했습니다. 문서에 명시된 배치 처리 한도는 8시간이며, 8인 화자 분리는 15분 미만의 녹음에만 적용됩니다.",
+ "title": "Google, Gemini Transcribe 1 및 Gemini Transcribe Live 1 출시",
+ "translated_at": "2026-12-17",
+ "translation": "machine"
+}

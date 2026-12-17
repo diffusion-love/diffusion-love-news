@@ -1,0 +1,11 @@
+{
+ "id": "n-999aa8ea5a",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Envoyez un fichier audio préenregistré à `gemini-transcribe-1` via GenerateContent, ou utilisez l'API Interactions avec `background=True` pour le traitement de contenus longs.\n\nPour une entrée microphone, connectez-vous à l'API Gemini Live avec `gemini-transcribe-live-1`, envoyez de petits segments audio en flux continu, et traitez séparément les messages de transcription intermédiaires et finaux.\n\nAttendez le message `setup_complete` de l'API Live avant d'envoyer de l'audio, puis activez la reprise de session lorsque le streaming continu doit dépasser une connexion de dix minutes.\n\nUtilisez le modèle batch lorsque les horodatages au niveau du mot ou la diarisation des locuteurs sont nécessaires ; le streaming en direct ne fournit pas ces fonctionnalités réservées au batch.\n\nLimitez les tâches de diarisation à 15 minutes ou moins, car des enregistrements plus longs peuvent entraîner des troncatures, une sur-segmentation des locuteurs ou une dérive des horodatages.\n\nLorsque vous utilisez le mode SMART dans la transcription en direct, utilisez une détection de fin de parole manuelle plutôt que la détection automatique d'activité vocale, afin que les pauses naturelles ne coupent pas prématurément une idée exprimée à l'oral.",
+ "source_sha256": "c186c7cc8e4e447afae58feabd5a8c84946e7a396d4f427ce13bdeb5d02da8b3",
+ "summary": "Gemini Transcribe 1 traite l'audio préenregistré via `gemini-transcribe-1` ; Gemini Transcribe Live 1 renvoie une transcription incrémentale via `gemini-transcribe-live-1` et l'API Gemini Live.",
+ "title": "Gemini Transcribe 1 ajoute des chemins distincts pour la transcription par lots et en direct",
+ "translated_at": "2026-12-17",
+ "translation": "machine"
+}
