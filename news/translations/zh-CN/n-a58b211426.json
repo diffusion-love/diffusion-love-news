@@ -1,0 +1,11 @@
+{
+ "id": "n-a58b211426",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "根据需要选择 `gemini-transcribe-1`（用于预录音频）或 `gemini-transcribe-live-1`（用于增量式实时转写）。\n\n对于录制文件，可提交同步的 GenerateContent 请求，或对长篇内容使用带有 `background=True` 的 Interactions API。\n\n当输出需要时间信息或说话人标签时，启用词级时间戳或批量说话人区分（diarization）；说话人区分的录音应控制在文档规定的 15 分钟限制之内。\n\n对于实时应用，通过 Gemini Live API 发送音频，并配置自动或手动端点检测（endpointing）以控制话轮边界。\n\n对于专有名词和行业术语，应提供自定义词汇表并显式指定语言代码；文档指出，同时提供语言代码时，这些提示的遵循效果更可靠。\n\n对于较长的预录文件，使用后台处理以避免客户端请求超时。\n\n在未经测试的情况下，请勿缩短自动语音结束检测的延迟：文档警告，过于激进的设置可能会在说话人尚未说完时就终结转写结果。\n\n在投入生产使用前，应评估具有代表性的低资源方言和嘈杂录音，因为准确率可能存在差异，且较长录音的说话人区分可能出现漂移或说话人过度切分的情况。",
+ "source_sha256": "61f4cb3f7a336fe4f1f6fdc5cbfffd515d9e49b0f08a238cb56510c354454f5c",
+ "summary": "这组配套的 Gemini 语音转文字模型将批量转写与流式转写区分开来，并支持自定义词汇表。Batch Transcribe 1 还在文档规定的限制范围内提供词级时间戳和说话人区分功能。",
+ "title": "Gemini Transcribe 1 与 Gemini Transcribe Live 1 面向录制音频和实时音频工作流发布",
+ "translated_at": "2026-12-17",
+ "translation": "machine"
+}

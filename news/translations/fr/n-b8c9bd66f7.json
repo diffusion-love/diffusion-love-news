@@ -1,0 +1,11 @@
+{
+ "id": "n-b8c9bd66f7",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Clonez le dépôt, créez son environnement Python 3.11, puis installez PyTorch compatible avec votre version de CUDA ainsi que les dépendances listées.\n\nTéléchargez les deux composants de base de Wan2.2-TI2V-5B et le checkpoint WearAct-480p dans l'arborescence de poids documentée.\n\nLancez inference/main.py avec une vidéo source, une image de référence du vêtement, un prompt, le chemin du modèle de base et le checkpoint WearAct ; les exemples fournis de 15 secondes constituent un jeu d'entrées de départ.\n\nPour une utilisation interactive, lancez demo/run.sh en mode mono-GPU pour une configuration 480p légère, ou utilisez le mode à cinq GPU documenté, qui correspond à la configuration annoncée en pleine vitesse.\n\nPour la reproduction locale, utilisez le checkpoint 480p publié et ne l'assimilez pas à la démo hébergée en 720p, qui est distincte.\n\nInstallez flash-attn uniquement comme accélération optionnelle ; le chemin d'inférence et de démo documenté peut utiliser PyTorch SDPA à la place. Gardez ffmpeg disponible lors de l'évaluation des benchmarks.\n\nRécupérez la dernière révision du dépôt avant de diagnostiquer une régression de qualité, car le correctif du 11 décembre corrige des paramètres de configuration causale qui étaient auparavant ignorés.\n\nSéparez la génération des benchmarks de leur évaluation : la commande de notation publiée nécessite une clé API Gemini et envoie les sorties à l'évaluateur VLM sélectionné.",
+ "source_sha256": "bb93887d2898db7011a204fdefc5b61363862191f481fbbcdb532d5f758d62eb",
+ "summary": "WearAct fournit un workflow local d'essayage virtuel de vidéos basé sur Wan2.2-5B, comprenant du code d'inférence, de benchmark et de studio web ; le checkpoint public disponible est WearAct-480p.",
+ "title": "Publication de WearAct pour l'essayage virtuel de vidéos",
+ "translated_at": "2026-12-17",
+ "translation": "machine"
+}

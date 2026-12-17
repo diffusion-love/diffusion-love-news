@@ -1,0 +1,11 @@
+{
+ "id": "n-cdcc728a5b",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "根据需求选择模型：预录音频使用 `gemini-transcribe-1`，增量实时转写使用 `gemini-transcribe-live-1`。\n\n对于录制文件，可提交同步的 GenerateContent 请求，或在处理长篇内容时使用带有 `background=True` 的 Interactions API。\n\n当输出需要时间信息或说话人标签时，启用逐词时间戳或批量说话人分离；说话人分离的录音应保持在文档规定的 15 分钟限制之内。\n\n对于实时应用，通过 Gemini Live API 发送音频，并配置自动或手动端点检测（endpointing）以控制轮次边界。\n\n对于专有名词和行业术语，应提供自定义词汇并明确指定语言代码；文档指出，同时提供语言代码时，这些提示会得到更可靠的遵循。\n\n对于较长的预录文件，使用后台处理，以避免客户端请求超时。\n\n在未经测试的情况下，不要缩短自动语音结束检测的延迟：文档警告称，过于激进的设置可能会在说话人尚未说完时就提前定稿转写文本。\n\n在投入生产使用前，应评估具有代表性的低资源方言和嘈杂录音，因为准确率可能存在差异，而且较长录音的说话人分离可能出现漂移或过度切分说话人的情况。",
+ "source_sha256": "07dea13cb78f032aa8c6290191f468624959b960c55dd22191f1b7a6d5c30a6c",
+ "summary": "Gemini Transcribe 1 专为批量转写而设计，Gemini Transcribe Live 1 则专为实时流式转写而设计。开发者和企业可以通过 Google AI Studio 和 Gemini API 开始使用这两款模型进行开发。",
+ "title": "Gemini Transcribe 1 与 Gemini Transcribe Live 1 新增批量和流式语音转文本选项",
+ "translated_at": "2026-12-17",
+ "translation": "machine"
+}

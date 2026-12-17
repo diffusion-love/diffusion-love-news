@@ -1,0 +1,11 @@
+{
+ "id": "n-999aa8ea5a",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Sende eine vorab aufgezeichnete Datei über GenerateContent an `gemini-transcribe-1` oder nutze die Interactions API mit `background=True` für die Verarbeitung langer Aufnahmen.\n\nFür Mikrofoneingabe verbindest du dich mit der Gemini Live API über `gemini-transcribe-live-1`, streamst kleine Audio-Chunks und verarbeitet Zwischenergebnisse (interim) und finale Transkript-Nachrichten getrennt.\n\nWarte auf die Live-API-Nachricht `setup_complete`, bevor du Audio sendest, und aktiviere anschließend die Session-Wiederaufnahme (session resumption), wenn kontinuierliches Streaming länger als eine zehnminütige Verbindung dauern muss.\n\nVerwende das Batch-Modell, wenn Wort-Zeitstempel oder Sprecherdiarisierung erforderlich sind; Live-Streaming bietet diese batch-exklusiven Funktionen nicht.\n\nBeschränke Diarisierungsjobs auf 15 Minuten oder weniger, da längere Aufnahmen zu Abschneiden, zu starker Sprecheraufteilung (speaker over-splitting) oder Zeitstempel-Drift führen können.\n\nWenn du den SMART-Modus bei der Live-Transkription verwendest, setze manuelles Endpointing statt automatischer Sprachaktivitätserkennung (Voice Activity Detection) ein, damit natürliche Pausen einen gesprochenen Gedanken nicht vorzeitig unterbrechen.",
+ "source_sha256": "c186c7cc8e4e447afae58feabd5a8c84946e7a396d4f427ce13bdeb5d02da8b3",
+ "summary": "Gemini Transcribe 1 verarbeitet vorab aufgezeichnete Audiodateien über `gemini-transcribe-1`; Gemini Transcribe Live 1 liefert inkrementelle Transkription über `gemini-transcribe-live-1` und die Gemini Live API.",
+ "title": "Gemini Transcribe 1 führt getrennte Batch- und Live-Transkriptionspfade ein",
+ "translated_at": "2026-12-17",
+ "translation": "machine"
+}
