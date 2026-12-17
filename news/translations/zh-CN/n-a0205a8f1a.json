@@ -1,0 +1,11 @@
+{
+ "id": "n-a0205a8f1a",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "在服务器端创建具有 realtime 权限的 Fish Audio API 密钥，不要将其放在客户端应用中。\n\n使用模型 `realtime-1-mini` 在文档记载的 Fish Realtime 端点上打开一个 WebSocket 会话。\n\n在发送第一个音频数据包之前，先发送 `session.update`，其中包含指令、可选的函数工具、音频格式以及轮次切换设置。\n\n持续以 20–100 毫秒的音频块流式发送来电者音频，在应用中处理任何函数调用，并将其结果返回给会话。\n\n如需自行部署，需获取 Thinker 和 ATD 的权重，并提供兼容的流式语音输出层。\n\n在发送第一段音频之前发送 `session.update`，并持续发送静音以及语音，以便自动轮次切换能够在整个通话过程中运行。\n\n当来电者可能在思考中途停顿时，将轮次检测的 eagerness 设置为 `low`；文档中说明这会使系统等待更久再作答。\n\n将自部署版本视为多组件技术栈：将 Thinker 与 ATD 及流式 TTS 配对使用，而不要假定仅 Thinker 就能输出全双工语音。",
+ "source_sha256": "4b972ed70df3caa2966cccf65612d111fad63692cc48409ada61c9247f7f5b57",
+ "summary": "Realtime1-Mini 技术栈使用一个独立的 ATD 组件，该组件以 320 毫秒为间隔评估来电者音频，并支持多语言轮次切换。",
+ "title": "Fish Audio 详解 Realtime1-Mini 轮次检测",
+ "translated_at": "2026-12-17",
+ "translation": "machine"
+}

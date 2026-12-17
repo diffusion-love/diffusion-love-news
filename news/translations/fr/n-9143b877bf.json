@@ -1,0 +1,11 @@
+{
+ "id": "n-9143b877bf",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Créez une clé d'API Fish Audio avec la permission realtime et conservez-la sur un serveur, jamais dans une application cliente.\n\nOuvrez une conversation WebSocket unique avec le modèle `realtime-1-mini` sur le point de terminaison Fish Realtime documenté.\n\nEnvoyez `session.update` avec les instructions, les outils de appel de fonction facultatifs, les formats audio et les paramètres d'alternance des tours de parole avant le premier paquet audio.\n\nDiffusez en continu l'audio de l'appelant par segments de 20 à 100 ms, traitez tout appel de fonction dans votre application et renvoyez son résultat à la session.\n\nPour un déploiement auto-hébergé, obtenez les poids Thinker et ATD et fournissez une couche de sortie vocale en streaming compatible.\n\nEnvoyez `session.update` avant le premier signal audio et continuez à envoyer aussi bien le silence que la parole, afin que la détection automatique des tours puisse fonctionner sur toute la durée de l'appel.\n\nRéglez la réactivité de la détection de fin de tour sur `low` lorsque les appelants peuvent marquer des pauses en pleine réflexion ; la documentation indique que le système attend alors plus longtemps avant de répondre.\n\nConsidérez la version auto-hébergée comme une pile multi-composants : associez le Thinker à ATD et à une synthèse vocale en streaming, plutôt que de supposer que le Thinker seul émet une parole full-duplex.",
+ "source_sha256": "4bb69d8f07f0f234d21db1223d98674dcfb1a876f64a68f306959ca8aa1c4bf6",
+ "summary": "Fish Audio présente Realtime1-Mini comme un modèle de raisonnement audio à poids ouverts, associé à ATD pour la détection de tours de parole en streaming ; les résultats de benchmark publiés concernent son point de terminaison de production.",
+ "title": "Fish Audio publie les composants de l'agent vocal Realtime1-Mini",
+ "translated_at": "2026-12-17",
+ "translation": "machine"
+}

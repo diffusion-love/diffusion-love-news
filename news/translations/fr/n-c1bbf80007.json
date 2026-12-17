@@ -1,0 +1,11 @@
+{
+ "id": "n-c1bbf80007",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Créez une clé API Fish Audio avec l'autorisation realtime et conservez-la sur un serveur, et non dans une application cliente.\n\nOuvrez une conversation WebSocket unique avec le modèle `realtime-1-mini` sur le point de terminaison Fish Realtime documenté.\n\nEnvoyez `session.update` avec les instructions, les outils de fonction optionnels, les formats audio et les paramètres d'alternance des tours de parole avant le premier paquet audio.\n\nDiffusez en continu l'audio de l'appelant par fragments de 20 à 100 ms, gérez tout appel de fonction dans votre application et renvoyez son résultat à la session.\n\nPour un auto-hébergement, obtenez les poids Thinker et ATD et fournissez une couche de sortie vocale en streaming compatible.\n\nEnvoyez `session.update` avant le premier audio et continuez d'envoyer du silence ainsi que de la parole afin que la gestion automatique des tours de parole puisse fonctionner sur toute la durée de l'appel.\n\nRéglez l'eagerness de la détection de fin de tour sur `low` lorsque les appelants peuvent marquer des pauses en pleine réflexion ; la documentation indique que cela allonge le délai avant la réponse.\n\nConsidérez la version auto-hébergée comme une pile multi-composants : associez Thinker à ATD et à un TTS en streaming, plutôt que de supposer que Thinker seul émet une parole en full-duplex.",
+ "source_sha256": "d3cdf616578e82b714e66a69fbaf7c316c85f92f81b9a9d5053b5c544b24d1cb",
+ "summary": "Fish Realtime accepte un flux audio de l'appelant sur une conversation WebSocket unique, configure les appels avec session.update et prend en charge des outils de fonction optionnels.",
+ "title": "Fish Audio documente l'API WebSocket Realtime1-Mini",
+ "translated_at": "2026-12-17",
+ "translation": "machine"
+}

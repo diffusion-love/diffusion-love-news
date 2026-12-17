@@ -1,0 +1,11 @@
+{
+ "id": "n-86d552700f",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Crea una clave de API de Fish Audio con permiso realtime y guárdala en un servidor, no en una aplicación cliente.\n\nAbre una conversación WebSocket con el modelo `realtime-1-mini` en el endpoint documentado de Fish Realtime.\n\nEnvía `session.update` con las instrucciones, las herramientas de función opcionales, los formatos de audio y la configuración de turnos antes del primer paquete de audio.\n\nTransmite el audio del llamante de forma continua en fragmentos de 20–100 ms, gestiona cualquier llamada a función en tu aplicación y devuelve su resultado a la sesión.\n\nPara el autoalojamiento, obtén los pesos de Thinker y ATD y proporciona una capa de salida de voz en streaming compatible.\n\nEnvía `session.update` antes del primer audio y sigue enviando silencio además de voz para que la detección automática de turnos pueda operar durante toda la llamada.\n\nConfigura la eagerness de detección de turnos en `low` cuando los llamantes puedan hacer pausas a mitad de una idea; la documentación indica que así se espera más tiempo antes de responder.\n\nTrata la versión autoalojada como una pila de varios componentes: combina Thinker con ATD y TTS en streaming, en lugar de asumir que Thinker por sí solo emite voz full-duplex.",
+ "source_sha256": "bb42d1a3e47be28dc395132fe02439adc03bca10a4a053538bab0c9921b7a75e",
+ "summary": "Realtime1-Mini procesa el audio en streaming del llamante y devuelve texto pronunciable o llamadas a herramientas; la operación full-duplex también utiliza detección de turnos y una capa de salida de voz.",
+ "title": "Fish Audio documenta Realtime1-Mini como núcleo de razonamiento para agentes de voz",
+ "translated_at": "2026-12-17",
+ "translation": "machine"
+}

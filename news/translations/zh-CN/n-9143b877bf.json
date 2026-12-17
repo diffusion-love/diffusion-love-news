@@ -1,0 +1,11 @@
+{
+ "id": "n-9143b877bf",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "在服务器端而非客户端应用中保存 Fish Audio API 密钥，并为其开通 realtime 权限。\n\n使用模型 `realtime-1-mini`，在文档中给出的 Fish Realtime 端点上建立一个 WebSocket 会话。\n\n在发送第一个音频数据包之前，先发送 `session.update`，其中包含指令、可选的函数工具、音频格式以及轮次切换设置。\n\n持续以 20–100 毫秒的分块流式传输通话方音频，在应用程序中处理所有函数调用，并将其结果返回给会话。\n\n若要自托管，需获取 Thinker 与 ATD 权重，并提供兼容的流式语音输出层。\n\n在发送第一段音频之前发送 `session.update`，并持续发送静音与语音，使自动轮次切换能够覆盖整个通话过程。\n\n当通话方可能在思考中途停顿时，将轮次检测积极程度设为 `low`；文档称此设置会让系统等待更长时间再作出回应。\n\n对待自托管版本应视其为多组件技术栈：将 Thinker 与 ATD 及流式 TTS 搭配使用，而不要假定仅 Thinker 就能输出全双工语音。",
+ "source_sha256": "4bb69d8f07f0f234d21db1223d98674dcfb1a876f64a68f306959ca8aa1c4bf6",
+ "summary": "Fish Audio 推出 Realtime1-Mini，将其定位为开放权重的音频推理模型，并与用于流式轮次检测的 ATD 配合使用；已公布的基准测试数据适用于其生产环境端点。",
+ "title": "Fish Audio 发布 Realtime1-Mini 语音智能体组件",
+ "translated_at": "2026-12-17",
+ "translation": "machine"
+}

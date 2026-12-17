@@ -1,0 +1,11 @@
+{
+ "id": "n-a0205a8f1a",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Créez une clé API Fish Audio avec l'autorisation realtime et conservez-la sur un serveur, et non dans une application cliente.\n\nOuvrez une conversation WebSocket unique avec le modèle `realtime-1-mini` sur le point de terminaison Fish Realtime documenté.\n\nEnvoyez `session.update` avec les instructions, les outils de fonction optionnels, les formats audio et les paramètres de prise de parole avant le premier paquet audio.\n\nDiffusez l'audio de l'appelant en continu, par segments de 20–100 ms, traitez tout appel de fonction dans votre application et renvoyez son résultat à la session.\n\nPour un déploiement auto-hébergé, procurez-vous les poids de Thinker et d'ATD et fournissez une couche de sortie vocale en streaming compatible.\n\nEnvoyez `session.update` avant le premier audio et continuez à envoyer aussi bien le silence que la parole, afin que la détection automatique des tours puisse fonctionner pendant toute la durée de l'appel.\n\nRéglez l'eagerness de la détection de tour sur `low` lorsque les appelants peuvent marquer des pauses au milieu de leur pensée ; la documentation indique que le système attend alors plus longtemps avant de répondre.\n\nConsidérez la version auto-hébergée comme une pile multi-composants : associez Thinker à ATD et à un TTS en streaming, plutôt que de supposer que Thinker seul produit une parole full-duplex.",
+ "source_sha256": "4b972ed70df3caa2966cccf65612d111fad63692cc48409ada61c9247f7f5b57",
+ "summary": "La pile Realtime1-Mini s'appuie sur un composant ATD distinct qui évalue l'audio de l'appelant par intervalles de 320 ms et prend en charge la gestion multilingue des tours de parole.",
+ "title": "Fish Audio détaille la détection des tours de parole de Realtime1-Mini",
+ "translated_at": "2026-12-17",
+ "translation": "machine"
+}

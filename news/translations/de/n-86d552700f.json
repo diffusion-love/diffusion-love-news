@@ -1,0 +1,11 @@
+{
+ "id": "n-86d552700f",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Erstelle einen Fish-Audio-API-Schlüssel mit Realtime-Berechtigung und bewahre ihn auf einem Server auf, nicht in einer Client-Anwendung.\n\nÖffne eine WebSocket-Konversation mit dem Modell `realtime-1-mini` am dokumentierten Fish-Realtime-Endpunkt.\n\nSende `session.update` mit Anweisungen, optionalen Funktionswerkzeugen, Audioformaten und Einstellungen für den Sprecherwechsel, bevor das erste Audiopaket gesendet wird.\n\nStreame das Audio des Anrufers kontinuierlich in Blöcken von 20–100 ms, verarbeite jeden Funktionsaufruf in deiner Anwendung und sende das Ergebnis zurück an die Session.\n\nFür den Selbstbetrieb beschaffe die Gewichte für Thinker und ATD und stelle eine kompatible Streaming-Sprachausgabeschicht bereit.\n\nSende `session.update` vor dem ersten Audio und sende weiterhin Stille sowie Sprache, damit die automatische Erkennung des Sprecherwechsels über den gesamten Anruf funktionieren kann.\n\nSetze die Turn-Detection-Eagerness auf `low`, wenn Anrufer mitten im Gedanken pausieren können; laut Dokumentation wartet das System dann länger, bevor es antwortet.\n\nBehandle das selbst gehostete Release als mehrteiligen Stack: Kombiniere den Thinker mit ATD und Streaming-TTS, anstatt anzunehmen, dass der Thinker allein Full-Duplex-Sprache ausgibt.",
+ "source_sha256": "bb42d1a3e47be28dc395132fe02439adc03bca10a4a053538bab0c9921b7a75e",
+ "summary": "Realtime1-Mini verarbeitet gestreamtes Anrufer-Audio und liefert sprechbaren Text oder Funktionsaufrufe; für den Full-Duplex-Betrieb kommen zusätzlich Sprecherwechsel-Erkennung und eine Sprachausgabeschicht hinzu.",
+ "title": "Fish Audio dokumentiert Realtime1-Mini als Reasoning-Kern für Voice-Agenten",
+ "translated_at": "2026-12-17",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-86d552700f",
+ "lang": "ko",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Fish Audio에서 실시간(realtime) 권한이 있는 API 키를 생성하고, 클라이언트 애플리케이션이 아닌 서버에 보관하세요.\n\n문서화된 Fish Realtime 엔드포인트에서 `realtime-1-mini` 모델로 WebSocket 대화 세션을 하나 여세요.\n\n첫 오디오 패킷을 보내기 전에 `session.update`를 전송해 지시문(instructions), 선택적 함수 도구(tools), 오디오 포맷, 턴 테이킹 설정을 지정하세요.\n\n발신자의 오디오를 20–100 ms 청크 단위로 지속해서 스트리밍하고, 함수 호출이 발생하면 애플리케이션에서 처리한 뒤 그 결과를 세션에 돌려보내세요.\n\n셀프 호스팅의 경우 Thinker 및 ATD 가중치를 확보하고, 호환되는 스트리밍 음성 출력 레이어를 함께 제공하세요.\n\n첫 오디오를 보내기 전에 `session.update`를 전송하고, 음성뿐 아니라 무음 구간도 계속 전송해야 자동 턴 테이킹이 통화 전체에 걸쳐 작동할 수 있습니다.\n\n발신자가 생각하는 중간에 말을 멈출 가능성이 있다면 턴 감지 eagerness를 `low`로 설정하세요. 문서에 따르면 이 설정은 응답 전 더 오래 기다립니다.\n\n셀프 호스팅 릴리스는 여러 구성 요소로 이루어진 스택으로 다루세요. Thinker만으로 전이중(full-duplex) 음성이 출력된다고 가정하지 말고, Thinker를 ATD 및 스트리밍 TTS와 함께 구성하세요.",
+ "source_sha256": "bb42d1a3e47be28dc395132fe02439adc03bca10a4a053538bab0c9921b7a75e",
+ "summary": "Realtime1-Mini는 스트리밍 발신자 오디오를 처리하여 음성으로 읽을 수 있는 텍스트 또는 도구 호출을 반환하며, 전이중 동작에는 턴 감지와 음성 출력 레이어도 함께 사용됩니다.",
+ "title": "Fish Audio, Realtime1-Mini를 음성 에이전트 추론 코어로 문서화",
+ "translated_at": "2026-12-17",
+ "translation": "machine"
+}
