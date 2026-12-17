@@ -1,0 +1,11 @@
+{
+ "id": "n-bb06faa81f",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "确认受支持的部署路径：CUDA 要求 Linux x86-64、Hopper 或更新架构的 GPU，以及文档中列出的 CUDA 和 RDMA 依赖项；Ascend 要求文档中列出的 950 AIV 软件栈。\n\n使用代码仓库的 Makefile 构建匹配的发起端和 SSD 目标端，然后配置目标端控制器和端点文件。\n\n将共享的描述符 API 以及 CUDA 或 Ascend API 集成到一个应用中，该应用负责管理负载内存，并在原生流上提交批量读写请求。\n\n写入测试请使用专用的离线 SSD：目标端模块会独占 NVMe 控制器，而裸块写入可能损坏文件系统元数据。\n\n接管之前，请卸载文件系统、禁用交换分区，并停止所选控制器上每个命名空间的 I/O；完成只读运行后，请停止目标端、卸载模块，并重新绑定原生 NVMe 驱动。\n\n端点文件包含访问密钥，请将其保存在一个新建的私有目录中；加载目标端之前，请核实控制器标识和 4 KiB 页大小。",
+ "source_sha256": "69c6437d844ac053e82b1a5c2cf6ad654f94b6a627042facc9a42f3a60673173",
+ "summary": "MFlashKV 是一个采用 MIT 许可证的库，使 CUDA 和 Ascend 加速器能够访问 NVMe 上的 4 KiB 块，以支持语言模型的 KV 缓存工作负载；它是底层推理服务组件，而非完整的模型运行时。",
+ "title": "MiniMax 开源 MFlashKV，实现由加速器驱动的 KV 缓存 I/O",
+ "translated_at": "2026-12-17",
+ "translation": "machine"
+}
