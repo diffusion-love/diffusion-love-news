@@ -1616,7 +1616,8 @@ def build_view_outputs(records: list[dict[str, Any]], news_dir: Path) -> dict[st
     ordered = sorted(records, key=chronological_key, reverse=True)
     outputs = dict(views.feed_views(ordered, deterministic_timestamp(records)))
     order = [item["id"] for item in ordered]
-    for bundle_path in sorted((news_dir / "translations").glob("*.json")):
+    # _rejected.json, the list of parked translations, is no language.
+    for bundle_path in sorted((news_dir / "translations").glob("[!_]*.json")):
         lang = bundle_path.stem
         bundle = json.loads(bundle_path.read_text(encoding="utf-8"))
         for name, content in views.translation_views(lang, bundle, order).items():
