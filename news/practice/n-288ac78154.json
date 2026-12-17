@@ -1,0 +1,6 @@
+{
+ "schema_version": "practice-note-v1",
+ "news_id": "n-288ac78154",
+ "title": "In practice",
+ "text": "NeDO is a compact graph neural network cloth solver (about 110K parameters) that works as an iterative optimizer rather than a one-shot simulator. At each step, it takes the current gradient of the implicit Euler incremental potential plus a short history of past updates, and outputs a correction to vertex positions. Penetration truncation is applied between network iterations, and accuracy scales with the iteration budget. Key figures: it runs faster than real time on a 45K-triangle mesh; it was trained for under 2 hours on one consumer GPU without a teacher solver; and it shows roughly two orders of magnitude lower residual than VBD and four orders lower than Newton's method at equal compute time. Inference scripts use PyTorch with CUDA 12 and CUDA Graphs. The checkpoint is dated 2026-12-05. Training code has not yet been released, so retraining is not currently possible."
+}
