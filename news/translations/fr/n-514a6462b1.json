@@ -1,0 +1,11 @@
+{
+ "id": "n-514a6462b1",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Sélectionnez un chemin pris en charge : CUDA sous Linux x86-64 avec du matériel Hopper ou plus récent, avec soit un NVMe local, soit RoCEv2, ou Ascend 950 AIV sous Linux AArch64.\n\nPréparez un contrôleur SSD hors ligne dédié : démontez ses systèmes de fichiers, désactivez le swap, arrêtez les E/S et détachez le pilote NVMe natif avant de charger le module cible.\n\nCompilez la bibliothèque initiatrice et le module cible pour le transport sélectionné, puis exportez et échangez le point de terminaison cible avant d'exécuter les exemples d'E/S par blocs fournis.\n\nIntégrez les requêtes via les étapes natives de soumission et de finalisation du stream, en regroupant les opérations par IoLink et en fournissant la mémoire des charges utiles gérée par l'application.\n\nUtilisez un SSD hors ligne dédié pour les tests d'écriture : des écritures brutes de 4 KiB peuvent écraser les tables de partition ou les métadonnées du système de fichiers, et le rattachement du pilote ne peut pas récupérer les blocs écrasés.\n\nTraitez la sélection de blocs à deux couches d'avance comme un travail d'adaptation du modèle : la conception publiée repose sur un entraînement continu pour préserver la qualité de la sélection après le déplacement du point de sélection.\n\nEffectuez les benchmarks dans la charge de service visée et sur la topologie matérielle prévue, car l'évaluation publiée utilise MiniMax-M4, 32 SSD NVMe répartis sur quatre nœuds et des sessions d'agents enregistrées.",
+ "source_sha256": "610ba318eb47eee3460be4ecfdff18968875084624aa503b1cd7ed68886c8d78",
+ "summary": "MFlashKV est un code sous licence MIT permettant des lectures et écritures NVMe directes de 4 KiB depuis des accélérateurs NVIDIA ou Ascend pris en charge ; les déploiements nécessitent un contrôleur SSD dédié.",
+ "title": "MiniMax publie MFlashKV, un moteur d'E/S NVMe pour le cache KV",
+ "translated_at": "2026-12-17",
+ "translation": "machine"
+}

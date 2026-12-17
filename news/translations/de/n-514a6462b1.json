@@ -1,0 +1,11 @@
+{
+ "id": "n-514a6462b1",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Wählen Sie einen unterstützten Pfad: CUDA auf Linux x86-64 mit Hopper-oder-neuerer Hardware, entweder lokales NVMe oder RoCEv2, oder Ascend 950 AIV auf Linux AArch64.\n\nBereiten Sie einen dedizierten Offline-SSD-Controller vor: Hängen Sie seine Dateisysteme aus, deaktivieren Sie Swap, stoppen Sie I/O und lösen Sie den nativen NVMe-Treiber, bevor Sie das Zielmodul laden.\n\nBauen Sie die Initiator-Bibliothek und das Zielmodul für den gewählten Transport, exportieren und tauschen Sie dann den Ziel-Endpunkt aus, bevor Sie die mitgelieferten Block-I/O-Beispiele ausführen.\n\nBinden Sie Anfragen über die nativen Stream-Submit- und Finish-Phasen ein, gruppieren Sie Operationen nach IoLink und stellen Sie anwendungsseitig verwalteten Payload-Speicher bereit.\n\nVerwenden Sie für Schreibtests eine dedizierte Offline-SSD: rohe 4-KiB-Schreibvorgänge können Partitionstabellen oder Dateisystem-Metadaten überschreiben, und ein erneutes Binden des Treibers kann überschriebene Blöcke nicht wiederherstellen.\n\nBehandeln Sie die Auswahl von Blöcken zwei Schichten voraus als Modellanpassungsarbeit; das veröffentlichte Design stützt sich auf fortgesetztes Training, um die Auswahlqualität nach der Verschiebung des Auswahlpunkts zu erhalten.\n\nBenchmarken Sie unter dem vorgesehenen Serving-Workload und der beabsichtigten Hardware-Topologie, denn die veröffentlichte Evaluation verwendet MiniMax-M4, 32 NVMe-SSDs auf vier Knoten und aufgezeichnete Agenten-Sitzungen.",
+ "source_sha256": "610ba318eb47eee3460be4ecfdff18968875084624aa503b1cd7ed68886c8d78",
+ "summary": "MFlashKV ist MIT-lizenzierter Code für direkte 4-KiB-NVMe-Lese- und Schreibzugriffe von unterstützten NVIDIA- oder Ascend-Beschleunigern; Bereitstellungen erfordern einen dedizierten SSD-Controller.",
+ "title": "MiniMax veröffentlicht MFlashKV, eine NVMe-KV-Cache-I/O-Engine",
+ "translated_at": "2026-12-17",
+ "translation": "machine"
+}

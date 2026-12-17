@@ -1,0 +1,11 @@
+{
+ "id": "n-514a6462b1",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "选择一条受支持的路径：在搭载 Hopper 或更新架构 GPU 的 Linux x86-64 上使用 CUDA，传输方式可选本地 NVMe 或 RoCEv2；或在 Linux AArch64 上使用 Ascend 950 AIV。\n\n准备一块专用的离线 SSD 控制器：卸载其文件系统，关闭 swap，停止 I/O，并在加载目标模块之前解绑原生 NVMe 驱动。\n\n针对所选传输方式构建 initiator 库和 target 模块，然后导出并交换 target 端点，之后再运行随附的块 I/O 示例。\n\n通过原生的 stream 提交与完成阶段集成请求，按 IoLink 对操作分组，并由应用自行提供 payload 内存。\n\n写入测试请使用专用的离线 SSD：原始 4 KiB 写入可能覆盖分区表或文件系统元数据，而重新绑定驱动无法恢复已被覆盖的块。\n\n将“向前两层”的块选择视为模型适配工作：已发布的设计依赖持续训练，以便在移动选择点之后保持选择质量。\n\n请在预期的服务工作负载和硬件拓扑下进行基准测试，因为已发布的评估使用了 MiniMax-M4、四个节点上的 32 块 NVMe SSD，以及录制的智能体会话。",
+ "source_sha256": "610ba318eb47eee3460be4ecfdff18968875084624aa503b1cd7ed68886c8d78",
+ "summary": "MFlashKV 是一套采用 MIT 许可证的代码，可从受支持的 NVIDIA 或 Ascend 加速器直接对 NVMe 进行 4 KiB 读写；部署时需要一块专用的 SSD 控制器。",
+ "title": "MiniMax 发布 MFlashKV NVMe KV 缓存 I/O 引擎",
+ "translated_at": "2026-12-17",
+ "translation": "machine"
+}
