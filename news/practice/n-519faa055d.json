@@ -1,0 +1,6 @@
+{
+ "schema_version": "practice-note-v1",
+ "news_id": "n-519faa055d",
+ "title": "In practice",
+ "text": "The Java4Shell issue is a memory-corruption bug in the AVX-512 variant of the OpenJDK Base64 decoder, reachable when a Java application decodes Base64 input received from outside. The reported trigger is a crafted input string, and exposure is limited to x86-64 systems with AVX-512 VBMI. Fixes from Oracle and OpenJDK were released on November 17, so updating OpenJDK is the primary remedy. Until the update is applied, a suggested workaround is to disable the AVX2 path with -XX:UseAVX=2 or to turn off the Base64 intrinsic entirely with -XX:-UseBASE64Intrinsics. No measured performance cost is given for either workaround."
+}
