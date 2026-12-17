@@ -58,7 +58,7 @@ def check(root: Path) -> list[str]:
     for name in bv.FEED_VIEW_NAMES:
         if (news / name).read_bytes().replace(b"\r\n", b"\n") != expected[name]:
             fails.append(f"V5 {name} is stale: run python scripts/build_news.py")
-    for bundle_path in sorted((news / "translations").glob("*.json")):
+    for bundle_path in sorted((news / "translations").glob("[!_]*.json")):
         lang = bundle_path.stem
         bundle = _load(bundle_path)
         thead = _load(news / "translations" / lang / "head.json")["items"]
@@ -99,6 +99,7 @@ def _feed(root: Path, mutate=None) -> None:
     order = [r["id"] for r in records]
     bundle = {i: {"title": "T", "summary": "S", "research_notes": "n"} for i in order}
     _write(root, "news/translations/de.json", bundle)
+    _write(root, "news/translations/_rejected.json", {})  # the parked list is no language
     for name, content in bv.translation_views("de", bundle, order).items():
         _write(root, f"news/translations/de/{name}", content)
     if mutate:
@@ -147,7 +148,7 @@ def main(argv: list[str]) -> int:
         return self_test()
     fails = check(ROOT)
     news = ROOT / "news"
-    langs = len(list((news / "translations").glob("*.json")))
+    langs = len(list((news / "translations").glob("[!_]*.json")))
     files = len(bv.FEED_VIEW_NAMES) + langs * len(bv.TRANSLATION_VIEW_NAMES)
     # Crossweft's runner needs proof the validator examined something; it accepts exactly
     # "SCANNED: files=N items=M" (runner.SCANNED_RE), so the language count goes on its own line.
