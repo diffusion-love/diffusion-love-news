@@ -1,0 +1,11 @@
+{
+ "id": "n-86dcb7813d",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Installez les dépendances du projet et obtenez le backbone Inkling-2-Mini ainsi que l'adaptateur Rosetta. Rosetta est un adaptateur, et non un checkpoint de modèle indépendant.\n\nProduisez la sortie de Ghidra 12.2 à partir d'un binaire dépouillé de ses symboles, puis exécutez Rosetta en mode aveugle avec le réglage d'effort prévu ; le projet distingue les niveaux d'effort faible, moyen et élevé.\n\nTraitez le code C généré comme un candidat d'analyse et validez-le par rapport au binaire à l'aide de contrôles de compilation, de sanitizers et de fuzzing différentiel. N'utilisez la boucle de réparation optionnelle que lorsque le retour d'information binaire est disponible et que ses tours supplémentaires sont acceptables.\n\nGardez secrète la signature réelle de la fonction lors de l'évaluation de la décompilation aveugle, et distinguez une passe gloutonne unique du workflow de réparation en plusieurs tours.\n\nExécutez le code généré non fiable dans un bac à sable isolé, et comparez les valeurs de retour, les tampons de sortie, la terminaison et le comportement en cas de plantage avec le binaire d'origine ; un résultat lisible ou compilable ne suffit pas.\n\nPrévoyez les ressources pour le backbone autant que pour l'adaptateur : Inkling-2-Mini est le modèle d'exécution requis, et son éditeur recommande une relecture humaine, des charges de travail agentiques en bac à sable et une évaluation spécifique à la tâche.",
+ "source_sha256": "f459336fc0eaa9ccc507069625b2a939e01a6c78f108c730ecc1924e607f9503",
+ "summary": "Rosetta a publié du code, des jeux de données, une famille d'adaptateurs LoRA et du matériel de vérification permettant de réécrire la sortie de Ghidra en code C testé sur le comportement. Le projet présente des résultats de benchmarks, mais ceux-ci restent annoncés par les auteurs, en attente d'une reproduction indépendante.",
+ "title": "Rosetta publie un workflow de décompilation Ghidra à poids ouverts",
+ "translated_at": "2026-12-17",
+ "translation": "machine"
+}

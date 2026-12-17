@@ -1,0 +1,11 @@
+{
+ "id": "n-bb06faa81f",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Vergewissern Sie sich, dass ein unterstützter Bereitstellungspfad vorliegt: CUDA erfordert Linux x86-64, eine GPU der Hopper-Generation oder neuer sowie die dokumentierten CUDA- und RDMA-Abhängigkeiten; Ascend erfordert den dokumentierten 950-AIV-Stack.\n\nBauen Sie den passenden Initiator und das SSD-Target mit dem Makefile des Repositorys und konfigurieren Sie anschließend die Controller- und Endpunktdateien des Targets.\n\nIntegrieren Sie die gemeinsame Descriptor-API sowie die CUDA- bzw. Ascend-API in eine Anwendung, die den Nutzdatenspeicher verwaltet und gebündelte Lese- bzw. Schreibvorgänge über native Streams übermittelt.\n\nVerwenden Sie für Schreibtests eine dedizierte Offline-SSD: Das Target-Modul übernimmt die exklusive Kontrolle über den NVMe-Controller, und Raw-Block-Schreibvorgänge können Dateisystem-Metadaten beschädigen.\n\nVor der Übernahme hängen Sie alle Dateisysteme aus, deaktivieren Swap und beenden I/O für jeden Namespace auf dem gewählten Controller; nach einem reinen Lesedurchlauf beenden Sie das Target, entladen das Modul und binden den nativen NVMe-Treiber erneut an den Controller.\n\nBewahren Sie Endpunktdateien in einem neuen, privaten Verzeichnis auf, da sie Zugriffsschlüssel enthalten, und überprüfen Sie vor dem Laden des Targets die Controller-Identität sowie die 4-KiB-Seitengröße.",
+ "source_sha256": "69c6437d844ac053e82b1a5c2cf6ad654f94b6a627042facc9a42f3a60673173",
+ "summary": "MFlashKV ist eine MIT-lizenzierte Bibliothek, die es CUDA- und Ascend-Beschleunigern ermöglicht, auf 4 KiB große NVMe-Blöcke für KV-Cache-Workloads von Sprachmodellen zuzugreifen; sie ist eine Low-Level-Serving-Komponente und keine vollständige Modell-Laufzeitumgebung.",
+ "title": "MiniMax stellt MFlashKV für beschleunigergesteuerte KV-Cache-I/O als Open Source bereit",
+ "translated_at": "2026-12-17",
+ "translation": "machine"
+}

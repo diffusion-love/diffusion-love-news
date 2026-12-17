@@ -1,0 +1,11 @@
+{
+ "id": "n-bb06faa81f",
+ "lang": "ko",
+ "model": "claude-haiku-5-5",
+ "research_notes": "CUDA 지원 배포 경로를 확인하십시오. CUDA는 Linux x86-64, Hopper 이상 GPU, 문서화된 CUDA 및 RDMA 의존성을 요구합니다. Ascend는 문서화된 950 AIV 스택을 요구합니다.\n\n저장소의 Makefile로 일치하는 initiator와 SSD target을 빌드한 다음, target 컨트롤러와 endpoint 파일을 구성하십시오.\n\n공유 descriptor API와 CUDA 또는 Ascend API를 애플리케이션에 통합하십시오. 이 애플리케이션은 payload 메모리를 소유하고, 네이티브 스트림에서 배치 단위 읽기 또는 쓰기를 제출합니다.\n\n쓰기 테스트에는 전용 오프라인 SSD를 사용하십시오. target 모듈이 NVMe 컨트롤러를 독점적으로 제어하며, raw-block 쓰기는 파일시스템 메타데이터를 손상시킬 수 있습니다.\n\n제어권을 넘기기 전에 선택한 컨트롤러의 모든 네임스페이스에 대해 파일시스템을 마운트 해제하고, swap을 비활성화하고, I/O를 중지하십시오. 읽기 전용 실행 후에는 target을 중지하고, 모듈을 언로드한 다음 네이티브 NVMe 드라이버를 다시 바인딩하십시오.\n\nendpoint 파일에는 액세스 키가 포함되어 있으므로 새로 만든 비공개 디렉터리에 보관하십시오. target을 로드하기 전에 컨트롤러 식별 정보와 4 KiB 페이지 크기를 확인하십시오.",
+ "source_sha256": "69c6437d844ac053e82b1a5c2cf6ad654f94b6a627042facc9a42f3a60673173",
+ "summary": "MFlashKV는 MIT 라이선스의 라이브러리로, CUDA 및 Ascend 가속기가 언어 모델 KV 캐시 워크로드를 위해 4 KiB NVMe 블록에 접근할 수 있도록 합니다. 완전한 모델 런타임이 아니라 저수준 서빙 구성 요소입니다.",
+ "title": "MiniMax, 가속기 주도 KV 캐시 I/O를 위한 MFlashKV 오픈소스 공개",
+ "translated_at": "2026-12-17",
+ "translation": "machine"
+}

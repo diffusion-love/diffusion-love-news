@@ -1,0 +1,11 @@
+{
+ "id": "n-bb06faa81f",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Confirmez un chemin de déploiement pris en charge : CUDA exige Linux x86-64, un GPU Hopper ou plus récent et les dépendances CUDA et RDMA documentées ; Ascend exige la pile 950 AIV documentée.\n\nCompilez l'initiateur et la cible SSD correspondants avec le Makefile du dépôt, puis configurez les fichiers du contrôleur cible et des points de terminaison.\n\nIntégrez l'API de descripteurs partagée et l'API CUDA ou Ascend dans une application qui possède la mémoire des charges utiles et soumet des lectures ou écritures groupées sur des flux natifs.\n\nUtilisez un SSD hors ligne dédié pour les tests d'écriture : le module cible prend le contrôle exclusif du contrôleur NVMe, et les écritures en mode bloc brut peuvent endommager les métadonnées du système de fichiers.\n\nAvant la prise de contrôle, démontez les systèmes de fichiers, désactivez le swap et arrêtez les E/S sur tous les espaces de noms du contrôleur sélectionné ; après une exécution en lecture seule, arrêtez la cible, déchargez le module et rattachez le pilote NVMe natif.\n\nConservez les fichiers de points de terminaison dans un répertoire privé neuf, car ils contiennent des clés d'accès, et vérifiez l'identité du contrôleur ainsi que la taille de page de 4 KiB avant de charger la cible.",
+ "source_sha256": "69c6437d844ac053e82b1a5c2cf6ad654f94b6a627042facc9a42f3a60673173",
+ "summary": "MFlashKV est une bibliothèque sous licence MIT qui permet aux accélérateurs CUDA et Ascend d'accéder à des blocs NVMe de 4 KiB pour les charges de travail de cache KV des modèles de langage ; c'est un composant de service bas niveau et non un environnement d'exécution de modèle complet.",
+ "title": "MiniMax publie en open source MFlashKV pour les E/S de cache KV pilotées par les accélérateurs",
+ "translated_at": "2026-12-17",
+ "translation": "machine"
+}

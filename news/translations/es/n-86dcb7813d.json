@@ -1,0 +1,11 @@
+{
+ "id": "n-86dcb7813d",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Instala las dependencias del proyecto y obtén el modelo base Inkling-2-Mini junto con el adaptador Rosetta; Rosetta es un adaptador, no un checkpoint de modelo independiente.\n\nGenera la salida de Ghidra 12.2 a partir de un binario sin símbolos (stripped) y, a continuación, ejecuta Rosetta en modo ciego con el ajuste de esfuerzo previsto; el proyecto distingue entre esfuerzo bajo, medio y alto.\n\nTrata el C generado como un candidato de análisis y valídalo contra el binario mediante comprobaciones de compilación, sanitizers y fuzzing diferencial. Usa el bucle de reparación opcional solo cuando haya retroalimentación del binario disponible y sus turnos adicionales sean aceptables.\n\nAl evaluar la decompilación ciega, mantén oculta la firma real de la función y distingue una única pasada greedy del flujo de reparación multiturno.\n\nEjecuta el código generado no confiable en un sandbox aislado y compara los valores de retorno, los buffers de salida, la terminación y el comportamiento ante fallos con el binario original; la salida legible o compilable por sí sola no basta.\n\nPresupuesta tanto el modelo base como el adaptador: Inkling-2-Mini es el modelo de ejecución requerido, y su editor recomienda revisión humana, cargas de trabajo agénticas en sandbox y evaluación específica para cada tarea.",
+ "source_sha256": "f459336fc0eaa9ccc507069625b2a939e01a6c78f108c730ecc1924e607f9503",
+ "summary": "Rosetta publicó código, conjuntos de datos, una familia de adaptadores LoRA y material de verificación para reescribir la salida de Ghidra como C validado mediante pruebas de comportamiento. El proyecto informa resultados de benchmarks, pero estos siguen siendo reportados por los autores a la espera de su reproducción independiente.",
+ "title": "Rosetta publica un flujo de trabajo de decompilación con Ghidra basado en pesos abiertos",
+ "translated_at": "2026-12-17",
+ "translation": "machine"
+}
