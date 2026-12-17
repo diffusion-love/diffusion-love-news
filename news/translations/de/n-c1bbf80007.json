@@ -1,0 +1,11 @@
+{
+ "id": "n-c1bbf80007",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Erstellen Sie einen Fish-Audio-API-Schlüssel mit Realtime-Berechtigung und bewahren Sie ihn auf einem Server auf, nicht in einer Client-Anwendung.\n\nÖffnen Sie eine WebSocket-Konversation mit dem Modell `realtime-1-mini` am dokumentierten Fish-Realtime-Endpunkt.\n\nSenden Sie `session.update` mit Instruktionen, optionalen Funktionswerkzeugen, Audioformaten und Einstellungen für die Gesprächsübergabe, bevor das erste Audiopaket gesendet wird.\n\nStreamen Sie das Audio des Anrufers kontinuierlich in Blöcken von 20–100 ms, verarbeiten Sie jeden Funktionsaufruf in Ihrer Anwendung und geben Sie dessen Ergebnis an die Sitzung zurück.\n\nFür den Selbsthosting-Betrieb beschaffen Sie die Gewichte des Thinker und von ATD und stellen eine kompatible Streaming-Sprachausgabeschicht bereit.\n\nSenden Sie `session.update` vor dem ersten Audio und senden Sie weiterhin Stille ebenso wie Sprache, damit die automatische Gesprächsübergabe über den gesamten Anruf funktionieren kann.\n\nSetzen Sie die Turn-Detection-Eagerness auf `low`, wenn Anrufer mitten im Gedanken pausieren können; laut Dokumentation wartet das Modell dann länger, bevor es antwortet.\n\nBehandeln Sie das Selbsthosting-Release als Stack aus mehreren Komponenten: Kombinieren Sie den Thinker mit ATD und Streaming-TTS, anstatt anzunehmen, dass der Thinker allein Vollduplex-Sprache ausgibt.",
+ "source_sha256": "d3cdf616578e82b714e66a69fbaf7c316c85f92f81b9a9d5053b5c544b24d1cb",
+ "summary": "Fish Realtime nimmt gestreamtes Audio des Anrufers über eine WebSocket-Konversation entgegen, konfiguriert Anrufe mit session.update und unterstützt optionale Funktionswerkzeuge.",
+ "title": "Fish Audio dokumentiert die Realtime1-Mini-WebSocket-API",
+ "translated_at": "2026-12-17",
+ "translation": "machine"
+}

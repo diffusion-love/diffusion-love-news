@@ -1,0 +1,11 @@
+{
+ "id": "n-9143b877bf",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Erstelle einen Fish-Audio-API-Schlüssel mit Realtime-Berechtigung und bewahre ihn auf einem Server auf, nicht in einer Client-Anwendung.\n\nÖffne eine WebSocket-Konversation mit dem Modell `realtime-1-mini` am dokumentierten Fish-Realtime-Endpunkt.\n\nSende `session.update` mit Instruktionen, optionalen Funktions-Tools, Audioformaten und Einstellungen für das Turn-Taking, bevor das erste Audiopaket übertragen wird.\n\nStreame das Audio des Anrufers kontinuierlich in Blöcken von 20–100 ms, verarbeite jeden Funktionsaufruf in deiner Anwendung und sende das Ergebnis zurück an die Session.\n\nFür Self-Hosting besorge dir die Gewichte von Thinker und ATD und stelle eine kompatible Streaming-Sprachausgabeschicht bereit.\n\nSende `session.update` vor dem ersten Audio und sende weiterhin Stille ebenso wie Sprache, damit die automatische Turn-Erkennung während des gesamten Anrufs funktionieren kann.\n\nSetze die Eagerness der Turn-Erkennung auf `low`, wenn Anrufer mitten im Gedanken pausieren können; laut Dokumentation wartet das System dann länger, bevor es antwortet.\n\nBehandle die Self-Hosting-Version als Stack aus mehreren Komponenten: Kombiniere den Thinker mit ATD und Streaming-TTS, statt anzunehmen, dass der Thinker allein Full-Duplex-Sprache ausgibt.",
+ "source_sha256": "4bb69d8f07f0f234d21db1223d98674dcfb1a876f64a68f306959ca8aa1c4bf6",
+ "summary": "Fish Audio stellt Realtime1-Mini als Audio-Reasoning-Modell mit offenen Gewichten vor, das mit ATD für Streaming-Turn-Erkennung kombiniert wird; die veröffentlichten Benchmark-Werte beziehen sich auf den Produktions-Endpunkt.",
+ "title": "Fish Audio veröffentlicht Realtime1-Mini-Komponenten für Voice-Agenten",
+ "translated_at": "2026-12-17",
+ "translation": "machine"
+}

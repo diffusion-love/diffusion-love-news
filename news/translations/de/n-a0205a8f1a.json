@@ -1,0 +1,11 @@
+{
+ "id": "n-a0205a8f1a",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Erstellen Sie einen Fish-Audio-API-Schlüssel mit Realtime-Berechtigung und bewahren Sie ihn auf einem Server auf, nicht in einer Client-Anwendung.\n\nÖffnen Sie eine WebSocket-Konversation mit dem Modell `realtime-1-mini` am dokumentierten Fish-Realtime-Endpunkt.\n\nSenden Sie `session.update` mit Anweisungen, optionalen Funktionswerkzeugen, Audioformaten und Einstellungen für das Turn-Taking, bevor das erste Audiopaket gesendet wird.\n\nStreamen Sie das Audio des Anrufers kontinuierlich in Blöcken von 20–100 ms, verarbeiten Sie jeden Funktionsaufruf in Ihrer Anwendung und geben Sie dessen Ergebnis an die Session zurück.\n\nFür Self-Hosting beschaffen Sie die Gewichte für Thinker und ATD und stellen eine kompatible Streaming-Sprachausgabe-Schicht bereit.\n\nSenden Sie `session.update` vor dem ersten Audio und fahren Sie fort, Stille ebenso wie Sprache zu senden, damit das automatische Turn-Taking über den gesamten Anruf funktionieren kann.\n\nSetzen Sie die Eagerness der Turn-Erkennung auf `low`, wenn Anrufer mitten im Gedanken pausieren können; laut Dokumentation wird dadurch länger gewartet, bevor geantwortet wird.\n\nBehandeln Sie die selbst gehostete Veröffentlichung als Multi-Komponenten-Stack: Kombinieren Sie den Thinker mit ATD und Streaming-TTS, statt anzunehmen, dass der Thinker allein Full-Duplex-Sprache ausgibt.",
+ "source_sha256": "4b972ed70df3caa2966cccf65612d111fad63692cc48409ada61c9247f7f5b57",
+ "summary": "Der Realtime1-Mini-Stack nutzt eine separate ATD-Komponente, die das Audio des Anrufers in Intervallen von 320 ms auswertet und mehrsprachiges Turn-Taking unterstützt.",
+ "title": "Fish Audio erläutert die Turn-Erkennung von Realtime1-Mini",
+ "translated_at": "2026-12-17",
+ "translation": "machine"
+}

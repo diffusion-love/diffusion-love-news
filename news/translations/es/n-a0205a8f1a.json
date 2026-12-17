@@ -1,0 +1,11 @@
+{
+ "id": "n-a0205a8f1a",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Crea una clave de API de Fish Audio con permiso de realtime y guárdala en un servidor, no en una aplicación cliente.\n\nAbre una conversación WebSocket con el modelo `realtime-1-mini` en el endpoint de Fish Realtime documentado.\n\nEnvía `session.update` con las instrucciones, las herramientas de función opcionales, los formatos de audio y la configuración de turnos antes del primer paquete de audio.\n\nTransmite el audio del interlocutor de forma continua en fragmentos de 20–100 ms, gestiona cualquier llamada a función en tu aplicación y devuelve su resultado a la sesión.\n\nPara el autoalojamiento, obtén los pesos de Thinker y ATD y proporciona una capa de salida de voz en streaming compatible.\n\nEnvía `session.update` antes del primer audio y sigue enviando silencio además de voz para que la detección automática de turnos funcione durante toda la llamada.\n\nConfigura la eagerness de la detección de turnos en `low` cuando los interlocutores puedan hacer pausas a mitad de una idea; la documentación indica que así se espera más tiempo antes de responder.\n\nTrata la versión autoalojada como una pila de varios componentes: combina Thinker con ATD y TTS en streaming, en lugar de asumir que Thinker por sí solo emite voz full-duplex.",
+ "source_sha256": "4b972ed70df3caa2966cccf65612d111fad63692cc48409ada61c9247f7f5b57",
+ "summary": "La pila de Realtime1-Mini usa un componente ATD independiente que evalúa el audio del interlocutor en intervalos de 320 ms y admite la alternancia de turnos en varios idiomas.",
+ "title": "Fish Audio detalla la detección de turnos de Realtime1-Mini",
+ "translated_at": "2026-12-17",
+ "translation": "machine"
+}

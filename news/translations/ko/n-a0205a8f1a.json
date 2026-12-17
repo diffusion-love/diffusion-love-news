@@ -1,0 +1,11 @@
+{
+ "id": "n-a0205a8f1a",
+ "lang": "ko",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Fish Audio API 키를 realtime 권한으로 생성하고, 클라이언트 애플리케이션이 아닌 서버에 보관하세요.\n\n문서에 명시된 Fish Realtime 엔드포인트에서 모델 `realtime-1-mini`로 WebSocket 대화 세션 하나를 엽니다.\n\n첫 오디오 패킷을 보내기 전에 `session.update`로 instructions, 선택적 function tools, 오디오 포맷, 턴 테이킹 설정을 전송하세요.\n\n발신자 오디오를 20–100 ms 청크 단위로 연속 스트리밍하고, 함수 호출이 발생하면 애플리케이션에서 처리한 뒤 그 결과를 세션에 반환하세요.\n\n자체 호스팅의 경우 Thinker와 ATD 가중치를 확보하고, 호환되는 스트리밍 음성 출력 레이어를 함께 구성하세요.\n\n첫 오디오 전에 `session.update`를 보내고, 자동 턴 테이킹이 통화 전체에서 작동하도록 음성뿐 아니라 무음도 계속 전송하세요.\n\n발신자가 생각 도중 멈출 수 있다면 턴 감지 eagerness를 `low`로 설정하세요. 문서에 따르면 이 설정은 응답 전에 더 오래 기다립니다.\n\n자체 호스팅 릴리스는 여러 구성 요소로 이루어진 스택으로 취급하세요. Thinker를 ATD 및 스트리밍 TTS와 함께 사용해야 하며, Thinker만으로 전이중(full-duplex) 음성이 출력된다고 가정하지 마세요.",
+ "source_sha256": "4b972ed70df3caa2966cccf65612d111fad63692cc48409ada61c9247f7f5b57",
+ "summary": "Realtime1-Mini 스택은 발신자 오디오를 320 ms 간격으로 평가하는 별도의 ATD 구성 요소를 사용하며, 다국어 턴 테이킹을 지원합니다.",
+ "title": "Fish Audio, Realtime1-Mini 턴 감지 세부 사항 공개",
+ "translated_at": "2026-12-17",
+ "translation": "machine"
+}
