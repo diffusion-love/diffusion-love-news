@@ -1,0 +1,11 @@
+{
+ "id": "n-514a6462b1",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Seleccione una ruta compatible: CUDA en Linux x86-64 con hardware Hopper o posterior, con NVMe local o RoCEv2, o Ascend 950 AIV en Linux AArch64.\n\nPrepare un controlador SSD dedicado y sin conexión: desmonte sus sistemas de archivos, desactive la memoria de intercambio (swap), detenga la E/S y desvincule el controlador NVMe nativo antes de cargar el módulo de destino.\n\nCompile la biblioteca iniciadora y el módulo de destino para el transporte seleccionado; luego exporte e intercambie el endpoint de destino antes de ejecutar los ejemplos de E/S por bloques suministrados.\n\nIntegre las solicitudes mediante las etapas nativas de envío y finalización del stream, agrupando las operaciones por IoLink y proporcionando memoria de carga útil propiedad de la aplicación.\n\nUtilice un SSD dedicado y sin conexión para las pruebas de escritura: las escrituras sin procesar de 4 KiB pueden sobrescribir las tablas de particiones o los metadatos del sistema de archivos, y volver a vincular el controlador no puede recuperar los bloques sobrescritos.\n\nTrate la selección de bloques con dos capas de anticipación como trabajo de adaptación del modelo; el diseño publicado depende del entrenamiento continuo para preservar la calidad de la selección tras mover el punto de selección.\n\nRealice las pruebas de rendimiento con la carga de trabajo de servicio prevista y la topología de hardware prevista, ya que la evaluación publicada utiliza MiniMax-M4, 32 SSD NVMe en cuatro nodos y sesiones de agentes grabadas.",
+ "source_sha256": "610ba318eb47eee3460be4ecfdff18968875084624aa503b1cd7ed68886c8d78",
+ "summary": "MFlashKV es código con licencia MIT para lecturas y escrituras NVMe directas de 4 KiB desde aceleradores NVIDIA o Ascend compatibles; las implementaciones requieren un controlador SSD dedicado.",
+ "title": "MiniMax publica MFlashKV, un motor de E/S de caché KV sobre NVMe",
+ "translated_at": "2026-12-17",
+ "translation": "machine"
+}

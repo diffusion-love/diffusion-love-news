@@ -1,0 +1,11 @@
+{
+ "id": "n-514a6462b1",
+ "lang": "ko",
+ "model": "claude-haiku-5-5",
+ "research_notes": "지원되는 경로를 선택하십시오. Hopper 이상 하드웨어의 Linux x86-64 기반 CUDA(로컬 NVMe 또는 RoCEv2 사용), 또는 Linux AArch64 기반 Ascend 950 AIV입니다.\n\n대상 모듈을 로드하기 전에 전용 오프라인 SSD 컨트롤러를 준비하십시오. 파일시스템을 마운트 해제하고, swap을 비활성화하며, I/O를 중지한 뒤, 기본 NVMe 드라이버 바인딩을 해제해야 합니다.\n\n선택한 전송 방식에 맞춰 initiator 라이브러리와 대상 모듈을 빌드한 다음, 대상 엔드포인트를 내보내고 교환한 후 제공된 블록 I/O 예제를 실행하십시오.\n\nIoLink 단위로 작업을 묶고 애플리케이션이 소유한 페이로드 메모리를 제공하면서, 네이티브 stream의 submit 및 finish 단계를 통해 요청을 통합하십시오.\n\n쓰기 테스트에는 전용 오프라인 SSD를 사용하십시오. 원시 4 KiB 쓰기는 파티션 테이블이나 파일시스템 메타데이터를 덮어쓸 수 있으며, 드라이버를 다시 바인딩해도 덮어쓰인 블록은 복구할 수 없습니다.\n\n두 계층 앞선 블록 선택은 모델 적응 작업으로 간주하십시오. 공개된 설계는 선택 시점을 옮긴 후에도 선택 품질을 유지하기 위해 지속적인 학습에 의존합니다.\n\n공개된 평가가 MiniMax-M4, 4개 노드에 걸친 NVMe SSD 32개, 기록된 에이전트 세션을 사용하므로, 의도한 서빙 워크로드와 하드웨어 토폴로지에서 벤치마크를 수행하십시오.",
+ "source_sha256": "610ba318eb47eee3460be4ecfdff18968875084624aa503b1cd7ed68886c8d78",
+ "summary": "MFlashKV는 지원되는 NVIDIA 또는 Ascend 가속기에서 4 KiB NVMe 직접 읽기 및 쓰기를 수행하는 MIT 라이선스 코드이며, 배포에는 전용 SSD 컨트롤러가 필요합니다.",
+ "title": "MiniMax, NVMe KV 캐시 I/O 엔진 MFlashKV 공개",
+ "translated_at": "2026-12-17",
+ "translation": "machine"
+}

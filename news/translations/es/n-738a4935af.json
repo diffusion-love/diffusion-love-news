@@ -1,0 +1,11 @@
+{
+ "id": "n-738a4935af",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Instala Python 3.10+ y FFmpeg, luego instala las dependencias de Python indicadas y haz que FFmpeg esté disponible en PATH.\n\nClona la skill en el directorio global de skills de Antigravity o en un directorio .agents/skills local al workspace.\n\nAdjunta una imagen plana en Antigravity y pide a la skill que la convierta en un vídeo de parallax 2.5D.\n\nRevisa el composite de capas RGBA generado y los fotogramas de QA del vídeo, y luego ajusta scene_config.json en cuanto a cámara, profundidad, micro-movimiento o efectos antes de usar el MP4.\n\nDeja que el workflow elija el número de capas a partir de la estructura de la escena en lugar de forzar capas; la documentación señala como casos a inspeccionar los bordes, las marcas de agua, los reflejos, las estelas de lluvia y las oclusiones en primer plano.\n\nAgrupa las solicitudes de generación de capas en lotes de no más de tres llamadas concurrentes y conserva los prompts generados para poder recrear capas individuales si los límites de cuota interrumpen una ejecución.\n\nTrata el composite y las hojas de QA de cuatro fotogramas como puntos de control antes de la entrega, especialmente después de cambiar la profundidad, el movimiento de cámara o los efectos atmosféricos.",
+ "source_sha256": "620c6ff9aa9ccc7092d7523b817e39bbf61057729e5dc759e5f2dba379cfa047",
+ "summary": "El workflow documentado admite ajustes de cámara y profundidad, micro-movimiento y efectos opcionales, y después genera los recursos de composite y de QA del vídeo con un MP4 de 60 FPS como objetivo de salida.",
+ "title": "Banana3 25D Parallax añade ensamblado de escenas configurable y salidas de QA",
+ "translated_at": "2026-12-17",
+ "translation": "machine"
+}
