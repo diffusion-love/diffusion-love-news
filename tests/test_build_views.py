@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -136,7 +137,7 @@ class CommittedViewsTest(unittest.TestCase):
     def test_translation_views_match_bundles(self):
         all_doc = json.loads((NEWS / "all.json").read_text(encoding="utf-8"))
         order = [r["id"] for r in all_doc["records"]]
-        bundles = sorted((NEWS / "translations").glob("*.json"))
+        bundles = sorted((NEWS / "translations").glob("[!_]*.json"))
         self.assertTrue(bundles)
         for path in bundles:
             lang = path.stem
@@ -154,8 +155,20 @@ class WiringTest(unittest.TestCase):
         outputs = bn.build_view_outputs(records, NEWS)
         self.assertIn("head.json", outputs)
         self.assertIn("cards.json", outputs)
-        for path in NEWS.glob("translations/*.json"):
+        for path in NEWS.glob("translations/[!_]*.json"):
             self.assertIn(f"translations/{path.stem}/head.json", outputs)
+
+    def test_the_parked_list_is_not_a_language(self):
+        # 2026-12-17: the first _rejected.json stopped the build of every translation pull request.
+        bn = load("build_news")
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "translations"
+            folder.mkdir()
+            (folder / "_rejected.json").write_text("{}", encoding="utf-8")
+            (folder / "de.json").write_text("{}", encoding="utf-8")
+            outputs = bn.build_view_outputs([record(1)], Path(tmp))
+        self.assertIn("translations/de/head.json", outputs)
+        self.assertFalse([name for name in outputs if "_rejected" in name])
 
     def test_translate_bundle_writes_the_language_views(self):
         ti = load("translate_items")
