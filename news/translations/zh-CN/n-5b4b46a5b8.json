@@ -1,0 +1,11 @@
+{
+ "id": "n-5b4b46a5b8",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "对预录文件，可通过 GenerateContent 将其发送至 `gemini-transcribe-1`；处理长时长内容时，可使用带有 `background=True` 的 Interactions API。\n\n对于麦克风输入，使用 `gemini-transcribe-live-1` 连接 Gemini Live API，以小音频块进行流式传输，并分别处理中间转录结果和最终转录消息。\n\n在发送音频前，请等待 Live API 的 `setup_complete` 消息；若连续流式传输需要超过一个十分钟的连接，则启用会话恢复。\n\n当需要词级时间戳或说话人分离时，请使用批处理模型；实时流式传输不提供这些仅限批处理的功能。\n\n说话人分离任务应控制在 15 分钟以内，因为较长的录音可能导致截断、说话人过度切分或时间戳漂移。\n\n在实时转录中使用 SMART 模式时，应采用手动端点检测而非自动语音活动检测，以免自然停顿过早打断一段完整的话语。",
+ "source_sha256": "d3d91e8647b24604bbe4dbafe247d0c069961c51fa63d1dd05eecc5c950833cb",
+ "summary": "谷歌发布了一款用于录制音频的批处理转录模型，以及一款用于流式音频的实时模型。文档记载的批处理上限为八小时，而八说话人分离仅限于 15 分钟以内的录音。",
+ "title": "谷歌发布 Gemini Transcribe 1 和 Gemini Transcribe Live 1",
+ "translated_at": "2026-12-17",
+ "translation": "machine"
+}

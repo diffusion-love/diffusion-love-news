@@ -1,0 +1,11 @@
+{
+ "id": "n-86aed8a8fa",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "通过 GenerateContent 将预录音频文件发送至 `gemini-transcribe-1`，或对长时处理使用带有 `background=True` 的 Interactions API。\n\n对于麦克风输入，使用 `gemini-transcribe-live-1` 连接 Gemini Live API，分块流式传输小段音频，并分别处理中间结果和最终转录消息。\n\n在发送音频前等待 Live API 的 `setup_complete` 消息，当持续流式传输需要超过单次十分钟连接时，启用会话恢复（session resumption）。\n\n当需要词级时间戳或说话人分离（speaker diarization）时，使用批处理模型；实时流式传输不提供这些仅限批处理的功能。\n\n将说话人分离任务控制在 15 分钟以内，因为较长的录音可能导致截断、说话人过度切分以及时间戳漂移。\n\n在实时转录中使用 SMART 模式时，应使用手动端点检测（manual endpointing）而非自动语音活动检测，以免自然停顿过早地切断一段完整的话语。",
+ "source_sha256": "9e7917756db070e5239c857e7865f7d8d0ad00d1b790b8cd98c781d0655f8278",
+ "summary": "Gemini Transcribe 1 和 Gemini Transcribe Live 1 现已通过 Gemini API、Google AI Studio 和 Gemini for business 提供。批处理模型与实时模型适用于不同的转录工作流。",
+ "title": "谷歌将 Gemini Transcribe 模型推向其开发者平台",
+ "translated_at": "2026-12-17",
+ "translation": "machine"
+}

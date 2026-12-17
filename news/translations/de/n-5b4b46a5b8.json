@@ -1,0 +1,11 @@
+{
+ "id": "n-5b4b46a5b8",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Eine vorab aufgezeichnete Datei wird über GenerateContent an `gemini-transcribe-1` gesendet, oder man verwendet die Interactions API mit `background=True` für die Verarbeitung langer Aufnahmen.\n\nFür Mikrofoneingaben verbindet man sich mit der Gemini Live API und `gemini-transcribe-live-1`, streamt kleine Audio-Chunks und verarbeitet Zwischen- und Endergebnis-Nachrichten getrennt.\n\nVor dem Senden von Audio sollte auf die Nachricht `setup_complete` der Live API gewartet werden. Anschließend wird die Session-Wiederaufnahme aktiviert, wenn kontinuierliches Streaming eine einzelne Zehn-Minuten-Verbindung überschreiten muss.\n\nDas Batch-Modell verwenden, wenn wortgenaue Zeitstempel oder Sprecherdiarisierung benötigt werden. Live-Streaming bietet diese nur im Batch-Modus verfügbaren Funktionen nicht.\n\nDiarisierungsaufträge auf 15 Minuten oder weniger beschränken, da längere Aufnahmen zu Abschneiden, übermäßiger Sprecheraufteilung oder Zeitstempel-Drift führen können.\n\nBei Verwendung des SMART-Modus in der Live-Transkription manuelles Endpointing statt automatischer Sprachaktivitätserkennung verwenden, damit natürliche Pausen einen gesprochenen Gedanken nicht vorzeitig zerteilen.",
+ "source_sha256": "d3d91e8647b24604bbe4dbafe247d0c069961c51fa63d1dd05eecc5c950833cb",
+ "summary": "Google hat ein Batch-Transkriptionsmodell für aufgezeichnete Audiodaten und ein Live-Modell für Streaming-Audio veröffentlicht. Das dokumentierte Batch-Limit beträgt acht Stunden, während die Sprecherdiarisierung für acht Sprecher auf Aufnahmen unter 15 Minuten beschränkt ist.",
+ "title": "Google veröffentlicht Gemini Transcribe 1 und Gemini Transcribe Live 1",
+ "translated_at": "2026-12-17",
+ "translation": "machine"
+}
