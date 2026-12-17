@@ -1,0 +1,11 @@
+{
+ "id": "n-19a6e26dee",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "选择托管版 Ideogram 4.6：当需要 API 操作，且任何规模的公司都需要商用时使用；当需要本地执行或微调时，选择 Dev。\n\n对于 Dev，安装仓库软件包，接受受限的 Hugging Face 模型许可证，使用 Hugging Face 进行身份验证，然后运行推理脚本。\n\n进行编辑时，传入参考图像并描述一项所需更改；将结果作为下一张参考图像回填，用于多步骤工作流。\n\n进行文生图时，省略参考图像并设置宽度和高度；当需要更精细的构图控制时，使用结构化 JSON 描述或本地 magic prompt 选项。\n\n在 ComfyUI 中，使用原生的文生图或图像编辑模板，并使用 Ideogram 4 Scheduler 设置来运行 12 步、无 CFG 的工作流。\n\n每次只做一处聚焦的编辑，说明必须保持不变的内容，检查结果，然后将该结果用作下一张源图像。\n\n若要对构图、版式、配色和排版实现最强的控制，请使用结构化 JSON 提示词；当需要让用户的确切措辞原样传达给模型时，请关闭 magic prompt。\n\n使用官方的 12 步、无 CFG 基础工作流；LoRA 推理是一个独立的工作流，不应假定其设置与基础模型一致。\n\n部署前请检查权重许可证：代码采用 Apache-2.0 许可，但模型权重另有收入和托管服务方面的限制。",
+ "source_sha256": "a2483f8c1765e0ef00a9b5eb93f10c845b46f0d2dca8d6dba91416f21dfa1681",
+ "summary": "Ideogram 4.6 Dev 是 Ideogram 4.6 的本地开放权重版本，面向本地推理和 LoRA 工作。其可用的 checkpoint 与托管的 Precise Edit 系统不同，因此结果不必与应用或 API 一致。",
+ "title": "Ideogram 4.6 Dev AMA 厘清 LoRA 与模型范围",
+ "translated_at": "2026-12-17",
+ "translation": "machine"
+}

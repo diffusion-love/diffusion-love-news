@@ -1,0 +1,11 @@
+{
+ "id": "n-097ba76b22",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "在 Apple Silicon 上安装带 MLX 扩展的上游软件包，然后初始化共享的 MusicCoCa 和 SpectroStream 资源。\n\n下载 MRT3 audio-to-audio 检查点，提供输入音频文件，并选择风格提示和目标角色，例如 bass。\n\n如需实时伴奏，请使用 Hello A2A 示例应用或 Python 实时 audio-to-audio 示例，但需先确认机器满足实时硬件要求。\n\n从模型卡片建议的采样值开始：temperature 1.0、top-k 30、风格引导 1.4、输入音频引导 0.6、角色引导 3.6；聆听时每次只调整一个控件。\n\n应将角色视为伴奏任务，而非生成完整歌曲的请求：可将 bass、drums、other 或其文档中列出的组合与你自己的输入搭配使用。\n\n在规划实时方案之前，请先确认实时适用性；维护中的兼容性表格将 MRT3 流式处理限制在部分 Apple Silicon Pro 或 Max 系统上，而文档中为 NVIDIA 提供的是离线 Python 推理。",
+ "source_sha256": "40fa45973829b7d36f7758b22e62ae6756c02f9cb4921655776694ed6465301d",
+ "summary": "Magenta RealTime 3 结合了 SpectroStream、MusicCoCa 以及一个 2.3B 编码器-解码器模型，可根据实时或录制的音频在本地生成同步伴奏。",
+ "title": "Magenta RealTime 3 开放本地 audio-to-audio 伴奏功能",
+ "translated_at": "2026-12-17",
+ "translation": "machine"
+}

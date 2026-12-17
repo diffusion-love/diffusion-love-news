@@ -1,0 +1,11 @@
+{
+ "id": "n-047562872f",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "克隆代码仓库，创建其 Python 3.11 环境，安装与 CUDA 版本匹配的 PyTorch 及列出的依赖项。\n\n将 Wan2.2-TI2V-5B 的两个基础组件以及 WearAct-480p 检查点下载到文档规定的权重目录结构中。\n\n使用源视频、服装参考图像、提示词、基础模型路径和 WearAct 检查点运行 inference/main.py；随附的 15 秒示例可作为初始输入集。\n\n如需交互式使用，可在单 GPU 模式下启动 demo/run.sh，以获得轻量级的 480p 配置；若要获得报告中的全速配置，则使用文档规定的五 GPU 模式。\n\n本地复现请使用已发布的 480p 检查点，不要将其等同于单独提供的 720p 托管演示。\n\nflash-attn 仅作为可选的加速组件安装；文档中的推理和演示流程可改用 PyTorch SDPA。运行基准评分时需保证 ffmpeg 可用。\n\n在诊断质量回归之前，请先拉取仓库的最新版本，因为 12 月 11 日的修复更正了此前被忽略的因果（causal）配置项。\n\n将基准生成与评分分开进行：已发布的评分命令需要 Gemini API 密钥，并会将输出发送至所选的 VLM 评估器。",
+ "source_sha256": "80cc602395550c23294f54dee57a21ceb4486a21bd5092c35d102720ba491e66",
+ "summary": "WearAct 发布了因果视频虚拟试穿的代码和 480p 检查点；仓库明确将其与单独的 720p 托管演示区分开，并记录了针对早期克隆版本的配置修复。",
+ "title": "WearAct 流式视频虚拟试穿发布",
+ "translated_at": "2026-12-17",
+ "translation": "machine"
+}
