@@ -2,9 +2,10 @@
  "id": "n-ef90634800",
  "lang": "de",
  "model": "claude-haiku-5-5",
- "source_sha256": "3cd923bd8dfd8302e16d0b0c085386408d577257905dad43674b20750929cda8",
- "summary": "In internen Tests mit 129 realen Go-Backend-Aufgaben, die anhand versteckter Tests bewertet wurden, löste DeepSeek V4.1 Flash 1214 87,6 % der Aufgaben bei Kosten von 0,13 $ pro gelöster Aufgabe und lag damit vor Gemini 4 Neon und allen getesteten OpenAI-Modellen. Nur Claude Opus 5.5 (92,2 %, 1,01 $ pro Aufgabe), Claude Fable 5.1 (89,1 %, 3,90 $) und Gemini 4 Argon (88,4 %, 2,43 $) erzielten höhere Werte. Auf einer Teilmenge von 30 XHard-Aufgaben löste es 25 (83,3 %) und lag damit nur hinter Claude Opus 5.5 (86,7 %). GPT-6.3 Astra erreichte im Vergleich am selben Tag 84,5 % bei 0,91 $ pro gelöster Aufgabe.",
- "title": "DeepSeek V4.1 Flash 1214 schlägt Gemini 4 Neon und OpenAI-Modelle in internen Go-Coding-Tests",
- "translated_at": "2026-12-18",
+ "research_notes": "Prüfe die Model Card von DeepSeek-V4.1-Flash-1214 und lade die offenen Gewichte herunter (552B Gesamtparameter, Sparse-Attention-MoE mit 8B aktiven Eingabe- und 16B aktiven Ausgabeparametern, 1M-Kontext sowie multimodale Unterstützung für Bild und Text).\n\nPrüfe die DeepSeek-API-Updates auf Endpunkt-Parameter und Unterstützung für parallele Tool-Aufrufe, wenn du das Modell über die gehostete API einbindest.\n\nAktualisiere für lokale Inferenz oder Inferenz in einem privaten Cluster SGLang um die Routing-Beschränkung auf 22 Experten über 19 Layer, damit kurze Prompts keine versprengten Token oder Neustarts mitten im Satz auslösen.\n\nStelle selbst gehostete oder Private-Cluster-Workloads von DeepSeek V4.1 Flash 1214 auf einem gepatchten SGLang-Release bereit, das verhindert, dass Nicht-BOS-Token an die 22 betroffenen Experten über 19 Layer geroutet werden, bevor kurze Nutzerprompts verarbeitet werden.\n\nNutze parallele Tool-Aufrufe für mehrstufige Coding- und Computer-Use-Workflows, um Agent-Round-Trips und die Latenz der gesamten Aufgabe zu reduzieren, ohne die Anzahl der Ausgabe-Token zu erhöhen.",
+ "source_sha256": "0915dd1de95f27579d2fc6c7a301b42b9e37a826fa94847712a713df9bd1b980",
+ "summary": "Öffentliche Quellen in diesem Paket berichten für DeepSeek V4.1 Flash 1214 Ergebnisse von 61,1 % auf Terminal-Bench 4.1 (gegenüber 39,2 % beim vorherigen Release 1017), 83,3 % auf dem Offline-Subset von OSWorld V2.1 und 65,7 % auf THU-ResearchMath (gegenüber 42,7 %). Gemeldete private Coding-Tests für Go-Backends mit 129 Aufgaben sowie Kostenvergleiche pro Aufgabe sind durch öffentliche Dokumentation nicht belegt.",
+ "title": "Behauptungen zu Coding-Benchmarks von DeepSeek V4.1 Flash 1214 sind nicht unabhängig öffentlich überprüft",
+ "translated_at": "2026-12-19",
  "translation": "machine"
 }

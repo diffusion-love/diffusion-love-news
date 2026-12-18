@@ -2,9 +2,10 @@
  "id": "n-bb4252901d",
  "lang": "ko",
  "model": "claude-haiku-5-5",
- "source_sha256": "e6d43f3884271479cd5740f0ac1ee9b7ba187e6907215d91b331804c9f61d843",
- "summary": "DeepSeek는 12월 14일 Hugging Face에서 MIT 라이선스 기반 오픈 웨이트로 V4.1-Flash-1214를 공개했습니다. 자체 보고된 Terminal Bench 4.1 점수는 39.2에서 61.1로 올랐으며, GPT-6.2 Sol의 61.5에 근접합니다. Tsinghua 연구용 수학 점수는 42.7에서 65.7로 상승했습니다. API 가격은 그대로 유지되어 입력 100만 토큰당 $0.30, 출력 100만 토큰당 $1.20이며, API는 Claude Code와 함께 사용할 수 있는 Anthropic 호환 엔드포인트를 제공합니다.",
- "title": "DeepSeek, MIT 라이선스의 오픈 웨이트 V4.1-Flash-1214 공개...터미널 벤치마크에서 큰 폭의 향상",
- "translated_at": "2026-12-18",
+ "research_notes": "DeepSeek API에서 deepseek-v4.1-flash 모델 ID를 호출하거나(1214 체크포인트로 라우팅됨), Anthropic SDK 클라이언트가 DeepSeek의 Anthropic 호환 엔드포인트를 가리키도록 설정하고 병렬 도구 호출을 활성화하면 다단계 에이전트 루프에 활용할 수 있습니다.\n\nMIT 라이선스 모델 가중치는 deepseek-ai/DeepSeek-V4.1-Flash-1214 Hugging Face 저장소에서 내려받아 로컬 또는 자체 호스팅 추론에 사용할 수 있습니다.\n\n병렬 도구 호출을 활성화하면 모델이 독립적인 하위 작업을 한 턴에 함께 디스패치하므로, 출력 길이를 늘리지 않으면서 도구 호출 왕복 횟수와 전체 소요 시간을 줄일 수 있습니다.\n\n장기 호흡의 코딩 작업이나 백그라운드 컴퓨터 사용(computer-use) 작업에는 명시적인 에이전트 프레임워크와 함께 사용하고, 배치 실행은 비피크 시간대 API로 옮겨 반값 요금을 활용하세요.",
+ "source_sha256": "f0f534544e165d0ba9bad07594a32833ed8e58b1502621c6ac44a3a4ede4f9c4",
+ "summary": "DeepSeek-V4.1-Flash-1214는 텍스트와 이미지 입력을 받아 텍스트를 출력하며 1M 토큰 컨텍스트 윈도우를 제공하는 멀티모달 Mixture-of-Experts(MoE) 추론 백본 모델입니다. 이전 V4.1-Flash-1017 체크포인트를 대신하여 deepseek-v4.1-flash API 모델 문자열에서 자동으로 드롭인(drop-in) 교체 역할을 하며, 네이티브 병렬 도구 호출 기능으로 출력 길이는 비슷하게 유지하면서 전체 완료 시간과 도구 호출 왕복 횟수를 줄입니다.",
+ "title": "DeepSeek-V4.1-Flash-1214, deepseek-v4.1-flash 아래에서 1017 체크포인트를 대체",
+ "translated_at": "2026-12-19",
  "translation": "machine"
 }

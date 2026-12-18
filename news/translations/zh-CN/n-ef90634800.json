@@ -2,9 +2,10 @@
  "id": "n-ef90634800",
  "lang": "zh-CN",
  "model": "claude-haiku-5-5",
- "source_sha256": "3cd923bd8dfd8302e16d0b0c085386408d577257905dad43674b20750929cda8",
- "summary": "在对 129 项真实 Go 后端任务的内部测试中（使用隐藏测试评分），DeepSeek V4.1 Flash 1214 解决了 87.6% 的任务，每个成功解决的任务成本为 0.13 美元，领先于 Gemini 4 Neon 以及所有受测的 OpenAI 模型。仅有 Claude Opus 5.5（92.2%，每个任务 1.01 美元）、Claude Fable 5.1（89.1%，3.90 美元）和 Gemini 4 Argon（88.4%，2.43 美元）得分更高。在一个包含 30 项任务的 XHard 子集上，它解决了 25 项（83.3%），仅次于 Claude Opus 5.5（86.7%）。在同日对比中，GPT-6.3 Astra 得分为 84.5%，每个成功解决的任务成本为 0.91 美元。",
- "title": "DeepSeek V4.1 Flash 1214 在内部 Go 编程测试中击败 Gemini 4 Neon 和 OpenAI 模型",
- "translated_at": "2026-12-18",
+ "research_notes": "查阅 DeepSeek-V4.1-Flash-1214 模型卡并下载开源权重（总参数 552B 的稀疏注意力 MoE，输入激活参数 8B，输出激活参数 16B，1M 上下文，支持图像/文本多模态）。\n\n通过托管 API 集成该模型时，请查看 DeepSeek API 更新中的端点参数和并行工具调用支持情况。\n\n若进行本地或私有集群推理，请更新 SGLang 以纳入 22 个专家、跨 19 层的路由约束，使短提示不会触发杂散 token 或句中重新开始。\n\n在提供短用户提示服务之前，请在已打补丁的 SGLang 版本上部署自托管或私有集群的 DeepSeek V4.1 Flash 1214 工作负载，该版本会阻止非 BOS token 路由至跨 19 层的 22 个受影响专家。\n\n在多步编程和计算机使用工作流中使用并行工具调用，以减少智能体往返次数和端到端任务延迟，同时不增加输出 token 数量。",
+ "source_sha256": "0915dd1de95f27579d2fc6c7a301b42b9e37a826fa94847712a713df9bd1b980",
+ "summary": "本条新闻所引公开资料显示，DeepSeek V4.1 Flash 1214 在 Terminal-Bench 4.1 上得分 61.1%（上一版 1017 为 39.2%），在 OSWorld V2.1 离线子集上得分 83.3%，在 THU-ResearchMath 上得分 65.7%（上一版为 42.7%）。而据报道的私有 129 项 Go 后端编程测试及每任务成本对比，尚未得到公开文档佐证。",
+ "title": "DeepSeek V4.1 Flash 1214 编程基准测试结果缺乏独立公开验证",
+ "translated_at": "2026-12-19",
  "translation": "machine"
 }

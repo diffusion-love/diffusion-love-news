@@ -2,9 +2,10 @@
  "id": "n-bb4252901d",
  "lang": "fr",
  "model": "claude-haiku-5-5",
- "source_sha256": "e6d43f3884271479cd5740f0ac1ee9b7ba187e6907215d91b331804c9f61d843",
- "summary": "DeepSeek a publié V4.1-Flash-1214 le 14 décembre, avec des poids ouverts sous licence MIT sur Hugging Face. Son score auto-déclaré sur Terminal Bench 4.1 est passé de 39.2 à 61.1, proche des 61.5 de GPT-6.2 Sol, et son score en mathématiques de recherche de Tsinghua est passé de 42.7 à 65.7. Le tarif de l'API reste inchangé, à $0.30 par million de tokens en entrée et $1.20 par million de tokens en sortie, et l'API propose un point de terminaison compatible avec Anthropic pour une utilisation avec Claude Code.",
- "title": "DeepSeek publie V4.1-Flash-1214, un modèle à poids ouverts sous licence MIT, avec de fortes progressions sur les benchmarks de terminal",
- "translated_at": "2026-12-18",
+ "research_notes": "Appelez l'identifiant de modèle deepseek-v4.1-flash sur l'API DeepSeek (qui route vers le checkpoint 1214) ou pointez les clients SDK Anthropic vers le point de terminaison compatible Anthropic de DeepSeek, et activez les appels d'outils parallèles pour les boucles d'agent en plusieurs étapes.\n\nTéléchargez les poids du modèle, sous licence MIT, depuis le dépôt Hugging Face deepseek-ai/DeepSeek-V4.1-Flash-1214 pour une inférence locale ou auto-hébergée.\n\nActivez l'appel d'outils parallèle afin que le modèle lance les sous-tâches indépendantes en un seul tour, ce qui réduit le nombre d'allers-retours d'appels d'outils et la durée d'exécution réelle, sans allonger inutilement les sorties.\n\nAssociez le modèle à un framework d'agent explicite pour les tâches longues de programmation ou les tâches d'utilisation de l'ordinateur en arrière-plan, et reportez les exécutions par lots aux heures creuses de l'API pour bénéficier du tarif à moitié prix.",
+ "source_sha256": "f0f534544e165d0ba9bad07594a32833ed8e58b1502621c6ac44a3a4ede4f9c4",
+ "summary": "DeepSeek-V4.1-Flash-1214 est un modèle de raisonnement multimodal de type Mixture-of-Experts, qui accepte en entrée du texte et des images, produit du texte en sortie et offre une fenêtre de contexte de 1M jetons. Il sert de remplacement direct automatique pour l'identifiant de modèle deepseek-v4.1-flash de l'API, en lieu et place du checkpoint V4.1-Flash-1017 précédent. Son appel d'outils parallèle natif réduit la durée d'exécution réelle et le nombre d'allers-retours d'outils, tout en conservant des longueurs de sortie comparables.",
+ "title": "DeepSeek-V4.1-Flash-1214 remplace le checkpoint 1017 sous deepseek-v4.1-flash",
+ "translated_at": "2026-12-19",
  "translation": "machine"
 }
