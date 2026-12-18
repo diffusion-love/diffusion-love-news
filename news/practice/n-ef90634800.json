@@ -1,0 +1,6 @@
+{
+ "schema_version": "practice-note-v1",
+ "news_id": "n-ef90634800",
+ "title": "In practice",
+ "text": "DeepSeek V4.1 Flash 1214 has a short-prompt defect that the October 1017 release does not. On trivial prompts without reasoning, the model can cut a reply off mid-phrase and restart it: a plain \"hi\" on the official DeepSeek API produced a repeated greeting in 6 of 10 runs. Counting from 1 to 20 with spaces broke in 21 of 25 runs, where 1017 gave a clean sequence every time, with stray Python \"import\" lines or digits of π inserted after \"1 2 3\", and a short JSON prompt lost the token \"true\" after {\"ok\":. The suspected cause is that the router sends ordinary mid-sentence tokens to the experts that serve the beginning-of-document token <bos>, inflating their vectors roughly 100 times. The defect is in the 1214 weights and appears on the DeepSeek API, on Alibaba Cloud, and in local runs, so self-hosters will need a fix in the inference engine."
+}
