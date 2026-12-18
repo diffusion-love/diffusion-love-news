@@ -3958,6 +3958,10 @@
   "summary": "Am 01.08.2026 verzeichnete diese Meldung die Arbeit „Interactive Generative Motion Editing via Scheduled Inpainting“ von Disney Research, verlinkt über deren Studios-Website. Der beigefügte Videolink deutet darauf hin, dass die Arbeit eine visuelle Demonstration des Ansatzes zur Bewegungsbearbeitung enthielt.",
   "title": "Disney Research dokumentiert interaktive generative Bewegungsbearbeitung per geplantem Inpainting"
  },
+ "n-78129a34f3": {
+  "summary": "Anthropic hat Rattle veröffentlicht, eine Forschungssprache für Systemprogramme mit Rust-artiger Syntax, einem auf Polonius basierenden Borrow Checker und einem selbst-hostenden Compiler, der auf x86-64 Linux ohne glibc abzielt. Seine Beweise werden von AnTT geprüft, einem minimalen Kern einer abhängigen Typentheorie. Das verifizierte O3-Backend soll mit LLVM O3 konkurrieren. Die Veröffentlichung ist eine Forschungsvorschau ohne Paketmanager und ohne Verifikation von Code, der über FFI aufgerufen wird.",
+  "title": "Anthropic veröffentlicht Rattle, eine formal verifizierte Forschungssprache für Systemprogramme"
+ },
  "n-782f0991a7": {
   "summary": "Am 2026-03-18 erfasste die Entwicklungslinie Doodles Stoodio den öffentlichen Endpunkt https://stoodio.doodles.app/. Dies ist ein datierter öffentlicher Bezugspunkt für das Projekt, doch die gesicherten Belege benennen weder einen Start noch eine Funktionsänderung oder eine operative Wirkung.",
   "title": "Öffentlicher Webendpunkt von Doodles Stoodio erfasst"
@@ -4051,6 +4055,10 @@
   "research_notes": "Klonen Sie das Benchmark-Release, installieren Sie dessen angeheftete Abhängigkeiten, konfigurieren Sie den Endpunkt des Kollegenmodells und führen Sie die mitgelieferte Umgebungsprüfung aus, bevor Sie die Task-Images abrufen.\n\nStarten Sie eine Zuweisung, geben Sie dem Agenten nur den MCP-Server des Benchmarks und beenden Sie die Zuweisung anschließend. Prüfen Sie danach die Bewertung im frischen Container und den Ausführungsstatus.\n\nVerwenden Sie den Datensatzindex, um Aufgabenbeschreibungen und Metadaten einzusehen. Führen Sie Zuweisungen jedoch mit dem vollständigen Release aus, da die Datensatztabelle allein keine Laufzeit- und Arbeitsplatzressourcen enthält.\n\nVergleichen Sie die vollständige Lösungsquote einer Aufgabe mit den F2P- und P2P-Raten. Ein hoher Teilwert bei den Tests belegt nicht, dass ein Agent die gesamte Zuweisung geliefert hat.\n\nFühren Sie vor einer Evaluation die mitgelieferten Kontrollläufe mit Basislinie und Referenzlösung aus, sodass F2P-Knoten auf der Basislinie fehlschlagen und alle Knoten auf der Gold-Lösung bestehen.\n\nHalten Sie Anforderungsermittlung, Implementierung, Verifikationsnachweise und die abschließende Übergabe miteinander verknüpft. Die Studie identifiziert Verluste entlang dieser Kette als Zuverlässigkeitsgrenze.",
   "summary": "Die Preprint-Studie zu einem Benchmark von TokenWave AI berichtet für die beiden führenden evaluierten Systeme eine vollständige Aufgabenlösungsquote von unter 8 %, obwohl die F2P-Testquoten bei rund 63 % liegen.",
   "title": "SWE-CoWork trennt partiellen Programmierfortschritt von abgeschlossener Arbeit"
+ },
+ "n-7b425b643e": {
+  "summary": "Apple hat den Code und die Gewichte für FLiTo veröffentlicht, ein Modell für maschinelles Lernen, das aus einem einzelnen Bild 3D-Objekte erzeugt. Das Modell läuft lokal, und seine Ein-Schritt-Version benötigt 3,2 Sekunden auf einem MacBook mit M5-Chip und 0,2 Sekunden auf einem Nvidia-B200-Beschleuniger.",
+  "title": "Apple veröffentlicht FLiTo, ein Modell, das 3D-Objekte aus einem einzigen Bild erzeugt"
  },
  "n-7b5b33ee4d": {
   "research_notes": "Den gesamten Lebenszyklus eines Agenten verwalten: Aufnahme, Erstellung, Ersteinrichtung, Prüfung der Fähigkeiten, Abnahmetests, Betrieb, Bewertung, Änderung, Aussetzung und Löschung.\n\nJedem Agenten eine Kennung sowie aufgabenspezifische Daten- und Aktionsberechtigungen zuweisen und anschließend Aktivität, Ausgabequalität, Protokolle, Sicherheitsrisiken und Kosten zentral überwachen.\n\nAgenten die Erstbearbeitung übernehmen lassen, ungelöste Entscheidungen und Notabschaltungen jedoch Menschen vorbehalten.\n\nAbnahmetests und eine menschliche Freigabe verlangen, bevor einem KI-Mitarbeiter Aufgaben zugewiesen werden.",
@@ -4283,6 +4291,10 @@
   "summary": "Google hat für die Gemini-App unter macOS eine Computer-Use-Funktion eingeführt. Damit kann der KI-Assistent mehrstufige Desktop-Aufgaben in einem isolierten Hintergrundfenster ausführen, ohne dem Nutzer den Mauszeiger zu entziehen.",
   "title": "Google bringt Computer Use im Hintergrund in Gemini für Mac"
  },
+ "n-820a3e35e5": {
+  "summary": "OpenAI hat ChatGPT um Live-Video-Chat erweitert. Ermöglicht wird die Funktion durch ein neues Modell, GPT-Live-1.2.",
+  "title": "OpenAI bringt Live-Video-Chat zu ChatGPT"
+ },
  "n-8234a5f861": {
   "research_notes": "Lege einen QwenCloud/Model-Studio-Workspace an und bewahre dessen langlebigen API-Schlüssel auf dem Anwendungsserver auf.\n\nÖffne eine regionale WebSocket-Verbindung mit der Modell-ID `qwen3.8-livetranslate-flash-realtime` und warte auf `session.created`, bevor du `session.update` sendest.\n\nLege die Zielsprache und `output_modalities` fest; für reine Audioeingabe verwende Audio, und aktiviere Audio plus Video nur dann, wenn visueller Kontext benötigt wird.\n\nStreame Audio mit `input_audio_buffer.append`, verarbeite `response.text.delta` bzw. `response.audio_transcript.delta` in der richtigen Reihenfolge und dekodiere Audio-Chunks, wenn Sprachausgabe aktiviert ist.\n\nSende nach dem letzten Audio `session.finish` und halte die Verbindung offen, bis `session.finished` eintrifft.\n\nBewahre langlebige API-Schlüssel auf dem Server auf; bette sie nicht in eine Browser- oder Mobile-Anwendung ein.\n\nWarte auf `session.updated`, bevor du Medien sendest, und betrachte Server-Ereignisse statt einer erfolgreichen Verbindung als Abschlusssignal.\n\nVerwende das 3.8-spezifische Ereignisschema und nicht die Request-Felder von Qwen3.5 oder Omni; die dokumentierten Feldnamen unterscheiden sich.\n\nFür den standardmäßigen PCM-Pfad von 3.8 liefere Eingabe mit 16 kHz und gib übersetzte Audiodaten als 24-kHz-PCM wieder; verwende in Mikrofon-Demos Kopfhörer, damit übersetzte Sprache nicht erneut in die Eingabe gelangt.\n\nVerwende eine kleine, kuratierte Hotword-Liste für feste Terminologie; der Leitfaden empfiehlt höchstens 1.000 Hotwords.",
   "summary": "Qwen3.8-LiveTranslate unterstützt sprecherbewusste Übersetzung und das Klonen der Quellstimme für übersetzte Sprachausgabe; gesprochene Ausgabe ist auf 29 Sprachen beschränkt.",
@@ -4380,6 +4392,10 @@
   "summary": "Am 28.07.2026 verknüpfte der Eintrag MagicMakeup Transfer mit der Projektwebsite, dem Quellcode-Repository und der gehosteten Modellseite. Damit ist ein wesentlicher öffentlicher Zugangspunkt zu den Forschungs-, Implementierungs- und Modellressourcen des Projekts gegeben. Die vorliegenden Belege lassen weder eine bestimmte Release-Version noch eine konkrete Fähigkeitsaussage erkennen.",
   "title": "MagicMakeup Transfer: Öffentliche Projektressourcen verlinkt"
  },
+ "n-8474cdace1": {
+  "summary": "Google DeepMind hat Gemini Helium vorgestellt, das für Workloads mit hohem Datenvolumen und parallele Sub-Agenten positioniert ist und nicht auf Spitzenplätze in Bestenlisten zielt. Das Unternehmen nennt rund 40 % weniger Output-Token, 20–30 % niedrigere Coding-Kosten, die 2x höhere Coding-Geschwindigkeit, ein 1M-Token-Kontextfenster sowie Preise von 1,50 $ bzw. 7,50 $ pro 1M Input- bzw. Output-Token. Diese Angaben sind nicht unabhängig überprüft. Helium ist über die Gemini API, AI Studio, Google Antigravity, die Gemini-App sowie AI Mode für Pro- und Ultra-Abonnenten verfügbar.",
+  "title": "Google DeepMind veröffentlicht Gemini Helium, ein kostengünstigeres Modell für agentische Aufgaben mit hohem Datenvolumen"
+ },
  "n-847cb9af42": {
   "research_notes": "Installieren Sie die offizielle Implementierung und die aufgeführten Abhängigkeiten in einer Umgebung mit Python 3.10.\n\nLaden Sie das Basismodell Wan2.1-T2V-1.3B und die Mask-Forcing-Checkpoints in die dokumentierten Modellpfade des Repositorys herunter.\n\nFühren Sie den mitgelieferten Einstiegspunkt für die chunk-weise Inferenz aus; betrachten Sie die Integration des Trainings als nicht verfügbar, bis der versprochene Trainingscode veröffentlicht wird.\n\nWenden Sie bei einer bestehenden DMD-Trainingspipeline das Dual-Noise-Masking nur im Self-Rollout an und behalten Sie das geplante Entrauschungsverfahren zur Inferenzzeit bei.\n\nBewerten Sie visuelle Qualität und Bewegung gemeinsam, wenn Sie die Maske abstimmen: Die angegebene Standardeinstellung verwendet ein Mask Ratio von 0.2 und ein Timestep-Fenster von 250, während andere Einstellungen Bewegungsdynamik gegen Werte der visuellen Qualität abwägen.\n\nVerwenden Sie unabhängig gesampelte räumliche und zeitliche Masken statt einer einzigen Maske über den gesamten Rollout, wenn Sie der angegebenen Standardkonfiguration folgen.\n\nBetrachten Sie nicht jeden Anstieg einer Bewegungsmetrik als Qualitätsverbesserung: Die Autoren berichten, dass der Dynamic-Degree-Score von LongLive in einem chunk-weisen Ergebnis gesunken ist, obwohl sich ihre übrigen berichteten Metriken verbessert haben.",
   "summary": "Das offizielle Mask-Forcing-Repository stellt Wan2.1-T2V-1.3B-Checkpoints und Anleitungen für die chunk-weise Inferenz bereit; der Trainingscode steht weiterhin aus.",
@@ -4446,6 +4462,10 @@
   "research_notes": "Comfy Desktop installieren, eine lokale Version oder Comfy Cloud auswählen und ComfyUI öffnen.\n\nEinen Checkpoint in den Checkpoints-Ordner von ComfyUI legen, einen Workflow erstellen oder laden, dessen Knoten verbinden, Prompts eingeben und den Workflow ausführen.\n\nModelldateien im konfigurierten Checkpoints-Ordner ablegen und die Modellordner aktualisieren, nachdem eine Datei in einer laufenden Installation hinzugefügt wurde.\n\nMit einem kleinen, nachvollziehbaren Text-zu-Bild-Workflow beginnen, bevor modellspezifische oder benutzerdefinierte Knoten hinzugefügt werden.",
   "summary": "ComfyUI v0.48.2 aktualisiert das gebündelte Workflow-Vorlagen-Paket von Version 0.11.131 auf 0.11.132.",
   "title": "ComfyUI v0.48.2 veröffentlicht"
+ },
+ "n-86a902c92d": {
+  "summary": "Die Entwickler von Claude Code bei Anthropic haben eine überarbeitete Anleitung veröffentlicht. Sie argumentiert, dass für Modelle, die stundenlang autonom arbeiten, die Konfiguration der Arbeitsumgebung inzwischen wichtiger ist als die Prompts. Die zehn Empfehlungen umfassen das Kürzen von CLAUDE.md, die Vermeidung emphatischer Formulierungen wie IMPORTANT und MUST, das Ausführen von /doctor prompt-audit nach jedem Modellwechsel und die Nutzung von Auto Mode. In einem Experiment von Anthropic bemerkten Menschen nur 14 % der absichtlich eingefügten gefährlichen Befehle, während die automatisierte Prüfung 89 % blockierte.",
+  "title": "Anthropic veröffentlicht aktualisierte Best Practices für Claude Code bei autonomer Arbeit"
  },
  "n-86aed8a8fa": {
   "research_notes": "Senden Sie eine vorab aufgezeichnete Datei über GenerateContent an `gemini-transcribe-1`, oder verwenden Sie die Interactions API mit `background=True` für die Verarbeitung langer Aufnahmen.\n\nFür Mikrofoneingaben verbinden Sie sich mit der Gemini Live API und `gemini-transcribe-live-1`, streamen kleine Audio-Chunks und verarbeiten Zwischenergebnisse (interim) und finale Transkript-Nachrichten getrennt.\n\nWarten Sie auf die Nachricht `setup_complete` der Live API, bevor Sie Audio senden. Aktivieren Sie anschließend die Session-Resumption, wenn kontinuierliches Streaming länger als eine einzelne Verbindung von zehn Minuten dauern muss.\n\nVerwenden Sie das Batch-Modell, wenn Wort-Zeitstempel oder Sprecherdiarisierung erforderlich sind; Live-Streaming unterstützt diese batch-spezifischen Funktionen nicht.\n\nBegrenzen Sie Diarisierungsjobs auf höchstens 15 Minuten, da längere Aufnahmen zu Abschneidungen, einer übermäßigen Aufteilung von Sprechern (speaker over-splitting) und Zeitstempel-Drift führen können.\n\nBei Verwendung des SMART-Modus in der Live-Transkription sollten Sie manuelles Endpointing statt automatischer Voice Activity Detection verwenden, damit natürliche Pausen einen gesprochenen Gedanken nicht vorzeitig unterbrechen.",
@@ -4607,6 +4627,10 @@
   "summary": "Am 18.08.2026 wurde VibeWorlding mit dem GitHub-Repository VibeWorlding-Gym und der Hugging-Face-Sammlung VibeWorlder verlinkt. Die datierten Links belegen öffentliche Fundorte für den Projektcode und die zugehörigen Modellressourcen, belegen jedoch weder ein bestimmtes Release, eine Fähigkeit, ein Ergebnis noch eine Version.",
   "title": "VibeWorlding-Ressourcen wurden auf GitHub und Hugging Face verlinkt"
  },
+ "n-8bf2b808d4": {
+  "summary": "Forscher stellen FORMA vor, einen gelernten Encoder, der eine Kendall-Formulierung für Form-Distanzen zu Size-and-Shape-Distanzen in einen einzigen Forward-Pass pro Gesichtsmesh destilliert. Die schnellste Variante berechnet paarweise Distanzen über 10.000 Meshes in etwa einer Minute, mit einem Fehler, der dem von Morphable-Model-Fits ähnelt, die mindestens zehnmal länger dauern.",
+  "title": "FORMA: gelernter Encoder für größenerhaltende Distanzen zwischen 3D-Gesichtsmeshes"
+ },
  "n-8c14423e0d": {
   "summary": "Am 27.03.2026 wurde ComfyUI-DaVinci-MagiHuman öffentlich über sein GitHub-Repository sowie eine zugehörige The-source-Referenz verlinkt. Die vorliegenden datierten Links belegen lediglich den öffentlichen Verweis; sie belegen keine Veröffentlichung, keinen Funktionsumfang, keine Version, keine Urheberschaft oder sonstige Entwicklungsdetails.",
   "title": "Öffentlicher Verweis auf ComfyUI-DaVinci-MagiHuman"
@@ -4635,6 +4659,10 @@
  "n-8cc344a285": {
   "summary": "Am 18.07.2026 veröffentlichte Decart eine öffentliche Seite zu Lucy 2.5 zusammen mit einem verlinkten öffentlichen Produktendpunkt. Dies ist eine wesentliche öffentliche Entwicklung innerhalb der Lucy-Reihe, da die datierten offiziellen Links auf eine eigenständige Version hinweisen und nicht auf eine bloße Weiterveröffentlichung. Allein anhand der angegebenen Links lassen sich jedoch weder die genauen Fähigkeiten, die Leistungsdaten, die Verfügbarkeit noch das Verhältnis zu früheren Lucy-Versionen zuverlässig bestimmen.",
   "title": "Decart hat Lucy 2.5 öffentlich vorgestellt"
+ },
+ "n-8ccc977336": {
+  "summary": "AGSoft hat Version 1.1.0 seines Tools Kandinsky Image SR Upscale veröffentlicht. Es speichert INT8-Gewichte als Q8_0 im VRAM und läuft auf 8 GB GPUs etwa 30 % schneller. Das Update ergänzt eine Auswahl für VAE-Kacheln, eine STOP-Schaltfläche, eine CPU-seitige Neuberechnung von Ähnlichkeit, Farbe und Schärfe, einen Downloader für Hugging-Face-Modelle und eine breitere Unterstützung von Bildformaten. Außerdem wird die Instruktionsbasis von AVX-512 auf AVX2 umgestellt. Auf einer RTX 5080 sank die Hochskalierung von 752×752 auf 3008×3008 (4x) von 31,2 s und 15,9 GB auf 22,0 s und 6,8 GB VRAM.",
+  "title": "AGSoft Kandinsky Image SR Upscale v1.1.0 läuft auf 8 GB GPUs, etwa 30 % schneller"
  },
  "n-8cf0d43011": {
   "evolution_summary": "FastGHA markiert einen Wandel von langsamer, subjektspezifischer Optimierung hin zu einer verallgemeinerten, Feed-Forward-basierten 3DGS-Rekonstruktion. Das Verfahren folgt auf das frühere Avat3r (2025) und ist nun mit neueren Disney-Projekten wie RelightAnyone und CANRIG für fortgeschrittene Umgebungsbeleuchtung und Rigging integriert.",
@@ -4676,6 +4704,10 @@
   "research_notes": "Den Download als Adapter-Abhängigkeit von Qwen-Image-Edit-2511 behandeln, nicht als eigenständige Installation mit 563 MB.\n\nAus der Adaptergröße keine Hardware-Mindestanforderung ableiten; die genaue Identität des Basis-Checkpoints und des Adapters im Workflow-Protokoll festhalten.",
   "summary": "Die Modellkarte von ScottzillaSystems stellt MCNL v1 als Community-Adapter für Qwen-Image-Edit-2511 vor. Der Download mit etwa 563 MB ist ein Adapter und keine vollständige Modellinstallation; das Verhalten bei breiteren Inhalten bleibt eine Angabe des Verteilers, und es wurde kein kontrollierter Funktionstest etabliert.",
   "title": "MCNL v1 ist ein Community-Adapter für Qwen-Image-Edit-2511"
+ },
+ "n-8df48bacce": {
+  "summary": "OpenAI hat Forschung zur Messung menschlicher Aufsicht über agentengestützte KI-Forschung veröffentlicht. Die Studie verfolgt die Entscheidungen zum Versuchsdesign, die Codex trifft, und wie oft Forscher diese Entscheidungen erkennen können.",
+  "title": "OpenAI misst menschliche Aufsicht über von Codex entworfene KI-Forschungsexperimente"
  },
  "n-8e078019f4": {
   "summary": "Am 27.03.2026 enthielt die Projektzeile zu MATCH einen Link auf deren kanonische Projektseite. Da weder ein ursprünglicher Quelltext noch Forschungsbelege im Datensatz vorliegen, erfasst dieser Eintrag lediglich einen öffentlichen Projektverweis und leitet daraus keine Veröffentlichung, Fähigkeit oder Ergebnis ab.",
@@ -4866,6 +4898,10 @@
   "summary": "Aktuelle macOS-Beta-Builds erlegen Drittanbieter-Tools für KI-Automatisierung einen 14-stufigen Einrichtungsprozess auf, während Apple an einem eigenen agentischen System für die Steuerung von Apps und Geräten arbeitet.",
   "title": "Apple verschärft Berechtigungen für macOS-Agenten, während das Unternehmen einen proprietären Assistenten entwickelt"
  },
+ "n-93d920e0e5": {
+  "summary": "MOSS hat das Text-to-Speech-Modell TTS-2.0-Pro-Preview zum Voice Cloning veröffentlicht, das 2,99 $ pro Million Zeichen kostet, sowie MOSS-Voice-Design 2.0, das Stimmen anhand von Beschreibungen zu Alter, Akzent, Tonhöhe, Charakter, Stil und Szene generiert und ab ¥0,20 pro 10.000 Zeichen erhältlich ist. Beide sind über die MOSS-API verfügbar. Auf Artificial Analysis belegt TTS-2.0-Pro-Preview in der Kategorie Controlled Voice mit 1249 Elo den zweiten Platz (QwenAudio4 kommt auf 1264) und in der Kategorie Provider Voice mit 1310 Elo den sechsten Platz. Außerdem kostet MOSS-TTS 2.0 Flash Preview jetzt genauso viel wie Voice-Design 2.0.",
+  "title": "MOSS veröffentlicht das Voice-Cloning-Modell TTS-2.0-Pro-Preview und das Tool Voice-Design 2.0"
+ },
  "n-93eeb937f1": {
   "research_notes": "Für das gehostete Modell die bestehende API-Integration beibehalten und das Modell auf `deepseek-flash` setzen; es wird auf die aktuelle V4.1-Flash-Version aufgelöst.\n\nFür lokale Experimente aktualisierte Versionen von Transformers und Accelerate installieren und anschließend `deepseek-ai/DeepSeek-V4.1-Flash-1017` über die dokumentierte Image-Text-to-Text-Pipeline oder den `AutoModelForCausalLM`-Pfad laden.\n\nIn gehosteten Integrationen den stabilen API-Namen `deepseek-flash` verwenden, statt den Checkpoint-Namen einzubetten. So wird die dokumentierte aktuelle Version ausgewählt, ohne das Aufrufformat zu ändern.\n\nBei Self-Hosting von einem offiziell dokumentierten Lade-Pfad in Transformers oder vLLM ausgehen, statt anzunehmen, dass eine ältere Laufzeitkonfiguration für V4 Flash unverändert funktioniert.",
   "summary": "DeepSeek dokumentiert V4.1-Flash-1017 als aktuelles Ziel hinter `deepseek-flash`; die Methode zum API-Aufruf und die Preisgestaltung bleiben unverändert.",
@@ -4886,6 +4922,14 @@
   "summary": "Die vorgelagerte Dokumentation beschreibt ein hybrides MoE-Basismodell mit 80B Parametern insgesamt und 3B aktiv pro Token, das von Grund auf trainiert wurde.",
   "title": "AliceAI-Foundation-80B-A3B-Base-Modell veröffentlicht"
  },
+ "n-942d4b58e2": {
+  "summary": "Google hat Gemini Helium veröffentlicht, ein Modell der nächsten Generation aus der Hydrogen-Linie, das kleiner ist als Neon und Carbon und für einfachere Aufgaben gedacht ist. Es wird als Analogon zu Sonnet beschrieben. Positioniert wird es als günstiger und schneller, bei guten Messwerten.",
+  "title": "Google veröffentlicht Gemini-Helium-Modell"
+ },
+ "n-9438a1564a": {
+  "summary": "Das Team für Machine-Learning-Analytik von R-Vision hat acht Konfigurationen von Qwen- und OpenAI-Modellen (fünf lokal, drei in der Cloud) anhand von 242 Testaufgaben verglichen. Die Aufgaben deckten sechs KI-Rollen in R-Vision SOAR ab: Zusammenfassung, Ranking, Suche nach verwandten Vorfällen, Retro-Search, vorläufige Urteile und KI-Chat. Der Vergleich beschreibt außerdem die Konstruktion des Testsets, die Bewertungskriterien und die Methode, mit der das Team die Verlässlichkeit der Modellausgaben überprüft hat.",
+  "title": "R-Vision vergleicht fünf lokale und drei cloudbasierte LLM-Konfigurationen für SOC-Aufgaben"
+ },
  "n-94437fe7f2": {
   "research_notes": "Vor dem Laden des Modells sollte ein aktueller Diffusers-Stack mit einer kompatiblen Transformers-Version installiert werden.\n\nDas Modell Qwen/Qwen-Image-Edit-2511 wird mit QwenImageEditPlusPipeline auf CUDA geladen. Anschließend werden die Liste der Eingabebilder und ein expliziter Bearbeitungsprompt übergeben.\n\nFür den geprüften Drittanbieter-Adapter werden die LoRA-Gewichte erst nach dem Laden des 2511-Basismodells geladen. Dabei gelten die separaten Zugangs- und Inhaltsbeschränkungen des Adapters.\n\nBei schwierigen Textkorrekturen sollte der Zielbereich markiert und eine Folge kleiner Korrekturen vorgenommen werden, statt zu erwarten, dass eine einzige Bearbeitung jedes Detail behebt.\n\nDas 2511-Modell eignet sich, wenn die Bearbeitung mehrere Quellbilder erfordert. Bildeingaben bleiben in einer Liste, auch bei einem Aufruf mit nur einem Bild in Implementierungen, die eine Listeneingabe verlangen.\n\nDie Erhaltungsbedingungen sollten explizit formuliert werden: Es sollte angegeben werden, was unverändert bleiben muss, etwa Identität, Pose, Beleuchtung, Typografie oder Hintergrund.\n\nKomplexe Transformationen sollten in zwei oder drei kleinere Bearbeitungen aufgeteilt werden, um ungewollte Abweichungen zu verringern.\n\nEs sollte nicht davon ausgegangen werden, dass ein stark quantisiertes 20B-Modell zusammen mit dem Textencoder auf 6 GB VRAM gut funktioniert. Praktiker empfehlen für anspruchsvolle Bearbeitungen eine weniger aggressive Präzisionswahl oder leistungsfähigere Hardware.",
   "summary": "Für Qwen-Image-Edit-2511 wurde ein LoRA-Adapter eines Drittanbieters mit der Kennzeichnung „Not-For-All-Audiences“ zusammen mit einer lokalen Ladeanleitung für Diffusers veröffentlicht. Laut der zugänglichen Modellkarte handelt es sich um ein dupliziertes Repository und nicht um eine offizielle Veröffentlichung von Qwen.",
@@ -4894,6 +4938,10 @@
  "n-944c22a8fe": {
   "summary": "Am 27.07.2026 enthielt die Entwicklungslinie des Pascal Editor den erfassten Link zum GitHub-Repository des Projekts. Allein auf Grundlage der versiegelten Belege ergibt sich daraus ein öffentlicher Projektverweis; dokumentiert werden dadurch jedoch weder ein Release, ein Feature, ein Eigentümerwechsel noch der Zustand des Repositorys.",
   "title": "Pascal-Editor-GitHub-Repository verlinkt"
+ },
+ "n-9471d62f39": {
+  "summary": "Forscher haben Duplex-Qwen3-4B vorgestellt, ein Full-Duplex-Sprachmodell auf Basis von Qwen3-4B-Instruct-2507, das auf einem 80-ms-Takt arbeitet und zuhören kann, während es spricht. Trainiert wurde es mit 4.237 synthetischen Gesprächen (65,8 h) sowie 1.000 synthetischen Kollisionen. Wenn es angewiesen wurde, zuerst zu sprechen, begann es in 99–100 % der zurückgehaltenen Gesprächseröffnungen innerhalb von 1 s; wenn es angewiesen wurde zu warten, begann es nie. Die Gewichte und beide Datensätze werden veröffentlicht, und das Modell ist als Basis eines quelloffenen Full-Duplex-Sprach-zu-Sprache-Modells konzipiert.",
+  "title": "Duplex-Qwen3-4B: Offenes Full-Duplex-Sprachmodell, das zuhört, während es spricht"
  },
  "n-9478ff9243": {
   "summary": "Am 16.07.2026 verwies der Grok-Build-Thread auf das öffentliche GitHub-Repository von xAI für Grok Build. Damit existiert ein datierter öffentlicher Quellenverweis zu dem Projekt, wobei der Inhalt des Repositorys und der genaue Kontext der Nachricht jedoch nicht recherchiert wurden.",
@@ -4984,6 +5032,10 @@
   "research_notes": "Gegründet von Mira Murati und Soumith Chintala; das Modell TML-Interaction-Small nutzt eine Mixture-of-Experts-Architektur mit 276 Milliarden Parametern.",
   "summary": "Eine neue Klasse von KI-Systemen von Thinking Machines Lab, die für native, multimodale Interaktion in Echtzeit konzipiert ist. Mit einer Micro-Turn-Architektur verarbeiten die Modelle Audio, Video und Text in Blöcken von 200 Millisekunden und ermöglichen gleichzeitige Wahrnehmung und Reaktion.",
   "title": "TML Interaction Models: multimodale KI in Echtzeit"
+ },
+ "n-9738ab2dfa": {
+  "summary": "Google hat Gemini Helium veröffentlicht, ein schnelleres und günstigeres KI-Modell für Programmierung, Routineabläufe und parallel arbeitende KI-Agenten. In der höchsten Denkstufe erreicht Helium auf dem Artificial Analysis Intelligence Index das Niveau von Claude Opus 5.5 bei etwa einem Drittel der Kosten.",
+  "title": "Google veröffentlicht Gemini Helium, ein schnelleres KI-Modell für Programmierung und KI-Agenten"
  },
  "n-9744e9b73c": {
   "evolution_summary": "Das Z-Image-Projekt entwickelte sich von schweren DiT-Modellen hin zur destillierten Version „Turbo“, die Detailverbesserung in Echtzeit ermöglicht. Inzwischen wurde es in das Ökosystem der „Z-Image Power Nodes“ integriert, das erweiterte Funktionen wie Detailverbesserung mit niedrigem Sigma und spezialisierte Gesichts-LoRAs unterstützt.",
@@ -5183,6 +5235,14 @@
   "summary": "Ein modernstes Modell mit 4 Milliarden Parametern, optimiert für mehrstufiges Schlussfolgern und Tool-Calling. Es nutzt kuratierte Trajektorien agentischer Aufgaben, um in spezialisierten Benchmarks die Leistung deutlich größerer Modelle zu erreichen.",
   "title": "QClaw-4B: kompaktes Sprachmodell für agentische Aufgaben"
  },
+ "n-9b172bbd1a": {
+  "summary": "Claudes Desktop-App akzeptiert Sprachbefehle jetzt in 60 Sprachen, darunter Russisch, und unterstützt Diktieren in nahezu jede Anwendung, wenn die rechte Strg-Taste (Windows) bzw. die rechte Command-Taste (Mac) gedrückt gehalten wird. Die iOS- und Android-Apps erhielten einen Simultandolmetscher, der die Beiträge beider Gesprächspartner laut vorliest; er ist derzeit nur in den Tarifen Pro, Max und Ultra verfügbar.",
+  "title": "Claude erweitert Spracheingabe und Simultanübersetzung"
+ },
+ "n-9b6164f5ac": {
+  "summary": "Forschende von General Reasoning haben Relic-Y2K-20B-Chat veröffentlicht, ein Sprachmodell mit 20 Milliarden Parametern und einem Wissensstichtag am 31. Dezember 1999. Das Modell antwortet so, als habe das 21. Jahrhundert noch nicht begonnen, und durchsucht das Internet nur nach Informationen bis zum Jahr 2000. Die Gewichte sind öffentlich verfügbar.",
+  "title": "General Reasoning veröffentlicht Relic-Y2K-20B-Chat, ein Modell, das nur mit Daten vor dem Jahr 2000 trainiert wurde"
+ },
  "n-9b8ec4a403": {
   "research_notes": "Registriere dich bei Vidu mit einem Einladungscode für neue Nutzer (VIDUQ4PV1 zum Start; VIDUQ4PV3 wurde am 10. Oktober angekündigt) und probiere Vidu Q4 Preview aus. Die Preise beginnen bei $0.014 pro Sekunde.\n\nLiefere in einem Workflow Referenzen zur Vorgabe: bis zu 15 Bildreferenzen und bis zu 3 Audioreferenzen für Charaktere, Stimmen, Welten, Kamerasprache und VFX. Wähle die Ausgabe in 2K oder 4K mit 10-Bit-Farbtiefe.\n\nFür den programmatischen Zugriff verweist das Profil von Vidu auf die API unter platform.vidu.com.\n\nNutze den niedrigen Preis pro Sekunde, um mehr Takes zu generieren und mehr Kameraideen zu testen, bis eine Einstellung funktioniert, wie Vidu vorschlägt.\n\nNutze die Referenzeingaben (Bilder und Audio), um Charaktere, Stimmen und Stil besser unter Kontrolle zu halten.",
   "summary": "Vidu hat Q4 Preview veröffentlicht, ein Flaggschiff-Videomodell mit Schwerpunkt auf ausdrucksstarker Performance, filmischer Kameraarbeit und VFX, ab $0.014 pro Sekunde. Es unterstützt bis zu 15 Bild- und 3 Audioreferenzen sowie Ausgabe in 2K/4K, und Vidu bot Einladungscodes für neue Nutzer sowie eine Guthabenaktion über 72 Stunden an.",
@@ -5205,6 +5265,10 @@
   "evolution_summary": "Der Nachrichtenbeitrag stellte Qwen-Image vor, mit Schwerpunkt auf der Darstellung von Text und konsistenter Bearbeitung, sowie verlinkten Repository-, Gewichts- und Demo-Oberflächen.",
   "summary": "Der Nachrichtenbeitrag stellte Qwen-Image vor, mit Schwerpunkt auf der Darstellung von Text und konsistenter Bearbeitung, sowie verlinkten Repository-, Gewichts- und Demo-Oberflächen.",
   "title": "Qwen-Image startet mit nativer Textdarstellung"
+ },
+ "n-9c3c70ca24": {
+  "summary": "Tencent hat DSpine2 veröffentlicht, ein Draft-Modell mit 0.6 Milliarden Parametern, das für spekulatives Decoding Token für Qwen4-35B-A3B vorschlägt. Qwen4-35B-A3B verifiziert diese anschließend in einem einzigen Schritt. Das Modell wurde auf Texten mit bis zu 128K Token trainiert und akzeptiert im Schnitt 4.02 Token pro Schritt (5.12 bei Kontexten ab 64K+). Damit übertrifft es das eingebaute Speculative-Decoding-Verfahren (2.50), DFlash2 (3.07–3.22) und DMTP (3.55) in einem Test mit 3,000 Anfragen aus acht Kategorien. Code und Gewichte sind unter Apache-2.0 als Open Source verfügbar, mit SGLang-Unterstützung.",
+  "title": "Tencent veröffentlicht DSpine2: 0.6B-Draft-Modell für spekulatives Decoding mit Qwen4-35B-A3B"
  },
  "n-9c53be0caa": {
   "research_notes": "Klonen Sie das Projekt-Repository mit git clone https://github.com/lovetimo0421/yumina-oss.git und wechseln Sie in das Verzeichnis.\n\nInstallieren Sie die Abhängigkeiten mit pnpm install unter Node.js ab Version 22.\n\nStarten Sie die lokale Engine und die Editor-Oberfläche mit pnpm start und hinterlegen Sie anschließend die Zugangsdaten für die gewünschte Modell-API oder verweisen Sie auf lokale Ollama-Instanzen.\n\nInstallieren Sie Python 3 mit Pillow sowie FFmpeg, bevor Sie animierte Cover hochladen oder Charakter-Assets mit mehreren Frames erzeugen, um Fehler bei der Asset-Konvertierung zu vermeiden.\n\nNutzen Sie das eingebettete PGlite für schnelle Desktop-Workflows ohne Konfigurationsaufwand und wechseln Sie zu einer dedizierten PostgreSQL-Instanz, wenn Sie persistente Umgebungen für mehrere Nutzer einrichten.",
@@ -5298,6 +5362,10 @@
  "n-9e6857e8a9": {
   "summary": "Am 11.06.2026 verlinkte der Eintrag ein Hugging-Face-Repository mit dem Namen leejet/ideogram-4-GGUF. Dies ist ein wesentlicher, die Verbreitung betreffender Schritt für das Ideogram-4-Projekt, da ein bestimmtes öffentliches Repository für eine Veröffentlichung im GGUF-Format benannt wird.",
   "title": "Ideogram-4-GGUF-Repository auf Hugging Face verlinkt"
+ },
+ "n-9ea8310012": {
+  "summary": "Humanoit hat seinen browserbasierten 3D-Charakter-Editor zusammen mit seinem lokalen Begleiter unter der MIT-Lizenz als Open Source veröffentlicht. Der Editor kombiniert Körper- und Gesichtsformung, Haarstyling und Kleidungsschnitte. Das auf Three.js 0.181.2 und React 19 aufgebaute Projekt erhielt kurz nach der Veröffentlichung mehr als 1500 GitHub-Sterne. Es umfasst lokale Speech2Face-Lippensynchronisation über ONNX Runtime, einen eingebetteten stdio-MCP-Server für KI-Agenten sowie den Export nach GLB, OBJ, CSV und PNG.",
+  "title": "Humanoit veröffentlicht seinen browserbasierten 3D-Charakter-Editor unter MIT-Lizenz als Open Source"
  },
  "n-9f2651396d": {
   "research_notes": "Lade die Gewichte von Dexter-1 0.8B herunter, die in der Diskussion zur Veröffentlichung verlinkt sind.\n\nKombiniere Dexter mit einem separaten LLM, das die Aufgabe plant und die Fehlerbehandlung übernimmt; setze Dexter als Ausführer ein, der Screen-Pixel in Mausaktionen umwandelt.\n\nSende eine kurze, auf die Maus ausgerichtete Anweisung, etwa das Anklicken eines Ziels oder das Ziehen eines Steuerelements an eine gewünschte Position, zusammen mit der aktuellen Bildschirmansicht.\n\nBelasse Planung und Fehlerbehandlung beim größeren Planungsmodell; nutze Dexter für die häufigen Aktionen auf Cursor-Ebene, bei denen seine geringe Größe von Vorteil ist.\n\nGestalte aktuelle Workflows um Mausoperationen herum und leite Texteingaben über einen anderen Mechanismus, da dieses Release nicht tippen kann.\n\nGehe nicht davon aus, dass das Modell Seitenstruktur benötigt: Der dokumentierte Workflow arbeitet ausschließlich mit Screen-Pixeln, ohne DOM oder Accessibility-Tree.",

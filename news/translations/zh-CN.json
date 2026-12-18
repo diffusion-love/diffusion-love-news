@@ -3950,6 +3950,10 @@
   "summary": "2026年8月1日，本条目记录了迪士尼研究院题为“Interactive Generative Motion Editing via Scheduled Inpainting”的工作，该工作链接自其 Studios 网站。随附的视频链接表明，该工作包含对动作编辑方法的可视化演示。",
   "title": "迪士尼研究院记录了通过计划修复（scheduled inpainting）实现的交互式生成式动作编辑"
  },
+ "n-78129a34f3": {
+  "summary": "Anthropic 发布了 Rattle，这是一种研究型系统语言，采用类 Rust 语法，配备基于 Polonius 的借用检查器，并具备自托管编译器，目标平台为不依赖 glibc 的 x86-64 Linux。其证明由 AnTT 检查，AnTT 是一个极简依值类型论内核；其经过验证的 O3 后端旨在与 LLVM O3 竞争。本次发布为研究预览版，不包含包管理器，也不对通过 FFI 调用的代码进行验证。",
+  "title": "Anthropic 发布 Rattle：一种经过形式化验证的研究型系统语言"
+ },
  "n-782f0991a7": {
   "summary": "2026-03-18，Doodles Stoodio 开发项目记录了公开端点 https://stoodio.doodles.app/. 这为项目确立了一个带日期的公开参考点，但已封存的证据未能确定其上线、功能变更或运营影响。",
   "title": "已记录 Doodles Stoodio 公开网页端点"
@@ -4043,6 +4047,10 @@
   "research_notes": "克隆基准测试发布版本，安装其固定版本的依赖项，配置协作者模型端点，并在拉取任务镜像之前运行随附的环境检查。\n\n启动一次任务分配，仅向智能体提供基准测试 MCP 服务器，然后结束运行，并检查其在全新容器中的评分和运行状态。\n\n使用数据集索引查看任务简述和元数据；运行任务分配时应使用完整发布版本，因为仅有数据集表格缺少运行时和工作环境资源。\n\n将完整任务的解决率与 F2P 和 P2P 通过率进行比较；较高的部分测试得分并不能证明智能体已交付完整的任务分配。\n\n在评估之前运行随附的基线和参考解决方案对照组，以确保 F2P 节点在基线上失败，而所有节点在金标准解法上通过。\n\n需求发现、实现、验证证据和最终交接应保持相互关联；该研究指出，这一链条中的任何环节出现损失，都是可靠性的限制因素。",
   "summary": "TokenWave AI 的预印本报告称，其两个领先的受评估系统的完整任务解决率不足 8%，尽管 F2P 测试通过率约为 63%；该结果来自一项预印本基准测试研究。",
   "title": "SWE-CoWork 将部分编码进展与已完成工作区分开来"
+ },
+ "n-7b425b643e": {
+  "summary": "苹果发布了 FLiTo 的代码和权重,这是一个能够从单张图像生成 3D 物体的机器学习模型。该模型可在本地运行,其单步版本在搭载 M5 芯片的 MacBook 上耗时 3.2 秒,在 Nvidia B200 加速器上耗时 0.2 秒。",
+  "title": "苹果发布 FLiTo:从一张图像生成 3D 物体的模型"
  },
  "n-7b5b33ee4d": {
   "research_notes": "维护完整的智能体生命周期：接入、创建、初始设置、技能检查、验收测试、运行、评估、变更、暂停和删除。\n\n为每个智能体分配标识符以及与任务相关的数据和操作权限，然后集中监控其活动、输出质量、日志、安全风险和成本。\n\n允许智能体执行初步处理，但将未解决的决策和紧急停止的权限保留给人员。\n\n在AI员工被分配工作之前，须经过验收测试并获得人工批准。",
@@ -4275,6 +4283,10 @@
   "summary": "谷歌为 macOS 版 Gemini 应用推出了 Computer Use 功能，使这一 AI 助手能够在独立的后台窗口中执行多步骤桌面任务，而无需接管用户的光标。",
   "title": "谷歌为 Mac 版 Gemini 加入后台 Computer Use 功能"
  },
+ "n-820a3e35e5": {
+  "summary": "OpenAI 已为 ChatGPT 添加实时视频聊天功能。该功能由新模型 GPT-Live-1.2 提供支持。",
+  "title": "OpenAI 为 ChatGPT 添加实时视频聊天功能"
+ },
  "n-8234a5f861": {
   "research_notes": "在 QwenCloud/Model Studio 中创建工作区，并将长期有效的 API 密钥保存在应用服务器上。\n\n使用模型 ID `qwen3.8-livetranslate-flash-realtime` 打开区域 WebSocket 连接，然后等待 `session.created`，再发送 `session.update`。\n\n设置目标语言和 `output_modalities`；若只处理音频，则使用纯音频输入；仅在需要视觉上下文时才启用音频加视频输入。\n\n使用 `input_audio_buffer.append` 流式发送音频，按顺序消费 `response.text.delta` 或 `response.audio_transcript.delta`；启用语音输出时，对音频分片进行解码。\n\n发送完最后一段音频后，发送 `session.finish`，并保持连接，直到收到 `session.finished`。\n\n长期有效的 API 密钥应保存在服务器端，不要嵌入浏览器或移动应用中。\n\n在收到 `session.updated` 之前不要发送媒体数据；应以服务器事件而非连接成功作为完成信号。\n\n请使用 3.8 专用的事件结构，而不要复用 Qwen3.5 或 Omni 的请求字段，因为两者的文档字段名称不同。\n\n对于 3.8 默认的 PCM 路径，输入应提供 16 kHz 音频，译文语音应以 24 kHz PCM 播放；在麦克风演示中请使用耳机，以免译文语音被再次输入。\n\n对于固定术语，请使用小而精选的热词列表；指南建议热词数量不超过 1,000 个。",
   "summary": "Qwen3.8-LiveTranslate 支持区分说话人的翻译，并可对译文语音进行源音色克隆；语音输出仅限 29 种语言。",
@@ -4372,6 +4384,10 @@
   "summary": "2026-07-28，该记录将 MagicMakeup Transfer 关联至其项目网站、源代码仓库和托管模型页面。这构成了该项目研究、实现及模型资源的重要公开访问入口。现有证据未能确定具体的发布版本或能力声明。",
   "title": "MagicMakeup Transfer 公开项目资源已关联"
  },
+ "n-8474cdace1": {
+  "summary": "Google DeepMind 推出了 Gemini Helium，定位于高吞吐量工作负载和并行子智能体，而非追求排行榜上的最高分。该公司称其输出 token 减少约 40%，编程成本降低 20–30%，编程速度提升 2 倍，支持 1M token 上下文窗口，定价为每 100 万输入/输出 token 1.50 美元/7.50 美元。上述数据尚未经过独立验证。Helium 可通过 Gemini API、AI Studio、Google Antigravity、Gemini 应用，以及面向 Pro 和 Ultra 订阅用户的 AI Mode 使用。",
+  "title": "Google DeepMind 发布 Gemini Helium，面向高吞吐量智能体任务的低成本模型"
+ },
  "n-847cb9af42": {
   "research_notes": "在 Python 3.10 环境中安装官方实现及其列出的依赖项。\n\n将 Wan2.1-T2V-1.3B 基础模型和 Mask Forcing 检查点下载到代码仓库中记录的模型路径下。\n\n运行所提供的分块（chunk-wise）推理入口；在承诺的训练代码发布之前，请将训练集成视为不可用。\n\n对于现有的 DMD 训练流程，仅在自回放（self-rollout）中应用双噪声掩码，并保留既定的推理时去噪调度流程。\n\n调节掩码时应同时评估视觉质量和运动表现：报告的默认设置使用掩码比例 0.2 和时间步窗口 250，而其他设置会在运动动态与视觉质量分数之间进行权衡。\n\n遵循报告的默认配置时，应使用独立采样的空间掩码和时间掩码，而不是单一的整段回放（rollout-wide）掩码。\n\n不要将所有运动指标的提升都视为质量改进：作者报告称，在一项分块结果中，LongLive 的动态程度（dynamic-degree）分数有所下降，尽管其其他报告指标有所提升。",
   "summary": "官方 Mask Forcing 代码仓库提供了 Wan2.1-T2V-1.3B 检查点和分块推理说明；训练代码仍待发布。",
@@ -4438,6 +4454,10 @@
   "research_notes": "在 Comfy Desktop 中安装 ComfyUI,选择本地版本或 Comfy Cloud,然后打开 ComfyUI。\n\n将 checkpoint 放入 ComfyUI 的 checkpoints 文件夹,创建或加载工作流,连接节点,输入提示词,然后运行该工作流。\n\n将模型文件放入已配置的 checkpoints 文件夹;在运行中的安装环境里新增文件后,请刷新模型文件夹。\n\n在添加特定模型或自定义节点之前,先从一个小巧、便于检查的文生图工作流开始。",
   "summary": "ComfyUI v0.48.2 将内置的工作流模板包从 0.11.131 版本更新至 0.11.132。",
   "title": "ComfyUI v0.48.2 发布"
+ },
+ "n-86a902c92d": {
+  "summary": "Anthropic 的 Claude Code 开发团队发布了更新版最佳实践指南，认为对于能够连续自主运行数小时的模型，配置工作环境如今比提示词更重要。这十条建议包括精简 CLAUDE.md、避免使用 IMPORTANT、MUST 等强调性措辞、每次更换模型后运行 /doctor prompt-audit，以及使用 Auto Mode。在 Anthropic 的一项实验中，人们只察觉到 14% 被刻意插入的危险命令，而自动化审查拦截了 89%。",
+  "title": "Anthropic 发布适用于自主工作场景的 Claude Code 最佳实践更新版"
  },
  "n-86aed8a8fa": {
   "research_notes": "通过 GenerateContent 将预录音频文件发送至 `gemini-transcribe-1`，或对长时处理使用带有 `background=True` 的 Interactions API。\n\n对于麦克风输入，使用 `gemini-transcribe-live-1` 连接 Gemini Live API，分块流式传输小段音频，并分别处理中间结果和最终转录消息。\n\n在发送音频前等待 Live API 的 `setup_complete` 消息，当持续流式传输需要超过单次十分钟连接时，启用会话恢复（session resumption）。\n\n当需要词级时间戳或说话人分离（speaker diarization）时，使用批处理模型；实时流式传输不提供这些仅限批处理的功能。\n\n将说话人分离任务控制在 15 分钟以内，因为较长的录音可能导致截断、说话人过度切分以及时间戳漂移。\n\n在实时转录中使用 SMART 模式时，应使用手动端点检测（manual endpointing）而非自动语音活动检测，以免自然停顿过早地切断一段完整的话语。",
@@ -4594,6 +4614,10 @@
   "summary": "2026年8月18日，VibeWorlding 被关联到 VibeWorlding-Gym GitHub 仓库和 VibeWorlder Hugging Face 合集。这些带日期的链接确立了项目代码及相关模型资源的公开位置，但并不能确定具体的发布版本、能力、结果或版本号。",
   "title": "VibeWorlding 相关资源已在 GitHub 和 Hugging Face 上线"
  },
+ "n-8bf2b808d4": {
+  "summary": "研究人员提出了 FORMA，这是一种学习型编码器，它将 Kendall 大小与形状形式距离的计算方式蒸馏为每个人脸网格只需一次前向传播。其最快的变体可在约一分钟内计算 10,000 个网格之间的两两距离，误差与耗时至少多十倍的可变形人脸模型（morphable-model）拟合结果相近。",
+  "title": "FORMA：用于保持尺寸的 3D 人脸网格距离的学习型编码器"
+ },
  "n-8c14423e0d": {
   "summary": "2026年3月27日，ComfyUI-DaVinci-MagiHuman 通过其 GitHub 仓库以及一处相关的 The source 引用被公开提及。现有带日期的链接仅能证明这一公开引用，并不能证实其发布情况、功能特性、版本、作者身份或其他开发细节。",
   "title": "ComfyUI-DaVinci-MagiHuman 的公开引用"
@@ -4622,6 +4646,10 @@
  "n-8cc344a285": {
   "summary": "2026-07-18，Decart 发布了 Lucy 2.5 的公开页面，并附上了一个公开的产品端点链接。这是 Lucy 系列的一次重要公开进展，因为带日期的官方链接表明这是一个独立版本，而非转载。仅凭所提供的链接，无法确定其具体能力、性能、可用性，或其与早期 Lucy 版本之间的关系。",
   "title": "Decart 公开发布 Lucy 2.5"
+ },
+ "n-8ccc977336": {
+  "summary": "AGSoft 发布了 Kandinsky Image SR Upscale 工具的 v1.1.0 版本，该版本将 INT8 权重以 Q8_0 格式存储在显存中，在 8 GB 显卡上运行速度约提升 30%。更新新增了 VAE tile 选择器、STOP 控制按钮、在 CPU 端重新计算相似度、色彩和清晰度的功能、Hugging Face 模型下载器，并扩展了图像格式支持，同时将指令集基线从 AVX-512 切换为 AVX2。在 RTX 5080 上，将 752×752 图像放大至 3008×3008（4 倍）时，耗时从 31.2 秒、显存占用 15.9 GB 降至 22.0 秒、6.8 GB。",
+  "title": "AGSoft Kandinsky Image SR Upscale v1.1.0 可在 8 GB 显卡上运行，速度提升约 30%"
  },
  "n-8cf0d43011": {
   "evolution_summary": "FastGHA 代表了从缓慢的特定主体优化向通用的前馈式 3DGS 重建的转变。它承接了早期的 Avat3r（2025），现已与 Disney 的新项目 RelightAnyone 和 CANRIG 整合，以实现高级环境光照和绑定。",
@@ -4663,6 +4691,10 @@
   "research_notes": "应将该下载视为 Qwen-Image-Edit-2511 的适配器依赖项，而非独立的 563 MB 安装包。\n\n不要根据适配器大小推断硬件最低要求；应在工作流记录中保留确切的基础检查点与适配器标识。",
   "summary": "ScottzillaSystems 的模型卡将 MCNL v1 介绍为面向 Qwen-Image-Edit-2511 的社区适配器。其约 563 MB 的下载文件是适配器，而非完整的模型安装包；关于更宽泛内容行为的说法仍仅是分发方的声明，尚未确立任何受控的运行测试。",
   "title": "MCNL v1 是面向 Qwen-Image-Edit-2511 的社区适配器"
+ },
+ "n-8df48bacce": {
+  "summary": "OpenAI 发布了一项关于衡量人类如何监督智能体介导的 AI 研究的研究。该研究追踪 Codex 做出的实验设计决策，以及研究人员能够识别这些决策的频率。",
+  "title": "OpenAI 衡量人类对 Codex 设计的 AI 研究实验的监督程度"
  },
  "n-8e078019f4": {
   "summary": "2026年3月27日，MATCH项目条目中包含了指向其标准项目页面的链接。由于记录中没有原始来源文本或研究证据，本条目仅记录一个公开的项目引用，不推断任何发布、能力或结果。",
@@ -4853,6 +4885,10 @@
   "summary": "近期的 macOS 测试版构建对第三方 AI 自动化工具施加了 14 步的设置流程，与此同时，Apple 正在开发其用于应用和设备控制的自有智能体系统。",
   "title": "Apple 收紧 macOS 智能体权限，同时开发自有助手"
  },
+ "n-93d920e0e5": {
+  "summary": "MOSS 发布了用于声音克隆的文本转语音模型 TTS-2.0-Pro-Preview，定价为每百万字符 $2.99；同时发布了 MOSS-Voice-Design 2.0，可根据年龄、口音、音高、人物特征、风格和场景等描述生成声音，起价为每万字符 ¥0.20。两者均可通过 MOSS API 使用。在 Artificial Analysis 上，TTS-2.0-Pro-Preview 在 Controlled Voice 中以 1249 Elo 排名第二（QwenAudio4 为 1264），在 Provider Voice 中以 1310 Elo 排名第六；MOSS-TTS 2.0 Flash Preview 现在的定价与 Voice-Design 2.0 相同。",
+  "title": "MOSS 发布 TTS-2.0-Pro-Preview 声音克隆模型与 Voice-Design 2.0 工具"
+ },
  "n-93eeb937f1": {
   "research_notes": "对于托管模型，保留现有的API集成，并将模型设置为`deepseek-flash`；它会解析到当前的V4.1 Flash版本。\n\n如需本地实验，请安装更新版的Transformers和Accelerate，然后通过官方文档中的image-text-to-text流水线或`AutoModelForCausalLM`路径加载`deepseek-ai/DeepSeek-V4.1-Flash-1017`。\n\n在托管集成中，应使用稳定的`deepseek-flash` API名称，而不是将检查点名称写入其中，这样无需改变调用格式即可选中官方文档所示的当前版本。\n\n自行部署时，应从官方文档说明的Transformers或vLLM加载路径入手，而不要假定较旧的V4 Flash运行时配置可以原样使用。",
   "summary": "DeepSeek表示，V4.1-Flash-1017现为`deepseek-flash`背后的当前目标版本；API调用方式和定价保持不变。",
@@ -4873,6 +4909,14 @@
   "summary": "上游文档表明，该模型是一个从头训练的基座模型，总参数量为 80B，每个 token 激活参数量为 3B，采用混合 MoE 架构。",
   "title": "AliceAI-Foundation-80B-A3B-Base 模型发布"
  },
+ "n-942d4b58e2": {
+  "summary": "谷歌发布了 Gemini Helium，这是新一代 Hydrogen 系列模型，体量小于 Neon 和 Carbon，面向更简单的任务，被描述为 Sonnet 的对应产品。该模型定位为更便宜、更快，且指标表现良好。",
+  "title": "谷歌发布 Gemini Helium 模型"
+ },
+ "n-9438a1564a": {
+  "summary": "R-Vision 的机器学习分析团队在 242 个测试任务上评估了八种 Qwen 和 OpenAI 模型配置（五个本地部署、三个云端服务）。这些任务覆盖 R-Vision SOAR 中的六类 AI 角色：摘要生成、排序、相关事件检索、回溯检索、初步研判以及 AI 对话。该比较还介绍了测试集的构建方法、评估标准，以及团队如何检验模型输出的可靠性。",
+  "title": "R-Vision 对比五种本地与三种云端大模型配置在 SOC 任务中的表现"
+ },
  "n-94437fe7f2": {
   "research_notes": "在加载模型之前，请安装当前版本的 Diffusers 及兼容的 Transformers 版本。\n\n在 CUDA 上使用 QwenImageEditPlusPipeline 加载 Qwen/Qwen-Image-Edit-2511，然后传入输入图像列表和明确的编辑提示词。\n\n对于经过审阅的第三方适配器，只有在加载 2511 基础模型之后才加载其 LoRA 权重，并遵守该适配器单独设定的访问和内容限制。\n\n对于较难的文字修改，请标出目标区域，并进行多次小幅修正，而不要指望一次编辑就能修复所有细节。\n\n当编辑需要多张源图像时使用 2511 模型；图像输入应保持为列表形式，即使是单图调用，只要实现方式要求列表输入也应如此。\n\n明确写出保留约束，说明哪些内容必须保持不变，例如身份特征、姿态、光照、排版或背景。\n\n将复杂的变换拆分为两到三次较小的编辑，以减少非预期的偏移。\n\n不要假设经过重度量化的 20B 模型加文本编码器能在 6 GB 显存上良好运行；从业者建议为高要求的编辑选择较保守的精度，或使用性能更强的硬件。",
   "summary": "一个第三方的非全年龄向（Not-For-All-Audiences）LoRA 适配器已针对 Qwen-Image-Edit-2511 发布，并附带了本地 Diffusers 加载方案。可访问的模型卡表明，该仓库是一个重复仓库，而非 Qwen 官方发布版本。",
@@ -4881,6 +4925,10 @@
  "n-944c22a8fe": {
   "summary": "2026-07-27，Pascal Editor 的开发分支纳入了指向该项目 GitHub 仓库的已记录链接。仅就封存的证据而言，这确立了一个公开的项目引用，但并未记录任何发布、功能、所有权变更或仓库状态。",
   "title": "Pascal Editor GitHub 仓库链接已关联"
+ },
+ "n-9471d62f39": {
+  "summary": "研究人员推出了 Duplex-Qwen3-4B，这是一个全双工语言模型，基于 Qwen3-4B-Instruct-2507 构建，以 80 ms 时钟运行，能够在说话的同时继续聆听。模型使用 4,237 段合成对话（65.8 小时）以及 1,000 个合成的语音冲突（collision）样本进行训练。在保留的开场测试中，当被指示先开口时，它在 99–100% 的情况下于 1 s 内开始发言；当被指示等待时，则从未抢先开口。模型权重和两个数据集均已公开，该模型的定位是作为开源全双工语音到语音模型的骨干网络。",
+  "title": "Duplex-Qwen3-4B：可边听边说的开源全双工语音语言模型"
  },
  "n-9478ff9243": {
   "summary": "2026年7月16日，Grok Build 相关讨论串提到了 xAI 的公开 Grok Build GitHub 代码仓库。这为该项目提供了一个带日期的公开来源引用，但尚未对代码仓库内容以及该消息的具体语境进行调查。",
@@ -4971,6 +5019,10 @@
   "research_notes": "由 Mira Murati 和 Soumith Chintala 创立；TML-Interaction-Small 模型采用混合专家架构，参数量为 276 billion。",
   "summary": "Thinking Machines Lab 推出的新型 AI 系统类别，专为原生、实时的多模态交互而设计。这些模型采用微轮次架构，以 200-millisecond 为块处理音频、视频和文本，从而实现同时感知与响应。",
   "title": "TML Interaction Models：实时多模态 AI"
+ },
+ "n-9738ab2dfa": {
+  "summary": "谷歌推出 Gemini Helium，这是一款更快、成本更低的 AI 模型，面向编程、日常工作流程以及并行工作的 AI 智能体。在其最高推理设置下，Helium 在 Artificial Analysis Intelligence Index 上与 Claude Opus 5.5 相当，而成本约为后者的三分之一。",
+  "title": "谷歌推出 Gemini Helium，一款面向编程和 AI 智能体的更快 AI 模型"
  },
  "n-9744e9b73c": {
   "evolution_summary": "Z-Image 项目从大型 DiT 模型演进为经过蒸馏的 'Turbo' 版本,以实现实时细节修复。此后它已被集成到 'Z-Image Power Nodes' 生态中,支持低 sigma 细节修复和专用人脸 LoRA 等高级功能。",
@@ -5170,6 +5222,14 @@
   "summary": "一款最先进的 4B 参数模型，针对多步推理和工具调用能力进行了优化。它利用精选的智能体任务轨迹，在专门的基准测试中达到了远大于它的模型的性能。",
   "title": "QClaw-4B：面向智能体任务的紧凑语言模型"
  },
+ "n-9b172bbd1a": {
+  "summary": "Claude 桌面应用现已支持 60 种语言的语音指令，包括俄语，并可通过按住右侧 Ctrl 键（Windows）或右侧 Command 键（Mac），将语音听写输入到几乎任何应用中。iOS 和 Android 应用新增同声传译功能，可将双方的发言朗读出来，目前仅限 Pro、Max 和 Ultra 套餐用户使用。",
+  "title": "Claude 新增更广泛的语音输入与同声传译功能"
+ },
+ "n-9b6164f5ac": {
+  "summary": "General Reasoning 的研究人员发布了 Relic-Y2K-20B-Chat，这是一个拥有 200 亿参数的语言模型，知识截止日期为 1999 年 12 月 31 日。该模型的回答方式仿佛 21 世纪尚未开始，并且只在互联网上搜索 2000 年之前的信息。其权重已公开提供。",
+  "title": "General Reasoning 发布 Relic-Y2K-20B-Chat，一款仅使用 2000 年之前数据训练的模型"
+ },
  "n-9b8ec4a403": {
   "research_notes": "使用新用户邀请码注册 Vidu（发布时的邀请码为 VIDUQ4PV1，10 月 10 日宣布的邀请码为 VIDUQ4PV3），并试用 Vidu Q4 Preview。定价起价为每秒 $0.014。\n\n在同一工作流中可提供参考素材：最多 15 张图像参考和最多 3 段音频参考，用于角色、声音、世界观、镜头语言和视觉特效。可选择 2K 或 4K 输出，色深为 10 位。\n\n如需以编程方式访问，Vidu 的个人资料页面指向其 API 地址 platform.vidu.com。\n\n正如 Vidu 所建议的，可利用较低的每秒价格生成更多条版本，并测试更多镜头构思，直到找到合适的镜头。\n\n利用参考输入（图像和音频），可以更好地控制角色、声音和风格。",
   "summary": "Vidu 发布了 Q4 Preview，这是一款旗舰视频模型，专注于富有表现力的演绎、电影级镜头运用和视觉特效，起价为每秒 $0.014。它支持最多 15 张图像参考和 3 段音频参考，并支持 2K/4K 输出。Vidu 同时提供新用户邀请码，并推出了为期 72 小时的积分促销活动。",
@@ -5192,6 +5252,10 @@
   "evolution_summary": "该新闻稿介绍了 Qwen-Image，重点在于文字渲染和一致性编辑，并附上了代码仓库、模型权重和演示页面的链接。",
   "summary": "该新闻稿介绍了 Qwen-Image，重点在于文字渲染和一致性编辑，并附上了代码仓库、模型权重和演示页面的链接。",
   "title": "Qwen-Image 发布，原生支持文字渲染"
+ },
+ "n-9c3c70ca24": {
+  "summary": "腾讯发布了 DSpine2，这是一个 0.6B 参数的草稿模型，用于为 Qwen4-35B-A3B 提议推测解码所需的 token，再由后者在单步中完成验证。该模型基于最长 128K token 的文本训练，平均每步接受 4.02 个 token（在 64K 及以上上下文中为 5.12 个）。在涵盖八个类别、共 3,000 个请求的测试中，其表现优于内置推测机制（2.50）、DFlash2（3.07-3.22）和 DMTP（3.55）。代码与权重以 Apache-2.0 协议开源，并支持 SGLang。",
+  "title": "腾讯发布用于 Qwen4-35B-A3B 推测解码的 DSpine2 0.6B 草稿模型"
  },
  "n-9c53be0caa": {
   "research_notes": "通过 git clone https://github.com/lovetimo0421/yumina-oss.git 克隆项目仓库,然后进入该目录。\n\n使用 Node.js 22 或更高版本,通过 pnpm install 安装依赖。\n\n使用 pnpm start 启动本地引擎和编辑器界面,然后提供所需模型的 API 凭据,或指向本地 Ollama 实例。\n\n在上传动画封面或生成多帧角色素材之前,请安装带有 Pillow 的 Python 3 和 FFmpeg,以避免素材转换错误。\n\n在快速、零配置的桌面工作流中使用嵌入式 PGlite;配置持久化的多用户环境时,则切换到专用的 PostgreSQL。",
@@ -5285,6 +5349,10 @@
  "n-9e6857e8a9": {
   "summary": "2026-06-11，该记录链接了一个名为 leejet/ideogram-4-GGUF 的 Hugging Face 仓库。这是 Ideogram 4 项目一个重要的分发相关步骤，因为它明确了一个用于 GGUF 格式发布的特定公开仓库。",
   "title": "Hugging Face 上链接的 Ideogram 4 GGUF 仓库"
+ },
+ "n-9ea8310012": {
+  "summary": "Humanoit 已以 MIT 许可证开源其基于浏览器的 3D 角色编辑器，该编辑器集身体与面部塑形、头发梳理和服装版型设计于一体，并配有本地配套工具。项目基于 Three.js 0.181.2 和 React 19 构建，发布后不久在 GitHub 上获得超过 1500 颗星。它包含通过 ONNX Runtime 实现的本地 Speech2Face 口型同步、供 AI 智能体使用的内嵌 stdio MCP 服务器，并支持导出为 GLB、OBJ、CSV 和 PNG 格式。",
+  "title": "Humanoit 以 MIT 许可证开源其基于浏览器的 3D 角色编辑器"
  },
  "n-9f2651396d": {
   "research_notes": "下载 Dexter-1 0.8B 权重，链接见发布讨论帖。\n\n将 Dexter 与一个独立的 LLM 搭配使用：由后者负责规划任务并处理错误恢复，Dexter 则作为从屏幕像素到鼠标动作的执行器。\n\n发送一条简短的、面向鼠标的指令（例如点击目标，或将控件拖动到指定位置），并附上当前屏幕画面。\n\n将规划和错误恢复交给较大的规划模型；对于频繁出现的光标级动作，使用 Dexter，发挥其体积小的优势。\n\n当前工作流应围绕鼠标操作设计，文本输入需通过其他机制完成，因为本版本不支持打字。\n\n不要假设模型需要页面结构：文档中的工作流仅基于屏幕像素运行，不依赖 DOM 或无障碍树。",
