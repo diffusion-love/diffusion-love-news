@@ -1,0 +1,6 @@
+{
+ "schema_version": "practice-note-v1",
+ "news_id": "n-c04ebef371",
+ "title": "In practice",
+ "text": "Sony's SoundReactor is a causal video-to-audio model that generates synchronized 48 kHz stereo audio frame by frame, without looking ahead to future frames. It uses a causal transformer with a diffusion head over continuous audio latents, and each frame's conditioning is a feature grid plus the difference from the previous frame, compressed into one condition token. The reported latency from frame to rendered waveform is 26.3 ms on a single H100 for 480p video, using one step. Training ran diffusion pretraining followed by consistency distillation, producing 1-, 2-, and 4-step variants, so the step count can be chosen per deployment, with 1 step being the setting behind the reported latency figure. The model targets online simulators, renderers, and world models where audio must follow frames as they arrive."
+}
