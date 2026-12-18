@@ -1,12 +1,12 @@
 {
- "schema_version": "1.3",
+ "schema_version": "1.4",
  "id": "n-4e0cc43371",
  "entry_type": "news",
  "category": "misc",
  "lang": "en",
- "title": "Ant Group proposes SGLang patch for DeepSeek V4.1 Flash 1214 routing overfit",
- "summary": "On December 17, developers from Ant Group proposed a SGLang patch for an overfitting defect in the DeepSeek V4.1 Flash 1214 weights, which causes stray tokens and premature restarts on short prompts. The patch hard-codes 22 experts across 19 layers so the router cannot select them on any token except the beginning-of-document token. In a 1,200-request stress test, the failure rate dropped from 50% to zero with no loss on 9 core benchmarks.",
- "research_notes": "",
+ "title": "SGLang runtime patch addresses DeepSeek V4.1 Flash 1214 short-prompt routing defect",
+ "summary": "An SGLang runtime patch mitigates a weight-level MoE routing defect in DeepSeek V4.1 Flash 1214 that triggers stray tokens and premature restarts on short, non-reasoning prompts by blocking non-beginning-of-sequence tokens from selecting 22 affected experts across 19 layers.",
+ "research_notes": "Review the DeepSeek-V4.1-Flash-1214 model card and download the open weights (552B total Sparse-Attention MoE with 8B active input and 16B active output parameters, 1M context, and image/text multimodal support).\n\nCheck DeepSeek API updates for endpoint parameters and parallel tool-calling support when integrating the model via hosted API.\n\nFor local or private-cluster inference, update SGLang to include the 22-expert across 19-layer routing constraint so short prompts do not trigger stray tokens or mid-sentence restarts.\n\nDeploy self-hosted or private-cluster DeepSeek V4.1 Flash 1214 workloads on a patched SGLang release that blocks non-BOS tokens from routing to the 22 affected experts across 19 layers before serving short user prompts.\n\nUse parallel tool calling for multi-step coding and computer-use workflows to reduce agent round-trips and end-to-end task latency without inflating output token counts.",
  "project": {
   "name": "DeepSeek V4.1 Flash 1214",
   "family_slug": "deepseek-v4-1-flash-1214",
@@ -22,16 +22,30 @@
   "base_model": null,
   "adaptation": null
  },
+ "organization": null,
+ "development": {
+  "scope": "project",
+  "thread_slug": "deepseek-v4-1-flash-release-line",
+  "thread_display": "Deepseek V4 1 Flash Release Line",
+  "predecessor_ids": []
+ },
+ "knowledge": {
+  "title": "DeepSeek V4.1 Flash 1214: deepseek-v4-1-flash-release-line",
+  "article_url": "https://happyin.space/projects/deepseek-v4-1-flash-1214/",
+  "source_url": "https://raw.githubusercontent.com/AnastasiyaW/knowledge-space/c7a0562478379b8db1a3b3f98b4d9127a3da4f3c/docs/projects/deepseek-v4-1-flash-1214.md",
+  "agent_context_url": "https://happyin.space/projects/deepseek-v4-1-flash-1214/#agent-brief"
+ },
  "lifecycle_event": {
   "kind": "reported-update",
   "date": "2026-12-17",
-  "title": "Ant Group proposes SGLang patch for DeepSeek V4.1 Flash 1214 routing overfit",
+  "title": "SGLang runtime patch addresses DeepSeek V4.1 Flash 1214 short-prompt routing defect",
   "version": null,
-  "summary": "On December 17, developers from Ant Group proposed a SGLang patch for an overfitting defect in the DeepSeek V4.1 Flash 1214 weights, which causes stray tokens and premature restarts on short prompts. The patch hard-codes 22 experts across 19 layers so the router cannot select them on any token except the beginning-of-document token. In a 1,200-request stress test, the failure rate dropped from 50% to zero with no loss on 9 core benchmarks."
+  "summary": "An SGLang runtime patch mitigates a weight-level MoE routing defect in DeepSeek V4.1 Flash 1214 that triggers stray tokens and premature restarts on short, non-reasoning prompts by blocking non-beginning-of-sequence tokens from selecting 22 affected experts across 19 layers."
  },
  "tags": [
   "DeepSeek V4.1 Flash 1214",
   "deepseek-v4-1-flash-1214",
+  "deepseek-v4-1-flash-release-line",
   "family:deepseek-v4-1-flash-1214",
   "misc"
  ],
@@ -61,7 +75,7 @@
    "lang": "en",
    "is_primary": true,
    "status": "unverified",
-   "verified_at": "2026-12-18T00:54:01Z"
+   "verified_at": "2026-12-18T13:23:42Z"
   },
   {
    "kind": "weights",
@@ -70,7 +84,7 @@
    "lang": "en",
    "is_primary": false,
    "status": "unverified",
-   "verified_at": "2026-12-18T00:54:01Z"
+   "verified_at": "2026-12-18T13:23:42Z"
   },
   {
    "kind": "weights",
@@ -79,7 +93,7 @@
    "lang": "en",
    "is_primary": false,
    "status": "unverified",
-   "verified_at": "2026-12-18T00:54:01Z"
+   "verified_at": "2026-12-18T13:23:42Z"
   },
   {
    "kind": "weights",
@@ -88,7 +102,7 @@
    "lang": "en",
    "is_primary": false,
    "status": "unverified",
-   "verified_at": "2026-12-18T00:54:01Z"
+   "verified_at": "2026-12-18T13:23:42Z"
   },
   {
    "kind": "code",
@@ -97,7 +111,7 @@
    "lang": "en",
    "is_primary": false,
    "status": "unverified",
-   "verified_at": "2026-12-18T00:54:01Z"
+   "verified_at": "2026-12-18T13:23:42Z"
   },
   {
    "kind": "code",
@@ -106,7 +120,7 @@
    "lang": "en",
    "is_primary": false,
    "status": "unverified",
-   "verified_at": "2026-12-18T00:54:01Z"
+   "verified_at": "2026-12-18T13:23:42Z"
   }
  ],
  "evolution": {
@@ -123,15 +137,15 @@
  },
  "source": {
   "posted_at": "2026-12-17",
-  "excerpt": "On December 17, developers from Ant Group proposed a SGLang patch for an overfitting defect in the DeepSeek V4.1 Flash 1214 weights, which causes stray tokens and premature restarts on short prompts. The patch hard-codes 22 experts across 19 layers so the router cannot select them on any token except the beginning-of-document token. In a 1,200-request stress test, the failure rate dropped from 50% to zero with no loss on 9 core benchmarks."
+  "excerpt": "An SGLang runtime patch mitigates a weight-level MoE routing defect in DeepSeek V4.1 Flash 1214 that triggers stray tokens and premature restarts on short, non-reasoning prompts by blocking non-beginning-of-sequence tokens from selecting 22 affected experts across 19 layers."
  },
  "_meta": {
-  "extracted_at": "2026-12-18T00:54:01Z",
-  "classified_at": "2026-12-18T00:54:01Z",
-  "enriched_at": "2026-12-18T00:54:01Z",
-  "verified_at": "2026-12-18T00:54:01Z",
+  "extracted_at": "2026-12-18T13:23:42Z",
+  "classified_at": "2026-12-18T13:23:42Z",
+  "enriched_at": "2026-12-18T13:23:42Z",
+  "verified_at": "2026-12-18T13:23:42Z",
   "models_used": {
-   "brief": "claude-haiku-5-5"
+   "research": "curated-live-material"
   },
   "schema_validated": true
  }

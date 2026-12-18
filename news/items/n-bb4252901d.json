@@ -1,12 +1,12 @@
 {
- "schema_version": "1.3",
+ "schema_version": "1.4",
  "id": "n-bb4252901d",
  "entry_type": "news",
- "category": "misc",
+ "category": "diffusion-image",
  "lang": "en",
- "title": "DeepSeek releases open-weight V4.1-Flash-1214 under MIT license with large terminal benchmark gains",
- "summary": "DeepSeek released V4.1-Flash-1214 on December 14 with open weights under the MIT license on Hugging Face. Its self-reported Terminal Bench 4.1 score rose from 39.2 to 61.1, close to GPT-6.2 Sol's 61.5, and its Tsinghua research math score rose from 42.7 to 65.7. API pricing is unchanged at $0.30 per million input and $1.20 per million output tokens, and the API offers an Anthropic-compatible endpoint for use with Claude Code.",
- "research_notes": "",
+ "title": "DeepSeek-V4.1-Flash-1214 replaces the 1017 checkpoint under deepseek-v4.1-flash",
+ "summary": "DeepSeek-V4.1-Flash-1214 is a multimodal Mixture-of-Experts reasoning backbone model that accepts text and image inputs, produces text output, and offers a 1M-token context window. It serves as an automatic drop-in replacement for the deepseek-v4.1-flash API model string over the prior V4.1-Flash-1017 checkpoint, and its native parallel tool calling cuts wall-clock completion time and tool-call round-trips while keeping output lengths comparable.",
+ "research_notes": "Call the deepseek-v4.1-flash model ID on the DeepSeek API (which routes to the 1214 checkpoint) or point Anthropic SDK clients at DeepSeek's Anthropic-compatible endpoint, enabling parallel tool calls for multi-step agent loops.\n\nDownload the MIT-licensed model weights from the deepseek-ai/DeepSeek-V4.1-Flash-1214 Hugging Face repository for local or self-hosted inference.\n\nEnable parallel tool calling so the model dispatches independent sub-tasks in one turn, cutting tool-call round-trips and wall-clock latency without inflating output length.\n\nPair the model with an explicit agent framework for long-horizon coding or background computer-use tasks, and shift batch runs to off-peak API hours to use the half-price rate.",
  "project": {
   "name": "DeepSeek V4.1 Flash",
   "family_slug": "deepseek-v4-1-flash",
@@ -22,21 +22,35 @@
   "base_model": null,
   "adaptation": null
  },
+ "organization": null,
+ "development": {
+  "scope": "project",
+  "thread_slug": "deepseek-v4-1-flash",
+  "thread_display": "Deepseek V4 1 Flash",
+  "predecessor_ids": []
+ },
+ "knowledge": {
+  "title": "DeepSeek V4.1 Flash: deepseek-v4-1-flash",
+  "article_url": "https://happyin.space/projects/deepseek-v4-1-flash/",
+  "source_url": "https://raw.githubusercontent.com/AnastasiyaW/knowledge-space/88dc937a20ee217d8114b58121f53ccda3385cf0/docs/projects/deepseek-v4-1-flash.md",
+  "agent_context_url": "https://happyin.space/projects/deepseek-v4-1-flash/#agent-brief"
+ },
  "lifecycle_event": {
   "kind": "reported-update",
   "date": "2026-12-17",
-  "title": "DeepSeek releases open-weight V4.1-Flash-1214 under MIT license with large terminal benchmark gains",
+  "title": "DeepSeek-V4.1-Flash-1214 replaces the 1017 checkpoint under deepseek-v4.1-flash",
   "version": null,
-  "summary": "DeepSeek released V4.1-Flash-1214 on December 14 with open weights under the MIT license on Hugging Face. Its self-reported Terminal Bench 4.1 score rose from 39.2 to 61.1, close to GPT-6.2 Sol's 61.5, and its Tsinghua research math score rose from 42.7 to 65.7. API pricing is unchanged at $0.30 per million input and $1.20 per million output tokens, and the API offers an Anthropic-compatible endpoint for use with Claude Code."
+  "summary": "DeepSeek-V4.1-Flash-1214 is a multimodal Mixture-of-Experts reasoning backbone model that accepts text and image inputs, produces text output, and offers a 1M-token context window. It serves as an automatic drop-in replacement for the deepseek-v4.1-flash API model string over the prior V4.1-Flash-1017 checkpoint, and its native parallel tool calling cuts wall-clock completion time and tool-call round-trips while keeping output lengths comparable."
  },
  "tags": [
   "DeepSeek V4.1 Flash",
   "deepseek-v4-1-flash",
+  "diffusion-image",
   "family:deepseek-v4-1-flash",
-  "misc"
+  "llm"
  ],
  "facets": {
-  "category": "misc",
+  "category": "diffusion-image",
   "entry_type": "news",
   "projects": [
    "deepseek-v4-1-flash"
@@ -61,7 +75,7 @@
    "lang": "en",
    "is_primary": true,
    "status": "unverified",
-   "verified_at": "2026-12-18T00:21:46Z"
+   "verified_at": "2026-12-18T12:46:55Z"
   },
   {
    "kind": "weights",
@@ -70,14 +84,17 @@
    "lang": "en",
    "is_primary": false,
    "status": "unverified",
-   "verified_at": "2026-12-18T00:21:46Z"
+   "verified_at": "2026-12-18T12:46:55Z"
   }
  ],
  "evolution": {
   "summary": null,
   "latest_version": null,
-  "related_ids": [],
-  "is_latest_in_family": true
+  "related_ids": [
+   "n-93eeb937f1",
+   "n-cca527d9ac"
+  ],
+  "is_latest_in_family": false
  },
  "media": {
   "has_image": false,
@@ -85,15 +102,15 @@
  },
  "source": {
   "posted_at": "2026-12-17",
-  "excerpt": "DeepSeek released V4.1-Flash-1214 on December 14 with open weights under the MIT license on Hugging Face. Its self-reported Terminal Bench 4.1 score rose from 39.2 to 61.1, close to GPT-6.2 Sol's 61.5, and its Tsinghua research math score rose from 42.7 to 65.7. API pricing is unchanged at $0.30 per million input and $1.20 per million output tokens, and the API offers an Anthropic-compatible endpoint for use with Claude Code."
+  "excerpt": "DeepSeek-V4.1-Flash-1214 is a multimodal Mixture-of-Experts reasoning backbone model that accepts text and image inputs, produces text output, and offers a 1M-token context window. It serves as an automatic drop-in replacement for the deepseek-v4.1-flash API model string over the prior V4.1-Flash-1017 checkpoint, and its native parallel tool calling cuts wall-clock completion time and tool-call round-trips while keeping output lengths comparable."
  },
  "_meta": {
-  "extracted_at": "2026-12-18T00:21:46Z",
-  "classified_at": "2026-12-18T00:21:46Z",
-  "enriched_at": "2026-12-18T00:21:46Z",
-  "verified_at": "2026-12-18T00:21:46Z",
+  "extracted_at": "2026-12-18T12:46:55Z",
+  "classified_at": "2026-12-18T12:46:55Z",
+  "enriched_at": "2026-12-18T12:46:55Z",
+  "verified_at": "2026-12-18T12:46:55Z",
   "models_used": {
-   "brief": "claude-haiku-5-5"
+   "research": "curated-live-material"
   },
   "schema_validated": true
  }
