@@ -2,9 +2,10 @@
  "id": "n-ef90634800",
  "lang": "fr",
  "model": "claude-haiku-5-5",
- "source_sha256": "3cd923bd8dfd8302e16d0b0c085386408d577257905dad43674b20750929cda8",
- "summary": "Dans des tests internes portant sur 129 tâches réelles de backend Go évaluées avec des tests cachés, DeepSeek V4.1 Flash 1214 a résolu 87,6 % des tâches pour 0,13 $ par tâche résolue, devant Gemini 4 Neon et tous les modèles OpenAI testés. Seuls Claude Opus 5.5 (92,2 %, 1,01 $ par tâche), Claude Fable 5.1 (89,1 %, 3,90 $) et Gemini 4 Argon (88,4 %, 2,43 $) ont obtenu un meilleur score. Sur un sous-ensemble de 30 tâches XHard, il en a résolu 25 (83,3 %), juste derrière Claude Opus 5.5 (86,7 %), tandis que GPT-6.3 Astra a obtenu 84,5 % pour 0,91 $ par tâche résolue dans la comparaison réalisée le même jour.",
- "title": "DeepSeek V4.1 Flash 1214 devance Gemini 4 Neon et les modèles OpenAI dans des tests internes de code Go",
- "translated_at": "2026-12-18",
+ "research_notes": "Consultez la fiche modèle de DeepSeek-V4.1-Flash-1214 et téléchargez les poids ouverts (MoE à attention parcimonieuse de 552B de paramètres au total, avec 8B de paramètres actifs en entrée et 16B actifs en sortie, contexte de 1M de tokens, et prise en charge multimodale image/texte).\n\nVérifiez les mises à jour de l'API DeepSeek concernant les paramètres des endpoints et la prise en charge des appels d'outils en parallèle lors de l'intégration du modèle via l'API hébergée.\n\nPour l'inférence en local ou sur cluster privé, mettez à jour SGLang pour intégrer la contrainte de routage à 22 experts sur 19 couches, afin que les prompts courts ne déclenchent pas de tokens parasites ni de redémarrages en milieu de phrase.\n\nDéployez les charges de travail DeepSeek V4.1 Flash 1214 auto-hébergées ou en cluster privé sur une version corrigée de SGLang qui bloque le routage des tokens non-BOS vers les 22 experts affectés sur 19 couches, avant de traiter des prompts utilisateur courts.\n\nUtilisez l'appel d'outils en parallèle pour les workflows multi-étapes de codage et d'utilisation de l'ordinateur, afin de réduire les allers-retours de l'agent et la latence de bout en bout des tâches, sans gonfler le nombre de tokens de sortie.",
+ "source_sha256": "0915dd1de95f27579d2fc6c7a301b42b9e37a826fa94847712a713df9bd1b980",
+ "summary": "Les sources publiques de cette enveloppe rapportent pour DeepSeek V4.1 Flash 1214 des scores de 61,1 % sur Terminal-Bench 4.1 (contre 39,2 % pour la version 1017 précédente), de 83,3 % sur le sous-ensemble hors ligne d'OSWorld V2.1 et de 65,7 % sur THU-ResearchMath (contre 42,7 %), tandis que les tests privés de codage backend en Go portant sur 129 tâches et les comparaisons de coût par tâche rapportées ne sont pas corroborés par une documentation publique.",
+ "title": "Les affirmations de benchmark de codage de DeepSeek V4.1 Flash 1214 manquent de vérification publique indépendante",
+ "translated_at": "2026-12-19",
  "translation": "machine"
 }

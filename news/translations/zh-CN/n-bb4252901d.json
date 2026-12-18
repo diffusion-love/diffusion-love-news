@@ -2,9 +2,10 @@
  "id": "n-bb4252901d",
  "lang": "zh-CN",
  "model": "claude-haiku-5-5",
- "source_sha256": "e6d43f3884271479cd5740f0ac1ee9b7ba187e6907215d91b331804c9f61d843",
- "summary": "DeepSeek于12月14日发布了V4.1-Flash-1214，以MIT许可证在Hugging Face上开放权重。其自报的Terminal Bench 4.1得分从39.2提升至61.1，接近GPT-6.2 Sol的61.5；清华研究数学得分从42.7提升至65.7。API定价保持不变，每百万输入token 0.30美元，每百万输出token 1.20美元，并提供兼容Anthropic的API端点，可与Claude Code配合使用。",
- "title": "DeepSeek以MIT许可证发布开放权重模型V4.1-Flash-1214，终端基准测试大幅提升",
- "translated_at": "2026-12-18",
+ "research_notes": "通过 DeepSeek API 调用 deepseek-v4.1-flash 模型 ID(该 ID 指向 1214 检查点),或将 Anthropic SDK 客户端指向 DeepSeek 的 Anthropic 兼容端点,并启用并行工具调用,以支持多步骤智能体循环。\n\n从 deepseek-ai/DeepSeek-V4.1-Flash-1214 Hugging Face 仓库下载 MIT 许可的模型权重,用于本地或自托管推理。\n\n启用并行工具调用,使模型在一轮中并行分派相互独立的子任务,在不增加输出长度的情况下减少工具调用往返次数并缩短实际耗时。\n\n将该模型与明确的智能体框架搭配,用于长时程编码或后台计算机操作任务;批量任务可改在非高峰时段的 API 时段运行,以享受半价费率。",
+ "source_sha256": "f0f534544e165d0ba9bad07594a32833ed8e58b1502621c6ac44a3a4ede4f9c4",
+ "summary": "DeepSeek-V4.1-Flash-1214 是一款多模态混合专家(Mixture-of-Experts)推理骨干模型,接受文本和图像输入,输出文本,并提供 1M token 的上下文窗口。它可自动替代 deepseek-v4.1-flash API 模型字符串中此前的 V4.1-Flash-1017 检查点,作为直接替换使用。其原生并行工具调用能够缩短实际完成时间并减少工具调用往返次数,同时保持输出长度相近。",
+ "title": "DeepSeek-V4.1-Flash-1214 在 deepseek-v4.1-flash 下替代 1017 检查点",
+ "translated_at": "2026-12-19",
  "translation": "machine"
 }
