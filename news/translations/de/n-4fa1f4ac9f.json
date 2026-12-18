@@ -1,0 +1,11 @@
+{
+ "id": "n-4fa1f4ac9f",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Eine gemeinsame Eingabe-Nutzlast (Text, Dokumente, Audio oder Video) innerhalb des Limits von 256K-Token pro Anfrage wird an die Gemini Decisions API gesendet, die das Modell gemini-decision-2 adressiert.\n\nPro Durchlauf können bis zu 1.000 geschlossene Fragen im Format Ja/Nein, Multiple-Choice oder Rubrik an denselben gemeinsamen Eingabekontext angehängt werden.\n\nDie zurückgegebenen Wahrscheinlichkeitsmetriken werden direkt aus dem einzigen Prefill-Durchlauf verwendet. Berechnet werden $0.10 pro 1M Input-Token, Output-Token kosten $0.\n\nMehrere zusammenhängende geschlossene Prüfungen (bis zu 1.000 Ja/Nein-, Multiple-Choice- oder Rubrik-Fragen) werden in einer einzigen Anfrage über einen gemeinsamen Kontext gebündelt. Dadurch wird die Eingabe in einem Prefill-Durchlauf verarbeitet, und es fallen keine Output-Token-Kosten an.\n\nGemini Decision 2 eignet sich für deterministische Klassifikation, Routing, Compliance-Prüfungen und Rubrik-Bewertung, wenn kalibrierte Wahrscheinlichkeiten benötigt werden. Für offenes generatives Reasoning ist es nicht gedacht.",
+ "source_sha256": "0fc324a1458673033f0c0d116fd86a28553d1b63efb1d833ca87389ac9a1189f",
+ "summary": "Gemini Decision 2 ist ein nicht-generatives Entscheidungsmodell von Google DeepMind für wahrscheinlichkeitsbasierte Klassifikation und Rubrik-Bewertung statt Textgenerierung. Es verarbeitet Dokumente, Video, Audio und Text und beantwortet bis zu 1.000 geschlossene Fragen in einem einzigen Prefill-Durchlauf. Grenzwerte und Messgrößen: 79 im Decision Index, 120-170 ms API-Latenz, bis zu 256K Eingabe-Token pro Anfrage sowie $0.10 pro 1M Input-Token bei $0 Output-Gebühren. Fazit: praktikabel für deterministische, hochvolumige Entscheidungspipelines über gemeinsamen Kontext.",
+ "title": "Google DeepMind stellt Gemini Decision 2 mit $0.10 pro 1M Input-Token vor",
+ "translated_at": "2026-12-18",
+ "translation": "machine"
+}
