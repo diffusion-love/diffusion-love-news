@@ -1,0 +1,11 @@
+{
+ "id": "n-056678d4f2",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "选择 `happywan` 用于文生视频、图生视频、参考生视频、编辑或延长；当需要同样的能力且希望更快完成时，选择 `happywan-prime`。\n\n提交 prompt 或 media 数组，选择 `reference_task_type`，并设置分辨率、比例、时长和音频。参考生视频使用 `reference`，编辑使用 `edit`，延长使用 `extend`。\n\n参考生视频时，最多提供 50 张图片、10 段视频和 10 段音频；在提示词中以 Image、Video 和 Audio 指代素材。\n\n提交异步任务，通过任务 ID 轮询状态，并在 `SUCCEEDED` 之后及时下载生成的视频，因为返回的视频链接会过期。\n\n先说明主体、场景和动作，然后说明每个参考素材应保留、更改还是忽略的内容。\n\n在提示词中使用带编号的参考名称，并描述要继承的具体元素，尤其是在多主体或局部参考的任务中。\n\n使用连续的时间戳区间安排剧情节拍，关键转场保留 0.1 秒的时间精度，避免在单个片段中塞入超出其时长承载能力的动作或对白。",
+ "source_sha256": "7e6b1d9d56a200e0260cb14c64dddc892b5dcab112d5295de092e9e56849e347",
+ "summary": "HappyWan 支持基于时间戳的精准视频编辑，同时支持最长 45 秒的视频生成和多模态参考。",
+ "title": "HappyWan 新增基于时间戳的视频编辑功能",
+ "translated_at": "2026-12-18",
+ "translation": "machine"
+}

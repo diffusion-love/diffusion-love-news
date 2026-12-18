@@ -1,0 +1,11 @@
+{
+ "id": "n-aa34c8363f",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "将共享输入负载（文本、文档、音频或视频）提交至 Gemini Decisions API，目标模型为 gemini-decision-2，单次请求不超过 256K token 上限。\n\n每次可针对同一共享输入上下文附加最多 1,000 个封闭式问题，格式为是/否、多选或评分标准（rubric）。\n\n直接使用单次 prefill 处理返回的概率指标，每 1M 输入 token 收费 $0.10，输出 token 不计费。\n\n将多个相关的封闭式检查（最多 1,000 个是/否、多选或评分标准问题）合并到一个请求中，基于共享上下文，使输入只经过一次 prefill 处理，且不产生输出 token 费用。\n\n在需要校准概率的确定性分类、路由、合规检查和评分标准打分场景中使用 Gemini Decision 2，而非开放式生成式推理。",
+ "source_sha256": "43c7337e2a514b0ef30495ad59d417a5aee769b772e7d5ec06317024dafe627c",
+ "summary": "Gemini Decision 2 是 Gemini Decisions API 中的封闭式问题决策模型，面向自动化合规、路由和评分标准工作流，而非生成式文本输出。它支持文档、视频、音频和文本输入；在单次 prefill 处理中评估最多 1,000 个是/否、多选或评分标准问题，并输出校准概率。限制与指标：单次请求最多 256K token，API 延迟 120-170 ms，Decision Index 得分为 79，每 1M 输入 token 收费 $0.10，输出无费用。结论：对于结构化评估任务，消除了输出 token 计费。",
+ "title": "Google 推出 Gemini Decision 2，单次处理最多 1,000 个封闭式问题",
+ "translated_at": "2026-12-18",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-7bdb786b88",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "将共享输入负载(文本、文档、音频或视频)提交至 Gemini Decisions API,目标模型为 gemini-decision-2,单次请求不超过 256K token 的上限。\n\n每轮可针对同一共享输入上下文附加最多 1,000 个封闭式问题,格式可为是/否、多项选择或评分标准(rubric)。\n\n直接使用单次 prefill 过程返回的概率指标,按每 1M 输入 token $0.10 计费,输出 token 不收费。\n\n将多个相关的封闭式检查(最多 1,000 个是/否、多项选择或评分标准问题)合并到单个请求中,基于共享上下文,使输入在一次 prefill 过程中完成处理,且不产生输出 token 费用。\n\n在需要校准概率的确定性分类、路由、合规检查和评分标准打分场景中使用 Gemini Decision 2,而非开放式生成式推理。",
+ "source_sha256": "83f653c4814718240168751c6ad004b3a3decac80b216a931e492a933dfb584b",
+ "summary": "Gemini Decision 2 是 Google DeepMind 在 Gemini Decisions API 中推出的非生成式多模态决策模型,面向自动化分类、路由、合规及评分标准打分流水线,而非自回归文本生成模型。它在单次 prefill 过程中评估共享的文本、PDF、图像、音频和视频输入,每次请求最多回答 1,000 个封闭式是/否、多项选择及有序评分标准问题,并给出校准概率和置信度分数。限制与指标:API 延迟 120-170 ms,每次请求最多 256K 输入 token,Artificial Analysis Decision Index 得分为 79(较 66 提升 13 分),定价保持为每 1M 输入 token $0.10,输出费用为 $0。结论依据:在共享多模态上下文的封闭式问题评估中,该模型降低了 API 延迟并提升了 Decision Index 得分,同时保持每 1M 输入 token $0.10 的定价和 $0 的输出费用。",
+ "title": "Gemini Decision 2 将 API 延迟降至 120-170 ms,每 1M 输入 token 定价 $0.10",
+ "translated_at": "2026-12-18",
+ "translation": "machine"
+}
