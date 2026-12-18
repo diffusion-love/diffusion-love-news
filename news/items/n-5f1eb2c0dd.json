@@ -1,0 +1,126 @@
+{
+ "schema_version": "1.4",
+ "id": "n-5f1eb2c0dd",
+ "entry_type": "news",
+ "category": "misc",
+ "lang": "en",
+ "title": "Qwen4-35B-A3B LookAtMyQuant compressed build targets 3.5 GB peak RAM",
+ "summary": "A community-compressed LookAtMyQuant variant of Qwen4-35B-A3B (14.7 GB package) uses disk offloading, in-memory retention of frequent experts, mixed-precision compression, and extra distillation to peak at about 3.5 GB RAM. The author reported an 85 percent score, 2 percentage points below the full model, with roughly 20x lower memory usage; independent verification of that score is not yet available.",
+ "research_notes": "Serve official FP8 weights with vLLM for multi-request workloads where batched throughput is the priority (measured at 1647 tokens/s across 16 concurrent requests).\n\nRun GGUF Q5_K_M checkpoints in llama.cpp for single-user local inference when GGUF tooling is required, noting lower single-stream speed than Qwen3.6 Q5.\n\nUse the LookAtMyQuant compressed package with disk offloading and in-memory caching for frequent experts to run Qwen4-35B-A3B within roughly 3.5 GB peak RAM on constrained hardware.\n\nUse vLLM with official FP8 weights rather than llama.cpp GGUF when serving concurrent requests, as 16-request batched FP8 throughput reached nearly double the best GGUF result.\n\nEvaluate answer and agent task quality separately from speed measurements before choosing a quantization or inference engine, since throughput-only benchmarks do not verify output quality.\n\nCompare engine matrices (vLLM, llama.cpp, Strata), GPU/Apple Silicon hardware tiers, and quantization families before locking a deployment profile.",
+ "project": {
+  "name": "Qwen4 35B A3B",
+  "family_slug": "qwen4-35b-a3b",
+  "family_display": "Qwen4 35B A3B",
+  "model_slug": "qwen4-35b-a3b",
+  "model_display": "Qwen4 35B A3B",
+  "version": null,
+  "released": null,
+  "vendor": null,
+  "vendor_slug": null,
+  "origin_region": null,
+  "license": null,
+  "base_model": null,
+  "adaptation": null
+ },
+ "organization": null,
+ "development": {
+  "scope": "project",
+  "thread_slug": "qwen4-35b-a3b-release",
+  "thread_display": "Qwen4 35B A3B Release",
+  "predecessor_ids": []
+ },
+ "knowledge": {
+  "title": "Qwen4 35B A3B: qwen4-35b-a3b-release",
+  "article_url": "https://happyin.space/projects/qwen4-35b-a3b/",
+  "source_url": "https://raw.githubusercontent.com/AnastasiyaW/knowledge-space/4d41e9fa13701f091964380bafb64901031da377/docs/projects/qwen4-35b-a3b.md",
+  "agent_context_url": "https://happyin.space/projects/qwen4-35b-a3b/#agent-brief"
+ },
+ "lifecycle_event": {
+  "kind": "reported-update",
+  "date": "2026-12-11",
+  "title": "Qwen4-35B-A3B LookAtMyQuant compressed build targets 3.5 GB peak RAM",
+  "version": null,
+  "summary": "A community-compressed LookAtMyQuant variant of Qwen4-35B-A3B (14.7 GB package) uses disk offloading, in-memory retention of frequent experts, mixed-precision compression, and extra distillation to peak at about 3.5 GB RAM. The author reported an 85 percent score, 2 percentage points below the full model, with roughly 20x lower memory usage; independent verification of that score is not yet available."
+ },
+ "tags": [
+  "Qwen4 35B A3B",
+  "family:qwen4-35b-a3b",
+  "misc",
+  "qwen4-35b-a3b",
+  "qwen4-35b-a3b-release"
+ ],
+ "facets": {
+  "category": "misc",
+  "entry_type": "news",
+  "projects": [
+   "qwen4-35b-a3b"
+  ],
+  "versions": [],
+  "features": [],
+  "formats": [],
+  "platforms": [],
+  "vendors": [],
+  "base_models": [],
+  "origin": null,
+  "license": null,
+  "year": 2026,
+  "models": [],
+  "adaptations": []
+ },
+ "links": [
+  {
+   "kind": "weights",
+   "url": "https://huggingface.co/shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-14.7GB",
+   "host": "huggingface.co",
+   "lang": "en",
+   "is_primary": true,
+   "status": "unverified",
+   "verified_at": "2026-12-18T18:57:19Z"
+  },
+  {
+   "kind": "code",
+   "url": "https://github.com/lifeidle/qwen4-35b-a3b-benchmarks",
+   "host": "github.com",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-12-18T18:57:19Z"
+  },
+  {
+   "kind": "reference",
+   "url": "https://habr.com/ru/articles/1118924/",
+   "host": "habr.com",
+   "lang": "en",
+   "is_primary": false,
+   "status": "unverified",
+   "verified_at": "2026-12-18T18:57:19Z"
+  }
+ ],
+ "evolution": {
+  "summary": null,
+  "latest_version": null,
+  "related_ids": [
+   "n-1b559ee99d",
+   "n-435b58ad4e"
+  ],
+  "is_latest_in_family": true
+ },
+ "media": {
+  "has_image": false,
+  "has_video": false
+ },
+ "source": {
+  "posted_at": "2026-12-11",
+  "excerpt": "A community-compressed LookAtMyQuant variant of Qwen4-35B-A3B (14.7 GB package) uses disk offloading, in-memory retention of frequent experts, mixed-precision compression, and extra distillation to peak at about 3.5 GB RAM. The author reported an 85 percent score, 2 percentage points below the full model, with roughly 20x lower memory usage; independent verification of that score is not yet available."
+ },
+ "_meta": {
+  "extracted_at": "2026-12-18T18:57:19Z",
+  "classified_at": "2026-12-18T18:57:19Z",
+  "enriched_at": "2026-12-18T18:57:19Z",
+  "verified_at": "2026-12-18T18:57:19Z",
+  "models_used": {
+   "research": "curated-live-material"
+  },
+  "schema_validated": true
+ }
+}
