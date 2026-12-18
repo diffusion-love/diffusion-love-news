@@ -2,7 +2,7 @@
   "schema_version": "1.4",
   "generated_at": "2026-12-18T16:46:25Z",
   "site": "diffusion.love",
-  "total": 2145,
+  "total": 2163,
   "records": [
     {
       "schema_version": "1.3",
@@ -4618,7 +4618,8 @@
         "related_ids": [
           "n-13b0ec5ea7",
           "n-6179c4fea1",
-          "n-e13cc64209"
+          "n-e13cc64209",
+          "n-24ba08fafe"
         ],
         "is_latest_in_family": true
       },
@@ -4994,7 +4995,8 @@
         "related_ids": [
           "n-13b0ec5ea7",
           "n-68b83956bb",
-          "n-e13cc64209"
+          "n-e13cc64209",
+          "n-24ba08fafe"
         ],
         "is_latest_in_family": false
       },
@@ -6747,7 +6749,8 @@
         "related_ids": [
           "n-6179c4fea1",
           "n-68b83956bb",
-          "n-e13cc64209"
+          "n-e13cc64209",
+          "n-24ba08fafe"
         ],
         "is_latest_in_family": false
       },
@@ -7664,7 +7667,8 @@
         "latest_version": null,
         "related_ids": [
           "n-03aaf4aeba",
-          "n-d75752cf46"
+          "n-d75752cf46",
+          "n-26d900c165"
         ],
         "is_latest_in_family": true
       },
@@ -7852,7 +7856,8 @@
         "related_ids": [
           "n-13b0ec5ea7",
           "n-6179c4fea1",
-          "n-68b83956bb"
+          "n-68b83956bb",
+          "n-24ba08fafe"
         ],
         "is_latest_in_family": false
       },
@@ -10947,14 +10952,14 @@
       }
     },
     {
-      "schema_version": "1.3",
+      "schema_version": "1.4",
       "id": "n-999809bf44",
       "entry_type": "news",
-      "category": "diffusion-image",
+      "category": "misc",
       "lang": "en",
-      "title": "NAMVIS generates new object views without diffusion, with open code and up to 28x speedup",
-      "summary": "NAMVIS, a method from Russian developers, generates new views of an object from one or more photos without diffusion, building the output scale by scale (coarse shape first, then details) with each scale predicted in a single parallel pass and conditioned on camera pose. It renders a 256x256 frame in 0.6 seconds versus 2 seconds for the best diffusion model (up to 28x faster) and reports the best PSNR, SSIM and LPIPS on Objaverse, GSO and OmniObject3D. The code is open, the work is listed for NeurIPS 2026, and a 3D representation is planned for a future release.",
-      "research_notes": "",
+      "title": "NAMVIS: diffusion-free next-scale multi-view image synthesis with open code",
+      "summary": "NAMVIS (Next-Scale Autoregressive Multi-View Image Synthesis) generates unseen object viewpoints from one or a few posed photos without iterative diffusion denoising, predicting discrete visual tokens from coarse shape to fine detail across scale steps. On Objaverse, Google Scanned Objects (GSO), and OmniObject3D, it outperforms evaluated diffusion baselines in PSNR, SSIM, and LPIPS while running over 3x faster, and its training, inference, and evaluation code for the 1B model is open.",
+      "research_notes": "Clone or download the training, inference, and evaluation codebase for the 1B model from the corl-team/namvis GitHub repository.\n\nRetrieve the dataset checkpoints and inspect qualitative results and video demos on the NAMVIS project page.\n\nProvide one or more posed source photos of an object together with target camera pose transformations for multi-view synthesis.",
       "project": {
         "name": "Namvis",
         "family_slug": "namvis",
@@ -10970,21 +10975,35 @@
         "base_model": null,
         "adaptation": null
       },
+      "organization": null,
+      "development": {
+        "scope": "project",
+        "thread_slug": "namvis-neurips-2026",
+        "thread_display": "Namvis Neurips 2026",
+        "predecessor_ids": []
+      },
+      "knowledge": {
+        "title": "Namvis: namvis-neurips-2026",
+        "article_url": "https://happyin.space/projects/namvis/",
+        "source_url": "https://raw.githubusercontent.com/AnastasiyaW/knowledge-space/00993d4f24e22092d81c8eb6c13f97406f890b12/docs/projects/namvis.md",
+        "agent_context_url": "https://happyin.space/projects/namvis/#agent-brief"
+      },
       "lifecycle_event": {
         "kind": "reported-update",
         "date": "2026-12-17",
-        "title": "NAMVIS generates new object views without diffusion, with open code and up to 28x speedup",
+        "title": "NAMVIS: diffusion-free next-scale multi-view image synthesis with open code",
         "version": null,
-        "summary": "NAMVIS, a method from Russian developers, generates new views of an object from one or more photos without diffusion, building the output scale by scale (coarse shape first, then details) with each scale predicted in a single parallel pass and conditioned on camera pose. It renders a 256x256 frame in 0.6 seconds versus 2 seconds for the best diffusion model (up to 28x faster) and reports the best PSNR, SSIM and LPIPS on Objaverse, GSO and OmniObject3D. The code is open, the work is listed for NeurIPS 2026, and a 3D representation is planned for a future release."
+        "summary": "NAMVIS (Next-Scale Autoregressive Multi-View Image Synthesis) generates unseen object viewpoints from one or a few posed photos without iterative diffusion denoising, predicting discrete visual tokens from coarse shape to fine detail across scale steps. On Objaverse, Google Scanned Objects (GSO), and OmniObject3D, it outperforms evaluated diffusion baselines in PSNR, SSIM, and LPIPS while running over 3x faster, and its training, inference, and evaluation code for the 1B model is open."
       },
       "tags": [
         "Namvis",
-        "diffusion-image",
         "family:namvis",
-        "namvis"
+        "misc",
+        "namvis",
+        "namvis-neurips-2026"
       ],
       "facets": {
-        "category": "diffusion-image",
+        "category": "misc",
         "entry_type": "news",
         "projects": [
           "namvis"
@@ -11009,7 +11028,25 @@
           "lang": "en",
           "is_primary": true,
           "status": "unverified",
-          "verified_at": "2026-12-18T00:21:46Z"
+          "verified_at": "2026-12-18T13:40:59Z"
+        },
+        {
+          "kind": "paper",
+          "url": "https://arxiv.org/abs/2610.04722",
+          "host": "arxiv.org",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-12-18T13:40:59Z"
+        },
+        {
+          "kind": "code",
+          "url": "https://github.com/corl-team/namvis",
+          "host": "github.com",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-12-18T13:40:59Z"
         }
       ],
       "evolution": {
@@ -11024,15 +11061,15 @@
       },
       "source": {
         "posted_at": "2026-12-17",
-        "excerpt": "NAMVIS, a method from Russian developers, generates new views of an object from one or more photos without diffusion, building the output scale by scale (coarse shape first, then details) with each scale predicted in a single parallel pass and conditioned on camera pose. It renders a 256x256 frame in 0.6 seconds versus 2 seconds for the best diffusion model (up to 28x faster) and reports the best PSNR, SSIM and LPIPS on Objaverse, GSO and OmniObject3D. The code is open, the work is listed for NeurIPS 2026, and a 3D representation is planned for a future release."
+        "excerpt": "NAMVIS (Next-Scale Autoregressive Multi-View Image Synthesis) generates unseen object viewpoints from one or a few posed photos without iterative diffusion denoising, predicting discrete visual tokens from coarse shape to fine detail across scale steps. On Objaverse, Google Scanned Objects (GSO), and OmniObject3D, it outperforms evaluated diffusion baselines in PSNR, SSIM, and LPIPS while running over 3x faster, and its training, inference, and evaluation code for the 1B model is open."
       },
       "_meta": {
-        "extracted_at": "2026-12-18T00:21:46Z",
-        "classified_at": "2026-12-18T00:21:46Z",
-        "enriched_at": "2026-12-18T00:21:46Z",
-        "verified_at": "2026-12-18T00:21:46Z",
+        "extracted_at": "2026-12-18T13:40:59Z",
+        "classified_at": "2026-12-18T13:40:59Z",
+        "enriched_at": "2026-12-18T13:40:59Z",
+        "verified_at": "2026-12-18T13:40:59Z",
         "models_used": {
-          "brief": "claude-haiku-5-5"
+          "research": "curated-live-material"
         },
         "schema_validated": true
       }
@@ -11988,7 +12025,8 @@
         "summary": null,
         "latest_version": null,
         "related_ids": [
-          "n-55ca4fbea6"
+          "n-55ca4fbea6",
+          "n-ce3ad7310f"
         ],
         "is_latest_in_family": true
       },
@@ -14553,7 +14591,8 @@
         "summary": null,
         "latest_version": null,
         "related_ids": [
-          "n-7d27ce7c8a"
+          "n-7d27ce7c8a",
+          "n-ce3ad7310f"
         ],
         "is_latest_in_family": false
       },
@@ -15820,7 +15859,9 @@
       "evolution": {
         "summary": null,
         "latest_version": null,
-        "related_ids": [],
+        "related_ids": [
+          "n-12012024a0"
+        ],
         "is_latest_in_family": true
       },
       "media": {
@@ -16606,14 +16647,14 @@
       }
     },
     {
-      "schema_version": "1.3",
+      "schema_version": "1.4",
       "id": "n-34e10a308f",
       "entry_type": "news",
-      "category": "audio-music",
+      "category": "tools-frontend",
       "lang": "en",
       "title": "YuE2-ComfyUI v0.22.0 adds audio import, Smart Replace, and workflow #13",
-      "summary": "YuE2-ComfyUI v0.22.0 adds YuE2 Import Audio, which lets users load finished songs and edit them in ComfyUI, currently for 28-layer YuE2-3B models only. The release also introduces Smart Replace, which automatically locates and regenerates individual words in a song while aiming to preserve the original sound and performer's voice, and workflow #13, which automatically recognizes lyrics, notes, chords, and rhythm before track editing. A bar-selection bug during Retake was also fixed.",
-      "research_notes": "",
+      "summary": "YuE2-ComfyUI v0.22.0 adds YuE2 Import Audio for editing existing songs with 28-layer YuE2-3B models, Smart Replace for regenerating individual words within existing audio, workflow #13 for automatic recognition of lyrics, notes, chords, and rhythm ahead of track editing, and a fix for bar selection during Retake.",
+      "research_notes": "Clone https://github.com/pytraveler/YuE2-ComfyUI.git into ComfyUI/custom_nodes and install dependencies from requirements.txt (including tiktoken and optional prebuilt wheels such as llama-cpp-python) using ComfyUI's embedded Python executable.\n\nDownload compatible YuE2-3B model weights into the ComfyUI models directory and restart ComfyUI so the YuE2 nodes are available.\n\nDraft section-tagged lyrics with YuE2 Write Song or transcribe a reference audio or MIDI input using YuE2 Transcribe / Load MIDI.\n\nInspect and adjust the symbolic ABC notation melody and chords in the Piano-Roll Score Editor, apply any LoRA adapters, and execute YuE2 Generate Song.\n\nRefine generated songs with YuE2 Edit Track nodes to retake, cut, move, or extend segments without full regeneration.\n\nFor editing existing songs, use YuE2 Import Audio with 28-layer YuE2-3B models, apply Smart Replace to regenerate individual words, or load workflow #13 for automatic recognition of lyrics, notes, chords, and rhythm followed by track editing.\n\nInstall Python dependencies such as tiktoken and optional prebuilt llama-cpp-python wheels from requirements.txt into ComfyUI's embedded Python environment rather than a global interpreter.\n\nInspect and modify the symbolic melody and chords in the Piano-Roll Score Editor before rendering audio, and use YuE2 Edit Track operations (retake, cut, move, extend) for localized revisions instead of regenerating an entire song.\n\nStructure lyrics with explicit section tags such as [Verse], [Chorus], [Bridge], and [Outro] via YuE2 Write Song before running YuE2 Generate Song.",
       "project": {
         "name": "Yue2 Comfyui",
         "family_slug": "yue2-comfyui",
@@ -16629,22 +16670,34 @@
         "base_model": null,
         "adaptation": null
       },
+      "organization": null,
+      "development": {
+        "scope": "project",
+        "thread_slug": "yue2-comfyui",
+        "thread_display": "Yue2 Comfyui",
+        "predecessor_ids": []
+      },
+      "knowledge": {
+        "title": "Yue2 Comfyui: yue2-comfyui",
+        "article_url": "https://happyin.space/projects/yue2-comfyui/",
+        "source_url": "https://raw.githubusercontent.com/AnastasiyaW/knowledge-space/5a71de17ca514f14ff4ae8d99543b0e6524b17fa/docs/projects/yue2-comfyui.md",
+        "agent_context_url": "https://happyin.space/projects/yue2-comfyui/#agent-brief"
+      },
       "lifecycle_event": {
         "kind": "reported-update",
         "date": "2026-12-17",
         "title": "YuE2-ComfyUI v0.22.0 adds audio import, Smart Replace, and workflow #13",
         "version": null,
-        "summary": "YuE2-ComfyUI v0.22.0 adds YuE2 Import Audio, which lets users load finished songs and edit them in ComfyUI, currently for 28-layer YuE2-3B models only. The release also introduces Smart Replace, which automatically locates and regenerates individual words in a song while aiming to preserve the original sound and performer's voice, and workflow #13, which automatically recognizes lyrics, notes, chords, and rhythm before track editing. A bar-selection bug during Retake was also fixed."
+        "summary": "YuE2-ComfyUI v0.22.0 adds YuE2 Import Audio for editing existing songs with 28-layer YuE2-3B models, Smart Replace for regenerating individual words within existing audio, workflow #13 for automatic recognition of lyrics, notes, chords, and rhythm ahead of track editing, and a fix for bar selection during Retake."
       },
       "tags": [
         "Yue2 Comfyui",
-        "audio-music",
         "family:yue2-comfyui",
         "tools-frontend",
         "yue2-comfyui"
       ],
       "facets": {
-        "category": "audio-music",
+        "category": "tools-frontend",
         "entry_type": "news",
         "projects": [
           "yue2-comfyui"
@@ -16669,7 +16722,25 @@
           "lang": "en",
           "is_primary": true,
           "status": "unverified",
-          "verified_at": "2026-12-18T00:21:46Z"
+          "verified_at": "2026-12-18T13:05:05Z"
+        },
+        {
+          "kind": "code",
+          "url": "https://github.com/pytraveler/YuE2-ComfyUI",
+          "host": "github.com",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-12-18T13:05:05Z"
+        },
+        {
+          "kind": "code",
+          "url": "https://github.com/pytraveler/YuE2-ComfyUI/releases",
+          "host": "github.com",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-12-18T13:05:05Z"
         }
       ],
       "evolution": {
@@ -16684,15 +16755,15 @@
       },
       "source": {
         "posted_at": "2026-12-17",
-        "excerpt": "YuE2-ComfyUI v0.22.0 adds YuE2 Import Audio, which lets users load finished songs and edit them in ComfyUI, currently for 28-layer YuE2-3B models only. The release also introduces Smart Replace, which automatically locates and regenerates individual words in a song while aiming to preserve the original sound and performer's voice, and workflow #13, which automatically recognizes lyrics, notes, chords, and rhythm before track editing. A bar-selection bug during Retake was also fixed."
+        "excerpt": "YuE2-ComfyUI v0.22.0 adds YuE2 Import Audio for editing existing songs with 28-layer YuE2-3B models, Smart Replace for regenerating individual words within existing audio, workflow #13 for automatic recognition of lyrics, notes, chords, and rhythm ahead of track editing, and a fix for bar selection during Retake."
       },
       "_meta": {
-        "extracted_at": "2026-12-18T00:21:46Z",
-        "classified_at": "2026-12-18T00:21:46Z",
-        "enriched_at": "2026-12-18T00:21:46Z",
-        "verified_at": "2026-12-18T00:21:46Z",
+        "extracted_at": "2026-12-18T13:05:05Z",
+        "classified_at": "2026-12-18T13:05:05Z",
+        "enriched_at": "2026-12-18T13:05:05Z",
+        "verified_at": "2026-12-18T13:05:05Z",
         "models_used": {
-          "brief": "claude-haiku-5-5"
+          "research": "curated-live-material"
         },
         "schema_validated": true
       }
@@ -20201,6 +20272,97 @@
     },
     {
       "schema_version": "1.3",
+      "id": "n-eda363884d",
+      "entry_type": "news",
+      "category": "misc",
+      "lang": "en",
+      "title": "MemCtrl benchmark finds ChatGPT and Claude often keep personal data after deletion requests",
+      "summary": "Researchers using the MemCtrl benchmark found that ChatGPT and Claude failed to honor requests to delete personal data in 40 to 65 percent of cases. In one test, ChatGPT filled out forms using 16 of the 24 details it had been asked to forget. The problem stems less from the models themselves than from how chatbots store and retrieve memories across chats.",
+      "research_notes": "",
+      "project": {
+        "name": "Memctrl",
+        "family_slug": "memctrl",
+        "family_display": "Memctrl",
+        "model_slug": "memctrl",
+        "model_display": "Memctrl",
+        "version": null,
+        "released": null,
+        "vendor": null,
+        "vendor_slug": null,
+        "origin_region": null,
+        "license": null,
+        "base_model": null,
+        "adaptation": null
+      },
+      "lifecycle_event": {
+        "kind": "reported-update",
+        "date": "2026-12-16",
+        "title": "MemCtrl benchmark finds ChatGPT and Claude often keep personal data after deletion requests",
+        "version": null,
+        "summary": "Researchers using the MemCtrl benchmark found that ChatGPT and Claude failed to honor requests to delete personal data in 40 to 65 percent of cases. In one test, ChatGPT filled out forms using 16 of the 24 details it had been asked to forget. The problem stems less from the models themselves than from how chatbots store and retrieve memories across chats."
+      },
+      "tags": [
+        "Memctrl",
+        "family:memctrl",
+        "memctrl",
+        "misc"
+      ],
+      "facets": {
+        "category": "misc",
+        "entry_type": "news",
+        "projects": [
+          "memctrl"
+        ],
+        "versions": [],
+        "features": [],
+        "formats": [],
+        "platforms": [],
+        "vendors": [],
+        "base_models": [],
+        "origin": null,
+        "license": null,
+        "year": 2026,
+        "models": [],
+        "adaptations": []
+      },
+      "links": [
+        {
+          "kind": "reference",
+          "url": "https://the-decoder.com/chatgpt-and-claude-often-keep-using-personal-details-after-agreeing-to-forget-them/",
+          "host": "the-decoder.com",
+          "lang": "en",
+          "is_primary": true,
+          "status": "unverified",
+          "verified_at": "2026-12-18T14:54:45Z"
+        }
+      ],
+      "evolution": {
+        "summary": null,
+        "latest_version": null,
+        "related_ids": [],
+        "is_latest_in_family": true
+      },
+      "media": {
+        "has_image": false,
+        "has_video": false
+      },
+      "source": {
+        "posted_at": "2026-12-16",
+        "excerpt": "Researchers using the MemCtrl benchmark found that ChatGPT and Claude failed to honor requests to delete personal data in 40 to 65 percent of cases. In one test, ChatGPT filled out forms using 16 of the 24 details it had been asked to forget. The problem stems less from the models themselves than from how chatbots store and retrieve memories across chats."
+      },
+      "_meta": {
+        "extracted_at": "2026-12-18T14:54:45Z",
+        "classified_at": "2026-12-18T14:54:45Z",
+        "enriched_at": "2026-12-18T14:54:45Z",
+        "verified_at": "2026-12-18T14:54:45Z",
+        "models_used": {
+          "brief": "claude-haiku-5-5"
+        },
+        "schema_validated": true
+      }
+    },
+    {
+      "schema_version": "1.3",
       "id": "n-eaec87e1f7",
       "entry_type": "news",
       "category": "misc",
@@ -20385,6 +20547,96 @@
         "classified_at": "2026-12-18T10:56:40Z",
         "enriched_at": "2026-12-18T10:56:40Z",
         "verified_at": "2026-12-18T10:56:40Z",
+        "models_used": {
+          "brief": "claude-haiku-5-5"
+        },
+        "schema_validated": true
+      }
+    },
+    {
+      "schema_version": "1.3",
+      "id": "n-e293b93777",
+      "entry_type": "news",
+      "category": "misc",
+      "lang": "en",
+      "title": "New DeepSeek model beats OpenAI's GPT-6-Sol on WebExploitBench Public-5 web exploitation test",
+      "summary": "A new DeepSeek model scored nearly twice as high as OpenAI's GPT-6-Sol on black-box web exploitation in WebExploitBench Public-5. DeepSeek is also reported to rank first on OpenRouter for security-related token cost.",
+      "research_notes": "",
+      "project": {
+        "name": null,
+        "family_slug": null,
+        "family_display": null,
+        "model_slug": null,
+        "model_display": null,
+        "version": null,
+        "released": null,
+        "vendor": null,
+        "vendor_slug": null,
+        "origin_region": null,
+        "license": null,
+        "base_model": null,
+        "adaptation": null
+      },
+      "lifecycle_event": {
+        "kind": "reported-update",
+        "date": "2026-12-16",
+        "title": "New DeepSeek model beats OpenAI's GPT-6-Sol on WebExploitBench Public-5 web exploitation test",
+        "version": null,
+        "summary": "A new DeepSeek model scored nearly twice as high as OpenAI's GPT-6-Sol on black-box web exploitation in WebExploitBench Public-5. DeepSeek is also reported to rank first on OpenRouter for security-related token cost."
+      },
+      "tags": [
+        "deepseek",
+        "misc",
+        "organization:deepseek"
+      ],
+      "facets": {
+        "category": "misc",
+        "entry_type": "news",
+        "projects": [],
+        "versions": [],
+        "features": [],
+        "formats": [],
+        "platforms": [],
+        "vendors": [
+          "deepseek"
+        ],
+        "base_models": [],
+        "origin": null,
+        "license": null,
+        "year": 2026,
+        "models": [],
+        "adaptations": []
+      },
+      "links": [
+        {
+          "kind": "subject-page",
+          "url": "https://diffusion.love/organization/deepseek",
+          "host": "diffusion.love",
+          "lang": "en",
+          "is_primary": true,
+          "status": "unverified",
+          "verified_at": "2026-12-18T15:46:55Z"
+        }
+      ],
+      "evolution": {
+        "summary": null,
+        "latest_version": null,
+        "related_ids": [],
+        "is_latest_in_family": false
+      },
+      "media": {
+        "has_image": false,
+        "has_video": false
+      },
+      "source": {
+        "posted_at": "2026-12-16",
+        "excerpt": "A new DeepSeek model scored nearly twice as high as OpenAI's GPT-6-Sol on black-box web exploitation in WebExploitBench Public-5. DeepSeek is also reported to rank first on OpenRouter for security-related token cost."
+      },
+      "_meta": {
+        "extracted_at": "2026-12-18T15:46:55Z",
+        "classified_at": "2026-12-18T15:46:55Z",
+        "enriched_at": "2026-12-18T15:46:55Z",
+        "verified_at": "2026-12-18T15:46:55Z",
         "models_used": {
           "brief": "claude-haiku-5-5"
         },
@@ -21052,7 +21304,8 @@
         "latest_version": null,
         "related_ids": [
           "n-03aaf4aeba",
-          "n-e1e2bbd232"
+          "n-e1e2bbd232",
+          "n-26d900c165"
         ],
         "is_latest_in_family": false
       },
@@ -21260,6 +21513,100 @@
         "classified_at": "2026-12-18T12:26:42Z",
         "enriched_at": "2026-12-18T12:26:42Z",
         "verified_at": "2026-12-18T12:26:42Z",
+        "models_used": {
+          "brief": "claude-haiku-5-5"
+        },
+        "schema_validated": true
+      }
+    },
+    {
+      "schema_version": "1.3",
+      "id": "n-ce3ad7310f",
+      "entry_type": "news",
+      "category": "misc",
+      "lang": "en",
+      "title": "GenOffice: free all-in-one office suite with AI agent support via CLI, skills and MCP",
+      "summary": "GenOffice is a free office suite in one application, covering Word-style documents, spreadsheets, PowerPoint-style presentations, PDF, Markdown and HTML, with AI-assisted document editing. It adds CLI, agent skill and MCP support, so AI agents can create and edit real Office files on the user's computer.",
+      "research_notes": "",
+      "project": {
+        "name": "Genoffice",
+        "family_slug": "genoffice",
+        "family_display": "Genoffice",
+        "model_slug": "genoffice",
+        "model_display": "Genoffice",
+        "version": null,
+        "released": null,
+        "vendor": null,
+        "vendor_slug": null,
+        "origin_region": null,
+        "license": null,
+        "base_model": null,
+        "adaptation": null
+      },
+      "lifecycle_event": {
+        "kind": "reported-update",
+        "date": "2026-12-16",
+        "title": "GenOffice: free all-in-one office suite with AI agent support via CLI, skills and MCP",
+        "version": null,
+        "summary": "GenOffice is a free office suite in one application, covering Word-style documents, spreadsheets, PowerPoint-style presentations, PDF, Markdown and HTML, with AI-assisted document editing. It adds CLI, agent skill and MCP support, so AI agents can create and edit real Office files on the user's computer."
+      },
+      "tags": [
+        "Genoffice",
+        "family:genoffice",
+        "genoffice",
+        "misc"
+      ],
+      "facets": {
+        "category": "misc",
+        "entry_type": "news",
+        "projects": [
+          "genoffice"
+        ],
+        "versions": [],
+        "features": [],
+        "formats": [],
+        "platforms": [],
+        "vendors": [],
+        "base_models": [],
+        "origin": null,
+        "license": null,
+        "year": 2026,
+        "models": [],
+        "adaptations": []
+      },
+      "links": [
+        {
+          "kind": "subject-page",
+          "url": "https://diffusion.love/project/genoffice",
+          "host": "diffusion.love",
+          "lang": "en",
+          "is_primary": true,
+          "status": "unverified",
+          "verified_at": "2026-12-18T14:54:45Z"
+        }
+      ],
+      "evolution": {
+        "summary": null,
+        "latest_version": null,
+        "related_ids": [
+          "n-55ca4fbea6",
+          "n-7d27ce7c8a"
+        ],
+        "is_latest_in_family": false
+      },
+      "media": {
+        "has_image": false,
+        "has_video": false
+      },
+      "source": {
+        "posted_at": "2026-12-16",
+        "excerpt": "GenOffice is a free office suite in one application, covering Word-style documents, spreadsheets, PowerPoint-style presentations, PDF, Markdown and HTML, with AI-assisted document editing. It adds CLI, agent skill and MCP support, so AI agents can create and edit real Office files on the user's computer."
+      },
+      "_meta": {
+        "extracted_at": "2026-12-18T14:54:45Z",
+        "classified_at": "2026-12-18T14:54:45Z",
+        "enriched_at": "2026-12-18T14:54:45Z",
+        "verified_at": "2026-12-18T14:54:45Z",
         "models_used": {
           "brief": "claude-haiku-5-5"
         },
@@ -22097,6 +22444,186 @@
         "classified_at": "2026-12-18T12:26:42Z",
         "enriched_at": "2026-12-18T12:26:42Z",
         "verified_at": "2026-12-18T12:26:42Z",
+        "models_used": {
+          "brief": "claude-haiku-5-5"
+        },
+        "schema_validated": true
+      }
+    },
+    {
+      "schema_version": "1.3",
+      "id": "n-b4c0a63b4f",
+      "entry_type": "news",
+      "category": "misc",
+      "lang": "en",
+      "title": "Anthropic's Lean proofs of 41 statements draw criticism over obfuscated code",
+      "summary": "Anthropic mathematician Levent Alpöge published formal Lean proofs of 41 mathematical statements, including the abc conjecture and Vojta's conjecture, produced with Claude and totaling about 14.6 million lines of code. Critics, including University of Toronto professor Daniel Litt, say the code is systematically obfuscated, with theorem, module and namespace names replaced by arbitrary identifiers such as w072955. Alpöge attributed the approach to a desire to speed up publication.",
+      "research_notes": "",
+      "project": {
+        "name": null,
+        "family_slug": null,
+        "family_display": null,
+        "model_slug": null,
+        "model_display": null,
+        "version": null,
+        "released": null,
+        "vendor": null,
+        "vendor_slug": null,
+        "origin_region": null,
+        "license": null,
+        "base_model": null,
+        "adaptation": null
+      },
+      "lifecycle_event": {
+        "kind": "reported-update",
+        "date": "2026-12-16",
+        "title": "Anthropic's Lean proofs of 41 statements draw criticism over obfuscated code",
+        "version": null,
+        "summary": "Anthropic mathematician Levent Alpöge published formal Lean proofs of 41 mathematical statements, including the abc conjecture and Vojta's conjecture, produced with Claude and totaling about 14.6 million lines of code. Critics, including University of Toronto professor Daniel Litt, say the code is systematically obfuscated, with theorem, module and namespace names replaced by arbitrary identifiers such as w072955. Alpöge attributed the approach to a desire to speed up publication."
+      },
+      "tags": [
+        "anthropic",
+        "misc",
+        "organization:anthropic"
+      ],
+      "facets": {
+        "category": "misc",
+        "entry_type": "news",
+        "projects": [],
+        "versions": [],
+        "features": [],
+        "formats": [],
+        "platforms": [],
+        "vendors": [
+          "anthropic"
+        ],
+        "base_models": [],
+        "origin": null,
+        "license": null,
+        "year": 2026,
+        "models": [],
+        "adaptations": []
+      },
+      "links": [
+        {
+          "kind": "subject-page",
+          "url": "https://diffusion.love/organization/anthropic",
+          "host": "diffusion.love",
+          "lang": "en",
+          "is_primary": true,
+          "status": "unverified",
+          "verified_at": "2026-12-18T14:54:45Z"
+        }
+      ],
+      "evolution": {
+        "summary": null,
+        "latest_version": null,
+        "related_ids": [],
+        "is_latest_in_family": false
+      },
+      "media": {
+        "has_image": false,
+        "has_video": false
+      },
+      "source": {
+        "posted_at": "2026-12-16",
+        "excerpt": "Anthropic mathematician Levent Alpöge published formal Lean proofs of 41 mathematical statements, including the abc conjecture and Vojta's conjecture, produced with Claude and totaling about 14.6 million lines of code. Critics, including University of Toronto professor Daniel Litt, say the code is systematically obfuscated, with theorem, module and namespace names replaced by arbitrary identifiers such as w072955. Alpöge attributed the approach to a desire to speed up publication."
+      },
+      "_meta": {
+        "extracted_at": "2026-12-18T14:54:45Z",
+        "classified_at": "2026-12-18T14:54:45Z",
+        "enriched_at": "2026-12-18T14:54:45Z",
+        "verified_at": "2026-12-18T14:54:45Z",
+        "models_used": {
+          "brief": "claude-haiku-5-5"
+        },
+        "schema_validated": true
+      }
+    },
+    {
+      "schema_version": "1.3",
+      "id": "n-b4311bd448",
+      "entry_type": "news",
+      "category": "misc",
+      "lang": "en",
+      "title": "Claude accounts can claim a username, now used for short links to artifacts",
+      "summary": "Claude users can claim a username, which is currently used for short links to temporary sites created as artifacts, with more use cases expected later. Claiming one requires a Claude subscription of at least $100.",
+      "research_notes": "",
+      "project": {
+        "name": null,
+        "family_slug": null,
+        "family_display": null,
+        "model_slug": null,
+        "model_display": null,
+        "version": null,
+        "released": null,
+        "vendor": null,
+        "vendor_slug": null,
+        "origin_region": null,
+        "license": null,
+        "base_model": null,
+        "adaptation": null
+      },
+      "lifecycle_event": {
+        "kind": "reported-update",
+        "date": "2026-12-16",
+        "title": "Claude accounts can claim a username, now used for short links to artifacts",
+        "version": null,
+        "summary": "Claude users can claim a username, which is currently used for short links to temporary sites created as artifacts, with more use cases expected later. Claiming one requires a Claude subscription of at least $100."
+      },
+      "tags": [
+        "anthropic",
+        "misc",
+        "organization:anthropic"
+      ],
+      "facets": {
+        "category": "misc",
+        "entry_type": "news",
+        "projects": [],
+        "versions": [],
+        "features": [],
+        "formats": [],
+        "platforms": [],
+        "vendors": [
+          "anthropic"
+        ],
+        "base_models": [],
+        "origin": null,
+        "license": null,
+        "year": 2026,
+        "models": [],
+        "adaptations": []
+      },
+      "links": [
+        {
+          "kind": "subject-page",
+          "url": "https://diffusion.love/organization/anthropic",
+          "host": "diffusion.love",
+          "lang": "en",
+          "is_primary": true,
+          "status": "unverified",
+          "verified_at": "2026-12-18T14:54:45Z"
+        }
+      ],
+      "evolution": {
+        "summary": null,
+        "latest_version": null,
+        "related_ids": [],
+        "is_latest_in_family": false
+      },
+      "media": {
+        "has_image": false,
+        "has_video": false
+      },
+      "source": {
+        "posted_at": "2026-12-16",
+        "excerpt": "Claude users can claim a username, which is currently used for short links to temporary sites created as artifacts, with more use cases expected later. Claiming one requires a Claude subscription of at least $100."
+      },
+      "_meta": {
+        "extracted_at": "2026-12-18T14:54:45Z",
+        "classified_at": "2026-12-18T14:54:45Z",
+        "enriched_at": "2026-12-18T14:54:45Z",
+        "verified_at": "2026-12-18T14:54:45Z",
         "models_used": {
           "brief": "claude-haiku-5-5"
         },
@@ -23330,6 +23857,96 @@
         "classified_at": "2026-12-18T11:59:17Z",
         "enriched_at": "2026-12-18T11:59:17Z",
         "verified_at": "2026-12-18T11:59:17Z",
+        "models_used": {
+          "brief": "claude-haiku-5-5"
+        },
+        "schema_validated": true
+      }
+    },
+    {
+      "schema_version": "1.3",
+      "id": "n-92dc37ea1c",
+      "entry_type": "news",
+      "category": "misc",
+      "lang": "en",
+      "title": "OpenAI demonstrates GPT-6.3 Astra reading lips in video",
+      "summary": "OpenAI has demonstrated GPT-6.3 Astra reading lips in video and understanding what people are saying. The demonstration showcases the model's vision capabilities.",
+      "research_notes": "",
+      "project": {
+        "name": null,
+        "family_slug": null,
+        "family_display": null,
+        "model_slug": null,
+        "model_display": null,
+        "version": null,
+        "released": null,
+        "vendor": null,
+        "vendor_slug": null,
+        "origin_region": null,
+        "license": null,
+        "base_model": null,
+        "adaptation": null
+      },
+      "lifecycle_event": {
+        "kind": "reported-update",
+        "date": "2026-12-16",
+        "title": "OpenAI demonstrates GPT-6.3 Astra reading lips in video",
+        "version": null,
+        "summary": "OpenAI has demonstrated GPT-6.3 Astra reading lips in video and understanding what people are saying. The demonstration showcases the model's vision capabilities."
+      },
+      "tags": [
+        "misc",
+        "openai",
+        "organization:openai"
+      ],
+      "facets": {
+        "category": "misc",
+        "entry_type": "news",
+        "projects": [],
+        "versions": [],
+        "features": [],
+        "formats": [],
+        "platforms": [],
+        "vendors": [
+          "openai"
+        ],
+        "base_models": [],
+        "origin": null,
+        "license": null,
+        "year": 2026,
+        "models": [],
+        "adaptations": []
+      },
+      "links": [
+        {
+          "kind": "subject-page",
+          "url": "https://diffusion.love/organization/openai",
+          "host": "diffusion.love",
+          "lang": "en",
+          "is_primary": true,
+          "status": "unverified",
+          "verified_at": "2026-12-18T14:54:45Z"
+        }
+      ],
+      "evolution": {
+        "summary": null,
+        "latest_version": null,
+        "related_ids": [],
+        "is_latest_in_family": false
+      },
+      "media": {
+        "has_image": false,
+        "has_video": false
+      },
+      "source": {
+        "posted_at": "2026-12-16",
+        "excerpt": "OpenAI has demonstrated GPT-6.3 Astra reading lips in video and understanding what people are saying. The demonstration showcases the model's vision capabilities."
+      },
+      "_meta": {
+        "extracted_at": "2026-12-18T14:54:45Z",
+        "classified_at": "2026-12-18T14:54:45Z",
+        "enriched_at": "2026-12-18T14:54:45Z",
+        "verified_at": "2026-12-18T14:54:45Z",
         "models_used": {
           "brief": "claude-haiku-5-5"
         },
@@ -27604,6 +28221,105 @@
     },
     {
       "schema_version": "1.3",
+      "id": "n-289cceff00",
+      "entry_type": "news",
+      "category": "misc",
+      "lang": "en",
+      "title": "OpenAI merges Chat and Work into one shared account usage limit",
+      "summary": "Chat and Work modes are merged into a single usage limit per account, now drawn on by web and mobile chats, Codex sessions, the new Skydive computer use, GPT Pro, and image and voice features; the combined limit matches the old Codex-only allowance. Chats in Instant mode don't use the limit, but Instant can switch to higher effort on complex tasks and then spend it, which can be turned off under General → Higher intelligence. The change is rolling out to Pro first, with other plans following within a week.",
+      "research_notes": "",
+      "project": {
+        "name": null,
+        "family_slug": null,
+        "family_display": null,
+        "model_slug": null,
+        "model_display": null,
+        "version": null,
+        "released": null,
+        "vendor": null,
+        "vendor_slug": null,
+        "origin_region": null,
+        "license": null,
+        "base_model": null,
+        "adaptation": null
+      },
+      "lifecycle_event": {
+        "kind": "reported-update",
+        "date": "2026-12-16",
+        "title": "OpenAI merges Chat and Work into one shared account usage limit",
+        "version": null,
+        "summary": "Chat and Work modes are merged into a single usage limit per account, now drawn on by web and mobile chats, Codex sessions, the new Skydive computer use, GPT Pro, and image and voice features; the combined limit matches the old Codex-only allowance. Chats in Instant mode don't use the limit, but Instant can switch to higher effort on complex tasks and then spend it, which can be turned off under General → Higher intelligence. The change is rolling out to Pro first, with other plans following within a week."
+      },
+      "tags": [
+        "misc",
+        "openai",
+        "organization:openai"
+      ],
+      "facets": {
+        "category": "misc",
+        "entry_type": "news",
+        "projects": [],
+        "versions": [],
+        "features": [],
+        "formats": [],
+        "platforms": [],
+        "vendors": [
+          "openai"
+        ],
+        "base_models": [],
+        "origin": null,
+        "license": null,
+        "year": 2026,
+        "models": [],
+        "adaptations": []
+      },
+      "links": [
+        {
+          "kind": "reference",
+          "url": "https://help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt",
+          "host": "help.openai.com",
+          "lang": "en",
+          "is_primary": true,
+          "status": "unverified",
+          "verified_at": "2026-12-18T14:54:45Z"
+        },
+        {
+          "kind": "reference",
+          "url": "https://chatgpt.com/settings/general-settings",
+          "host": "chatgpt.com",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-12-18T14:54:45Z"
+        }
+      ],
+      "evolution": {
+        "summary": null,
+        "latest_version": null,
+        "related_ids": [],
+        "is_latest_in_family": false
+      },
+      "media": {
+        "has_image": false,
+        "has_video": false
+      },
+      "source": {
+        "posted_at": "2026-12-16",
+        "excerpt": "Chat and Work modes are merged into a single usage limit per account, now drawn on by web and mobile chats, Codex sessions, the new Skydive computer use, GPT Pro, and image and voice features; the combined limit matches the old Codex-only allowance. Chats in Instant mode don't use the limit, but Instant can switch to higher effort on complex tasks and then spend it, which can be turned off under General → Higher intelligence. The change is rolling out to Pro first, with other plans following within a week."
+      },
+      "_meta": {
+        "extracted_at": "2026-12-18T14:54:45Z",
+        "classified_at": "2026-12-18T14:54:45Z",
+        "enriched_at": "2026-12-18T14:54:45Z",
+        "verified_at": "2026-12-18T14:54:45Z",
+        "models_used": {
+          "brief": "claude-haiku-5-5"
+        },
+        "schema_validated": true
+      }
+    },
+    {
+      "schema_version": "1.3",
       "id": "n-26c796ef49",
       "entry_type": "news",
       "category": "misc",
@@ -27972,6 +28688,102 @@
         "classified_at": "2026-12-18T10:56:40Z",
         "enriched_at": "2026-12-18T10:56:40Z",
         "verified_at": "2026-12-18T10:56:40Z",
+        "models_used": {
+          "brief": "claude-haiku-5-5"
+        },
+        "schema_validated": true
+      }
+    },
+    {
+      "schema_version": "1.3",
+      "id": "n-24ba08fafe",
+      "entry_type": "news",
+      "category": "misc",
+      "lang": "en",
+      "title": "Gemini on Mac can now run tasks in the background while users keep their mouse",
+      "summary": "Google's Gemini on Mac can now fill in forms, compare delivery tariffs, and edit photos in the background, while the user keeps control of the screen and mouse. The update also adds integration with Apple apps, creating documents from files, and an Alt+G mini chat for Windows. Computer Use is currently available in English in four countries.",
+      "research_notes": "",
+      "project": {
+        "name": "Gemini development",
+        "family_slug": "gemini",
+        "family_display": "Gemini development",
+        "model_slug": "gemini",
+        "model_display": "Gemini development",
+        "version": null,
+        "released": null,
+        "vendor": null,
+        "vendor_slug": null,
+        "origin_region": null,
+        "license": null,
+        "base_model": null,
+        "adaptation": null
+      },
+      "lifecycle_event": {
+        "kind": "reported-update",
+        "date": "2026-12-16",
+        "title": "Gemini on Mac can now run tasks in the background while users keep their mouse",
+        "version": null,
+        "summary": "Google's Gemini on Mac can now fill in forms, compare delivery tariffs, and edit photos in the background, while the user keeps control of the screen and mouse. The update also adds integration with Apple apps, creating documents from files, and an Alt+G mini chat for Windows. Computer Use is currently available in English in four countries."
+      },
+      "tags": [
+        "Gemini development",
+        "family:gemini",
+        "gemini",
+        "misc"
+      ],
+      "facets": {
+        "category": "misc",
+        "entry_type": "news",
+        "projects": [
+          "gemini"
+        ],
+        "versions": [],
+        "features": [],
+        "formats": [],
+        "platforms": [],
+        "vendors": [],
+        "base_models": [],
+        "origin": null,
+        "license": null,
+        "year": 2026,
+        "models": [],
+        "adaptations": []
+      },
+      "links": [
+        {
+          "kind": "reference",
+          "url": "https://shareai.space/blog/2026/gemini-nauchilsya-rabotat-v-fone-na-mac-i-osvobodil-polzovat",
+          "host": "shareai.space",
+          "lang": "en",
+          "is_primary": true,
+          "status": "unverified",
+          "verified_at": "2026-12-18T15:46:55Z"
+        }
+      ],
+      "evolution": {
+        "summary": null,
+        "latest_version": null,
+        "related_ids": [
+          "n-e13cc64209",
+          "n-13b0ec5ea7",
+          "n-6179c4fea1",
+          "n-68b83956bb"
+        ],
+        "is_latest_in_family": false
+      },
+      "media": {
+        "has_image": false,
+        "has_video": false
+      },
+      "source": {
+        "posted_at": "2026-12-16",
+        "excerpt": "Google's Gemini on Mac can now fill in forms, compare delivery tariffs, and edit photos in the background, while the user keeps control of the screen and mouse. The update also adds integration with Apple apps, creating documents from files, and an Alt+G mini chat for Windows. Computer Use is currently available in English in four countries."
+      },
+      "_meta": {
+        "extracted_at": "2026-12-18T15:46:55Z",
+        "classified_at": "2026-12-18T15:46:55Z",
+        "enriched_at": "2026-12-18T15:46:55Z",
+        "verified_at": "2026-12-18T15:46:55Z",
         "models_used": {
           "brief": "claude-haiku-5-5"
         },
@@ -29341,7 +30153,8 @@
         "latest_version": null,
         "related_ids": [
           "n-d75752cf46",
-          "n-e1e2bbd232"
+          "n-e1e2bbd232",
+          "n-26d900c165"
         ],
         "is_latest_in_family": false
       },
@@ -30190,6 +31003,565 @@
     },
     {
       "schema_version": "1.3",
+      "id": "n-26d900c165",
+      "entry_type": "news",
+      "category": "misc",
+      "lang": "en",
+      "title": "OpenAI launches Skydive, a voice- and text-driven computer control mode in ChatGPT for macOS",
+      "summary": "OpenAI's Skydive lets the model move the cursor, click and type in apps by voice or text, using a continuous screen video stream instead of screenshots. It runs in ChatGPT for macOS, with Windows to follow, and responds 17 times faster than the previous Computer Use (26 times in Fastest mode). On OSWorld 2.1, a task that took 11 minutes now takes 2 minutes at the same accuracy.",
+      "research_notes": "",
+      "project": {
+        "name": "Skydive",
+        "family_slug": "skydive",
+        "family_display": "Skydive",
+        "model_slug": "skydive",
+        "model_display": "Skydive",
+        "version": null,
+        "released": null,
+        "vendor": null,
+        "vendor_slug": null,
+        "origin_region": null,
+        "license": null,
+        "base_model": null,
+        "adaptation": null
+      },
+      "lifecycle_event": {
+        "kind": "reported-update",
+        "date": "2026-12-15",
+        "title": "OpenAI launches Skydive, a voice- and text-driven computer control mode in ChatGPT for macOS",
+        "version": null,
+        "summary": "OpenAI's Skydive lets the model move the cursor, click and type in apps by voice or text, using a continuous screen video stream instead of screenshots. It runs in ChatGPT for macOS, with Windows to follow, and responds 17 times faster than the previous Computer Use (26 times in Fastest mode). On OSWorld 2.1, a task that took 11 minutes now takes 2 minutes at the same accuracy."
+      },
+      "tags": [
+        "Skydive",
+        "family:skydive",
+        "misc",
+        "skydive"
+      ],
+      "facets": {
+        "category": "misc",
+        "entry_type": "news",
+        "projects": [
+          "skydive"
+        ],
+        "versions": [],
+        "features": [],
+        "formats": [],
+        "platforms": [],
+        "vendors": [],
+        "base_models": [],
+        "origin": null,
+        "license": null,
+        "year": 2026,
+        "models": [],
+        "adaptations": []
+      },
+      "links": [
+        {
+          "kind": "reference",
+          "url": "https://openai.com/index/meet-skydive/",
+          "host": "openai.com",
+          "lang": "en",
+          "is_primary": true,
+          "status": "unverified",
+          "verified_at": "2026-12-18T15:21:18Z"
+        }
+      ],
+      "evolution": {
+        "summary": null,
+        "latest_version": null,
+        "related_ids": [
+          "n-03aaf4aeba",
+          "n-d75752cf46",
+          "n-e1e2bbd232"
+        ],
+        "is_latest_in_family": false
+      },
+      "media": {
+        "has_image": false,
+        "has_video": false
+      },
+      "source": {
+        "posted_at": "2026-12-15",
+        "excerpt": "OpenAI's Skydive lets the model move the cursor, click and type in apps by voice or text, using a continuous screen video stream instead of screenshots. It runs in ChatGPT for macOS, with Windows to follow, and responds 17 times faster than the previous Computer Use (26 times in Fastest mode). On OSWorld 2.1, a task that took 11 minutes now takes 2 minutes at the same accuracy."
+      },
+      "_meta": {
+        "extracted_at": "2026-12-18T15:21:18Z",
+        "classified_at": "2026-12-18T15:21:18Z",
+        "enriched_at": "2026-12-18T15:21:18Z",
+        "verified_at": "2026-12-18T15:21:18Z",
+        "models_used": {
+          "brief": "claude-haiku-5-5"
+        },
+        "schema_validated": true
+      }
+    },
+    {
+      "schema_version": "1.3",
+      "id": "n-226999b9f3",
+      "entry_type": "news",
+      "category": "llm",
+      "lang": "en",
+      "title": "Viridian-8B open LLM preview released with checkpoints and code",
+      "summary": "Viridian-8B, a fully open local LLM, is released in preview with pretrain, midtrain and SFT checkpoints, plus a flash version using sparse attention. The release also includes training recipes built on fully open data, inference code for Transformers and vLLM, and an evaluation framework. The developers claim it outperforms open models of similar size on main benchmarks.",
+      "research_notes": "",
+      "project": {
+        "name": "Viridian 8B",
+        "family_slug": "viridian-8b",
+        "family_display": "Viridian 8B",
+        "model_slug": "viridian-8b",
+        "model_display": "Viridian 8B",
+        "version": null,
+        "released": null,
+        "vendor": null,
+        "vendor_slug": null,
+        "origin_region": null,
+        "license": null,
+        "base_model": null,
+        "adaptation": null
+      },
+      "lifecycle_event": {
+        "kind": "reported-update",
+        "date": "2026-12-15",
+        "title": "Viridian-8B open LLM preview released with checkpoints and code",
+        "version": null,
+        "summary": "Viridian-8B, a fully open local LLM, is released in preview with pretrain, midtrain and SFT checkpoints, plus a flash version using sparse attention. The release also includes training recipes built on fully open data, inference code for Transformers and vLLM, and an evaluation framework. The developers claim it outperforms open models of similar size on main benchmarks."
+      },
+      "tags": [
+        "Viridian 8B",
+        "family:viridian-8b",
+        "llm",
+        "viridian-8b"
+      ],
+      "facets": {
+        "category": "llm",
+        "entry_type": "news",
+        "projects": [
+          "viridian-8b"
+        ],
+        "versions": [],
+        "features": [],
+        "formats": [],
+        "platforms": [],
+        "vendors": [],
+        "base_models": [],
+        "origin": null,
+        "license": null,
+        "year": 2026,
+        "models": [],
+        "adaptations": []
+      },
+      "links": [
+        {
+          "kind": "reference",
+          "url": "https://habr.com/ru/companies/sberbank/articles/1112484/",
+          "host": "habr.com",
+          "lang": "en",
+          "is_primary": true,
+          "status": "unverified",
+          "verified_at": "2026-12-18T15:21:18Z"
+        }
+      ],
+      "evolution": {
+        "summary": null,
+        "latest_version": null,
+        "related_ids": [],
+        "is_latest_in_family": true
+      },
+      "media": {
+        "has_image": false,
+        "has_video": false
+      },
+      "source": {
+        "posted_at": "2026-12-15",
+        "excerpt": "Viridian-8B, a fully open local LLM, is released in preview with pretrain, midtrain and SFT checkpoints, plus a flash version using sparse attention. The release also includes training recipes built on fully open data, inference code for Transformers and vLLM, and an evaluation framework. The developers claim it outperforms open models of similar size on main benchmarks."
+      },
+      "_meta": {
+        "extracted_at": "2026-12-18T15:21:18Z",
+        "classified_at": "2026-12-18T15:21:18Z",
+        "enriched_at": "2026-12-18T15:21:18Z",
+        "verified_at": "2026-12-18T15:21:18Z",
+        "models_used": {
+          "brief": "claude-haiku-5-5"
+        },
+        "schema_validated": true
+      }
+    },
+    {
+      "schema_version": "1.3",
+      "id": "n-20e380f1c5",
+      "entry_type": "news",
+      "category": "misc",
+      "lang": "en",
+      "title": "Freefall open-source macOS clone of Skydive released on GitHub under MIT license",
+      "summary": "Freefall, an MIT-licensed open-source macOS alternative to Skydive, is now on GitHub. It was built in about 30 minutes with GPT-6.3 Astra and Claude Fable 5.2, supports OpenAI, Anthropic, Google Gemini, OpenRouter, and local engines such as Ollama, LM Studio and vLLM, includes an MCP server, and offers Dry-run, Background and Drive modes; Windows and Linux are not yet supported.",
+      "research_notes": "",
+      "project": {
+        "name": "Freefall",
+        "family_slug": "freefall",
+        "family_display": "Freefall",
+        "model_slug": "freefall",
+        "model_display": "Freefall",
+        "version": null,
+        "released": null,
+        "vendor": null,
+        "vendor_slug": null,
+        "origin_region": null,
+        "license": null,
+        "base_model": null,
+        "adaptation": null
+      },
+      "lifecycle_event": {
+        "kind": "reported-update",
+        "date": "2026-12-15",
+        "title": "Freefall open-source macOS clone of Skydive released on GitHub under MIT license",
+        "version": null,
+        "summary": "Freefall, an MIT-licensed open-source macOS alternative to Skydive, is now on GitHub. It was built in about 30 minutes with GPT-6.3 Astra and Claude Fable 5.2, supports OpenAI, Anthropic, Google Gemini, OpenRouter, and local engines such as Ollama, LM Studio and vLLM, includes an MCP server, and offers Dry-run, Background and Drive modes; Windows and Linux are not yet supported."
+      },
+      "tags": [
+        "Freefall",
+        "family:freefall",
+        "freefall",
+        "misc"
+      ],
+      "facets": {
+        "category": "misc",
+        "entry_type": "news",
+        "projects": [
+          "freefall"
+        ],
+        "versions": [],
+        "features": [],
+        "formats": [],
+        "platforms": [],
+        "vendors": [],
+        "base_models": [],
+        "origin": null,
+        "license": null,
+        "year": 2026,
+        "models": [],
+        "adaptations": []
+      },
+      "links": [
+        {
+          "kind": "code",
+          "url": "https://github.com/walidboulanouar/freefall",
+          "host": "github.com",
+          "lang": "en",
+          "is_primary": true,
+          "status": "unverified",
+          "verified_at": "2026-12-18T14:54:45Z"
+        },
+        {
+          "kind": "reference",
+          "url": "https://x.com/WalidBou07/status/2132636600739778992",
+          "host": "x.com",
+          "lang": "en",
+          "is_primary": false,
+          "status": "unverified",
+          "verified_at": "2026-12-18T14:54:45Z"
+        }
+      ],
+      "evolution": {
+        "summary": null,
+        "latest_version": null,
+        "related_ids": [],
+        "is_latest_in_family": true
+      },
+      "media": {
+        "has_image": false,
+        "has_video": false
+      },
+      "source": {
+        "posted_at": "2026-12-15",
+        "excerpt": "Freefall, an MIT-licensed open-source macOS alternative to Skydive, is now on GitHub. It was built in about 30 minutes with GPT-6.3 Astra and Claude Fable 5.2, supports OpenAI, Anthropic, Google Gemini, OpenRouter, and local engines such as Ollama, LM Studio and vLLM, includes an MCP server, and offers Dry-run, Background and Drive modes; Windows and Linux are not yet supported."
+      },
+      "_meta": {
+        "extracted_at": "2026-12-18T14:54:45Z",
+        "classified_at": "2026-12-18T14:54:45Z",
+        "enriched_at": "2026-12-18T14:54:45Z",
+        "verified_at": "2026-12-18T14:54:45Z",
+        "models_used": {
+          "brief": "claude-haiku-5-5"
+        },
+        "schema_validated": true
+      }
+    },
+    {
+      "schema_version": "1.3",
+      "id": "n-1f0b771311",
+      "entry_type": "news",
+      "category": "tools-frontend",
+      "lang": "en",
+      "title": "Jopa: MIT-licensed ComfyUI add-on opens saved workflows through a prompt form",
+      "summary": "Jopa is a local add-on for ComfyUI that opens a ready workflow through a simple form with a prompt field, so users don't have to return to the node graph for each run. It is released under the MIT license, installs into the custom_nodes folder, and opens at /jopa/. It can import workflows in API format, and the user chooses which text field to place on the form.",
+      "research_notes": "",
+      "project": {
+        "name": "Jopa",
+        "family_slug": "jopa",
+        "family_display": "Jopa",
+        "model_slug": "jopa",
+        "model_display": "Jopa",
+        "version": null,
+        "released": null,
+        "vendor": null,
+        "vendor_slug": null,
+        "origin_region": null,
+        "license": null,
+        "base_model": null,
+        "adaptation": null
+      },
+      "lifecycle_event": {
+        "kind": "reported-update",
+        "date": "2026-12-15",
+        "title": "Jopa: MIT-licensed ComfyUI add-on opens saved workflows through a prompt form",
+        "version": null,
+        "summary": "Jopa is a local add-on for ComfyUI that opens a ready workflow through a simple form with a prompt field, so users don't have to return to the node graph for each run. It is released under the MIT license, installs into the custom_nodes folder, and opens at /jopa/. It can import workflows in API format, and the user chooses which text field to place on the form."
+      },
+      "tags": [
+        "Jopa",
+        "family:jopa",
+        "jopa",
+        "tools-frontend"
+      ],
+      "facets": {
+        "category": "tools-frontend",
+        "entry_type": "news",
+        "projects": [
+          "jopa"
+        ],
+        "versions": [],
+        "features": [],
+        "formats": [],
+        "platforms": [],
+        "vendors": [],
+        "base_models": [],
+        "origin": null,
+        "license": null,
+        "year": 2026,
+        "models": [],
+        "adaptations": []
+      },
+      "links": [
+        {
+          "kind": "reference",
+          "url": "https://vovala14.github.io/Jopa/",
+          "host": "vovala14.github.io",
+          "lang": "en",
+          "is_primary": true,
+          "status": "unverified",
+          "verified_at": "2026-12-18T16:46:25Z"
+        }
+      ],
+      "evolution": {
+        "summary": null,
+        "latest_version": null,
+        "related_ids": [],
+        "is_latest_in_family": true
+      },
+      "media": {
+        "has_image": false,
+        "has_video": false
+      },
+      "source": {
+        "posted_at": "2026-12-15",
+        "excerpt": "Jopa is a local add-on for ComfyUI that opens a ready workflow through a simple form with a prompt field, so users don't have to return to the node graph for each run. It is released under the MIT license, installs into the custom_nodes folder, and opens at /jopa/. It can import workflows in API format, and the user chooses which text field to place on the form."
+      },
+      "_meta": {
+        "extracted_at": "2026-12-18T16:46:25Z",
+        "classified_at": "2026-12-18T16:46:25Z",
+        "enriched_at": "2026-12-18T16:46:25Z",
+        "verified_at": "2026-12-18T16:46:25Z",
+        "models_used": {
+          "brief": "claude-haiku-5-5"
+        },
+        "schema_validated": true
+      }
+    },
+    {
+      "schema_version": "1.3",
+      "id": "n-1b21227b4b",
+      "entry_type": "news",
+      "category": "misc",
+      "lang": "en",
+      "title": "OpenAI internal model claims proof of Beal's conjecture",
+      "summary": "On 14 December OpenAI added four manuscripts to its public math repository, including one titled \"Beal's conjecture and primes of order three.\" The authors claim the work proves Beal's conjecture, an open problem in number theory that mathematicians have worked on for 33 years, and also yields a new proof of Fermat's Last Theorem.",
+      "research_notes": "",
+      "project": {
+        "name": null,
+        "family_slug": null,
+        "family_display": null,
+        "model_slug": null,
+        "model_display": null,
+        "version": null,
+        "released": null,
+        "vendor": null,
+        "vendor_slug": null,
+        "origin_region": null,
+        "license": null,
+        "base_model": null,
+        "adaptation": null
+      },
+      "lifecycle_event": {
+        "kind": "reported-update",
+        "date": "2026-12-15",
+        "title": "OpenAI internal model claims proof of Beal's conjecture",
+        "version": null,
+        "summary": "On 14 December OpenAI added four manuscripts to its public math repository, including one titled \"Beal's conjecture and primes of order three.\" The authors claim the work proves Beal's conjecture, an open problem in number theory that mathematicians have worked on for 33 years, and also yields a new proof of Fermat's Last Theorem."
+      },
+      "tags": [
+        "misc",
+        "openai",
+        "organization:openai"
+      ],
+      "facets": {
+        "category": "misc",
+        "entry_type": "news",
+        "projects": [],
+        "versions": [],
+        "features": [],
+        "formats": [],
+        "platforms": [],
+        "vendors": [
+          "openai"
+        ],
+        "base_models": [],
+        "origin": null,
+        "license": null,
+        "year": 2026,
+        "models": [],
+        "adaptations": []
+      },
+      "links": [
+        {
+          "kind": "reference",
+          "url": "https://habr.com/ru/companies/bothub/articles/1120272/",
+          "host": "habr.com",
+          "lang": "en",
+          "is_primary": true,
+          "status": "unverified",
+          "verified_at": "2026-12-18T14:54:45Z"
+        }
+      ],
+      "evolution": {
+        "summary": null,
+        "latest_version": null,
+        "related_ids": [],
+        "is_latest_in_family": false
+      },
+      "media": {
+        "has_image": false,
+        "has_video": false
+      },
+      "source": {
+        "posted_at": "2026-12-15",
+        "excerpt": "On 14 December OpenAI added four manuscripts to its public math repository, including one titled \"Beal's conjecture and primes of order three.\" The authors claim the work proves Beal's conjecture, an open problem in number theory that mathematicians have worked on for 33 years, and also yields a new proof of Fermat's Last Theorem."
+      },
+      "_meta": {
+        "extracted_at": "2026-12-18T14:54:45Z",
+        "classified_at": "2026-12-18T14:54:45Z",
+        "enriched_at": "2026-12-18T14:54:45Z",
+        "verified_at": "2026-12-18T14:54:45Z",
+        "models_used": {
+          "brief": "claude-haiku-5-5"
+        },
+        "schema_validated": true
+      }
+    },
+    {
+      "schema_version": "1.3",
+      "id": "n-1a5633ded3",
+      "entry_type": "news",
+      "category": "diffusion-image",
+      "lang": "en",
+      "title": "Imago fine-tunes text-to-image models to improve prompt composition",
+      "summary": "Imago is a fine-tuning method for text-to-image generators that improves how they assemble scenes from prompts without changing model architecture, using a frozen Qwen3.5-9B as the reinforcement learning reward model. Its 6B and 8B models rank first among open solutions, with the 8B trailing Nano-Banana 2 by 0.4 points. Imago-2B outperforms SD-3.5-Large and FLUX.1-dev, and the 4B model outperforms FLUX.2-Klein-9B and Qwen-Image-2512.",
+      "research_notes": "",
+      "project": {
+        "name": "Imago",
+        "family_slug": "imago",
+        "family_display": "Imago",
+        "model_slug": "imago",
+        "model_display": "Imago",
+        "version": null,
+        "released": null,
+        "vendor": null,
+        "vendor_slug": null,
+        "origin_region": null,
+        "license": null,
+        "base_model": null,
+        "adaptation": null
+      },
+      "lifecycle_event": {
+        "kind": "reported-update",
+        "date": "2026-12-15",
+        "title": "Imago fine-tunes text-to-image models to improve prompt composition",
+        "version": null,
+        "summary": "Imago is a fine-tuning method for text-to-image generators that improves how they assemble scenes from prompts without changing model architecture, using a frozen Qwen3.5-9B as the reinforcement learning reward model. Its 6B and 8B models rank first among open solutions, with the 8B trailing Nano-Banana 2 by 0.4 points. Imago-2B outperforms SD-3.5-Large and FLUX.1-dev, and the 4B model outperforms FLUX.2-Klein-9B and Qwen-Image-2512."
+      },
+      "tags": [
+        "Imago",
+        "diffusion-image",
+        "family:imago",
+        "imago",
+        "llm"
+      ],
+      "facets": {
+        "category": "diffusion-image",
+        "entry_type": "news",
+        "projects": [
+          "imago"
+        ],
+        "versions": [],
+        "features": [],
+        "formats": [],
+        "platforms": [],
+        "vendors": [],
+        "base_models": [],
+        "origin": null,
+        "license": null,
+        "year": 2026,
+        "models": [],
+        "adaptations": []
+      },
+      "links": [
+        {
+          "kind": "reference",
+          "url": "https://jialuo-li.github.io/Imago-Web/",
+          "host": "jialuo-li.github.io",
+          "lang": "en",
+          "is_primary": true,
+          "status": "unverified",
+          "verified_at": "2026-12-18T16:16:30Z"
+        }
+      ],
+      "evolution": {
+        "summary": null,
+        "latest_version": null,
+        "related_ids": [],
+        "is_latest_in_family": true
+      },
+      "media": {
+        "has_image": false,
+        "has_video": false
+      },
+      "source": {
+        "posted_at": "2026-12-15",
+        "excerpt": "Imago is a fine-tuning method for text-to-image generators that improves how they assemble scenes from prompts without changing model architecture, using a frozen Qwen3.5-9B as the reinforcement learning reward model. Its 6B and 8B models rank first among open solutions, with the 8B trailing Nano-Banana 2 by 0.4 points. Imago-2B outperforms SD-3.5-Large and FLUX.1-dev, and the 4B model outperforms FLUX.2-Klein-9B and Qwen-Image-2512."
+      },
+      "_meta": {
+        "extracted_at": "2026-12-18T16:16:30Z",
+        "classified_at": "2026-12-18T16:16:30Z",
+        "enriched_at": "2026-12-18T16:16:30Z",
+        "verified_at": "2026-12-18T16:16:30Z",
+        "models_used": {
+          "brief": "claude-haiku-5-5"
+        },
+        "schema_validated": true
+      }
+    },
+    {
+      "schema_version": "1.3",
       "id": "n-19b8362509",
       "entry_type": "news",
       "category": "misc",
@@ -30275,6 +31647,97 @@
         "classified_at": "2026-12-18T13:50:19Z",
         "enriched_at": "2026-12-18T13:50:19Z",
         "verified_at": "2026-12-18T13:50:19Z",
+        "models_used": {
+          "brief": "claude-haiku-5-5"
+        },
+        "schema_validated": true
+      }
+    },
+    {
+      "schema_version": "1.3",
+      "id": "n-186f730f6d",
+      "entry_type": "news",
+      "category": "diffusion-video",
+      "lang": "en",
+      "title": "Kling 4.5 Preview now available on Weavy AI, generating videos up to 45 seconds",
+      "summary": "Kling 4.5 Preview is now available on the Weavy AI platform and generates single videos of 3 to 45 seconds at up to 1080p, without stitching clips together. It supports text-to-video, image-to-video, start and end frames, and a 480p Draft Mode. The official Kling API price has not been published yet; on fal.ai, 1080p generation costs $0.197 per second.",
+      "research_notes": "",
+      "project": {
+        "name": "Kling 4.5 Preview",
+        "family_slug": "kling-4-5-preview",
+        "family_display": "Kling 4.5 Preview",
+        "model_slug": "kling-4-5-preview",
+        "model_display": "Kling 4.5 Preview",
+        "version": null,
+        "released": null,
+        "vendor": null,
+        "vendor_slug": null,
+        "origin_region": null,
+        "license": null,
+        "base_model": null,
+        "adaptation": null
+      },
+      "lifecycle_event": {
+        "kind": "reported-update",
+        "date": "2026-12-15",
+        "title": "Kling 4.5 Preview now available on Weavy AI, generating videos up to 45 seconds",
+        "version": null,
+        "summary": "Kling 4.5 Preview is now available on the Weavy AI platform and generates single videos of 3 to 45 seconds at up to 1080p, without stitching clips together. It supports text-to-video, image-to-video, start and end frames, and a 480p Draft Mode. The official Kling API price has not been published yet; on fal.ai, 1080p generation costs $0.197 per second."
+      },
+      "tags": [
+        "Kling 4.5 Preview",
+        "diffusion-video",
+        "family:kling-4-5-preview",
+        "kling-4-5-preview"
+      ],
+      "facets": {
+        "category": "diffusion-video",
+        "entry_type": "news",
+        "projects": [
+          "kling-4-5-preview"
+        ],
+        "versions": [],
+        "features": [],
+        "formats": [],
+        "platforms": [],
+        "vendors": [],
+        "base_models": [],
+        "origin": null,
+        "license": null,
+        "year": 2026,
+        "models": [],
+        "adaptations": []
+      },
+      "links": [
+        {
+          "kind": "reference",
+          "url": "https://fal.ai/models/kling/v4.5-preview/text-to-video",
+          "host": "fal.ai",
+          "lang": "en",
+          "is_primary": true,
+          "status": "unverified",
+          "verified_at": "2026-12-18T16:16:30Z"
+        }
+      ],
+      "evolution": {
+        "summary": null,
+        "latest_version": null,
+        "related_ids": [],
+        "is_latest_in_family": true
+      },
+      "media": {
+        "has_image": false,
+        "has_video": false
+      },
+      "source": {
+        "posted_at": "2026-12-15",
+        "excerpt": "Kling 4.5 Preview is now available on the Weavy AI platform and generates single videos of 3 to 45 seconds at up to 1080p, without stitching clips together. It supports text-to-video, image-to-video, start and end frames, and a 480p Draft Mode. The official Kling API price has not been published yet; on fal.ai, 1080p generation costs $0.197 per second."
+      },
+      "_meta": {
+        "extracted_at": "2026-12-18T16:16:30Z",
+        "classified_at": "2026-12-18T16:16:30Z",
+        "enriched_at": "2026-12-18T16:16:30Z",
+        "verified_at": "2026-12-18T16:16:30Z",
         "models_used": {
           "brief": "claude-haiku-5-5"
         },
@@ -30456,6 +31919,99 @@
         "classified_at": "2026-12-18T13:18:36Z",
         "enriched_at": "2026-12-18T13:18:36Z",
         "verified_at": "2026-12-18T13:18:36Z",
+        "models_used": {
+          "brief": "claude-haiku-5-5"
+        },
+        "schema_validated": true
+      }
+    },
+    {
+      "schema_version": "1.3",
+      "id": "n-12012024a0",
+      "entry_type": "news",
+      "category": "animation-motion",
+      "lang": "en",
+      "title": "PixVerse releases V7 animation model",
+      "summary": "PixVerse has released V7, a new animation model that generates clips up to 60 seconds with reference support. A 60-second 1080p clip costs about $7–7.5, depending on the plan. The model has bugs, particularly with audio and audio references.",
+      "research_notes": "",
+      "project": {
+        "name": "Pixverse",
+        "family_slug": "pixverse",
+        "family_display": "Pixverse",
+        "model_slug": "pixverse",
+        "model_display": "Pixverse",
+        "version": null,
+        "released": null,
+        "vendor": null,
+        "vendor_slug": null,
+        "origin_region": null,
+        "license": null,
+        "base_model": null,
+        "adaptation": null
+      },
+      "lifecycle_event": {
+        "kind": "reported-update",
+        "date": "2026-12-15",
+        "title": "PixVerse releases V7 animation model",
+        "version": null,
+        "summary": "PixVerse has released V7, a new animation model that generates clips up to 60 seconds with reference support. A 60-second 1080p clip costs about $7–7.5, depending on the plan. The model has bugs, particularly with audio and audio references."
+      },
+      "tags": [
+        "Pixverse",
+        "animation-motion",
+        "family:pixverse",
+        "pixverse"
+      ],
+      "facets": {
+        "category": "animation-motion",
+        "entry_type": "news",
+        "projects": [
+          "pixverse"
+        ],
+        "versions": [],
+        "features": [],
+        "formats": [],
+        "platforms": [],
+        "vendors": [],
+        "base_models": [],
+        "origin": null,
+        "license": null,
+        "year": 2026,
+        "models": [],
+        "adaptations": []
+      },
+      "links": [
+        {
+          "kind": "subject-page",
+          "url": "https://diffusion.love/project/pixverse",
+          "host": "diffusion.love",
+          "lang": "en",
+          "is_primary": true,
+          "status": "unverified",
+          "verified_at": "2026-12-18T16:16:30Z"
+        }
+      ],
+      "evolution": {
+        "summary": null,
+        "latest_version": null,
+        "related_ids": [
+          "n-468b36b21d"
+        ],
+        "is_latest_in_family": false
+      },
+      "media": {
+        "has_image": false,
+        "has_video": false
+      },
+      "source": {
+        "posted_at": "2026-12-15",
+        "excerpt": "PixVerse has released V7, a new animation model that generates clips up to 60 seconds with reference support. A 60-second 1080p clip costs about $7–7.5, depending on the plan. The model has bugs, particularly with audio and audio references."
+      },
+      "_meta": {
+        "extracted_at": "2026-12-18T16:16:30Z",
+        "classified_at": "2026-12-18T16:16:30Z",
+        "enriched_at": "2026-12-18T16:16:30Z",
+        "verified_at": "2026-12-18T16:16:30Z",
         "models_used": {
           "brief": "claude-haiku-5-5"
         },
@@ -30653,6 +32209,100 @@
     },
     {
       "schema_version": "1.3",
+      "id": "n-06daeff1d0",
+      "entry_type": "news",
+      "category": "misc",
+      "lang": "en",
+      "title": "Gemini Decision 2: A frontier decision model",
+      "summary": "A model called Gemini Decision 2 has been introduced and described as a frontier decision model. No details on its capabilities, availability, or developer are given.",
+      "research_notes": "",
+      "project": {
+        "name": "Gemini Decision 2",
+        "family_slug": "gemini-decision-2",
+        "family_display": "Gemini Decision 2",
+        "model_slug": "gemini-decision-2",
+        "model_display": "Gemini Decision 2",
+        "version": null,
+        "released": null,
+        "vendor": null,
+        "vendor_slug": null,
+        "origin_region": null,
+        "license": null,
+        "base_model": null,
+        "adaptation": null
+      },
+      "lifecycle_event": {
+        "kind": "reported-update",
+        "date": "2026-12-15",
+        "title": "Gemini Decision 2: A frontier decision model",
+        "version": null,
+        "summary": "A model called Gemini Decision 2 has been introduced and described as a frontier decision model. No details on its capabilities, availability, or developer are given."
+      },
+      "tags": [
+        "Gemini Decision 2",
+        "family:gemini-decision-2",
+        "gemini-decision-2",
+        "misc"
+      ],
+      "facets": {
+        "category": "misc",
+        "entry_type": "news",
+        "projects": [
+          "gemini-decision-2"
+        ],
+        "versions": [],
+        "features": [],
+        "formats": [],
+        "platforms": [],
+        "vendors": [],
+        "base_models": [],
+        "origin": null,
+        "license": null,
+        "year": 2026,
+        "models": [],
+        "adaptations": []
+      },
+      "links": [
+        {
+          "kind": "reference",
+          "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+          "host": "deepmind.google",
+          "lang": "en",
+          "is_primary": true,
+          "status": "unverified",
+          "verified_at": "2026-12-18T14:54:45Z"
+        }
+      ],
+      "evolution": {
+        "summary": null,
+        "latest_version": null,
+        "related_ids": [
+          "n-0a61c59aea",
+          "n-2c2b6483ad"
+        ],
+        "is_latest_in_family": false
+      },
+      "media": {
+        "has_image": false,
+        "has_video": false
+      },
+      "source": {
+        "posted_at": "2026-12-15",
+        "excerpt": "A model called Gemini Decision 2 has been introduced and described as a frontier decision model. No details on its capabilities, availability, or developer are given."
+      },
+      "_meta": {
+        "extracted_at": "2026-12-18T14:54:45Z",
+        "classified_at": "2026-12-18T14:54:45Z",
+        "enriched_at": "2026-12-18T14:54:45Z",
+        "verified_at": "2026-12-18T14:54:45Z",
+        "models_used": {
+          "brief": "claude-haiku-5-5"
+        },
+        "schema_validated": true
+      }
+    },
+    {
+      "schema_version": "1.3",
       "id": "n-05623449f6",
       "entry_type": "news",
       "category": "misc",
@@ -30740,6 +32390,96 @@
         "classified_at": "2026-12-18T13:18:36Z",
         "enriched_at": "2026-12-18T13:18:36Z",
         "verified_at": "2026-12-18T13:18:36Z",
+        "models_used": {
+          "brief": "claude-haiku-5-5"
+        },
+        "schema_validated": true
+      }
+    },
+    {
+      "schema_version": "1.3",
+      "id": "n-0559e1e080",
+      "entry_type": "news",
+      "category": "misc",
+      "lang": "en",
+      "title": "Anthropic researcher claims Riemann hypothesis proof made with Claude",
+      "summary": "On 20 November 2026, Anthropic mathematics researcher Levent Alpoge announced that Claude, an Anthropic AI model, helped prove the Riemann hypothesis; he did not specify which version was used. The proof is written in the Lean formalization language, runs to about 17 million lines of code, and contains no narrative explanations or references to other mathematicians' work.",
+      "research_notes": "",
+      "project": {
+        "name": null,
+        "family_slug": null,
+        "family_display": null,
+        "model_slug": null,
+        "model_display": null,
+        "version": null,
+        "released": null,
+        "vendor": null,
+        "vendor_slug": null,
+        "origin_region": null,
+        "license": null,
+        "base_model": null,
+        "adaptation": null
+      },
+      "lifecycle_event": {
+        "kind": "reported-update",
+        "date": "2026-12-15",
+        "title": "Anthropic researcher claims Riemann hypothesis proof made with Claude",
+        "version": null,
+        "summary": "On 20 November 2026, Anthropic mathematics researcher Levent Alpoge announced that Claude, an Anthropic AI model, helped prove the Riemann hypothesis; he did not specify which version was used. The proof is written in the Lean formalization language, runs to about 17 million lines of code, and contains no narrative explanations or references to other mathematicians' work."
+      },
+      "tags": [
+        "anthropic",
+        "misc",
+        "organization:anthropic"
+      ],
+      "facets": {
+        "category": "misc",
+        "entry_type": "news",
+        "projects": [],
+        "versions": [],
+        "features": [],
+        "formats": [],
+        "platforms": [],
+        "vendors": [
+          "anthropic"
+        ],
+        "base_models": [],
+        "origin": null,
+        "license": null,
+        "year": 2026,
+        "models": [],
+        "adaptations": []
+      },
+      "links": [
+        {
+          "kind": "reference",
+          "url": "https://habr.com/ru/articles/1120092/",
+          "host": "habr.com",
+          "lang": "en",
+          "is_primary": true,
+          "status": "unverified",
+          "verified_at": "2026-12-18T14:54:45Z"
+        }
+      ],
+      "evolution": {
+        "summary": null,
+        "latest_version": null,
+        "related_ids": [],
+        "is_latest_in_family": false
+      },
+      "media": {
+        "has_image": false,
+        "has_video": false
+      },
+      "source": {
+        "posted_at": "2026-12-15",
+        "excerpt": "On 20 November 2026, Anthropic mathematics researcher Levent Alpoge announced that Claude, an Anthropic AI model, helped prove the Riemann hypothesis; he did not specify which version was used. The proof is written in the Lean formalization language, runs to about 17 million lines of code, and contains no narrative explanations or references to other mathematicians' work."
+      },
+      "_meta": {
+        "extracted_at": "2026-12-18T14:54:45Z",
+        "classified_at": "2026-12-18T14:54:45Z",
+        "enriched_at": "2026-12-18T14:54:45Z",
+        "verified_at": "2026-12-18T14:54:45Z",
         "models_used": {
           "brief": "claude-haiku-5-5"
         },
