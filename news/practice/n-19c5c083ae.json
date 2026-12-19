@@ -1,0 +1,6 @@
+{
+ "schema_version": "practice-note-v1",
+ "news_id": "n-19c5c083ae",
+ "title": "In practice",
+ "text": "The pruned Kandinsky ImageSR 2.0 upscaler (2.7B parameters) is a one-step diffusion model that needs the separate ComfyUI nodes shipped with it, because its blocks are narrower than in the standard checkpoint and stock loaders will not read it. Transformer weights drop from 8.01 GB to 4.45 GB, and tile processing is about 32% faster, with detail quality at x2 and x4 within 0.3 dB of the original. The pruning removed 8 of 20 attention heads and half the feed-forward neurons in each of 50 blocks, and distillation on about 11,500 tiles took roughly five hours on one H200. The model requires the standard FLUX.1 VAE. Ready-made PyTorch and Apple MLX workflows are included in the repository."
+}
