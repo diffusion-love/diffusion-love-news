@@ -1,0 +1,6 @@
+{
+ "schema_version": "practice-note-v1",
+ "news_id": "n-b807ecaabd",
+ "title": "In practice",
+ "text": "BasinKV keeps a fixed working set of KV-cache blocks on the GPU and moves older history to system RAM, prefetching relevant blocks over PCIe when the model needs them. In llama.cpp, it is a patch pinned to a specific commit, built with CMake, and it needs NVIDIA with CUDA. Reported llama-bench results with Q4_K_M GGUF models are 67.1 tokens/s for Qwen3.6-35B-A3B at 256K on an L4 24 GB, where stock llama.cpp with F16 KV ran out of VRAM at 64K, and 95.0 to 141.1 tokens/s on an A100 80 GB. For SGLang, sparse decode needs an engine patch. For vLLM V1, the plugin's prefix caching works without one, while sparse decode needs a separate patch. The figures have not been independently verified."
+}
