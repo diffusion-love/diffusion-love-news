@@ -572,6 +572,11 @@
   "summary": "2026 年 3 月 31 日，EUPE 开发线记录了指向 facebookresearch/eupe 代码仓库与 facebook/EUPE-ViT-S Hugging Face 资源的链接。该事件被视为一个重要的可获取性里程碑，因为它同时明确了实现的位置和一个具名模型资源。现有证据除这些带日期的链接外，并不能确定发布版本、功能能力或制品状态。",
   "title": "EUPE 实现与 EUPE-ViT-S 模型资源已关联"
  },
+ "n-0e18e7ae51": {
+  "research_notes": "通过 Meta Model API 或 Muse Code 访问 Muse Video 2 和 Muse Image 2，也可以通过 fal.ai 运行 Muse Video 2。\n\n按照 Muse Video 2 开发者指南配置生成时长为 4 至 30 秒、分辨率为 720p、带同步音频的视频，并可使用尾帧延展或基于自然语言的视频到视频编辑。\n\n预估 API 开销：Muse Video 2 按生成视频和输入视频合计每秒 $0.08 计费；Muse Image 2 每成功生成一张图像 $0.01。\n\n在 Meta Model API 上规划 Muse Video 2 编辑或延展调用的预算时，需要同时计入生成的输出秒数和输入或参考视频秒数，每秒 $0.08。",
+  "summary": "Meta 即将推出的每月员工 AI token 预算，旨在控制公司内部的 AI 算力成本。",
+  "title": "Meta 将推出每月员工 AI token 预算"
+ },
  "n-0e3160f505": {
   "research_notes": "选择一个受支持的使用界面，安装或打开 Claude Code，使用符合条件的 Claude 订阅或 Anthropic Console 账户进行身份验证，然后在目标项目中开展工作。\n\n向它提供任务上下文和一项它可以运行的检查，然后在将工作视为完成之前，审查生成的更改和验证输出。\n\nCLAUDE.md 中的项目专属信息应保持简洁，为 Claude 提供一项具体的检查来运行；对于没有例外的规则，则使用 hooks、拒绝规则或沙箱机制。\n\n对于复杂工作，先规划再实施；对于并行会话，使用相互隔离的 Git worktrees；并将验证纳入工作流程。",
   "summary": "LLVM 的公开论坛列出了一个 12 月 2 日的话题，标题为“Claude Code is LLVM top weekly contributor”（Claude Code 是 LLVM 每周头号贡献者）。可访问的索引未提供贡献数量或归属方法。",
@@ -807,6 +812,10 @@
   "summary": "一场关联的 AMA 澄清了提示词/工作流指导以及未来的本地发布计划；这并非一次新的版本化模型发布。",
   "title": "MiniMax H3：关联的 AMA 澄清了提示词/工作流指导及未来本地发布计划；这并非一个新的版本化模型"
  },
+ "n-1612ecbdb5": {
+  "summary": "ComfyOrg 发布了 Comfy Tatami，这是一套可将平面纹理转换为 PBR 贴图的模型集，可生成基础颜色、法线、高度、粗糙度和环境光遮蔽贴图。它由五个 LoRA 组成，分别基于 Marigold V2 和 QIE 2509 训练，每个 LoRA 负责一种贴图，训练数据来自 Quixel Megascans 和 MatSynth。权重采用允许商业使用的 Apache-2.0 协议发布。该模型不预测金属度，需要手动绘制。此次发布还包括平铺节点、图像转材质和文本转材质模板，以及 Comfy Desktop 中的 Texture Generator 应用。在 RTX Spark 上，从文本提示到生成完整材质约需 130 秒。",
+  "title": "ComfyOrg 发布 Comfy Tatami，一款基于 Apache-2.0 协议的开放权重 PBR 材质模型"
+ },
  "n-16465f7a5f": {
   "research_notes": "下载平台发布包，然后将所选模型文件放入与可执行文件同级的 models 目录中；默认模型路径为 models/h3。\n\n使用 Hugging Face CLI 下载转换后的 h3 目录，并将可执行文件指向 models/h3。\n\n选择文本到视频和音频、关键帧条件或多模态参考模式，并为所需片段设置分辨率、帧数和输出路径。\n\n在进行大规模渲染前，使用明确的内存和显存预算运行文档中的内存估算，然后在生成时使用相同的预算。\n\n首先仅下载所选工作流所需的模型文件；关键帧和参考模式需要基础文本到视频和音频组合之外的额外资源。\n\n保留固定构建文件，因为运行时会使用它们来验证已准备好的调制库并计算其他调度。\n\n当流式权重需要分页到磁盘时，将 H3_WEIGHT_TMPDIR 设置为剩余空间达数十 GiB 的磁盘位置。\n\n使用与所选工作流和参考模态相匹配的调制库；跨机器加载可移植调制库时，请使用当前版本的可执行文件。",
   "summary": "发布版 20261201 提供 h3-ncnn-vulkan，用于在 Vulkan GPU 上进行本地 MiniMax-H3 视频与立体声音频生成，转换后的模型资源另行提供。该文档化的运行时支持文本、关键帧和多模态参考工作流。",
@@ -820,6 +829,10 @@
   "research_notes": "在支持 MCP 的客户端中添加远程服务器 URL https://mcp.prusa3d.com/mcp 作为连接器，使用 streamable HTTP。\n\n在浏览器中使用 Prusa 账户进行身份验证；打印机、切片和耗材相关操作需要 Prusa Connect。\n\n让助手查找 Printables 模型，选择已连接的打印机和材料，然后在打印前检查 EasyPrint 的准备情况。\n\n批准打印操作，然后使用助手查看进度、队列和打印机状态。\n\n对于会启动或更改打印的操作，保持确认提示开启，并在批准执行前确认打印机和打印平台已清空。\n\n将 MCP 输出视为受监督操作的辅助工具：该服务仅开放部分选定操作，而非完整的 Prusa API，且打印机的特定功能取决于型号和固件。\n\n合理安排 EasyPrint 切片额度，因为通过 Prusa MCP 完成的每次切片都会计入每日配额。",
   "summary": "Prusa MCP 提供远程 MCP 工作流，涵盖模型搜索、云端切片、打印执行和状态检查，可用操作取决于所连接的打印机和固件。",
   "title": "Prusa MCP 将 AI 聊天连接到 Printables、EasyPrint 和 Prusa Connect"
+ },
+ "n-168e61e8df": {
+  "summary": "Claude 现支持用户通过描述需求来创建手机主屏幕小组件，例如显示下一场会议并附带加入按钮的小组件，或显示跑步数据的统计小组件，并可在对话中进行修改。该测试版面向 Pro、Max 和 Ultra 订阅用户，要求 iOS 26.4 或 Android 12 及更高版本。即使 Claude 处于关闭状态，小组件的使用也会计入用量限额。",
+  "title": "Claude 推出测试版主屏幕小组件，可通过对话请求生成"
  },
  "n-169e12a080": {
   "evolution_summary": "该项目从以研究为导向的 Python 脚本演进为具备硬件加速能力的原生 C++ 运行时。目前支持 Windows 上的 NVIDIA TensorRT 以及通过 MLX 运行于 Apple Silicon 的加速，并全面集成到 DaVinci Resolve 19 等现代非线性编辑系统（NLE）中。",
@@ -839,6 +852,10 @@
  "n-16c42bdff8": {
   "summary": "LatrixLabs 发布了 ObsSplat，这是一个拥有 20.21百万参数的模型，采用 Apache-2.0 许可证，可同时进行视频放大和帧插值，并附带 ComfyUI 节点。它可将视频放大 2x、4x、6x 或 8x，并将帧插值至最高 8x，支持场景切换检测、大尺寸帧的分块处理、选定区域放大、LoRA 训练以及 CPU 运行。在 RTX 5090 上，320x180 放大至 1280x720、采用 4x 放大和 8x 插值时运行速度为 230.2 FPS（不进行插值时为 50.5 FPS）；分块处理的 720p 到 1440p 运行速度为 3.86 FPS。该模型在极小文字上可能生成看似合理但错误的字符。",
   "title": "LatrixLabs 发布 ObsSplat，一个 20.21M 参数的视频放大与帧插值模型"
+ },
+ "n-16ec846182": {
+  "summary": "Meta的Muse智能体现已支持生成图像和视频。用户可以在Meta旗下各应用之间分享生成结果。",
+  "title": "Meta的Muse智能体现已可生成图像和视频"
  },
  "n-16ee77b7eb": {
   "evolution_summary": "Qwen 3.5 系列已于 2026 年 5 月中旬被 Qwen 3.6 系列取代，后者增强了多模态性能。Gemma 4 仍是移动端 AI 的首选，而 Qwopus 项目已推进至 3.6 版本，推理能力（CoT）有所提升。",
@@ -932,6 +949,10 @@
   "summary": "一款基于 ComfyUI 构建的开源非线性视频编辑器（NLE）。它将传统时间线与 AI 生成工作流相结合，支持迭代式视频创作、镜头规划和多轨剪辑。",
   "title": "ComfyStudio：基于时间线的 ComfyUI AI 视频编辑器"
  },
+ "n-18ef156ec3": {
+  "summary": "五位研究人员获得了 Gemini Titanium 的 48 小时访问权限，在关键互联网系统中发现了 100 多个未知漏洞。该模型在 Chromium 代码中识别出 140 个问题，其确认的漏洞报告数量是未具名竞争对手的五倍。出于双重用途（dual-use）的担忧，Google 限制了访问权限，通过 Fairwind Beacon 向经过审核的基础设施运营方、政府机构和安全专家提供 Titanium，API 定价为每百万输入 token 6 美元、每百万输出 token 30 美元。",
+  "title": "Gemini Titanium 在 48 小时内发现 100 多个零日漏洞"
+ },
  "n-191e581209": {
   "summary": "Claude 推出了新的语音功能。快速写作（Quick write）允许用户在几乎所有桌面应用中通过按住键盘快捷键进行语音听写，或让 Claude 撰写回复。该功能目前处于测试版，面向 Free、Pro、Max 和 Ultra 套餐开放。Claude 的 iPhone 和 Android 移动应用还新增了同声传译功能，可在对话过程中双向实时朗读翻译内容。",
   "title": "Claude 新增快速写作语音听写与移动端同声传译"
@@ -978,6 +999,10 @@
   "summary": "该公司报告称，已将数十名员工以及另外 100 多名专家从能力团队调往安全领域。公开声明确认了发布延期和为期 14 天的暂停，但未就 Opus Next 的性能做出任何说明。",
   "title": "Anthropic 调整人员并暂停部分前沿模型发布"
  },
+ "n-19a423619c": {
+  "summary": "Anna's Archive 团队表示，其服务器和大部分捐款已失去访问权限，原因显然是警方行动，该图书馆很可能无法再次运行。今年early，该档案库收录了6300万册图书和9500万篇科学论文，AI开发者曾用它下载训练数据。志愿者和多家公司在团队公布项目完整源代码之前，已复制了档案库的大部分内容。",
+  "title": "Anna's Archive 图书馆失去服务器和大部分捐款后下线"
+ },
  "n-19a6e26dee": {
   "research_notes": "选择托管版 Ideogram 4.6：当需要 API 操作，且任何规模的公司都需要商用时使用；当需要本地执行或微调时，选择 Dev。\n\n对于 Dev，安装仓库软件包，接受受限的 Hugging Face 模型许可证，使用 Hugging Face 进行身份验证，然后运行推理脚本。\n\n进行编辑时，传入参考图像并描述一项所需更改；将结果作为下一张参考图像回填，用于多步骤工作流。\n\n进行文生图时，省略参考图像并设置宽度和高度；当需要更精细的构图控制时，使用结构化 JSON 描述或本地 magic prompt 选项。\n\n在 ComfyUI 中，使用原生的文生图或图像编辑模板，并使用 Ideogram 4 Scheduler 设置来运行 12 步、无 CFG 的工作流。\n\n每次只做一处聚焦的编辑，说明必须保持不变的内容，检查结果，然后将该结果用作下一张源图像。\n\n若要对构图、版式、配色和排版实现最强的控制，请使用结构化 JSON 提示词；当需要让用户的确切措辞原样传达给模型时，请关闭 magic prompt。\n\n使用官方的 12 步、无 CFG 基础工作流；LoRA 推理是一个独立的工作流，不应假定其设置与基础模型一致。\n\n部署前请检查权重许可证：代码采用 Apache-2.0 许可，但模型权重另有收入和托管服务方面的限制。",
   "summary": "Ideogram 4.6 Dev 是 Ideogram 4.6 的本地开放权重版本，面向本地推理和 LoRA 工作。其可用的 checkpoint 与托管的 Precise Edit 系统不同，因此结果不必与应用或 API 一致。",
@@ -1014,11 +1039,20 @@
   "summary": "2026年6月28日，video-production-skills 项目通过其 GitHub 仓库被引用。这为该项目的开发历程提供了一个带日期的公开参考节点，但现有证据并不能证明存在发布版本、功能集或实现层面的变更。",
   "title": "视频制作技能仓库被引用"
  },
+ "n-1a5affda61": {
+  "research_notes": "提供一张参考照片以指定目标外观和光照,并配合稀疏的网络照片,通过点云投影提供结构上下文,具体设计见模型说明。\n\n请访问项目网站查看交互式展示及公开代码发布的最新信息,因为搜索结果中未确认公开的代码仓库。",
+  "summary": "WorldTour 是马里兰大学帕克分校(University of Maryland, College Park)提出的研究框架(\"Tour the World Using Internet Photos\",arXiv:2612.25140)。它对预训练的视频世界模型进行微调,无需逐场景优化,即可从稀疏、无约束的网络照片生成可控相机轨迹的 3D 穿行视频和 360 度环绕视频。该方法以参考照片指定目标外观,以辅助照片经角色相关的点云投影提供结构上下文,并借助空间记忆追踪器对生成帧保持连续性。项目网站为 tour-the-world.net。",
+  "title": "WorldTour:可控相机轨迹的 3D 场景穿行框架及项目网站"
+ },
  "n-1b0490d011": {
   "evolution_summary": "由 VLM-3R 研究脉络（2025 年 5 月）演化而来，发展为专门用于几何空间推理的框架。2026 年 3 月，它发布了统一的代码和模型权重，并引入掩码与自适应融合机制，在空间基准测试中取得了最先进的性能。",
   "research_notes": "具有面向静态 3D 场景和动态单目视频的专门分支。在 VSI-Bench 和 DSR-Bench 上创下了新的 SOTA 成绩。",
   "summary": "GeoSR 是一个旨在增强视觉语言模型空间推理能力的框架，通过融合 3D 几何线索实现这一目标。它采用“几何解放”掩码和门控融合，防止模型在静态和动态环境中依赖 2D 视觉捷径。",
   "title": "GeoSR：面向 VLM 的几何空间推理"
+ },
+ "n-1b0a0a6f9f": {
+  "summary": "经过一年的测试与打磨，Avito 现已向 3500 万用户开放其 AI 助手 Avi。用户只需描述受赠人的兴趣和预算即可获得礼物建议；Avi 会按价格、规格和评价比较各项商品，并协助起草发给卖家的消息；搜索方式可以是文字、语音或照片。",
+  "title": "Avito 将其 AI 助手 Avi 扩展至 3500 万用户"
  },
  "n-1b11977658": {
   "evolution_summary": "该项目从复杂的 6-node 工作流演化为单节点方案，以消除 ComfyUI 中的“意大利面式”工作流。近期更新整合了 Deep Histogram 色彩匹配，并通过 ComfyUI Manager 提升了与 FLUX.1 模型的兼容性。",
@@ -1060,6 +1094,10 @@
   "summary": "RD Flow 64 引入了调色板索引的精灵图合成以及 ComfyUI 自定义节点支持，可在消费级 GPU 上生成带透明背景的干净复古像素图形。",
   "title": "RD Flow 64 新增调色板索引生成与 ComfyUI 集成"
  },
+ "n-1c3c276733": {
+  "summary": "Cloudflare 已开发出可在客户自有基础设施（本地部署）中运行的多项服务版本。该产品名为 Cloudflare Everywhere，允许用户在私有云或自有数据中心中运行平台核心组件。",
+  "title": "Cloudflare 推出本地部署版服务，命名为 Cloudflare Everywhere"
+ },
  "n-1c4f46f067": {
   "research_notes": "在规划 Vera Rubin 部署之前，评估服务提供商和部署方式是否属于区域云框架范围。\n\n在保证 NVIDIA 在系统使用寿命内保留所有权的安排下，使用所提供的集成系统。\n\n通过 Fleet Intelligence 维护经过验证的 GPU 身份与位置记录，并允许定期进行实地检查。\n\n在授予访问权限之前，披露终端用户并取得任何所需的 U.S. Department of Commerce 许可。\n\n保持硬件清单、站点位置、终端用户和许可证据相互一致，以确保每项访问决定均可审计。\n\n对于非美国的新兴云运营，运行 Fleet Intelligence 并留存适用于 BIS 身份与位置审计的证据；并在客户现场持续开展发货后验证。\n\n将远程访问控制视为独立于实物发运控制的合规检查，尤其是在服务受覆盖的 D:5 实体时。",
   "summary": "NVIDIA 表示，计划向区域云服务商提供集成系统，并在其使用寿命内保留这些系统的所有权，同时结合检查、GPU 位置核验、终端用户披露以及所需许可。",
@@ -1096,6 +1134,10 @@
   "summary": "Suno 表示，v6 系列由华纳音乐集团、BMG 和 Believe 共同开发，并包含多模态创作与编辑功能。",
   "title": "Suno 发布 v6 音乐生成模型"
  },
+ "n-1d651fa67b": {
+  "summary": "谷歌推出 Gemini Titanium，这是一款用于漏洞发现和自动化渗透测试的模型，也可以分析恶意代码并准备修复方案。它在 Chromium 中发现了 140 个此前未知的漏洞；在 Wiz 的测试中，它在 15 分钟内获得了关键的云访问权限，而其他智能体在 370 小时内都未能发现。该模型通过封闭的 Fairwind Beacon 计划提供访问，定价为每百万输入 token 6 美元、每百万输出 token 30 美元。",
+  "title": "谷歌发布 Gemini Titanium，用于漏洞发现与自动化渗透测试"
+ },
  "n-1d8711ddfd": {
   "summary": "2026年6月15日，密封的ZCode IDE开发记录中纳入了Z.ai的英文ZCode安装文档。其以安装为重点的官方URL表明，这是ZCode 3.0系列的一个重要上手节点。现有证据无法确认产品发布细节、支持的平台，也无法确认该指南是否在当天首次发布。",
   "title": "ZCode安装文档进入开发记录"
@@ -1113,6 +1155,14 @@
  "n-1e7e01ddd7": {
   "summary": "2026年3月29日，一条带日期的 Calibri 记录指向其项目页面、GitHub 代码仓库和 Hugging Face 模型合集。这些链接共同记录了一个面向公众的开发里程碑：项目信息、源代码和模型产物均可供查阅。现有证据无法确定具体版本、发布状态或功能能力。",
   "title": "Calibri 项目资源已可公开检索"
+ },
+ "n-1eb61402c1": {
+  "summary": "GitVerse 已将 AI 智能体嵌入其开发流程，开发者可以为其分配任务、按计划定时运行，也可以让它们在夜间持续工作，而架构设计、任务设定和代码审查仍由人工负责。在 10 月份的更新之后，此前仅面向大型公司开放的这一流程，也已进入该平台的云端版本。",
+  "title": "GitVerse 在 10 月更新后为云平台加入定时运行的 AI 智能体"
+ },
+ "n-1ec41ef543": {
+  "summary": "Comfy Tatami 可将平面纹理转换为基础色（base colour）、法线、高度、粗糙度和环境光遮蔽贴图，共使用五个 LoRA，基于 Marigold V2 和 QIE 2509 构建，每个 LoRA 对应一种贴图。模型权重以 Apache-2.0 协议发布，允许商业使用，训练数据包括 Quixel Megascans 和 MatSynth 材质，在 2K 纹理上效果最佳。金属度贴图目前尚无法预测，需要手动绘制。此次发布还包括平铺节点、图像生成材质和文本生成材质模板，以及 Comfy Desktop 中的 Texture Generator 应用。",
+  "title": "ComfyOrg 发布 Comfy Tatami：采用 Apache-2.0 协议的开放权重 PBR 材质模型"
  },
  "n-1ee49081d2": {
   "summary": "2026年3月12日，谷歌推出了 Gemini Embedding 2，作为其嵌入模型系列的一项新进展。所提供的谷歌 AI 文档将此次发布定位为面向开发者的、通过 API 提供的嵌入能力。这是一个实质性的产品步骤，因为它确立了一个独立命名的嵌入模型及其集成参考。",

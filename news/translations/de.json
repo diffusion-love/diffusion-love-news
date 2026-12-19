@@ -572,6 +572,11 @@
   "summary": "Am 31.03.2026 hat die EUPE-Entwicklungslinie Verweise auf das Repository facebookresearch/eupe und die Hugging-Face-Ressource facebook/EUPE-ViT-S erfasst. Dies wird als wesentlicher Meilenstein der Verfügbarkeit gewertet, da sowohl ein Implementierungsort als auch eine benannte Modellressource identifiziert werden. Die vorliegenden Belege belegen über diese datierten Verweise hinaus weder eine Versionsnummer, Fähigkeiten noch den Status der Artefakte.",
   "title": "EUPE-Implementierung und EUPE-ViT-S-Modellressource verknüpft"
  },
+ "n-0e18e7ae51": {
+  "research_notes": "Greifen Sie über die Meta Model API oder Muse Code auf Muse Video 2 und Muse Image 2 zu oder betreiben Sie Muse Video 2 über fal.ai.\n\nBefolgen Sie den Entwicklerleitfaden zu Muse Video 2, um die Generierung mit 4 bis 30 Sekunden, 720p, synchronisiertem Audio, Verlängerung über das letzte Bild oder Video-zu-Video-Bearbeitung per natürlicher Sprache zu konfigurieren.\n\nKalkulieren Sie die API-Kosten mit 0,08 $ pro Sekunde für Muse Video 2, und zwar sowohl für generiertes als auch für Eingabevideo, sowie mit 0,01 $ pro erfolgreich generiertem Bild für Muse Image 2.\n\nBerücksichtigen Sie bei der Budgetplanung für Bearbeitungs- oder Verlängerungsaufrufe von Muse Video 2 über die Meta Model API sowohl die generierten Ausgabesekunden als auch die Sekunden des Eingabe- bzw. Referenzvideos, jeweils mit 0,08 $ pro Sekunde.",
+  "summary": "Metas kommende monatliche KI-Token-Budgets für Mitarbeitende sollen die internen Kosten für KI-Rechenleistung eindämmen.",
+  "title": "Meta führt monatliche KI-Token-Budgets für Mitarbeitende ein"
+ },
  "n-0e3160f505": {
   "research_notes": "Wählen Sie eine unterstützte Oberfläche, installieren oder öffnen Sie Claude Code, melden Sie sich mit einem berechtigten Claude-Abonnement oder einem Anthropic-Console-Konto an und arbeiten Sie im Zielprojekt.\n\nGeben Sie Claude den Aufgabenkontext und eine Prüfung, die es ausführen kann, und prüfen Sie anschließend die resultierenden Änderungen und die Ausgabe der Verifikation, bevor Sie die Arbeit als abgeschlossen betrachten.\n\nHalten Sie projektspezifische Informationen in CLAUDE.md knapp, geben Sie Claude eine konkrete Prüfung zum Ausführen und verwenden Sie Hooks, Deny-Regeln oder Sandboxing für Regeln ohne Ausnahmen.\n\nBei komplexer Arbeit planen Sie vor der Implementierung; für parallele Sitzungen verwenden Sie isolierte Git-Worktrees; machen Sie die Verifikation zum Bestandteil des Workflows.",
   "summary": "Das öffentliche Forum von LLVM listete ein Thema vom 2. Dezember mit dem Titel „Claude Code is LLVM top weekly contributor“ auf. Der zugängliche Index liefert weder eine Anzahl an Beiträgen noch eine Angabe zur Zurechnungsmethode.",
@@ -807,6 +812,10 @@
   "summary": "Ein verlinktes AMA erläuterte Hinweise zu Prompts und Workflows sowie Pläne für künftige lokale Veröffentlichungen; es handelte sich nicht um eine neue versionierte Modellveröffentlichung.",
   "title": "MiniMax H3: Ein verlinktes AMA erläuterte Hinweise zu Prompts und Workflows sowie Pläne für künftige lokale Veröffentlichungen; es handelte sich nicht um eine neue versionierte Mod"
  },
+ "n-1612ecbdb5": {
+  "summary": "ComfyOrg hat Comfy Tatami veröffentlicht, ein Modellset mit offenen Gewichten, das flache Texturen in PBR-Karten umwandelt: Basisfarbe, Normal, Höhe, Rauheit und Ambient Occlusion. Es besteht aus fünf LoRAs auf Marigold V2 und QIE 2509, je eine pro Karte, trainiert auf Quixel Megascans und MatSynth. Die Gewichte stehen unter Apache-2.0, was kommerzielle Nutzung erlaubt; Metalness wird nicht vorhergesagt und muss manuell gemalt werden. Das Release umfasst Kachelungs-Nodes, Vorlagen für Bild-zu-Material und Text-zu-Material sowie eine Texture-Generator-App in Comfy Desktop. Vom Text-Prompt bis zum fertigen Material dauert es auf RTX Spark etwa 130 Sekunden.",
+  "title": "ComfyOrg veröffentlicht Comfy Tatami, ein PBR-Materialmodell mit offenen Gewichten unter Apache-2.0"
+ },
  "n-16465f7a5f": {
   "research_notes": "Lade das Plattform-Release-Paket herunter und lege die ausgewählten Modelldateien in ein models-Verzeichnis neben der ausführbaren Datei; der Standardpfad für das Modell ist models/h3.\n\nLade das konvertierte h3-Verzeichnis mit der Hugging-Face-CLI herunter und verweise die ausführbare Datei auf models/h3.\n\nWähle den Modus text-to-video-and-audio, keyframe conditioning oder multimodal-reference; lege Auflösung, Anzahl der Frames und Ausgabepfad für den gewünschten Clip fest.\n\nFühre vor einem großen Render die dokumentierte Speicherschätzung mit expliziten RAM- und VRAM-Budgets aus und verwende anschließend genau dieselben Budgets für die Generierung.\n\nLade zunächst nur die Modelldateien herunter, die für den gewählten Workflow benötigt werden; keyframe- und reference-Modi erfordern zusätzliche Assets über das Basis-Set text-to-video-and-audio hinaus.\n\nBehalte die fixed-build-Dateien bei, da die Laufzeitumgebung sie nutzt, um vorbereitete Modulation-Banks zu validieren und andere Zeitpläne zu berechnen.\n\nSetze H3_WEIGHT_TMPDIR auf einen datenträgergestützten Speicherort mit mehreren zehn GiB freiem Speicher, wenn gestreamte Gewichte auf die Festplatte ausgelagert werden müssen.\n\nVerwende die Modulation-Bank, die zum gewählten Workflow und den Referenzmodalitäten passt; verwende eine aktuelle ausführbare Datei, wenn portable Banks zwischen verschiedenen Rechnern geladen werden.",
   "summary": "Release 20261201 stellt h3-ncnn-vulkan für die lokale Video- und Stereo-Audio-Generierung mit MiniMax-H3 auf Vulkan-GPUs bereit; konvertierte Modell-Assets sind separat verfügbar. Die dokumentierte Laufzeitumgebung unterstützt Text-, Keyframe- und Multimodal-Referenz-Workflows.",
@@ -820,6 +829,10 @@
   "research_notes": "Füge die Remote-Server-URL https://mcp.prusa3d.com/mcp als Connector in einem MCP-fähigen Client hinzu und verwende dabei streamable HTTP.\n\nAuthentifiziere dich im Browser mit einem Prusa-Konto; für Drucker-, Slicing- und Filament-Aktionen ist Prusa Connect erforderlich.\n\nBitte den Assistenten, ein Modell auf Printables zu suchen, den verbundenen Drucker und das Material auszuwählen und anschließend die EasyPrint-Vorbereitung zu prüfen, bevor du druckst.\n\nBestätige die Druckaktion und nutze den Assistenten danach für Fortschritts-, Warteschlangen- und Druckerstatusprüfungen.\n\nLass Bestätigungsabfragen für Aktionen aktiviert, die einen Druck starten oder verändern, und prüfe vor der Freigabe der Ausführung, ob Drucker und Druckfläche frei sind.\n\nBetrachte die Ausgabe von MCP als Assistenz für überwachten Betrieb: Der Dienst stellt ausgewählte Aktionen bereit und nicht die vollständige Prusa API, und druckerspezifische Funktionen hängen von Modell und Firmware ab.\n\nPlane EasyPrint-Slices sparsam ein, denn jeder Slice, der über Prusa MCP erstellt wird, wird auf das tägliche Kontingent angerechnet.",
   "summary": "Prusa MCP bietet einen Remote-MCP-Workflow für Modellsuche, Cloud-Slicing, Druckausführung und Statusprüfungen; welche Aktionen verfügbar sind, hängt vom verbundenen Drucker und der Firmware ab.",
   "title": "Prusa MCP verbindet KI-Chats mit Printables, EasyPrint und Prusa Connect"
+ },
+ "n-168e61e8df": {
+  "summary": "Claude erlaubt jetzt, ein Widget für den Startbildschirm des Smartphones zu erstellen, indem Nutzer beschreiben, was sie sehen möchten, etwa ein Widget für das nächste Meeting mit einer Beitreten-Schaltfläche oder eine Anzeige laufender Statistiken, und es im Chat überarbeiten. Die Beta steht Abonnenten von Pro, Max und Ultra auf iOS 26.4 oder Android 12 und neuer zur Verfügung. Widgets zählen auch dann auf die Nutzungslimits, wenn Claude geschlossen ist.",
+  "title": "Claude startet Beta-Widget für den Startbildschirm, das aus Chat-Anfragen erzeugt wird"
  },
  "n-169e12a080": {
   "evolution_summary": "Das Projekt entwickelte sich von einem forschungsorientierten Python-Skript zu einer nativen C++-Laufzeitumgebung mit Hardwarebeschleunigung. Unterstützt werden nun NVIDIA TensorRT unter Windows und Apple Silicon über MLX, mit vollständiger Integration in moderne NLEs wie DaVinci Resolve 19.",
@@ -839,6 +852,10 @@
  "n-16c42bdff8": {
   "summary": "LatrixLabs hat ObsSplat veröffentlicht, ein Modell mit 20.21 Millionen Parametern unter Apache-2.0, das Video-Upscaling und Frame-Interpolation gleichzeitig durchführt und mit ComfyUI-Nodes ausgeliefert wird. Es skaliert Videos um den Faktor 2x, 4x, 6x oder 8x und interpoliert Frames um bis zu 8x. Dazu kommen Szenenschnitt-Erkennung, Kachelung für große Frames, Upscaling ausgewählter Bereiche, LoRA-Training und Betrieb auf der CPU. Auf einer RTX 5090 läuft die Umwandlung von 320x180 auf 1280x720 mit 4x-Upscaling und 8x-Interpolation mit 230.2 FPS (ohne Interpolation 50.5 FPS), die gekachelte Umwandlung von 720p auf 1440p mit 3.86 FPS. Bei sehr kleinem Text kann das Modell plausibel aussehende, aber falsche Zeichen erzeugen.",
   "title": "LatrixLabs veröffentlicht ObsSplat, ein 20.21M-Parameter-Modell für Video-Upscaling und Frame-Interpolation"
+ },
+ "n-16ec846182": {
+  "summary": "Nutzer des Agenten Muse von Meta können jetzt Bilder und Videos generieren. Die Ergebnisse lassen sich über die Apps von Meta teilen.",
+  "title": "Metas Agent Muse kann jetzt Bilder und Videos generieren"
  },
  "n-16ee77b7eb": {
   "evolution_summary": "Auf die Qwen-3.5-Serie folgte Mitte Mai 2026 die Qwen-3.6-Familie, die eine verbesserte multimodale Leistung einführte. Gemma 4 bleibt die führende Wahl für mobile KI, während das Qwopus-Projekt mit verbessertem Reasoning per Chain-of-Thought (CoT) auf Version 3.6 fortgeschritten ist.",
@@ -932,6 +949,10 @@
   "summary": "Ein quelloffener nichtlinearer Videoeditor (NLE) auf Basis von ComfyUI. Er verbindet eine klassische Timeline mit KI-Generierungsworkflows und ermöglicht iterative Videoerstellung, Shot-Planung und Multi-Track-Bearbeitung.",
   "title": "ComfyStudio: Timeline-basierter KI-Videoeditor für ComfyUI"
  },
+ "n-18ef156ec3": {
+  "summary": "Fünf Forscher erhielten 48 Stunden lang Zugang zu Gemini Titanium und fanden mehr als 100 unbekannte Schwachstellen in kritischen Internetsystemen. Das Modell identifizierte 140 Probleme im Chromium-Code und meldete fünfmal so viele bestätigte Fehler wie nicht namentlich genannte Wettbewerber. Google beschränkt den Zugang aufgrund von Dual-Use-Bedenken: Titanium wird über Fairwind Beacon ausgewählten Betreibern kritischer Infrastruktur, staatlichen Stellen und Sicherheitsspezialisten angeboten, und die API kostet $6 pro Million Input-Token und $30 pro Million Output-Token.",
+  "title": "Gemini Titanium findet über 100 Zero-Day-Schwachstellen in 48 Stunden"
+ },
  "n-191e581209": {
   "summary": "Claude erhält neue Sprachfunktionen. Quick write ermöglicht es Nutzern, Text in nahezu jeder Desktop-Anwendung zu diktieren, indem sie eine Tastenkombination gedrückt halten oder Claude bitten, eine Antwort zu schreiben. Die Funktion ist im Beta-Status für die Tarife Free, Pro, Max und Ultra verfügbar. Die Claude-App für iPhone und Android bietet zudem simultane Dolmetschung, die während eines Gesprächs Übersetzungen in beide Richtungen laut vorliest.",
   "title": "Claude ergänzt Quick write, Sprachdiktat per Tastendruck, und simultane Dolmetschung in der mobilen App"
@@ -978,6 +999,10 @@
   "summary": "Das Unternehmen meldete, dass dutzende Mitarbeitende und mehr als 100 weitere Spezialisten aus Fähigkeitsteams in den Sicherheitsbereich versetzt wurden. Die öffentliche Erklärung bestätigt Verzögerungen bei Veröffentlichungen und eine 14-tägige Pause, enthält jedoch keine Leistungsangaben zu Opus Next.",
   "title": "Anthropic versetzt Personal und pausiert einige Frontier-Veröffentlichungen"
  },
+ "n-19a423619c": {
+  "summary": "Das Team von Anna's Archive teilte mit, dass es den Zugriff auf seine Server und den Großteil seiner Spenden verloren hat, offenbar infolge polizeilicher Maßnahmen, und dass die Bibliothek voraussichtlich nicht wieder funktionieren wird. Anfang dieses Jahres umfasste das Archiv 63 Millionen Bücher und 95 Millionen wissenschaftliche Arbeiten, und KI-Entwickler nutzten es, um Trainingsdaten herunterzuladen. Freiwillige und mehrere Unternehmen kopierten den Großteil des Archivs, bevor das Team den vollständigen Quellcode des Projekts veröffentlichte.",
+  "title": "Anna's Archive-Bibliothek nach Verlust von Servern und Großteil der Spenden offline"
+ },
  "n-19a6e26dee": {
   "research_notes": "Wählen Sie das gehostete Ideogram 4.6, wenn API-Betrieb und kommerzielle Nutzung unabhängig von der Unternehmensgröße wichtig sind. Wählen Sie Dev, wenn lokale Ausführung oder Fine-Tuning erforderlich ist.\n\nFür Dev installieren Sie das Repository-Paket, akzeptieren die zugangsbeschränkte Modelllizenz auf Hugging Face, authentifizieren sich bei Hugging Face und führen anschließend das Inferenzskript aus.\n\nFür eine Bearbeitung übergeben Sie ein Referenzbild und beschreiben eine gewünschte Änderung. Das Ergebnis verwenden Sie als nächstes Referenzbild für einen mehrstufigen Workflow.\n\nFür Text-zu-Bild lassen Sie Referenzbilder weg und setzen Breite und Höhe. Wenn mehr Kontrolle über die Komposition nötig ist, verwenden Sie eine strukturierte JSON-Beschreibung oder die lokale Magic-Prompt-Option.\n\nIn ComfyUI verwenden Sie die native Vorlage für Text-zu-Bild oder Bildbearbeitung und die Einstellungen des Ideogram 4 Scheduler für den 12-Schritte-Workflow ohne CFG.\n\nNehmen Sie jeweils nur eine gezielte Änderung vor, benennen Sie, was unverändert bleiben muss, prüfen das Ergebnis und verwenden es anschließend als nächstes Ausgangsbild.\n\nVerwenden Sie strukturierte JSON-Prompts für die stärkste Kontrolle über Komposition, Layout, Farbpalette und Typografie. Deaktivieren Sie Magic Prompt, wenn der exakte Wortlaut des Nutzers unverändert beim Modell ankommen muss.\n\nVerwenden Sie den offiziellen 12-Schritte-Basis-Workflow ohne CFG. LoRA-Inferenz ist ein eigener Workflow und sollte nicht als identisch mit den Einstellungen des Basismodells angenommen werden.\n\nPrüfen Sie die Gewichtslizenz vor dem Deployment: Der Code steht unter Apache-2.0, die Modellgewichte unterliegen jedoch separaten Einschränkungen für Umsatz und gehostete Dienste.",
   "summary": "Ideogram 4.6 Dev ist die lokal ausführbare Open-Weights-Variante von Ideogram 4.6, die für lokale Inferenz und LoRA-Arbeiten vorgesehen ist. Der verfügbare Checkpoint unterscheidet sich vom gehosteten Precise-Edit-System, daher müssen die Ergebnisse nicht mit denen der App oder der API übereinstimmen.",
@@ -1014,11 +1039,20 @@
   "summary": "Am 28.06.2026 wurde das Projekt video-production-skills über sein GitHub-Repository referenziert. Damit liegt ein datierter öffentlicher Bezugspunkt für die Entwicklungsgeschichte des Projekts vor. Die verfügbaren Belege belegen jedoch weder ein Release, einen Funktionsumfang noch eine Änderung an der Implementierung.",
   "title": "video-production-skills-Repository referenziert"
  },
+ "n-1a5affda61": {
+  "research_notes": "Ein Referenzfoto bereitstellen, um das Zielerscheinungsbild und die Beleuchtung festzulegen, ergänzt durch spärliche unterstützende Internetfotos, die über Punktwolken-Projektionen strukturellen Kontext liefern, wie im Modelldesign dokumentiert.\n\nDie Projektseite auf die interaktive Showcase und Updates zur öffentlichen Code-Veröffentlichung prüfen, da in den Suchergebnissen kein öffentliches Code-Repository bestätigt werden konnte.",
+  "summary": "WorldTour ist ein Forschungsframework der University of Maryland, College Park („Tour the World Using Internet Photos“, arXiv:2612.25140). Es feinabstimmt ein vortrainiertes Video-Weltmodell, um kamerageführte 3D-Flythroughs und 360-Grad-Orbits aus spärlichen, unbeschränkten Internetfotos zu erzeugen, ohne szenenspezifische Optimierung. Das System konditioniert auf ein Referenzfoto für das Zielerscheinungsbild, auf unterstützende Fotos mit rollenspezifischen Punktwolken-Projektionen für strukturellen Kontext sowie auf generierte Frames mit einem räumlichen Gedächtnis-Tracker für Kontinuität. Die Projektwebsite befindet sich unter tour-the-world.net.",
+  "title": "WorldTour: kamerasteuerbares 3D-Szenen-Flythrough-Framework und Projektseite"
+ },
  "n-1b0490d011": {
   "evolution_summary": "Hervorgegangen aus der Forschungslinie von VLM-3R (Mai 2025) und weiterentwickelt zu einem spezialisierten Framework für geometrisches räumliches Schließen. Im März 2026 wurden einheitlicher Code und Modellgewichte veröffentlicht, wobei Masking und adaptive Fusion eingeführt wurden, um auf räumlichen Benchmarks eine State-of-the-art-Leistung zu erreichen.",
   "research_notes": "Enthält spezialisierte Zweige für statische 3D-Szenen und dynamische monokulare Videos. Hat neue SOTA-Ergebnisse auf VSI-Bench und DSR-Bench erzielt.",
   "summary": "GeoSR ist ein Framework, das das räumliche Schließen in Vision-Language-Modellen durch die Integration geometrischer 3D-Hinweise verbessert. Es setzt Geometry-Unleashing-Masking und gesteuerte Fusion ein, damit Modelle sich sowohl in statischen als auch in dynamischen Umgebungen nicht auf visuelle 2D-Abkürzungen verlassen.",
   "title": "GeoSR: Geometrisches räumliches Schließen für VLMs"
+ },
+ "n-1b0a0a6f9f": {
+  "summary": "Nach einem Jahr des Testens und Verfeinerns stellt Avito seinen KI-Assistenten Avi 35 Millionen Nutzern zur Verfügung. Nutzer können die Interessen und das Budget einer Person beschreiben, um Geschenkvorschläge zu erhalten. Avi vergleicht Angebote nach Preis, Spezifikationen und Bewertungen und hilft anschließend beim Formulieren einer Nachricht an den Verkäufer. Suchanfragen sind per Text, Sprache oder Foto möglich.",
+  "title": "Avito skaliert seinen KI-Assistenten Avi auf 35 Millionen Nutzer"
  },
  "n-1b11977658": {
   "evolution_summary": "Das Projekt entwickelte sich von einem komplexen Workflow mit sechs Nodes zu einer Lösung mit einem einzigen Node, um „Spaghetti“-Workflows in ComfyUI zu vermeiden. Jüngste Updates integrierten Deep-Histogram-Farbabgleich und verbesserten die Kompatibilität mit FLUX.1-Modellen über den ComfyUI Manager.",
@@ -1060,6 +1094,10 @@
   "summary": "RD Flow 64 führt die palettenindizierte Sprite-Synthese und Unterstützung für ComfyUI-Custom-Nodes ein und ermöglicht saubere Retro-Pixelgrafiken mit transparentem Hintergrund auf Consumer-GPUs.",
   "title": "RD Flow 64 bringt palettenindizierte Generierung und ComfyUI-Integration"
  },
+ "n-1c3c276733": {
+  "summary": "Cloudflare hat Versionen mehrerer seiner Dienste entwickelt, die in der eigenen Infrastruktur der Kunden (On-Premise) betrieben werden können. Das Angebot mit dem Namen Cloudflare Everywhere ermöglicht es Nutzern, zentrale Plattformkomponenten in einer Private Cloud oder im eigenen Rechenzentrum auszuführen.",
+  "title": "Cloudflare veröffentlicht On-Premise-Versionen seiner Dienste als Cloudflare Everywhere"
+ },
  "n-1c4f46f067": {
   "research_notes": "Prüfen, ob der Anbieter und die Bereitstellung in den Rahmen für Regional Clouds fallen, bevor eine Vera-Rubin-Bereitstellung geplant wird.\n\nDas bereitgestellte integrierte System im Rahmen einer Vereinbarung nutzen, die das Eigentum von NVIDIA über die gesamte Nutzungsdauer des Systems erhält.\n\nÜber Fleet Intelligence verifizierte Nachweise zur Identität und zum Standort der GPUs führen und regelmäßige physische Inspektionen zulassen.\n\nEndnutzer offenlegen und vor der Zugangsgewährung alle erforderlichen Lizenzen des U.S.-Handelsministeriums (Department of Commerce) einholen.\n\nNachweise zu Hardware-Inventar, Standort, Endnutzern und Lizenzen konsistent halten, damit jede Zugangsentscheidung prüfbar ist.\n\nBei Neocloud-Betrieben außerhalb der USA Fleet Intelligence einsetzen und Nachweise aufbewahren, die für BIS-Prüfungen von Identität und Standort geeignet sind; die Verifizierung nach dem Versand bei den Kunden vor Ort fortsetzen.\n\nKontrollen des Fernzugriffs als eigenständige Compliance-Prüfung getrennt von den Kontrollen des physischen Versands behandeln, insbesondere bei der Bedienung erfasster D:5-Einheiten.",
   "summary": "NVIDIA hat angekündigt, Regional-Cloud-Anbietern integrierte Systeme bereitzustellen, die das Unternehmen über deren Nutzungsdauer im eigenen Besitz behält; dabei werden Inspektionen, Prüfungen des GPU-Standorts, die Offenlegung von Endnutzern und die erforderlichen Lizenzen kombiniert.",
@@ -1096,6 +1134,10 @@
   "summary": "Suno gibt an, dass die v6-Familie gemeinsam mit Warner Music Group, BMG und Believe entwickelt wurde und multimodale Erstellung und Bearbeitung umfasst.",
   "title": "Suno veröffentlicht die Musikgenerierungsmodelle v6"
  },
+ "n-1d651fa67b": {
+  "summary": "Google hat Gemini Titanium vorgestellt, ein Modell zur Suche nach Schwachstellen und zum automatisierten Pentesting, das außerdem bösartigen Code analysieren und Korrekturen vorbereiten kann. Es fand 140 bisher unbekannte Schwachstellen in Chromium und erlangte in einem Test von Wiz binnen 15 Minuten kritischen Zugriff auf die Cloud, was andere Agenten in 370 Stunden nicht gelang. Der Zugang wird über das geschlossene Programm Fairwind Beacon verkauft, zu 6 US-Dollar pro Million Input-Token und 30 US-Dollar pro Million Output-Token.",
+  "title": "Google stellt Gemini Titanium zur Schwachstellensuche und zum automatisierten Pentesting vor"
+ },
  "n-1d8711ddfd": {
   "summary": "Am 15.06.2026 umfasste die versiegelte Entwicklungsdokumentation der ZCode-IDE die englischsprachige Installationsdokumentation von Z.ai zu ZCode. Da die offizielle URL speziell auf die Installation ausgerichtet ist, stellt dies einen wesentlichen Meilenstein beim Onboarding für die ZCode-3.0-Reihe dar. Die vorliegenden Belege lassen jedoch keine Aussagen zu den Details der Produktveröffentlichung, den unterstützten Plattformen oder darüber zu, ob die Anleitung selbst an diesem Tag erstmals veröffentlicht wurde.",
   "title": "ZCode-Installationsdokumentation wurde in die Entwicklungsdokumentation aufgenommen"
@@ -1113,6 +1155,14 @@
  "n-1e7e01ddd7": {
   "summary": "Am 29.03.2026 verwies ein datierter Calibri-Eintrag Leserinnen und Leser auf die zugehörige Projektseite, das GitHub-Repository und die Modellsammlung auf Hugging Face. Gemeinsam dokumentieren diese Verweise einen öffentlich sichtbaren Entwicklungsmeilenstein: Projektinformationen, Quellcode und Modellartefakte waren zur Einsicht verfügbar. Die vorliegenden Belege lassen jedoch keine konkrete Version, keinen Veröffentlichungsstatus und keine Fähigkeiten erkennen.",
   "title": "Projektressourcen zu Calibri wurden öffentlich auffindbar"
+ },
+ "n-1eb61402c1": {
+  "summary": "GitVerse hat KI-Agenten in seinen Entwicklungsprozess integriert. Entwickler können ihnen Aufgaben zuweisen, sie nach Zeitplan laufen lassen und über Nacht arbeiten lassen, während Menschen Architektur, Aufgabenstellung und Review übernehmen. Nach einem Update im Oktober ist die Pipeline, die bisher nur großen Unternehmen zur Verfügung stand, auch in der Cloud-Version der Plattform verfügbar.",
+  "title": "GitVerse ergänzt seine Cloud-Plattform nach dem Oktober-Update um zeitgesteuerte KI-Agenten"
+ },
+ "n-1ec41ef543": {
+  "summary": "Comfy Tatami erzeugt aus einer flachen Textur Basisfarbe-, Normal-, Höhen-, Rauheits- und Ambient-Occlusion-Karten. Dafür kommen fünf LoRAs zum Einsatz, die auf Marigold V2 und QIE 2509 aufbauen, eine pro Karte. Die Gewichte stehen unter Apache-2.0, die kommerzielle Nutzung erlaubt, und wurden mit Materialien aus Quixel Megascans und MatSynth trainiert. Am besten funktioniert das Modell mit 2K-Texturen. Metallic-Karten werden noch nicht vorhergesagt und müssen von Hand gemalt werden. Zum Release gehören außerdem Tiling-Nodes, Vorlagen für Bild-zu-Material und Text-zu-Material sowie eine Texture Generator App in Comfy Desktop.",
+  "title": "ComfyOrg veröffentlicht Comfy Tatami, ein Open-Weight-PBR-Materialmodell unter Apache-2.0"
  },
  "n-1ee49081d2": {
   "summary": "Am 12.03.2026 stellte Google Gemini Embedding 2 als neue Entwicklung in seiner Reihe von Embedding-Modellen vor. Die bereitgestellte Google-AI-Dokumentation positionierte die Veröffentlichung als API-orientierte Embedding-Funktion für Entwickler. Dies war ein wesentlicher Produktschritt, da damit ein eigenständiges, benanntes Embedding-Modell und die zugehörige Integrationsreferenz etabliert wurden.",
