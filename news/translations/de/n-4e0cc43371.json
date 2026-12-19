@@ -1,0 +1,11 @@
+{
+ "id": "n-4e0cc43371",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Lies die Model Card von DeepSeek-V4.1-Flash-1214 und lade die offenen Gewichte herunter (552B Parameter insgesamt, MoE mit Sparse-Attention, 8B aktive Eingabe- und 16B aktive Ausgabeparameter, 1M-Kontext, Unterstützung für Bild und Text als multimodale Eingaben).\n\nPrüfe die Updates der DeepSeek-API auf Endpunktparameter und Unterstützung für paralleles Tool-Calling, wenn du das Modell über eine gehostete API einbindest.\n\nFür lokale Inferenz oder Inferenz in einem privaten Cluster aktualisiere SGLang, sodass die Routing-Beschränkung auf 22 Experten über 19 Layer enthalten ist. Dadurch erzeugen kurze Prompts keine versprengten Token und keine Neustarts mitten im Satz.\n\nBetreibe selbst gehostete oder im privaten Cluster laufende DeepSeek-V4.1-Flash-1214-Workloads auf einem gepatchten SGLang-Release, das Nicht-BOS-Token vom Routing zu den 22 betroffenen Experten über 19 Layer blockiert, bevor kurze Nutzer-Prompts verarbeitet werden.\n\nNutze paralleles Tool-Calling für mehrstufige Coding- und Computer-Use-Workflows, um Round-Trips des Agenten und die End-to-End-Latenz der Aufgabe zu reduzieren, ohne die Anzahl der Ausgabe-Token zu erhöhen.",
+ "source_sha256": "0173f238f9b3d8add0ad6e2a81406cac3e2b90c27a4b9e7a02a2d171abc7b710",
+ "summary": "Ein SGLang-Runtime-Patch entschärft einen gewichtsbasierten Routing-Fehler in den MoE-Schichten von DeepSeek V4.1 Flash 1214. Dieser Fehler führt bei kurzen Prompts ohne Reasoning zu versprengten Token und vorzeitigen Neustarts. Der Patch blockiert Nicht-BOS-Token daran, die 22 betroffenen Experten über 19 Layer auszuwählen.",
+ "title": "SGLang-Runtime-Patch behebt Routing-Fehler bei kurzen Prompts in DeepSeek V4.1 Flash 1214",
+ "translated_at": "2026-12-19",
+ "translation": "machine"
+}

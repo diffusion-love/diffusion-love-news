@@ -1,0 +1,11 @@
+{
+ "id": "n-4e0cc43371",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "查阅 DeepSeek-V4.1-Flash-1214 模型卡并下载开放权重（总参数量 552B，稀疏注意力 MoE，激活输入参数 8B、激活输出参数 16B，支持 1M 上下文及图像/文本多模态）。\n\n通过托管 API 集成该模型时，请查看 DeepSeek API 的更新，确认端点参数及并行工具调用的支持情况。\n\n对于本地或私有集群推理，请更新 SGLang，加入对 22 个专家、跨 19 层路由约束的处理，使短提示不会出现多余 token 或句中重新开始的情况。\n\n在为用户短提示提供服务之前，请在已打补丁的 SGLang 版本上部署自托管或私有集群的 DeepSeek V4.1 Flash 1214 工作负载。该版本会阻止非 BOS token 路由到受影响的、跨 19 层的 22 个专家。\n\n对于多步骤编码和计算机操作工作流，请使用并行工具调用，以减少智能体往返次数和端到端任务延迟，同时不增加输出 token 数量。",
+ "source_sha256": "0173f238f9b3d8add0ad6e2a81406cac3e2b90c27a4b9e7a02a2d171abc7b710",
+ "summary": "SGLang 运行时补丁缓解了 DeepSeek V4.1 Flash 1214 中一个权重层面的 MoE 路由缺陷。该缺陷会在简短的非推理类提示上引发多余 token 和过早重新开始的问题。补丁通过阻止非序列起始（非 BOS）token 选择跨 19 层的 22 个受影响专家来解决此问题。",
+ "title": "SGLang 运行时补丁修复 DeepSeek V4.1 Flash 1214 短提示路由缺陷",
+ "translated_at": "2026-12-19",
+ "translation": "machine"
+}

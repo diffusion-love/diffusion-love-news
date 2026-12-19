@@ -1,0 +1,11 @@
+{
+ "id": "n-4e0cc43371",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Revise la ficha del modelo DeepSeek-V4.1-Flash-1214 y descargue los pesos abiertos (552B parámetros totales en una arquitectura MoE de atención dispersa (Sparse-Attention), con 8B parámetros activos de entrada y 16B de salida, contexto de 1M tokens y soporte multimodal de imagen y texto).\n\nRevise las actualizaciones de la API de DeepSeek para los parámetros de los endpoints y el soporte de llamadas paralelas a herramientas al integrar el modelo mediante la API alojada.\n\nPara la inferencia local o en clústeres privados, actualice SGLang para incluir la restricción de enrutamiento de 22 expertos en 19 capas, de modo que los prompts cortos no provoquen tokens espurios ni reinicios a mitad de frase.\n\nDespliegue las cargas de trabajo de DeepSeek V4.1 Flash 1214 autoalojadas o en clústeres privados con una versión parcheada de SGLang que bloquee que los tokens distintos de BOS seleccionen los 22 expertos afectados en 19 capas antes de atender prompts cortos de usuario.\n\nUse llamadas paralelas a herramientas en flujos de trabajo de programación de varios pasos y de uso de computadora para reducir los ciclos de ida y vuelta del agente y la latencia de extremo a extremo de la tarea, sin inflar el número de tokens de salida.",
+ "source_sha256": "0173f238f9b3d8add0ad6e2a81406cac3e2b90c27a4b9e7a02a2d171abc7b710",
+ "summary": "Un parche de tiempo de ejecución de SGLang mitiga un defecto de enrutamiento MoE a nivel de pesos en DeepSeek V4.1 Flash 1214 que provoca tokens espurios y reinicios prematuros en prompts cortos sin razonamiento, al bloquear que los tokens distintos de inicio de secuencia (BOS) seleccionen 22 expertos afectados en 19 capas.",
+ "title": "Parche de tiempo de ejecución de SGLang aborda un defecto de enrutamiento en prompts cortos de DeepSeek V4.1 Flash 1214",
+ "translated_at": "2026-12-19",
+ "translation": "machine"
+}
