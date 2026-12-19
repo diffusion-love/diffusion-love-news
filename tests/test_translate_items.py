@@ -78,6 +78,18 @@ class CheckTranslation(unittest.TestCase):
         self.assertFalse(ti.name_survives("1B", "100 millones"))
         self.assertFalse(ti.name_survives("100M", "10 млн пользователей"))
 
+    def test_a_dimension_may_be_written_as_a_word(self):
+        self.assertTrue(ti.name_survives("3D", "构建三维物体"))
+        self.assertTrue(ti.name_survives("2D", "이차원 이미지"))
+        self.assertFalse(ti.name_survives("3D", "构建二维物体"))
+        self.assertFalse(ti.name_survives("3D", "构建物体"))
+
+    def test_the_prompt_keeps_the_target_language_whatever_the_subject(self):
+        # n-a8cfc74fd8 (a Russian service) came back in Russian for Korean three rounds running.
+        prompt = ti.system_prompt("ko")
+        self.assertIn("not into Russian", prompt)
+        self.assertIn("Hangul", prompt)
+
     def test_a_quarter_may_be_written_as_words(self):
         self.assertTrue(ti.name_survives("Q4", "en el cuarto trimestre"))
         self.assertTrue(ti.name_survives("Q4", "第四季度"))
