@@ -1,0 +1,11 @@
+{
+ "id": "n-34e10a308f",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "将 https://github.com/pytraveler/YuE2-ComfyUI.git 克隆到 ComfyUI/custom_nodes 目录，并使用 ComfyUI 内置的 Python 可执行文件，从 requirements.txt 安装依赖（包括 tiktoken，以及可选的预编译 wheel，例如 llama-cpp-python）。\n\n将兼容的 YuE2-3B 模型权重下载到 ComfyUI 的模型目录，然后重启 ComfyUI，使 YuE2 节点可用。\n\n使用 YuE2 Write Song 起草带段落标签的歌词，或使用 YuE2 Transcribe / Load MIDI 转录参考音频或 MIDI 输入。\n\n在 Piano-Roll Score Editor 中检查并调整符号化的 ABC 记谱旋律和和弦，应用任意 LoRA 适配器，然后执行 YuE2 Generate Song。\n\n使用 YuE2 Edit Track 节点优化已生成的歌曲，可重录、剪切、移动或延长片段，无需完全重新生成。\n\n编辑已有歌曲时，使用 YuE2 Import Audio 搭配 28 层的 YuE2-3B 模型；使用 Smart Replace 重新生成单个词；或加载工作流 #13，自动识别歌词、音符、和弦与节奏，然后进行轨道编辑。\n\n请将 tiktoken 等 Python 依赖，以及 requirements.txt 中可选的预编译 llama-cpp-python wheel，安装到 ComfyUI 内置的 Python 环境中，而不是全局解释器。\n\n在渲染音频之前，于 Piano-Roll Score Editor 中检查并修改符号化的旋律和和弦；如需局部修改，请使用 YuE2 Edit Track 的重录、剪切、移动、延长等操作，而不是重新生成整首歌曲。\n\n在运行 YuE2 Generate Song 之前，通过 YuE2 Write Song 使用 [Verse]、[Chorus]、[Bridge]、[Outro] 等明确的段落标签来组织歌词。",
+ "source_sha256": "801aaf7dc27f674a2e0d2fb74694bc3cebf6ece53751b1f479ba299fbbfd565b",
+ "summary": "YuE2-ComfyUI v0.22.0 新增 YuE2 Import Audio，用于编辑使用 28 层 YuE2-3B 模型的已有歌曲；新增 Smart Replace，可在已有音频中重新生成单个词；新增工作流 #13，可在轨道编辑之前自动识别歌词、音符、和弦与节奏；并修复了 Retake 过程中的小节选择问题。",
+ "title": "YuE2-ComfyUI v0.22.0 新增音频导入、Smart Replace 与工作流 #13",
+ "translated_at": "2026-12-19",
+ "translation": "machine"
+}

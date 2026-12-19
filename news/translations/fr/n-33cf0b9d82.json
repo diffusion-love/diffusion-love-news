@@ -1,0 +1,11 @@
+{
+ "id": "n-33cf0b9d82",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Installez l'intégration du nœud LTX AlphaGen v2 pour Nuke de Foundry et chargez la plaque source (compatible avec les workflows ACEScg).\n\nFournissez un masque SAM approximatif ou des contours sur images clés pour cibler un objet précis, et insérez éventuellement le nœud Crop pour traiter une sous-région séparément.\n\nSélectionnez soit AlphaGen Cloud pour traiter via l'API LTX sans GPU local, soit AlphaGen Local pour exécuter l'IC-LoRA Alpha-Gen de LTX-2.5 via ComfyUI.\n\nRécupérez le canal alpha en niveaux de gris généré ou la sortie EXR prémultipliée dans le graphe de nœuds de Nuke pour le compositing.\n\nUtilisez un masque SAM approximatif ou des contours sur images clés pour isoler le sujet de premier plan visé, plutôt que de lancer une segmentation non guidée sur des scènes encombrées.\n\nUtilisez le nœud Crop pour traiter séparément des sous-régions localisées, au lieu d'un détourage pleine image lorsque seule une partie de la plaque doit être extraite.\n\nAlignez le pipeline colorimétrique de Nuke (comme ACEScg) lors des échanges de plaques ainsi que des canaux alpha ou sorties EXR obtenus avec le backend ComfyUI ou l'API LTX.",
+ "source_sha256": "d2cc19e6991f8a5f4a1961f0e677b054a6c04e2fde4a24d351dab2aee5c60645",
+ "summary": "Le pipeline de matting LTX-2.5 qui sous-tend LTX AlphaGen repose sur des IC-LoRA Alpha-Gen spécialisés. Il produit des canaux alpha en niveaux de gris ou des séquences EXR prémultipliées pour les cheveux, la fumée, le verre et le flou de mouvement, et prend en charge les pipelines de compositing ACEScg de Foundry Nuke.",
+ "title": "Le nœud Nuke de LTX AlphaGen produit des mattes alpha pour les cheveux, la fumée et le verre",
+ "translated_at": "2026-12-19",
+ "translation": "machine"
+}
