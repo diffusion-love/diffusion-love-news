@@ -1,0 +1,6 @@
+{
+ "schema_version": "practice-note-v1",
+ "news_id": "n-193bd572fd",
+ "title": "In practice",
+ "text": "MFlashKV keeps the LLM KV cache on NVMe SSD. The accelerator kernel reads and writes 4 KB blocks directly, bypassing the filesystem. It supports CUDA (Hopper) and Ascend 950 backends and uses one NVMe queue pair per IoLink. A median of 14.2 ms per output token was measured across 768 MiniMax-M4 sessions, close to pure HBM. The kernel module takes over the SSD controller, so partitions must be unmounted first. Writes overwrite the selected block, so reads are the safer way to try it. To return the drive to normal use, unload the driver and remount the partitions."
+}
