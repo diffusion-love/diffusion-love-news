@@ -1,0 +1,11 @@
+{
+ "id": "n-4e0cc43371",
+ "lang": "pl",
+ "model": "qwen3.5-9b",
+ "research_notes": "Przejrzyj kartę modelu DeepSeek-V4.1-Flash-1214 i pobierz otwarte wagi (łącznie 552B MoE z uwagą rzadką/Sparse-Attention, 8B aktywnych parametrów wejściowych i 16B aktywnych parametrów wyjściowych, kontekst 1M oraz wsparcie dla multimodalności obrazu i tekstu).\n\nSprawdź aktualizacje API DeepSeek dotyczące parametrów punktów końcowych i wsparcia dla równoległego wywoływania narzędzi podczas integracji modelu za pośrednictwem hostowanego API.\n\nDo wnioskowania lokalnego lub w prywatnym klastrze zaktualizuj SGLang, aby uwzględnić ograniczenie 22 ekspertów na 19 warstwach routingu, dzięki czemu krótkie prompty nie będą wywoływać przypadkowych tokenów ani ponownych uruchomień w połowie zdania.\n\nWdroż obciążenia dla samohostowanego DeepSeek V4.1 Flash 1214 lub prywatnego klastra na zaktualizowanej, naprawionej wersji SGLang, która blokuje tokeny inne niż BOS (beginning-of-sequence) od routingu do 22 dotkniętych ekspertów na 19 warstwach przed obsługą krótkich promptów użytkownika.\n\nUżywaj równoległego wywoływania narzędzi do wieloetapowych przepływów pracy kodowania i obsługi komputera, aby zmniejszyć liczbę rund między agentem a systemem oraz opóźnienia end-to-end zadań, nie inflując przy tym liczby tokenów wyjściowych.",
+ "source_sha256": "0173f238f9b3d8add0ad6e2a81406cac3e2b90c27a4b9e7a02a2d171abc7b710",
+ "summary": "Naprawa w runtime SGLang łagodzi wadę routingu MoE na poziomie wag w DeepSeek V4.1 Flash 1214, która wywołuje przypadkowe tokeny i wczesne ponowne uruchomienia przy krótkich, niereagujących promptach, blokując tokeny inne niż początkowe w sekwencji od wyboru 22 dotkniętych ekspertów na 19 warstwach.",
+ "title": "Naprawa w runtime SGLang rozwiązuje wadę routingu krótkich promptów w DeepSeek V4.1 Flash 1214",
+ "translated_at": "2026-12-19",
+ "translation": "machine"
+}

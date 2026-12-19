@@ -1,0 +1,11 @@
+{
+ "id": "n-4e0cc43371",
+ "lang": "it",
+ "model": "qwen3.5-9b",
+ "research_notes": "Esamina la scheda del modello DeepSeek-V4.1-Flash-1214 e scarica i pesi aperti (552B totali di MoE Sparse-Attention con 8B parametri attivi in input e 16B parametri attivi in output, contesto 1M e supporto multimodale immagine/testo).\n\nControlla gli aggiornamenti dell'API DeepSeek per i parametri degli endpoint e il supporto per le chiamate parallele agli strumenti quando integri il modello tramite API ospitata.\n\nPer l'inferenza locale o su cluster privato, aggiorna SGLang per includere il vincolo di routing a 22 esperti su 19 livelli in modo che brevi prompt non attivino token errati o riavvii a metà frase.\n\nDistribuisci carichi di lavoro DeepSeek V4.1 Flash 1214 auto-ospitati o su cluster privato su una versione patchata di SGLang che impedisce ai token non BOS di instradarsi verso i 22 esperti interessati su 19 livelli prima di servire brevi prompt utente.\n\nUtilizza le chiamate parallele agli strumenti per flussi di lavoro di coding multi-step e computer-use per ridurre i round-trip degli agenti e la latenza end-to-end del task senza gonfiare il conteggio dei token di output.",
+ "source_sha256": "0173f238f9b3d8add0ad6e2a81406cac3e2b90c27a4b9e7a02a2d171abc7b710",
+ "summary": "Una patch del runtime SGLang mitiga un difetto di instradamento MoE a livello di peso in DeepSeek V4.1 Flash 1214 che attiva token errati e riavvii prematuri su brevi prompt non di ragionamento bloccando i token non beginning-of-sequence dalla selezione di 22 esperti interessati su 19 livelli.",
+ "title": "Patch del runtime SGLang risolve difetto di instradamento short-prompt in DeepSeek V4.1 Flash 1214",
+ "translated_at": "2026-12-19",
+ "translation": "machine"
+}

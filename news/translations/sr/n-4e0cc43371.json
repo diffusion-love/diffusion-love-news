@@ -1,0 +1,11 @@
+{
+ "id": "n-4e0cc43371",
+ "lang": "sr",
+ "model": "qwen3.5-9b",
+ "research_notes": "Pregledajte karticu modela DeepSeek-V4.1-Flash-1214 i preuzmite otvorene težine (ukupno 552B Sparse-Attention MoE sa 8B aktivnih ulaznih i 16B aktivnih izlaznih parametara, 1M konteksta i podrškom za multimodalne slike i tekst).\n\nProverite ažuriranja DeepSeek API-a za parametre endpointa i podršku za paralelno pozivanje alata pri integraciji modela putem hostovanog API-a.\n\nZa inferenciju na lokalnoj mašini ili u privatnoj klaster sredini, ažurirajte SGLang da uključi ograničenje za 22 eksperta kroz 19 slojeva usmeravanja kako kratki prompti ne bi izazvali nepoželjne tokene ili ponovno pokretanje u sredini rečenice.\n\nIspunite radne opterećenja za samohostovanu ili privatnu klaster sredinu DeepSeek V4.1 Flash 1214 na ispravljenoj verziji SGLang-a koja sprečava da se netokeni početka sekvence (non-BOS) usmeravaju ka 22 pogođena eksperta kroz 19 slojeva pre serviranja kratkih korisničkih promptova.\n\nKoristite paralelno pozivanje alata za višekorak programiranje i radne tokove za korišćenje računara kako biste smanjili krugove povratne informacije agenta i ukupnu latenciju zadatka bez povećavanja broja izlaznih tokena.",
+ "source_sha256": "0173f238f9b3d8add0ad6e2a81406cac3e2b90c27a4b9e7a02a2d171abc7b710",
+ "summary": "Ispravka SGLang runtime-a ublažava defekt usmeravanja MoE na nivou težina u DeepSeek V4.1 Flash 1214 koji izaziva nepoželjne tokene i prerano ponovno pokretanje na kratkim, nerazmišljajućim promptovima, blokiranjem tokena koji nisu početni tok sekvence od selekcije 22 pogođena eksperta kroz 19 slojeva.",
+ "title": "Ispravka SGLang runtime-a rešava defekt usmeravanja kratkih promptova u DeepSeek V4.1 Flash 1214",
+ "translated_at": "2026-12-19",
+ "translation": "machine"
+}

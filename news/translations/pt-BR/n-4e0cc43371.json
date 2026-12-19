@@ -1,0 +1,11 @@
+{
+ "id": "n-4e0cc43371",
+ "lang": "pt-BR",
+ "model": "qwen3.5-9b",
+ "research_notes": "Revise a ficha técnica do modelo DeepSeek-V4.1-Flash-1214 e baixe os pesos abertos (552B no total, MoE com Sparse-Attention, 8B parâmetros ativos de entrada e 16B parâmetros ativos de saída, contexto de 1M e suporte multimodal para imagem e texto).\n\nVerifique as atualizações da API DeepSeek para parâmetros de endpoint e suporte a chamadas de ferramentas paralelas ao integrar o modelo via API hospedada.\n\nPara inferência local ou em cluster privado, atualize o SGLang para incluir a restrição de roteamento de 22 especialistas em 19 camadas, de modo que prompts curtos não acionem tokens espúrios ou reinícios no meio da frase.\n\nImplante cargas de trabalho do DeepSeek V4.1 Flash 1214 auto-hospedadas ou em cluster privado em uma versão corrigida do SGLang que impeça tokens não BOS de serem roteados para os 22 especialistas afetados em 19 camadas antes de servir prompts curtos de usuários.\n\nUtilize chamadas de ferramentas paralelas para fluxos de trabalho de codificação em múltiplos passos e uso de computador, reduzindo as idas e voltas do agente e a latência total da tarefa sem inflar a contagem de tokens de saída.",
+ "source_sha256": "0173f238f9b3d8add0ad6e2a81406cac3e2b90c27a4b9e7a02a2d171abc7b710",
+ "summary": "Uma correção no runtime SGLang mitiga um defeito de roteamento de nível de peso no DeepSeek V4.1 Flash 1214 que aciona tokens espúrios e reinícios prematuros em prompts curtos não de raciocínio, bloqueando tokens não de início de sequência de selecionarem 22 especialistas afetados em 19 camadas.",
+ "title": "Correção no runtime SGLang resolve defeito de roteamento de prompts curtos no DeepSeek V4.1 Flash 1214",
+ "translated_at": "2026-12-19",
+ "translation": "machine"
+}
