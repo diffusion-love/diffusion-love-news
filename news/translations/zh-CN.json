@@ -1400,6 +1400,10 @@
   "summary": "RefPacks 存储带有角色元数据的缓存图像、视频和音频参考数据；它不训练也不修改扩散模型权重。",
   "title": "ComfyUI RefPacks 文档：可复用的参考素材"
  },
+ "n-24de75606a": {
+  "summary": "Humanoit 是一款基于浏览器的 3D 角色编辑器，可让用户像 MetaHuman Creator 一样雕刻身体和面部、梳理头发并定制服装。它基于 Three.js、React 和 WebAssembly 运行，需要在 Node.js 22.12+ 上运行本地 Companion，首次启动需下载约 186 MB 的资源，且无需 AI 账户。它包含用于智能体控制的 MCP 服务器、支持 CUDA 或 Apple Silicon 加速的本地布料与肌肉模拟，以及语音驱动的动画功能；其 GitHub 仓库已获得超过 2,000 颗星。",
+  "title": "Humanoit 推出基于浏览器的 3D 角色编辑器，支持 MCP 智能体控制"
+ },
  "n-24eafd1bb4": {
   "summary": "Kodacode已新增插件支持，允许用户全面定制其AI智能体。示例插件为智能体提供Grafana的告警、指标和日志，同时访问令牌由插件自行保管；智能体会根据用户的任务自行编写插件代码。",
   "title": "Kodacode为其AI智能体新增插件支持"
@@ -1595,6 +1599,10 @@
  "n-2b3ced63f1": {
   "summary": "2026年6月16日，一条 ComfyUI Tools 论坛帖子提及了 UltraMuse XYZ Studio 的 GitHub 代码仓库。已封存的证据可以确认该项目在特定日期被公开引用，但无法确定具体的版本发布、功能或代码变更。",
   "title": "UltraMuse XYZ Studio 代码仓库被引用"
+ },
+ "n-2b4accfcc1": {
+  "summary": "谷歌发布了 Gemini Helium，这是一款面向编程、长链多步骤操作以及并行子智能体的模型。该公司表示，在质量相当的情况下，它比 Hydrogen 少用 40% 以上的输出 token。该模型已在 Gemini API、AI Studio、Antigravity 和 Gemini 应用中提供，定价为每百万输入 token 1.50 美元、每百万输出 token 7.50 美元，上下文窗口为一百万 token。",
+  "title": "谷歌发布 Gemini Helium，一款面向编程和 AI 智能体的快速模型"
  },
  "n-2b68cd7060": {
   "research_notes": "克隆推理代码仓库，安装其依赖项和可编辑模式的包，然后加载 Hugging Face checkpoint。\n\n使用一张图像和一条定位指令运行 infer.py；需要区域输出时，请求输出边界框和掩码。\n\n在将预测区域纳入下游工作流之前，使用保存的叠加图或按掩码输出的结果检查这些预测区域。\n\n部署服务时，分别启动 vLLM 文本生成进程和掩码解码进程，然后通过所提供的客户端查询这两个进程。\n\n在尝试推理之前，请准备支持 bfloat16 和 FlashAttention-2 的 CUDA 硬件。\n\n两个 vLLM 服务应保持相同的 MAX_PIXELS 值，并且需要在同一台机器上运行客户端，因为客户端会向掩码服务传递图像路径。\n\n最终答案中的掩码应与推理过程中生成的掩码分开验证：所提供的推理流程会在最终叠加图中排除 think 块内的掩码。\n\n每次微调实验都应使用新的输出目录；在恢复训练或合并适配器时，应保留记录下来的基础模型版本。",
@@ -2494,6 +2502,10 @@
   "summary": "Rocket 表示将于 2026 年 12 月 31 日关闭，已停止新购买，并引导用户下载代码和数据。报道称将分阶段关停，功能开发将于 12 月 5 日结束。",
   "title": "Rocket 宣布计划于 12 月 31 日关闭"
  },
+ "n-43950f8117": {
+  "summary": "ChatGPT 的摄像头现在可以对准菜单、家电或家具等物体，助手会在实时语音对话中提供指导。助手还能查看智能手机屏幕。该功能在付费套餐中由 GPT-Live-1.2 驱动，该模型已通过 API 发布，Be My Eyes 是首批测试者之一。",
+  "title": "ChatGPT 为语音对话新增实时摄像头与屏幕视觉功能"
+ },
  "n-43b944bd7b": {
   "summary": "Kyutai 的商业子公司 Gradium 于 12 月 15 日在 Hugging Face 上发布了三款开源英语文本转语音模型：Phonon 4.5M、Phonon 6.8M 和 Phonon 13M。它们比之前的 Phonon 31M 小五倍以上，同时保持相近的语音质量，并且无需服务器或互联网即可在设备端运行。若采用 8 位量化并包含编解码器，其体积为 11.5 至 22.1 MB。",
   "title": "Gradium 发布三款小型开源英语 TTS 模型：Phonon 4.5M、6.8M 和 13M"
@@ -2651,6 +2663,10 @@
   "research_notes": "在所需的 Koda 客户端中打开项目，登录，然后发出一个具体的首次请求；所选代码可以在 IDE 中提供上下文。\n\n进行终端操作时，在项目目录中运行 `koda`；它会加载项目指令、可用工具、MCP 服务器、扩展和技能。\n\n使用 `/skills add` 安装已编目的技能，选择当前项目的 Workspace 或适用于所有项目的 Userspace，然后使用 `/skills list` 确认安装。\n\n如果希望智能体先以只读方式检查项目并给出方案，可在修改代码前使用规划模式。\n\n涉及安全性时，请保持禁用编辑的自动应用，并要求对文件编辑和终端命令进行确认。\n\n遇到工作区技能缺失时，应首先将其视为信任或发现问题：使用受信任的工作区，检查 `skills.disabled`，然后运行 `/skills reload`。",
   "summary": "Kodacode 2.0 记录了用于 KodaSkills 条目的 `/skills add`，支持项目级或用户级安装，并在 CLI、Desktop 和 IDE 插件之间共享。",
   "title": "Kodacode 2.0 新增跨客户端技能市场"
+ },
+ "n-4780e718f7": {
+  "summary": "Neel Nanda 是 Google DeepMind 的首席 AI 可解释性研究员，他已离职并表示将加入 METR。他认为 AI 进展过快，深层对齐问题仍未解决，并预计思维链监控可能在 3 到 12 个月内失效。他还主张有必要暂停研发，并认为可解释性方面的进展不足以应对当前风险。",
+  "title": "Neel Nanda 离开 Google DeepMind 加入 METR，警告 AI 发展过快"
  },
  "n-47e904dcbc": {
   "summary": "谷歌发布了 Gemini Live Duplex 1 语音模型，能够同时说话、听取，并观察屏幕或摄像头画面。该模型在 Artificial Analysis 语音模型排行榜上位居第一，支持超过 2,000 种声音，主要针对英语进行了优化。用户可通过 Google AI Studio 和 API 使用，每分钟对话费用为 0.09 美元，若包含视频则为每分钟 0.105 美元；推理和工具调用需单独计费。",
@@ -3979,6 +3995,10 @@
   "summary": "一个以智能体为中心的 ComfyUI 接口，用代码优先的 Python 环境取代手动节点图编辑。它利用专门的中间表示（Intermediate Representation），使 AI 智能体能够以编程方式编排生成式媒体流水线。",
   "title": "VibeComfy 2.0：面向智能体的 ComfyUI Python 接口"
  },
+ "n-6b4086a0bd": {
+  "summary": "OpenAI 的 GPT-6.3 Astra（Medium）现已在 Arena 平台的 Direct Mode 中开放免费测试，访问时间为 12 月 18 日至 21 日。无需付费订阅。",
+  "title": "GPT-6.3 Astra 上线 Arena Direct Mode，可免费测试"
+ },
  "n-6b5646e730": {
   "evolution_summary": "官方发布渠道已发布 v0.22.2；当前文档要求 Node.js 22+，并记录了 Qwen OAuth 已停用，改由受支持的 provider/API-key 途径取代。",
   "summary": "官方发布渠道已发布 v0.22.2；当前文档要求 Node.js 22+，并记录了 Qwen OAuth 已停用，改由受支持的 provider/API-key 途径取代。",
@@ -4298,6 +4318,10 @@
   "summary": "这是基于 Qwen-3-32B 模型的一款创意向微调版本，个性鲜明，旨在消除企业式的“助手腔”废话和中立的奉承式吹捧。它内置了一个肆无忌惮的人格，并整合了负面偏见，以带来更真实、更像人类的创意交互体验。",
   "title": "Assistant_Pepe_32B：以人为中心的 Qwen-3 创意微调版本"
  },
+ "n-73f4b67fd7": {
+  "summary": "Neel Nanda 曾在 Google DeepMind 领导神经网络内部机制的研究，现已离职，加入非营利组织 METR，负责评估 AI 模型风险。他警告说，AI 能力的增长速度快于控制这些能力的手段，并担心出现“AI 切尔诺贝利”事件，即一起严重的自主智能体事故，将急剧强化公众和监管机构对该行业的态度。",
+  "title": "Neel Nanda 离开 Google DeepMind 加入 METR，警告“AI 切尔诺贝利”风险"
+ },
  "n-740438cbeb": {
   "summary": "2026-07-09，Seedream 官方网页发布了 Seedream 5.0 Pro。这组带日期的链接还包括 Fal、Krea、Magnific 和 BytePlus 的公开帖子，表明该公告已在相关产品渠道中传播。所提供的链接未能确认有关功能、访问方式或推出状态的更多细节。",
   "title": "Seedream 5.0 Pro 发布公告"
@@ -4597,6 +4621,10 @@
   "summary": "Amazon Ergo-1.0 是一款面向编程和智能体工作流的开放权重文本模型,可通过 Bedrock 跨区域推理使用,也可下载权重进行自托管。",
   "title": "亚马逊发布 Ergo-1.0,面向 Bedrock 与自托管部署"
  },
+ "n-7c90a950a5": {
+  "summary": "OpenAI 向 ChatGPT Plus 订阅用户开放了 Skydive，并新增 Windows 模式，在该模式下 ChatGPT 可以操作用户的电脑、在应用内工作并使用浏览器。截至 1 月 2 日，Windows 和 macOS 上的 Plus 及 Business Standard 用户每周可使用 Skydive 一小时，这部分时间不计入其主要使用限额。",
+  "title": "OpenAI 向 Plus 订阅用户开放 Skydive，并将其引入 Windows"
+ },
  "n-7cc366b545": {
   "evolution_summary": "2026 年 4 月随 GameCoder-27B 模型和 OpenGame-Bench 评测套件一同发布。它从基础代码生成演进为采用基于执行结果的强化学习的双技能系统（模板与调试）。",
   "research_notes": "由 CUHK MMLab 研究人员开发；利用 VLM 评判器实时验证可玩性与视觉一致性。",
@@ -4796,6 +4824,10 @@
   "summary": "从2027年1月起,谷歌将禁止AI智能体和自主浏览器在未经许可的情况下访问其广告平台。使用第三方工具、云虚拟机或自定义脚本与Google Ad Manager网页界面交互的用户,将需要改用官方API。谷歌表示,此举有助于防范恶意活动,并保持其平台的稳定运行。",
   "title": "谷歌将从2027年1月起禁止AI智能体未经许可访问其广告平台"
  },
+ "n-828b5984df": {
+  "summary": "Anthropic发布了Rattle，这是一种编程语言，其中函数带有requires/ensures契约，契约由用AnTT编写、并由一个小型证明检查器验证的证明支撑。编译器经由MIR将代码降低到x86，并证明机器码与MIR一致，因此证明可以延伸到最终的字节。仓库中的演示包括一个经过验证的zlib，据称其解压速度比libdeflate快约1.5倍；一个完全验证的Mathlib；以及一个可运行GCC、Python、nginx和Doom的形式化x86 Linux模型。",
+  "title": "Anthropic发布Rattle，一种可形式化验证的编程语言"
+ },
  "n-82a94d3961": {
   "summary": "2026-06-24，一条带日期的记录链接到了 Qwythos-9B-Claude-Mythos-5 的 Hugging Face 页面。这标志着该项目开发历程中的一个公开模型产物里程碑。封存的证据材料中未提供任何原文、模型卡内容、发布说明或技术规格。",
   "title": "Qwythos-9B-Claude-Mythos-5 已在 Hugging Face 上公开列出"
@@ -4928,6 +4960,10 @@
   "research_notes": "使用结构化事件日志数据结构来初始化智能体执行，以捕获模型输出、工具调用和环境反馈。\n\n将复杂的开发任务分解为离散的假设状态，并为每个状态定义明确的目标和终止条件。\n\n在状态转换时应用程序化的上下文修剪规则，丢弃中间工具输出，而无需调用语言模型进行摘要。\n\n将工具调用和验证步骤归入有界的假设状态，以便实现确定性的历史修剪。\n\n采用确定性的事件日志修剪，而非由LLM生成的摘要，以原样保留编译器诊断信息和追踪令牌。",
   "summary": "一篇技术文章介绍了Skein，这是一种实验性的软件开发智能体架构。它以结构化事件日志取代了单调累积消息的ReAct模式，从而无需二次LLM摘要即可实现程序化的上下文缩减和基于假设的状态转换。",
   "title": "Skein架构引入面向SWE智能体的非单调上下文管理"
+ },
+ "n-86456c3106": {
+  "summary": "OpenAI 已向 Mac 和 Windows 上的 Plus 订阅用户开放 Skydive。Skydive 有单独的限额，每周一小时，且这部分用量不计入其他模型的限额。",
+  "title": "OpenAI 的 Skydive 现已面向 Mac 和 Windows 上的 Plus 订阅用户开放"
  },
  "n-86748f8e9e": {
   "summary": "2026年7月12日，一个 Colibri GitHub 仓库与一个 GLM-5.2 Colibri INT4 模型的 Hugging Face 页面被关联在一起。这一记录表明，该项目的源代码及相关的量化模型制品被作为公开资源呈现，并有明确的日期依据。由于所记录的链接未予提供，仅凭这些链接无法确认其确切的发布状态、作者归属和功能。",
@@ -5244,6 +5280,10 @@
   "research_notes": "从发布讨论中链接的地址下载 Dexter-1 0.8B 权重。\n\n将 Dexter 与一个独立的 LLM 搭配使用：该 LLM 负责规划任务并处理异常恢复；Dexter 则作为从屏幕像素到鼠标动作的执行器。\n\n将一条简短的、面向鼠标的指令（例如点击目标，或将控件拖动到指定位置）与当前屏幕画面一同发送。\n\n将规划和错误恢复保留在较大的规划模型中；对于频繁出现的光标级动作，则使用 Dexter，充分发挥其体量小的优势。\n\n当前工作流应围绕鼠标操作进行设计，文本输入则通过其他机制完成，因为本次发布的版本不支持键入。\n\n不要假设该模型需要页面结构：文档中的工作流直接基于屏幕像素运行，不依赖 DOM 或无障碍树。",
   "summary": "Dexter-1 0.8B 是一个开放权重的视觉-语言-动作模型，可将简短指令和屏幕像素转换为鼠标动作。它设计为运行在独立的规划 LLM 之下，本次发布版本不支持文本输入。",
   "title": "Steelman Labs 发布 Dexter-1 0.8B，用于基于鼠标的计算机操作"
+ },
+ "n-8eb4bb91e2": {
+  "summary": "ChatGPT 的一种新模式现已支持语音指令，并可根据屏幕上的内容在 Windows 电脑上执行操作。Plus 和 Business Standard 订阅用户可在截至 1 月 2 日的每周一小时内免费试用。该功能需要麦克风和屏幕录制权限，OpenAI 表示这些录制内容不会被保存。",
+  "title": "ChatGPT 获得对 Windows 电脑的语音控制能力"
  },
  "n-8ec65997d5": {
   "summary": "2026年7月18日，这条内容转载了Variety的报道：Netflix表示，该年度约有300部节目使用了AI。该网址表明，此项说法属于Netflix第二季度财报相关报道的一部分；所提供的元数据并未说明受影响的工作流程、制作项目或治理情况。",
@@ -6222,6 +6262,10 @@
   "research_notes": "由前腾讯科学家刘伟博士创立；目前在 Artificial Analysis Video Arena 基准上全球排名第 6。",
   "summary": "BACH 是一款工业级视频生成引擎，专注于角色稳定性和导演控制。用户只需一条文本提示，即可生成带同步音频的 30 秒多镜头影片。",
   "title": "BACH 1.0：多镜头 AI 视频生成"
+ },
+ "n-a7605ac36e": {
+  "summary": "OpenAI 暂时向 Plus 订阅用户开放 Skydive，用户在未来两周内每周可使用一小时，且不计入使用额度。Skydive 现已支持 Windows 平台。",
+  "title": "Skydive 向 Plus 订阅用户开放，并发布 Windows 版"
  },
  "n-a78b2b7401": {
   "evolution_summary": "官方项目已发布训练和推理代码，以及一个 5B 720p 检查点；在核验时，14B 检查点仍未发布。",
@@ -7694,6 +7738,10 @@
   "summary": "2026年6月8日，Higgs Audio v3 TTS 的公开资源陆续上线，相关链接覆盖 Boson AI 博客页面、Hugging Face 模型页面、演示空间、产品工作区和文档。同一批带日期的链接还包括一个独立的 ComfyUI 集成仓库，因此这被视为该项目一次具有实质意义的公开开发事件。",
   "title": "Higgs Audio v3 TTS 公开资源已发布"
  },
+ "n-d397c1e6c6": {
+  "summary": "OpenAI 的 Skydive 现已面向 Mac 和 Windows 平台的 Plus 订阅用户开放。它有独立的每周一小时使用上限，且不占用其他模型的额度。",
+  "title": "OpenAI Skydive 现已面向 Mac 和 Windows 平台的 Plus 订阅用户开放"
+ },
  "n-d3fa566daa": {
   "research_notes": "为远程沙箱工作创建 Managed Agent 交互;若工作需要在初始请求之后继续运行,请设置 background: true,并保留返回的交互 ID,以便轮询、流式传输或重新连接。\n\n仅挂载任务所需的远程 MCP 服务器和内置工具;当本地业务逻辑必须在客户端执行时,使用自定义函数。\n\n当可复现性、延迟或成本至关重要时,请明确选择或固定 Managed Agent 模型;7 月的默认模型为 Gemini 3.6 Flash,Flash-Lite 是成本较低的选项。\n\n对于机器人,可将执行电机控制的较底层 VLA 与 Gemini Robotics ER 2 搭配使用,由后者负责指令理解、任务规划、基于视频的进度跟踪和工具调用。\n\n对于长时间运行的交互,应使用后台执行,而不是保持 HTTP 连接打开;保留交互 ID,并明确处理终止状态。\n\n使用环境钩子在沙箱中对工具调用前后进行控制,例如拦截、代码检查或审计操作。\n\n应将 Flash Cyber 视为通过 CodeMender 使用的受限安全工作流,而非普遍可用的补丁端点;其首次部署仅限政府机构和可信合作伙伴。\n\n对于吞吐量敏感的任务,使用 Flash-Lite;并将其成本与此前的 Flash-Lite 版本进行比较评估,而不要仅凭 Lite 这一名称就认定其为更经济的运营选择。",
   "summary": "Managed Agents 现已默认使用 Gemini 3.6 Flash,并新增模型选择、环境钩子、预算控制、定时触发器以及免费层访问权限。",
@@ -8371,6 +8419,10 @@
   "summary": "2026 年 8 月 12 日，该记录指向 Capture Studio 的 MultiSplat 页面。这仅确立了该项目一条带日期的公开引用，并未断言任何具体的发布版本、功能变更、归属声明或可用性状态。",
   "title": "MultiSplat 获得一条带日期的公开引用记录"
  },
+ "n-e5d19ac7bb": {
+  "summary": "谷歌发布 Gemini Helium，这是一款面向 AI 智能体的快速低成本模型，可并行搜索、处理文件并编写代码。测试中，它的表现优于 Gemini 4 Hydrogen，完成智能体任务的速度快 43%，推理能力与 Claude Opus 5.5 相当，而每项任务的成本仅为后者的三分之一。在一项测试中，编造答案的比例从 8% 上升到 18%。",
+  "title": "谷歌发布 Gemini Helium：面向 AI 智能体的快速低成本模型"
+ },
  "n-e60825c137": {
   "evolution_summary": "在 Unity 6 中,该功能已从测试版过渡为核心的生产就绪状态。Muse 新增了视频到动作和文本到动作的能力,而截至 2026 年,Sentis 已支持直接导入原生 PyTorch 和 LiteRT 模型,无需转换。",
   "research_notes": "Unity Muse 的生成式功能需要付费订阅,而 Unity Sentis 是随引擎附带的免费运行时工具,用于本地 AI 推理。",
@@ -8497,6 +8549,10 @@
  "n-e8fb056748": {
   "summary": "2026年5月13日，CollabVR 开发分支被关联至一个公开的项目主页及其 GitHub 仓库。这为该项目及其源代码确立了一个公开的参考入口。现有证据不足以确定其版本、功能特性、作者身份或部署状态。",
   "title": "CollabVR 项目主页与源代码仓库已公开分享"
+ },
+ "n-e9080e1681": {
+  "summary": "Anthropic 发布了 270 条生物学假设，这些假设是从两个月内 AI 智能体利用 Claude 分析公开生物数据所生成的数万条假设中筛选出来的。示例包括：对小鼠研究中癌症药物结果不一致的一种可能解释；病毒感染后自身免疫反应的一种拟议机制；以及一些细菌能够在昆虫中进行靶向 DNA 编辑的迹象。Anthropic 计划提供最高 $100 million 的资金和 token，用于资助测试这些假设的科学家，所有研究成果都将归科学家所有。",
+  "title": "Anthropic 发布 270 条由 Claude 生成的生物学假设"
  },
  "n-e90f30f2c8": {
   "research_notes": "仅在下一步结果是预定义选项、是/否条件或有序评分时使用 Clef Flash;对于开放式内容,使用生成式模型;对于精确的确定性规则,使用常规应用代码。\n\n将待评估的状态以文本或结构化 JSON 形式发送,并定义命名的 `noul`、`choice` 或 `score` 问题;在相关时,附上说明以及选项或评分等级。\n\n读取每个问题的概率和置信度,然后在应用代码中做出具有副作用的决策:路由、请求人工审核或升级处理。\n\n对于 GPT Model Hub,从 API 目录中选择 Clef Flash,并通过平台的 IAM、配额和计费控制来开通访问权限;目前处于 Preview 阶段。\n\n对于超出预期类别的输入,保留 `other` 或人工审核等兜底方案;兜底选项本身并不能使弃权变得安全。\n\n应将结构化概率视为可预测的接口,而非分类正确的证明;需要在任务自身的数据上验证阈值和结果。\n\n在依赖供应商侧的时延数据之前,先在部署环境中测量端到端延迟,因为客户端网络、TLS 和排队都会增加耗时。",
@@ -8730,6 +8786,10 @@
   "summary": "Dream-DAW 引入了针对 VST2、VST3 和 AU 格式的进程外插件托管，以防止音频引擎崩溃，同时新增基于神经网络的音频音轨分离功能，并支持音频指纹缓存。",
   "title": "Dream-DAW 实现隔离式插件托管与带缓存的音轨分离"
  },
+ "n-ed779b61a2": {
+  "summary": "Humanoit 发布了一款基于浏览器的 3D 角色编辑器，可用于雕刻身体与面部、梳理头发以及定制服装。该编辑器基于 Three.js、React 和 WebAssembly 构建，需要在 Node.js 22.12+ 环境中运行本地 Companion。首次启动时会下载约 186 MB 的资源。内置的 MCP 服务器允许智能体调整滑块、更改头发和服装颜色、截取视图，并导出 GLB 或 OBJ 模型。该项目的 GitHub 仓库获得超过 2,000 个星标。",
+  "title": "Humanoit 发布浏览器端 3D 角色编辑器，附带面向 AI 智能体的 MCP 服务器"
+ },
  "n-eda363884d": {
   "summary": "研究人员使用MemCtrl基准测试发现，在40%至65%的情况下，ChatGPT和Claude都未能遵守删除个人数据的请求。在一项测试中，ChatGPT填写表单时使用了其被要求遗忘的24项细节中的16项。问题的根源与其说在于模型本身，不如说在于聊天机器人如何跨对话存储和检索记忆。",
   "title": "MemCtrl基准测试发现ChatGPT和Claude在删除请求后常保留个人数据"
@@ -8800,6 +8860,10 @@
   "research_notes": "打开Claude，明确具体的交付成果及其预期格式，然后提供与任务相关的文件或背景信息。\n\n审阅回复或产出物，提出有针对性的修改要求；当需要可移植的文档、幻灯片或电子表格时，导出最终文件。\n\n编写清晰、直接的指令，在需要确保完整性时，明确说明期望的输出、约束条件和有序步骤。\n\n当输出格式或行为必须保持一致时，使用相关且多样的示例；对于复杂提示，请用描述性的XML标签区分指令、上下文和示例。",
   "summary": "11月28日的一项事实核查发现，该短语出现在一篇虚构的Import AI故事下方，而不是出现在Anthropic的公告中，也不是对AI奇点已经开始的经过验证的声明。",
   "title": "Jack Clark的“奇点”一语出自一篇虚构故事的灵感清单"
+ },
+ "n-ef2ef67266": {
+  "summary": "OpenAI 向 ChatGPT Plus 订阅用户提供每周一小时的免费 Skydive AI 智能体使用额度，该智能体可以控制用户的电脑，有效期至 1 月 2 日。免费时长不计入主要使用限额。Skydive 现已支持 Windows 系统。",
+  "title": "OpenAI 为 Plus 用户免费开放 Skydive 智能体，并新增 Windows 支持"
  },
  "n-ef3308eb43": {
   "research_notes": "在AWS环境中，为工作负载选择模型和访问路径时，应将所需场景与Amazon Bedrock上OpenAI模型、Codex或智能体的可用性相匹配。\n\n上线前，请按RPM、TPM及其他适用指标衡量项目和模型的限额。\n\n随着负载增长，应将429和503视为不同的情况；对于已经返回部分响应的流，不要自动重放。\n\n遵循Retry-After；若其缺失，则应用有上限的指数退避并加入抖动，限制重试次数和重试的总时长，并分散请求，而不是发送突发流量。\n\n不要将关于未来联合安全标准的表述视为针对特定API或模型的公开保证。\n\n对于Daybreak和积分的访问，应视为需要单独访问决定的申请，而不是表达兴趣后即可获得的确定可用性。",
@@ -9006,6 +9070,10 @@
   "research_notes": "因其“无保姆式”的行为在本地LLM社区中非常受欢迎；需要LM Studio或llama.cpp等兼容GGUF的推理工具。",
   "summary": "Google Gemma 4模型的无限制版本，使用HERETIC abliteration（消融）方法修改，以消除安全护栏和拒绝方向。它针对创意写作和角色扮演进行了优化，不会出现AI说教或过滤。",
   "title": "Gemma 4 E4B Heretic 无审查版"
+ },
+ "n-f4f49c6bbf": {
+  "summary": "谷歌发布 Gemini Helium，这是一款专为编程、长程多步骤操作链以及并行子智能体打造的模型。该公司表示，在质量相当的情况下，它的输出 token 比 Hydrogen 少 40% 以上，目前已在 Gemini API、AI Studio、Antigravity 和 Gemini 应用中推出。Gemini API 的定价为每百万输入 token 1.50 美元、每百万输出 token 7.50 美元，上下文窗口为 100 万 token。",
+  "title": "谷歌发布 Gemini Helium，一款面向编程和 AI 智能体的快速模型"
  },
  "n-f52983ecb7": {
   "summary": "2026 年 5 月 23 日，Runway 官方一则带日期的产品链接显示，Aleph 2.0 是 Aleph 系列的一个开发里程碑。现有证据足以记录这一产品动态，但尚不能确定其具体功能、可用条款、定价或技术变更。",
