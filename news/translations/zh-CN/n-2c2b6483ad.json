@@ -1,0 +1,11 @@
+{
+ "id": "n-2c2b6483ad",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "在 Google AI Studio 或 Google Cloud 中启用访问权限，并安装 google-genai SDK。\n\n以 gemini-decision-2 为目标模型，并在单次预填充（prefill）过程中提供最多 256,000 个 token 的共享上下文，可包含文本、图像、音频、视频或 PDF。\n\n为请求附加一个或多个带类型的问题，可选类型包括 noul（是/否）、choice（2 至 255 个选项）和 score（有序评分标准）。模型会直接返回经过校准的概率，且无需输出任何 token。\n\n可针对同一份共享多模态输入批量提交多个相关决策问题（每次请求最多 1,000 个），以摊销预填充成本。\n\n对于后端路由、分类以及行动前的智能体安全门控，应优先使用 gemini-decision-2，而不是生成式对话模型，以避免 JSON 解析失败和 token 流式输出带来的延迟。\n\n问题类型应与任务匹配：noul 适用于 0 到 1 的二元概率，choice 适用于 2 至 255 个互斥标签，score 适用于需要感知分布离散度置信度的有序评分标准。",
+ "source_sha256": "216504cf808679c38e3f29e82073a3fabf69500bdd210410a9e5c98089a79659",
+ "summary": "Google 发布了 Gemini Decision 2（gemini-decision-2），目前通过 google-genai SDK 在 Google AI Studio 和 Google Cloud 中以预览版形式提供。在单次预填充过程中，该模型可处理最多 256K 个 token，并评估 noul、choice（最多 255 个选项）和 score 评分标准类问题，延迟为 120 至 170 毫秒，输入费用为每百万 token 0.10 美元，且不收取输出 token 费用。",
+ "title": "Google 发布用于 Decisions API 的 Gemini Decision 2",
+ "translated_at": "2026-12-19",
+ "translation": "machine"
+}
