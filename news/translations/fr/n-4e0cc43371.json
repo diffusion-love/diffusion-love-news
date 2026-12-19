@@ -1,0 +1,11 @@
+{
+ "id": "n-4e0cc43371",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Consultez la fiche du modèle DeepSeek-V4.1-Flash-1214 et téléchargez les poids ouverts (MoE à attention clairsemée Sparse-Attention de 552B paramètres au total, avec 8B paramètres actifs en entrée et 16B paramètres actifs en sortie, contexte de 1M tokens, et prise en charge multimodale image/texte).\n\nVérifiez les mises à jour de l'API DeepSeek concernant les paramètres des endpoints et la prise en charge des appels d'outils en parallèle lors de l'intégration du modèle via l'API hébergée.\n\nPour l'inférence en local ou sur un cluster privé, mettez à jour SGLang afin d'inclure la contrainte de routage sur 22 experts répartis sur 19 couches, pour que les prompts courts ne déclenchent pas de tokens parasites ni de redémarrages en milieu de phrase.\n\nDéployez les charges de travail DeepSeek V4.1 Flash 1214 auto-hébergées ou sur cluster privé avec une version corrigée de SGLang qui empêche les tokens autres que BOS d'être routés vers les 22 experts affectés répartis sur 19 couches, avant de servir des prompts utilisateurs courts.\n\nUtilisez les appels d'outils en parallèle pour les workflows multi-étapes de codage et de type computer-use, afin de réduire les allers-retours de l'agent et la latence de bout en bout de la tâche, sans gonfler le nombre de tokens de sortie.",
+ "source_sha256": "0173f238f9b3d8add0ad6e2a81406cac3e2b90c27a4b9e7a02a2d171abc7b710",
+ "summary": "Un patch du runtime SGLang atténue un défaut de routage MoE au niveau des poids dans DeepSeek V4.1 Flash 1214, qui provoque des tokens parasites et des redémarrages prématurés sur des prompts courts et sans raisonnement, en empêchant les tokens autres que le début de séquence (BOS) de sélectionner 22 experts affectés répartis sur 19 couches.",
+ "title": "Un patch du runtime SGLang corrige un défaut de routage de DeepSeek V4.1 Flash 1214 sur les prompts courts",
+ "translated_at": "2026-12-19",
+ "translation": "machine"
+}
