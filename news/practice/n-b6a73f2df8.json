@@ -1,0 +1,6 @@
+{
+ "schema_version": "practice-note-v1",
+ "news_id": "n-b6a73f2df8",
+ "title": "In practice",
+ "text": "Strata's layer-wise quantized build of Qwen4-35B-A3B comes in three variants: Compact (11.49 GB, 89.3% next-token match with the original), Balanced (22.64 GB, 96.8%) and Ultra (28.08 GB, 97.6%). The expert-prediction module keeps only the most-used of the 10,240 experts in VRAM, while the rest are loaded from RAM or disk on demand, and a shared lookup-table file of 11.52 GB is placed in RAM. Higher precision is kept for the most-used experts and for the first and last layers, and the build uses quantization-aware training rather than plain rounding to limit accuracy loss. Choose a variant by balancing match rate against the memory you have available. No speed figures are available, so measure latency on your own hardware before relying on it."
+}
