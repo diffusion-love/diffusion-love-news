@@ -62,6 +62,34 @@ class CheckTranslation(unittest.TestCase):
         self.assertFalse(ti.name_survives("v1.5", "wersja 1.6"))
         self.assertFalse(ti.name_survives("2GB", "pamięć 12 GB"))
 
+    def test_a_count_may_be_written_in_the_languages_own_units(self):
+        # Refused run after run on 2026-12-18/19 (n-fbd244c60b, n-aff4945920, n-2853fdb6d3).
+        self.assertTrue(ti.name_survives("100M", "用户突破1亿"))
+        self.assertTrue(ti.name_survives("1B", "10억 개 매개변수"))
+        self.assertTrue(ti.name_survives("30B", "300亿参数"))
+        self.assertTrue(ti.name_survives("1M", "100万 token 上下文"))
+        self.assertTrue(ti.name_survives("1B", "mil millones de parámetros"))
+        self.assertTrue(ti.name_survives("1B", "1.000 millones"))
+        self.assertTrue(ti.name_survives("1.5B", "1,5 Mrd. Parameter"))
+        self.assertTrue(ti.name_survives("100M", "100 млн пользователей"))
+        self.assertTrue(ti.name_survives("30B", "30 milliards de paramètres"))
+        self.assertFalse(ti.name_survives("100M", "用户突破10亿"))
+        self.assertFalse(ti.name_survives("30B", "3亿参数"))
+        self.assertFalse(ti.name_survives("1B", "100 millones"))
+        self.assertFalse(ti.name_survives("100M", "10 млн пользователей"))
+
+    def test_a_quarter_may_be_written_as_words(self):
+        self.assertTrue(ti.name_survives("Q4", "en el cuarto trimestre"))
+        self.assertTrue(ti.name_survives("Q4", "第四季度"))
+        self.assertTrue(ti.name_survives("Q1", "1분기 실적"))
+        self.assertTrue(ti.name_survives("Q4", "im vierten Quartal"))
+        self.assertTrue(ti.name_survives("Q1", "au premier trimestre"))
+        self.assertTrue(ti.name_survives("Q4", "в IV квартале"))
+        self.assertTrue(ti.name_survives("Q4", "в четвёртом квартале"))
+        self.assertFalse(ti.name_survives("Q4", "en el tercer trimestre"))
+        self.assertFalse(ti.name_survives("Q1", "第四季度"))
+        self.assertFalse(ti.name_survives("Q4", "cuarto"))
+
     def test_a_lower_case_word_name_may_be_capitalised(self):
         self.assertTrue(ti.name_survives("base64", "mit einem Base64-Bild"))
         self.assertFalse(ti.name_survives("Qwen2.5", "qwen2.5"))
