@@ -234,6 +234,71 @@ def name_tokens(text: str) -> list[str]:
 
 WORD_SEGMENT_RE = re.compile(r"[A-Za-z][a-z]+")
 QUANTITY_RE = re.compile(r"v?(\d+(?:\.\d+)*)[A-Za-z]{0,3}")
+# "100M", "1B", "30B", "1.5k": a count, which a translation may write in the language's own units
+# ("1亿", "10억", "mil millones", "1,5 Mrd."). The value must stay, not the digits.
+MAGNITUDE_RE = re.compile(r"(\d+(?:\.\d+)?)([kKMBT])")
+MAGNITUDE = {"k": 1e3, "K": 1e3, "M": 1e6, "B": 1e9, "T": 1e12}
+# Number words of the six feed languages, longest first within a script so "十亿" wins over "亿".
+UNIT_WORDS = (
+    ("万亿", 1e12), ("千亿", 1e11), ("百亿", 1e10), ("十亿", 1e9), ("亿", 1e8), ("千万", 1e7),
+    ("百万", 1e6), ("十万", 1e5), ("万", 1e4), ("千", 1e3),
+    ("천억", 1e11), ("백억", 1e10), ("십억", 1e9), ("억", 1e8), ("천만", 1e7), ("백만", 1e6),
+    ("십만", 1e5), ("조", 1e12), ("만", 1e4), ("천", 1e3),
+    (r"трлн|триллион\w*", 1e12), (r"млрд|миллиард\w*", 1e9), (r"млн|миллион\w*", 1e6), (r"тыс\w*", 1e3),
+    (r"mil\s+millones", 1e9), (r"billón|billones", 1e12), (r"millón|millones", 1e6),
+    (r"milliards?", 1e9), (r"millions?", 1e6),
+    (r"Mrd\.?|Milliarden?", 1e9), (r"Mio\.?|Millionen?", 1e6), (r"Bio\.?|Billionen?", 1e12),
+    (r"Tsd\.?|Tausend", 1e3), (r"mille|mil", 1e3),
+)
+# "1.000" (es/de) and "1 000" (fr/ru) group thousands; "1,5" (de/fr/ru/es) is a decimal.
+NUMBER_RE = r"(\d{1,3}(?:[.\u00a0\u202f ]\d{3})+(?![\d,])|\d+(?:[.,]\d+)?)"
+UNIT_VALUE_RE = re.compile(
+    NUMBER_RE + r"?\s*(" + "|".join(f"(?:{word})" for word, _ in UNIT_WORDS) + r")(?![A-Za-zА-Яа-яё])")
+# "Q4" -> "4. Quartal", "cuarto trimestre", "第四季度", "4분기", "IV квартал".
+QUARTER_RE = re.compile(r"Q([1-4])")
+QUARTER_WORDS = re.compile(r"quarter|Quartal|trimestre|квартал|季度|분기", re.IGNORECASE)
+QUARTER_ORDINALS = {
+    "1": r"1|I\b|一|первы|перво|erste|primer|premier|1er",
+    "2": r"2|II\b|二|втор|zweite|segundo|deuxième|second|2e",
+    "3": r"3|III\b|三|трет|dritte|tercer|troisième|3e",
+    "4": r"4|IV\b|四|четв[её]рт|vierte|cuarto|quatrième|4e",
+}
+
+
+def _unit_value(word: str) -> float:
+    return next(value for pattern, value in UNIT_WORDS if re.fullmatch(pattern, word))
+
+
+def same_magnitude(token: str, translated: str) -> bool:
+    """`token` ("100M") is written as the same value in `translated` ("1亿", "100 млн", "mil millones")."""
+    match = MAGNITUDE_RE.fullmatch(token)
+    if not match:
+        return False
+    want = float(match.group(1)) * MAGNITUDE[match.group(2)]
+    for found in UNIT_VALUE_RE.finditer(translated):
+        number, word = found.group(1), found.group(2)
+        if number is None:
+            count = 1.0  # "mil millones", "un milliard"
+        elif re.fullmatch(r"\d{1,3}(?:[.\u00a0\u202f ]\d{3})+", number):
+            count = float(re.sub(r"\D", "", number))
+        else:
+            count = float(number.replace(",", "."))
+        if abs(count * _unit_value(word) - want) <= want * 1e-9:
+            return True
+    return False
+
+
+def same_quarter(token: str, translated: str) -> bool:
+    """`token` ("Q4") is written as a quarter word with the same quarter ("4. Quartal", "第四季度")."""
+    match = QUARTER_RE.fullmatch(token)
+    if not match:
+        return False
+    for word in QUARTER_WORDS.finditer(translated):
+        # The ordinal stands next to the word: up to 24 characters before or after it.
+        near = translated[max(0, word.start() - 24):word.end() + 24]
+        if re.search(rf"(?<![\d]){QUARTER_ORDINALS[match.group(1)]}(?!\d)", near):
+            return True
+    return False
 
 
 def name_survives(token: str, translated: str) -> bool:
@@ -251,7 +316,11 @@ def name_survives(token: str, translated: str) -> bool:
     if quantity:
         # "2GB" -> "2 GB", "30s" -> "30秒", "v1.5" -> "wersja 1.5", "1D" -> "1次元": the number must stay
         dotted = re.sub(r"(?<=\d),(?=\d)", ".", translated)  # Polish writes 18,5
-        return re.search(rf"(?<![\d.]){re.escape(quantity.group(1))}(?![\d]|\.\d)", dotted) is not None
+        if re.search(rf"(?<![\d.]){re.escape(quantity.group(1))}(?![\d]|\.\d)", dotted):
+            return True
+        return same_magnitude(token, translated)
+    if same_quarter(token, translated):
+        return True
     segments = re.split(r"[-/]", token)
     if not any(WORD_SEGMENT_RE.fullmatch(s) for s in segments):
         return False
