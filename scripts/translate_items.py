@@ -84,6 +84,7 @@ LANG_NOTES = {
     "sr": "Write Serbian in Latin script (latinica) only. Never use Cyrillic letters.",
     "pt-BR": "Use Brazilian Portuguese spelling and vocabulary, not European Portuguese.",
     "zh-CN": "Use Simplified Chinese characters only, never Traditional.",
+    "ko": "Write Korean in Hangul; Latin letters only for the names and identifiers kept above.",
 }
 FIELDS = ("title", "summary", "research_notes", "evolution_summary")
 LEGACY = "legacy"
@@ -122,6 +123,10 @@ Keep exactly as they are, byte for byte:
 - numbers and units.
 Established English technical terms that {language}-speaking engineers normally keep in English
 (LoRA, checkpoint, benchmark, fine-tune, diffusion) may stay in English.
+
+Write every value in {language}, also when the item is about a product, company or country of
+another language: an item about a Russian service is still translated from English into {language},
+not into Russian, and no value may be left in English.
 
 The input is a JSON object. Answer with one JSON object with exactly the same keys, each value
 the translation of the input value. Return only that JSON object, nothing before or after it."""
@@ -301,6 +306,16 @@ def same_quarter(token: str, translated: str) -> bool:
     return False
 
 
+# "3D" -> "三维" (zh, refused for n-67c356e51d on 2026-12-19), "삼차원" (ko): the dimension as a word.
+DIMENSION_RE = re.compile(r"([1-4])D")
+DIMENSION_WORDS = {"1": r"一维|일차원", "2": r"二维|이차원", "3": r"三维|삼차원", "4": r"四维|사차원"}
+
+
+def same_dimension(token: str, translated: str) -> bool:
+    match = DIMENSION_RE.fullmatch(token)
+    return bool(match) and re.search(DIMENSION_WORDS[match.group(1)], translated) is not None
+
+
 def name_survives(token: str, translated: str) -> bool:
     """A name token must appear byte for byte, except for the plain English words glued into it.
 
@@ -317,6 +332,8 @@ def name_survives(token: str, translated: str) -> bool:
         # "2GB" -> "2 GB", "30s" -> "30秒", "v1.5" -> "wersja 1.5", "1D" -> "1次元": the number must stay
         dotted = re.sub(r"(?<=\d),(?=\d)", ".", translated)  # Polish writes 18,5
         if re.search(rf"(?<![\d.]){re.escape(quantity.group(1))}(?![\d]|\.\d)", dotted):
+            return True
+        if same_dimension(token, translated):
             return True
         return same_magnitude(token, translated)
     if same_quarter(token, translated):
