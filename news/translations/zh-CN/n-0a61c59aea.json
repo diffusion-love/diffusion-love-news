@@ -1,0 +1,11 @@
+{
+ "id": "n-0a61c59aea",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "在 Google AI Studio 或 Google Cloud 中启用访问权限，并安装 google-genai SDK。\n\n以 gemini-decision-2 为目标模型，在单次预填充（prefill）过程中提供最多 256,000 个 token 的共享上下文，包括文本、图像、音频、视频或 PDF。\n\n附加一个或多个类型化问题，可选择 noul（是/否）、choice（2 至 255 个选项）或 score（有序评分标准），并直接使用返回的校准概率，无需输出任何 token。\n\n针对同一个共享多模态输入，可批量提交多个相关决策问题（每次请求最多 1,000 个），以分摊预填充成本。\n\n在后端路由、分类以及行动前的智能体安全闸门场景中，使用 gemini-decision-2 代替生成式聊天模型，以避免 JSON 解析失败和 token 流式输出的延迟。\n\n根据任务选择合适的问题类型：noul 适用于 0 到 1 的二元概率，choice 适用于 2 至 255 个互斥标签，score 适用于需要感知分布范围的置信度的有序评分标准。",
+ "source_sha256": "194615e70b9221a9e4104e40721b60cf925e206e428496e9152f9eaec0e26ccd",
+ "summary": "Google 推出了 Gemini Decision 2（gemini-decision-2），这是一款非生成式的决策与分类模型，面向 Gemini Decisions API，原生支持文本、图像、音频、视频和 PDF 输入，上下文窗口为 256,000 个 token。该模型返回校准概率，不产生输出 token，端到端延迟为 120 至 170 毫秒，输入每百万 token 收费 0.10 美元，输出免费。",
+ "title": "Google 推出具备五种输入模态的 Gemini Decision 2",
+ "translated_at": "2026-12-19",
+ "translation": "machine"
+}
