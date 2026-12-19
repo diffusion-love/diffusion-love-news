@@ -1,0 +1,6 @@
+{
+ "schema_version": "practice-note-v1",
+ "news_id": "n-a01aede0ce",
+ "title": "In practice",
+ "text": "BasinKV keeps a fixed GPU working set (2048 tokens per attention head by default) and moves older KV-cache blocks to system RAM or NVMe, prefetching them over PCIe while earlier layers compute. Reported llama-bench results are for Q4_K_M GGUF models: Qwen3.6-35B-A3B at 256K went from OOM to 67.1 tokens/s on an L4 with 24 GB, and from 95.0 to 141.1 tokens/s on an A100 80 GB. The llama.cpp path needs an NVIDIA/CUDA build with the vendor patch pinned to a specific commit. The SGLang and vLLM V1 sparse-decode paths need separate engine patches. Plain prompt-cache offload in vLLM V1 does not require those patches."
+}

@@ -1,0 +1,6 @@
+{
+ "schema_version": "practice-note-v1",
+ "news_id": "n-3fc5a7a5c1",
+ "title": "In practice",
+ "text": "BasinKV keeps a fixed GPU working set (2048 tokens per attention head by default) and moves older KV-cache blocks to system RAM or NVMe, prefetching the needed blocks over PCIe while earlier layers compute. The llama.cpp integration requires a patch tied to a specific commit and a CMake build on NVIDIA CUDA. SGLang sparse decode requires an engine patch, and vLLM V1 sparse decode requires a separate patch, while its prefix-caching plugin works without one. Reported llama-bench gains apply to generation on already pre-filled context, for example Qwen3.6-35B-A3B at 256K going from OOM to 67.1 tok/s on an L4 24 GB and from 95.0 to 141.1 tok/s on an A100 80 GB. Treat these as vendor-reported numbers. In one test, a 203K-token prompt took 143 seconds to prefill, so long-context prompt processing remains slow."
+}
