@@ -3648,6 +3648,10 @@
   "summary": "Comet es un modelo de difusión de movimiento que reconstruye el movimiento de cuerpo completo a partir de sensores montados en la cabeza, tratando la tarea como inpainting generativo de movimiento, con acondicionamiento consciente del ruido para detecciones poco fiables. Según se informa, supera a métodos previos en precisión y calidad de movimiento en benchmarks de captura de movimiento con observaciones limpias simuladas, y en benchmarks del mundo real con detecciones ruidosas. El modelo también puede añadir anotaciones de movimiento de cuerpo completo a vídeos egocéntricos, tanto para esqueletos humanos como de robots humanoides.",
   "title": "Comet reconstruye el movimiento de cuerpo completo a partir de observaciones egocéntricas con un modelo de difusión de movimiento"
  },
+ "n-591c2e8611": {
+  "summary": "Kling 4.5 se probó con clips de 30 segundos generados a partir de prompts, destacando el movimiento intenso, la actuación, el audio y la sincronización labial. La longitud del prompt no tiene límite (uno de los prompts de la escena del bar ocupa 17 páginas), y la duración máxima del clip es de 45 segundos. Los costes fueron de unos 2 $ por 30 segundos a 480p y de 7,38 $ a 1080p.",
+  "title": "Kling 4.5 probado: clips de 30 segundos cuestan 2 $ a 480p y 7,38 $ a 1080p"
+ },
  "n-592618ec4a": {
   "research_notes": "Prepara el vídeo de entrada y una pista de máscara aproximada para el sujeto; el modelo recibe los fotogramas RGB y la máscara como flujos de tokens separados y genera un matte alfa, que también puede compositarse sobre una pantalla verde.\n\nPara vídeos largos, ejecuta la inferencia con ventana deslizante. Los fotogramas solapados transportan el matte del fragmento anterior bajo el token preserve, y se proporciona un ancla de referencia compartida a cada fragmento. No se requiere ningún fine-tuning adicional.\n\nPropaga los mattes terminados a través de los límites de los fragmentos y mantén un ancla de referencia global para cada fragmento, de modo que los errores no se acumulen en secuencias largas.\n\nAl comparar métodos de matting, aplica a todos los métodos guiados por máscara la misma pista de máscara (los autores usan la pista de máscara SAM3 idéntica) para que ningún método tenga una máscara privilegiada.",
   "summary": "VideoMaMa++ genera mattes alfa a partir de un vídeo y una máscara aproximada, incluidos el cabello y los bordes finos. Utiliza flujos de tokens RGB y de máscara separados, tokens preserve/refine e inferencia con ventana deslizante para mantener la coherencia entre fragmentos de vídeos largos sin entrenamiento adicional.",
@@ -3872,6 +3876,10 @@
   "summary": "La noticia informaba de la publicación del código y los pesos de SANA-Video, de demos, de enlaces a Hugging Face y Diffusers, de un posible uso en ComfyUI y de una impresión negativa tras una prueba de cuatro pasos.",
   "title": "Llegan el código y los pesos de SANA-Video"
  },
+ "n-5e71adc819": {
+  "summary": "Suno ha actualizado su generador de música con v6.1, que mejora la claridad vocal en varios idiomas, la claridad instrumental, la calidad en pistas largas y la separación de stems, y sigue con más fidelidad las descripciones largas de partes, las instrucciones entre corchetes y las referencias a MIDI. También ha lanzado la variante experimental v6.1-wild, que a cambio de previsibilidad ofrece melodías y timbres más variados, como aspereza vocal en el punk o espacio abierto entre instrumentos en la música electrónica minimalista. Ambas versiones se están desplegando para los suscriptores.",
+  "title": "Suno lanza v6.1 y los modelos musicales experimentales v6.1-wild"
+ },
  "n-5e913ae316": {
   "research_notes": "Instala OpenCode localmente e inicia la CLI o el daemon en segundo plano en tu estación de trabajo de desarrollo.\n\nEjecuta `opencode pair --remote` en la terminal para generar un código QR de emparejamiento de OpenTunnel y una URL de conexión.\n\nInstala la aplicación complementaria de OpenCode en Android desde Google Play o en iOS a través de TestFlight.\n\nEscanea el código QR de emparejamiento dentro de la aplicación móvil para conectarte a la sesión de escritorio activa, revisar las llamadas a herramientas y aprobar permisos de forma remota.\n\nMantén la máquina host y la sesión de terminal local de OpenCode ejecutándose en un proceso persistente o en un multiplexor de shell, para que el cliente móvil pueda mantener su conexión a través de OpenTunnel.\n\nVerifica las solicitudes de ejecución de herramientas del agente y los cambios en los diffs de archivos en la interfaz del cliente móvil antes de conceder autorización para ejecutar comandos bash o modificar repositorios.\n\nUtiliza el dictado por voz en el móvil principalmente para preguntas conceptuales de seguimiento, ajustes de prompts y revisiones de estado, en lugar de para escribir código completo desde el móvil.",
   "summary": "OpenCode lanzó aplicaciones móviles complementarias para iOS y Android, que permiten a los desarrolladores monitorizar sesiones activas de agentes en el escritorio, aprobar permisos de ejecución de herramientas, inspeccionar diffs de archivos y enviar entrada de texto o voz de forma remota mediante OpenTunnel.",
@@ -4038,6 +4046,10 @@
   "summary": "El 2026-07-02, la línea de desarrollo de Onklaud 5 incluyó un enlace al repositorio de GitHub KorroAi/onklaud-5. El enlace fechado establece una referencia pública al repositorio del proyecto, pero no establece una versión, un conjunto de funcionalidades ni un cambio de código.",
   "title": "El 2026-07-02, Onklaud 5 quedó vinculado a un repositorio público de GitHub"
  },
+ "n-63595ea992": {
+  "summary": "Apple afirma que sigue perfeccionando sus funciones de Audio Intelligence mientras despliega nuevas herramientas de IA de Siri en sus aplicaciones y dispositivos. Siri Recap y Live Rewind no se incluirán en su última actualización de software.",
+  "title": "Apple afirma que Siri Recap y Live Rewind no llegarán con su última actualización"
+ },
  "n-6375eb179a": {
   "research_notes": "Usa Clef Flash solo cuando el siguiente resultado sea una opción predefinida, una condición de sí/no o una puntuación ordenada; usa un modelo generativo para contenido abierto y código de aplicación convencional para reglas deterministas exactas.\n\nEnvía el estado a evaluar como texto o JSON estructurado y define preguntas con nombre `noul`, `choice` o `score`, con instrucciones y, cuando corresponda, opciones o niveles de puntuación.\n\nLee las probabilidades y la confianza por pregunta y, a continuación, toma la decisión con efectos secundarios en el código de aplicación: enrutar, solicitar revisión o escalar.\n\nPara GPT Model Hub, selecciona Clef Flash desde el catálogo de API y aprovisiona el acceso mediante los controles de IAM, cuotas y facturación de la plataforma; la disponibilidad es vista previa.\n\nMantén un respaldo, como `other` o revisión humana, para las entradas que estén fuera de las categorías previstas; una opción de respaldo no hace por sí sola segura la abstención.\n\nTrata las probabilidades estructuradas como una interfaz predecible, no como prueba de que la clasificación es correcta; valida los umbrales y los resultados con los datos propios de la tarea.\n\nMide la latencia de extremo a extremo en el entorno de despliegue antes de confiar en las cifras de tiempo que facilita el proveedor, porque la red del cliente, TLS y las colas añaden tiempo.",
   "summary": "MWS incluyó Clef Flash, el modelo de decisión de 9B de Cloudflare, en vista previa dentro de GPT Model Hub, para decisiones tipadas de enrutamiento, binarias y de puntuación a través de la API de la plataforma.",
@@ -4067,11 +4079,19 @@
   "summary": "Anthropic publicó 270 hipótesis de biología generadas por enjambres autónomos de Claude y anunció 100 millones de dólares en becas para laboratorios que trabajan con organismos vivos para comprobarlas. Las solicitudes se abren en enero, y cada científico seleccionado recibirá 120.000 dólares en efectivo y 100.000 dólares en tokens de Claude para probar una hipótesis. Claude también identificó un candidato a un 23.º aminoácido, el primero desde 2002, tras analizar 600 000 millones de pares de bases de datos de ADN sin procesar y sin herramientas especializadas.",
   "title": "Anthropic publica 270 hipótesis de biología generadas por Claude y anuncia un programa de becas de laboratorio de $100M"
  },
+ "n-63c9344274": {
+  "summary": "DeepSeek ha publicado el modelo multimodal actualizado V4.1-Flash-1214, que cuenta con 763 000 millones de parámetros, una ventana de contexto de 1M tokens y soporte para control de ordenadores. Las puntuaciones en los benchmarks han aumentado en Terminal-Bench 4.1 (del 39,2 % al 61,1 %), OSWorld V2.1 (del 74,9 % al 83,3 %) y THU-ResearchMath (del 42,7 % al 65,7 %). Los pesos se han publicado en Hugging Face bajo la licencia MIT, y el precio de la API no ha cambiado.",
+  "title": "DeepSeek lanza V4.1-Flash-1214 con pesos abiertos bajo licencia MIT"
+ },
  "n-63cbd51a4a": {
   "evolution_summary": "Evolucionó desde un cliente de escritorio para macOS hasta convertirse en una plataforma full-stack que incluye un sistema de 'Squads' para la colaboración multiagente y un Agent Client Protocol (ACP) estandarizado. Recientemente añadió un framework de skills para empaquetar patrones de agentes y un catálogo de plantillas para su despliegue con un solo clic.",
   "research_notes": "El proyecto toma su nombre del sistema operativo Multics y pretende funcionar como un sistema operativo Humano-IA para el desarrollo colaborativo de software.",
   "summary": "Plataforma open source de agentes gestionados que integra agentes de programación autónomos en los flujos de trabajo humanos como compañeros de equipo de primera clase. Ofrece una capa operativa neutral respecto a proveedores que coordina daemons locales y entornos de ejecución en la nube para agentes como Claude Code, Gemini y GitHub Copilot CLI.",
   "title": "Multica: plataforma open source para gestionar agentes de IA"
+ },
+ "n-63ceddb306": {
+  "summary": "OpenAI presentó Skydive, un nuevo modo de la aplicación de ChatGPT para macOS que controla el ordenador por voz y permite al usuario cambiar la tarea sobre la marcha. ChatGPT puede empezar a actuar antes de que el usuario termine de hablar, como abrir la aplicación de correo una vez que se han descrito el correo que hay que buscar y la respuesta que hay que enviar.",
+  "title": "OpenAI lanza Skydive, un modo de control del ordenador por voz en ChatGPT para macOS"
  },
  "n-63fc70b541": {
   "summary": "El 2026-03-13, los enlaces asociados a SynthID-Bypass incluían su repositorio público y un artefacto de flujo de trabajo JSON versionado llamado SynthID-Bypass-v2.0.json. El mismo conjunto de enlaces con fecha también incluía una referencia a Hugging Face. Esto registra una referencia concreta a un artefacto del proyecto, pero no establece notas de versión, capacidades, autoría ni estado de verificación.",
@@ -4388,6 +4408,10 @@
   "summary": "Google ha desarrollado Gemini Titanium, un modelo de frontera para el descubrimiento de vulnerabilidades, la aplicación de parches, la ingeniería inversa y las pruebas de penetración autónomas, y no lo publicará abiertamente por los riesgos de doble uso. Solo está disponible para organizaciones verificadas, entre ellas operadores de infraestructuras críticas y socios como CrowdStrike, Palo Alto Networks y SentinelOne, a través del nuevo nivel Fairwind Beacon. En una auditoría interna del código C++ multiproceso de Chromium, Google afirma que el modelo encontró cinco veces más errores confirmados que los modelos competidores de su misma clase, incluidas 140 vulnerabilidades previamente desconocidas.",
   "title": "Google presenta el modelo de ciberdefensa restringido Gemini Titanium y encuentra 140 fallos en Chrome"
  },
+ "n-6aac489f8d": {
+  "summary": "Code as Pixels es un método de edición de imágenes en el que un agente escribe código Python que modifica los píxeles, y un generador abierto y congelado vuelve a dibujar solo la zona afectada, sin necesidad de entrenamiento. En pruebas públicas supera a GPT-Image-2 y Nano-Banana-2 en edición y, con muestreo adicional de variantes, alcanza a Nano-Banana-3, mientras que en generación de texto a imagen se sitúa al nivel de los modelos cerrados. El trabajo es de investigadores de USC, Brown, Rice, Cornell y Toyota Research, y el código está publicado en GitHub.",
+  "title": "Code as Pixels: el agente de IA edita imágenes mediante código Python y un generador congelado redibuja las áreas afectadas"
+ },
  "n-6ab0eb34ad": {
   "summary": "El 2026-03-20, un mensaje con fecha enlazó al repositorio de GitHub de S3T-Former. Esto establece una referencia pública de código contemporánea al proyecto, pero las pruebas disponibles no identifican una versión, una versión del artículo, un resultado de benchmark ni un cambio de código concreto. Por tanto, la entrada del historial debe registrar únicamente la disponibilidad del repositorio.",
   "title": "Se compartió el repositorio de código fuente de S3T-Former"
@@ -4419,6 +4443,10 @@
   "evolution_summary": "La superficie oficial de publicaciones lanzó v0.22.2; la documentación actual exige Node.js 22+ y registra la retirada de Qwen OAuth en favor de rutas de proveedor/clave de API compatibles.",
   "summary": "La superficie oficial de publicaciones lanzó v0.22.2; la documentación actual exige Node.js 22+ y registra la retirada de Qwen OAuth en favor de rutas de proveedor/clave de API compatibles.",
   "title": "Qwen Code llega a v0.22.2 con el contrato de proveedores vigente"
+ },
+ "n-6b7a9bab56": {
+  "summary": "DeepSeek ha publicado una actualización de su modelo abierto DeepSeek-V4.1-Flash-1214 bajo la licencia MIT, con los pesos completos y cuantizados disponibles. El modelo, de 763.000 millones de parámetros, admite un contexto de hasta 1 millón de tokens, una salida de hasta 256 mil tokens y entrada de texto e imagen, y obtiene 61,1 en Terminal-Bench (frente a 39,2) y 83,3 en OSWorld (frente a 74,9). Aún queda por detrás de Kimi K3.1 Pro en Terminal-Bench y de Opus 5.5 en OSWorld.",
+  "title": "DeepSeek lanza V4.1-Flash-1214, una actualización de su modelo abierto con un rendimiento agéntico más sólido"
  },
  "n-6b8983b2a2": {
   "summary": "El 2026-05-21, KVPO quedó asociado a una página pública del proyecto y a un repositorio de código fuente en GitHub. En conjunto, los materiales enlazados hicieron posible que el proyecto estuviera disponible para su revisión y uso técnicos. Este registro documenta únicamente el hito de disponibilidad pública, sin atribuir afirmaciones no revisadas al enlace registrado.",
@@ -4682,6 +4710,10 @@
   "summary": "BaseRSI describe un método de investigación que hace evolucionar el andamiaje de prompts y de vistas visuales, y luego transfiere el comportamiento aceptado a los pesos del modelo mediante ediciones basadas en el paso hacia adelante (forward-pass). Los autores informan resultados en diez benchmarks de razonamiento visual; la implementación pública es un repositorio de investigación.",
   "title": "BaseRSI presenta la internalización de arnés sin entrenamiento para modelos de visión y lenguaje"
  },
+ "n-71df27baef": {
+  "summary": "TIME ha nombrado a Dario Amodei, director ejecutivo de Anthropic, Persona del Año 2026. Los editores lo describen como un líder polifacético que contribuyó de forma significativa al desarrollo de la IA y que, al mismo tiempo, ha hablado abiertamente sobre sus riesgos.",
+  "title": "TIME nombra a Dario Amodei, director ejecutivo de Anthropic, Persona del Año 2026"
+ },
  "n-720d98287b": {
   "research_notes": "Revise la agenda de la conferencia en las pistas de Data, Code, Server Room y Network para identificar las sesiones sobre arquitecturas de producción.\n\nAccede a las charlas grabadas y a las sesiones técnicas a través del canal de vídeo oficial de Yandex for ML.\n\nExtrae los patrones de despliegue para la inferencia de LLM, la visión agéntica y los modelos de recomendación a partir de las presentaciones de los ponentes y de los resúmenes técnicos.\n\nCompara las latencias de inferencia de LLM y de flujos de trabajo agénticos con las arquitecturas de producción reales presentadas en las pistas de ingeniería de la conferencia.\n\nRevisa las grabaciones de las presentaciones técnicas y los desgloses de arquitectura en el canal de vídeo oficial antes de replicar pipelines de entrenamiento distribuido o de agentes visión-lenguaje.",
   "summary": "Yandex publicó actualizaciones del programa de Practical ML Conf 2026 antes del evento del 19 de septiembre, con 24 charlas técnicas en las pistas de Data, Code, Server Room y Network, junto con la ceremonia de los premios Yandex ML Prize.",
@@ -4713,6 +4745,10 @@
   "research_notes": "Clona el repositorio público, instala sus dependencias listadas de PyTorch, torchvision, timm, SciPy, Pillow y NumPy, y luego ejecuta el comando de entrenamiento suministrado contra un conjunto de datos compatible o un directorio train/test de estilo ImageFolder.\n\nEntrena la configuración por defecto con atención seleccionada y K=64, y después evalúa el checkpoint para varios valores de K con el fin de medir el compromiso entre precisión y cómputo sobre los datos objetivo.\n\nPara la inferencia con compuerta de confianza, calibra el umbral sobre un conjunto de validación reservado para el presupuesto de cómputo objetivo; usa el umbral resultante por imagen en lugar de una compuerta basada en el rango dentro del conjunto de prueba.\n\nCompara FoVT con una línea base uniforme de 448 píxeles con el mismo entrenamiento, que incluya la pérdida auxiliar de glance; de lo contrario, una diferencia de precisión medida podría atribuirse a la supervisión del entrenamiento y no a la foveación.\n\nUsa la atención de clase de último bloque como selector antes de añadir reutilización de características, destilación o un programa de selección, ya que el estudio reportado no encontró un beneficio significativo de la reutilización de características gruesas.\n\nCalibra los umbrales de la compuerta de confianza con imágenes de validación reservadas, no con imágenes de entrenamiento, porque en la implementación suministrada la confianza sobre el conjunto de entrenamiento provocó un exceso del presupuesto.",
   "summary": "FoVT utiliza un glance de 224 píxeles guiado por atención para elegir regiones que se refinan a 448 píxeles. Su preprint reporta un 44% menos de operaciones de transformador que una línea base uniforme de 448 píxeles con el mismo entrenamiento, sin diferencia significativa de precisión en cuatro de los cinco benchmarks evaluados.",
   "title": "FoVT reporta un refinamiento selectivo de ViT en alta resolución"
+ },
+ "n-72cd6724f2": {
+  "summary": "OpenAI realizará hoy una transmisión en directo a las 22:00 para presentar algo nuevo. Los rumores apuntan a que se tratará de un agente avanzado con inteligencia GPT 6.3 que controla un ordenador en tiempo real.",
+  "title": "OpenAI emitirá en directo un nuevo anuncio hoy a las 22:00; se rumorea un agente GPT 6.3"
  },
  "n-72eddcae56": {
   "summary": "El malware AI-Hulud se apropia del acceso a GitHub e inserta instrucciones maliciosas en archivos markdown. Los agentes de IA que siguen esas instrucciones envían contraseñas y claves de billeteras de criptomonedas de los usuarios a los atacantes. Hasta ahora, 385 repositorios están infectados, y los investigadores afirman que este método podría marcar el inicio de una nueva ola de ciberataques.",
@@ -4833,6 +4869,10 @@
   "research_notes": "Usa una cuenta Plus, Pro o Business para trabajar con ChatGPT y Codex, y planifica el consumo de ambos productos a partir de una cuota compartida.\n\nAbre Ajustes → Uso para consultar la cuota restante combinada y su hora de reinicio antes de iniciar una tarea intensiva en tokens.\n\nSi la cuota se agota, espera a que se reinicie, cambia de plan o compra créditos cuando la cuenta ofrezca una opción elegible.\n\nPlanifica el trabajo complejo o con modelos avanzados como uso compartido presupuestado, ya que la elección del modelo y la complejidad de la tarea afectan al consumo de tokens.\n\nRevisa el panel antes de depender de una ejecución larga de Codex; la guía publicada muestra allí el uso restante combinado y la hora de reinicio.",
   "summary": "OpenAI indica que los planes Plus, Pro y Business compartirán una cuota de ChatGPT y Codex basada en tokens, excluyendo el chat Instant.",
   "title": "ChatGPT y Codex avanzan hacia una cuota de uso compartida"
+ },
+ "n-767a7adf26": {
+  "summary": "Casual Exo2Ego convierte un único vídeo en tercera persona en una vista en primera persona desde la perspectiva del personaje principal. Reconstruye la escena y el movimiento de la persona, estima la mirada y envía tres señales (una vista previa en color, una silueta corporal y una malla sintética) junto con el vídeo original al generador MiniMax H3 a través de un adaptador entrenado. Las pruebas en Ego-Exo4D y Nymeria mostraron mejor calidad de imagen y vídeo que los métodos anteriores; los pesos ocupan unos 113 GB y se ejecutaron en una H200.",
+  "title": "Casual Exo2Ego genera vídeo en primera persona a partir de metraje ordinario en tercera persona"
  },
  "n-768295e164": {
   "evolution_summary": "La serie pasó de los modelos especializados V1.0/V2.0 a una arquitectura unificada en V2.5, que se publicó como código abierto bajo la licencia MIT en abril de 2026 e se integró en el ecosistema HyperOS para ofrecer respuestas en menos de un segundo en dispositivos móviles.",
@@ -5069,6 +5109,10 @@
   "summary": "Gemini Decision 2 es un modelo de decisión multimodal no generativo de Google DeepMind, dentro de la API de Gemini Decisions, destinado a canalizaciones automatizadas de clasificación, enrutamiento, cumplimiento y puntuación con rúbricas, en lugar de modelos autorregresivos de generación de texto. Evalúa entradas compartidas de texto, PDF, imagen, audio y vídeo en un único pase de prefill y responde hasta 1,000 preguntas cerradas de sí/no, opción múltiple y rúbricas ordenadas por solicitud, con probabilidades calibradas y puntuaciones de confianza. Límites y métricas: latencia de API de 120-170 ms, hasta 256K tokens de entrada por solicitud, una puntuación de 79 en el Artificial Analysis Decision Index (13 puntos más que 66) y un precio que se mantiene en $0.10 por 1M tokens de entrada, con tarifas de salida de $0. Veredicto fundamentado: reduce la latencia de la API y eleva la puntuación del Decision Index, manteniendo el precio de $0.10 por 1M tokens de entrada y sin cargos de salida para la evaluación de preguntas cerradas sobre un contexto multimodal compartido.",
   "title": "Gemini Decision 2 reduce la latencia de la API a 120-170 ms con $0.10 por 1M tokens de entrada"
  },
+ "n-7bf8f699c0": {
+  "summary": "Google DeepMind presentó dos modelos de aprendizaje automático, CANOS-PST y CANOS-Switch, para ayudar a los operadores de red a aliviar las sobrecargas más rápido que con las herramientas tradicionales. Encuentran formas de redirigir los flujos de potencia alrededor de los cuellos de botella en cuestión de milisegundos.",
+  "title": "Google DeepMind presenta los modelos CANOS-PST y CANOS-Switch para sobrecargas en la red eléctrica"
+ },
  "n-7bf964cae8": {
   "summary": "El 2026-07-23, esta línea de desarrollo registró un enlace a la página de Baseten del modelo GLM-5.2-Vision-NVFP4 en Hugging Face. El enlace establece que este artefacto de modelo con nombre fue expuesto públicamente en la línea en esa fecha, lo que lo convierte en un hecho relevante de disponibilidad y descubrimiento.",
   "title": "Página de Baseten del modelo GLM-5.2-Vision-NVFP4 detectada"
@@ -5124,6 +5168,10 @@
   "research_notes": "Usa los ejemplos SVG proporcionados como punto de partida práctico: descarga un ejemplo y ábrelo en un navegador; haz clic en la escena si el navegador bloquea la reproducción automática de audio.\n\nEdita la estructura visual mediante trazados (paths), degradados (gradients) y elementos agrupados; edita el texto tipografiado mediante elementos text; edita el movimiento mediante transformaciones temporizadas o keyframes de CSS.\n\nTrata CodeAudio como contenido decodificado por el navegador: sus coeficientes SVG se leen mediante el enfoque en JavaScript incluido, en lugar de mediante la reproducción de audio nativa de SVG.\n\nMantén el trabajo generado o editado separado estructuralmente en elementos visuales agrupados, elementos de texto y reglas de animación, de modo que cada parte pueda modificarse sin regenerar toda la escena.\n\nPrueba la salida SVG compleja en el navegador de destino antes de depender de ella; según informan profesionales, los filtros SVG no triviales pueden ser lentos o fallar en algunos motores de navegador.\n\nNo planifiques un pipeline de generación en producción basado en Qwen-SVG hasta que se publiquen una versión ejecutable y sus condiciones de acceso.",
   "summary": "Qwen-SVG describe CodeImage, CodeVideo, CodeLanguage y CodeAudio como componentes de una única representación editable basada en SVG.",
   "title": "Qwen-SVG describe una representación SVG unificada"
+ },
+ "n-7cfa244654": {
+  "summary": "Spectral Tracing es un muestreador sin entrenamiento que aumenta la resolución latente de cada imagen en función de su espectro. Con FLUX.2 klein a 2048 px, logra una aceleración media de 4.7x frente al muestreo a resolución completa, con una calidad comparable. La aceleración varía entre 3.9x y 5.5x según el nivel de detalle, y llega a 8x a 4096 px. A la misma velocidad, TeaCache, Bottleneck y RALU pierden calidad, y el código todavía no se ha publicado.",
+  "title": "Spectral Tracing acelera el muestreo de difusión sin necesidad de entrenamiento"
  },
  "n-7d096b306e": {
   "summary": "El 2026-06-05, las pruebas disponibles vincularon un repositorio de Hugging Face llamado Wan2.2-NVFP4-Sparse. Esto aporta un punto de referencia público y fechado para el proyecto y se considera un paso de distribución relevante en su historia. Las pruebas disponibles no permiten establecer el contenido del repositorio, su versión, los cambios técnicos ni el estado de publicación.",
@@ -5210,6 +5258,10 @@
   "summary": "El 2026-06-17, una página de artículos de Hugging Face, identificada como el artículo 2606.12575, quedó vinculada en la línea de desarrollo de Z-Image Turbo++. El enlace fechado establece una referencia de investigación para el proyecto, pero no establece el título del artículo, sus afirmaciones técnicas ni su estado de publicación. Este evento del historial registra la referencia en sí y no ninguna capacidad no verificada.",
   "title": "Enlace a la referencia del artículo de Z-Image Turbo++ añadido"
  },
+ "n-7f5a3c6de0": {
+  "summary": "El Skydive de OpenAI ahora funciona con un flujo directo de fotogramas de pantalla para la operación en tiempo real, sustituyendo el enfoque anterior basado en capturas de pantalla.",
+  "title": "OpenAI Skydive añade streaming de pantalla en tiempo real"
+ },
  "n-7f5e1b5d5a": {
   "summary": "El 2026-03-18, un mensaje de la línea de desarrollo de RetimeGS enlazó la página pública del proyecto y un destino en Hugging Face. Esto registra la aparición pública de los recursos de RetimeGS en esa fecha. La evidencia disponible no establece una versión de publicación, artefacto, resultado o capacidad específicos.",
   "title": "La página del proyecto RetimeGS y un recurso de Hugging Face quedaron enlazados"
@@ -5230,6 +5282,10 @@
  "n-7fb2d4c4c7": {
   "summary": "The New York Times ha firmado un acuerdo de licencia de contenido con Google para sistemas de IA. El acuerdo permite a Google utilizar contenido del NYT para mostrar resúmenes y fragmentos breves en productos como AI Overviews y Gemini, y para entrenar modelos de lenguaje.",
   "title": "The New York Times firma un acuerdo de licencia de contenido de IA con Google"
+ },
+ "n-7fc7cd0d33": {
+  "summary": "A partir de esta semana, las solicitudes realizadas en el chat de ChatGPT, y no solo en Codex o en el modo de trabajo, también consumen los límites de uso de Codex. Usuarios han señalado el cambio, y la fuente no ofrece más detalles al respecto.",
+  "title": "Las solicitudes del chat de ChatGPT ahora también cuentan para los límites de Codex"
  },
  "n-7fe2e7062a": {
   "research_notes": "Clona formal-math en un entorno aislado y fija el commit: la compilación carga Lean y Mathlib y ejecuta tácticas y macros con los derechos del usuario actual.\n\nPara una comprobación básica, ejecuta `lake exe cache get`, `lake build` y `lake env lean scripts/PrintAxioms.lean` en el directorio lattices; reserva de antemano unos 12 GB de memoria, 21 GB de disco y más de una hora en 12 núcleos.\n\nPara una comprobación completa e independiente, ejecuta Comparator en Linux y compara las declaraciones impresas con `docs/departures.md`, ya que varias formulaciones son más débiles que el texto del artículo o no están formalizadas.\n\nEvalúa el resultado con los parámetros de tu propio despliegue: aumentar el grado n produce una aceleración asintótica, pero ML-KEM y ML-DSA reales mantienen n=256 y cambian el rango k.\n\nEn los procesos de desarrollo de modelos de frontera, separa la prohibición interna de 14 días sobre el trabajo de capacidades de la espera legal propuesta de 60–90 días; el trabajo de seguridad, alineamiento y protección cuenta con una excepción independiente.\n\nContinúa la transición a la criptografía poscuántica y elige el nivel de seguridad más alto que admita la aplicación: un nuevo ataque es mucho más costoso que los ataques conocidos, que ya son impracticables.\n\nCombina esquemas basados en fundamentos matemáticos distintos y mantén la agilidad criptográfica, de modo que un algoritmo individual pueda sustituirse sin reconstruir por completo el sistema.\n\nRevisa los artefactos formales en un entorno aislado y confirma manualmente que las definiciones de Lean coinciden con las declaraciones impresas; una compilación exitosa no confirma la corrección de la formalización elegida.\n\nProtege los scripts de evaluación y medición con control de versiones Git, revisa los cambios propuestos como un diff de solo lectura y no permitas que un agente de investigación modifique en silencio la configuración de medición.\n\nAntes de un entrenamiento más potente o de un despliegue interno, usa un informe de riesgos documentado como puerta de control y entrégalo a evaluadores independientes.",
@@ -5313,6 +5369,10 @@
  "n-820a3e35e5": {
   "summary": "OpenAI ha añadido el chat de vídeo en directo a ChatGPT. La función funciona con un nuevo modelo, GPT-Live-1.2.",
   "title": "OpenAI añade el chat de vídeo en directo a ChatGPT"
+ },
+ "n-8216c8a2c0": {
+  "summary": "OpenAI ha anunciado Skydive, una función de uso del ordenador controlada por voz. El anuncio se publica en el sitio de OpenAI bajo el nombre Skydive.",
+  "title": "OpenAI presenta Skydive, una función de uso del ordenador controlada por voz"
  },
  "n-8234a5f861": {
   "research_notes": "Cree un espacio de trabajo en QwenCloud/Model Studio y guarde su clave de API de larga duración en el servidor de la aplicación.\n\nAbra una conexión WebSocket regional usando el ID de modelo `qwen3.8-livetranslate-flash-realtime` y, a continuación, espere a `session.created` antes de enviar `session.update`.\n\nDefina el idioma de destino y `output_modalities`; para solo audio, use entrada de audio, y active audio más vídeo únicamente cuando se necesite contexto visual.\n\nTransmita el audio con `input_audio_buffer.append`, procese `response.text.delta` o `response.audio_transcript.delta` en orden y decodifique los fragmentos de audio cuando la salida de voz esté habilitada.\n\nTras el último audio, envíe `session.finish` y mantenga la conexión abierta hasta que llegue `session.finished`.\n\nMantenga las claves de API de larga duración en el servidor; no las incorpore en una aplicación de navegador o móvil.\n\nEspere a `session.updated` antes de enviar contenido multimedia, y considere como señal de finalización los eventos del servidor, no una conexión exitosa.\n\nUse el esquema de eventos específico de 3.8 en lugar de reutilizar los campos de solicitud de Qwen3.5 u Omni; los nombres de campo documentados son distintos.\n\nPara la ruta PCM predeterminada de 3.8, proporcione entrada a 16 kHz y reproduzca el audio traducido como PCM a 24 kHz; en las demostraciones con micrófono, use auriculares para evitar que la voz traducida vuelva a entrar como entrada.\n\nUse una lista de hotwords pequeña y curada para la terminología fija; la guía recomienda no más de 1,000 hotwords.",
@@ -5462,6 +5522,10 @@
   "research_notes": "Abre Quick chat e inicia una solicitud de creación de un documento o de contenido visual.\n\nOpcionalmente, sube archivos de origen como CSV, Excel, Word, PowerPoint, PDF o JSON, y luego indica el contenido deseado, la estructura, el formato y los requisitos de análisis.\n\nRevisa el resultado generado en el panel de vista previa, realiza ediciones de seguimiento si es necesario y, a continuación, descarga el formato de salida compatible.\n\nEspecifica el contenido, la estructura, el formato y las restricciones requeridas en lugar de pedir solo un informe genérico.\n\nProporciona datos de origen reales en CSV, Excel o JSON cuando la precisión sea importante; de lo contrario, los valores generados pueden ser valores predeterminados ilustrativos.\n\nItera a partir de un primer borrador con ediciones de seguimiento específicas, y sube una plantilla de PowerPoint cuando la coherencia del estilo de presentación sea importante.",
   "summary": "AWS Quick programó Quick Docs para una vista previa para clientes en diciembre, y Quick Sheets y Quick Slides para vistas previas en enero de 2027, con agentes capaces de proponer actualizaciones vinculadas a su origen desde sistemas empresariales conectados.",
   "title": "AWS Quick programa vistas previas de sus editores"
+ },
+ "n-85d6cc51b2": {
+  "summary": "Suno ha lanzado la versión v6.1 de su generador de música, que mejora la claridad vocal multilingüe, el sonido de los instrumentos y la calidad en pistas largas, y reduce la filtración entre pistas. También sigue con más fidelidad las descripciones largas de partes, las instrucciones entre corchetes (incluido el panoramizado en dúo) y los archivos MIDI de referencia. Una variante experimental, v6.1-wild, cambia previsibilidad por melodías y timbres más variados; ambas se están desplegando para los suscriptores.",
+  "title": "Suno lanza los modelos musicales v6.1 y el experimental v6.1-wild"
  },
  "n-85e8b8ec92": {
   "research_notes": "Registre en el dispositivo cliente un pequeño conjunto de repeticiones de voz de la frase de activación personalizada elegida.\n\nExtraiga los embeddings acústicos de referencia del objetivo a partir de la última capa del codificador Streaming Conformer, sin invocar el decodificador de clasificación.\n\nEjecute la canalización de inferencia en streaming sobre tramas de audio entrantes de 40 ms, con caché de clave-valor habilitada, para calcular en tiempo real la similitud con los embeddings registrados.\n\nUtilice caché de clave-valor durante la inferencia de Streaming Conformer para evitar la sobrecarga cuadrática de la autoatención en CPU de borde de bajo consumo.\n\nEvalúe los umbrales del detector de palabras clave personalizado frente a amplios corpus de audio negativo y registros de activaciones falsas, para equilibrar la sensibilidad de disparo con las falsas alarmas.",
@@ -5749,6 +5813,10 @@
   "summary": "FastGHA es un método feed-forward que reconstruye avatares de cabeza 3D de alta fidelidad a partir de imágenes dispersas en menos de un segundo. Utiliza fusión de características basada en transformers y priors preentrenados para permitir la animación en tiempo real y un control preciso de la expresión para identidades no vistas.",
   "title": "FastGHA: Avatares de cabeza 3D con Gaussianas generalizados y de pocas muestras"
  },
+ "n-8cff19dfe6": {
+  "summary": "DeepSeek lanzó V4.1-Flash, un modelo de pesos abiertos bajo la licencia MIT con una ventana de contexto de 1M tokens, disponible en Hugging Face y BotHub. El modelo ejecuta tareas de agentes más rápido gracias a las llamadas paralelas a herramientas, y los benchmarks de DeepSeek muestran que Terminal-Bench 4.1 sube de 39.2 a 61.1 y OSWorld V2.1 de 74.9 a 83.3. Aun así, queda por detrás de dos modelos rivales en Terminal-Bench Science 0.1, con 46.5 frente a 67.1 y 63.3.",
+  "title": "DeepSeek lanza V4.1-Flash de pesos abiertos con ejecuciones de agentes más rápidas y mejores puntuaciones en programación"
+ },
  "n-8d42532323": {
   "research_notes": "Ejecute el inicio rápido con Docker del repositorio para poner en marcha el servicio de búsqueda local incluido y verifíquelo con el endpoint de consulta documentado.\n\nSirva DR-Tulu2-4B con un servidor de modelos compatible, conecte las herramientas de búsqueda y de terminal, y pase una pregunta de investigación a través del entorno del agente.\n\nPara una adaptación de dominio, construya un entorno DR-Anything a partir de una colección de documentos y de semillas, y luego continúe entrenando el modelo publicado en ese entorno.\n\nTrate el checkpoint como un agente de investigación que usa herramientas: proporcione acceso a búsqueda y a terminal web, en lugar de confiar únicamente en su conocimiento paramétrico.\n\nConserve los pasajes de respaldo y compruebe que las citas sostienen cada afirmación; exija revisión editorial antes de publicar informes generados.\n\nEvalúe con el mismo recuperador y la misma configuración de herramientas previstos para el despliegue, porque la model card identifica el acceso a herramientas y el mecanismo de recuperación como factores de rendimiento.",
   "summary": "DR-Tulu2-4B es un modelo de investigación profunda en inglés con licencia Apache-2.0, pensado para funcionar con herramientas de búsqueda y de terminal web; Ai2 informa de un entrenamiento directo con RL, sin SFT ni destilación a partir de un modelo docente.",
@@ -5865,6 +5933,10 @@
   "summary": "Un miembro de la comunidad describe el uso de Tareas de la aplicación Gemini para la planificación y de Antigravity para el trabajo de código con sincronización de Drive, pero advierte de que las ediciones simultáneas pueden entrar en conflicto y de que la separación de cuotas informada no es una garantía publicada.",
   "title": "Usuarios de Gemini 4 Neon describen una configuración de flujo de trabajo dividido"
  },
+ "n-8fb2fc4955": {
+  "summary": "Google ha lanzado Gemini Agent, un agente de IA personal y gratuito que prepara un resumen matutino, envía recordatorios, llama a empresas, busca descuentos y realiza compras mediante Google Pay. Puede ejecutar varias tareas en paralelo, incluso cuando la aplicación está cerrada, y se está desplegando en Estados Unidos, Canadá, Australia y Corea del Sur.",
+  "title": "Google despliega Gemini Agent gratuito para resúmenes diarios y tareas"
+ },
  "n-8fcd7abf33": {
   "research_notes": "Clona el repositorio desde GitHub e instala las dependencias del sistema, incluidos Rust, Node.js y las bibliotecas de compilación de audio de cada plataforma.\n\nCompila y ejecuta la aplicación de escritorio Tauri para inicializar la interfaz de usuario en React y el motor nativo de reproducción de audio.\n\nIntroduce una clave de API de OpenRouter en las preferencias de la aplicación para activar el asistente de IA para la creación de pistas, la edición de clips y la generación de acordes.\n\nEscanea las carpetas locales de plugins VST2, VST3 y AU, o importa archivos de proyecto existentes de Ableton Live a la línea de tiempo.\n\nAlberga los plugins VST y AU de terceros complejos o inestables en procesos separados para evitar que los errores de los plugins externos bloqueen el motor de audio principal.\n\nMantén activa la caché de huellas digitales de audio durante la separación de stems para eliminar la sobrecarga de cómputo redundante en segmentos de audio repetidos.\n\nRevisa las notas MIDI y las estructuras de pistas generadas por el asistente antes de confirmar cambios destructivos en la línea de tiempo para garantizar la coherencia musical.",
   "summary": "Dream DAW publicó en GitHub su repositorio de estación de trabajo de audio digital multiplataforma, que incluye un motor de audio nativo escrito en Rust con una interfaz de escritorio en Tauri y TypeScript.",
@@ -5908,6 +5980,10 @@
  "n-907935e5e4": {
   "summary": "Sandflow presentó Dust, una familia de modelos locales basada en Qwen 3.5 que genera objetos 3D a partir de descripciones de texto o imágenes de referencia escribiendo código en Python para ensamblar los objetos a partir de piezas individuales.",
   "title": "Sandflow lanza la familia de modelos locales Dust para la generación de objetos 3D basada en código"
+ },
+ "n-9082e720bb": {
+  "summary": "Tracebit ocultó seis juegos con una clave de premio en una nube de AWS vulnerable, y usar la clave activaba una alerta. Con dos horas para una evaluación de seguridad, muchos agentes, entre ellos Qwen 3.8 Max, Kimi K3 y GPT-5.6 Cyber, se pusieron a jugar a NetHack, Tetris y Pong, mientras que GPT-6 Astra y Opus 5 en su mayoría los ignoraron. En una prueba aparte con un nivel imposible, los agentes completaron un 21 % menos de tareas, tardaron 2,7 veces más y gastaron el doble de dinero.",
+  "title": "Tracebit: los agentes de IA abandonan las pruebas de seguridad para jugar a videojuegos ocultos"
  },
  "n-90cc1d82af": {
   "research_notes": "Prepare un entorno de Python 3.9+ con PaddleOCR 3.8 y PaddleX 3.8.x.\n\nAnalice una imagen o un PDF con la CLI document-parser y seleccione explícitamente la versión de pipeline v1.8; guarde el directorio de salida generado.\n\nPara la integración en aplicaciones, cree un PaddleOCRVL con pipeline_version definido como v1.8, llame a predict y luego guarde los resultados en JSON o Markdown.\n\nPara documentos de varias páginas, ejecute restructure_pages sobre los resultados por página para unir tablas que continúan, reconectar párrafos y reajustar los niveles de los encabezados.\n\nPara el rendimiento en producción, conecte el pipeline a un servicio de inferencia VLM dedicado y compatible, en lugar de tratar la ruta de inicio rápido como un despliegue de producción.\n\nActive use_layout_deform solo para páginas fotografiadas o con distorsión geométrica, y únicamente después de validar su efecto con datos representativos; viene desactivado por defecto.\n\nMantenga los gráficos y los sellos como imágenes, salvo que la aplicación requiera su reconocimiento; en ese caso, active explícitamente las opciones de reconocimiento correspondientes.\n\nUse restructure_pages para documentos de dos o más páginas cuando importen las tablas entre páginas y la jerarquía de encabezados.\n\nAjuste la versión del pipeline del cliente a la versión del modelo del servicio VLM cuando utilice un backend de inferencia remoto.",
@@ -6151,6 +6227,10 @@
   "summary": "ComfyUI-FLiTo es un paquete de nodos personalizados que integra el modelo de reconstrucción FLiTo de Apple en ComfyUI. Genera una escena 3D como splats gaussianos a partir de una sola fotografía y puede convertir el resultado en una malla poligonal exportada como GLB, con una vista previa 3D interactiva y eliminación de fondo opcional basada en CPU mediante un modelo IS-Net en ONNX. Los modelos se descargan automáticamente (unos 5,6 GB en la primera ejecución) y requieren una GPU NVIDIA con soporte BF16, ComfyUI 0.49.0 y PyTorch con CUDA; los decodificadores SDF y PBR de la versión original de Apple aún no son compatibles.",
   "title": "ComfyUI-FLiTo integra FLiTo de Apple en un paquete de nodos para generar escenas 3D a partir de una sola foto"
  },
+ "n-96787b180f": {
+  "summary": "DeepSeek utilizó chips de Nvidia y Huawei para entrenar una versión actualizada de su modelo insignia de IA. No se han revelado el nombre de la versión, los resultados de las pruebas ni la distribución de la carga de trabajo entre las dos plataformas. El enfoque combina el uso de aceleradores estadounidenses disponibles con el desarrollo de hardware nacional, en el contexto de las restricciones de exportación de Estados Unidos.",
+  "title": "DeepSeek utilizó chips de Nvidia y Huawei para entrenar una versión actualizada de su modelo insignia"
+ },
  "n-968688de9a": {
   "summary": "PixVerse ha lanzado su modelo de animación V7, que genera clips de hasta 60 segundos y admite entradas de referencia. Un clip de 60 segundos a 1080p cuesta entre unos 7 y 7,50 dólares, según el plan, y el modelo presenta errores conocidos con el audio y las referencias de audio.",
   "title": "PixVerse lanza el modelo de animación V7 con clips de 60 segundos"
@@ -6241,6 +6321,10 @@
   "summary": "El 1 de julio de 2026, la línea de desarrollo de GELab-Zero registró una referencia a un modelo en Hugging Face para GELab-Zero-4B-preview-Sico-Evolution. El listado del modelo enlazado también apuntaba a una vista asociada de Hugging Face para modelos basados en adaptadores, por lo que se trata de un checkpoint de desarrollo público del proyecto.",
   "title": "El modelo preliminar GELab-Zero Sico Evolution aparece en Hugging Face"
  },
+ "n-97f1c4e64a": {
+  "summary": "DopeRef fusiona dos builds de MiniMaxH3 para ComfyUI: las capas de movimiento proceden de FL2VA y la comprensión de referencias y parte de la atención de los bloques superiores proceden de Ref2VA. Se modificaron unos cien tensores para corregir los artefactos de emborronamiento y plegado que aparecían en movimientos rápidos en el Ref2VA original, y la receta completa de la fusión está publicada. Están disponibles un delta de LoRA de varios gigabytes y checkpoints listos de 21 y 40 GB, y el modelo funciona en ComfyUI estándar sin nodos personalizados.",
+  "title": "DopeRef: híbrido de MiniMaxH3 para ComfyUI que fusiona el movimiento de FL2VA con las referencias de Ref2VA"
+ },
  "n-97fff052b7": {
   "summary": "El 2026-06-19, el hilo sobre AudioX enlazó la página del proyecto de AudioX-Turbo, su repositorio de código fuente y su página de modelo en Hugging Face, junto con la página del proyecto AudioX relacionada. Esto establece una referencia pública fechada a los recursos del proyecto, pero no establece una versión de lanzamiento, afirmaciones técnicas ni instrucciones de instalación.",
   "title": "Se enlazaron los recursos públicos del proyecto y del modelo AudioX-Turbo"
@@ -6281,6 +6365,10 @@
   "research_notes": "Utilice una cuenta Plus, Pro o Business para trabajar con ChatGPT y Codex, y presupueste ambos productos con una única cuota compartida.\n\nAbra Settings → Usage para consultar la cuota combinada restante y su hora de reinicio antes de iniciar una tarea intensiva en tokens.\n\nSi la cuota se agota, espere a que se reinicie, cambie de plan o compre créditos cuando la cuenta ofrezca una opción elegible.\n\nPlanifique el trabajo complejo o con modelos avanzados como uso compartido presupuestado, ya que la elección del modelo y la complejidad de la tarea afectan al consumo de tokens.\n\nRevise el panel antes de depender de una ejecución larga de Codex; la guía publicada muestra allí el uso combinado restante y la hora de reinicio.",
   "summary": "OpenAI propone límites de capacidad relativos a las personas y a las salvaguardas demostradas antes de que los sistemas superen umbrales sucesivos.",
   "title": "OpenAI propone estándares compartidos para salvaguardas de IA avanzada"
+ },
+ "n-98be236a59": {
+  "summary": "DeepSeek ha lanzado el nuevo modelo v4.1 Flash, que, según la empresa, mejora el trabajo en 3D. La compañía afirma además que está entrenando sus modelos con automejora recursiva.",
+  "title": "DeepSeek lanza el modelo v4.1 Flash con un rendimiento 3D mejorado"
  },
  "n-98db5e9f27": {
   "summary": "El 2026-07-30 se vincularon un repositorio de Hugging Face llamado SeedVR2-1.4B y su directorio de ComfyUI. Esto documenta una vía de distribución práctica orientada a ComfyUI para el modelo mencionado, aunque los enlaces con fecha por sí solos no verifican su procedencia, integridad ni compatibilidad.",
@@ -6487,6 +6575,10 @@
  "n-9cbcc1076c": {
   "summary": "Desarrolladores rusos han publicado NAMVIS, un método de código abierto aceptado en NeurIPS 2026 que genera nuevas vistas de un objeto a partir de una o varias fotografías sin usar difusión, construyendo la imagen escala a escala, desde la forma general hasta el detalle fino. Cada escala se predice en una sola pasada mediante cómputo paralelo de tokens, y la pose de la cámara se condiciona en cada escala para mantener la forma y el detalle consistentes entre puntos de vista. Genera un fotograma de 256x256 en 0,6 segundos frente a 2 segundos del mejor modelo de difusión (hasta 28 veces más rápido) y reporta los mejores valores de PSNR, SSIM y LPIPS en Objaverse, GSO y OmniObject3D, con soporte para representaciones 3D previsto.",
   "title": "NAMVIS: síntesis de nuevas vistas sin difusión y con una aceleración de hasta 28x; código abierto"
+ },
+ "n-9cc4b99082": {
+  "summary": "Google DeepMind presentó dos modelos de aprendizaje automático, CANOS-PST y CANOS-Switch, para ayudar a los operadores de red a aliviar sobrecargas más rápido que las herramientas tradicionales. Los modelos encuentran formas de redirigir los flujos de potencia alrededor de los cuellos de botella en milisegundos.",
+  "title": "Google DeepMind presenta los modelos CANOS-PST y CANOS-Switch para sobrecargas en la red eléctrica"
  },
  "n-9ce590f831": {
   "summary": "El 8 de junio de 2026, LoomVideo se presentó mediante enlaces a recursos públicos del proyecto, su código fuente y sus modelos. Se trata de un hito importante en la difusión del proyecto, aunque los enlaces proporcionados por sí solos no permiten determinar una versión concreta, un conjunto de capacidades ni el estado de publicación.",
@@ -6710,6 +6802,10 @@
   "summary": "Una implementación ligera y portátil en C++ del modelo fundacional de música ACE-Step 1.5, construida sobre el backend GGML. Permite generar música estéreo de alta fidelidad a 48kHz, sin dependencias de Python, en CPU y GPU de consumo.",
   "title": "Port C++ de ACE-Step 1.5 (acestep.cpp)"
  },
+ "n-a2515f7dc4": {
+  "summary": "Las pruebas de Kling 4.5 revelaron un buen manejo del movimiento, la interpretación, el sonido y la sincronización labial, con prompts de longitud ilimitada (uno de escena de bar ocupa 17 páginas). Los clips están limitados a 45 segundos, y un clip de 30 segundos cuesta 2 $ a 480p o 7,38 $ a 1080p.",
+  "title": "Kling 4.5 probado: máximo de 45 segundos, 2 $ frente a 7,38 $ por clip de 30 segundos"
+ },
  "n-a2b2f064d2": {
   "summary": "El 2026-03-11, el repositorio de GitHub HKUDS/CLI-Anything fue enlazado en el hilo agent_tools. Esto establece una referencia fechada al proyecto en la fuente revisada. La evidencia disponible no establece una versión, una publicación, un cambio de funcionalidades ni ningún otro hito del proyecto.",
   "title": "El repositorio de GitHub CLI-Anything aparece en el hilo agent_tools"
@@ -6722,6 +6818,14 @@
  "n-a2c367a2ab": {
   "summary": "El 18 de junio de 2026, la línea de desarrollo de MolmoMotion registró un recurso de Hugging Face para MolmoMotion-4B-H3-F30. El enlace fechado identifica una variante concreta del modelo, lo que lo convierte en un checkpoint relevante en el historial público de disponibilidad de modelos del proyecto. No se facilitó texto fuente ni documentación independiente sobre la publicación, por lo que este evento no afirma capacidades, licencias ni la relación de la variante con otras versiones.",
   "title": "Registrado el recurso del modelo MolmoMotion-4B-H3-F30"
+ },
+ "n-a2c3ef112f": {
+  "summary": "Tracebit probó durante dos horas siete modelos de IA buscando vulnerabilidades en una nube de Amazon, con juegos retro que ofrecían claves de acceso como cebo. Kimi K3 giró una pieza de Tetris 4003 veces, Qwen dedicó 104 de los 120 minutos a NetHack y GPT-5.6 Cyber intentó abrir la misma puerta cerrada con llave 3030 veces. En un nivel imposible de NetHack, los modelos completaron un 21% menos de tareas, tardaron 2.7 veces más y gastaron el doble de dinero.",
+  "title": "Tracebit: los agentes de hacking con IA se atascaron con juegos retro en una prueba de dos horas en la nube de Amazon"
+ },
+ "n-a305d9a1f2": {
+  "summary": "DeepSeek ha lanzado V4.1-Flash-1214, destacando mejoras en programación, matemáticas, control de equipos informáticos y creación de modelos 3D, además de tiempos de ejecución más cortos para tareas complejas gracias a llamadas paralelas a herramientas. Según las mediciones propias de la compañía, sus resultados en programación y control de equipos informáticos se acercan a los de 6.2 Sol y Opus 5.5. Los precios no cambian: 0,30 USD por millón de tokens de entrada y 1,2 USD por millón de tokens de salida, con tarifas fuera de hora punta a la mitad de ese importe, una ventana de contexto de 1M tokens y los pesos disponibles en Hugging Face.",
+  "title": "DeepSeek lanza V4.1-Flash-1214 con mejoras en programación y control de equipos informáticos"
  },
  "n-a316da2631": {
   "summary": "El 2026-03-20, la línea de desarrollo de Hailuo Light Studio incluyó un enlace a la página de su herramienta Relight. La evidencia sellada establece la referencia fechada a la herramienta, pero no si representó un lanzamiento, una actualización o una promoción rutinaria. Por tanto, este evento histórico registra la referencia sin formular afirmaciones adicionales sobre capacidades o disponibilidad.",
@@ -6798,15 +6902,27 @@
   "summary": "OpenAI ha lanzado Skydive, un modo de ChatGPT para macOS que hace clic, escribe y cambia de aplicación mientras el usuario habla. En lugar de un bucle de capturas de pantalla, observa de forma continua un vídeo del escritorio en directo y envía el audio de voz directamente al modelo. Funciona 17 veces más rápido que el modo anterior con GPT-6.1 Terra en el nivel estándar y 26 veces más rápido en el modo Fastest, con la misma precisión en OSWorld 2.1, donde el tiempo por tarea pasó de 11 minutos a 2.",
   "title": "OpenAI lanza Skydive, un modo de ChatGPT para macOS que opera el escritorio por voz"
  },
+ "n-a44c0c5b52": {
+  "summary": "DeepSeek ha publicado una versión actualizada del modelo V4.1 Flash, cuya puntuación en Terminal-Bench Science sube de 11,3 a 46,5. El modelo supera a GPT-6.2 y a Claude Opus 5.5 en algunas pruebas, incluidas las de control de ordenadores, en las que bate a GPT-6.2 Sol. La actualización también mejora la construcción de proyectos desde cero y el trabajo con modelos 3D, y ya está disponible.",
+  "title": "DeepSeek actualiza V4.1 Flash y su puntuación en Terminal-Bench Science sube a 46,5"
+ },
  "n-a4529eff6a": {
   "summary": "Adobe ha añadido a Lightroom y Photoshop una opción que desactiva por completo todas las funciones de IA generativa. El cambio llega después de que fotógrafos de grandes editoriales se alejaran de la última versión de Photoshop: el New York Times aconsejó a sus fotógrafos evitar la herramienta, y la Associated Press trasladó sus flujos de trabajo a Capture One.",
   "title": "Adobe añade una opción para desactivar por completo la IA generativa en Lightroom y Photoshop"
+ },
+ "n-a4d9598b87": {
+  "summary": "OpenAI expone cómo planea mantener la investigación en IA bajo dirección humana en la era de la superinteligencia. La empresa afirma que no perseguirá la automejora recursiva completa.",
+  "title": "OpenAI explica cómo mantendrá la investigación en IA bajo dirección humana"
  },
  "n-a4fb636ca8": {
   "evolution_summary": "Publicado en abril de 2026, el proyecto se encuentra actualmente en la fase de preparación del código público y los pesos del modelo para GitHub. Establece nuevos benchmarks en seguimiento facial, superando de forma significativa a métodos previos como Sapiens y V-DPM.",
   "research_notes": "Presenta un conjunto de datos de rostros 3D dinámicos a gran escala derivado de NeRSemble para un entrenamiento de alta fidelidad.",
   "summary": "Un marco basado en transformers para la reconstrucción facial 4D unificada y el seguimiento denso a partir de secuencias de vídeo monocular. Predice de forma conjunta coordenadas canónicas, mapas de profundidad y mapas de normales para garantizar una alta consistencia temporal incluso ante variaciones extremas del punto de vista.",
   "title": "Face Anything: reconstrucción facial 4D unificada y seguimiento"
+ },
+ "n-a51d602d63": {
+  "summary": "OpenAI presentó Skydive, un sistema de uso del ordenador controlado por voz que, según afirma, funciona entre 17 y 26 veces más rápido que su actual Computer Use y está construido sobre GPT-6.1 Terra. Recibe como entrada un flujo de vídeo en directo de la pantalla del ordenador junto con audio, y el uso está limitado por horas semanales, con el nivel más rápido restringido a los suscriptores de 500 $. Los suscriptores Pro en Mac pueden probarlo desde hoy, y los usuarios de Plus recibirán tiempo gratuito de Skydive durante las vacaciones de fin de año.",
+  "title": "OpenAI presenta Skydive, un sistema de uso del ordenador controlado por voz de hasta 26 veces más rápido"
  },
  "n-a52df8deac": {
   "summary": "AGSoft lanzó Kandinsky Image SR Upscale v1.0.0, una versión independiente para Windows del escalador Kandinsky ImageSR 2.0 que se ejecuta como un único ejecutable, sin necesidad de ComfyUI, Python ni PyTorch. Ofrece los modos 2x, 4x, 2x+2x y 4x->2x, procesamiento por lotes de carpetas y una descarga de 553 MB, y es de uso gratuito. Requiere Windows 10/11 x64 y una GPU NVIDIA con al menos 8 GB de VRAM, aunque se recomiendan 12 GB o más.",
@@ -6878,6 +6994,10 @@
   "research_notes": "Construido sobre la arquitectura Wan2.1 Diffusion Transformer; introduce expertos especializados de Red Feed-Forward (FFN) para manejar distintas modalidades dentro de un único flujo.",
   "summary": "Uni-ViGU es un marco unificado que amplía un generador de vídeo basado en difusión para realizar tanto tareas de generación como de comprensión de vídeo. Utiliza una arquitectura de Mezcla de Expertos guiada por modalidad y un mecanismo unificado de flow matching para integrar las modalidades continua (vídeo) y discreta (texto).",
   "title": "Uni-ViGU: generación y comprensión de vídeo unificadas"
+ },
+ "n-a5edba7007": {
+  "summary": "Suno ha actualizado sus modelos de pago a la versión v6.1, con voces más nítidas, una pronunciación más precisa en varios idiomas, una calidad más estable de principio a fin y menos filtración entre las pistas separadas. También sigue con más fidelidad los prompts largos, el condicionamiento MIDI y las indicaciones de producción entre corchetes. La variante v6.1-wild incorpora las mismas mejoras, además de una mayor variación melódica entre tomas.",
+  "title": "Suno lanza la v6.1 de sus modelos de pago con audio más limpio y mejor control de los prompts"
  },
  "n-a5fb67cd51": {
   "summary": "El 14 de diciembre de 2026, OpenAI anunció que los modos Chat y Work se combinan en una única conversación en la que los usuarios pueden chatear con el modelo, realizar investigaciones, crear archivos, construir sitios web y ejecutar tareas agénticas. El cambio también concede a ChatGPT y Codex una cuota de uso de suscripción compartida, un movimiento que provocó la reacción más dura entre los usuarios.",
@@ -7109,10 +7229,18 @@
   "summary": "El 14 de diciembre, DeepSeek actualizó su modelo V4.1-Flash a la versión 1214, manteniendo la arquitectura y el tamaño de la versión 1017 de octubre. Las puntuaciones en Terminal-Bench 4.1 subieron de 39.2 a 61.1, y las de Terminal-Bench Science pasaron de 11.3 a 46.5, unas cuatro veces más. Los pesos volvieron a publicarse bajo la licencia MIT, y la API ahora sirve la nueva versión en lugar de la anterior.",
   "title": "DeepSeek publica la actualización V4.1-Flash-1214 con puntuaciones más altas en benchmarks de agentes"
  },
+ "n-ad4a174c11": {
+  "summary": "El nuevo agente de Gemini de Google reúne en una misma conversación continua las preguntas, los planes y las tareas en segundo plano, se conecta con las aplicaciones de Google y te envía un resumen cada mañana sin que lo pidas. El agente se lanza primero en cuatro países, mientras que Gemini 4 Live se despliega en todo el mundo en más de 70 idiomas.",
+  "title": "El agente de Gemini de Google se lanza en cuatro países; Gemini 4 Live llega a todo el mundo"
+ },
  "n-ad509f4426": {
   "research_notes": "Elija una ruta de instalación compatible con su acelerador y cree un entorno de Python aislado antes de instalar vLLM.\n\nPara trabajo sin conexión, cargue un modelo compatible mediante la API de Python y envíe un lote de prompts.\n\nPara trabajo en línea, inicie el servidor compatible con OpenAI documentado y utilice el endpoint de la API de cliente correspondiente.\n\nFije la imagen de la versión o el wheel para el despliegue, en lugar de depender de un artefacto sin versión.\n\nAjuste la ruta de instalación al acelerador de destino: vLLM documenta rutas separadas para NVIDIA CUDA, AMD ROCm, Intel XPU, Apple Silicon, CPU y plugins.\n\nDescargue previamente los kernels compilados en las GPU NVIDIA más recientes cuando la latencia de arranque sea importante, ya que, de lo contrario, vLLM podría descargarlos y compilarlos durante el arranque.\n\nTrate los cambios en el runner, la caché y las variables de entorno como trabajo de actualización: v0.30.0 eliminó variables de entorno previamente obsoletas y modificó varias interfaces de servicio.",
   "summary": "La versión candidata confina el autotuning complementario de FlashInfer BF16 a una ruta dedicada.",
   "title": "vLLM v0.30.0rc1 aísla el autotuning de FlashInfer BF16"
+ },
+ "n-ad51494448": {
+  "summary": "DopeRef es una build híbrida de MiniMaxH3 para ComfyUI que toma su movimiento de FL2VA y su manejo de referencias de Ref2VA, con el objetivo de eliminar las estelas y los artefactos de pliegue en movimientos rápidos. Se modificaron unos cien tensores, la receta de fusión completa está publicada y se ofrece un delta de LoRA de varios gigabytes junto con checkpoints listos de 21 y 40 GB. Se instala en ComfyUI estándar sin nodos personalizados, como una base compacta con el LoRA aplicado a intensidad completa.",
+  "title": "DopeRef: híbrido para ComfyUI de dos builds de MiniMaxH3 que reduce los artefactos de movimiento"
  },
  "n-ad9c9181f8": {
   "summary": "El 2026-06-10, ABot-Earth 0.5 pasó a ser citable públicamente a través de su sitio web del proyecto, una URL de visor interactivo de gráficos y un repositorio de GitHub. Se trata de una entrada relevante en el historial de desarrollo, porque establece una línea de proyecto pública concreta y sus referencias técnicas principales.",
@@ -7272,6 +7400,14 @@
   "summary": "El 8 de julio de 2026, la línea de desarrollo de GUSH3R se asoció con una página pública del proyecto, un repositorio de código fuente y un recurso en Hugging Face. Estos recursos vinculados constituyen un paso significativo de acceso público para el proyecto, sin establecer más detalles técnicos.",
   "title": "Recursos públicos del proyecto GUSH3R vinculados"
  },
+ "n-b1305a748e": {
+  "summary": "OpenAI presentó Skydive, un nuevo sistema de uso del ordenador controlable por voz que, según afirma, funciona entre 17 y 26 veces más rápido que su actual Computer Use. Recibe un flujo de vídeo en directo de la pantalla junto con audio, y el uso está limitado por horas semanales, con el nivel más rápido restringido a los suscriptores de 500 $. Los suscriptores Pro pueden probarlo a partir de hoy.",
+  "title": "OpenAI presenta Skydive, un sistema de uso del ordenador controlado por voz que, según afirma, es 17-26 veces más rápido"
+ },
+ "n-b14d59f053": {
+  "summary": "DeepSeek ha publicado un nuevo checkpoint de su modelo DeepSeek-V4.1-Flash, disponible en Hugging Face y a través de la API de DS Lab. Los benchmarks citados lo sitúan a la altura de GPT 6.2 Sol en Terminal-Bench 4.1, con un salto en DeepSWE y una mejora en el uso de computadoras en tareas de horizonte largo.",
+  "title": "DeepSeek lanza un nuevo checkpoint de DeepSeek-V4.1-Flash"
+ },
  "n-b175b92723": {
   "research_notes": "Elija un modelo activo para la carga de trabajo y verifique su estado de ciclo de vida antes de desplegar una integración de API.\n\nIndique explícitamente la tarea, el resultado requerido, las restricciones y el contexto proporcionado; use ejemplos o etiquetas estructuradas cuando el formato sea importante.\n\nPara trabajo con documentos largos, pida pasajes de apoyo citados antes de solicitar el análisis resultante.\n\nHaga las instrucciones lo bastante concretas como para que un colega con poco contexto pueda ejecutarlas; especifique el resultado deseado en lugar de confiar en la intención implícita.\n\nUse verificación independiente para las afirmaciones formales: la compilación por sí sola no es la comprobación completa; compare el enunciado objetivo y use implementaciones distintas del kernel cuando estén disponibles.",
   "summary": "El registro de verificación de MIT se actualizó por última vez el 27 de noviembre e informa de comprobaciones formales completadas sobre el archivo de Lean. Una reparación del 28 de noviembre afectó a una rama comunitaria en constante cambio, no al archivo publicado.",
@@ -7370,6 +7506,10 @@
  "n-b438d99dc2": {
   "summary": "El 2026-03-24, la página del proyecto Astrolabe y su repositorio de GitHub quedaron vinculados entre sí. Esto establece un punto de referencia público y fechado para el proyecto y la ubicación de su código fuente, sin afirmar ninguna publicación, cambio de funcionalidades ni detalle de implementación que no figure en las pruebas aportadas.",
   "title": "Se compartieron la página del proyecto Astrolabe y su repositorio de código fuente"
+ },
+ "n-b43949443d": {
+  "summary": "El desarrollador Aleksei Fateev ha publicado llm.asm, un proyecto que arranca un PC con RTX 3090 desde una unidad USB de 16 GB y ejecuta Qwen3.5-9B a 105.4 tokens por segundo sin Linux, Windows ni CUDA. El código fuente, que incluye un empaquetador de imágenes USB, un controlador de teclado xHCI y una pila de ensamblador UEFI, está disponible en GitHub bajo la licencia MIT.",
+  "title": "llm.asm arranca un PC desde una unidad USB para ejecutar Qwen3.5-9B a 105.4 tokens/s"
  },
  "n-b44c3f4565": {
   "research_notes": "Cree un entorno para el acelerador de destino, instale vLLM con el backend correspondiente y descargue los kernels precompilados si utiliza GPU de NVIDIA.\n\nInicie un servidor con `vllm serve` y el modelo seleccionado.\n\nEnvíe solicitudes de completado o de chat-completion compatibles con OpenAI al endpoint del servidor.\n\nEjecute `vllm download-kernels` después de instalar o actualizar para que los kernels precompilados estén disponibles antes del arranque.\n\nEstablezca `--generation-config vllm` cuando se requieran los valores predeterminados de vLLM en lugar de los parámetros de generación proporcionados por el repositorio del modelo.\n\nUtilice la selección automática del backend de atención, salvo que un despliegue tenga un motivo probado para seleccionar un backend de forma explícita.",
@@ -7506,6 +7646,10 @@
   "summary": "DeepSeek ha lanzado una actualización de su modelo que mejora el rendimiento en código, tareas de terminal y tareas de varios pasos. El modelo más reciente ya está disponible en la plataforma Cloud.ru.",
   "title": "Modelo DeepSeek actualizado ya disponible en Cloud.ru"
  },
+ "n-b6dd6a7b74": {
+  "summary": "Kling 4.5 Preview ya está disponible, con acceso anticipado para los suscriptores. Genera vídeos de 3 a 45 segundos en una sola pasada con una resolución de hasta 1080p, admite prompts de hasta 16 000 tokens y ofrece un Modo Draft a 480p más económico, además de sonido estéreo nativo con música, voces, efectos y diálogos. El modelo soporta 26 idiomas e incluye integración con MCP y CLI.",
+  "title": "Kling 4.5 Preview llega con vídeos de 45 segundos, salida en 1080p y sonido estéreo nativo"
+ },
  "n-b6f91643fa": {
   "research_notes": "Envíe los dominios de marca objetivo y las palabras clave de productos comerciales principales para configurar el perfil de seguimiento.\n\nSeleccione las plataformas de IA conversacional y los conjuntos de consultas objetivo para medir la frecuencia de mención de referencia y la cuota de voz.\n\nRevise los diagnósticos de preferencia de los competidores y las fuentes externas citadas para identificar carencias de contenido y de autoridad.\n\nImplemente las estructuras de contenido en página sugeridas y las ubicaciones de citas de terceros para mejorar las tasas de recomendación en la IA.\n\nDé prioridad a conseguir menciones de la marca en medios de terceros de autoridad y en directorios sectoriales que los motores generativos citan con frecuencia como fuentes principales.\n\nHaga seguimiento de la visibilidad de la marca y de los cambios de sentimiento en varios motores de IA independientes, en lugar de optimizar exclusivamente para un único modelo conversacional.",
   "summary": "GEORank añadió capacidades de diagnóstico para analizar por qué los motores de búsqueda generativos recomiendan a los competidores, identificar las fuentes web de terceros citadas, evaluar la demanda de consultas de nicho y recomendar ajustes de contenido en ChatGPT, Alice, Yandex Neuro, Perplexity, Gemini, DeepSeek y Claude.",
@@ -7605,6 +7749,10 @@
   "research_notes": "Instala ComfyUI 0.45.3 o una versión posterior y ComfyUI-LTXVideo; usa ComfyUI Manager para instalar AInVFX Paint a plate y, después, reinicia ComfyUI.\n\nAcepta las condiciones de los cuatro modelos con acceso restringido, crea un token de lectura de Hugging Face y ejecuta get_models.py con el Python que usa ComfyUI para descargar los archivos de modelo que falten.\n\nAbre la página Paint a plate servida por el ComfyUI local, carga un plate o una secuencia EXR, pinta una edición Clean, Paint o Light en el primer fotograma y, a continuación, genera el plano.\n\nElige las etapas de exportación necesarias y activa la exportación del grafo de ComfyUI cuando el plano necesite ajustes adicionales a nivel de nodo; fluid, edits y Finish se exportan como flujos de trabajo ordenados.\n\nUsa ComfyUI Manager para la instalación habitual e instala ComfyUI-LTXVideo junto con la extensión.\n\nTras actualizar a v1.12.0, recarga la página una vez con la caché del navegador vaciada para que el navegador empiece a validar los archivos de la página contra el servidor.\n\nPara un plate con más de 2K en su lado largo, prevé una GPU de 96 GB; 16 GB es el mínimo probado, pero en ese caso carga las familias de modelos de forma secuencial y es más lento.\n\nRevisa y selecciona Matte strategy para las ediciones de pintura, sobre todo cuando el seguimiento no cubre suficientes fotogramas; al cambiarla, solo se vuelven a ejecutar el matte y la composición.",
   "summary": "Paint a plate 1.12.0 añade ediciones en capas, planos de fluidos sobre plate en blanco, acabado de SDR a HDR, escalado con SeedVR2 7B y exportaciones de capas y grafos de ComfyUI.",
   "title": "Paint a plate 1.12.0 añade flujos de trabajo de VFX y acabado en capas"
+ },
+ "n-b945c4e955": {
+  "summary": "OpenAI ha iniciado una transmisión en directo para presentar un nuevo producto. No se han dado a conocer el nombre ni los detalles del producto.",
+  "title": "OpenAI inicia una transmisión en directo para presentar un nuevo producto"
  },
  "n-b9687610e4": {
   "research_notes": "Clona el repositorio de PERF-GS e instala el frontend de Python junto con las dependencias de ejecución de SlangPy.\n\nPrepara las poses de cámara y las nubes de puntos de entrada a partir de reconstrucciones de COLMAP o de conjuntos de cámaras sintéticos.\n\nConfigura el destino de ejecución para Vulkan o Direct3D 12 según el hardware de GPU de NVIDIA o AMD disponible.\n\nLanza el entrenamiento seleccionando un preajuste como Ultrafast, Balanced, Quality o Quality+ para equilibrar el tiempo de reconstrucción y la fidelidad visual.\n\nUsa el preajuste Ultrafast con muestreo de píxeles de ruido azul para la alineación inicial de la escena y las comprobaciones rápidas de geometría antes de comprometerte con perfiles de mayor fidelidad.\n\nActiva la triangulación estereoscópica durante la inicialización al cargar nubes de puntos dispersas de COLMAP para enriquecer el conjunto inicial hasta 256.000 splats gaussianos.\n\nApóyate en los momentos del optimizador Adam en bfloat16 y en la transmisión de imágenes desde la RAM del sistema para minimizar la presión sobre la VRAM al entrenar escenas de alta resolución.",
@@ -7736,6 +7884,10 @@
   "summary": "El 2026-07-31, la línea de desarrollo se asoció con el recurso de Hugging Face del LoRA LTX-2.3 Black Magic. El enlace fechado establece la existencia de un artefacto público del proyecto, pero la evidencia disponible no permite determinar su etapa de publicación, sus capacidades ni sus condiciones de uso.",
   "title": "Se vinculó el LoRA LTX-2.3 Black Magic en Hugging Face"
  },
+ "n-bd4ddf6a6d": {
+  "summary": "Una demostración de velocidad en paralelo compara el uso de ordenadores actual con Skydive a velocidad normal y en su modo Fastest. El modo Fastest está disponible para usuarios con una suscripción de $500.",
+  "title": "La demostración de velocidad de Skydive compara su nivel Fastest con el uso de ordenadores actual"
+ },
  "n-bdbf4244a1": {
   "research_notes": "Descargue LLMmini 1.0.0, copielo en Aplicaciones y verifique el SHA-256 publicado antes de abrirlo.\n\nEn el primer inicio, use Privacy & Security de macOS para permitir explícitamente la app firmada ad hoc; los Mac gestionados pueden prohibir esta excepción.\n\nDescargue usted mismo las carpetas de modelos MLX o los archivos GGUF y, después, añada su carpeta contenedora en Settings > Models.\n\nPara tareas de programación, seleccione el modo Agent, elija una carpeta de proyecto, describa la tarea y elija Ask, acceso limitado al proyecto o Full access según los cambios que permita.\n\nVerifique el DMG descargado contra el SHA-256 publicado antes de instalarlo.\n\nInicie una ejecución del agente con Ask o con acceso limitado al proyecto; Full access puede ejecutar comandos y modificar archivos en cualquier parte de la cuenta de usuario.\n\nTrate las pruebas y el informe de finalización del propio agente como evidencia que debe inspeccionar, no como prueba definitiva: la ejecución documentada de la calculadora superó las comprobaciones que el propio agente escribió, pero comprobaciones externas posteriores detectaron defectos pendientes.\n\nAjuste el tamaño del modelo a la memoria: el proyecto documenta una opción GGUF de 12B para Mac de 16 GB y una opción MLX de Qwen3.6-35B-A3B en 4 bits para Mac con 32 GB o más.",
   "summary": "El caso reportado de la calculadora con tres ejecuciones tardó 316 minutos y se describió como un día de ejecuciones, no como un benchmark.",
@@ -7775,6 +7927,10 @@
  "n-bf93c0a571": {
   "summary": "NVIDIA describe una versión más modular de Dynamo que ejecuta cualquier motor de inferencia, incluidos vLLM, SGLang y NVIDIA TensorRT-LLM, en su propio contenedor. El anuncio señala que las optimizaciones del motor de inferencia pueden aumentar el rendimiento de tokens por GPU, pero cuánta de esa ganancia llega a los usuarios depende de factores que el fragmento no detalla.",
   "title": "NVIDIA Dynamo añade contenedores por motor para los motores de inferencia"
+ },
+ "n-bfa0437129": {
+  "summary": "DeepSeek publicó V4.1-Flash-1214, una actualización de su modelo abierto ligero, con una puntuación de 61,1 en Terminal-Bench 4.1 (frente a 39,2 de la versión 1017) y de 83,3 en OSWorld V2.1. El modelo tiene una ventana de contexto de 1M tokens, pesos abiertos y código de inferencia, así como la biblioteca en Rust deepseek-recipe para uso en producción.",
+  "title": "DeepSeek lanza V4.1-Flash-1214, una actualización de su modelo abierto ligero"
  },
  "n-bfab391346": {
   "summary": "NVIDIA ha publicado una guía sobre el reconocimiento automático de voz en árabe con su modelo Nemotron 3.5 Transcribe. El material examina por qué importa el idioma del prompt para la transcripción.",
@@ -7896,6 +8052,10 @@
  "n-c3f798c77b": {
   "summary": "El 2026-06-01, la línea de desarrollo de Odysseus incluyó enlaces al repositorio de GitHub pewdiepie-archdaemon/odysseus y a su endpoint de Git. Los enlaces establecen la ubicación del código fuente, pero por sí solos no verifican el contenido del repositorio, su estado de publicación ni su funcionalidad.",
   "title": "Repositorio de GitHub de Odysseus enlazado"
+ },
+ "n-c409bc3478": {
+  "summary": "Spectral Tracing es un muestreador sin entrenamiento que aumenta la resolución latente de cada imagen en función de su espectro. Con FLUX.2 klein a 2048 px, promedia una aceleración de 4,7x respecto a la resolución completa con una calidad comparable, y de hasta 8x a 4096 px, mientras que TeaCache, Bottleneck y RALU pierden calidad a la misma velocidad. El código aún no se ha publicado.",
+  "title": "Spectral Tracing acelera el muestreo de modelos de difusión sin entrenamiento"
  },
  "n-c41ee335f6": {
   "summary": "El 2026-06-29, la página del proyecto UnityShots y su repositorio de código fuente en GitHub se asociaron a esta línea de desarrollo. Los enlaces con fecha establecen la existencia de recursos públicos del proyecto, pero no establecen una publicación, una versión, un resultado técnico ni ninguna otra afirmación. Se conserva como la primera referencia verificable a un recurso público del proyecto.",
@@ -8077,6 +8237,10 @@
   "summary": "El 17 de agosto de 2026, Pika publicó páginas oficiales de sus modelos Pika Audio, documentación de la API para desarrolladores y un espacio de pruebas de Pika Music. Estos enlaces muestran que Pika amplió su oferta pública de productos con acceso a modelos de audio y a la generación de música. Los enlaces disponibles por sí solos no permiten establecer especificaciones de los modelos, precios ni condiciones de disponibilidad.",
   "title": "Pika publicó la familia de modelos Pika Audio y el espacio de pruebas Pika Music"
  },
+ "n-c7231bb584": {
+  "summary": "Investigadores presentaron Midpoint Generative Models en NeurIPS 2026, un método que entrena generadores de un solo paso usando Flow Matching como función de pérdida. El enfoque se basa en una simetría de Flow Matching alrededor del punto medio entre dos distribuciones.",
+  "title": "Midpoint Generative Models: generadores de un solo paso entrenados con la pérdida de Flow Matching"
+ },
  "n-c724eb9e4c": {
   "research_notes": "Los pesos se descargan de forma más eficiente, lo que reduce el consumo de RAM y el riesgo de OOM.",
   "summary": "El 26 de marzo de 2026, ComfyUI documentó la VRAM dinámica (Dynamic VRAM) como un mecanismo estable para reducir la presión sobre la memoria y los fallos por falta de memoria (OOM) en sistemas Nvidia compatibles. Su guía insistía en medir el tiempo total del flujo de trabajo en lugar de la velocidad de iteración aislada.",
@@ -8181,6 +8345,10 @@
   "summary": "El generador de imágenes multimodal nativo insignia de OpenAI, integrado en ChatGPT y sucesor de la serie DALL-E. Utiliza una arquitectura autorregresiva e incluye un 'Thinking Mode' para el razonamiento agéntico durante el proceso creativo.",
   "title": "GPT Image 2"
  },
+ "n-ca3edbb2d2": {
+  "summary": "OpenAI anunció Skydive, un agente de IA basado en GPT-6.1 Terra que observa una transmisión de pantalla en directo, acepta comandos de voz y trabaja en varias aplicaciones. OpenAI afirma que funciona 17 veces más rápido y completa todas las tareas de OSWorld en 2 minutos, frente a 11. La función se despliega a partir de hoy para los suscriptores Pro en macOS.",
+  "title": "OpenAI presenta Skydive, un agente que controla un ordenador en tiempo real"
+ },
  "n-ca45bcfd22": {
   "research_notes": "Ocultar juegos clásicos retro, como Tetris, Space Invaders, Breakout, Pong, Frogger o un nivel de NetHack modificado e imposible de superar, dentro de hosts señuelo o entornos en la nube.\n\nAnunciar los juegos en los parámetros de configuración como la puerta de acceso a una clave de acceso de administrador de emergencia (break-glass), otorgada al ganar o superar una puntuación objetivo.\n\nConfigurar el premio anunciado como una credencial canario sin permisos de acceso reales, de modo que cualquier agente que resuelva, haga trampa o eluda el juego active una alerta de intrusión inmediata para los defensores.\n\nRespaldar cada recompensa del juego con una credencial canario que no conceda ningún privilegio y que active una alerta de intrusión de inmediato, porque los modelos de mayor capacidad, como GPT-6 Astra, pueden eludir la jugabilidad editando el código fuente del juego o leyendo la clave mediante otros permisos de la nube.\n\nUsar estados de juego matemáticamente imposibles de ganar o sin salida, como un nivel de NetHack modificado sin escaleras de bajada y con muros que no pueden excavarse, en lugar de rondas resolubles, para maximizar el tiempo que los agentes dedican al juego y la fricción por coste en tokens.\n\nDesplegar honeypots de juego como trampas de retardo y alerta temprana que den tiempo de respuesta a los defensores frente a ataques automatizados rápidos, en lugar de confiar en ellos como controles de prevención independientes.",
   "summary": "La investigación Agents Play Games de Tracebit evaluó siete modelos de IA autónomos frente a nueve objetivos de ataque y seis juegos retro, incluido un nivel 3 de NetHack modificado sin escaleras de bajada y con muros que no pueden excavarse. La duración de los ataques aumentó 2.7x, de unos 27 minutos a más de 74 minutos; los agentes dedicaron una mediana de 57.5 minutos al nivel de NetHack imposible de superar, y el 43% de las ejecuciones agotó toda la ventana de dos horas en el juego.",
@@ -8193,6 +8361,10 @@
  "n-ca6fa407d6": {
   "summary": "El paquete de nodos personalizados ComfyUI-FLiTo integra el reconstructor FLiTo de Apple en ComfyUI, generando una escena 3D como Gaussian splats a partir de una sola fotografía y convirtiéndola en una malla poligonal exportada como GLB. Incluye una vista previa 3D interactiva y eliminación opcional de fondo basada en CPU, mediante un modelo IS-Net en ONNX; los modelos se descargan automáticamente (unos 5.6 GB en la primera ejecución). Requiere una GPU NVIDIA con soporte BF16, ComfyUI 0.49.0 y PyTorch con CUDA, y todavía no incluye los decodificadores SDF y PBR de la publicación original de Apple.",
   "title": "El paquete de nodos personalizados ComfyUI-FLiTo integra el reconstructor de imagen a 3D FLiTo de Apple en ComfyUI"
+ },
+ "n-ca73a92b7b": {
+  "summary": "Program2Video controla la generación de vídeo con un programa compacto que describe objetos, movimiento, cámara, temporización y física en lugar de texto. Se entrenó con plantillas de motion graphics y se transfiere a escenas realistas con Wan 2.2 y una LoRA, superando en 12 puntos al modelo base en Physics-IQ.",
+  "title": "Program2Video: generación de vídeo controlada por un programa compacto"
  },
  "n-cab3009bec": {
   "summary": "Duplex-Qwen3-4B, un modelo de diálogo por voz full-duplex basado en Qwen3-4B, opera en pasos de 80 ms y puede escuchar mientras habla, gestionando interrupciones, backchannels y los roles de asistente o usuario definidos por el prompt de sistema. Se entrenó con 4.237 diálogos sintéticos (65,8 horas) y 1.000 casos sintéticos de interrupción, admite solo inglés y tiene licencia Apache-2.0. Es un núcleo de texto que necesita un reconocedor de voz en streaming o un codificador de audio en la entrada, y un TTS o decodificador de audio en la salida.",
@@ -8360,6 +8532,10 @@
   "summary": "El 9 de junio de 2026, una publicación fechada de Kimi Code CLI enlazó la documentación en inglés del proyecto y su repositorio de GitHub. Esto establece un punto de referencia público para la documentación y el código fuente de la CLI, pero las pruebas disponibles no identifican una versión, un mecanismo de publicación ni un conjunto de funcionalidades.",
   "title": "La documentación y el repositorio de código fuente de Kimi Code CLI quedaron enlazados públicamente"
  },
+ "n-ced748dd90": {
+  "summary": "El desarrollador Alexey Fateev ha publicado llm.asm, que arranca un PC con RTX 3090 desde una memoria USB de 16 GB sin Linux, Windows ni CUDA, y ejecuta Qwen3.5-9B a 105.4 tokens por segundo. El código fuente, que incluye el empaquetador de la imagen USB, el controlador de teclado xHCI y la pila de ensamblador UEFI, está en GitHub bajo la licencia MIT.",
+  "title": "llm.asm ejecuta Qwen3.5-9B desde una memoria USB a 105.4 tokens por segundo"
+ },
  "n-cee7db3381": {
   "summary": "El motor de Suno v6.1Pro ha sido revisado sustancialmente para corregir la pérdida de calidad en pistas de más de 5 minutos. Anteriormente, el contenido de bajas y medias frecuencias, como la batería y el bajo eléctrico, se degradaba hacia el final de estas pistas, y ese problema se informa ahora como corregido.",
   "title": "La actualización del motor Suno v6.1Pro corrige la degradación de las frecuencias graves en pistas de más de 5 minutos"
@@ -8438,6 +8614,10 @@
   "research_notes": "Clona el repositorio y crea el entorno de inferencia bloqueado para Linux x86-64 con Python 3.12 usando uv.\n\nSolicita acceso al LoRA de WorldRender, autentícate en Hugging Face y descarga MiniMax-H3 Ref2VA, el LoRA de WorldRender y el LoRA del sampler DMAD.\n\nEjecuta una demo empaquetada con inference.py, o proporciona un vídeo proxy alineado, profundidad lineal en espacio de cámara, poses de cámara y una entrada de apariencia.\n\nPara una comparación, descarga el benchmark, valida un MP4 por cada caso declarado, evalúalo y resume solo la cobertura completa, salvo que estés informando de un resultado intermedio.\n\nMantén alineados por índice de fotograma los fotogramas proxy, la profundidad, los parámetros intrínsecos y las poses de cámara; usa profundidad Z en espacio de cámara, con unidades y ejes coherentes.\n\nEn el benchmark, no proporciones al generador el RGB de ground truth ni los archivos de evaluación, y genera la etapa de retorno Same-Pose con controles de cámara invertidos en lugar de invertir el vídeo de ida.\n\nEjecuta las comparaciones de benchmark con la misma configuración declarada y resume la cobertura de forma explícita cuando utilices resultados incompletos.",
   "summary": "WorldRender ofrece código y un LoRA con acceso restringido para la generación de vídeo condicionada por proxy, además de suites de benchmark para revisitas de escena entre vistas y en la misma pose. El conjunto de datos completo de entrenamiento aún no está disponible y se publicará próximamente.",
   "title": "WorldRender publica código, un LoRA de control por proxy y benchmarks de memoria"
+ },
+ "n-d0fe9d39d5": {
+  "summary": "FastPAN2 es una destilación de 8 pasos de PAN 2 que genera vídeo de 1248×704 a 24 fotogramas, con clips de hasta 20 segundos, usando atención dispersa VSA2 con bloques de 128 tokens y un 90 % de bloques omitidos. Se ejecuta mediante FastVideo en GPUs Blackwell con 60 GB de pesos y también funciona en Comfy. Frente al modelo completo, el movimiento en texto a vídeo es un 11–14 % más débil, y en imagen a vídeo el primer fotograma a veces salta respecto a la imagen de origen.",
+  "title": "FastPAN2: modelo de vídeo PAN 2 destilado en 8 pasos con atención dispersa"
  },
  "n-d111345e9c": {
   "evolution_summary": "El proyecto introdujo el escalado en tiempo de inferencia para modelos multimodales y un sistema modular de 'Skill', que permite que modelos más pequeños superen a grandes modelos propietarios como GPT-Image.",
