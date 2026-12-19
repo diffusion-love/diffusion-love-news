@@ -1,0 +1,6 @@
+{
+ "schema_version": "practice-note-v1",
+ "news_id": "n-c3445de3a1",
+ "title": "In practice",
+ "text": "The pruned Kandinsky-ImageSR-2.0 upscaler (2.7B) is a one-step diffusion upscaler whose transformer weights take 4.45 GB of VRAM instead of 8.01 GB. It is not a standard checkpoint: standard loaders will not accept it because the block dimensions changed. Use the custom ComfyUI nodes shipped in the Hugging Face repo, with PyTorch (CUDA, Apple MPS or CPU) or Apple MLX, and the bundled workflows. Reported speed is about 32% faster for the transformer (0.098 s vs 0.144 s per 1024 px tile on an H200 in bf16), and x1, x2 and x4 modes stay within 0.3 dB PSNR of the original. These figures come without a broader comparison, so verify quality on your own images before replacing the original."
+}
