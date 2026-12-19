@@ -1,0 +1,11 @@
+{
+ "id": "n-f1431258df",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "使用 Python 3.10 或更高版本，从包含 pyproject.toml 和 configs/ 的目录安装该仓库。\n\n选择 NAR 3.5B 或 AR 2.5B 模型，并为 16 步检查点选择 nft，或为 2 步检查点选择 dmdr。\n\n运行 longcat-audiodit infer，并指定文本和输出 WAV 路径；若要进行语音克隆，则添加提示音频及其转录文本。\n\n如需适配，请安装 train 额外依赖，并使用共享训练入口，配合特定模式的 NAR 或 AR 预设。\n\n追求质量时使用 nft，追求低步数推理时使用 dmdr；它们是不同的完整检查点，而不是同一权重目录上可互换的标志。\n\n进行语音克隆时，需同时提供参考音频及其对应的转录文本；若只做纯文本合成，请在批处理元数据中将两个提示字段都留空。\n\n每次训练运行都使用新的输出路径，并通过 --resume 恢复训练，以便还原优化器状态、EMA 和训练步数。",
+ "source_sha256": "5d2b18b9032c2bccc7c75dbd2da59e85759298fbefd2bef1da754a6c41d6ccd8",
+ "summary": "LongCat-AudioDiT2 发布了开放权重、推理代码以及用于双语扩散文本转语音的 PEFT LoRA 训练代码，其中包括一种新的块自回归变体。",
+ "title": "LongCat-AudioDiT2 开源 TTS 模型发布",
+ "translated_at": "2026-12-19",
+ "translation": "machine"
+}

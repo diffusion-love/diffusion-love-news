@@ -292,6 +292,10 @@
   "summary": "在一段19秒的视频中，镜头几乎与桌面齐平拍摄，一只手用笔在一张侧对镜头的纸上书写，因此看不到任何文字。研究人员要求ChatGPT仅根据笔的运动轨迹推断所写内容，它用了10分钟15秒进行推理，然后给出了自己的判断。同一内容还涉及OpenAI对GPT-6.3 Astra新增音频和视频支持的介绍。",
   "title": "ChatGPT花10分钟从侧角视频中的笔迹运动推断手写文字"
  },
+ "n-056359c906": {
+  "summary": "OS Studio v1.7 新增可选的 ACE Music v1 Flash 生成引擎，与标准的 YuE2-3B 并存。在 8 GB 显存及以上的 NVIDIA GPU 上可输出 48 kHz 立体声，在通过 MLX 运行的 Apple Silicon 设备上同样可用。此版本还加入了基于 YingMusic-SVC 的零样本声音克隆功能，采样率为 44.1 kHz，无需对模型进行微调。导出格式方面，新增面向 iPhone 的 M4A，并保留 24 位 FLAC 和 WAV。",
+  "title": "OS Studio v1.7 新增 ACE Music v1 Flash 引擎与 YingMusic-SVC 声音克隆"
+ },
  "n-056678d4f2": {
   "research_notes": "选择 `happywan` 用于文生视频、图生视频、参考生视频、编辑或延长；当需要同样的能力且希望更快完成时，选择 `happywan-prime`。\n\n提交 prompt 或 media 数组，选择 `reference_task_type`，并设置分辨率、比例、时长和音频。参考生视频使用 `reference`，编辑使用 `edit`，延长使用 `extend`。\n\n参考生视频时，最多提供 50 张图片、10 段视频和 10 段音频；在提示词中以 Image、Video 和 Audio 指代素材。\n\n提交异步任务，通过任务 ID 轮询状态，并在 `SUCCEEDED` 之后及时下载生成的视频，因为返回的视频链接会过期。\n\n先说明主体、场景和动作，然后说明每个参考素材应保留、更改还是忽略的内容。\n\n在提示词中使用带编号的参考名称，并描述要继承的具体元素，尤其是在多主体或局部参考的任务中。\n\n使用连续的时间戳区间安排剧情节拍，关键转场保留 0.1 秒的时间精度，避免在单个片段中塞入超出其时长承载能力的动作或对白。",
   "summary": "HappyWan 支持基于时间戳的精准视频编辑，同时支持最长 45 秒的视频生成和多模态参考。",
@@ -606,6 +610,10 @@
   "summary": "谷歌已将其 Lyria 音乐模型更新为 Lyria 4。该模型会先构建歌曲规划，按时间标记主歌、副歌和过渡段，并给出速度、乐器和歌词，然后再生成音频。曲目长度为 45 秒至 5 分钟，采样率为 48 kHz。模型可以更改音乐风格，也可以将歌词翻译成其他语言，同时保留旋律和人声音色。据描述，在密集混音中进行局部编辑的效果较弱。",
   "title": "谷歌将音乐模型更新为 Lyria 4，可在生成音频前先规划歌曲"
  },
+ "n-0c34ba917e": {
+  "summary": "宜家在沙特阿拉伯和巴林推出纸质目录，其中一张纸上印有一段992词的提示词。用户将提示词粘贴到ChatGPT中，把该纸张平放在地板上作为比例参照，然后拍摄房间照片，即可获得一张效果图，展示房间摆放当地宜家产品后的样子。",
+  "title": "宜家推出一段提示词即可用于AI房间可视化的纸质目录"
+ },
  "n-0c368b4c16": {
   "summary": "2026年3月30日，几何潜在扩散通过项目主页和源代码仓库发布，同时附上了 Hugging Face 模型发布页面与交互式演示的链接。这标志着该项目的代码、模型文件和演示内容实现了重要的公开可用里程碑。",
   "title": "几何潜在扩散（Geometric Latent Diffusion）项目资源、模型与演示公开发布"
@@ -803,6 +811,10 @@
   "research_notes": "基于 Qwen-Image-Edit-2511 架构构建；其独特之处在于提出了边界一致性损失（Boundary Consistency Loss），以确保精修后的图像块与原图无缝融合。",
   "summary": "一种基于扩散模型的框架，专为高精度局部图像编辑与修复而设计。它擅长修正文字、标识（logo）和复杂结构等细粒度细节，并通过“聚焦-精修”策略确保背景保持高度一致。",
   "title": "RefineAnything：多模态区域级图像精修"
+ },
+ "n-10b5edda44": {
+  "summary": "一位爱好者将《星际穿越》的一段剧集上传至 GPT-6.3 Astra，该模型在约半小时内几乎从零重建了米勒星球的场景，且无需任何三维软件。原片由庞大的剧组拍摄，预算为1.65亿美元。",
+  "title": "爱好者用 GPT-6.3 Astra 半小时复刻《星际穿越》行星场景"
  },
  "n-110bebc860": {
   "evolution_summary": "在 2.0 版本发布之后，该引擎新增了用于沉浸式 WebXR 支持的 SparkXr，以及面向动画 splat 的实验性线性混合蒙皮。它已从简单的渲染器发展为面向复合 3D 世界的完整流式传输平台。",
@@ -1010,9 +1022,17 @@
   "summary": "Anthropic的研究报告《Evidence from scaling agents at Anthropic》显示，公司内部同时运行着43,000个AI智能体，是其5,300名员工数量的八倍。在八个月的时间里，Anthropic已从单一的AI助手转向由大量智能体组成的团队，这些团队负责分配任务、共享结果并相互协调。",
   "title": "Anthropic报告称其内部同时运行43,000个AI智能体"
  },
+ "n-16e0eb17f9": {
+  "summary": "腾讯发布了 WeMM-Embedding-Omni，这是一系列参数规模从 0.9B 到 35B 的模型，可将文本、图像、文档、音频和视频嵌入到同一向量空间中。最大的模型为 MoE 架构，每个 token 约激活 3B 参数，在 MMEB-v3 上得分 65.4；0.9B 模型得分 58.1。这些模型采用 Apache 2.0 许可证，0.9B 模型提供 GGUF 版本。",
+  "title": "腾讯 WeMM-Embedding-Omni：统一多模态嵌入模型"
+ },
  "n-16ec846182": {
   "summary": "Meta的Muse智能体现已支持生成图像和视频。用户可以在Meta旗下各应用之间分享生成结果。",
   "title": "Meta的Muse智能体现已可生成图像和视频"
+ },
+ "n-16edfd8e97": {
+  "summary": "RedsMiniMaxOutpaint 是一款用于视频外绘的 ComfyUI 节点，现已发布。它基于 MiniMax H3，采用 Ref2VA 方法和 ReFrameVideo LoRA，提供带宽高比预设和裁剪功能的可视化画布编辑器、最多三张参考图像、自动计算 token 预算、用于长视频的滑动窗口、Turbo 模式和标准模式、实时生成预览，以及内置模型下载器。用户可以使用标准提示词扩展视频，也可以借助参考图像为帧添加新内容。",
+  "title": "RedsMiniMaxOutpaint：基于 MiniMax H3 的 ComfyUI 视频外绘节点"
  },
  "n-16ee77b7eb": {
   "evolution_summary": "Qwen 3.5 系列已于 2026 年 5 月中旬被 Qwen 3.6 系列取代，后者增强了多模态性能。Gemma 4 仍是移动端 AI 的首选，而 Qwopus 项目已推进至 3.6 版本，推理能力（CoT）有所提升。",
@@ -1369,6 +1389,10 @@
   "summary": "ACE-Music-V1-Flash 已更新至 0.2.0 版本,该版本更改了默认采样器。官方称此次更新改善了音质,但未提供具体的基准测试或详细信息。",
   "title": "ACE-Music-V1-Flash v0.2.0 发布,设定新的默认采样器"
  },
+ "n-1e7ab333fe": {
+  "summary": "CanAI 0.1.6 内置本地 MCP 服务器，允许 Claude Code、Codex、Antigravity 等 AI 智能体查看画板、整理卡片和参考素材，并在获得许可的情况下运行生成任务。此版本还新增画板手绘笔记功能；支持合并视频片段，并可导出为 Premiere XML、EDL 或 ZIP 压缩包；同时加入 FLUX 3 Max、Seedance 2.5 和 Nano Banana 3 等新模型。",
+  "title": "CanAI 0.1.6 新增本地 MCP 服务器，供 AI 智能体调用"
+ },
  "n-1e7e01ddd7": {
   "summary": "2026年3月29日，一条带日期的 Calibri 记录指向其项目页面、GitHub 代码仓库和 Hugging Face 模型合集。这些链接共同记录了一个面向公众的开发里程碑：项目信息、源代码和模型产物均可供查阅。现有证据无法确定具体版本、发布状态或功能能力。",
   "title": "Calibri 项目资源已可公开检索"
@@ -1520,6 +1544,10 @@
   "summary": "与本站主题最相关的 6 篇 2026 年 12 月 12 日 arXiv 论文：EpiParamAgent；ChEBI2Logic；VeriTune；SACD（基于因果发现的技能归因）；CUPA；面向 LLM 智能体的按状态分组任务记忆。",
   "title": "2026年12月12日论文速览"
  },
+ "n-22e9aff386": {
+  "summary": "Anthropic 发布了 Rattle，一种受 Rust 启发的编程语言，旨在对代码正确性进行形式化验证，直至机器码层面。这是一个研究项目，着眼于未来 AI 模型编写大部分代码、而代码安全性必须可被证明的时代。Rattle 明确不面向生产环境使用。",
+  "title": "Anthropic 发布 Rattle：一种受 Rust 启发、可形式化验证的语言"
+ },
  "n-22f27a50fd": {
   "research_notes": "从 Hugging Face 克隆模型仓库权重，并配置包含 HeartCodec 依赖项的 PyTorch 运行环境。\n\n输入一段参考音频，或提供包含目标旋律与和弦序列的符号化 MIDI 文件。\n\n为所需的混音版本定义文本风格描述、流派参数以及替换歌词。\n\n使用门控自适应交叉注意力条件执行推理，并借助神经音频编解码器合成最终音频。\n\n提供干净、独立的人声或独奏旋律音轨，而非高密度多轨混音，以确保符号化主唱谱（lead sheet）提取的准确性。\n\n进行较大幅度的速度（BPM）调整时，应明确进行 BPM 归一化，以避免在门控交叉注意力过程中出现和声漂移。\n\n在执行流派转换时，应使文本风格提示与底层 HeartMuLa 主干模型的声学能力相匹配。",
   "summary": "MuLa Labs 在 Hugging Face 上发布了 MuLaCover，这是一个可控的音乐翻唱与混音框架，它通过门控自适应交叉注意力，将 HeartMuLa 主干模型以符号化主唱谱为条件进行调控。",
@@ -1598,6 +1626,10 @@
  "n-248897fd1b": {
   "summary": "候选发布版 v0.36.0rc1 已发布。其列出的变更是将 CUDA 发布运行时锁定和 torch 后端选择以 CI/构建向后移植（backport）的方式引入。",
   "title": "候选发布版 v0.36.0rc1 向后移植了 CUDA 运行时锁定与 torch 后端选择"
+ },
+ "n-248dd6cd71": {
+  "summary": "OpenAI 的 GPT-6.3 Astra（Medium）现可在 Arena 平台的 Direct Mode 中免费测试，访问时间为 12 月 18 日至 21 日。用户从下拉菜单中选择该模型，即可直接与其对话，无需付费订阅。",
+  "title": "GPT-6.3 Astra 登陆 Arena Direct Mode，可免费测试"
  },
  "n-249d5fbc85": {
   "research_notes": "通过 ComfyUI-Manager 或 Comfy CLI 安装共享包，或将其克隆到 ComfyUI/custom_nodes 中；然后重启 ComfyUI 并刷新浏览器。\n\n使用匹配的模型集合准备参考素材，将其输出连接到 Save RefPack，为其命名并将工作流加入队列；单个素材会存储在 ComfyUI/models/refpacks/ 中。\n\n加载单个包，添加角色，然后将组装好的参考素材连接到匹配的接收编码器；如果同一场景设置会重复使用，请将最终链路保存为 bundle。\n\n若改用 MiniMax H3 RefCap，请安装 RefCap 节点包，只需一次性捕获源照片，然后在 Replay 工作流中选择已保存的 RefCap。\n\n保留源媒体：已保存的张量不能使素材与其他模型系列兼容，也无法恢复在预处理过程中被丢弃的细节。\n\n除非确实需要替换，否则请保持禁用覆盖；对于已保存的场景文件，请使用 bundle 加载器，而不是单个包加载器。\n\n对于 H3 RefCap，请将选择数量控制在原生参考节点的限制范围内：最多 9 张图像、3 个视频片段和 3 段音频参考。",
@@ -1975,6 +2007,10 @@
   "summary": "一款轻量级开源工具，无需外部 API 密钥，即可直接在浏览器中实现由 AI 驱动的自主编程。它利用本地模型执行能力，为智能体式编程任务和快速实验提供简化的运行环境。",
   "title": "SlopLobster：本地运行的浏览器端 AI 编程助手"
  },
+ "n-2dd090345b": {
+  "summary": "Google 的多智能体 AI 系统让不同智能体分别负责假设生成、反例搜索和证明组装，得到一种因式分解算法，其理论速度上界是 1992 年以来一直无法证明的结果。该结果并不能破解实际加密。同一系统还把 Nash equilibrium 的近似比从 1/3 改进到 1/5。数学家已验证这些结果，其中部分证明使用 Lean 4 完成了检验。",
+  "title": "Google 多智能体 AI 系统改进因式分解速度上界与 Nash equilibrium 近似比"
+ },
  "n-2e0520da75": {
   "summary": "2026年6月4日，Google 发布了 Gemma 4 12B，相关官方 Google Blog 链接带有该日期。同一条带日期的记录还链接到 Hugging Face 上的 Unsloth GGUF 发行版，从而在发布的同时提供了一条可用的 GGUF 格式部署路径。",
   "title": "Gemma 4 12B 发布"
@@ -2125,6 +2161,10 @@
  "n-31a5306fa0": {
   "summary": "快手可灵AI（Kling AI）发布了Kling 4.5 Preview，这是一款视频生成模型，可一次性生成3至45秒的视频片段，支持数十种语言的口型同步对白、立体声音乐和音效。",
   "title": "Kling AI发布Kling 4.5 Preview，一次生成45秒AI视频片段"
+ },
+ "n-31aa886f87": {
+  "summary": "一项研究发现，多智能体AI系统可能陷入类似人类的协调问题，包括过度消耗共享资源、官僚式的繁琐膨胀以及羊群效应。在Anthropic内部，数千个Claude智能体在某一天耗尽了共享GitHub API配额的31%。明确的规则有所帮助，而费用和惩罚几乎没有效果，这可能是因为智能体自身没有经济利益。",
+  "title": "研究发现多智能体AI系统会出现官僚主义和羊群式协调失败"
  },
  "n-31b3b17c7b": {
   "research_notes": "克隆 karpathy-output-style 仓库，或将技能定义文件复制到智能体配置目录中。\n\n配置智能体运行时（例如 Claude Code 或 Codex），使其在查询执行期间加载技能规则。\n\n向智能体提交一个概念或代码解释任务，并允许该技能在简化技术文本、Excalidraw 图表、交互式 HTML 或讲解视频格式之间进行选择。\n\n严格遵循四级梯度：优先默认使用最简单的格式，然后再请求体量较大的交互式 HTML 或视频产物。\n\n确保交互式 HTML 输出为单个完全自包含的文件，并内嵌样式与脚本，以便即时在本地浏览器中查看。",
@@ -2343,6 +2383,10 @@
   "summary": "一个开源的自主智能体框架，专为持续性、自我改进的工作流设计，采用闭环学习机制。它利用小米的 MiMo 推理模型，并集成了云端浏览功能，以实现稳健的网页交互。",
   "title": "Nous Hermes Agent：自主自我进化框架"
  },
+ "n-368cd1228f": {
+  "summary": "宜家在沙特阿拉伯和巴林发布了一本纸质目录，其中单张纸上印有一段992个词的提示词。用户将提示词粘贴到ChatGPT中，把这张纸平放在地上作为比例参照，然后拍摄自己的房间。AI随后会提出澄清性问题，并生成一张房间效果图，其中摆放的是当地宜家产品系列中的家具。",
+  "title": "宜家推出一页式纸质目录，用于AI房间效果可视化"
+ },
  "n-369b74ea1a": {
   "summary": "2026年3月9日,Flux LoRAs 讨论串链接了 Flux2-Klein-9B-Enhanced-Details 在 Hugging Face 上的资源。同一日期条目还包含两个 YouTube 链接和一个 hf.ru 链接,标志着一个与项目相关的公开参考节点,但并未确立任何具体的技术变更。",
   "title": "Flux2-Klein-9B-Enhanced-Details 资源已被链接"
@@ -2476,6 +2520,14 @@
  "n-3a170e8f1b": {
   "summary": "2026年3月17日，Seoul World Model 的开发线记录了指向公开项目网站和 GitHub 代码仓库的链接。这是该项目历史中的一个重要公开参考节点，因为它将项目同时关联到官方展示页面和源代码位置。",
   "title": "Seoul World Model 公开项目与代码仓库链接已记录"
+ },
+ "n-3a21426000": {
+  "summary": "Sfera 是一款离线 Android 助手，内置 Gemma 4 模型，支持文字和语音交互，回答可以朗读，无需联网。1.0.2 版本新增对 DOCX、PDF 和 TXT 文件的读取功能，历史记录和书签仅保存在手机上。运行要求至少 6 GB 内存（建议 8 GB），需要 Android 12 或更高版本，安装包大小为 2.2 GB。",
+  "title": "内置 Gemma 4 模型的 Sfera 离线 Android 助手"
+ },
+ "n-3a6c38aea7": {
+  "summary": "研究人员Zhiqi Bu、Junlin Han、Zeyuan Allen-Zhu及同事提出一种通用缩放定律,可预测完整的验证损失曲线轨迹,而不仅仅是最终损失。该定律在较小规模的训练运行上拟合后,对一个留出模型的曲线预测平均误差为0.16%;若不舍弃初始步骤,误差则为0.71%。小模型的误差较大,且未在留出运行上测试基准测试预测。",
+  "title": "通用缩放定律可根据较小规模训练运行预测完整训练损失曲线"
  },
  "n-3a883735b0": {
   "summary": "OpenAI 的 Skydive 模式让 ChatGPT 通过实时屏幕串流控制 Mac：它可以点击界面元素、编辑文件，并在浏览器中工作，所用模型为 GPT-6.1 Terra。在 OSWorld 2.1 测试中，该智能体用两分钟完成了一项任务，而此前需要 11 分钟。发送消息和不可撤销的文件删除操作需要用户确认。",
@@ -2676,6 +2728,10 @@
   "summary": "2026-08-18，UI-Mate-27B 开发线被记录并附上了项目网站、腾讯源代码仓库、Hugging Face 模型页面以及 Hugging Face 演示空间的链接。这为该项目及其模型与演示的分发提供了一个带日期的公开参考节点。",
   "title": "UI-Mate-27B 公开项目资源已链接"
  },
+ "n-3f5ac9ec58": {
+  "summary": "Comfy Org 使用佳能 EOS R6 的 16 位场景线性数据，对四种 SDR 转 HDR 流程（RTX TrueHDR、原生 Convert SDR to HDR 节点、LTX-2.5 SDR-to-HDR IC-LoRA 以及一种混合方案）进行了基准测试，测试样本包括 18 张 RAW 照片和 8 张生成图像。在夜景和室内场景、1000 尼特条件下，RTX TrueHDR 的 SSIM(log) 得分为 0.990，原生节点为 0.980，而 LTX-2.5 仅为 0.388；混合方案保留了 RTX TrueHDR 的基础精度，并将高光余量扩展至 2.8–7.5 档，确定性方法约为 2.1 档。完全过曝的区域无法恢复，因为 LTX-2.5 会在这些区域合成新的纹理；五种工作流均可在 Comfy Cloud 上使用。",
+  "title": "Comfy Org 使用佳能 EOS R6 的 16 位 RAW 数据对四种 SDR 转 HDR 流程进行基准测试"
+ },
  "n-3f6a4f398f": {
   "research_notes": "选择一个有边界的决策任务，例如路由分发、紧急程度评分或护栏检查；明确允许的答案类型和选项。\n\n使用 `typesafe-ai/jev`，将共享的应用状态和一组命名问题映射传入评估调用。\n\n利用返回的概率和置信度元数据，对结果明确的情况自动处理，对不确定的结果转交人工审核。\n\n在自动化处理结果之前，利用实际工作流中带标签的样本校准概率与置信度阈值。\n\n将生产环境中的上下文控制在合理范围内；TypeSafe 表示较长的上下文会降低可靠性，并建议限制上下文长度。\n\n评估模型发布时，应使用自己的用例进行测试，而不能将厂商的测量结果视为充分的证据。",
   "summary": "TypeSafe AI 的 Jev 是一款托管模型，返回的是带类型的概率性决策，而非生成的文本。公开报道显示，此次融资金额为 8.7 亿美元，估值为 75 亿美元；而报道中提及的竞争对手时间节点等更广泛的说法，在所查阅的资料中未得到证实。",
@@ -2751,6 +2807,10 @@
  "n-40d01daff0": {
   "summary": "LatrixLabs 发布了 ObsSplat,这是一个参数量为 20.21 百万的模型,可同时进行视频超分辨率放大和帧插值。该模型采用 Apache-2.0 许可证,并提供 ComfyUI 节点。它支持 2x、4x、6x 或 8x 的分辨率放大,以及最高 8x 的帧率插值,同时具备场景切换检测、分块处理、选定区域放大、LoRA 训练和 CPU 运行等功能。在 RTX 5090 上,将 320x180 视频放大到 1280x720 并进行 8x 插值时(4x 放大),运行速度为 230.2 FPS;分块处理 720p 到 1440p 的速度为 3.86 FPS。该模型有时会在极小的文字上生成看似合理但实际错误的字符。",
   "title": "LatrixLabs 发布 ObsSplat 视频超分辨率与帧插值模型"
+ },
+ "n-40d4389a20": {
+  "summary": "ACE Music 发布了 V1 Flash 歌曲生成模型的开源版本，可在本地 GPU 上运行，同日 Comfy-Org 也推出了 ComfyUI 构建版本和工作流。该模型最多可生成 10 分钟 48 kHz 立体声音频，支持 30 种语言的人声演唱，包括俄语。完整安装包约 13 GB，其中 INT4 版本为 1.9 GB，INT8、FP8 和 MXFP8 版本为 2.6 GB。",
+  "title": "ACE Music 发布开源 V1 Flash 歌曲生成模型，8 GB 显存即可运行，并支持 ComfyUI"
  },
  "n-40d43d94a3": {
   "summary": "一名20岁的斯坦福大学学生使用GPT-6.3 Astra，根据2019年在这位金融家岛屿上拍摄的109张照片，复原了与爱泼斯坦案相关的182份被碎纸机粉碎的文件。模型事先未获得关于文件内容的背景信息或提示，而经验丰富的FBI探员此前未能拼合这些碎片，该模型却成功完成了复原。",
@@ -3331,6 +3391,10 @@
  "n-4ea5eb69ba": {
   "summary": "2026年7月24日，Anthropic 发布了一条官方新闻，其链接显示该内容与 Claude Opus 5 相关。现有证据无法确定此次公告的能力、可用性、定价或技术细节，因此本历史条目仅记录这一带日期的发展里程碑。",
   "title": "Anthropic 发布了一条与 Claude Opus 5 相关的新闻公告"
+ },
+ "n-4eaa454d6e": {
+  "summary": "谷歌发布了 Gemini Helium，这是一款快速、低成本的模型，专为 AI 智能体设计，能够并行执行搜索、处理文件和编写代码等任务。在测试中，它的表现优于 Gemini 4 Hydrogen，完成智能体任务的速度快了 43%，推理能力与 Claude Opus 5.5 相当，而每项任务的成本仅为其三分之一。不过，在一项测试中，虚构答案的比例从 8% 上升到了 18%。",
+  "title": "谷歌发布 Gemini Helium：面向 AI 智能体的快速低成本模型"
  },
  "n-4eb63d4caf": {
   "summary": "2026-08-06，该带日期的链接记录了 Hugging Face 上 Qwen3-TTS-12Hz-1.7B-Base 的一个 GGUF 分发版本。这属于下游分发环节，而非 Qwen 上游的模型发布，但它显著扩展了该项目在本地运行时的部署路径。",
@@ -4045,6 +4109,10 @@
   "summary": "2026-06-13，Surflo 的项目页面和 GitHub 仓库在 3D 表面重建的讨论串中被提及。这记录了一个带日期的项目入口，但现有证据并未表明该日期发生了发布、版本更新、基准测试或其他项目变化。",
   "title": "3D 表面重建中提及了 Surflo 项目资源"
  },
+ "n-5f6199bc34": {
+  "summary": "Astra 6.3 使用谷歌的实时音乐生成模型 Magenta 3，基于一个两音的公交车铃声动机，以及针对同一和声进行的七段 Magenta 即兴演奏，制作了歌曲《On Purpose》。Astra 负责撰写歌词、合成人声、将歌词与旋律对齐，并完成歌曲混音。它还完全用代码编写了一支音乐视频，包括角色、玻璃上的雨滴和 3D 物体，全部在一台搭载 M1 Pro 芯片的 MacBook 上完成。",
+  "title": "Astra 6.3 借助谷歌 Magenta 3 制作歌曲《On Purpose》并用代码编写音乐视频"
+ },
  "n-5f799b3bce": {
   "research_notes": "阅读论文的定理陈述，核实其受外力驱动（forced）的 C/D 情形范围是否与正在评估的问题一致。\n\n克隆公开的 Lean 仓库，安装其声明的 Lean 工具链，运行 `lake exe cache get`，然后运行 `lake build`。\n\n如需独立的检验路径，请遵循仓库中 ComparatorChallenges 的说明，而不要把仅通过本地构建视为独立验证。\n\n明确数学适用范围：区分备选方案 C/D 中光滑的外部强迫构造与无外力项的 Navier–Stokes 问题。\n\n在依据 AI 生成的形式化结果得出结论之前，先锁定手稿版本，并追溯假设与方程之间的依赖关系。\n\n在可能的情况下，使用第二条证明检查路线；该仓库单独记录了 Comparator 的用法，与其标准 Lean 构建相区分。",
   "summary": "OpenAI 发布了一个 Lean 4 仓库，配套其宣称的 Navier–Stokes 与 Euler 结果，并附有构建及独立检验的说明。",
@@ -4146,6 +4214,10 @@
   "summary": "OpenAI 介绍了虚拟布置、买家页面、CRM 跟进和截止日期等工作流，并指导用户标注虚拟布置的图片。",
   "title": "OpenAI 记录虚拟布置与房地产工作流"
  },
+ "n-62cf2c9966": {
+  "summary": "Steelman Labs 发布了 Dexter-1 0.8B，这是一款用于计算机操作的视觉-语言-动作模型，接收提示词，以视频形式读取屏幕，并执行鼠标操作。此次发布包含一个 MCP，以及一个客户端和一个服务器。该公司报告称，其在 ComponentBench 上达到 SOTA；与 Sol 6.2 搭配在 Hardbench 上测试时，质量与 Claude Fable 5.2 相当，速度则快三倍。该模型可在 Mac 上运行，并在 4090 级别的 GPU 上表现良好。",
+  "title": "Steelman Labs 发布 Dexter-1 0.8B 计算机操作模型"
+ },
  "n-632e606b02": {
   "summary": "2026-07-28，本条目链接的 TechCrunch 报道称 Midjourney 收购了占星应用 Co–Star。这属于具有实质意义的企业发展报道，但仅凭这一带日期的链接，无法提供原始确认、交易条款或整合计划。",
   "title": "据报道 Midjourney 将收购 Co–Star"
@@ -4222,6 +4294,10 @@
  "n-648054221f": {
   "summary": "2026-06-04，一条与 DRIFT 相关的带日期消息链接到了 DRIFT 项目主页及其 GitHub 代码仓库。已封存的证据仅能确认这些资源属于开发过程中的内容，并不能证明发布、版本号、技术变更或项目启动等任何相关结论。",
   "title": "DRIFT 项目主页与代码仓库已被关联"
+ },
+ "n-64bb61c784": {
+  "summary": "在历史学家 Mark Humphries 的一项测试中，OpenAI 的 GPT-6.3 Astra 借助 Computer Use 自主学会了操作缩微胶片扫描仪，包括对焦、缩放和文件命名。该系统每页耗时 3.7 秒，每卷胶片成本约 50 美分。",
+  "title": "GPT-6.3 Astra 在20分钟测试后操作机器人式缩微胶片扫描仪"
  },
  "n-64c52eaf4d": {
   "summary": "2026-08-15，Liquid AI 作为一条独立的项目线发布了 LFM2.5-VL-3B。文中带日期的链接指向官方项目公告、Hugging Face 模型页面，以及用于访问该模型的官方 WebGPU 空间。",
@@ -4704,6 +4780,10 @@
   "summary": "谷歌发布了 Gemini Live 1，这是一款可用于生产环境的语音模型，支持 70 多种语言；同时发布了 Gemini Live Duplex 1，这是其首个能够同时倾听、观看和说话的模型。Duplex 按连接时长计费，约为每分钟 0.09 美元，即在包含视频和推理的情况下约每小时 8 美元；启用缓存后，Live 1 的成本约为其一半。",
   "title": "谷歌发布 Gemini Live 1 和 Gemini Live Duplex 1 语音模型"
  },
+ "n-6eda1a8cf6": {
+  "summary": "OpenAI 表示，其内部模型撰写的 12 篇论文已发表，其中包括所声称的广义黎曼猜想、abc 猜想和 Schanuel 猜想的证明。数学家已用 Lean 重新验证了关键证明，对命题陈述的审查仍在进行中。",
+  "title": "OpenAI 报告 AI 生成的多项重大数学猜想证明"
+ },
  "n-6edba66490": {
   "research_notes": "在 macOS 或 Windows 上安装 Freefall，接入 OpenAI、Claude、Gemini、OpenRouter、Ollama 或 LM Studio 后端，并先以试运行模式启动，在点击前核实建议的操作。\n\n在 Windows、macOS 或 Linux 上部署 Opensky，并将其本地语音识别循环连接到云端视觉端点或本地 Ollama 视觉模型。\n\n当需要在无外部 API 流量的离线桌面自动化场景中工作时，可使用本地 Ollama 视觉语言模型（如 Qwen-VL）运行 Localdive。\n\n在 Windows 或 macOS 上配置 Opendive，使用 OpenAI 或 OpenRouter 密钥，并在允许点击或执行敏感操作之前确认操作提示。\n\n使用 OpenSkydive 将实时屏幕和音频流连接到 Gemini Live 或 OpenAI Realtime，并配合 Model Context Protocol (MCP) 工具和本地快捷方式使用。\n\n在 Freefall 中测试桌面工作流时，启用试运行或点击前确认；如果智能体误读了目标，可使用双击 Esc 中止快捷键立即释放鼠标和键盘控制。\n\n运行 Opendive 或类似的截图循环智能体时，应将文件删除、支付等破坏性或金融操作置于审批提示之后。\n\n在 Localdive 中通过本地 Ollama 视觉语言模型（如 Qwen-VL）处理敏感桌面任务，可使屏幕内容不发送至外部 API，并免除按 token 计费。\n\n在支持的情况下，使用本地 OCR 和轻量级系统快捷方式（如 OpenSkydive 中所探索的）执行确定性的文件或应用操作，而不是将简单命令交由完整的视觉语言循环处理。",
   "summary": "OpenAI 推出了语音和文本控制的计算机使用智能体 Skydive，面向付费订阅用户，集成于 ChatGPT macOS 桌面应用中；独立开发者几乎立即在 GitHub 上发布了六个开源替代方案：Freefall、Opensky、Altitude、Localdive、Opendive 和 OpenSkydive。",
@@ -4999,6 +5079,10 @@
   "summary": "一个用于 FLUX.2 Klein 模型的 ComfyUI 节点套件，无需 LoRA 训练即可实现角色身份保持。它利用模型 hook 追踪和身份引导，将参考特征直接注入模型的双流架构中。",
   "title": "ComfyUI-Flux2Klein-Enhancer 面部保持节点"
  },
+ "n-76c0f02bec": {
+  "summary": "OpenAI 表示，其内部模型生成的 12 篇论文已经发表，其中包括广义黎曼猜想、abc 猜想和 Schanuel 猜想的证明。数学家已用 Lean 重新验证了关键证明，对命题陈述的审查仍在进行中。",
+  "title": "OpenAI 称其内部模型给出了黎曼、abc 与 Schanuel 猜想的证明"
+ },
  "n-76e2884b48": {
   "research_notes": "安装 ComfyUI，或使用 git pull 从官方仓库更新现有安装，也可以使用桌面启动器进行更新。\n\n将扩散模型检查点权重和文本编码器模型放入指定的 models 目录。\n\n通过连接 checkpoint loader、CLIP text encode、KSampler 和 VAE decode 节点来构建工作流图。\n\n提交提示词队列以执行张量生成，并使用 save image 节点输出图像。\n\n由于核心版本已移除 DirectML 加速，请使用标准的 CUDA 或 Apple Silicon 后端，而不是 DirectML。\n\n将自定义节点包隔离，并在预发布环境中测试依赖更新，以防止节点图执行失败。",
   "summary": "Comfy-Org 发布了 ComfyUI v0.46.1，在 v0.46.0 版本周期引入合作伙伴节点并移除 DirectML 支持之后，此版本提供稳定性改进和补丁修复。",
@@ -5048,6 +5132,10 @@
  "n-782f0991a7": {
   "summary": "2026-03-18，Doodles Stoodio 开发项目记录了公开端点 https://stoodio.doodles.app/. 这为项目确立了一个带日期的公开参考点，但已封存的证据未能确定其上线、功能变更或运营影响。",
   "title": "已记录 Doodles Stoodio 公开网页端点"
+ },
+ "n-7835f9ee0f": {
+  "summary": "用户 Saad 演示了 GPT-6.3 Astra 能够根据手部运动还原手写文字。模型只需看到手指和手掌的运动轨迹即可完成这一任务。",
+  "title": "用户演示：GPT-6.3 Astra 通过手部动作还原手写文字"
  },
  "n-78395026cf": {
   "summary": "2026 年 7 月 18 日，OvisOCR2 的开发进展中记录了一个 Hugging Face 模型页面和一个 Hugging Face Space 的链接。这是该项目一个重要的公开参考节点，表明模型资源以及相关的交互式页面已向读者开放。",
@@ -5132,6 +5220,10 @@
   "research_notes": "为工作负载选择检查点：发布方推荐 0.8B 和 2B 用于高吞吐量场景，4B 和 9B 作为通用起点，而在错误决策代价更高时使用 27B。\n\n使用文档中的 SGLang 配置部署 BF16 权重，或通过适配器使用受支持的 vLLM 或 llama.cpp 后端。\n\n在 state 中传入上下文，并提出一个或多个带有应用自定义标准的 Choice、Noul 或 Score 问题；从响应中读取所选键以及完整的概率分布。\n\n对于本地量化部署，请使用匹配的 GGUF 权重、投影器和分词器；每次只运行一个服务器，因为文档中的 SGLang 和 llama.cpp 示例使用同一端口。\n\n将标签、标准和提示模式视为带版本的应用逻辑；模糊的标准和缺失的上下文仍可能产生自信的错误。\n\n使用代表性的带标签服务数据设定自动路由阈值，在每个截断点测量自动化覆盖率和错误率，然后在新的案例上验证所选截断点。\n\n将低置信度案例转交人工审核，并在更换检查点、量化方式、提示模式、后端或流量构成后重新验证阈值。\n\n单独评估量化检查点：整体准确率可能掩盖概率校准或各标签表现的变化。",
   "summary": "T-Decision-1 是一个包含五个模型的 Apache-2.0 系列，用于在服务定义的选项中进行选择；已发布的 4B 吞吐量结果仅针对该厂商在单卡 H100 上的 BF16 SGLang 配置。",
   "title": "T-Decision-1 开源决策模型系列发布"
+ },
+ "n-7a69ab72b8": {
+  "summary": "OpenAI在12月12日发布了12篇论文，其中包括对Schanuel猜想、abc猜想和扩展黎曼猜想的声称证明。这些论文将复杂性理论中的一种方法引入数论，并使用Lean对具体命题进行验证。",
+  "title": "OpenAI发布12篇数学论文，声称证明了abc猜想和黎曼猜想"
  },
  "n-7aa1f96c36": {
   "summary": "2026年5月14日，该记录中出现了指向 ComfyUI Skill Public GitHub 仓库的链接。现有证据能够确认该仓库被引用，但无法确定具体的发布版本、功能或代码变更。",
@@ -5306,6 +5398,10 @@
   "summary": "Reall3dViewer v3.3.0 新增对 SPX v4 的渲染支持，发行说明中还列出了若干次要修复和性能改进。",
   "title": "Reall3dViewer v3.3.0 新增 SPX v4 渲染支持"
  },
+ "n-7d636c20de": {
+  "summary": "多位博主进行的实验显示，GPT-6.3 Astra 能够根据笔的声音和笔尖的运动识别手写文字。在所有测试中，该 AI 的表现几乎完美。",
+  "title": "测试显示 GPT-6.3 Astra 可通过笔的声音和笔尖运动识别手写内容"
+ },
  "n-7d8614adad": {
   "evolution_summary": "2026 年 5 月开源了 8B 权重，标志着从潜在扩散模型向像素原生推理模型的重大转变。当前版本包括蒸馏版 'Dev' 模型和高参数量的 'Pro' 研究版本。",
   "research_notes": "在主要基准测试中名列顶尖开源模型之列。集成了一个推理驱动的智能体，用于版式规划和提示词扩展。",
@@ -5451,6 +5547,10 @@
   "research_notes": "请通过 Amazon Bedrock 使用 Amazon Ergo，而不要假设可以直接访问 Trainium3SR；选择 global 或 US 跨区域推理配置文件，因为不支持区域内推理。\n\n通过支持的 Responses、Chat Completions、Converse 或 InvokeModel API，以模型 ID global.amazon.ergo-1.0 或 us.amazon.ergo-1.0 调用 bedrock-runtime 端点。\n\n对于 Trainium3SR 专属容量，应将其视为有限预览产品；在将其作为生产依赖项之前，先获得确认的访问权限。\n\n如果适用严格的单区域数据驻留要求，请设计跨区域推理方案，或改选其他模型；Ergo 不支持区域内推理。\n\n在扩展 Ergo 工作负载之前，请检查 Bedrock 服务配额并申请提升。\n\n应将每秒 2,200 令牌这一数字视为 Ergo 配置的 AWS 最高值，而非通用应用吞吐量保证。",
   "summary": "AWS 表示，Trainium3SR 将 Trainium3 的提示处理与基于 SRAM 的解码芯片配对，目前处于有限预览阶段。AWS 与 Nvidia 已于 8 月宣布了 2027–2028 年额外 200 万块 GPU 的计划。",
   "title": "AWS Trainium3SR 进入有限预览；Nvidia GPU 计划早于 re:Invent 公布"
+ },
+ "n-80fec76a3c": {
+  "summary": "OpenAI的GPT-6.3 Astra已全面开放约48小时，在2D和3D动画及建模方面表现突出。在一项测试中，测试者输入提示词“Make the most AI-slop video you possibly can”，Astra利用其image_gen工具生成参考图像，并编写代码将其组装成一段动画视频。此前，OpenAI已于今年退役其Sora视频模型。",
+  "title": "GPT-6.3 Astra在用户测试中通过图像生成和代码制作动画视频"
  },
  "n-8180f16287": {
   "summary": "谷歌发布了 Gemini Live 1，这是一款已正式可用（generally available）的语音对语音模型，面向生产环境的语音智能体，支持70多种语言和2000多种声音。该模型在 Sierra Tau-Bench 3.0 Voice 上的得分为88.0%，高于此前的79.2%。谷歌还推出了 Gemini Live Duplex 1（v1beta），这是该公司首个全双工模型，能够同时聆听、观看1 FPS的摄像头或屏幕画面流并进行语音输出，无需轮流对话的停顿。两款模型均可在 Google AI Studio 和 Live API 中使用：Live 1 按 token 计费，Duplex 1 按会话时长加上 thinking token 计费。",
@@ -5605,9 +5705,17 @@
   "summary": "一篇公开论文报告了由 Claude 生成的反例证明，并已在 Lean 4 中形式化，同时说明 Anthropic 的研究人员确认并编辑了该工作。",
   "title": "与 Claude 相关的不变子空间论文报告了 Lean 形式化"
  },
+ "n-84b6ac7754": {
+  "summary": "Character.AI在破产程序后获准出售资产，此次出售包括数百万用户的聊天记录。买方Smirks and Pangs Acquisition LLC将其出价从1000万美元提高至3200万美元，其中2470万美元为现金。案件中涉及一个包含1.9亿个账户的数据库，其中超过1亿名账户所有者的年龄尚未核实。",
+  "title": "Character.AI破产出售，资产估值3200万美元，包含用户聊天记录"
+ },
  "n-84eab61cd4": {
   "summary": "ArcheOne-3D 是一种多模态模型，输入一张 RGB 照片和一个提示（例如“桌上的红色马克杯”、类别名称、一个点或一个 2D 框），即可一次性输出度量级 3D 边界框。输出为 JSON 列表，每个框包含中心点、以米为单位的尺寸、旋转角度和物体标签。深度输入为可选项，相机参数则自动估计。",
   "title": "ArcheOne-3D：多模态模型可从照片预测度量级 3D 边界框"
+ },
+ "n-85125836ef": {
+  "summary": "ACE Music 于周四发布了开放权重的 ACE Music V1 Flash 流式歌曲生成模型，Comfy-Org 同日发布了 ComfyUI 版本和工作流。该模型可生成最长 10 分钟、48 kHz 立体声的音频，支持 30 种语言的人声演唱。完整安装包约 13 GB，包含 INT4 和 FP8 量化版本。",
+  "title": "ACE Music 发布开放的 V1 Flash 歌曲生成器，支持 ComfyUI"
  },
  "n-851c72bbf5": {
   "evolution_summary": "官方发布线已达到 v0.1.8；当前指南将 base/SFT 的 50 步 CFG、turbo 的 8 步无 CFG 以及 XL 的硬件限制分开说明。",
@@ -5810,6 +5918,10 @@
   "research_notes": "克隆 PERF-GS 仓库，并安装 Python 前端及 SlangPy 运行时依赖。\n\n从 COLMAP 重建结果或合成相机集中准备输入相机位姿和点云。\n\n根据可用的 NVIDIA 或 AMD GPU 硬件，将执行目标配置为 Vulkan 或 Direct3D 12。\n\n通过选择 Ultrafast、Balanced、Quality 或 Quality+ 等预设启动训练，以在重建时间与视觉保真度之间取得平衡。\n\n在对更高保真度配置进行投入之前，使用带有蓝噪声像素采样的 Ultrafast 预设进行初始场景对齐和快速几何检查。\n\n加载稀疏 COLMAP 点云时，在初始化阶段启用立体三角化，以将起始集合扩充至最多 256,000 个高斯溅点。\n\n在训练高分辨率场景时，依靠 bfloat16 Adam 优化器矩和系统内存图像流式传输，以减少显存压力。",
   "summary": "Electronic Arts 发布了 PERF-GS，这是一款跨平台 3D 高斯溅射引擎，使用 Slang 着色器在 Vulkan 和 Direct3D 12 上运行，无需 CUDA 或 PyTorch 依赖即可在 NVIDIA 和 AMD GPU 上进行训练。",
   "title": "Electronic Arts 发布 PERF-GS 3D 高斯溅射训练引擎"
+ },
+ "n-89c4740fed": {
+  "summary": "在一项测试中，一名用户在不展示纸张、笔尖或任何字迹的情况下录下自己手写的过程。GPT-6.3 Astra 仅凭手部动作和笔在纸上移动的声音，就还原出了完整的原文。它还正确判断出哪些字母是大写的。",
+  "title": "GPT-6.3 Astra 通过手部动作和笔声还原手写文字"
  },
  "n-8a14fda3a6": {
   "evolution_summary": "一次批量研究资料导入新增了 21 篇公开文章。",
@@ -6121,6 +6233,10 @@
   "research_notes": "在服务器端而非客户端应用中保存 Fish Audio API 密钥，并为其开通 realtime 权限。\n\n使用模型 `realtime-1-mini`，在文档中给出的 Fish Realtime 端点上建立一个 WebSocket 会话。\n\n在发送第一个音频数据包之前，先发送 `session.update`，其中包含指令、可选的函数工具、音频格式以及轮次切换设置。\n\n持续以 20–100 毫秒的分块流式传输通话方音频，在应用程序中处理所有函数调用，并将其结果返回给会话。\n\n若要自托管，需获取 Thinker 与 ATD 权重，并提供兼容的流式语音输出层。\n\n在发送第一段音频之前发送 `session.update`，并持续发送静音与语音，使自动轮次切换能够覆盖整个通话过程。\n\n当通话方可能在思考中途停顿时，将轮次检测积极程度设为 `low`；文档称此设置会让系统等待更长时间再作出回应。\n\n对待自托管版本应视其为多组件技术栈：将 Thinker 与 ATD 及流式 TTS 搭配使用，而不要假定仅 Thinker 就能输出全双工语音。",
   "summary": "Fish Audio 推出 Realtime1-Mini，将其定位为开放权重的音频推理模型，并与用于流式轮次检测的 ATD 配合使用；已公布的基准测试数据适用于其生产环境端点。",
   "title": "Fish Audio 发布 Realtime1-Mini 语音智能体组件"
+ },
+ "n-916ec164db": {
+  "summary": "StruC 先预测图层，再细化轮廓几何，然后拟合贝塞尔曲线、填充并描边，从而将单张栅格图像转换为可编辑的分层 SVG。一个演示将其与 Z-Image-Turbo 配对：后者根据提示词生成图像，StruC 再将其转换为矢量格式。代码尚未发布。",
+  "title": "Amazon Research 推出 StruC：从单张栅格图像恢复可编辑分层 SVG 的方法"
  },
  "n-9188a2f181": {
   "research_notes": "通过 ComfyUI 扩展管理器安装：打开 Manager → Custom Nodes Manager，搜索 ComfyUI-OutpaintMask（作者：zaum），点击 Install，然后重启 ComfyUI。也可以将该文件夹复制或软链接到 ComfyUI/custom_nodes/ComfyUI-OutpaintMask，然后重启。除 ComfyUI 核心外，无需额外的 Python 依赖。\n\n在节点上选择或上传图像，然后点击图像或宽幅 Outpaint Editor 按钮打开编辑器。拖动 8 个手柄绘制扩展框，也可以选择使用宽高比预设。\n\n使用 cropped_image 和 cropped_mask 作为渲染分块及其 inpaint 蒙版。要将生成的分块放回完整画布，请使用 Composite 节点，结合 crop_x 和 crop_y 将其合成到 original_image 上，参考 Flux2 Klein 示例工作流。\n\n仅当需要自由（非等比例）缩放时才按住 Shift，因为角手柄默认保持比例。依靠对齐到 16 px 倍数的吸附功能，以及百万像素上限滑块（其档位与原生模型尺寸相对应），使画框保持在模型能较好处理的尺寸范围内。\n\n在处理高分辨率图像的裁剪区域时，请保留 original_image 和 original_mask 输出以及 crop_x/crop_y 偏移量，以便将生成的分块合成回完整画布。",
@@ -6473,6 +6589,10 @@
   "summary": "Muse Ember 1.1 是 Meta 面向编码子任务、工具调用、路由和文档抽取的执行模型，上下文长度上限为 1,048,576 个 token，并在 12 月 15 日免费优惠结束后，按 Meta API 官方公布的价格计费。",
   "title": "Muse Ember 1.1 现已可用于高吞吐量智能体任务"
  },
+ "n-98a272d0a0": {
+  "summary": "腾讯发布了 WeMM-Embedding-Omni 系列模型，参数规模从 0.9B 到 35B，可将文本、图像、文档、音频和视频映射到同一向量空间，采用 Apache 2.0 许可证。最大的模型为 MoE 架构，每个 token 约激活 3B 参数，向量维度可从 1024 截断至 4096。在 MMEB-v3 上，最大模型得分为 65.4，0.9B 模型得分为 58.1；该 0.9B 模型还提供 GGUF 版本。",
+  "title": "腾讯发布 WeMM-Embedding-Omni：参数规模从 0.9B 到 35B 的多模态嵌入模型"
+ },
  "n-98b5ca5d78": {
   "research_notes": "ChatGPT 和 Codex 相关工作请使用 Plus、Pro 或 Business 账户，并将两者的用量共同纳入同一份共享额度进行预算。\n\n在开始耗费大量 token 的任务之前，请打开 Settings → Usage，查看合并后的剩余额度及其重置时间。\n\n如果额度已用尽，可以等待重置、更换套餐，或在账户提供符合条件的选项时购买额外积分。\n\n对于复杂任务或高级模型的工作，应将其视为计入预算的共享用量进行规划，因为模型选择和任务复杂度都会影响 token 消耗。\n\n在依赖长时间运行的 Codex 任务之前，请先查看仪表板；已发布的指南表明，该处会显示合并后的剩余用量及重置时间。",
   "summary": "OpenAI 提议在系统跨越连续阈值之前，依据其相对于人类的能力以及已证明的安全保障来设定能力上限。",
@@ -6611,6 +6731,10 @@
  "n-9aad490bcf": {
   "summary": "一个神经网络鲑鱼沿河游动的项目,最早于2022年分享,如今已有显著进展,现在可以在线试玩。",
   "title": "神经网络鲑鱼河流项目现已可在线游玩"
+ },
+ "n-9accaba3c3": {
+  "summary": "Anthropic 附属数学家 Levent Alpöge 使用内部 Claude 模型证明了 41 条命题，成果以约 1450 万行经过混淆、带有随机标识符的 Lean 代码形式交付。麻省理工学院教授 Andrew Sutherland 用一系列检查对这些证明进行了验证，它们全部通过（448 项测试全部通过），此外还包含 62 条额外定理。数学家们对这些难以阅读的代码提出异议：康涅狄格大学的 Alvaro Lozano-Robledo 发起公开信呼吁抵制，已获得 400 多人签名；哥伦比亚大学的 Michael Harris 严厉批评了 Alpöge，Alpöge 则道歉，并将责任归咎于 Claude 拒绝生成可读的代码。",
+  "title": "Anthropic 附属数学家借助 Claude 完成的 41 项证明因混淆的 Lean 代码遭到批评"
  },
  "n-9ad2353b2b": {
   "research_notes": "使用 `vllm serve <model>` 启动 vLLM，并将 `OffloadingConnector` 配置为 KV connector，同时将 `kv_role` 设为 `kv_both`，并在 `kv_connector_extra_config` 中指定 CPU 内存分配。\n\n若需多层级卸载，请将 `spec_name` 设为 `TieringOffloadingSpec`，并提供有序的二级存储层配置；CPU 层仍是唯一可直接访问 GPU 的层级。\n\n仅在待评估的候选发布版本中选择 LHBNC，然后测试一个缓存命中工作负载，使前缀从 CPU 层重新载入 GPU，再依赖其输出结果。\n\n`cpu_bytes_to_use` 应按所有 worker 的总分配量设置，而非每个 worker 的分配量；block 或 chunk 大小也需谨慎选择，因为这些配置选项之间存在相互约束。\n\n启用 LHBNC 后，应验证恢复前缀的输出：此前有报告指出，在该布局下 CPU 层缓存命中会静默产生错误输出，因此仅凭存储和命中指标无法充分证明其正确性。",
@@ -6926,6 +7050,10 @@
   "summary": "对 Kling 4.5 的测试显示其在动作、表演、音效和口型同步方面表现出色，提示词长度不受限制（其中一个酒吧场景的提示词长达 17 页）。单个视频片段最长为 45 秒，30 秒片段的费用为 480p 时 2 美元、1080p 时 7.38 美元。",
   "title": "Kling 4.5 实测：单段最长 45 秒，30 秒片段 2 美元与 7.38 美元之别"
  },
+ "n-a2850746ca": {
+  "summary": "Cloudflare 发布了 Clef-2，这是一个决策模型，它接收文本、JSON、图像或视频形式的状态，以及一组问题，并在一次推理中返回每个答案选项的概率。该模型基于 BF16 精度的 Qwen4-35B-A3B，并加入了自定义的 schema head，采用 Apache 2.0 许可证。内部 Decision Index 的结果包括：MMLU 97.6、GPQA Diamond 71.9、工具选择 99.4，以及银行请求分类 96。",
+  "title": "Cloudflare 发布 Clef-2：一款输出概率的决策模型"
+ },
  "n-a2b2f064d2": {
   "summary": "2026-03-11,HKUDS/CLI-Anything GitHub 仓库在 agent_tools 讨论串中被链接。这为所审阅的来源中该项目提供了一个带日期的参考。现有证据并不能证实该项目的发布、版本、功能变更或其他里程碑事件。",
   "title": "CLI-Anything GitHub 仓库在 agent_tools 讨论串中被提及"
@@ -7151,6 +7279,10 @@
   "summary": "一款轻量级开源图像分类模型，用于检测方向并自动完成旋转校正。它以 11.2M 参数为目标，针对速度和边缘部署进行了优化，可高效批量处理照片库。",
   "title": "GyroScope：图像方向检测与校正模型"
  },
+ "n-a71c0ae888": {
+  "summary": "Cloudflare 在 Hugging Face 上以 Apache 2.0 许可发布了其 Clef-2 模型。在 Cloudflare 自行选取的一组任务测试中，Clef-2 在与 Jev 1.14 的 12 场对比中全部获胜。据称早期独立测试结果出色，但未给出具体数据。",
+  "title": "Cloudflare 以 Apache 2.0 许可在 Hugging Face 上发布 Clef-2 模型"
+ },
  "n-a72aabef56": {
   "research_notes": "在 Lean 交互式定理证明器环境中提出数学猜想和中间引理。\n\n让 Claude 为 Lean 验证目标生成语法证明脚本和策略序列。\n\n使用独立的类型检查工具编译并验证生成的形式化 Lean 代码库。\n\n使用自动化形式编译器验证借助机器完成的数学证明，而不是依赖未经验证的自然语言模型输出。\n\n将大型形式化项目拆分为模块化的 Lean 文件，以保持验证和编译开销可控。",
   "summary": "有报道称，一名使用高级版 Claude 订阅的用户在自动身份验证后账户被暂停，凸显了账户安全检查的重要性。",
@@ -7171,6 +7303,10 @@
  "n-a7605ac36e": {
   "summary": "OpenAI 暂时向 Plus 订阅用户开放 Skydive，用户在未来两周内每周可使用一小时，且不计入使用额度。Skydive 现已支持 Windows 平台。",
   "title": "Skydive 向 Plus 订阅用户开放，并发布 Windows 版"
+ },
+ "n-a78a3529e4": {
+  "summary": "Lean 已接受 OpenAI 对黎曼猜想及其推广形式的形式化证明，该项目共检查了 1081 个模块，主体部分接近 20 万行代码。检查确认了 OpenAI 所述表述之内的推理链条成立，但评审人员表示，要将这些表述与经典猜想对应起来，还需要领域专家另行审查。",
+  "title": "Lean 接受 OpenAI 针对其黎曼猜想表述的形式化证明"
  },
  "n-a78b2b7401": {
   "evolution_summary": "官方项目已发布训练和推理代码，以及一个 5B 720p 检查点；在核验时，14B 检查点仍未发布。",
@@ -7258,6 +7394,10 @@
  "n-a99ab8a6eb": {
   "summary": "2026年8月26日，Qwen3.8-Flash-Next 的相关资源被记录在案，包括项目代码仓库、Hugging Face 资源、公开演示以及 Qwen Cloud 的链接。该日期下的链接集合还包含一条 Hugging Face 搜索链接，指向基于该模型的量化模型。这一记录确立了一个公开项目资源方面的里程碑，但并不能说明发布日期、模型能力或部署状态。",
   "title": "Qwen3.8-Flash-Next 项目资源已整理归档"
+ },
+ "n-aa0ce35ef5": {
+  "summary": "GooseInfer 现在运行在自研原生后端上，不再依赖 LLVM，在机器码生成层面优化其运行时。它已集成 Qwen4-35B-A3B。在 RTX 4070 上实测，预填充速度超过 2600 tokens/s，启用 MTP 时解码速度超过 80 tokens/s。",
+  "title": "GooseInfer 基于原生后端运行（不依赖 LLVM），并集成 Qwen4-35B-A3B"
  },
  "n-aa28911ec6": {
   "evolution_summary": "Sapiens2 将 2024 年的原始项目扩展到 10 亿张训练图像和 50 亿参数。它在姿态与分割任务上性能显著提升，同时引入了点图（pointmap）和反照率（albedo）估计。",
@@ -7601,6 +7741,10 @@
   "summary": "2026年3月30日，SIMART 以其项目网站链接的形式出现。这被视为一个重要的公开项目里程碑，因为它确立了一个带日期的公开入口。现有证据未明确指出具体的发布、能力或版本。",
   "title": "SIMART 项目网站已被引用"
  },
+ "n-b36540d03c": {
+  "summary": "Amazon Research 的 StruC 通过预测图层、细化轮廓几何，再拟合带填充和描边的贝塞尔曲线，可从单张位图图像中还原出可编辑的分层 SVG。一个组合演示将其与 Z-Image-Turbo 配对：后者根据提示词生成图像，StruC 再将其转换为分层矢量图形。代码尚未发布。",
+  "title": "Amazon Research 发布 StruC，可将单张位图转换为可编辑的分层 SVG"
+ },
  "n-b38131cfbf": {
   "research_notes": "使用 WASM CLI 运行 `npx -y sculta-3d eval --strict`，并提供 Sculta-Pipe 脚本以及 GLB、PNG 或 SVG 的输出路径。\n\n对于原生构建，克隆 `wrong-nebula/sculta`，运行 `cargo build --release`，然后以严格检查模式调用 `sculta` 二进制文件。\n\n对于智能体客户端，通过 `npx -y -p sculta-3d sculta-mcp` 配置 `sculta-mcp` stdio 服务器，然后使用其 eval、inspect、transaction 和 export 工具。\n\n在接受导出结果之前，检查生成的零件并运行 critique 或 lint；当需要进行视觉或尺寸审查时，渲染四视图预览或 SVG 蓝图。\n\n保持严格的流形检查处于启用状态，并将其失败视为需要在导出前修正的几何问题。\n\n面向制造的工作需明确声明单位，因为默认单位为米，且不同格式的导出行为有所不同。\n\n对于小型、精确的参数化实体，使用 Sculta；当任务需要有机建模、动画、雕刻或最终外观开发时，转交给 Blender。",
   "summary": "Forma v0.4.5 新增严格的 CLI 退出码行为、原生/WASM 一致性修复、GLB 单位转换以及布尔运算接缝修复，面向程序化 3D 工作流。",
@@ -7747,6 +7891,10 @@
   "summary": "FRIDA-Decisions V2 可在 32,000 词元的请求上下文内，对来自文本和图像的预定义候选项进行评分。",
   "title": "FRIDA Decisions V2 可处理长文本和图像"
  },
+ "n-b6a18206e0": {
+  "summary": "OpenAI 发布了 12 份新的数学手稿，其中包括一份约 150 页、旨在证明广义黎曼猜想的证明草案。数学教授 Abhishek Saha 将该证明描述为“由超人类 AI 幻化出的迷幻梦境”，麻省理工学院数学家 Andrew Sutherland 则表示，这些拟议证明已通过 Lean 测试。",
+  "title": "OpenAI 发布 12 份数学手稿，其中包括一份拟议的广义黎曼猜想证明"
+ },
  "n-b6bcd73fe6": {
   "summary": "Gradium是Kyutai的商业衍生公司，于12月15日在Hugging Face上发布了三款开源英文文本转语音（TTS）模型：Phonon 4.5M、Phonon 6.8M和Phonon 13M。它们的体积比此前的Phonon 31M小五倍以上，同时语音质量相近，并且无需服务器或互联网连接即可在设备端运行。在带编解码器的8位版本中，它们的大小为11.5至22.1 MB。",
   "title": "Gradium发布三款小型开源英文TTS模型：Phonon 4.5M、6.8M和13M"
@@ -7812,6 +7960,10 @@
   "research_notes": "Claude Academy 开放了免费课程、教程和用例，旨在帮助用户安全、有目的地使用 Claude。",
   "summary": "2026-08-21，该记录将 Claude Academy 登记为官方教育资源。专门的学院网站支持将此视为一个发展里程碑，但其确切上线时间和初始课程内容尚未核实。",
   "title": "Claude Academy 成为官方学习资源"
+ },
+ "n-b7db6bd7f1": {
+  "summary": "Sfera 是一款离线 Android 助手，内置 Gemma 4 模型，可在无网络环境下处理文本和语音查询，无需账户或密钥。1.0.2 版本可读取 DOCX、PDF 和 TXT 文件，历史记录和书签保存在手机上。运行需要至少 6 GB 内存（建议 8 GB）、Android 12 或更高版本，安装包为 2.2 GB；输入框限制为 2048 个字符，回答暂时无法复制，开发者承诺将修复此问题。",
+  "title": "Sfera：内置 Gemma 4 模型的离线 Android 助手，现已支持读取 DOCX、PDF 和 TXT"
  },
  "n-b7e00c9bf7": {
   "research_notes": "安装文档中列出的 Sentence Transformers 依赖项，然后使用 `trust_remote_code=True` 加载 `mistralai/mistral-multimodal-embed-1B`。\n\n分别对文本、图像和视频输入进行编码；比较归一化的 1,024 维向量时使用余弦相似度，或将其建立索引以进行最近邻检索。\n\n对于视频，应按时间顺序采样帧；参考示例使用 16 个均匀间隔的帧。\n\n除非实测的应用需求证明需要其他变换或分辨率，否则请保留默认的、保持宽高比的 `keep_ratio` 变换，分辨率为 448 像素。\n\n对于时长超过约一分钟的视频，应先进行分段或聚合处理，而不要把短视频模型的适用范围当作长视频的覆盖能力。\n\n对于图像加文本的情况，应分别生成嵌入并进行显式的后期融合；该版本不支持对混合输入进行联合编码。",
@@ -7960,6 +8112,10 @@
   "summary": "该实现为 JobBench、LAB 和 WorkBuddy-Bench 提供并行与串行递归方式，由操作者负责配置评测网络限制。",
   "title": "Harness² 支持 OpenCode 与 Codex 基准实验"
  },
+ "n-bb316e0623": {
+  "summary": "Cloudflare 发布了 Clef-2，这是一款决策模型，它接受以文本、JSON、图像或视频表示的状态，以及一组问题，并在一次计算中返回每个答案选项的概率。该模型基于采用 BF16 精度的 Qwen4-35B-A3B，并配有自定义 schema 头部，采用 Apache 2.0 许可证发布。内部 Decision Index 测试结果显示：MMLU 97.6、GPQA Diamond 71.9、工具选择 99.4、银行请求分类 96。",
+  "title": "Cloudflare 发布 Clef-2：一款输出概率的决策模型"
+ },
  "n-bb326c9fdf": {
   "summary": "2026-07-22，一条 IGGT4D 相关的讨论消息链接到了该项目的 GitHub Pages 站点。由于该链接将读者引向面向项目的资源，此事件被保留为开发历程记录；但该链接所代表的具体变更或发布尚未确定。",
   "title": "IGGT4D GitHub Pages 站点已被链接"
@@ -8033,6 +8189,14 @@
   "research_notes": "从发布讨论中链接的地址下载 Dexter-1 0.8B 权重。\n\n将 Dexter 与一个独立的 LLM 配合使用：后者负责规划任务和错误恢复，Dexter 则作为屏幕像素到鼠标操作的执行器。\n\n发送一条简短的鼠标操作指令（例如点击目标，或将控件拖动到指定位置），并附上当前屏幕画面。\n\n规划和错误恢复交由较大的规划模型完成；Dexter 用于处理频繁出现的光标级操作，其较小的体量在这里很有优势。\n\n当前工作流应围绕鼠标操作设计，文本输入需通过其他机制完成，因为此版本不支持键入。\n\n不要假设模型需要页面结构：文档中的工作流直接基于屏幕像素运行，不依赖 DOM 或无障碍树。",
   "summary": "Dexter-1 0.8B 是一个开放权重的视觉-语言-动作模型，可将简短指令和屏幕像素转换为鼠标操作。它设计为在独立的规划型 LLM 之下运行，且本版本不支持键入。",
   "title": "Steelman Labs 发布 Dexter-1 0.8B，面向基于鼠标的计算机操作"
+ },
+ "n-bf0c633970": {
+  "summary": "ACE Music 发布了用于本地 GPU 流式歌曲生成的 V1 Flash 模型，可生成最长 10 分钟、48 kHz 立体声的音频，支持 30 种语言的人声演唱，其中包括俄语。Comfy-Org 在发布当天推出了 ComfyUI 版本和工作流。完整文件在磁盘上约占 13 GB，其中包括 1.9 GB 的 INT4 量化版本。",
+  "title": "ACE Music 发布开源 V1 Flash 歌曲模型，当天附带 ComfyUI 版本和工作流"
+ },
+ "n-bf2c0305d0": {
+  "summary": "CanAI 0.1.6 新增内置本地 MCP 服务器（设置 → MCP），使 Claude Code、Codex、Antigravity 等 AI 智能体能够查看画板、排列卡片和参考素材；在获得许可时，还可以运行生成任务，结果会实时显示在已打开的画板上。此版本还新增了在参考素材和生成内容上进行手绘标注的功能，支持合并视频片段，并可导出为 Premiere XML、EDL 或 ZIP 压缩包，同时新增 FLUX 3 Max、Seedance 2.5 和 Nano Banana 3 等模型。",
+  "title": "CanAI 0.1.6 新增内置本地 MCP 服务器，让 AI 智能体可在画板上协作"
  },
  "n-bf5d1d41b0": {
   "research_notes": "从 App Store 安装 Scantic（免费；需要搭载 iOS 17 或更高版本的 iPhone）。\n\n新建一次扫描，在应用拍摄并引导你的同时，缓慢地绕房间、墙角或物体走一圈。\n\n在手机上处理采集内容，可在更快的结果与最精细的细节之间进行选择。\n\n在内置查看器中浏览完成的扫描结果。扫描会保存在你的资料库中，之后可以再次处理，也可以通过链接分享。\n\n在光线充足的环境中扫描，因为光线越充足效果越好。应用提示时请放慢速度，并覆盖拍摄对象的每一面。\n\n如需私密分享，请使用私密链接或带密码保护的链接。这些链接会在上传前于手机上加密，密钥保存在链接之内。",
@@ -9872,6 +10036,10 @@
   "summary": "DeepSeek 表示正在研究递归式 AI 自我改进，并构建了两项基准，用于衡量模型在多大程度上帮助训练其后继模型。在其中一项基准上，得分从 V4 Pro 的 6.7% 提升至 V4.1 Flash 的 65.3%。",
   "title": "DeepSeek 宣布开展递归式自我改进研究，并推出两项新基准"
  },
+ "n-eb296dda3f": {
+  "summary": "Anthropic已将其主动式智能体Claude Duet移出预览阶段。该智能体可连接邮件、日历和聊天工具，自行发现任务，并提供晨间简报，默认使用Opus 5.5，支持iOS、Android、Mac和网页端。截至1月8日，Pro、Max、Ultra和Team订阅用户每周可获得$500的Duet额度，每日上限为$75。",
+  "title": "Anthropic主动式智能体Claude Duet退出预览阶段"
+ },
  "n-eb367fb3e1": {
   "evolution_summary": "该项目改编自用于单图像重建的LumiVid研究，现已扩展为支持大规模DiT模型。目前为Qwen-Image-Edit-2511提供可用于生产的LoRA，并为更快的FLUX.2-klein架构提供实验性支持。",
   "research_notes": "生成与Nuke和DaVinci Resolve兼容的场景线性EXR文件；通过ComfyUI_Gear节点套件集成到ComfyUI中。",
@@ -10195,6 +10363,11 @@
   "summary": "Google DeepMind 更新了其音乐模型 Lyria 4。该模型可将哼唱的旋律或音频录音转换为最长五分钟、48 kHz 采样率的完整曲目。模型在生成音频前会规划歌曲段落、节奏和歌词；用户无需重新生成整首曲目，即可编辑段落、乐器和风格。它还能在保留音色和旋律的前提下，将人声翻译成其他语言。每条曲目都带有 SynthID 水印。此次更新正在 Google Flow Music、Gemini API 以及面向 Google AI Ultra 订阅用户的 Gemini 中逐步推出。",
   "title": "Google DeepMind 更新 Lyria 4，可从哼唱旋律生成最长五分钟的完整曲目"
  },
+ "n-f1431258df": {
+  "research_notes": "使用 Python 3.10 或更高版本，从包含 pyproject.toml 和 configs/ 的目录安装该仓库。\n\n选择 NAR 3.5B 或 AR 2.5B 模型，并为 16 步检查点选择 nft，或为 2 步检查点选择 dmdr。\n\n运行 longcat-audiodit infer，并指定文本和输出 WAV 路径；若要进行语音克隆，则添加提示音频及其转录文本。\n\n如需适配，请安装 train 额外依赖，并使用共享训练入口，配合特定模式的 NAR 或 AR 预设。\n\n追求质量时使用 nft，追求低步数推理时使用 dmdr；它们是不同的完整检查点，而不是同一权重目录上可互换的标志。\n\n进行语音克隆时，需同时提供参考音频及其对应的转录文本；若只做纯文本合成，请在批处理元数据中将两个提示字段都留空。\n\n每次训练运行都使用新的输出路径，并通过 --resume 恢复训练，以便还原优化器状态、EMA 和训练步数。",
+  "summary": "LongCat-AudioDiT2 发布了开放权重、推理代码以及用于双语扩散文本转语音的 PEFT LoRA 训练代码，其中包括一种新的块自回归变体。",
+  "title": "LongCat-AudioDiT2 开源 TTS 模型发布"
+ },
  "n-f180785bd4": {
   "summary": "RedsMiniMaxOutpaint 是一款用于视频外绘（outpainting）的 ComfyUI 节点，现已发布。该节点基于 MiniMax H3、Ref2VA 和 ReFrameVideo LoRA 构建，包含带宽高比预设和裁剪功能的画布编辑器、最多三张参考图像、自动 token 预算计算、用于长视频的滑动窗口、Turbo 与标准两种模式、实时生成预览，以及内置的模型下载器。",
   "title": "RedsMiniMaxOutpaint：基于 MiniMax H3 的全新 ComfyUI 视频外绘节点"
@@ -10485,6 +10658,10 @@
   "research_notes": "需要 NVIDIA GPU（6GB 及以上显存）和 Windows 系统；专为逆向分析爆款视频的钩子与结构模式而设计。",
   "summary": "一款本地 Web 应用，用于借助 TRIBE v2 行为推断模型分析 Meta 视频广告。它将原始的脑部响应预测转换为可视化的审阅格式，以帮助优化视频结构和创意钩子。",
   "title": "TRIBE Review MVP"
+ },
+ "n-f9f0aa16b8": {
+  "summary": "OpenAI 推出的新款 GPT-6.3 Astra 模型视觉能力全面升级，可处理视频和音频，并更好地理解其中的内容。此次提升面向处理图像、视频、3D 和游戏的多媒体创作者。",
+  "title": "OpenAI 发布 GPT-6.3 Astra，视频和音频视觉能力提升"
  },
  "n-fa20c037cc": {
   "summary": "Mistral AI 发布了两款与 NVIDIA 联合开发的开源模型：Mistral 5 Nano（NemoChonk Nano，总参数 95B，激活参数 7B）和 Mistral 5 Flash（NemoChonk Flash，总参数 422B，激活参数 24B）。Mistral 称 Nano 是目前每美元智能表现最佳的选择，并且可在单块 NVIDIA Hopper GPU 上运行；Flash 在体积小 33% 的情况下，性能与近期的 DeepSeek、GLM 和 Qwen 模型相当。两款模型的标价分别为 Flash $0.21/$0.6、Nano $0.105/$0.3，预训练在 NVIDIA DSX AI Factory 上完成。",
