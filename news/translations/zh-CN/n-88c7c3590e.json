@@ -1,0 +1,11 @@
+{
+ "id": "n-88c7c3590e",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "将共享输入内容（文本、文档、音频或视频，单次请求不超过 256K token 限制）提交至 Gemini Decisions API，目标模型为 gemini-decision-2。\n\n针对同一共享输入上下文，每轮最多附加 1,000 个封闭式问题，格式可为是/否、多项选择或评分标准。\n\n直接使用单次 prefill 过程返回的概率指标，输入费用为每 1M 输入 token $0.10，输出 token 不收费（$0）。\n\n将多个相关的封闭式检查（最多 1,000 个是/否、多项选择或评分标准问题）合并到一次请求中，基于同一共享上下文，使输入在一次 prefill 过程中处理，且不产生输出 token 费用。\n\n在需要校准概率的确定性分类、路由、合规检查和评分标准打分场景中使用 Gemini Decision 2，而非开放式生成式推理。",
+ "source_sha256": "22337c837c68a02cd0a82ec6457ab2cf9a25585ccd5aa9ebddd2daac96e8397c",
+ "summary": "Gemini Decision 2 是 Google DeepMind 推出的非生成式封闭式问题模型，面向希望替代自回归文本分类器的开发者。它在一次 prefill 过程中评估共享的文本、文档、音频和视频输入，并针对最多 1,000 个预定义的是/否、多项选择或评分标准问题返回概率。限制与指标：每次请求最多 256K 输入 token，Decision Index 得分 79，API 延迟 120-170 ms，每 1M 输入 token 收费 $0.10，输出免费。经核实的结论：该模型专为在大型多模态上下文中进行低延迟选项选择而构建。",
+ "title": "Google 发布 Gemini Decision 2，用于基于概率的选项选择",
+ "translated_at": "2026-12-19",
+ "translation": "machine"
+}
