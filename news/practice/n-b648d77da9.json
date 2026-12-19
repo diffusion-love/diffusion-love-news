@@ -1,0 +1,6 @@
+{
+ "schema_version": "practice-note-v1",
+ "news_id": "n-b648d77da9",
+ "title": "In practice",
+ "text": "T-Decision-1 is used as a single-forward-pass classifier: you pass context, a question and a list of 2 to 256 allowed answers, and the model returns the chosen option with calibrated probabilities instead of generated text. Per the authors, the family runs 2-5x cheaper than generation at comparable quality. On one H100 in BF16, reported throughput ranges from about 6 requests per second for the 27B to about 112 for the 0.8B; FP8 and GGUF quantizations are also published. The reported gains come from the authors' own benchmark (T Decision Index), so results on other tasks are not established by these reports. Training changes that affect behavior include bidirectional attention in the full-attention layers and a CE + Brier loss for calibration."
+}

@@ -1,0 +1,6 @@
+{
+ "schema_version": "practice-note-v1",
+ "news_id": "n-bbf621e536",
+ "title": "In practice",
+ "text": "T-Decision-1 models are used as classifiers rather than text generators: you pass context, a question and a list of 2 to 256 allowed answers, and the model returns the chosen option with calibrated probabilities from a single forward pass. The 27B model runs at about 6 requests per second on one H100 in BF16, and the 0.8B at about 112. FP8 and GGUF builds are also published. Training used bidirectional attention in the full-attention layers and a CE + 0.5 x Brier loss to improve calibration. In one test, plain SFT without reasoning outperformed GRPO-distilled training. Benchmark figures, including the T Decision Index results, have not been independently verified."
+}
