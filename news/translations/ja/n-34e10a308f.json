@@ -1,0 +1,11 @@
+{
+ "id": "n-34e10a308f",
+ "lang": "ja",
+ "model": "qwen3.5-9b",
+ "research_notes": "ComfyUI/custom_nodes に https://github.com/pytraveler/YuE2-ComfyUI.git をクローンし、ComfyUI の埋め込み Python 実行ファイルを使用して requirements.txt から依存関係をインストールしてください（tiktoken および llama-cpp-python などのオプションのプリビルトホイールを含む）。\n\n互換性のある YuE2-3B モデルの重みを ComfyUI の models ディレクトリにダウンロードし、ComfyUI を再起動して YuE2 ノードを利用可能にします。\n\nYuE2 Write Song を使用してセクションタグ付きの歌詞をドラフト作成するか、YuE2 Transcribe / Load MIDI を使用して参照オーディオまたは MIDI 入力を転記します。\n\nPiano-Roll Score Editor で記号的な ABC 記法のメロディとコードを点検・調整し、任意の LoRA アダプターを適用して YuE2 Generate Song を実行します。\n\n生成された楽曲を YuE2 Edit Track ノードを使用してリファインし、完全な再生成なしにセグメントを再録、カット、移動、または拡張します。\n\n既存の楽曲の編集には、28 レイヤーの YuE2-3B モデルを使用した YuE2 Import Audio を使用するか、Smart Replace を適用して個々の単語を再生成するか、または歌詞、音符、コード、リズムの自動認識に続いてトラック編集を行うためのワークフロー #13 をロードします。\n\ntiktoken およびオプションのプリビルト llama-cpp-python ホイールなどの Python 依存関係を、グローバルインタプリタではなく ComfyUI の埋め込み Python 環境に requirements.txt からインストールします。\n\nオーディオをレンダリングする前に Piano-Roll Score Editor で記号的なメロディとコードを点検・修正し、完全な楽曲の再生成ではなく局所的な修正のために YuE2 Edit Track 操作（再録、カット、移動、拡張）を使用します。\n\nYuE2 Generate Song を実行する前に、YuE2 Write Song を使用して [Verse]、[Chorus]、[Bridge]、[Outro] などの明示的なセクションタグで歌詞を構成します。",
+ "source_sha256": "801aaf7dc27f674a2e0d2fb74694bc3cebf6ece53751b1f479ba299fbbfd565b",
+ "summary": "YuE2-ComfyUI v0.22.0 は、既存の楽曲の編集に 28 レイヤーの YuE2-3B モデルを使用した YuE2 Import Audio、既存のオーディオ内の個々の単語の再生成に Smart Replace、トラック編集前の歌詞、音符、コード、リズムの自動認識にワークフロー #13、および Retake 時の小節選択の修正を追加しました。",
+ "title": "YuE2-ComfyUI v0.22.0 にオーディオインポート、Smart Replace、およびワークフロー #13 を追加",
+ "translated_at": "2026-12-19",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-4e0cc43371",
+ "lang": "id",
+ "model": "qwen3.5-9b",
+ "research_notes": "Periksa kartu model DeepSeek-V4.1-Flash-1214 dan unduh bobot terbuka (552B total MoE Sparse-Attention dengan 8B parameter input aktif dan 16B parameter output aktif, konteks 1M, dan dukungan multimodal gambar/teks).\n\nPeriksa pembaruan API DeepSeek untuk parameter endpoint dan dukungan pemanggilan alat paralel saat mengintegrasikan model melalui API yang dihosting.\n\nUntuk inferensi lokal atau klaster privat, perbarui SGLang untuk mencakup kendala 22-ahli di seluruh 19 lapisan routing agar prompt pendek tidak memicu token liar atau restart di tengah kalimat.\n\nTerapkan beban kerja DeepSeek V4.1 Flash 1214 yang di-host sendiri atau di klaster privat pada rilis SGLang yang diperbaiki yang memblokir token non-BOS dari diarahkan ke 22 ahli yang terpengaruh di seluruh 19 lapisan sebelum melayani prompt pengguna pendek.\n\nGunakan pemanggilan alat paralel untuk alur kerja pemrograman multi-langkah dan penggunaan komputer untuk mengurangi putaran agen dan latensi tugas end-to-end tanpa membesarkan jumlah token output.",
+ "source_sha256": "0173f238f9b3d8add0ad6e2a81406cac3e2b90c27a4b9e7a02a2d171abc7b710",
+ "summary": "Perbaikan runtime SGLang meredam cacat routing MoE pada tingkat bobot di DeepSeek V4.1 Flash 1214 yang memicu token liar dan restart prematur pada prompt pendek non-reasoning dengan memblokir token non-beginning-of-sequence dari memilih 22 ahli yang terpengaruh di seluruh 19 lapisan.",
+ "title": "Perbaikan runtime SGLang mengatasi cacat routing prompt pendek DeepSeek V4.1 Flash 1214",
+ "translated_at": "2026-12-19",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-33cf0b9d82",
+ "lang": "ja",
+ "model": "qwen3.5-9b",
+ "research_notes": "Foundry Nuke 用の LTX AlphaGen v2 Nuke ノード統合をインストールし、ソースプレートをロードします（ACEScg ワークフローに対応）。\n\n特定のオブジェクトをターゲットにするために、大まかな SAM マスクまたはキーフレームの輪郭を提供し、オプションで Crop ノードを挿入してサブ領域を個別に処理します。\n\nローカル GPU を使用せずに LTX API を介して処理するには AlphaGen Cloud を選択するか、ComfyUI を介して LTX-2.5 Alpha-Gen IC-LoRA を実行するには AlphaGen Local を選択します。\n\n生成されたグレースケールアルファチャンネルまたはプリマルチプライド EXR 出力を Nuke のノードグラフから取得し、コンポジット処理に使用します。\n\n混雑したシーン全体でガイドなしのセグメンテーションを実行するのではなく、大まかな SAM マスクまたはキーフレームの輪郭を使用して意図した前景の被写体を抽出します。\n\nプレートの一部のみを抽出する必要がある場合、フルフレームのマット処理を実行するのではなく、Crop ノードを使用して局在したサブ領域を個別に処理します。\n\nComfyUI または LTX API バックエンドとのプレートおよび生成されたアルファまたは EXR 出力の交換時に、Nuke のカラーパイプライン（例：ACEScg）を同期します。",
+ "source_sha256": "d2cc19e6991f8a5f4a1961f0e677b054a6c04e2fde4a24d351dab2aee5c60645",
+ "summary": "LTX AlphaGen の背後にある LTX-2.5 マッティングパイプラインは、専門的な Alpha-Gen IC-LoRA に依存しています。これは、髪、煙、ガラス、およびモーションブラー用のグレースケールアルファチャンネルまたはプリマルチプライド EXR シーケンスを出力し、Foundry Nuke ACEScg コンポジットパイプラインをサポートします。",
+ "title": "LTX AlphaGen Nuke ノードは、髪、煙、およびガラス用のアルファマットを出力します",
+ "translated_at": "2026-12-19",
+ "translation": "machine"
+}
