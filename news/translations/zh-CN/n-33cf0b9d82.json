@@ -1,0 +1,11 @@
+{
+ "id": "n-33cf0b9d82",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "为 Foundry Nuke 安装 LTX AlphaGen v2 Nuke 节点集成，并加载源素材（支持 ACEScg 工作流）。\n\n提供粗略的 SAM 蒙版或关键帧轮廓以锁定特定对象，并可选择插入 Crop 节点，单独处理子区域。\n\n选择 AlphaGen Cloud，通过 LTX API 处理，无需本地 GPU；或选择 AlphaGen Local，通过 ComfyUI 运行 LTX-2.5 Alpha-Gen IC-LoRA。\n\n在 Nuke 的节点图中获取生成的灰度 alpha 通道或预乘 EXR 输出，用于合成。\n\n使用粗略的 SAM 蒙版或关键帧轮廓隔离目标前景主体，而不是在人群密集的场景中运行无引导的分割。\n\n当只需提取画面的一部分时，使用 Crop 节点单独处理局部子区域，而不是对整个画面运行全帧抠像。\n\n在与 ComfyUI 或 LTX API 后端交换素材及生成的 alpha 或 EXR 输出时，保持 Nuke 色彩管线（例如 ACEScg）的一致。",
+ "source_sha256": "d2cc19e6991f8a5f4a1961f0e677b054a6c04e2fde4a24d351dab2aee5c60645",
+ "summary": "LTX AlphaGen 背后的 LTX-2.5 抠像管线依赖于专用的 Alpha-Gen IC-LoRA。它可为头发、烟雾、玻璃和运动模糊输出灰度 alpha 通道或预乘 EXR 序列，并支持 Foundry Nuke 的 ACEScg 合成管线。",
+ "title": "LTX AlphaGen Nuke 节点输出用于头发、烟雾和玻璃的 alpha 蒙版",
+ "translated_at": "2026-12-19",
+ "translation": "machine"
+}
