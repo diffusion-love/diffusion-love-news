@@ -1,0 +1,6 @@
+{
+ "schema_version": "practice-note-v1",
+ "news_id": "n-409e1588d1",
+ "title": "In practice",
+ "text": "Qwen4-35B-A3B can run on a single consumer GPU when quantized: one report ran it on an RTX 3060 with 12 GB VRAM and 16 GB RAM at a 262K context, with the 20B N-gram embedding table loaded from SSD and the vision projector on CPU, reaching about 44 tokens/s generation. Another reported Unsloth GGUF quants (3-bit) fitting in 18 GB RAM, and a UD-IQ4_XS build on an RTX 3090 at 256K context reaching roughly 320 tokens/s on code. Long-context memory is lower because only 10 of 40 layers keep a KV cache; the native NVFP4 KV cache on Hopper/Blackwell uses about 3.6 times less memory than BF16. Reported speeds come from specific runtimes (SGLang, llama.cpp forks) and quantizations, so check your own setup before relying on them."
+}

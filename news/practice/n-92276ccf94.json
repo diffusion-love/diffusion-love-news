@@ -1,0 +1,6 @@
+{
+ "schema_version": "practice-note-v1",
+ "news_id": "n-92276ccf94",
+ "title": "In practice",
+ "text": "Qwen4-35B-A3B runs with llama.cpp-compatible GGUF quants (Unsloth Dynamic builds are available), and reported setups include a 12 GB VRAM / 16 GB RAM machine with the n-gram embedding table (about 11.5 GB) offloaded to SSD, plus a 1M-token context window that can be reduced to 256k in practice. Reported speeds are about 44 tok/s generation and 780 tok/s prompt processing on an RTX 3060, and about 320 tok/s on an RTX 3090 with a UD-IQ4_XS quant at 256k context, but these numbers come from single runs with different forks and settings. The KV cache is kept only for the attention layers, and the vision projector can run on CPU so it does not consume VRAM. Treat the quoted speeds as indicative and benchmark your own quant and context length before relying on them."
+}
