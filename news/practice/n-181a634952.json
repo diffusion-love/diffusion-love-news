@@ -1,0 +1,6 @@
+{
+ "schema_version": "practice-note-v1",
+ "news_id": "n-181a634952",
+ "title": "In practice",
+ "text": "DWD replaces the VAE decoder with a separate linear head that predicts final pixels at the last sampling step; the sampling head stays unchanged. Only the last transformer blocks and the two heads are fine-tuned, using a pixel loss on the new head and an L2 anchor on the original one, so the trajectory and image for a given seed barely change. Reported gains are on Wan2.1 14B (less detail distortion and flicker, 23% lower deformation error) and comparable quality on FLUX.2 klein, with training at 350 H100-hours versus 1100 for AsymFlow. No code has been released yet, so these figures cannot be reproduced or checked against settings."
+}
