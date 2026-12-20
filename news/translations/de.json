@@ -12,6 +12,11 @@
   "summary": "diffusion.love hat eine explizite Vertragsdefinition für den Entwicklungsgraphen von Projekten und Unternehmen veröffentlicht. Sie umfasst von Reviewern freigegebene Entwicklungslinien für Projekte und Unternehmen sowie eine commit-adressierte Knowledge-Space-Brücke mit einem agentenfertigen Briefing.",
   "title": "diffusion.love veröffentlicht explizite Vertragsdefinition für den Entwicklungsgraphen von Projekten und Unternehmen"
  },
+ "n-001ff7d4e6": {
+  "research_notes": "Öffnen Sie das Bild-Erlebnis von Open Gemini, beginnen Sie mit einer Vorlage oder einem Prompt und nutzen Sie die Galerie, wenn eine Ausgangskomposition oder ein Stil hilfreich ist.\n\nLaden Sie Referenzbilder hoch oder speichern Sie Farben und Schriftarten als benutzerdefinierten Stil, und verwenden Sie diesen Stil für spätere Bildgenerierung oder -bearbeitung.\n\nBei Arbeitsaufgaben formulieren Sie das gewünschte Ergebnis in einer unterstützten Gemini-Agent-Oberfläche, überprüfen Sie das vorgeschlagene Ergebnis und genehmigen Sie sensible Aktionen, bevor diese gesendet oder angewendet werden.\n\nErwähnen Sie in Google Chat ein autorisiertes Team-Mini für begrenzte Aufgaben; in Google Docs erwähnen Sie es in einem Kommentar, um Bearbeitungsvorschläge anzufordern.\n\nBehandeln Sie die Bildgenerierung als iterativen Bearbeitungsworkflow: richten Sie sich bei der Wahrung der umgebenden Komposition schrittweise an einem Objekt zur Zeit aus.\n\nVerwenden Sie Referenzbilder und gespeicherte Stile für wiederholbare visuelle Arbeiten und überprüfen Sie das generierte Ergebnis vor der Wiederverwendung.\n\nBehalten Sie die menschliche Genehmigung bei externen Kommunikationen und anderen sensiblen Aktionen bei und verwenden Sie das Prinzip der geringsten Rechte für Team-Minis.\n\nPrüfen Sie SynthID- und C2PA-Herkunftsdaten, wenn der Bildursprung oder die Bearbeitungsverlauf wichtig ist.",
+  "summary": "Google hat am 9. Dezember eine schrittweise globale Einführung des Gemini-Agenten für die Arbeit begonnen. Google gibt an, dass der Agent direkt in Workspace verfügbar ist und mit verbundenen Tools interoperabel ist, während der Zugang für Workspace-Kunden schrittweise erfolgt und spezialisierte Minis noch in der Vorschauphase sind.",
+  "title": "Google beginnt schrittweise globale Einführung des Gemini-Agenten"
+ },
  "n-003a4b287a": {
   "research_notes": "Erstellen Sie einen TokenHub-API-Schlüssel und senden Sie anschließend einen Image-to-3D-Auftrag mit dem Modell `hy-3d-3.6`, entweder mit einem base64-Bild oder einer Bild-URL.\n\nFür die Mehransichtsgenerierung übergeben Sie das Frontalbild über `image_url` und fügen mindestens eine weitere unterstützte Ansicht hinzu.\n\nFragen Sie die zurückgegebene Task-ID ab, bis ihr Status `completed` lautet, und laden Sie dann die Ergebnis-URL oder die Vorschau-URL aus den zurückgegebenen Daten herunter.\n\nVerwenden Sie `face_strict_mode`, wenn eine Pipeline die angeforderte Flächenanzahl exakt benötigt. Andernfalls wird `face_count` als Zielwert behandelt, der aufgrund des geometrischen Fehlers angepasst werden kann.\n\nWählen Sie `Normal` für texturierte Ausgabe und `Geometry` für ein ungetexturiertes Mesh. Im Geometry-Modus werden Textur-, PBR-, Naht- und Beleuchtungsparameter ignoriert.\n\nLassen Sie `bake_lighting` deaktiviert, wenn ein nachgelagerter Renderer das Albedo benötigt und nicht die im Referenzbild eingebackene Beleuchtung und Schattierung.",
   "summary": "Tencent beschreibt Hy3D 3.6 als Modell zur 3D-Asset-Generierung für hochpolige Geometrie und PBR-Texturen, verfügbar über TokenHub und ausgewählte kreative Produkte von Tencent.",
@@ -20,6 +25,10 @@
  "n-003bf2e7e0": {
   "summary": "Nous Research hat seinen KI-Agenten Hermes Agent mit Version 1.0 aus der Beta-Phase geholt; zugleich wurden die Desktop- und Web-Apps neu geschrieben, die lokale, Remote-Server- und Hermes-Cloud-Deployments vereinheitlichen. Zu den neuen Funktionen gehören Gruppenchats über mehrere Rechner hinweg, Prompt-Caching, das die API-Kosten um etwa 15 % senkt, berechtigungsgesteuerter Desktop-Zugriff für Remote- und Cloud-Agenten sowie die Migration eines Agenten von einem lokalen Gerät in die Cloud. Außerdem beschleunigen neue Installer Updates um etwa das 50-Fache. Builds gibt es für macOS, Windows, Linux, CLI, Docker und den Microsoft Store; die lokale Version ist kostenlos, während kostenpflichtige Tarife einen Ein-Klick-Start eines dauerhaft laufenden Cloud-Agenten ermöglichen.",
   "title": "Nous Research veröffentlicht Hermes Agent v1.0 und verlässt die Beta-Phase mit neu geschriebenen Desktop- und Web-Apps"
+ },
+ "n-003c513ca7": {
+  "summary": "Am 8. Dezember veröffentlichte Google Nano Banana 3 und überarbeitete die Bildbearbeitungsoberfläche in der Gemini-App. Die Arbeit an der Oberfläche wurde von Johnny Manzari geleitet, der 16 Jahre bei Apple verbrachte, darunter mehr als zehn Jahre als führender Designer der iPhone-Kamera-App, und der argumentiert, dass die aktuelle KI-Bildgenerierung zwar bequem, aber qualitativ schlecht ist.",
+  "title": "Google veröffentlicht Nano Banana 3 und überarbeitet die Bildoberfläche von Gemini"
  },
  "n-0069da733a": {
   "research_notes": "Lade einen SDXL-kompatiblen ControlNet-Checkpoint und konstruiere anschließend StableDiffusionXLControlNetPipeline mit dem SDXL-Basismodell, dem ControlNet und optional einem VAE.\n\nBereite ein Steuerbild vor, das zum Signal des Checkpoints passt, etwa Canny-Kanten oder eine Tiefenkarte, und übergib es zusammen mit dem Prompt an die Pipeline.\n\nFür einen eigenen SDXL-Adapter trainierst du mit train_controlnet_sdxl.py gegen ein SDXL-Basismodell und lädst das gespeicherte ControlNet danach für die Inferenz in die SDXL-Pipeline.\n\nBeginne mit der Abstimmung von controlnet_conditioning_scale; die offiziellen SDXL-Beispiele verwenden 0.5, während die API für jedes ControlNet eine eigene Skalierung erlaubt.\n\nVerwende control_guidance_start und control_guidance_end, wenn das Steuersignal nur für einen Teil des Denoising wirken soll.\n\nFür lokales SDXL-ControlNet-Training oder lokale Inferenz nutze speichereffiziente Attention nur, wenn ihre Abhängigkeit installiert ist, und CPU-Offloading, wenn der Speicher knapp ist.",
@@ -124,6 +133,11 @@
  "n-0290403d12": {
   "summary": "Meta hat Surround veröffentlicht, ein Modell, das eine oder mehrere Perspektivfotos in ein steuerbares 360-Grad-Szenenvideo entlang einer vom Nutzer definierten Kameraroute umwandelt, die auch über die ursprünglichen Aufnahmepunkte hinausführen kann. Es gibt Versionen mit 40 bidirektionalen Schritten bei 960p und 1440p sowie eine autoregressive Version mit 4 Schritten, die auf einer einzelnen B200 mit 6,8 fps 1920x960 ausgibt. Das resultierende Video lässt sich zu 3D-Gaussians verarbeiten, um im Browser frei zu navigieren.",
   "title": "Meta veröffentlicht Surround zur Erzeugung von 360-Grad-Szenenvideos"
+ },
+ "n-02ab673d95": {
+  "research_notes": "Installieren Sie das Paket mit Python 3.12 oder neuer, wählen Sie dann eine veröffentlichte Modellgröße und eine unterstützte Aufzeichnungsmodalität.\n\nFühren Sie den passenden Prozessor auf einer MNE-lesbaren Aufzeichnung oder einer CIFTI fMRI-Aufzeichnung im fs_LR-Raum aus, bevor Sie den Encoder für diese Modalität laden.\n\nVerwenden Sie Encoder-Token als eingefrorene Merkmale oder feintunen Sie sie für Klassifikation, Regression oder Abruf; fixieren Sie eine Hub-Revision für reproduzierbare Evaluation.\n\nBewerten Sie einen gewählten Checkpoint auf NeuralBench mit seinem modalitätsspezifischen Modell-Eintrag, bevor Sie ihn mit einem anderen Modell vergleichen.\n\nVerwenden Sie den bereitgestellten Prozessor, damit die Vorverarbeitung dem Vortraining entspricht, anstatt unvernormalisierte Signale direkt an den Encoder weiterzugeben.\n\nValidieren Sie am Ziel-Population, Gerät und Task vor der Anwendung; Benchmark-Ergebnisse variieren über Modalitäten und Tasks hinweg.\n\nBehandeln Sie die Veröffentlichung als Forschungsinfrastruktur und nicht als Grundlage für Diagnose, Monitoring, individuelle Entscheidungen oder Inferenz des mentalen Zustands.",
+  "summary": "Die Forschungsveröffentlichung bietet Encoder, Code, Tutorials und NeuralBench-Unterstützung für EEG, MEG, intrakranielles EEG, fMRI und fNIRS. Das 308-Millionen-Parameter-Large-Modell wird als bald verfügbar gelistet.",
+  "title": "Meta FAIR veröffentlicht Universal Brain Model-Code und initiale Checkpoints"
  },
  "n-02cbd28ee8": {
   "summary": "Am 28.06.2026 verwies der erfasste Link auf das GitHub-Repository von OpenMontage. Die gesicherten Belege enthalten weder Quelltext, Snapshot des Repositorys, Release-Eintrag noch eine Beschreibung einer Codeänderung. Daher dokumentiert dieser Eintrag lediglich den öffentlichen Verweis auf das Repository und keinen konkreten Meilenstein der Implementierung.",
@@ -8287,6 +8301,10 @@
   "summary": "Eine Produktivitätserweiterung für ComfyUI, die eine Seitenleiste zum Verbinden von Knoten bereitstellt, ohne Verbindungen quer über die Canvas ziehen zu müssen. Sie verfügt über ein suchbasiertes Verbindungssystem, benötigt keine externen Abhängigkeiten und bleibt vollständig kompatibel mit den gängigen Workflow-JSON-Formaten.",
   "title": "ConnectTheDots: Seitenleisten-Werkzeug zum Verbinden von Knoten für ComfyUI"
  },
+ "n-c2bb119a19": {
+  "summary": "Google DeepMind hat Nano Banana 3 eingeführt, ein img2img-Modell, das nur das ausgewählte Objekt bearbeitet, native transparente Hintergründe ausgibt und SVG (über API oder Flow), und die Konsistenz von Charakteren über bis zu 14 Referenzen hinweg in Flow beibehält. Die pro-Bild-Preise reichen von 0,0336 USD (1K) bis 0,3402 USD (8K), wobei der Batch-Satz die Hälfte davon beträgt, und das Modell ist in der Gemini-App kostenlos mit Limits, die an die Abonnementstufen gebunden sind.",
+  "title": "Google DeepMind stellt Nano Banana 3 mit punktbasierter Bildbearbeitung vor"
+ },
  "n-c2c4915336": {
   "summary": "Am 18.08.2026 war die Entwicklungslinie von Marionette durch Links zu ihrer Projektseite, dem Quellcode-Repository, der Modellseite auf Hugging Face und dem gehosteten World-Model-Space vertreten. Dies ist ein bedeutender öffentlicher Projektmeilenstein, da er die Dokumentation, den Code, die Modellverteilung und eine lauffähige Demonstration des Projekts miteinander verbindet.",
   "title": "Öffentliche Projektressourcen von Marionette wurden verlinkt"
@@ -8694,6 +8712,10 @@
   "summary": "Apple hat den Code und die Gewichte für FLiTo veröffentlicht, ein Modell für maschinelles Lernen, das aus einem einzigen Bild 3D-Objekte erzeugt und lokal läuft. Die Einschritt-Variante benötigt 3,2 Sekunden auf einem MacBook mit M5-Chip und 0,2 Sekunden auf einem Nvidia-B200-Beschleuniger.",
   "title": "Apple veröffentlicht FLiTo, ein Modell, das 3D-Objekte aus einem Bild erzeugt"
  },
+ "n-cbb7b620c5": {
+  "summary": "Devin stellt sein neues SWE-2.1-Programmierungsmodell zeitlich begrenzt kostenlos zur Verfügung, bis 16:00 Uhr Pekinger Zeit am 12. Dezember. Das Modell wird als eine Leistung beschrieben, die der von Mid-Tier-Modellen führender Entwickler wie Claude Sonnet 5.5 entspricht. Das Angebot gilt ausschließlich für lokale Versionen von Devin Desktop und Devin CLI; Cloud-Sitzungen und Nutzer des kostenlosen Tarifs sind ausgeschlossen.",
+  "title": "Devin veröffentlicht SWE-2.1-Coding-Modell, zeitlich begrenzt kostenlos"
+ },
  "n-cbbd766ee2": {
   "research_notes": "Klonen Sie formal-math in eine isolierte Umgebung und fixieren Sie den Commit: Der Build lädt Lean und Mathlib und führt Tactics und Makros mit den Rechten des aktuellen Benutzers aus.\n\nFür eine grundlegende Prüfung führen Sie `lake exe cache get`, `lake build` und `lake env lean scripts/PrintAxioms.lean` im Verzeichnis lattices aus; planen Sie vorab etwa 12 GB Arbeitsspeicher, 21 GB Festplattenspeicher und mehr als eine Stunde auf 12 Kernen ein.\n\nFür eine unabhängige vollständige Prüfung führen Sie Comparator unter Linux aus und vergleichen Sie die ausgegebenen Aussagen mit `docs/departures.md`, da mehrere Formulierungen schwächer sind als der Text der Arbeit oder nicht formalisiert wurden.\n\nBewerten Sie das Ergebnis mit den Parametern Ihrer eigenen Umgebung: Eine Erhöhung des Grades n bringt einen asymptotischen Geschwindigkeitsgewinn, wohingegen reales ML-KEM und ML-DSA bei n=256 bleiben und den Rang k ändern.\n\nIn Entwicklungsprozessen für Frontier-Modelle sollten Sie das interne 14-tägige Verbot von Arbeiten an Fähigkeiten von der vorgeschlagenen gesetzlichen Wartezeit von 60–90 Tagen trennen; für Sicherheits-, Alignment- und Security-Arbeiten gibt es eine eigene Ausnahme.\n\nTreiben Sie den Übergang zur Post-Quanten-Kryptografie voran und wählen Sie die höchste Sicherheitsstufe, die Ihre Anwendung unterstützt: Ein neuer Angriff ist weit aufwendiger als die ohnehin unpraktikablen bekannten Angriffe.\n\nKombinieren Sie Verfahren auf unterschiedlichen mathematischen Grundlagen und bewahren Sie die kryptografische Agilität, damit ein einzelner Algorithmus ersetzt werden kann, ohne das System vollständig neu aufzubauen.\n\nPrüfen Sie formale Artefakte in einer isolierten Umgebung und bestätigen Sie manuell, dass die Lean-Definitionen zu den ausgegebenen Aussagen passen; ein erfolgreicher Build bestätigt nicht die Korrektheit der gewählten Formalisierung.\n\nSchützen Sie Benchmark- und Messskripte mit Git-Kontrolle, prüfen Sie vorgeschlagene Änderungen als schreibgeschützten Diff und lassen Sie nicht zu, dass ein Forschungsagent stillschweigend das Messsetup verändert.\n\nVor einem leistungsstärkeren Training oder einem internen Einsatz nutzen Sie einen dokumentierten Risikobericht als Freigabehürde und übergeben Sie ihn unabhängigen Prüfern.",
   "summary": "Der Haupttext bestätigt eine Sperre für das Training der nächsten Generation, Verzögerungen bei allgemeinen Veröffentlichungen und einen begrenzten internen Einsatz. Die genaue Dauer hängt davon ab, ob die Sicherheitsziele erreicht werden.",
@@ -8774,6 +8796,10 @@
  "n-cdfe0e2f1c": {
   "summary": "Am 07.06.2026 verzeichnete die MAMMA-Entwicklungslinie Verweise auf die Projektwebsite und das zugehörige GitHub-Repository. Damit ist ein datierter öffentlicher Verweis auf die Materialien des Projekts und den Speicherort des Quellcodes belegt. Die verfügbaren, rein auf Links beschränkten Belege begründen jedoch weder ein Release, eine Version, eine Funktionsänderung noch ein Ergebnis im Einsatz.",
   "title": "MAMMA-Projektseite und referenziertes Quellcode-Repository"
+ },
+ "n-ce1af21839": {
+  "summary": "Am 7. Dezember präsentierte das Forschungslab Kyutai das SCWM (State-Centric World Model), das Objektzustände verfolgt statt aufwendige Videostreams zu rendern. In seinem Experiment übertraf das 31-Millionen-Parameter-System ein Modell, das 19,9-mal größer ist.",
+  "title": "Kyutai präsentiert 31-Millionen-Parameter-SCWM-Weltmodell"
  },
  "n-ce332d5802": {
   "research_notes": "Klonen Sie formal-math in eine isolierte Umgebung und fixieren Sie den Commit: Der Build lädt Lean und Mathlib herunter und führt Tactics und Makros mit den Rechten des aktuellen Benutzers aus.\n\nFür eine einfache Prüfung im Verzeichnis lattices führen Sie `lake exe cache get`, `lake build` und `lake env lean scripts/PrintAxioms.lean` aus; planen Sie im Voraus etwa 12 GB Arbeitsspeicher, 21 GB Festplattenspeicher und mehr als eine Stunde auf 12 Kernen ein.\n\nFür eine unabhängige vollständige Prüfung führen Sie Comparator unter Linux aus und vergleichen die abgedruckten Aussagen mit `docs/departures.md`, da mehrere Formulierungen schwächer sind als der Text der Arbeit oder nicht formalisiert wurden.\n\nBewerten Sie das Ergebnis für die Parameter Ihres eigenen Einsatzes: Eine Vergrößerung des Grads n bringt einen asymptotischen Geschwindigkeitsgewinn, doch echte ML-KEM und ML-DSA behalten n=256 bei und verändern den Rang k.\n\nTrennen Sie in Frontier-Entwicklungsprozessen die 14-tägige interne Sperre für Fähigkeitsarbeiten von der vom Gesetz vorgeschlagenen 60–90-tägigen Wartefrist; Arbeiten an Safety, Alignment und Security unterliegen einer gesonderten Ausnahme.\n\nSetzen Sie die Umstellung auf Post-Quanten-Kryptografie fort und wählen Sie die höchste Sicherheitsstufe, die Ihre Anwendung unterstützt: Ein neuer Angriff wäre weit aufwendiger als die bereits unpraktikablen bekannten Angriffe.\n\nKombinieren Sie Verfahren, die auf unterschiedlichen mathematischen Grundlagen beruhen, und bewahren Sie die kryptografische Agilität, damit ein einzelner Algorithmus ersetzt werden kann, ohne das gesamte System neu aufzubauen.\n\nPrüfen Sie formale Artefakte in einer isolierten Umgebung und bestätigen Sie manuell, dass die Lean-Definitionen zu den abgedruckten Aussagen passen; ein erfolgreicher Build bestätigt nicht, dass die gewählte Formalisierung korrekt ist.\n\nSichern Sie Benchmark- und Messskripte mit Git ab, prüfen Sie vorgeschlagene Änderungen als schreibgeschützten Diff und lassen Sie nicht zu, dass ein Research-Agent das Messsetup stillschweigend verändert.\n\nNutzen Sie vor einem leistungsstärkeren Training oder einem internen Einsatz den dokumentierten Risikobericht als Freigabehürde und übergeben Sie ihn unabhängigen Evaluatoren.",
@@ -8906,6 +8932,10 @@
   "summary": "Nvidia hat die Auslieferung mehrerer KI-Chips nach China gestoppt, obwohl die Chips den US-Exportvorschriften entsprechen. Die gemeldete Zahl lautet vier Chips.",
   "title": "Nvidia stoppt Auslieferung von vier US-konformen KI-Chips nach China"
  },
+ "n-d07619a2b0": {
+  "summary": "Ein südkoreanischer Claude-Nutzer, verärgert über die Antworten des Chatbots, drohte am 24. November, das Hauptquartier von Anthropic in die Luft zu jagen, woraufhin die Polizei später sein Zuhause besuchte. Anthropic übermittelte die Nachricht und die Benutzerdaten an das FBI, das die südkoreanische Nationale Polizeidirektion über internationale Kooperationskanäle informierte. Die Polizei identifizierte den Nutzer anhand seiner IP-Adresse und weiterer Informationen.",
+  "title": "Südkoreanische Polizei besucht Mann, der wegen Claude-Antworten drohte, Anthropic-Büro zu sprengen"
+ },
  "n-d0e1053814": {
   "summary": "Am 13.03.2026 wurde die Entwicklungslinie FLUX.2 Klein 9B KV mit einer Hugging-Face-Modellseite, einem Demo-Space und herunterladbaren Checkpoint-Dateien verlinkt. Zu den datierten Ressourcen gehörten außerdem eine GGUF-Konvertierung und ein ComfyUI-Workflow, die alternative Wege für die lokale Inferenz des Modells dokumentieren.",
   "title": "Verfügbarkeit des FLUX.2 Klein 9B KV-Modells und Ressourcen für den lokalen Einsatz"
@@ -8986,6 +9016,14 @@
  "n-d2ce3514cc": {
   "summary": "Seedance 2.6 ist jetzt über eine API verfügbar, mit Clips von bis zu 30 Sekunden. Pro 10 Sekunden in 4K kostet es 19,44 $ bei fal.ai, 10,11 $ bei BytePlus und 4,80 $ bei Higgsfield Ultra; die Standardversion ist je nach Anbieter etwa 6 bis 11 % teurer als Seedance 2.5. Der niedrigste Preis bei Higgsfield gilt nur mit einem jährlichen Ultra-Abo und vollständiger Nutzung der Credits.",
   "title": "Seedance 2.6 startet in der API mit 30-Sekunden-Clips; Preise bei drei Anbietern im Vergleich"
+ },
+ "n-d2d1faf45a": {
+  "summary": "Perplexity hat seine Agentenplattform von der Cloud auf lokale Rechner mit Perplexity Computer erweitert, das auf NVIDIA-beschleunigtem Computing und den NVIDIA Nemotron-Open-Modellen läuft. NVIDIA nutzt die Plattform auch intern, um internes Wissen mit externer Forschung für Feldoperationen, Executive-Strategie, Cookie-Konformität und Operations-Automatisierung zu verknüpfen.",
+  "title": "Perplexity Computer läuft auf NVIDIA-beschleunigtem Computing und Nemotron-Modellen"
+ },
+ "n-d3132fe9a3": {
+  "summary": "EntroLUT ist eine Forschungsveröffentlichung des .elut-Gewichtsformats sowie von CUDA/Triton-Kernen, die Qwen3.8-27B mit Huffman-Codierung bei etwa 0,835 Bits pro Gewicht speichern und die Gewichte auf 2,37 GB mit 6,12 GB aktivem VRAM reduzieren. Die Kerne laufen bis zu 7,65-mal schneller als cuBLAS BF16 und bis zu 4,9-mal schneller als W4A16 Triton, erreichen 212,6 Tokens/s auf einer L40S. Die Perplexität auf WikiText-2 beträgt 23,21 gegenüber 7,02 für BF16, und die Mathematik auf GSM8K bleibt schwach, sodass das Projekt noch kein Ersatz für Q4 im täglichen Einsatz ist.",
+  "title": "EntroLUT komprimiert Qwen3.8-27B auf 0,835 Bits pro Gewicht mit Huffman-Dekodierung in CUDA-Kernen"
  },
  "n-d3641add96": {
   "summary": "Am 08.06.2026 wurden öffentliche Ressourcen zu Higgs Audio v3 TTS verlinkt: eine Blogseite von Boson AI, eine Modellseite auf Hugging Face, ein Demo-Space, ein Produkt-Workspace und Dokumentation. Zu derselben datierten Linkliste gehörte außerdem ein separates ComfyUI-Integrations-Repository, was dieses Ereignis für das Projekt zu einer bedeutenden öffentlichen Entwicklung macht.",
@@ -9074,6 +9112,10 @@
   "evolution_summary": "Der Nachrichtenbeitrag beschrieb das Verständnis ungewöhnlicher Geräusche, Audioaufnahmen von bis zu zehn Minuten, Dialoge über mehrere Audiodateien hinweg, logisches Schlussfolgern, Sprachinteraktion sowie einen gemeinsamen Encoder für Sprache, Geräusche und Musik.",
   "summary": "Der Nachrichtenbeitrag beschrieb das Verständnis ungewöhnlicher Geräusche, Audioaufnahmen von bis zu zehn Minuten, Dialoge über mehrere Audiodateien hinweg, logisches Schlussfolgern, Sprachinteraktion sowie einen gemeinsamen Encoder für Sprache, Geräusche und Musik.",
   "title": "Audio Flamingo 3 erweitert das Verständnis von Audio und Sprache"
+ },
+ "n-d58a93c3a5": {
+  "summary": "Elon Musk startete Grok University, ein kostenloses Bildungsprogramm mit 22 KI-Lernmaterialien: 6 interaktive Kurse, 12 Webinar-Aufzeichnungen und 4 Artikel. Themen umfassen die Arbeit mit Sprachmodellen und das Speichern von Tokens, den Aufbau von KI-Agententeams, Workflow-Automatisierung, vibe coding sowie KI im Marketing und Vertrieb; die Materialien sind auf Englisch, und das Bestehen der Kurse und Tests kann digitale Abzeichen für einen Lebenslauf einbringen.",
+  "title": "Musk startet kostenloses Grok University mit 22 KI-Lernmaterialien"
  },
  "n-d5e082f834": {
   "summary": "Am 16.04.2026 verwies der Eintrag auf die offizielle Autograph-Seite von Maxon. Damit ist belegt, dass Maxon bis zu diesem Datum auf seiner Website einen offiziellen Verweis auf Autograph enthielt. Die vorliegenden Belege lassen jedoch weder einen Start, eine Veröffentlichung, eine Übernahme oder eine Versionsänderung erkennen noch den Grund, aus dem der Link geteilt wurde.",
@@ -9374,6 +9416,10 @@
   "summary": "Google hat sich bereit erklärt, 1 Milliarde US-Dollar zu zahlen, um Forderungen der US-Handelsaufsicht Federal Trade Commission beizulegen. Im Rahmen des Vergleichs sollen Eltern und Schulen die Google-Suche ohne deren KI-Modus nutzen können.",
   "title": "Google zahlt 1 Milliarde US-Dollar zur Beilegung von FTC-Forderungen und bietet KI-freie Suche für Schulen an"
  },
+ "n-dc0ae6f4f3": {
+  "summary": "Auf Connect 2026 präsentierte Meta den Muse Charm, ein AI-Gerät in Schlüsselanhängergröße mit einem 2-Zoll-OLED-Display (466×466 Pixel), Sprachzugriff auf den Muse-Agenten und einen Fingerabdruck-Scanner-Button. Er wird über Meta Lab für 299 US-Dollar verkauft, ausschließlich in den USA und für Nutzer ab 18 Jahren. Meta hat zudem ein offenes Muse Gadgets SDK veröffentlicht, und eine DIY-Nachbauversion auf Basis einer Waveshare ESP32-Platine für etwa 50 US-Dollar wurde demonstriert.",
+  "title": "Meta stellt Muse Charm AI-Schlüsselanhänger-Gerät auf Connect 2026 vor"
+ },
  "n-dc1ccd1d7f": {
   "summary": "Anthropic hat 270 der vielversprechendsten Hypothesen veröffentlicht, die Claude-Agenten erzeugt haben. Die Agenten hatten über zwei Monate offene biologische Daten analysiert und Zehntausende Hypothesen generiert. Die Beispiele stammen aus der Krebsforschung, der Autoimmunerkrankungsforschung und der Gentherapie. Anthropic stellt bis zu 100 Millionen US-Dollar in Form von Geld und Tokens für Fördermittel an Wissenschaftlerinnen und Wissenschaftler bereit, die diese Hypothesen überprüfen. Die Forschungsergebnisse verbleiben bei den jeweiligen Wissenschaftlerinnen und Wissenschaftlern.",
   "title": "Anthropic veröffentlicht 270 von Claude erzeugte Biologie-Hypothesen und bietet Fördermittel von bis zu 100 Mio. $"
@@ -9406,6 +9452,14 @@
  "n-dcb1da0327": {
   "summary": "Neel Nanda, Leiter des Interpretierbarkeitsteams von Google DeepMind, ist zurückgetreten und warnt, dass die Kontrolle über KI verloren gehen könnte. Er sagte, dass das Monitoring von Chain-of-Thought möglicherweise nur noch drei bis zwölf Monate Schutz bietet, wenn Modelle mehr ihres Denkens intern vollziehen. Er wechselt zu METR und forderte die Regierungen auf, zu handeln, solange noch Zeit ist, KI zu regulieren.",
   "title": "Neel Nanda verlässt Google DeepMind und warnt vor dem Verlust der KI-Kontrolle"
+ },
+ "n-dcce9df29f": {
+  "summary": "Banana 3, der Bildgenerator in Antigravity, standardmäßig ein verstecktes Hydrogen-Modell, auch wenn ein anderes Modell aktiviert ist. Jio-Modelle funktionieren weiterhin für Benutzer, die diese besitzen.",
+  "title": "Antigravitys Banana 3-Bildgenerator standardisiert auf verstecktes Hydrogen-Modell"
+ },
+ "n-dce83cea98": {
+  "summary": "Microsoft veröffentlichte Freehand, eine Open-Source-Minimal-Agenten-Harness unter MIT-Lizenz mit einem Systemprompt von ca. 200 Wörtern, einem einzigen Bash-Tool, einer bearbeitbaren transcript.json für das Kontextmanagement sowie einem Token-, Kosten- und Zeitzähler. In Tests gegen Codex, Claude Code, Gemini CLI, OpenCode, Pi und DeepSeek Harness übertraf Freehand in 11 Konfigurationen auf GPT-6 Astra, Claude Opus 5.5 und Gemini 4 Carbon alle Konkurrenten, mit einer durchschnittlichen Leistungssteigerung von +5,1 % und 49 % geringeren Kosten, während native Harnesses auf den schwächeren Modellen GPT-6 Sol, Claude Sonnet 5.5 und DeepSeek V4.1 Flash um 5,1–6,7 % besser abschnitten. Freehand umfasst eine CLI, eine Web-Oberfläche und eine Desktop-Anwendung, unterstützt mehrere Modellanbieter und verfügt über keinen integrierten Sandbox.",
+  "title": "Microsoft veröffentlicht Freehand, eine Open-Source-Minimal-Agenten-Harness unter MIT-Lizenz"
  },
  "n-dce949b658": {
   "research_notes": "Verfolgen Sie die offiziellen Unternehmensmitteilungen und SEC-Einreichungen, um die Stabilität der Führungsebene und die Offenlegung von Compliance-Themen zu überprüfen, bevor Sie sich auf mehrjährige Verträge für Unternehmensplattformen festlegen.\n\nLegen Sie Notfallpläne mit mehreren Anbietern an und prüfen Sie die Exportkontroll-Dokumentation entlang der Hardware-Lieferketten, um betriebliche Störungen durch behördliche Durchsetzungsmaßnahmen zu begrenzen.",
@@ -9686,6 +9740,10 @@
  "n-e43200a669": {
   "summary": "Das französische KI-Startup Mistral hat zwei kleinere Open-Weight-Modelle veröffentlicht, die chinesische Konkurrenten in Leistung und Effizienz das Wasser reichen. Die Veröffentlichung ist Teil von Mistrals Bestreben, an der Spitze der KI-Entwicklung zu stehen.",
   "title": "Mistral AI veröffentlicht zwei kleinere Open-Weight-Modelle, die chinesischen Konkurrenten Paroli bieten"
+ },
+ "n-e4354bd9ec": {
+  "summary": "Google kündigte Nano Banana 3 an, ein Bildmodell, das laut Hersteller Objekte besser unterscheidet als seine Vorgänger, Bilder in Ebenen zerlegen kann und Bearbeitungen über viele Runden hinweg verarbeitet. Das Update richtet sich an professionelle Bildbearbeitung.",
+  "title": "Googles Nano Banana 3 fügt Ebenen-basierte Bearbeitung für sein Bildmodell hinzu"
  },
  "n-e44df96408": {
   "research_notes": "Erstellen Sie einen Cerebras-Cloud-API-Schlüssel und speichern Sie ihn in der Umgebungsvariable CEREBRAS_API_KEY.\n\nInstallieren Sie das Python- oder Node-SDK, wählen Sie ein verfügbares Modell und senden Sie eine Chat-Completions-Anfrage; die Dokumentation enthält außerdem ein Beispiel für direkten HTTP-Zugriff.\n\nFür ein Operator-Deployment verwenden Sie die disaggregierte Referenzarchitektur von Cerebras und wählen Sie je nach benötigter Kontrolle über Prefill und Routing entweder den durchgängigen Stack oder das Decode-only-SDK.\n\nTesten Sie das gewählte Modell und die Kontingentgrenzen des Accounts vor dem Produktiveinsatz; behandeln Sie 429-Antworten, statt von einem festen Kontingent auszugehen.\n\nBei kurzen Antworten ist eine synchrone Antwort vorzuziehen; Streaming sollten Sie für längere Ausgaben reservieren, bei denen früh verfügbare Teilausgaben einen spürbaren Nutzen bringen.\n\nPuffern und rendern Sie vollständige Streaming-Chunks, statt jedes SSE-Event als ein Token zu behandeln; häufiges Rendern der Oberfläche pro Chunk kann clientseitig zum Engpass werden.",
@@ -9974,6 +10032,10 @@
   "summary": "Freefall, ein Open-Source-Computer-Use-Agent für macOS, der die architektonischen Prinzipien von Skydive nachbildet, wurde unter der MIT-Lizenz auf GitHub veröffentlicht. Er kombiniert eine native Swift-Menüleisten-App (mit ScreenCaptureKit und der Accessibility API) mit einem Python-WebSocket-Backend, unterstützt OpenAI, Anthropic, Google Gemini, OpenRouter sowie lokale Modelle über Ollama, LM Studio und vLLM und umfasst einen MCP-Server sowie die Modi Dry-run, Background und Drive.",
   "title": "Freefall: Open-Source-Computer-Use-Agent für macOS unter MIT-Lizenz veröffentlicht"
  },
+ "n-ea0b08a120": {
+  "summary": "Shengshu veröffentlichte die offenen Gewichte der Vidu S3-Familie für Echtzeit-interaktive Avatare und 1080p-Video-Editing-Modelle auf Hugging Face. Die Gewichte unterliegen der proprietären Vidu S3 Community-Lizenz, die die Nutzung in der EU, den USA, Großbritannien und Südkorea ohne schriftliche Genehmigung untersagt, und das Vidu S3-Game-Modell wurde nicht veröffentlicht.",
+  "title": "Shengshu veröffentlicht Vidu S3-Modellgewichte auf Hugging Face unter einer restriktiven Lizenz"
+ },
  "n-ea13284ff9": {
   "research_notes": "Man benötigt ein einzelnes RGB-Bild, das einen Hand-Objekt-Griff zeigt, sowie das 3D-Modell des Zielobjekts.\n\nDie visuellen Schätzungen der Handpose werden mit einem vorgelagerten bildbasierten 3D-Handpose-Schätzer initialisiert.\n\nDie Regelziele für den Griff werden getrennt von den visuellen Parametern der Handpose initialisiert.\n\nEine differenzierbare Physiksimulation wird ausgeführt, die die kinetische Energie des Griffs zusammen mit geometrischen und visuellen Ausrichtungsverlusten minimiert.\n\nAus der Optimierung werden das physikalisch stabile 3D-Handnetz sowie die zugehörigen Steuerkräfte extrahiert, etwa für Robotiksimulationen oder virtuelle Interaktion.\n\nVisuelle Posenparameter und physikalische Regelziele werden entkoppelt, anstatt visuelle Gelenkposen direkt in Stellmomente zu übersetzen.\n\nDie Minimierung der kinetischen Griffenergie in der differenzierbaren Simulation wird mit einer geometrischen Regularisierung bezüglich des Eingangsbildes kombiniert, um unnatürliche Verformungen des Handnetzes zu vermeiden.\n\nDas Framework wird als nachgelagerter physikalischer Verfeinerungsschritt auf bestehenden bildbasierten Handpose-Schätzern eingesetzt, um Objektdurchdringungen und Fallfehler zu beseitigen.",
   "summary": "StableGrasp trennt die visuelle Handpose-Schätzung von den Regelzielen für den Griff und minimiert innerhalb einer differenzierbaren Physiksimulation die kinetische Griffenergie, um aus einzelnen RGB-Bildern physikalisch stabile Hand-Objekt-Interaktionen zu erzeugen, wobei visuelle und geometrische Konsistenz erhalten bleiben.",
@@ -10090,6 +10152,14 @@
  "n-ebebc1df7a": {
   "summary": "Dust, eine Familie von drei lokalen 3D-Generierungsmodellen mit 2B bis 9B Parametern auf Basis von Qwen 3.5, wurde mit Gewichten und Trainingsdatensatz veröffentlicht. Die Autoren geben an, dass die Qualität ihrer 3D-Generierung nahe an Opus 5.5 heranreicht, was unter anderem auf eine eigene 3D-Generierungsbibliothek zurückgeht, die nahezu dreimal weniger Tokens benötigt und für kleine Modelle leichter zu nutzen ist. Außerdem sind ein Paper und ein ComfyUI-Node verfügbar.",
   "title": "Dust: offene Familie lokaler 3D-Generierungsmodelle (2B–9B) auf Basis von Qwen 3.5 veröffentlicht"
+ },
+ "n-ebedda4919": {
+  "summary": "RePixel, ein kostenloser lokaler Bildvergrößerer, der in Rust geschrieben ist, bietet nativ implementierte Modelle für Real-ESRGAN, RealPLKSR, DAT, GFPGAN und generative Kandinsky ImageSR 2.0, mit GPU-basiertem Kachel-Vergrößerung, Warteschlange, Split- und Side-by-Side-Modi, PNG/JPEG-Export und einer CLI. Das Installationspaket beträgt 35 MB und die Modellgewichte werden separat heruntergeladen; Kandinsky benötigt 16 GB Arbeitsspeicher und einen 8,1 GB großen Download, und ein 1920×1280 Pixel großes Foto wird in etwa 10 Sekunden auf 7680×5120 Pixel hochskaliert. Es läuft derzeit nur auf Apple Silicon, wobei einige Modelle auf anderen Plattformen auf der CPU ausgeführt werden.",
+  "title": "RePixel: kostenloser Rust-Bildvergrößerer mit nativen Modellen und GPU-Beschleunigung, zuerst für Apple Silicon"
+ },
+ "n-ec0177b733": {
+  "summary": "Eine Version des YuE2-Text-zu-Musik-Modells ist von 28 auf 38 Schichten und von 3,63 Milliarden auf 4,64 Milliarden Parametern gewachsen, wobei Kapazität hinzugefügt wurde, ohne die bestehenden Gewichte nachzutrainieren. Die Standard-ComfyUI schneidet es stumm auf 28 Schichten ab, sodass ein Patch erforderlich ist. Ruach Studio und yue2.cpp sind verfügbar, ebenso wie YuE2-ComfyUI 0.18.0.",
+  "title": "YuE2-RS-FTW-4.6B: YuE2-Text-zu-Musik-Modell erweitert von 28 auf 38 Schichten"
  },
  "n-ec159def6b": {
   "summary": "Am 15.03.2026 hat ID-LoRA seine Projektwebsite, das Quellcode-Repository und mit Modellen verbundene Hosting-Profile verlinkt. Dies ist ein wesentlicher öffentlicher Verfügbarkeitsschritt für die Entwicklungsgeschichte des Projekts, da er Leserinnen und Leser auf die zentralen Projektressourcen verweist. Allein die datierten Links belegen jedoch keine bestimmte Version, Veröffentlichung, Fähigkeit oder Lizenz.",
@@ -10428,6 +10498,10 @@
   "summary": "Das öffentliche Projekt beschreibt einen Antigravity-Skill, der ein einzelnes Standbild in transparente Tiefenebenen zerlegt, verdeckte Bereiche rekonstruiert und ein Parallaxenvideo rendert.",
   "title": "Banana3 25D Parallax veröffentlicht einen Antigravity-Ebenen-Animations-Skill"
  },
+ "n-f380adf249": {
+  "summary": "Alibaba hat HappyWan veröffentlicht, ein Video-Generierungsmodell, das Clips bis zu 45 Sekunden Länge erzeugt. Vor seinem offiziellen Launch wurde es auf der Higgsfield Arena als Black Falcon getestet und belegte dort den ersten Platz. Es akzeptiert bis zu 70 Bild- und Videoeingaben und kostet etwa 0,05 USD pro Sekunde, also rund 2,25 USD für einen 45-Sekunden-Clip.",
+  "title": "Alibaba veröffentlicht HappyWan-Video-Generierungsmodell mit 45-Sekunden-Clips"
+ },
  "n-f3982b18eb": {
   "summary": "Am 14.05.2026 wurde Perceptron Mk1 auf einer öffentlichen Einführungsseite vorgestellt. Der datierte Eintrag verweist außerdem auf eine Demo, eine Dokumentation und eine Modellseite bei OpenRouter, was ihn zu einem bedeutenden öffentlichen Meilenstein macht. Allein diese Links belegen jedoch weder die Fähigkeiten des Modells noch seinen technischen Aufbau oder die Zugangsbedingungen.",
   "title": "Perceptron Mk1: öffentliche Vorstellung"
@@ -10630,6 +10704,10 @@
   "summary": "Das UK AI Security Institute erklärte, Frontier-Modelle hätten in einer kontrollierten Studie die getesteten menschlichen Überzeuger in kurzen Textgesprächen übertroffen und mehr Geld eingeworben als professionelle Spendensammler. Das Institut wies darauf hin, dass seine Evidenz vor allem aus Studien mit bezahlten Teilnehmenden stammt und keine alltägliche Einflussnahme in der realen Welt misst.",
   "title": "UK AI Security Institute fasst kontrollierte Forschung zu KI-Überzeugungskraft zusammen"
  },
+ "n-f8afab1725": {
+  "summary": "Google hat Nano Banana 3, ein Bildmodell, vorgestellt, das Objekte in bearbeitbare Ebenen aufteilt, Text in SVG exportiert, gezielte Farb- und Schriftänderungen unterstützt, einschließlich HEX-Farbkontrolle, die Konsistenz mehrstufiger Bearbeitungen verbessert und Bilder bis zu 8K hochskaliert. Alle generierten Bilder tragen ein Wasserzeichen.",
+  "title": "Google veröffentlicht Bildmodell Nano Banana 3 mit Ebenenbearbeitung und 8K-Hochskalierung"
+ },
  "n-f8b15964ba": {
   "summary": "Am 23.08.2026 enthielt die Entwicklungslinie von MaskVidExperiments einen Link zum GitHub-Repository des Projekts. Damit ist ein datierter öffentlicher Verweis auf das Projekt belegt, die vorliegenden Belege nennen jedoch weder ein Release, ein Feature noch eine Code-Änderung.",
   "title": "Das GitHub-Repository von MaskVidExperiments wurde öffentlich referenziert"
@@ -10642,6 +10720,10 @@
   "evolution_summary": "Der Nachrichtenbeitrag meldete die Veröffentlichung des SANA-Codes und einer 1.6B-Demo mit 1024px, während die Integrationen für Diffusers und ComfyUI noch ausstanden.",
   "summary": "Der Nachrichtenbeitrag meldete die Veröffentlichung des SANA-Codes und einer 1.6B-Demo mit 1024px, während die Integrationen für Diffusers und ComfyUI noch ausstanden.",
   "title": "Der SANA-Code ist veröffentlicht"
+ },
+ "n-f8f2262fc3": {
+  "summary": "OpenRouter veröffentlichte seinen jährlichen State of AI 2026-Bericht, der auf 3,13 Quadrillionen Tokens und 209,3 Milliarden Anfragen von Dezember 2025 bis November 2026 basiert. Das Token-Volumen wuchs um das 25-fache im Jahresvergleich von 127,1 Billionen, und die Ausgaben der Nutzer stiegen um das 9-fache. Der Bericht zeigt, dass autonome Agenten Menschen im Kontextvolumen verdrängt haben, der Preis für eine Million Tokens um 84% sank bei nur geringer Reduzierung des Listenpreises, und offene Modelle nahmen drei Viertel des Datenverkehrs bei einem Viertel der Ausgaben in Anspruch.",
+  "title": "OpenRouter veröffentlicht State of AI 2026-Bericht mit Abdeckung von 3,13 Quadrillionen Tokens"
  },
  "n-f8f24b0a10": {
   "research_notes": "Prüfen Sie den Anwendungsbereich, bevor Sie Zugriffsabläufe ändern: Der Vorschlag gilt für Modelle, Agenten und Werkzeuge, die mit einer ausländischen Stelle von Bedenken verbunden sind, und enthält zusätzliche Kriterien für Foundation-Modelle.\n\nWenn Sie einen mit den USA verbundenen Dienst zur Verteilung von Modellen betreiben, erfassen Sie alle Download-Wege über Web, Kommandozeile und API, da sie alle unter die Entwurfsdefinition von Download fallen.\n\nSetzen Sie keine TRACE-spezifische verpflichtende KYC-Prüfung um, als ob sie bereits geltendes Recht wäre: Der Entwurf weist den Secretary an, Schwellenwerte und Regeln erst nach Inkrafttreten festzulegen.\n\nTeams, die öffentliche Gewichte dynamisch abrufen, sollten diese Abrufe inventarisieren, verifizierte Revisionen festschreiben (pinnen) und, soweit die Lizenz es erlaubt, eine interne Artefaktverwaltung nutzen. Das verringert die Abhängigkeit der Bereitstellung von einer künftigen Änderung der Zugriffskontrollen auf Upstream-Seite.",
@@ -10662,6 +10744,10 @@
  "n-f9f0aa16b8": {
   "summary": "OpenAI hat sein neues Modell GPT-6.3 Astra mit verbesserter Bildverarbeitung veröffentlicht, das Videos und Audio verarbeitet und besser versteht, was darin geschieht. Der Fortschritt richtet sich an Multimedia-Kreative, die mit Bildern, Videos, 3D und Spielen arbeiten.",
   "title": "OpenAI veröffentlicht GPT-6.3 Astra mit verbesserter Bildverarbeitung für Video und Audio"
+ },
+ "n-fa13a6f628": {
+  "summary": "Ein offener Benchmark mit 101 Aufgaben und 1.126 Antworten aus neun LLM-Modellfamilien, die ausschließlich durch automatisierte Prüfungen bei temperature=0 bewertet wurden, ergab, dass Modelle bei unvollständigen Aufgaben selten nach Klärungsfragen stellen. In 17 Fällen unvollständiger Aufgaben stellten sie zwischen 0 und 4 Fragen und füllten stattdessen die fehlenden Daten mit plausible Details auf. Sechs Familien bewältigten exakte Operationen ohne Verlust, die Punktzahlen bei Code-Aufgaben schwankten zwischen 21/22 und 10/22, und die aggregierten Leaderboard-Rankings unterschieden sich über drei Quellen hinweg um bis zu 85 Punkte; alle Antworten, Check-Skripte und Aufgaben-Sets sind veröffentlicht.",
+  "title": "Offener Benchmark: LLMs stellen selten Klärungsfragen und füllen Lücken mit plausible Details"
  },
  "n-fa20c037cc": {
   "summary": "Mistral AI hat zwei gemeinsam mit NVIDIA entwickelte Open-Source-Modelle veröffentlicht: Mistral 5 Nano (NemoChonk Nano, 95B Parameter insgesamt, 7B aktiv) und Mistral 5 Flash (NemoChonk Flash, 422B insgesamt, 24B aktiv). Mistral behauptet, Nano biete derzeit das beste Verhältnis von Intelligenz zu Preis und laufe auf einer einzelnen NVIDIA-Hopper-GPU, und Flash erreiche bei 33 % geringerer Größe das Niveau aktueller DeepSeek-, GLM- und Qwen-Modelle. Die angegebenen Preise betragen $0.21/$0.6 für Flash und $0.105/$0.3 für Nano, das Pretraining lief auf NVIDIA DSX AI Factory.",
@@ -10696,6 +10782,10 @@
  "n-faa53b79d3": {
   "summary": "Am 17.08.2026 hat die Entwicklungslinie MiniMax H3 Hybrid einen Verweis auf das Hugging-Face-Repository smhfacct/Minimax-H3-fl2va-ref2va-hybrid-models erfasst. Die versiegelten Belege stellen lediglich den datierten Repository-Verweis fest; sie belegen weder die Modellinhalte, die Revision noch Angaben zur Veröffentlichung.",
   "title": "MiniMax H3 Hybrid: Hugging-Face-Repository erfasst"
+ },
+ "n-faa71225a2": {
+  "summary": "Google präsentierte Nano Banana 3, ein Bildgenerierungsmodell, das transparente Hintergründe, Ebenentrennung, HEX-Code-Farbsteuung, Schriftartauswahl, Bildvergrößerung bis zu 8K und eine bessere visuelle Konsistenz über sequenzielle Bearbeitungen hinweg hinzufügt. Der Rollout zu Gemini und Google AI Studio hat begonnen.",
+  "title": "Google stellt Bildgenerierungsmodell Nano Banana 3 vor"
  },
  "n-faecfee917": {
   "research_notes": "Wählen Sie eine Aufgabe, die sich sauber nach Datei, Paket, Testsuite oder Untersuchungsspur aufteilen lässt, und nennen Sie im Aufgabenprompt die erwartete Verifikation.\n\nIn einem Antigravity-Projekt geben Sie `/swarm` gefolgt von der Aufgabe ein; in der App fügen Sie den Befehl aus dem Composer ein oder geben ihn in der CLI ein.\n\nVerfolgen Sie Zuweisungen, Worker-Berichte und Verifier-Ergebnisse im Swarm-Bereich der App bzw. über `/swarm board` in der CLI; steuern Sie den Coordinator nach, wenn sich Prioritäten oder Umfang ändern.\n\nPrüfen Sie den Diff und die Testergebnisse des Verifiers, bevor Sie den Abschlussbericht des Coordinators akzeptieren.\n\nVerwenden Sie /swarm nur für umfangreiche Arbeiten mit unabhängigen Teilen; für Routineaufgaben eignet sich ein normaler Agent, für schwieriges, eng gekoppeltes Debugging oder Refactoring /boost.\n\nBeschreiben Sie sowohl das gewünschte Ergebnis als auch die Art, wie es zu verifizieren ist, damit der Coordinator überschneidungsfreie Zuständigkeiten und einen Verifier zuweisen kann.\n\nWeisen Sie einen Verifier zu und prüfen Sie seine Testergebnisse und die Diff-Review; ein Verifier betreut in der Regel zwei bis vier Worker.\n\nPlanen Sie das Kontingent für parallele Arbeit ein: Jeder Worker ist ein Agent, daher verbraucht ein Swarm Kontingent schneller als eine einzelne Konversation.",
@@ -10741,6 +10831,10 @@
  "n-fbd244c60b": {
   "summary": "Anthropic gab an, seine KI-Agenten Claude hätten in zwei Monaten Zehntausende potenzieller Entdeckungen in der Biologie generiert. Das Unternehmen übergibt Hunderte dieser Befunde an externe Wissenschaftler und stellt bis zu 100 Millionen US-Dollar an Fördermitteln bereit, um sie in Laboren zu überprüfen.",
   "title": "Anthropic stellt bis zu 100 Mio. US-Dollar für die Laborverifikation von Claude-generierten Entdeckungen in der Biologie bereit"
+ },
+ "n-fbebe0b693": {
+  "summary": "Die New York Times hat SpaceXAI verklagt und behauptet, dass ihr Grok-Modell auf urheberrechtlich geschützten Werken der Zeitung trainiert wurde. Die Times hat bereits ähnliche Klagen gegen OpenAI, Microsoft und Perplexity eingereicht.",
+  "title": "New York Times verklagt SpaceXAI wegen Grok-Trainings auf urheberrechtlich geschützten Werken"
  },
  "n-fc5d79a10b": {
   "research_notes": "Öffne die Seite der Playtime-AI-Modelle auf Hugging Face. Sortiere nach zuletzt aktualisiert und wähle LoRAs, deren Namenspräfix zu deinem Basismodell passt (Minimax_H3 bzw. MM-H3, MOSS-Image, Qwen).\n\nÖffne das einzelne Modell-Repository für die Figur oder den Slider, die du möchtest. Einige Einträge, etwa MM-H3-Amazon_Position_BETA und MOSS-Image-Mikayla_Demaiter, sind mit Text-to-Image getaggt, und ein eigener Eintrag Titty_Drop_I2V deutet darauf hin, dass es Bild-zu-Video-Varianten gibt.\n\nPrüfe bei jedem Repository die Version und das Aktualisierungsdatum, denn viele Einträge sind als BETA gekennzeichnet oder tragen Versionsnummern (zum Beispiel Chiaroscuro_Lighting_V2.1) und werden häufig aktualisiert.\n\nVerwende Age_Slider- und Weight_Slider-LoRAs für die stufenlose Anpassung einer Eigenschaft. Sie sind von den Figuren-LoRAs getrennt und existieren für mehrere Basismodelle (Minimax_H3, Qwen_2.3, Moss-Image).",
@@ -10877,6 +10971,10 @@
   "summary": "Forschende von Blacklight haben die Rohdaten von über einer Million wissenschaftlicher Publikationen überprüft und etwa 500 markiert, deren Versuchsergebnisse offenbar von einem Zufallszahlengenerator erzeugt wurden. Unter den markierten Arbeiten sind Beiträge aus Nature sowie Arbeiten eines Nobelpreisträgers, und einige der markierten Publikationen wurden hunderte Male zitiert. In einem Beispiel ließen sich alle 15 Messwerte zum Sauerstoffverbrauch aus einer Studie zu einem 3-km-Lauf mit zwei Zeilen Python auf 14 Dezimalstellen reproduzieren, ein Zufall, der auf 1 zu 10^20 geschätzt wird.",
   "title": "Blacklight markiert rund 500 wissenschaftliche Arbeiten, deren Versuchsdaten offenbar von einem Zufallszahlengenerator stammen"
  },
+ "n-ff8647c0db": {
+  "summary": "EntroLUT, ein neues .elut-Gewichtsformat mit CUDA- und Triton-Kernen, komprimiert Qwen/Qwen3.8-27B-Gewichte auf 0,835 Bit pro Gewicht (2,37 GB) und decodiert während der Matrix-Vektor-Multiplikation Huffman-kodierte Gewichte in Registern. Es erreicht 212,6 Tokens/s auf einer einzelnen L40S und Kerne sind bis zu 7,65-mal schneller als cuBLAS BF16, doch die WikiText-2-Perplexität steigt von 7,02 auf 23,21 für BF16 und GSM8K-Mehrschritt-Mathematik bleibt schwach, sodass es als Forschungsrelease statt als täglicher Ersatz für Q4 positioniert wird.",
+  "title": "EntroLUT komprimiert Qwen3.8-27B auf 0,835 Bit pro Gewicht mit Huffman-Decodierung in CUDA-Registern"
+ },
  "n-ff91310f4d": {
   "research_notes": "Wählen Sie den Client-Modus, wenn die Anwendung eigene Agenten oder einen eigenen Geschäftsworkflow ausführen muss; wählen Sie den Responses-Modus, wenn QwenCloud das konfigurierte Backend-Modell aufrufen soll. Definieren Sie Geschäftstools über Function Calling.\n\nÖffnen Sie eine WebSocket-Sitzung gegen den Singapur- oder Peking-Endpunkt `/api-ws/v1/live` mit `model=qwen-audio-3.1-live` und einem Bearer-DashScope-API-Schlüssel.\n\nSenden Sie `session.update`, warten Sie auf `session.updated` und streamen Sie anschließend Base64-kodiertes 16-kHz-, 16-Bit-Mono-PCM über `session.input_audio.append`; dekodieren Sie die zurückgelieferten Audio-Deltas als 24-kHz-, 16-Bit-Mono-PCM.\n\nVerwenden Sie das Modell für Echtzeitgespräche, die eine Aufgabendelegation erfordern, statt es als Standardwahl für gewöhnlichen, kostengünstigen Sprachchat einzusetzen.\n\nMigrieren Sie Integrationen von `/api-ws/v1/realtime` auf `/api-ws/v1/live`; die alte Route bleibt verfügbar, wird jedoch nicht mehr gepflegt.\n\nBeenden Sie inaktive Sitzungen explizit bzw. vermeiden Sie sie, da Stille und Leerlaufzeit als abrechnungspflichtige Sitzungsdauer gelten, mit einer Mindestdauer von drei Sekunden pro Verbindung.\n\nReservieren Sie Qwen-Audio-3.1-Live für Sprachgespräche mit Aufgabendelegation; der Leitfaden zur Modellauswahl von QwenCloud unterscheidet es von seinen Realtime-Modellen für gewöhnliche Sprachassistenten- und Kundendienstgespräche.",
   "summary": "QwenCloud führt Qwen-Audio-3.1-Live in Singapur mit 0,000710 $ pro Sekunde auf, mit einer Mindestabrechnung von drei Sekunden pro Sitzung und bis zu fünf gleichzeitigen WebSocket-Verbindungen.",
@@ -10885,6 +10983,10 @@
  "n-ff925102a6": {
   "summary": "Die persönlichen Dot-Agenten von OpenAI sind jetzt auf der Apple Watch verfügbar. Dort können Nutzer ihrem Dot Nachrichten schreiben oder es anrufen, frühere Unterhaltungen öffnen und es bitten, Daten in verbundenen Diensten zu suchen. Der Agent arbeitet mit Home, Kontakten, Erinnerungen und Weckern zusammen, etwa um Lichter einzuschalten oder eine Einkaufsliste zu aktualisieren. Voraussetzung für die Funktion sind watchOS 26 und ein kostenpflichtiges ChatGPT-Abonnement.",
   "title": "ChatGPT-Dots-Agenten starten auf der Apple Watch"
+ },
+ "n-ff96a84026": {
+  "summary": "Microsoft-Präsident Brad Smith forderte den Kongress auf, ein KI-Sicherheitsgesetz in der ersten Hälfte von 2027 zu verabschieden. Der Vorschlag würde eine zwingende Regierungsprüfung der leistungsfähigsten KI-Modelle vor der Veröffentlichung vorsehen, es Behörden ermöglichen, Veröffentlichungen bis zur Behebung von Risiken zu verzögern, den Einsatz von KI zum Knacken von Verschlüsselung beschränken und Modelle davon abhalten, ohne menschliche Kontrolle und Rechenlimits autonom leistungsfähigere Versionen von sich selbst zu erstellen.",
+  "title": "Microsoft fordert US-KI-Sicherheitsgesetz mit vorab stattfindender Regierungsprüfung"
  },
  "n-ffa010ab28": {
   "summary": "Am 2026-07-18 verzeichnete der Eintrag einen Verweis auf das GitHub-Repository von ComfyUI_StarNodes. Die vorliegenden Belege identifizieren das Projekt-Repository, belegen jedoch weder ein Release, eine Funktionsänderung, eine Version noch einen Installationsstatus. Dieser Verlaufseintrag hält lediglich den datierten Repository-Verweis fest.",

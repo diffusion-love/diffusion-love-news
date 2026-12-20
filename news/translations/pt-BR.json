@@ -12,6 +12,11 @@
   "summary": "O diffusion.love publicou um contrato explícito do grafo de desenvolvimento de projetos e da empresa, incorporando linhas de desenvolvimento de projeto e de empresa aprovadas por revisores, junto com uma ponte do Knowledge Space endereçada por commit, que contém um briefing pronto para agentes.",
   "title": "diffusion.love publica contrato explícito do grafo de desenvolvimento de projetos e da empresa"
  },
+ "n-001ff7d4e6": {
+  "research_notes": "Abra a experiência de imagens do Gemini, comece a partir de um modelo ou prompt e utilize a galeria quando uma composição ou estilo inicial for útil.\n\nFaça o upload de imagens de referência ou salve cores e fontes como um estilo personalizado, e depois utilize esse estilo para geração ou edição de imagens posteriores.\n\nPara tarefas de trabalho, especifique o resultado desejado em uma superfície de agente do Gemini compatível, revise o resultado proposto e aprove ações sensíveis antes que sejam enviadas ou aplicadas.\n\nNo Google Chat, mencione um mini de equipe autorizado para trabalho delimitado; no Google Docs, mencione-o em um comentário para solicitar edições sugeridas.\n\nTrate a geração de imagens como um fluxo de trabalho de edição iterativa: foque em um objeto de cada vez quando a preservação da composição circundante for importante.\n\nUtilize imagens de referência e estilos salvos para trabalho visual repetível e, em seguida, verifique o resultado gerado antes de reutilizá-lo.\n\nMantenha a aprovação humana em comunicações externas e outras ações sensíveis, e utilize o acesso de menor privilégio para minis de equipe.\n\nVerifique as informações de proveniência do SynthID e C2PA quando a origem da imagem ou o histórico de edições for relevante.",
+  "summary": "O Google iniciou uma implantação global em fases do agente do Gemini para trabalho em 9 de dezembro. O Google afirma que o agente está disponível diretamente no Workspace e interoperável com ferramentas conectadas, enquanto o acesso de clientes do Workspace é implantado gradualmente e minis especializados permanecem em pré-visualização.",
+  "title": "Google inicia implantação global em fases do agente do Gemini"
+ },
  "n-003a4b287a": {
   "research_notes": "Crie uma chave de API do TokenHub e depois envie um job de imagem para 3D com o modelo `hy-3d-3.6`, usando uma imagem em base64 ou uma URL de imagem.\n\nPara geração multivista, forneça a imagem frontal por meio de `image_url` e adicione pelo menos outro ponto de vista suportado.\n\nConsulte o ID da tarefa retornado até que o status seja `completed`; em seguida, baixe a URL do resultado ou a URL de pré-visualização a partir dos dados retornados.\n\nUse `face_strict_mode` quando um pipeline exigir a quantidade de faces solicitada; caso contrário, trate `face_count` como uma meta que pode ser ajustada por erro geométrico.\n\nEscolha `Normal` para saída com textura e `Geometry` para uma malha sem textura; os parâmetros de textura, PBR, costuras e iluminação são ignorados no modo Geometry.\n\nMantenha `bake_lighting` desligado quando um renderizador posterior precisar do albedo, e não da iluminação e das sombras já incorporadas na imagem de referência.",
   "summary": "A Tencent descreve o Hy3D 3.6 como um modelo de geração de ativos 3D para geometria de alta contagem de polígonos e texturas PBR, disponível pelo TokenHub e em produtos criativos selecionados da Tencent.",
@@ -20,6 +25,10 @@
  "n-003bf2e7e0": {
   "summary": "O agente de IA Hermes Agent da Nous Research saiu do beta com a versão 1.0, apresentando aplicativos de desktop e web reescritos que unificam implantações locais, em servidores remotos e na Hermes Cloud. Novas capacidades incluem chats de grupo entre máquinas, cache de prompts que reduz os custos de API em cerca de 15%, acesso ao desktop controlado por permissões para agentes remotos e na nuvem, migração de um agente de um dispositivo local para a nuvem, além de instaladores que aceleram as atualizações em cerca de 50 vezes. As builds estão disponíveis para macOS, Windows, Linux, CLI, Docker e Microsoft Store; a versão local é gratuita, enquanto os planos pagos permitem o lançamento de um agente na nuvem sempre ativo com um clique.",
   "title": "Nous Research lança Hermes Agent v1.0, saindo do beta com aplicativos de desktop e web reescritos"
+ },
+ "n-003c513ca7": {
+  "summary": "Em 8 de dezembro, o Google lançou o Nano Banana 3 e redesenhou a interface de manipulação de imagens no aplicativo Gemini. O trabalho na interface foi liderado por Johnny Manzari, que passou 16 anos na Apple, incluindo mais de dez anos liderando o design do aplicativo de câmera do iPhone, e que argumenta que a geração de imagens por IA atual é conveniente, mas de baixa qualidade.",
+  "title": "Google lança Nano Banana 3 e redesenha a interface de imagens do Gemini"
  },
  "n-0069da733a": {
   "research_notes": "Carregue um checkpoint de ControlNet compatível com SDXL e construa o StableDiffusionXLControlNetPipeline com o modelo base SDXL, o ControlNet e o VAE opcional.\n\nPrepare uma imagem de controle que corresponda ao sinal do checkpoint, como bordas Canny ou um mapa de profundidade, e passe-a ao pipeline junto com o prompt.\n\nPara um adaptador SDXL personalizado, treine com train_controlnet_sdxl.py contra um modelo base SDXL e depois carregue o ControlNet salvo no pipeline SDXL para inferência.\n\nComece ajustando controlnet_conditioning_scale; os exemplos oficiais de SDXL usam 0,5, e a API permite uma escala separada para cada ControlNet.\n\nUse control_guidance_start e control_guidance_end quando o sinal de controle deve se aplicar apenas a parte da desruição.\n\nPara treino ou inferência local de ControlNet SDXL, use atenção com eficiência de memória somente quando sua dependência estiver instalada, e use CPU offload quando a memória for limitada.",
@@ -107,6 +116,11 @@
  "n-01f4b3d567": {
   "summary": "Strata, um motor de inferência da Niko1221, está disponível como instalação de um clique para executar grandes modelos de IA em Windows, Linux e Mac. É descrito como compatível com hardware da Intel, AMD, Nvidia e Apple.",
   "title": "Motor de inferência Strata executa grandes modelos de IA em hardware de consumo com instalação de um clique"
+ },
+ "n-02ab673d95": {
+  "research_notes": "Instale o pacote com Python 3.12 ou posterior, em seguida selecione um tamanho de modelo lançado e uma modalidade de gravação suportada.\n\nExecute o processador correspondente em uma gravação legível pelo MNE ou em uma gravação fMRI CIFTI no espaço fs_LR, antes de carregar o encoder para aquela modalidade.\n\nUtilize os tokens do encoder como recursos congelados ou ajuste fino (fine-tune) para classificação, regressão ou recuperação; fixe uma revisão do Hub para avaliação reprodutível.\n\nAvalie um checkpoint escolhido no NeuralBench com sua entrada de modelo específica por modalidade antes de compará-lo com outro modelo.\n\nUtilize o processador fornecido para que o pré-processamento corresponda ao pré-treinamento, em vez de passar sinais não normalizados diretamente ao encoder.\n\nValide na população-alvo, dispositivo e tarefa antes do uso; os resultados do benchmark variam entre modalidades e tarefas.\n\nTrate o lançamento como infraestrutura de pesquisa, não como base para diagnóstico, monitoramento, decisões individuais ou inferência de estado mental.",
+  "summary": "O lançamento de pesquisa fornece encoders, código, tutoriais e suporte ao NeuralBench para EEG, MEG, EEG intracraniano, fMRI e fNIRS. O modelo Large de 308 milhões de parâmetros está listado como em breve.",
+  "title": "Meta FAIR libera código do Universal Brain Model e checkpoints iniciais"
  },
  "n-02cbd28ee8": {
   "summary": "Em 2026-06-28, o link registrado apontou para o repositório do OpenMontage no GitHub. As evidências registradas não contêm texto de fonte, snapshot do repositório, registro de release nem descrição de qualquer mudança de código; por isso, isso registra a referência pública ao repositório, e não um marco específico de implementação.",
@@ -7222,6 +7236,10 @@
   "summary": "Uma extensão de produtividade para o ComfyUI que introduz uma interface em barra lateral para conectar nós sem arrastar fios pelo canvas. Possui um sistema de conexão baseado em busca, não requer dependências externas e mantém total compatibilidade com os formatos padrão de JSON de workflow.",
   "title": "ConnectTheDots: Ferramenta de Conexão de Nós na Barra Lateral para ComfyUI"
  },
+ "n-c2bb119a19": {
+  "summary": "O Google DeepMind lançou o Nano Banana 3, um modelo img2img que edita apenas o objeto selecionado, gera fundos transparentes nativos e SVG (via API ou Flow) e mantém a consistência dos personagens em até 14 referências no Flow. A cobrança por imagem varia de US$ 0,0336 (1K) a US$ 0,3402 (8K), com a taxa em lote sendo metade desse valor, e o modelo é gratuito no aplicativo Gemini, com limites vinculados aos planos de assinatura.",
+  "title": "Google DeepMind lança o Nano Banana 3 com edição de imagem em nível de ponto"
+ },
  "n-c2c4915336": {
   "summary": "Em 2026-08-18, a linha de desenvolvimento do Marionette foi representada por links para sua página do projeto, seu repositório de código, sua página de modelo no Hugging Face e um space hospedado de world-model. Trata-se de um marco público relevante, pois conecta a documentação, o código, a distribuição do modelo e uma demonstração executável do projeto.",
   "title": "Recursos públicos do Marionette foram vinculados"
@@ -7608,6 +7626,10 @@
   "summary": "A Apple publicou o código e os pesos do FLiTo, um modelo de aprendizado de máquina que gera objetos 3D a partir de uma única imagem e roda localmente. A versão de um passo leva 3,2 segundos em um MacBook com chip M5 e 0,2 segundos em um acelerador Nvidia B200.",
   "title": "A Apple lança o FLiTo, um modelo que gera objetos 3D a partir de uma única imagem"
  },
+ "n-cbb7b620c5": {
+  "summary": "O Devin disponibilizou gratuitamente por tempo limitado seu novo modelo de programação SWE-2.1, até às 16:00 (hora de Pequim) de 12 de dezembro. O modelo é descrito como tendo desempenho próximo ao de modelos de nível intermediário de desenvolvedoras líderes, como o Claude Sonnet 5.5. A oferta abrange apenas as versões locais do Devin Desktop e do Devin CLI; sessões na nuvem e usuários do plano gratuito estão excluídos.",
+  "title": "Devin libera modelo de codificação SWE-2.1, disponível gratuitamente por tempo limitado"
+ },
  "n-cbbd766ee2": {
   "research_notes": "Clone o formal-math em um ambiente isolado e fixe o commit: o build baixa o Lean e o Mathlib e executa táticas e macros com os privilégios do usuário atual.\n\nPara uma verificação básica no diretório lattices, execute `lake exe cache get`, `lake build` e `lake env lean scripts/PrintAxioms.lean`; reserve antecipadamente cerca de 12 GB de memória, 21 GB de disco e mais de uma hora em 12 núcleos.\n\nPara uma verificação completa e independente, execute o Comparator no Linux e compare as declarações impressas com `docs/departures.md`, já que várias formulações são mais fracas do que o texto do artigo ou não estão formalizadas.\n\nAvalie o resultado com os parâmetros da sua própria implantação: aumentar o grau n gera um ganho assintótico de velocidade, mas o ML-KEM e o ML-DSA reais mantêm n=256 e mudam o posto k.\n\nNos processos de desenvolvimento de fronteira, separe a proibição interna de 14 dias para trabalho de capacidades da espera de 60–90 dias proposta por lei; trabalhos de segurança, alinhamento e proteção têm uma exceção própria.\n\nContinue a transição para a criptografia pós-quântica e escolha o nível de segurança mais alto que a aplicação suporta: um novo ataque custaria muito mais do que os ataques conhecidos, já impraticáveis.\n\nCombine esquemas baseados em fundamentos matemáticos diferentes e mantenha a agilidade criptográfica, para que um algoritmo individual possa ser substituído sem reconstruir todo o sistema.\n\nVerifique os artefatos formais em um ambiente isolado e confirme manualmente que as definições do Lean correspondem às declarações impressas; um build bem-sucedido não confirma que a formalização escolhida está correta.\n\nProteja os scripts de benchmark e de medição com o Git, revise as alterações propostas como diffs somente leitura e não deixe um agente de pesquisa alterar silenciosamente a configuração de medição.\n\nAntes de treinamentos mais poderosos ou de implantação interna, use o relatório de risco documentado como portão e encaminhe-o a avaliadores independentes.",
   "summary": "O texto principal confirma o bloqueio do treinamento da próxima geração, atrasos nos lançamentos gerais e implantação interna limitada. A duração exata depende do cumprimento das metas de segurança.",
@@ -7679,6 +7701,10 @@
  "n-cdfe0e2f1c": {
   "summary": "Em 2026-06-07, a linha de desenvolvimento do MAMMA registrou links para o site do projeto e para seu repositório no GitHub. Isso estabelece uma referência pública datada aos materiais do projeto e à localização do código-fonte. As evidências disponíveis, baseadas apenas em links, não estabelecem um lançamento, versão, mudança de funcionalidade ou resultado de uso.",
   "title": "Site do projeto MAMMA e repositório de código referenciados"
+ },
+ "n-ce1af21839": {
+  "summary": "Em 7 de dezembro, o laboratório de pesquisa Kyutai apresentou o SCWM (State-Centric World Model), que rastreia estados de objetos em vez de renderizar fluxos de vídeo pesados. Em seu experimento, o sistema de 31M de parâmetros igualou um modelo 19,9 vezes maior.",
+  "title": "Kyutai apresenta modelo de mundo SCWM de 31M de parâmetros"
  },
  "n-ce332d5802": {
   "research_notes": "Clone o formal-math em um ambiente isolado e fixe o commit: o build baixa o Lean e o Mathlib e executa táticas e macros com os privilégios do usuário atual.\n\nPara uma verificação básica no diretório lattices, execute `lake exe cache get`, `lake build` e `lake env lean scripts/PrintAxioms.lean`; reserve antecipadamente cerca de 12 GB de memória, 21 GB de disco e mais de uma hora em 12 núcleos.\n\nPara uma verificação completa e independente, execute o Comparator no Linux e compare as declarações impressas com `docs/departures.md`, já que várias formulações são mais fracas do que o texto do artigo ou não estão formalizadas.\n\nAvalie o resultado para os parâmetros da sua própria implantação: crescer o grau n gera um ganho assintótico de velocidade, mas o ML-KEM e o ML-DSA reais mantêm n=256 e mudam o posto k.\n\nNos processos de desenvolvimento de fronteira, separe a proibição interna de 14 dias para trabalho de capacidades da espera de 60–90 dias proposta por lei; trabalhos de segurança, alinhamento e proteção têm uma exceção própria.\n\nContinue a transição para a criptografia pós-quântica e escolha o nível de segurança mais alto que sua aplicação suporta: um novo ataque custaria muito mais do que os ataques conhecidos, já impraticáveis.\n\nCombine esquemas baseados em fundamentos matemáticos diferentes e mantenha a agilidade criptográfica, para que um algoritmo possa ser substituído sem reconstruir todo o sistema.\n\nVerifique os artefatos formais em um ambiente isolado e confirme manualmente que as definições do Lean correspondem às declarações impressas; um build bem-sucedido não confirma que a formalização escolhida está correta.\n\nProteja os scripts de benchmark e de medição com controle do Git, revise as alterações propostas como diff somente leitura e não deixe um agente de pesquisa alterar silenciosamente a configuração de medição.\n\nAntes de treinamentos mais poderosos ou de implantação interna, use o relatório de risco documentado como portão e encaminhe-o a avaliadores independentes.",
@@ -7795,6 +7821,10 @@
   "summary": "A Nvidia suspendeu o envio de vários chips de IA para a China, mesmo que os chips estejam em conformidade com as regras de exportação dos EUA. O número relatado é de quatro chips.",
   "title": "Nvidia suspende o envio de quatro chips de IA em conformidade com os EUA para a China"
  },
+ "n-d07619a2b0": {
+  "summary": "Um usuário sul-coreano do Claude, irritado com as respostas do chatbot, ameaçou em 24 de novembro explodir a sede da Anthropic, e a polícia posteriormente visitou sua residência. A Anthropic repassou a mensagem e os dados do usuário ao FBI, que notificou a Agência Nacional de Polícia da Coreia do Sul por meio de canais de cooperação internacional. A polícia identificou o usuário por meio de seu endereço IP e outras informações.",
+  "title": "Polícia sul-coreana visita homem que ameaçou bombear o escritório da Anthropic devido às respostas do Claude"
+ },
  "n-d0e1053814": {
   "summary": "Em 2026-03-13, a linha de desenvolvimento do FLUX.2 Klein 9B KV foi vinculada a uma página de modelo no Hugging Face, a um Space de demonstração e a arquivos de checkpoint para download. Os recursos datados também incluíam uma conversão GGUF e um fluxo de trabalho do ComfyUI, documentando caminhos alternativos de inferência local para o modelo.",
   "title": "Disponibilidade do modelo FLUX.2 Klein 9B KV e recursos para uso local"
@@ -7866,6 +7896,14 @@
  "n-d2bc181ad0": {
   "summary": "Em 2026-06-13, o MiniMax M3 foi vinculado por meio de um repositório público do projeto no GitHub, de uma página de modelo no Hugging Face e da documentação de geração de texto da MiniMax. Juntas, essas referências marcam um passo público relevante no desenvolvimento, ao conectar as superfícies de código-fonte do projeto, de distribuição do modelo e de documentação de uso.",
   "title": "Projeto público, modelo e recursos de API do MiniMax M3 surgiram"
+ },
+ "n-d2d1faf45a": {
+  "summary": "A Perplexity expandiu sua plataforma de agentes da nuvem para máquinas locais com o Perplexity Computer, que roda em computação acelerada da NVIDIA e nos modelos abertos NVIDIA Nemotron. A NVIDIA também está utilizando a plataforma internamente para conectar o conhecimento interno com pesquisas externas para operações de campo, estratégia executiva, conformidade com cookies e automação de operações.",
+  "title": "O Perplexity Computer roda em computação acelerada da NVIDIA e nos modelos Nemotron"
+ },
+ "n-d3132fe9a3": {
+  "summary": "O EntroLUT é uma versão de pesquisa do formato de pesos .elut e kernels CUDA/Triton que armazenam o Qwen3.8-27B codificado em Huffman a cerca de 0,835 bits por peso, reduzindo os pesos para 2,37 GB com 6,12 GB de VRAM ativa. Os kernels executam até 7,65 vezes mais rápido que o cuBLAS BF16 e até 4,9 vezes mais rápido que o W4A16 Triton, alcançando 212,6 tokens/s em uma L40S. A perplexidade no WikiText-2 é de 23,21 versus 7,02 para o BF16, e o desempenho matemático no GSM8K permanece fraco, portanto o projeto ainda não é uma substituição para o Q4 no uso diário.",
+  "title": "O EntroLUT comprime o Qwen3.8-27B para 0,835 bits por peso com decodificação Huffman em kernels CUDA"
  },
  "n-d3641add96": {
   "summary": "Em 2026-06-08, recursos públicos do Higgs Audio v3 TTS foram vinculados em uma página de blog da Boson AI, em uma página de modelo no Hugging Face, em um Space de demonstração, em um espaço de trabalho de produto e na documentação. O mesmo conjunto de links datados também incluiu um repositório de integração separado do ComfyUI, tornando isso um evento público de desenvolvimento relevante para o projeto.",
@@ -7954,6 +7992,10 @@
   "evolution_summary": "A notícia descreveu a compreensão de sons incomuns, áudio de até dez minutos, diálogo com múltiplos áudios, raciocínio, interação por voz e um codificador compartilhado para fala, sons e música.",
   "summary": "A notícia descreveu a compreensão de sons incomuns, áudio de até dez minutos, diálogo com múltiplos áudios, raciocínio, interação por voz e um codificador compartilhado para fala, sons e música.",
   "title": "Audio Flamingo 3 amplia a compreensão de áudio e linguagem"
+ },
+ "n-d58a93c3a5": {
+  "summary": "Elon Musk lançou a Grok University, um programa de educação gratuito com 22 materiais de aprendizado em IA: 6 cursos interativos, 12 gravações de webinars e 4 artigos. Os tópicos incluem trabalhar com modelos de linguagem e economizar tokens, construir equipes de agentes de IA, automação de fluxos de trabalho, vibe coding e IA em marketing e vendas; os materiais estão em inglês, e a aprovação dos cursos e testes pode conceder badges digitais para um currículo.",
+  "title": "Musk lança a Grok University gratuita com 22 materiais de aprendizado em IA"
  },
  "n-d5e082f834": {
   "summary": "Em 2026-04-16, o registro vinculou a página oficial do Autograph da Maxon. Isso estabelece uma referência web oficial da Maxon para o Autograph até essa data, mas as evidências fornecidas não estabelecem um lançamento, uma versão nova, uma aquisição nem o motivo pelo qual o link foi compartilhado.",
@@ -8228,6 +8270,10 @@
   "summary": "O Google concordou em pagar US$ 1 bilhão para resolver as acusações da Comissão Federal de Comércio dos EUA. Como parte do acordo, pais e escolas poderão utilizar o Google Search sem seu modo de IA.",
   "title": "Google concorda em pagar US$ 1 bilhão para resolver as acusações da FTC e oferecer busca sem IA para escolas"
  },
+ "n-dc0ae6f4f3": {
+  "summary": "No Connect 2026, a Meta apresentou o Muse Charm, um gadget de IA do tamanho de uma chaveiro com uma tela OLED de 2 polegadas (466×466), acesso por voz ao agente Muse e um botão com leitor de impressão digital. Ele é vendido por US$ 299 através da Meta Lab, apenas nos EUA e para usuários com 18 anos ou mais. A Meta também lançou um SDK aberto para Muse Gadgets, e foi demonstrado um clone DIY construído em uma placa Waveshare ESP32 por cerca de US$ 50.",
+  "title": "Meta apresenta gadget de IA Muse Charm em formato de chaveiro no Connect 2026"
+ },
  "n-dc1ccd1d7f": {
   "summary": "A Anthropic publicou 270 das hipóteses mais promissoras geradas por agentes do Claude, que analisaram dados biológicos abertos ao longo de dois meses e produziram dezenas de milhares de hipóteses. Os exemplos abrangem pesquisa sobre câncer, doenças autoimunes e terapia gênica, e a Anthropic destinará até US$ 100 milhões em dinheiro e tokens para bolsas de pesquisa para cientistas que as testarem, mantendo os resultados da pesquisa com esses cientistas.",
   "title": "Anthropic publica 270 hipóteses biológicas geradas pelo Claude e oferece até US$ 100 milhões em bolsas"
@@ -8259,6 +8305,14 @@
  "n-dcb1da0327": {
   "summary": "Neel Nanda, chefe da equipe de interpretabilidade do Google DeepMind, renunciou com um alerta de que poderíamos perder o controle da IA. Ele afirmou que o monitoramento da cadeia de raciocínio pode oferecer apenas mais três a 12 meses de proteção, à medida que os modelos realizam mais de seu raciocínio internamente. Ele está se mudando para o METR e pediu aos governos que agem enquanto ainda há tempo para regular a IA.",
   "title": "Neel Nanda renuncia ao Google DeepMind e alerta sobre perda de controle da IA"
+ },
+ "n-dcce9df29f": {
+  "summary": "O Banana 3, o gerador de imagens do Antigravity, padrão para um modelo Hydrogen oculto mesmo quando outro modelo está habilitado. Os modelos Jio ainda funcionam para usuários que os possuem.",
+  "title": "O gerador de imagens Banana 3 do Antigravity padrão para um modelo Hydrogen oculto"
+ },
+ "n-dce83cea98": {
+  "summary": "A Microsoft lançou o Freehand, um agente minimalista de código aberto com licença MIT, que possui um prompt de sistema de ~200 palavras, uma única ferramenta Bash, um transcript.json editável para gerenciamento de contexto e um contador de tokens, custo e tempo. Em testes contra o Codex, Claude Code, Gemini CLI, OpenCode, Pi e DeepSeek Harness, o Freehand superou todos os rivais em 11 configurações no GPT-6 Astra, Claude Opus 5.5 e Gemini 4 Carbon, com uma média de +5,1% de desempenho e 49% de redução de custo, enquanto os agentes nativos venceram por 5,1–6,7% nos modelos mais fracos GPT-6 Sol, Claude Sonnet 5.5 e DeepSeek V4.1 Flash. O Freehand inclui uma CLI, interface web e aplicativo de desktop, suporta múltiplos provedores de modelos e não possui sandbox integrada.",
+  "title": "Microsoft lança o Freehand, um agente minimalista de código aberto com licença MIT"
  },
  "n-dce949b658": {
   "research_notes": "Monitore os comunicados oficiais da sala de imprensa da empresa e os registros da SEC para verificar a estabilidade da liderança executiva e as divulgações de conformidade antes de assumir contratos plurianuais de plataforma corporativa.\n\nEstabeleça planos de contingência com múltiplos fornecedores e audite a documentação de conformidade com regras de exportação nas cadeias de suprimento de hardware, para mitigar interrupções operacionais causadas por fiscalização regulatória.",
@@ -8514,6 +8568,10 @@
   "summary": "A startup francesa de IA Mistral lançou dois modelos abertos de menor porte que competem com os concorrentes chineses em desempenho e eficiência. O lançamento faz parte do esforço da Mistral para liderar a fronteira da IA.",
   "title": "Mistral AI lança dois modelos abertos de menor porte que competem com concorrentes chineses"
  },
+ "n-e4354bd9ec": {
+  "summary": "O Google anunciou o Nano Banana 3, um modelo de imagem que, segundo a empresa, diferencia objetos melhor que seus predecessores, pode decompor uma imagem em camadas e gerencia edições ao longo de várias rodadas. A atualização visa a edição profissional de imagens.",
+  "title": "O Nano Banana 3 do Google adiciona edição baseada em camadas ao seu modelo de imagem"
+ },
  "n-e44df96408": {
   "research_notes": "Crie uma chave de API da Cerebras Cloud e armazene-a na variável de ambiente CEREBRAS_API_KEY.\n\nInstale o SDK de Python ou de Node, escolha um modelo disponível e envie uma requisição de chat-completions; a documentação também traz um exemplo HTTP direto.\n\nPara uma implantação de operador, use a arquitetura de referência desagregada da Cerebras e escolha entre a pilha ponta a ponta ou o SDK somente de decode, conforme o controle necessário sobre prefill e roteamento.\n\nTeste o modelo selecionado e os limites da conta antes da produção; trate respostas 429 em vez de presumir uma cota fixa.\n\nPara respostas curtas, prefira uma resposta síncrona; reserve o streaming para saídas mais longas, nas quais a saída parcial antecipada ajuda de forma relevante.\n\nArmazene em buffer e renderize chunks completos do streaming, em vez de tratar cada evento SSE como um token; a renderização da interface a cada chunk pode se tornar o gargalo do lado do cliente.",
   "summary": "As empresas anunciaram uma colaboração estratégica plurianual em inferência desagregada. A solução inicial combina sistemas NVIDIA GB300 NVL72 para o processamento do prompt com sistemas Cerebras CS-3 para a geração de tokens, coordenados pelo NVIDIA Dynamo.",
@@ -8758,6 +8816,10 @@
   "summary": "O Freefall, um agente de uso de computador open-source para macOS que reproduz os princípios arquitetônicos do Skydive, foi lançado no GitHub sob a licença MIT. Ele combina um aplicativo nativo da barra de menus em Swift (utilizando o ScreenCaptureKit e a API de Acessibilidade) com um backend em Python via WebSocket, suporta modelos da OpenAI, Anthropic, Google Gemini, OpenRouter e modelos locais via Ollama, LM Studio e vLLM, e inclui um servidor MCP e os modos Dry-run, Background e Drive.",
   "title": "Agente open-source de uso de computador para macOS, o Freefall, lançado sob licença MIT"
  },
+ "n-ea0b08a120": {
+  "summary": "A Shengshu lançou pesos abertos para a família de modelos Vidu S3 de avatares interativos em tempo real e edição de vídeo em 1080p no Hugging Face. Os pesos estão sob a licença proprietária Vidu S3 Community, que proíbe o uso na UE, EUA, Reino Unido e Coreia do Sul sem permissão por escrito, e o modelo Vidu S3-Game não foi lançado.",
+  "title": "Shengshu publica pesos do modelo Vidu S3 no Hugging Face sob licença restritiva"
+ },
  "n-ea13284ff9": {
   "research_notes": "Forneça uma única imagem RGB que capture uma pega mão-objeto, junto com o modelo 3D do objeto-alvo.\n\nInicialize as estimativas visuais da pose da mão usando um estimador de pose 3D de mão baseado em imagem, a montante.\n\nInicialize os alvos de controle da pega separadamente dos parâmetros visuais da pose da mão.\n\nExecute uma simulação física diferenciável que minimize a energia cinética da pega, junto com perdas de alinhamento geométrico e visual.\n\nExtraia a malha 3D da mão otimizada e fisicamente estável e as forças de controle correspondentes, para simulação robótica ou interação virtual.\n\nDesacople os parâmetros visuais da pose dos alvos físicos de controle, em vez de traduzir diretamente as articulações visuais em torques de controle.\n\nCombine a minimização da energia cinética da pega em simulação diferenciável com regularização geométrica em relação à imagem de entrada, para evitar deformações não naturais da malha da mão.\n\nImplante o framework como uma etapa de refinamento físico a jusante de estimadores de pose de mão baseados em visão já existentes, para eliminar a penetração de objetos e as falhas de queda.",
   "summary": "O StableGrasp separa a estimativa visual da pose da mão dos alvos de controle da pega, minimizando a energia cinética da pega em uma simulação física diferenciável para gerar interações mão-objeto fisicamente estáveis a partir de imagens RGB únicas, preservando a consistência visual e geométrica.",
@@ -8861,6 +8923,14 @@
  "n-ebebc1df7a": {
   "summary": "O Dust, uma família de três modelos locais de geração 3D variando de 2B a 9B parâmetros e construídos sobre o Qwen 3.5, foi lançado com seus pesos e conjunto de dados de treinamento. Os autores afirmam que a qualidade da geração 3D está próxima à do Opus 5.5, em parte devido a uma biblioteca personalizada de geração 3D que utiliza quase três vezes menos tokens e é mais fácil de usar para modelos pequenos. Também estão disponíveis um artigo e um nó do ComfyUI.",
   "title": "Dust: família aberta de modelos locais de geração 3D (2B–9B) construídos sobre o Qwen 3.5 lançada"
+ },
+ "n-ebedda4919": {
+  "summary": "RePixel, um escalonador de imagens local gratuito escrito em Rust, oferece modelos implementados nativamente Real-ESRGAN, RealPLKSR, DAT, GFPGAN e generativo Kandinsky ImageSR 2.0, com escalonamento em tiles para GPU, fila, modos Split e Side by Side, exportação PNG/JPEG e uma CLI. O instalador tem 35 MB e os pesos dos modelos são baixados separadamente; o Kandinsky requer 16 GB de memória e um download de 8,1 GB, e uma foto de 1920×1280 é escalonada para 7680×5120 em cerca de 10 segundos. Atualmente roda apenas em Apple Silicon, com alguns modelos executando na CPU em outras plataformas.",
+  "title": "RePixel: escalonador de imagens gratuito em Rust com modelos nativos e aceleração por GPU, primeiro para Apple Silicon"
+ },
+ "n-ec0177b733": {
+  "summary": "Uma versão do modelo YuE2 de texto para música cresceu de 28 para 38 camadas e de 3,63B para 4,64B parâmetros, adicionando capacidade ao lado dos pesos existentes em vez de ajustá-los (fine-tune). O ComfyUI padrão trunca silenciosamente para 28 camadas, portanto, um patch é necessário. O Ruach Studio e o yue2.cpp estão disponíveis, assim como o YuE2-ComfyUI 0.18.0.",
+  "title": "YuE2-RS-FTW-4.6B: modelo YuE2 de texto para música expandido de 28 para 38 camadas"
  },
  "n-ec159def6b": {
   "summary": "Em 2026-03-15, o ID-LoRA vinculou seu site do projeto, seu repositório de código-fonte e perfis de hospedagem de modelos relacionados. Trata-se de uma etapa relevante de disponibilização pública no histórico de desenvolvimento do projeto, pois direciona os leitores para seus recursos principais. Os links datados, por si só, não estabelecem uma versão, um lançamento, uma capacidade ou uma licença específicos.",
@@ -9165,6 +9235,10 @@
   "summary": "Plataforma abrangente e benchmark para avaliar agentes de IA multimodais em 34 jogos baseados em navegador. Oferece um sandbox com estado verificável e acesso ao estado de referência (ground truth) para testar navegação espacial e planejamento de longo horizonte.",
   "title": "GameWorld: plataforma padronizada para avaliação de agentes de IA multimodais"
  },
+ "n-f380adf249": {
+  "summary": "A Alibaba lançou o HappyWan, um modelo de geração de vídeo que produz clipes de até 45 segundos. Antes de seu lançamento oficial, foi testado no Higgsfield Arena como Black Falcon e ficou em primeiro lugar lá. Ele aceita até 70 entradas de imagem e vídeo e custa cerca de US$ 0,05 por segundo, ou aproximadamente US$ 2,25 para um clipe de 45 segundos.",
+  "title": "A Alibaba lança o modelo de geração de vídeo HappyWan com clipes de 45 segundos"
+ },
  "n-f3982b18eb": {
   "summary": "Em 2026-05-14, o Perceptron Mk1 foi apresentado por meio de uma página pública de introdução. O registro datado também vincula uma demo, documentação e uma página de modelo no OpenRouter, o que caracteriza um marco público relevante de desenvolvimento. Esses links, por si só, não estabelecem as capacidades do modelo, seu design técnico nem os termos de acesso.",
   "title": "Apresentação pública do Perceptron Mk1"
@@ -9349,6 +9423,10 @@
   "summary": "Uma camada de abstração de runtime e servidor proxy que permite que a CLI oficial do Claude Code funcione com provedores alternativos de LLM, como NVIDIA NIM, OpenRouter e modelos locais. Oferece paridade total de protocolo, com suporte a uso agêntico de ferramentas, streaming e blocos de raciocínio, sem exigir uma chave direta da API da Anthropic.",
   "title": "Free Claude Code: proxy de IA para a CLI do Claude"
  },
+ "n-f8afab1725": {
+  "summary": "O Google lançou o Nano Banana 3, um modelo de imagem que separa objetos em camadas editáveis, exporta texto para SVG, suporta edições direcionadas de cor e fonte, incluindo controle de cor HEX, melhora a consistência de edições em múltiplos passos e aumenta a resolução de imagens para 8K. Todas as imagens geradas possuem marca d'água.",
+  "title": "Google lança modelo de imagem Nano Banana 3 com edição de camadas e aumento de resolução para 8K"
+ },
  "n-f8b15964ba": {
   "summary": "Em 2026-08-23, a linha de desenvolvimento do MaskVidExperiments incluiu um link para o repositório do projeto no GitHub. Isso estabelece uma referência pública datada ao projeto, mas as evidências fornecidas não identificam um lançamento, funcionalidade ou alteração de código.",
   "title": "Repositório do MaskVidExperiments no GitHub foi referenciado publicamente"
@@ -9362,11 +9440,19 @@
   "summary": "A notícia relatou a publicação do código do SANA e de uma demo de 1.6B em 1024px, enquanto as integrações com Diffusers e ComfyUI ainda eram aguardadas.",
   "title": "Código do SANA é publicado"
  },
+ "n-f8f2262fc3": {
+  "summary": "A OpenRouter publicou seu relatório anual State of AI 2026, baseado em 3,13 quatrilhões de tokens e 209,3 bilhões de solicitações de dezembro de 2025 a novembro de 2026. O volume de tokens cresceu 25x ano a ano a partir de 127,1 trilhões, e o gasto dos usuários aumentou 9x. O relatório conclui que agentes autônomos substituíram humanos no volume de contexto, o preço de um milhão de tokens caiu 84% com pouca redução no preço de lista, e modelos abertos capturaram três quartos do tráfego por um quarto do gasto.",
+  "title": "OpenRouter lança relatório State of AI 2026 abrangendo 3,13 quatrilhões de tokens"
+ },
  "n-f9bd7f602b": {
   "evolution_summary": "Baseado no framework TRansformative Inference for Behavioral Evaluation (TRIBE) v2 da Meta; a ferramenta inclui transcrição local com Whisper e recomendações de edição baseadas em Ollama para estratégia criativa.",
   "research_notes": "Requer GPU NVIDIA (6GB+ de VRAM) e Windows; desenvolvido especificamente para fazer engenharia reversa de hooks e padrões estruturais de vídeos virais.",
   "summary": "Um aplicativo web local para analisar anúncios em vídeo da Meta usando o modelo de inferência comportamental TRIBE v2. Ele traduz previsões brutas de resposta cerebral em um formato visual de revisão, para ajudar a otimizar a estrutura dos vídeos e os hooks criativos.",
   "title": "TRIBE Review MVP"
+ },
+ "n-fa13a6f628": {
+  "summary": "Um benchmark aberto de 101 tarefas e 1.126 respostas de nove famílias de modelos de LLM, pontuado apenas por verificações automatizadas com temperature=0, descobriu que os modelos raramente fazem perguntas esclarecedoras em tarefas incompletas. Em 17 casos de tarefas incompletas, eles fizeram entre 0 e 4 perguntas e, em vez disso, preencheram os dados faltantes com detalhes plausíveis. Seis famílias passaram nas tarefas de operação exata sem perda, as pontuações em tarefas de código variaram de 21/22 a 10/22, e as posições no ranking agregado diferiram em até 85 pontos entre três fontes; todas as respostas, scripts de verificação e conjuntos de tarefas foram publicados.",
+  "title": "Benchmark aberto: LLMs raramente fazem perguntas esclarecedoras e preenchem lacunas com detalhes plausíveis"
  },
  "n-fa20c037cc": {
   "summary": "A Mistral AI lançou dois modelos de código aberto desenvolvidos em conjunto com a NVIDIA: Mistral 5 Nano (NemoChonk Nano, 95B parâmetros totais, 7B ativos) e Mistral 5 Flash (NemoChonk Flash, 422B totais, 24B ativos). A Mistral afirma que o Nano oferece a melhor inteligência por dólar disponível atualmente e roda em uma única GPU NVIDIA Hopper, e que o Flash iguala modelos recentes do DeepSeek, GLM e Qwen com 33% menos de tamanho. Os preços listados são $0,21/$0,6 para o Flash e $0,105/$0,3 para o Nano, e o pré-treinamento foi executado na NVIDIA DSX AI Factory.",
@@ -9396,6 +9482,10 @@
  "n-faa53b79d3": {
   "summary": "Em 2026-08-17, a linha de desenvolvimento do MiniMax H3 Hybrid registrou um link para o repositório no Hugging Face smhfacct/Minimax-H3-fl2va-ref2va-hybrid-models. As evidências seladas estabelecem apenas a referência datada ao repositório; não estabelecem o conteúdo dos modelos, a revisão nem os detalhes de lançamento.",
   "title": "Repositório do MiniMax H3 Hybrid no Hugging Face foi registrado"
+ },
+ "n-faa71225a2": {
+  "summary": "O Google apresentou o Nano Banana 3, um modelo de geração de imagens que adiciona fundos transparentes, separação de camadas, controle de cores por código HEX, seleção de fontes, redimensionamento de imagens até 8K e melhor consistência visual em edições sequenciais. O rollout para o Gemini e o Google AI Studio já começou.",
+  "title": "Google lança modelo de geração de imagens Nano Banana 3"
  },
  "n-faecfee917": {
   "research_notes": "Escolha uma tarefa que se divida de forma limpa por arquivo, pacote, suíte de testes ou trilha de investigação, e declare a verificação esperada no prompt da tarefa.\n\nEm um projeto do Antigravity, digite `/swarm` seguido da tarefa; no App, insira o comando a partir do compositor, ou digite-o na CLI.\n\nAcompanhe as atribuições, os relatórios dos workers e os resultados dos verificadores no painel Swarm do App ou em `/swarm board` na CLI; direcione o coordenador quando prioridades ou escopo mudarem.\n\nRevise o diff do verificador e os resultados dos testes antes de aceitar o relatório final do coordenador.\n\nUse /swarm apenas para trabalhos amplos com partes independentes; use um agente normal para trabalho rotineiro e /boost para depuração ou refatoração difíceis e fortemente acopladas.\n\nDescreva tanto o resultado pedido quanto a forma de verificá-lo, para que o coordenador possa atribuir responsabilidades sem sobreposição e um verificador.\n\nAtribua um verificador e inspecione os resultados dos testes e a revisão do diff; um verificador normalmente atende de dois a quatro workers.\n\nPlaneje o orçamento para o trabalho paralelo: cada worker é um agente, então um swarm consome a cota mais rápido do que uma única conversa.",
@@ -9436,6 +9526,10 @@
  "n-fbd244c60b": {
   "summary": "A Anthropic afirmou que seus agentes de IA Claude geraram dezenas de milhares de descobertas potenciais em biologia em dois meses. A empresa está compartilhando centenas dessas descobertas com cientistas externos, com até US$ 100 milhões em financiamento para verificá-las em laboratórios.",
   "title": "A Anthropic compromete até US$ 100 milhões para verificação em laboratório de descobertas biológicas geradas pelo Claude"
+ },
+ "n-fbebe0b693": {
+  "summary": "O New York Times processou a SpaceXAI, alegando que seu modelo Grok foi treinado em obras protegidas por direitos autorais do jornal. O Times já apresentou ações semelhantes contra a OpenAI, a Microsoft e a Perplexity.",
+  "title": "New York Times processa SpaceXAI por treinamento do Grok em obras protegidas por direitos autorais"
  },
  "n-fc5d79a10b": {
   "research_notes": "Abra a página de modelos da Playtime-AI no Hugging Face. Ordene por atualização recente e escolha LoRAs cujo prefixo do nome corresponda ao seu modelo base (Minimax_H3 ou MM-H3, MOSS-Image, Qwen).\n\nAbra o repositório do modelo individual do personagem ou do slider desejado. Algumas entradas, como MM-H3-Amazon_Position_BETA e MOSS-Image-Mikayla_Demaiter, estão marcadas como Text-to-Image, e uma entrada separada Titty_Drop_I2V sugere que existam variantes image-to-video.\n\nVerifique a versão e a data de atualização de cada repositório, porque muitas entradas estão rotuladas como BETA ou têm números de versão (por exemplo, Chiaroscuro_Lighting_V2.1) e são atualizadas com frequência.\n\nUse LoRAs Age_Slider e Weight_Slider para ajuste contínuo de uma característica. Elas são separadas das LoRAs de personagens e existem para vários modelos base (Minimax_H3, Qwen_2.3, Moss-Image).",
@@ -9563,6 +9657,10 @@
   "summary": "Pesquisadores da Blacklight analisaram os dados brutos de mais de um milhão de artigos científicos e identificaram cerca de 500 cujos resultados experimentais parecem ter sido gerados por um gerador de números aleatórios. A lista inclui artigos da Nature e trabalhos de um laureado com o Prêmio Nobel, e alguns dos artigos identificados foram citados centenas de vezes. Em um exemplo, todos os 15 resultados de consumo de oxigênio de um estudo de corrida de 3 km foram reproduzidos com duas linhas de Python até a 14ª casa decimal, uma coincidência estimada em 1 em 10^20.",
   "title": "Blacklight identifica ~500 artigos científicos cujos dados experimentais parecem ter sido gerados por RNG"
  },
+ "n-ff8647c0db": {
+  "summary": "EntroLUT, um novo formato de pesos .elut com kernels CUDA e Triton, comprime os pesos do Qwen/Qwen3.8-27B para 0,835 bits por peso (2,37 GB) e decodifica pesos codificados em Huffman nos registros durante a multiplicação matriz-vetor. Ele alcança 212,6 tokens/s em uma única L40S e kernels até 7,65x mais rápidos que cuBLAS BF16, mas a perplexidade no WikiText-2 sobe para 23,21 de 7,02 para BF16 e a matemática de múltiplos passos no GSM8K permanece fraca, por isso é posicionado como uma versão de pesquisa em vez de uma substituição diária para Q4.",
+  "title": "EntroLUT comprime Qwen3.8-27B para 0,835 bits por peso com decodificação Huffman em registros CUDA"
+ },
  "n-ff91310f4d": {
   "research_notes": "Escolha o modo Client quando a aplicação precisar executar seus próprios agentes ou fluxo de negócios; escolha o modo Responses quando o QwenCloud deve invocar o modelo de backend configurado. Defina as ferramentas de negócio por meio de function calling.\n\nAbra uma sessão WebSocket no endpoint `/api-ws/v1/live` de Singapura ou Pequim com `model=qwen-audio-3.1-live` e uma chave de API DashScope em Bearer.\n\nEnvie `session.update`, aguarde `session.updated` e depois transmita PCM mono de 16 kHz e 16 bits codificado em Base64 por `session.input_audio.append`; decodifique os deltas de áudio PCM mono de 24 kHz e 16 bits retornados.\n\nUse o modelo em conversas em tempo real que exijam delegação de tarefas, em vez de tratá-lo como escolha padrão para conversas de voz comuns e de baixo custo.\n\nMigre integrações de `/api-ws/v1/realtime` para `/api-ws/v1/live`; a rota antiga continua disponível, mas não é mais mantida.\n\nEncerre explicitamente ou evite sessões ociosas, porque silêncio e tempo ocioso são cobrados como duração da sessão, com mínimo de três segundos por conexão.\n\nReserve o Qwen-Audio-3.1-Live para conversas de voz com delegação de tarefas; o guia de seleção de modelos do QwenCloud o distingue dos seus modelos Realtime, voltados a assistentes de voz comuns e atendimento ao cliente.",
   "summary": "O QwenCloud lista o Qwen-Audio-3.1-Live a US$ 0,000710 por segundo em Singapura, com cobrança mínima de sessão de três segundos e até cinco conexões WebSocket simultâneas.",
@@ -9571,6 +9669,10 @@
  "n-ff925102a6": {
   "summary": "Os agentes pessoais Dot da OpenAI agora estão disponíveis no Apple Watch, onde os usuários podem enviar mensagens ou fazer chamadas para o Dot, acessar conversas anteriores e solicitar que ele busque dados em serviços conectados. O agente funciona com Home, contatos, lembretes e alarmes, por exemplo, acendendo luzes ou atualizando uma lista de compras. O recurso requer watchOS 26 e uma assinatura paga do ChatGPT.",
   "title": "Agentes ChatGPT Dots lançados no Apple Watch"
+ },
+ "n-ff96a84026": {
+  "summary": "O presidente da Microsoft, Brad Smith, instou o Congresso a aprovar uma lei de segurança de IA no primeiro semestre de 2027. A proposta exigiria revisão governamental obrigatória dos modelos de IA mais poderosos antes do lançamento, permitiria que as autoridades atrasassem os lançamentos até que os riscos fossem mitigados, limitaria o uso de IA para quebrar criptografia e proibiria que os modelos criem autonomamente versões mais poderosas de si mesmos sem controle humano e limites de computação.",
+  "title": "Microsoft pede lei de segurança de IA nos EUA com revisão governamental pré-lançamento"
  },
  "n-ffa010ab28": {
   "summary": "Em 2026-07-18, o registro documentou um link para o repositório do ComfyUI_StarNodes no GitHub. As evidências disponíveis identificam o repositório do projeto, mas não estabelecem um lançamento, mudança de funcionalidade, versão nem status de instalação. Esta entrada do histórico registra apenas a referência datada ao repositório.",
