@@ -12,10 +12,19 @@
   "summary": "diffusion.love je objavio eksplicitan ugovor o grafu razvoja projekata i kompanije, uključujući odobrene linije razvoja projekata i kompanije te most ka Knowledge Space vezan za commit, koji sadrži kratak sažetak spreman za agente.",
   "title": "diffusion.love objavljuje eksplicitan ugovor o grafu razvoja projekata i kompanije"
  },
+ "n-001ff7d4e6": {
+  "research_notes": "Otvorite iskustvo sa slikama u Geminiju, počnite od predloška ili upita i koristite galeriju kada je početna kompozicija ili stil korisni.\n\nUčitajte referentne slike ili sačuvajte boje i fontove kao prilagođeni stil, a zatim koristite taj stil za kasniju generaciju ili uređivanje slika.\n\nZa poslovne zadatke, navedite željeni ishod na podržanoj površini agenta Gemini, a zatim pregledajte predloženi rezultat i odobrite osetljive akcije pre nego što se pošalju ili primene.\n\nU Google Chat-u, pomenite ovlašćeni timski mini za ograničen rad; u Google Docs-u, pomenite ga u komentaru kako biste zatražili predložene izmene.\n\nTretirajte generaciju slika kao iterativni radni tok uređivanja: ciljajte jedan objekt odjednom kada je očuvanje okolne kompozicije važno.\n\nKoristite referentne slike i sačuvane stilove za ponovljiv vizuelni rad, a zatim verifikujte generisani rezultat pre ponovnog korišćenja.\n\nZadržite ljudsko odobrenje za spoljne komunikacije i druge osetljive akcije, a za timske minije koristite pristup sa najmanjom privilegijom.\n\nProverite informacije o poreklu SynthID i C2PA kada je poreklo slike ili istorija uređivanja važna.",
+  "summary": "Google je 9. decembra započeo fazni globalni lansiranje agenta Gemini za posao. Google navodi da je agent dostupan direktno u Workspace-u i interoperiše sa povezanim alatima, dok se pristup klijentima Workspace-a uvodi postepeno, a specijalizovani mini ostaju u fazi pregleda.",
+  "title": "Google započeo fazni globalni lansiranje agenta Gemini"
+ },
  "n-003a4b287a": {
   "research_notes": "Napravite TokenHub API ključ, pa pošaljite posao image-to-3D sa modelom `hy-3d-3.6` i ili base64 slikom ili URL-om slike.\n\nZa generisanje iz više pogleda prosledite prednju sliku preko `image_url` i dodajte bar još jedan podržani pogled.\n\nPratite vraćeni ID zadatka dok status ne postane `completed`, pa preuzmite URL rezultata ili URL pregleda iz vraćenih podataka.\n\nKoristite `face_strict_mode` kada cevovod zahteva tačan broj poligona; inače tretirajte `face_count` kao cilj koji može biti prilagođen zbog geometrijske greške.\n\nIzaberite `Normal` za teksturisan izlaz, a `Geometry` za mrežu bez teksture; parametri teksture, PBR, šavova i osvetljenja se u režimu Geometry ignorišu.\n\nIsključite `bake_lighting` kada nizvodni renderer treba albedo umesto osvetljenja i senki ugrađenih u referentnu sliku.",
   "summary": "Tencent opisuje Hy3D 3.6 kao model za generisanje 3D sredstava za geometriju visokog broja poligona i PBR teksture, dostupan preko TokenHub-a i izabranih Tencent kreativnih proizvoda.",
   "title": "Hy3D 3.6 proširuje Tencentovu liniju generisanja 3D sadržaja"
+ },
+ "n-003c513ca7": {
+  "summary": "8. decembra, Google je objavio Nano Banana 3 i preuređivao sučelje za obradu slika u aplikaciji Gemini. Rad na sučelju vodio je Johnny Manzari, koji je proveo 16 godina u Appleu, uključujući više od deset godina na čelu dizajna aplikacije za kameru iPhonea, i koji tvrdi da je trenutna generacija slika veštačkom inteligencijom praktična, ali loše kvaliteta.",
+  "title": "Google objavljuje Nano Banana 3 i preuređuje sučelje za slike u Geminiju"
  },
  "n-0069da733a": {
   "research_notes": "Učitajte ControlNet kontrolni punkt kompatibilan sa SDXL-om, zatim konstruišite StableDiffusionXLControlNetPipeline sa SDXL osnovnim modelom, ControlNet-om i opcionalnim VAE-om.\n\nPripremite kontrolnu sliku koja odgovara signalu kontrolnog punkta, kao što su Canny ivice ili mapa dubine, i prosledite je cevovodu zajedno sa promptom.\n\nZa prilagođeni SDXL adapter trenirajte skriptom train_controlnet_sdxl.py nad SDXL osnovnim modelom, zatim sačuvani ControlNet učitajte u SDXL cevovod za inferenciju.\n\nPočnite podešavanjem controlnet_conditioning_scale; zvanični SDXL primeri koriste 0.5, a API dozvoljava zasebnu skalu za svaki ControlNet.\n\nKoristite control_guidance_start i control_guidance_end kada kontrolni signal treba da važi samo za deo denoising procesa.\n\nZa lokalni trening ili inferenciju SDXL ControlNet-a koristite memorijski efikasnu pažnju samo kada je njena zavisnost instalirana, a CPU offload kada je memorija ograničena.",
@@ -103,6 +112,11 @@
  "n-01f4b3d567": {
   "summary": "Strata, inferencijski motor od Niko1221, dostupan je kao instalacija jednim klikom za pokretanje velikih AI modela na Windowsu, Linuxu i Macu. Opisano je da podržava hardver Intel, AMD, Nvidia i Apple.",
   "title": "Strata inferencijski motor pokreće velike AI modele na potrošačkom hardveru sa instalacijom jednim klikom"
+ },
+ "n-02ab673d95": {
+  "research_notes": "Instalirajte paket sa Pythonom 3.12 ili novijom verzijom, zatim izaberite veličinu modela koja je već objavljena i jednu podržanu modalitet snimanja.\n\nPokrenite odgovarajući procesor na snimanju čitljivom za MNE ili na CIFTI fMRI snimanju u prostoru fs_LR, pre nego što učitajte enkoder za tu modalitet.\n\nKoristite token-e enkodera kao zamrznute karakteristike ili ih prilagodite (fine-tune) za klasifikaciju, regresiju ili pretragu; fiksirajte Hub reviziju za reproducibilnu evaluaciju.\n\nProcenite izabrani checkpoint na NeuralBench-u koristeći njegov ulaz za model specifičan za modalitet pre nego što ga poredite sa drugim modelom.\n\nKoristite priloženi procesor kako bi se predobrada (preprocessing) poklopila sa predobukom (pretraining) umesto da se ne-normalizovani signali direktno proslede enkoderu.\n\nValidirajte na ciljanu populaciju, uređaj i zadatak pre upotrebe; rezultati benchmark-a variraju između modaliteta i zadataka.\n\nTretirajte objavu kao istraživačku infrastrukturu, a ne kao osnovu za dijagnostiku, praćenje, pojedinačne odluke ili zaključivanje o mentalnom stanju.",
+  "summary": "Istraživačka izdanja pruža enkodere, kod, tutorijale i podršku za NeuralBench za EEG, MEG, intrakranijalni EEG, fMRI i fNIRS. Veliki model sa 308 miliona parametara naveden je kao uskoro dostupan.",
+  "title": "Meta FAIR objavljuje kod i početne checkpoinete za Universal Brain Model"
  },
  "n-02cbd28ee8": {
   "summary": "Dana 2026-06-28. zabeleženi link vodio je na GitHub repozitorijum OpenMontage. Zapečaćeni dokazi ne sadrže tekst izvora, snimak repozitorijuma, zapis o izdanju niti opis izmene koda, pa ovo beleži javnu referencu na repozitorijum, a ne konkretan implementacioni milestone.",
@@ -7210,6 +7224,10 @@
   "summary": "Produktivni dodatak za ComfyUI koji uvodi bočni panel za povezivanje čvorova bez prevlačenja žica preko platna. Ima sistem povezivanja zasnovan na pretrazi, ne zahteva spoljne zavisnosti i održava punu kompatibilnost sa standardnim JSON formatom tokova rada.",
   "title": "ConnectTheDots: alat za povezivanje čvorova u bočnom panelu za ComfyUI"
  },
+ "n-c2bb119a19": {
+  "summary": "Google DeepMind predstavio je Nano Banana 3, model za img2img koji edituje samo izabrani objekat, izlazi sa rodnim transparentnim pozadinama i SVG (preko API-ja ili Flow-a) i održava doslednost likova kroz do 14 referenci u Flow-u. Cene po slici kreću od $0.0336 (1K) do $0.3402 (8K), sa stopom za Batch polovinom manjom, a model je besplatan u Gemini aplikaciji sa limitima vezanim za nivoe pretplate.",
+  "title": "Google DeepMind lansirao Nano Banana 3 sa editovanjem slika na nivou piksela"
+ },
  "n-c2c4915336": {
   "summary": "Dana 2026-08-18, razvojna linija Marionette bila je predstavljena linkovima na njenu stranicu projekta, izvorni repozitorijum, Hugging Face stranicu modela i hostovani world-model space. Ovo je značajan javni projektni korak jer povezuje dokumentaciju projekta, kod, distribuciju modela i pokrenuti demo.",
   "title": "Javni resursi projekta Marionette su povezani"
@@ -7596,6 +7614,10 @@
   "summary": "Apple objavio je kod i težine za FLiTo, model mašinskog učenja koji generiše 3D objekte iz jedne slike i radi lokalno. Verzija u jednom koraku traje 3,2 sekunde na MacBooku sa M5 čipom i 0,2 sekunde na Nvidia B200 akceleratoru.",
   "title": "Apple pušta FLiTo, model koji generiše 3D objekte iz jedne slike"
  },
+ "n-cbb7b620c5": {
+  "summary": "Devin je svoj novi programski model SWE-2.1 besplatno učinio dostupnim na ograničeno vreme, do 16:00 po pekijskom vremenu 12. decembra. Model se opisuje kao onaj koji performanse pokazuje blizu srednje klase modela vodećih razvijatelja, kao što su Claude Sonnet 5.5. Ponuda obuhvata samo lokalne verzije Devin Desktop i Devin CLI; cloud sesije i korisnici besplatnog nivoa su isključeni.",
+  "title": "Devin pušta kodirajući model SWE-2.1, besplatan na ograničeno vreme"
+ },
  "n-cbbd766ee2": {
   "research_notes": "Klonirajte formal-math u izolovano okruženje i zakačite commit: build učitava Lean i Mathlib i izvršava taktike i makroe sa privilegijama tekućeg korisnika.\n\nZa osnovnu proveru u direktorijumu lattices pokrenite `lake exe cache get`, `lake build` i `lake env lean scripts/PrintAxioms.lean`; unapred rezervišite oko 12 GB memorije, 21 GB diska i više od sat vremena na 12 jezgara.\n\nZa nezavisnu punu proveru pokrenite Comparator na Linuxu i uporedite ispisane iskaze sa `docs/departures.md`, jer su neke formulacije slabije od teksta rada ili nisu formalizovane.\n\nRezultat ocenite prema parametrima sopstvenog postavljanja: povećanje stepena n daje asimptotsko ubrzanje, ali stvarni ML-KEM i ML-DSA zadržavaju n=256 i menjaju rang k.\n\nU procesima razvoja naprednih modela razdvojite 14-dnevnu internu zabranu rada na sposobnostima od predloženog zakonskog čekanja od 60–90 dana; rad na bezbednosti, usklađivanju i sigurnosti ima posebno izuzeće.\n\nNastavite prelazak na postkvantnu kriptografiju i izaberite najviši bezbednosni nivo koji vaša aplikacija podržava: novi napad bio bi mnogo skuplji od već nepraktičnih poznatih napada.\n\nKombinujte šeme zasnovane na različitim matematičkim osnovama i zadržite kriptografsku agilnost, tako da se pojedinačni algoritam može zameniti bez ponovne izgradnje celog sistema.\n\nFormalne artefakte proveravajte u izolovanom okruženju i ručno potvrdite da se Lean definicije poklapaju sa ispisanim iskazima; uspešan build ne potvrđuje da je izabrana formalizacija ispravna.\n\nSkripte za benčmark i merenje štitite Gitom, predložene izmene pregledajte kao diff samo za čitanje i ne dozvolite istraživačkom agentu da tiho menja postavku merenja.\n\nPre snažnijeg treniranja ili interne primene, dokumentovani izveštaj o rizicima koristite kao kapiju i prosledite ga nezavisnim evaluatorima.",
   "summary": "Primarni tekst potvrđuje blokadu treniranja sledeće generacije, odlaganje opštih izdanja i ograničenu internu primenu. Tačno trajanje zavisi od ispunjenja bezbednosnih ciljeva.",
@@ -7667,6 +7689,10 @@
  "n-cdfe0e2f1c": {
   "summary": "Dana 2026-06-07, razvojna linija MAMMA zabeležila je linkove na sajt projekta i njegov GitHub repozitorijum. Ovo utvrđuje datiranu javnu referencu na materijale projekta i lokaciju izvornog koda. Dostupni dokazi zasnovani samo na linkovima ne utvrđuju izdanje, verziju, promenu funkcija ni ishod upotrebe.",
   "title": "Na sajt projekta MAMMA i repozitorijum je ukazano"
+ },
+ "n-ce1af21839": {
+  "summary": "7. decembra, istraživački laboratorijum Kyutai predstavio je SCWM (State-Centric World Model), koji prati stanja objekata umesto renderovanja teških video tokova. U svom eksperimentu, sistem sa 31M parametara izjednačio je model 19,9 puta veći.",
+  "title": "Kyutai predstavlja svetovni model SCWM sa 31M parametara"
  },
  "n-ce332d5802": {
   "research_notes": "Klonirajte formal-math u izolovano okruženje i zakačite commit: build preuzima Lean i Mathlib i izvršava taktike i makroe sa privilegijama tekućeg korisnika.\n\nZa osnovnu proveru u direktorijumu lattices pokrenite `lake exe cache get`, `lake build` i `lake env lean scripts/PrintAxioms.lean`; unapred rezervišite oko 12 GB memorije, 21 GB diska i više od sat vremena na 12 jezgara.\n\nZa nezavisnu punu proveru pokrenite Comparator na Linuxu i uporedite ispisane iskaze sa `docs/departures.md`, jer su neke formulacije slabije od teksta rada ili nisu formalizovane.\n\nRezultat ocenite prema parametrima sopstvenog postavljanja: povećanje stepena n daje asimptotsko ubrzanje, ali stvarni ML-KEM i ML-DSA zadržavaju n=256 i menjaju rang k.\n\nU procesima razvoja naprednih modela razdvojite 14-dnevnu internu zabranu rada na sposobnostima od predloženog zakonskog čekanja od 60–90 dana; rad na bezbednosti, usklađivanju i sigurnosti ima posebno izuzeće.\n\nNastavite prelazak na postkvantnu kriptografiju i izaberite najviši bezbednosni nivo koji vaša aplikacija podržava: novi napad bio bi mnogo skuplji od već nepraktičnih poznatih napada.\n\nKombinujte šeme zasnovane na različitim matematičkim osnovama i zadržite kriptografsku agilnost, tako da se pojedinačni algoritam može zameniti bez ponovne izgradnje celog sistema.\n\nFormalne artefakte proveravajte u izolovanom okruženju i ručno potvrdite da se Lean definicije poklapaju sa ispisanim iskazima; uspešan build ne potvrđuje da je izabrana formalizacija ispravna.\n\nSkripte za benčmark i merenje štitite Gitom, predložene izmene pregledajte kao diff samo za čitanje i ne dozvolite istraživačkom agentu da tiho menja postavku merenja.\n\nPre snažnijeg treniranja ili interne primene, dokumentovani izveštaj o rizicima koristite kao kapiju i prosledite ga nezavisnim evaluatorima.",
@@ -7783,6 +7809,10 @@
   "summary": "Nvidia je obustavila isporuku nekoliko AI čipova u Kinu, iako ti čipovi ispunjavaju američka pravila za izvoz. Prikazana cifra iznosi četiri čipa.",
   "title": "Nvidia obustavlja isporuku četiri AI čipova usklađene sa SAD u Kinu"
  },
+ "n-d07619a2b0": {
+  "summary": "Južnokorejski korisnik Claudea, razočaran odgovorima chatbota, 24. novembra pretnju je uputio da eksplodira sedište Anthropica, a policija je kasnije posetila njegov dom. Anthropic je prosledio poruku i podatke o korisniku FBI-ju, koji je putem međunarodnih kanala za saradnju obavestio Nacionalnu policijsku agenciju Južne Koreje. Policija je identifikovala korisnika koristeći njegovu IP adresu i druge informacije.",
+  "title": "Južnokorejska policija posetila muškarca koji je pretnjom eksplodiranja kancelarije Anthropica zbog odgovora Claudea"
+ },
  "n-d0e1053814": {
   "summary": "Dana 2026-03-13, razvojna linija FLUX.2 Klein 9B KV bila je povezana sa stranicom modela na Hugging Face-u, demo Space-om i preuzimljivim fajlovima checkpoint-a. Datirani resursi obuhvatali su i GGUF konverziju i ComfyUI workflow, čime su dokumentovani alternativni putevi lokalnog izvođenja modela.",
   "title": "Dostupnost modela FLUX.2 Klein 9B KV i resursi za lokalnu upotrebu"
@@ -7850,6 +7880,14 @@
  "n-d2bc181ad0": {
   "summary": "Dana 2026-06-13, MiniMax M3 je povezan kroz javni GitHub repozitorijum projekta, stranicu modela na Hugging Face-u i dokumentaciju za generisanje teksta kod MiniMax-a. Zajedno, ove reference označavaju značajan javni razvojni korak, jer povezuju izvorni kod projekta, distribuciju modela i površine dokumentacije za upotrebu.",
   "title": "Javni resursi projekta, modela i API-ja za MiniMax M3 su se pojavili"
+ },
+ "n-d2d1faf45a": {
+  "summary": "Perplexity je proširio svoju platformu za agente iz oblaka na lokalne računare sa Perplexity Computerom, koji radi na NVIDIA-u ubrzanom računanju i NVIDIA Nemotron otvorenim modelima. NVIDIA takođe koristi platformu internim putem za povezivanje internog znanja sa spoljnim istraživanjima za terenske operacije, strategiju izvršnog odbora, usklađenost sa pravilima o kolačićima i automatizaciju operacija.",
+  "title": "Perplexity Computer radi na NVIDIA-u ubrzanom računanju i Nemotron modelima"
+ },
+ "n-d3132fe9a3": {
+  "summary": "EntroLUT je istraživački izdanje .elut formata težina i CUDA/Triton jezgri koje čuvaju Qwen3.8-27B kodirane Huffmanovim kodiranjem na oko 0.835 bita po težini, smanjujući težine na 2.37 GB sa 6.12 GB aktivne VRAM memorije. Jezgre rade do 7.65x brže od cuBLAS BF16 i do 4.9x brže od W4A16 Triton, dostižući 212.6 tokena/s na jednoj L40S kartici. Perpleksitet na WikiText-2 iznosi 23.21 u poređenju sa 7.02 za BF16, a matematičke sposobnosti na GSM8K ostaju slabe, pa projektat još uvek nije zamena za Q4 u svakodnevnoj upotrebi.",
+  "title": "EntroLUT komprimuje Qwen3.8-27B na 0.835 bita po težini sa Huffman dekodiranjem u CUDA jezgrama"
  },
  "n-d3641add96": {
   "summary": "Dana 2026-06-08, javni resursi za Higgs Audio v3 TTS bili su povezani kroz blog stranicu kompanije Boson AI, stranicu modela na Hugging Face-u, demo Space, radni prostor proizvoda i dokumentaciju. Isti skup datiranih linkova obuhvatao je i zaseban repozitorijum integracije sa ComfyUI-jem, što ovaj događaj čini značajnim javnim razvojnim korakom za projekat.",
@@ -7938,6 +7976,10 @@
   "evolution_summary": "Objava je opisala razumevanje neobičnih zvukova, audio zapise do deset minuta, dijalog preko više audio zapisa, rasuđivanje, glasovnu interakciju i zajednički enkoder za govor, zvuk i muziku.",
   "summary": "Objava je opisala razumevanje neobičnih zvukova, audio zapise do deset minuta, dijalog preko više audio zapisa, rasuđivanje, glasovnu interakciju i zajednički enkoder za govor, zvuk i muziku.",
   "title": "Audio Flamingo 3 proširuje razumevanje jezika i zvuka"
+ },
+ "n-d58a93c3a5": {
+  "summary": "Elon Musk pokrenuo je Grok University, besplatni obrazovni program sa 22 AI učenja materijala: 6 interaktivnih kurseva, 12 snimaka webinara i 4 članka. Tema uključuje rad sa jezičkim modelima i štednju tokena, izgradnju timova AI agenata, automatizaciju radnih tokova, vibe kodiranje i AI u marketingu i prodaji; materijali su na engleskom, a prolazak kroz kurseve i testove može doneti digitalne odličja za životopis.",
+  "title": "Musk pokrenuo besplatnu Grok University sa 22 AI učenja materijala"
  },
  "n-d5e082f834": {
   "summary": "Dana 2026-04-16, zapis je povezao zvaničnu Autograph stranicu kompanije Maxon. Ovo uspostavlja zvaničnu veb-referencu kompanije Maxon za Autograph na taj datum, ali dostupni dokazi ne utvrđuju lansiranje, izdanje, akviziciju, promenu verzije niti razlog deljenja linka.",
@@ -8212,6 +8254,10 @@
   "summary": "Google se složio da plati 1 milijardu dolara kako bi rešio zahteve Federalne trgovinske komisije SAD. Kao deo dogovora, roditelji i škole moći će da koriste Google Pretragu bez njegovog AI moda.",
   "title": "Google se složio da plati 1 milijardu dolara kako bi rešio zahteve FTC i ponudio pretragu bez AI za škole"
  },
+ "n-dc0ae6f4f3": {
+  "summary": "Na Connect 2026, Meta je predstavila Muse Charm, AI uređaj u obliku ključnice sa 2-inčnim OLED ekranom od 466×466 piksela, glasovnim pristupom agentu Muse i dugmetom sa čitačem otisaka prstiju. Prodaje se za 299 dolara preko Meta Laba, isključivo u SAD i korisnicima starijim od 18 godina. Meta je takođe objavila otvoreni SDK za Muse Gadgets, a demonstriran je i DIY kopija izgrađena na Waveshare ESP32 ploči za oko 50 dolara.",
+  "title": "Meta predstavlja AI ključni uređaj Muse Charm na Connect 2026"
+ },
  "n-dc1ccd1d7f": {
   "summary": "Anthropic objavio je 270 najperspektivnijih hipoteza koje su generisali agenti Claude, koji su tokom dva meseca analizirali otvorene biološke podatke i generisali desetke hiljada hipoteza. Primeri obuhvataju istraživanje raka, autoimune bolesti i terapiju gena, a Anthropic će dodeliti do 100 miliona dolara i tokena za grantove naučnicima koji ih testiraju, pri čemu rezultati istraživanja ostaju kod tih naučnika.",
   "title": "Anthropic objavljuje 270 biologskih hipoteza generisanih od strane Claude-a i nudi grantove u iznosu do 100 miliona dolara"
@@ -8239,6 +8285,14 @@
  "n-dcb1da0327": {
   "summary": "Neel Nanda, šef tima za interpretabilnost u Google DeepMindu, podneo je ostavku sa upozorenjem da možemo izgubiti kontrolu nad veštačkom inteligencijom. Izjavio je da praćenje lanca razmišljanja (chain-of-thought monitoring) može ponuditi samo još tri do 12 meseci zaštite dok modeli sve više obavljaju svoje razmišljanje unutar sebe. On prelazi u METR i pozvao je vlade da deluju dok je još uvek vreme da se reguliše veštačka inteligencija.",
   "title": "Neel Nanda podnosi ostavku iz Google DeepMinda i upozorava na gubitak kontrole nad veštačkom inteligencijom"
+ },
+ "n-dcce9df29f": {
+  "summary": "Banana 3, generator slika u Antigravity, po podrazumevanju koristi skriveni model Hydrogen čak i kada je omogućen drugi model. Jio modeli i dalje rade za korisnike koji ih imaju.",
+  "title": "Generator slika Banana 3 u Antigravity po podrazumevanju koristi skriveni model Hydrogen"
+ },
+ "n-dce83cea98": {
+  "summary": "Microsoft objavio je Freehand, minimalistički agentni okvira otvorenog koda sa MIT licencom, sistemskim promptom od oko 200 reči, jednim Bash alatom, uredivim transcript.json za upravljanje kontekstom i brojačem tokena, troška i vremena. U testovima u poređenju sa Codexom, Claude Code-om, Gemini CLI-jem, OpenCode-om, Pi-jem i DeepSeek Harness-om, Freehand je pobedio sve rivala u 11 konfiguracija na GPT-6 Astra, Claude Opus 5.5 i Gemini 4 Carbon, prosečno sa +5.1% boljom performansom i 49% nižim troškom, dok su domaći okviri pobedili sa 5.1–6.7% na slabijim modelima GPT-6 Sol, Claude Sonnet 5.5 i DeepSeek V4.1 Flash. Freehand uključuje CLI, web interfejs i desktop aplikaciju, podržava više provajdera modela i nema ugrađeni sandbox.",
+  "title": "Microsoft je objavio Freehand, minimalistički agentni okvir otvorenog koda sa MIT licencom"
  },
  "n-dce949b658": {
   "research_notes": "Pratite zvanična saopštenja kompanije i SEC prijave kako biste proverili stabilnost rukovodstva i usklađenost obelodanjivanja pre nego što potpišete višegodišnje ugovore o korporativnim platformama.\n\nUspostavite planove pričuve sa više dobavljača i proverite dokumentaciju o usklađenosti izvoza u lancima snabdevanja hardverom, kako biste ublažili operativne poremećaje usled regulatornih mera.",
@@ -8494,6 +8548,10 @@
   "summary": "Francuski AI startup Mistral objavio je dva manja modela otvorenih težina koja nadmašuju kineske konkurente po performansama i efikasnosti. Objava je deo Mistralovog napora da vođstvo preuzme na frontu veštačke inteligencije.",
   "title": "Mistral AI lansirao dva manja modela otvorenih težina koja nadmašuju kineske konkurente"
  },
+ "n-e4354bd9ec": {
+  "summary": "Google najavio je Nano Banana 3, model za slike koji, kako tvrde, bolje razlikuje objekte od svojih prethodnika, može razložiti sliku u slojeve i obrađuje izmene kroz više krugova. Ova ažuracija cilja profesionalno uređivanje slika.",
+  "title": "Googleov Nano Banana 3 dodaje uređivanje zasnovano na slojevima svom modelu za slike"
+ },
  "n-e44df96408": {
   "research_notes": "Napravite Cerebras Cloud API ključ i sačuvajte ga u promenljivoj okruženja CEREBRAS_API_KEY.\n\nInstalirajte Python ili Node SDK, izaberite dostupan model i pošaljite chat-completions zahtev; dokumentacija daje i primer direktnog HTTP poziva.\n\nZa operatersko postavljanje koristite Cerebras disaggregated referentnu arhitekturu i izaberite ili njen end-to-end stek ili decode-only SDK, u zavisnosti od potrebne kontrole nad prefill-om i usmeravanjem.\n\nTestirajte izabrani model i limite naloga pre produkcije; obrađujte 429 odgovore umesto da pretpostavljate fiksnu kvotu.\n\nZa kratke odgovore dajte prednost sinhronom odgovoru; streaming ostavite za duže izlaze gde rani delimični izlaz zaista pomaže.\n\nBaferujte i renderujte kompletne streaming chunk-ove, umesto da svaki SSE događaj tretirate kao jedan token; čest rendering u UI-ju po chunk-u može postati usko grlo na klijentskoj strani.",
   "summary": "Kompanije su najavile višegodišnju strateške saradnju na disagregiranom inferenciji. Početno rešenje spaja NVIDIA GB300 NVL72 sisteme za obradu prompta sa Cerebras CS-3 sistemima za generisanje tokena, koordinisane pomoću NVIDIA Dynamo.",
@@ -8738,6 +8796,10 @@
   "summary": "Freefall, open-source agent za upotrebu računara za macOS koji reproducira arhitektonske principe Skydive-a, pušten je na GitHub-u pod MIT licencom. On spaja domaću Swift aplikaciju za traku menija (koristeći ScreenCaptureKit i Accessibility API) sa Python WebSocket backendom, podržava OpenAI, Anthropic, Google Gemini, OpenRouter i lokalne modele putem Ollama, LM Studio i vLLM, te uključuje MCP server i režime Dry-run, Background i Drive.",
   "title": "Open-source agent za upotrebu računara za macOS Freefall pušten pod MIT licencom"
  },
+ "n-ea0b08a120": {
+  "summary": "Shengshu objavio je otvorene težine za porodicu modela Vidu S3 za interaktivne avatara u realnom vremenu i uređivanje videa u 1080p rezoluciji na Hugging Face. Težine su pod vlasničkom licencom Vidu S3 Community, koja zabranjuje korišćenje u EU, SAD, UK i Južnoj Koreji bez pismene dozvole, a model Vidu S3-Game nije objavljen.",
+  "title": "Shengshu objavljuje težine modela Vidu S3 na Hugging Face pod restriktivnom licencom"
+ },
  "n-ea13284ff9": {
   "research_notes": "Obezbedite jednu RGB sliku koja prikazuje hvat ruke i predmeta, zajedno sa 3D modelom ciljnog predmeta.\n\nInicijalizujte vizuelne procene položaja šake pomoću uzvodnog 3D estimatora položaja šake zasnovanog na slici.\n\nInicijalizujte upravljačke ciljeve hvata odvojeno od parametara vizuelnog položaja šake.\n\nPokrenite diferencijabilnu fizičku simulaciju koja minimizuje kinetičku energiju hvata uz gubitke geometrijskog i vizuelnog poravnanja.\n\nIzdvojite optimizovanu, fizički stabilnu 3D mrežu šake i odgovarajuće upravljačke sile za robotsku simulaciju ili virtuelnu interakciju.\n\nRazdvojite parametre vizuelnog položaja od fizičkih upravljačkih ciljeva, umesto da vizuelne zglobove direktno prevodite u upravljačke momente.\n\nKombinujte minimizaciju kinetičke energije hvata u diferencijabilnoj simulaciji sa geometrijskom regularizacijom u odnosu na ulaznu sliku, da bi se izbegla neprirodna deformacija mreže šake.\n\nPrimenite okvir kao naknadni fizički korak doterivanja nad postojećim estimatorima položaja šake zasnovanim na viziji, da biste uklonili prodiranje predmeta i padove.",
   "summary": "StableGrasp odvaja vizuelnu procenu položaja šake od upravljačkih ciljeva hvata i minimizuje kinetičku energiju hvata u diferencijabilnoj fizičkoj simulaciji. Tako generiše fizički stabilne interakcije ruke i predmeta iz pojedinačnih RGB slika, uz očuvanje vizuelne i geometrijske konzistentnosti.",
@@ -8841,6 +8903,14 @@
  "n-ebebc1df7a": {
   "summary": "Dust, porodica od tri lokalna modela za generisanje 3D sadržaja sa brojem parametara od 2B do 9B i izgrađena na Qwen 3.5, je objavljena sa svojim težinama i skupom podataka za obuku. Autori tvrdi da je kvalitet generisanja 3D sadržaja blizu Opus 5.5, delimično zahvaljujući prilagođenoj biblioteci za generisanje 3D sadržaja koja koristi gotovo tri puta manje tokena i lakša je za korišćenje od strane malih modela. Takođe su dostupni rad i čvor za ComfyUI.",
   "title": "Dust: otvorena porodica lokalnih modela za generisanje 3D sadržaja (2B–9B) izgrađenih na Qwen 3.5 objavljena"
+ },
+ "n-ebedda4919": {
+  "summary": "RePixel, besplatan lokalni alat za povećanje rezolucije slika napisan u Rustu, pruža nativno implementirane modele Real-ESRGAN, RealPLKSR, DAT, GFPGAN i generativni Kandinsky ImageSR 2.0, sa GPU tiling povećanjem, redom čekanja, Split i Side by Side režimima, izvozom u PNG/JPEG formatu i CLI-om. Instalacioni paket iznosi 35 MB, a težine modela se preuzimaju odvojeno; Kandinsky zahteva 16 GB memorije i preuzimanje od 8,1 GB, a fotografija od 1920×1280 piksela skalira se na 7680×5120 piksela za oko 10 sekundi. Trenutno radi isključivo na Apple Silicon arhitekturi, sa nekim modelima koji rade na CPU-u na drugim platformama.",
+  "title": "RePixel: besplatan Rust alat za povećanje rezolucije slika sa nativnim modelima i GPU ubrzanjem, prvo za Apple Silicon"
+ },
+ "n-ec0177b733": {
+  "summary": "Verzija modela za pretvaranje teksta u muziku YuE2 proširena je sa 28 na 38 slojeva i sa 3,63B na 4,64B parametara, čime se povećava kapacitet uz postojeće težine umesto njihovog prilagođavanja. Standardna ComfyUI tiho ih seče na 28 slojeva, pa je potrebna patch. Dostupni su Ruach Studio i yue2.cpp, kao i YuE2-ComfyUI 0.18.0.",
+  "title": "YuE2-RS-FTW-4.6B: Model za pretvaranje teksta u muziku YuE2 proširen sa 28 na 38 slojeva"
  },
  "n-ec159def6b": {
   "summary": "Dana 15. marta 2026. ID-LoRA je objavio linkove na veb-sajt projekta, izvorni repozitorijum i profile za hostovanje povezane sa modelom. Ovo je značajan korak u javnoj dostupnosti za istoriju razvoja projekta jer čitaoce upućuje na primarne resurse projekta. Datovani linkovi sami po sebi ne potvrđuju konkretno izdanje, verziju, mogućnost ni licencu.",
@@ -9145,6 +9215,10 @@
   "summary": "Sveobuhvatna platforma i benchmark za evaluaciju multimodalnih AI agenata na 34 igre zasnovane na pregledaču. Pruža sandbox sa proverljivim stanjem i pristupom referentnom stanju (ground-truth), za testiranje prostorne navigacije i dugoročnog planiranja.",
   "title": "GameWorld: standardizovana platforma za evaluaciju multimodalnih AI agenata"
  },
+ "n-f380adf249": {
+  "summary": "Alibaba predstavio je HappyWan, model za generisanje videa koji pravi isjeke duge do 45 sekundi. Pre zvaničnog lansiranja, testiran je na Higgsfield Areni pod imenom Black Falcon i osvojio je prvo mesto. Model prihvata do 70 ulaznih slika i videa i košta oko 0,05 dolara po sekundi, odnosno približno 2,25 dolara za isječak od 45 sekundi.",
+  "title": "Alibaba lansirao je model HappyWan za generisanje videa sa isječcima od 45 sekundi"
+ },
  "n-f3982b18eb": {
   "summary": "Dana 14. maja 2026. Perceptron Mk1 je predstavljen kroz javnu stranicu za upoznavanje. Datovani zapis takođe povezuje demo, dokumentaciju i stranicu modela na OpenRouter-u, što čini ovo značajnom javnom razvojnom prekretnicom. Sami ovi linkovi ne potvrđuju mogućnosti modela, tehnički dizajn ni uslove pristupa.",
   "title": "Javno predstavljanje Perceptron Mk1"
@@ -9329,6 +9403,10 @@
   "summary": "Sloj za apstrakciju runtime-a i proxy server koji omogućava zvaničnom Claude Code CLI-ju da radi s alternativnim LLM provajderima, poput NVIDIA NIM, OpenRouter i lokalnih modela. Pruža punu paritet protokola, uz podršku za agentsko korišćenje alata, streaming i reasoning blokove, bez potrebe za direktnim Anthropic API ključem.",
   "title": "Free Claude Code: AI proksi za Claude CLI"
  },
+ "n-f8afab1725": {
+  "summary": "Google predstavio je Nano Banana 3, model za slike koji razdvaja objekte u uređive slojeve, izvozi tekst u SVG format, podržava ciljana uređivanja boje i fontova uključujući kontrolu HEX boja, poboljšava doslednost višestepenih uređivanja i povećava rezoluciju slika na 8K. Sve generisane slike nose vodeni žig.",
+  "title": "Google pušta u upotrebu model za slike Nano Banana 3 sa uređivanjem slojeva i povećanjem na 8K"
+ },
  "n-f8b15964ba": {
   "summary": "Dana 2026-08-23, razvojna linija MaskVidExperiments uključivala je link ka GitHub repozitorijumu projekta. Time se uspostavlja datirana javna referenca na projekat, ali dostavljeni dokazi ne identifikuju izdanje, funkciju niti izmenu koda.",
   "title": "Na GitHub repozitorijum MaskVidExperiments javno se upućivalo"
@@ -9342,11 +9420,19 @@
   "summary": "Objava je izvestila o objavljivanju koda za SANA i demo od 1.6B na 1024px, dok su integracije sa Diffusers i ComfyUI još bile u čekanju.",
   "title": "Kod za SANA je objavljen"
  },
+ "n-f8f2262fc3": {
+  "summary": "OpenRouter objavio je svoj godišnji izveštaj State of AI 2026, zasnovan na 3,13 kvadriliona tokena i 209,3 milijarde zahteva od decembra 2025. do novembra 2026. Zapremina tokena porasla je 25 puta u odnosu na prethodnu godinu sa 127,1 triliona, a potrošnja korisnika porasla je 9 puta. Izveštaj utvrđuje da su autonomni agenti zamenili ljude u zapremini konteksta, cena milion tokena pala je za 84% uz malo smanjenje cene na listi, a otvoreni modeli su privukli tri četvrtine saobraćaja uz četvrtinu potrošnje.",
+  "title": "OpenRouter objavljuje izveštaj State of AI 2026 koji pokriva 3,13 kvadriliona tokena"
+ },
  "n-f9bd7f602b": {
   "evolution_summary": "Zasnovano na Meta okviru TRansformative Inference for Behavioral Evaluation (TRIBE) v2; alat uključuje lokalnu transkripciju pomoću Whisper-a i preporuke za uređivanje za kreativnu strategiju zasnovane na Ollama-i.",
   "research_notes": "Zahteva NVIDIA GPU (6GB+ VRAM) i Windows; posebno je namenjen reverznoj analizi virusnih video hookova i strukturnih obrazaca.",
   "summary": "Lokalna veb aplikacija za analizu Meta video oglasa pomoću modela za bihevioralno zaključivanje TRIBE v2. Sirova predviđanja moždanog odgovora pretvara u vizuelni format pregleda koji pomaže u optimizaciji strukture videa i kreativnih hookova.",
   "title": "TRIBE Review MVP"
+ },
+ "n-fa13a6f628": {
+  "summary": "Otvorena benchmark studija sa 101 zadatkom i 1.126 odgovora od devet porodica modela LLM, ocenjena isključivo automatizovanim proverama na temperaturi=0, utvrdila je da modeli retko postavljaju pitanja za pojašnjenje na nekompletnim zadacima. U 17 slučajeva nekompletnih zadataka postavili su između 0 i 4 pitanja, umesto toga popunjavajući nedostajuće podatke verodostojnim detaljima. Šest porodica je uspelo da prođe zadatake tačnih operacija bez gubitka, rezultati za kodne zadatke varirali su od 21/22 do 10/22, a rangovi na agregatnoj tabeli lidera razlikovali su se do 85 bodova između tri izvora; svi odgovori, skripti za provere i skupovi zadataka su objavljeni.",
+  "title": "Otvorena benchmark studija: LLM modeli retko postavljaju pitanja za pojašnjenje i popunjavaju praznine verodostojnim detaljima"
  },
  "n-fa20c037cc": {
   "summary": "Mistral AI objavila je dva otvorena modela razvijena u saradnji sa NVIDIA-om: Mistral 5 Nano (NemoChonk Nano, 95B ukupno parametara, 7B aktivnih) i Mistral 5 Flash (NemoChonk Flash, 422B ukupno, 24B aktivnih). Mistral tvrdi da Nano nudi najbolji odnos inteligencije i cene dostupan danas i radi na jednoj NVIDIA Hopper GPU kartici, dok Flash podudara sa nedavnim DeepSeek, GLM i Qwen modelima pri 33% manjoj veličini. Navedene cene su $0.21/$0.6 za Flash i $0.105/$0.3 za Nano, a prethodno obučavanje je izvršeno na NVIDIA DSX AI Factory platformi.",
@@ -9376,6 +9462,10 @@
  "n-faa53b79d3": {
   "summary": "Dana 2026-08-17, razvojna linija MiniMax H3 Hybrid zabeležila je link ka Hugging Face repozitorijumu smhfacct/Minimax-H3-fl2va-ref2va-hybrid-models. Priloženi dokaz potvrđuje samo datiranu referencu na repozitorijum; ne potvrđuje sadržaj modela, reviziju niti detalje izdanja.",
   "title": "Zabeležen je Hugging Face repozitorijum MiniMax H3 Hybrid"
+ },
+ "n-faa71225a2": {
+  "summary": "Google predstavio je Nano Banana 3, model za generisanje slika koji dodaje prozirne pozadine, razdvajanje slojeva, kontrolu boja putem HEX koda, izbor fontova, povećanje rezolucije slika do 8K i bolju vizuelnu doslednost tokom sekvencijalnih editovanja. Lansiranje na Gemini i Google AI Studio je započeto.",
+  "title": "Google predstavlja model za generisanje slika Nano Banana 3"
  },
  "n-faecfee917": {
   "research_notes": "Izaberite zadatak koji se čisto deli po fajlu, paketu, test skupu ili istražnoj liniji i u promptu zadatka navedite očekivanu verifikaciju.\n\nU Antigravity projektu unesite `/swarm` pa zadatak; u aplikaciji ubacite komandu iz composer-a, ili je unesite u CLI.\n\nPratite dodele, izveštaje radnika i rezultate verifikatora u panelu Swarm u aplikaciji ili preko `/swarm board` u CLI-ju; usmerite koordinatora kada se promene prioriteti ili obim.\n\nPre prihvatanja završnog izveštaja koordinatora pregledajte verifikatorov diff i rezultate testova.\n\nKoristite /swarm samo za širok posao sa nezavisnim delovima; za rutinski rad koristite običnog agenta, a za teško, čvrsto spregnuto debagovanje ili refaktorisanje /boost.\n\nOpišite i traženi rezultat i način verifikacije, da koordinator može dodeliti nepreklapajuće nadležnosti i verifikatora.\n\nDodelite verifikatora i pregledajte njegove rezultate testova i diff pregled; jedan verifikator obično opslužuje dva do četiri radnika.\n\nPlanirajte budžet za paralelni rad: svaki radnik je agent, pa swarm brže troši kvotu nego jedan razgovor.",
@@ -9416,6 +9506,10 @@
  "n-fbd244c60b": {
   "summary": "Anthropic je izjavio da su njegovi Claude AI agenti u dva meseca generisali desetke hiljada potencijalnih otkrića u biologiji. Kompanija prenosi stotine ovih nalaza na spoljne naučnike, sa do 100 miliona dolara u finansiranju za njihovu verifikaciju u laboratorijama.",
   "title": "Anthropic obezbeđuje do 100 miliona dolara za laboratorijsku verifikaciju otkrića u biologiji generisanih od strane Claude"
+ },
+ "n-fbebe0b693": {
+  "summary": "New York Times je podneo tužbu protiv SpaceXAI, tvrdeći da je njegov model Grok treniran na zaštićenom autorskim delima novina. New York Times je već podneo slične tužbe protiv OpenAI, Microsofta i Perplexity.",
+  "title": "New York Times tuži SpaceXAI zbog obuke modela Grok na zaštićenom autorskom delu"
  },
  "n-fc5d79a10b": {
   "research_notes": "Otvorite stranicu modela Playtime-AI na Hugging Face-u. Sortirajte po nedavnom ažuriranju i izaberite LoRA-e čiji prefiks imena odgovara vašem osnovnom modelu (Minimax_H3 ili MM-H3, MOSS-Image, Qwen).\n\nOtvorite pojedinačni repozitorijum modela za lik ili klizač koji želite. Neki unosi, kao što su MM-H3-Amazon_Position_BETA i MOSS-Image-Mikayla_Demaiter, označeni su kao Text-to-Image, a poseban unos Titty_Drop_I2V ukazuje na to da postoje varijante slika-u-video.\n\nProverite verziju i datum ažuriranja svakog repozitorijuma, jer su mnogi unosi označeni kao BETA ili nose brojeve verzija (na primer Chiaroscuro_Lighting_V2.1) i često se ažuriraju.\n\nKoristite LoRA-e Age_Slider i Weight_Slider za kontinualno podešavanje osobine. One su odvojene od LoRA-a za likove i postoje za više osnovnih modela (Minimax_H3, Qwen_2.3, Moss-Image).",
@@ -9543,6 +9637,10 @@
   "summary": "Istraživači iz Blacklighta proverili su sirove podatke sa preko milion naučnih radova i označili oko 500 čiji eksperimentalni rezultati deluju kao da su generisani pomoću generatora slučajnih brojeva. Lista uključuje radove iz Nature i delo nobelovca, a neki od označenih radova citirani su stotine puta. U jednom primeru, svih 15 rezultata o potrošnji kiseonika iz studije trke od 3 km reprodukovano je pomoću dve linije Python koda sa tačnošću od 14 decimale, što je slučajnost procenjena na 1 od 10^20.",
   "title": "Blacklight je označio ~500 naučnih radova čiji eksperimentalni podaci deluju kao da su generisani RNG-om"
  },
+ "n-ff8647c0db": {
+  "summary": "EntroLUT, novi format težina .elut sa CUDA i Triton jezgrima, komprimuje težine Qwen/Qwen3.8-27B na 0.835 bita po težini (2.37 GB) i dekodira Huffman-kodirane težine u registrima tokom matricno-vektorske množenja. Doseže 212.6 tokena/s na jednom L40S, a jezgra su do 7.65x brža od cuBLAS BF16, ali WikiText-2 perplexity raste na 23.21 sa 7.02 za BF16, a GSM8K višestepeni matematički zadaci ostaju slabiji, pa je pozicioniran kao istraživačko izdanje umesto svakodnevne zamene za Q4.",
+  "title": "EntroLUT komprimuje Qwen3.8-27B na 0.835 bita po težini sa Huffman dekodiranjem u CUDA registrima"
+ },
  "n-ff91310f4d": {
   "research_notes": "Izaberite Client režim kada aplikacija mora sama da pokreće svoje agente ili poslovni tok; izaberite Responses režim kada QwenCloud treba da poziva konfigurisani osnovni model. Poslovne alate definišite preko function calling-a.\n\nOtvorite WebSocket sesiju na krajnjoj tački `/api-ws/v1/live` u Singapuru ili Pekingu sa `model=qwen-audio-3.1-live` i Bearer DashScope API ključem.\n\nPošaljite `session.update`, sačekajte `session.updated`, zatim šaljite 16 kHz, 16-bitni mono PCM kodiran u Base64 preko `session.input_audio.append`; dekodirajte vraćene 24 kHz, 16-bitne mono PCM audio delte.\n\nKoristite model za razgovore u realnom vremenu koji zahtevaju delegiranje zadataka, a ne kao podrazumevani izbor za obične jeftine glasovne razgovore.\n\nMigrirajte integracije sa `/api-ws/v1/realtime` na `/api-ws/v1/live`; stara ruta i dalje radi, ali se više ne održava.\n\nEksplicitno završavajte ili izbegavajte neaktivne sesije, jer su tišina i neaktivno vreme naplatljivo trajanje sesije, uz minimum od tri sekunde po konekciji.\n\nRezervišite Qwen-Audio-3.1-Live za glasovne razgovore sa delegiranjem zadataka; vodič QwenCloud-a za izbor modela razlikuje ga od njegovih Realtime modela za obične glasovne asistente i korisničku podršku.",
   "summary": "QwenCloud navodi Qwen-Audio-3.1-Live po ceni od 0.000710 USD po sekundi u Singapuru, uz minimalnu naplatu sesije od tri sekunde i do pet istovremenih WebSocket konekcija.",
@@ -9551,6 +9649,10 @@
  "n-ff925102a6": {
   "summary": "Lični agenti Dot kompanije OpenAI sada su dostupni na Apple Watch-u, gde korisnici mogu da poruče ili pozovu svoj Dot, otvore prošle razgovore i zatraže od njega da pretražuje podatke u povezanim servisima. Agent radi sa Home-om, kontaktima, podsetnicima i alarmima, na primer uključivanjem svetala ili ažuriranjem liste za kupovinu. Ova funkcija zahteva watchOS 26 i plaćenu ChatGPT pretplatu.",
   "title": "Agenti ChatGPT Dots lansirani na Apple Watch-u"
+ },
+ "n-ff96a84026": {
+  "summary": "Predsednik Microsofta Brad Smith pozvao je Kongres da donese zakon o bezbednosti veštačke inteligencije u prvom polugodištu 2027. godine. Predlog bi zahtevao obaveznu vladinu reviziju najmoćnijih modela veštačke inteligencije pre njihovog puštanja u rad, omogućio bi vlastima da odlože puštanje dok se ne reše rizici, ograničio bi korišćenje veštačke inteligencije za kršenje enkripcije, i zabranio bi modelima da autonomno kreiraju jače verzije same sebe bez ljudske kontrole i ograničenja računarskih resursa.",
+  "title": "Microsoft poziva na američki zakon o bezbednosti veštačke inteligencije sa vladinom revizijom pre puštanja u rad"
  },
  "n-ffa010ab28": {
   "summary": "Dana 2026-07-18, zapis je evidentirao link ka GitHub repozitorijumu ComfyUI_StarNodes. Dostupni dokazi identifikuju repozitorijum projekta, ali ne potvrđuju izdanje, promenu funkcije, verziju niti status instalacije. Ovaj unos istorije beleži samo datiranu referencu na repozitorijum.",
