@@ -1,0 +1,11 @@
+{
+ "id": "n-0811da82a9",
+ "lang": "it",
+ "model": "qwen3.5-9b",
+ "research_notes": "Scegliere `happywan` per il livello standard o `happywan-prime` per il livello più veloce, quindi creare uno workspace di Model Studio nella regione in cui il modello e l'endpoint verranno utilizzati.\n\nImpostare una chiave API di Model Studio come `DASHSCOPE_API_KEY` e utilizzare l'endpoint regionale `maas.aliyuncs.com` di tale workspace; una combinazione incrociata di modello, endpoint e chiave tra regioni diverse fallisce.\n\nSottomettere un compito asincrono di generazione video con un prompt o un media. Usare `auto` per la generazione di testo o immagini, `edit` per l'editing e `extend` solo con un video di riferimento.\n\nSelezionare risoluzione, rapporto di aspetto, durata e impostazione audio. Il massimo documentato è di 45 secondi e il limite di riferimento è di 50 immagini, 10 video e 10 clip audio.\n\nConservare l'ID del compito restituito, interrogare l'endpoint del compito a un intervallo ragionevole e scaricare il risultato completato prima che la finestra di 24 ore del link al risultato scada.\n\nTrattare la generazione come un lavoro asincrono: salvare l'ID del compito e interrogare invece di sottomettere richieste duplicate.\n\nMantenere modello, URL dell'endpoint e chiave API nella stessa regione; le combinazioni incrociate tra regioni sono documentate come fallenti.\n\nIniziare con inquadrature semplici, quindi aggiungere movimenti complessi e più riferimenti controllando volti, sincronizzazione labiale e testo frame per frame; un praticante riporta instabilità con azioni veloci e molti riferimenti.",
+ "source_sha256": "fcce0e160e8fe3cf8e2671023a849574198b3590e889bb10145ce878032f19b4",
+ "summary": "Alibaba Cloud documenta `happywan` e `happywan-prime` come ID di modello distinti e continua a elencare Wan 3.0 separatamente; la documentazione API disponibile non definisce HappyWan come \"Wan 4.0\".",
+ "title": "HappyWan è documentato come una famiglia di modelli API separata da Wan 3.0",
+ "translated_at": "2026-12-19",
+ "translation": "machine"
+}

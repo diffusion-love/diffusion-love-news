@@ -391,6 +391,11 @@
   "summary": "MARBLE ist ein Reinforcement-Learning-Framework, das entwickelt wurde, um Diffusionsmodelle feinzujustieren, indem es mehrere Qualitätskriterien gleichzeitig ausbalanciert. Anstelle einer manuellen Gewichtung der Belohnungen setzt es auf eine Harmonisierung im Gradientenraum, um Ästhetik, Textausrichtung und Sicherheit in einem einzigen Trainingslauf zu verbessern.",
   "title": "MARBLE: Ein Reinforcement-Learning-Framework für Multi-Aspect-Diffusion-Alignment"
  },
+ "n-06cec430c4": {
+  "research_notes": "Wählen Sie `happywan` für das Standard-Tier oder `happywan-prime` für das schnellere Tier, und erstellen Sie anschließend einen Model Studio-Arbeitsbereich in der Region, in der das Modell und der Endpunkt verwendet werden.\n\nLegen Sie einen Model Studio API-Schlüssel als `DASHSCOPE_API_KEY` fest und verwenden Sie den regionalen `maas.aliyuncs.com`-Endpunkt dieses Arbeitsbereichs; eine Kombination aus Modell, Endpunkt und Schlüssel über Regionen hinweg schlägt fehl.\n\nReichen Sie eine asynchrone Videogenerierungsaufgabe mit einem Prompt oder Medien ein. Verwenden Sie `auto` für Text- oder Bildgenerierung, `edit` für Bearbeitung und `extend` ausschließlich mit einem Referenzvideo.\n\nWählen Sie die Auflösung, das Seitenverhältnis, die Dauer und die Audioeinstellung. Das dokumentierte Maximum beträgt 45 Sekunden, und die Referenzgrenze liegt bei 50 Bildern, 10 Videos und 10 Audiodateien.\n\nSpeichern Sie die zurückgegebene Task-ID, befragen Sie den Task-Endpunkt in angemessenen Intervallen und laden Sie das abgeschlossene Ergebnis herunter, bevor das 24-stündige Fenster für den Ergebnislink abläuft.\n\nBehandeln Sie die Generierung als asynchrone Aufgabe: Speichern Sie die Task-ID und befragen Sie sie, statt doppelte Anfragen einzureichen.\n\nHalten Sie Modell, Endpunkt-URL und API-Schlüssel in derselben Region; Kombinationen über Regionen hinweg sind dokumentiert als fehlerhaft.\n\nBeginnen Sie mit einfachen Aufnahmen, fügen Sie dann komplexe Bewegungen und weitere Referenzen hinzu, während Sie Gesichter, Lippen-Synchronisation und Text frame by frame prüfen; ein Praktiker berichtet von Instabilität bei schnellen Aktionen und vielen Referenzen.",
+  "summary": "HappyWan akzeptiert bis zu 50 Bilder, 10 Videos und 10 Audiodateien als Referenzen, mit separaten Task-Modi für Generierung, Bearbeitung und Erweiterung.",
+  "title": "HappyWan dokumentiert multimodale Videoproduktion mit 70 Referenzen"
+ },
  "n-06daeff1d0": {
   "summary": "Ein Modell namens Gemini Decision 2 wurde vorgestellt und als Frontier-Entscheidungsmodell beschrieben. Angaben zu Fähigkeiten, Verfügbarkeit oder Entwickler fehlen.",
   "title": "Gemini Decision 2: Ein Frontier-Entscheidungsmodell"
@@ -444,6 +449,11 @@
  "n-07f6de97e6": {
   "summary": "Im AgentX-Test verarbeitete der eigene Chip von OpenAI mehr Tokens pro eingesetztem Dollar als das Flaggschiff-System von NVIDIA. Der Test nutzte das Drittanbieter-Modell Muse Spark 1.3 mit 816 Milliarden Parametern, und der Chip bedient bei gleicher verfügbarer Leistung mehr KI-Agenten-Anfragen.",
   "title": "OpenAI-Chip schlägt NVIDIA bei Tokens pro Dollar im AgentX-Test"
+ },
+ "n-0811da82a9": {
+  "research_notes": "Wählen Sie `happywan` für das Standard-Tier oder `happywan-prime` für das schnellere Tier, und erstellen Sie anschließend einen Model Studio-Arbeitsbereich in der Region, in der das Modell und der Endpunkt verwendet werden.\n\nLegen Sie einen Model Studio API-Schlüssel als `DASHSCOPE_API_KEY` fest und verwenden Sie den regionalen `maas.aliyuncs.com`-Endpunkt dieses Arbeitsbereichs; eine Kombination aus Modell, Endpunkt und Schlüssel über Regionen hinweg schlägt fehl.\n\nReichen Sie eine asynchrone Videogenerierungsaufgabe mit einem Prompt oder Medien ein. Verwenden Sie `auto` für Text- oder Bildgenerierung, `edit` für Bearbeitung und `extend` ausschließlich mit einem Referenzvideo.\n\nWählen Sie die Auflösung, das Seitenverhältnis, die Dauer und die Audioeinstellung. Das dokumentierte Maximum beträgt 45 Sekunden, und die Referenzgrenze liegt bei 50 Bildern, 10 Videos und 10 Audioclips.\n\nSpeichern Sie die zurückgegebene Task-ID, befragen Sie den Task-Endpunkt in angemessenen Intervallen und laden Sie das abgeschlossene Ergebnis herunter, bevor das 24-stündige Fenster für den Ergebnislink abläuft.\n\nBehandeln Sie die Generierung als asynchrone Aufgabe: Speichern Sie die Task-ID und befragen Sie sie, statt doppelte Anfragen einzureichen.\n\nHalten Sie Modell, Endpunkt-URL und API-Schlüssel in derselben Region; Kombinationen über Regionen hinweg sind dokumentiert als fehlerhaft.\n\nBeginnen Sie mit einfachen Aufnahmen, fügen Sie dann komplexe Bewegungen und weitere Referenzen hinzu, während Sie Gesichter, Lippsynchronisation und Text frame by frame prüfen; ein Praktiker berichtet von Instabilität bei schnellen Aktionen und vielen Referenzen.",
+  "summary": "Alibaba Cloud dokumentiert `happywan` und `happywan-prime` als separate Modell-IDs und führt weiterhin Wan 3.0 separat auf; die verfügbare API-Dokumentation bezeichnet HappyWan nicht als \"Wan 4.0\".",
+  "title": "HappyWan wird als separate API-Modellfamilie von Wan 3.0 dokumentiert"
  },
  "n-083c904c6a": {
   "research_notes": "Wählen Sie ein vortrainiertes Diffusions- oder Flow-Modell als Teacher-Modell und konfigurieren Sie das stochastische Student-Netzwerk so, dass es die Posterior-Mittelwerte des Teachers über das Zielgitter der Zeitschritte hinweg trifft.\n\nTrainieren Sie den Student, indem Sie exponentiell gewichtete Stichprobenmittelwerte an die bedingten Posterior-Mittelwerte des Teachers angleichen, die über einzelne verschobene Auswertungen unter gaußscher Verrauschung berechnet werden.\n\nSetzen Sie den trainierten Student für das Few-Step-Sampling über den trainierten Zeitplan ein, ohne für bestimmte Schrittbudgets neu zu trainieren.\n\nVerwenden Sie Vier-Schritt-Sampling-Trajektorien, um generative Vielfalt und einen niedrigen FID-Wert in Einklang zu bringen, bei Architekturen wie SDXL und FLUX.2 klein 4B.\n\nNutzen Sie die Familie der tilted-mean-Nebenbedingungen, um die bedingte Verteilung direkt zu überwachen, und vermeiden Sie zusätzliche Score-Netzwerke des Student.",
@@ -2600,6 +2610,10 @@
   "summary": "Ein spezialisiertes In-Context LoRA (IC-LoRA) für das Lightricks-LTX-2.3-Modell (22B), das Bewegungsunschärfe und Smearing pro Frame entfernen soll. Es arbeitet als Video-zu-Video-Werkzeug zur Wiederherstellung und rekonstruiert scharfe Frames, wobei die unscharfe Quelle als Konditionierung dient.",
   "title": "MotionDeblur IC-LoRA für LTX-2.3 Videowiederherstellung"
  },
+ "n-398d4d1677": {
+  "summary": "BiRefNet v2, ein Hintergrundentfernungsmodell, das auf einem fast eingefrorenen DINOv3-Backbone basiert und dessen letzte Blöcke nur feinabgestimmt wurden, ist in vier Varianten erhältlich: DIS5K, Lite DIS5K, COD und HRSOD. Bei 1024 px auf einer RTX 5090 läuft es mit 18,4 fps und einem Spitzen-Speicherbedarf von 3,2 GB, gegenüber 15,3 fps und 3,5 GB bei der vorherigen Version. Der Code, angepasste Builds und die ursprünglichen Gewichte sind unter der MIT-Lizenz offen, und die BF16-Safetensors-Gewichte werden in den ComfyUI-Ordner models/background_removal installiert.",
+  "title": "BiRefNet v2 Hintergrundentfernungsmodell veröffentlicht mit vier Varianten und schnellerer Inferenz"
+ },
  "n-39a0407a22": {
   "summary": "Nutzer von Google Antigravity haben einen Fehler entdeckt, der die Lebensdauer von SSDs erheblich verkürzt. Das Problem betrifft Systeme mit macOS, Windows und Linux.",
   "title": "Fehler in Google Antigravity entdeckt, der die Lebensdauer von SSDs deutlich verkürzt"
@@ -3099,6 +3113,10 @@
   "summary": "Sandflow hat Dust veröffentlicht, eine offene Modellfamilie zum Erstellen von 3D-Objekten aus einem Foto oder Text in den Größen 2B, 4B und 9B. Dust schreibt kurze Python-Programme für die Bibliothek sand3d, die Blender ausführt, um das Objekt zu bauen. Im Ein-Schritt-Test 3DCodeBench übertraf Dust 9B offene Modelle, die bis zu 300-mal größer sind, darunter Kimi K3.1 Pro. Die 2B-Version ist etwa 4 GB groß und läuft auf einer einzelnen L4.",
   "title": "Sandflow veröffentlicht offene Dust-3D-Modellfamilie in den Größen 2B, 4B und 9B"
  },
+ "n-450d2117fa": {
+  "summary": "Tencents Projekt AngelSpec stellt DFly2 vor, ein spekulatives Dekodierungs-Entwurfsmodell, das den bestehenden KV-Cache des großen Modells ausliest, anstatt einen eigenen zu unterhalten. Es meldet Gewinne von 10–31,5 % gegenüber früheren Entwürfen bei Aufgaben mit langem Kontext und agentenbasierten Aufgaben, 3,9–10,5 % bei normalen Abfragen sowie eine um 62–81 % höhere Durchsatzleistung unter hoher Last bei gleicher pro-Nutzer-Geschwindigkeit. In Kombination mit Hy4 wird behauptet, es laufe bis zu 4,2-mal schneller.",
+  "title": "Tencent stellt AngelSpec mit dem DFly2-Entwurfsmodell für schnellere Inferenz vor"
+ },
  "n-4514941672": {
   "summary": "Am 03.08.2026 wurde das GitHub-Repository von pdf-inspector im Firecrawl-Thread verlinkt. Dies ist ein wesentlicher historischer Bezugspunkt, da er das Quell-Repository des Projekts zu diesem Datum identifiziert. Die verfügbaren Belege belegen weder ein Release, eine Funktionsänderung noch die Reife des Projekts.",
   "title": "pdf-inspector-Repository im Firecrawl-Thread verlinkt"
@@ -3144,6 +3162,10 @@
   "research_notes": "Installieren Sie das Upstream-Paket mit dem MLX-Extra auf Apple Silicon und initialisieren Sie anschließend die gemeinsam genutzten Ressourcen MusicCoCa und SpectroStream.\n\nLaden Sie den MRT3-Audio-zu-Audio-Checkpoint herunter, stellen Sie eine Eingabe-Audiodatei bereit und wählen Sie einen Style-Prompt sowie eine Zielrolle wie bass.\n\nFür Live-Begleitung verwenden Sie die Beispielanwendung Hello A2A oder das Python-Beispiel für Live-Audio-zu-Audio, nachdem Sie bestätigt haben, dass der Rechner die Hardwareanforderungen für Echtzeitbetrieb erfüllt.\n\nAls Ausgangspunkt dienen die auf der Model Card empfohlenen Sampling-Werte: Temperatur 1.0, Top-k 30, Style-Guidance 1.4, Input-Audio-Guidance 0.6 und Rollen-Guidance 3.6. Ändern Sie beim Hören jeweils nur einen Regler.\n\nBetrachten Sie die Rolle als Begleitauftrag, nicht als Aufforderung, einen vollständigen Song zu erzeugen: Verwenden Sie bass, drums, other oder deren dokumentierte Kombinationen zusammen mit Ihrem eigenen Eingangsmaterial.\n\nPrüfen Sie die Echtzeit-Eignung, bevor Sie ein Live-Setup planen. Die gepflegte Kompatibilitätstabelle beschränkt das MRT3-Streaming auf ausgewählte Apple-Silicon-Pro- oder Max-Systeme, während für NVIDIA nur die Offline-Inferenz mit Python dokumentiert ist.",
   "summary": "Magenta RealTime 3 ist ein Audio-zu-Audio-Modell mit 2.3B Parametern und offenen Gewichten, das eingehendes Performance-Audio mit Rollen- und Stil-Steuerung begleitet. Google beschreibt ein Vorhersagefenster von 320 ms zur Synchronisation.",
   "title": "Google veröffentlicht Magenta RealTime 3 für lokale Live-Begleitung"
+ },
+ "n-45e213ac2b": {
+  "summary": "YouTube kündigte Maßnahmen zum Schutz von Musikern vor den Auswirkungen künstlicher Intelligenz an. Es wird die Auszahlungen an Urheber von KI-generierten Titeln vollständig einstellen und deren Reichweite reduzieren, jedoch KI-generierte Musik nicht von der Plattform entfernen.",
+  "title": "YouTube stellt Auszahlungen für KI-generierte Musik vollständig ein und reduziert deren Reichweite"
  },
  "n-461304d95b": {
   "evolution_summary": "Das Projekt entwickelte sich mit dem großen Update v0.5 weiter, das TRELLIS 2 integriert und hochauflösende Mesh-Generierung sowie PBR-Materialunterstützung ermöglicht. Es bleibt ein aktives Forschungsprojekt der GAP-LAB (CUHK-Shenzhen), eingereicht bei ICLR 2026.",
@@ -3485,6 +3507,10 @@
   "summary": "Der StepRefine-Code wurde im Repository mdlm-steprefine veröffentlicht. Die Implementierung bietet Erkennung von Entropie-Anomalien, mehrstufige kontinuierliche latente Verfeinerung mit Prüfungen der KL-Divergenz-Stabilität sowie Budgetkompensation, um Halluzinationen in multimodalen Diffusionsarchitekturen zu verringern.",
   "title": "StepRefine-Repository zur Verringerung von Halluzinationen in Diffusions-LLMs veröffentlicht"
  },
+ "n-4d170a3c6c": {
+  "summary": "OpenAI und Anthropic veröffentlichten eine gemeinsame Erklärung, wonach Forscher in beiden Unternehmen unabhängig voneinander Schwachstellen in bestimmten kryptographischen Verfahren festgestellt haben, die das Internet schützen. Die Unternehmen geben an, dass diese Schwachstellen in der zugrundeliegenden Mathematik liegen. Beide Unternehmen betonen, dass die NIST-Post-Quantum-Standards nicht betroffen sind und dass die US-Regierung über die Erkenntnisse seit Tagen oder sogar Wochen Bescheid weiß. Die betroffenen Algorithmen wurden nicht identifiziert, und die Unternehmen rufen dazu auf, bis spätestens Q1 2027 auf Post-Quantum-Kryptographie umzusteigen.",
+  "title": "OpenAI und Anthropic melden Schwachstellen in bestimmten Verschlüsselungsverfahren für das Internet"
+ },
  "n-4d57e323eb": {
   "research_notes": "Lade minimax_h3_ref2va_pruned_int8_convrot.safetensors aus dem Repository Comfy-Org/MiniMax-H3 in das ComfyUI-Verzeichnis models/diffusion_models herunter.\n\nLade den MiniMax-H3-Textencoder sowie die beiden VAE-Checkpoints für Video und Audio in die jeweiligen ComfyUI-Modellverzeichnisse.\n\nImportiere den Reference-to-Video-Workflow als JSON in ComfyUI, verbinde den ref2va-Diffusion-Loader-Node, konfiguriere Sampler-Schritte und Auflösung und starte die Generierung über die Warteschlange.\n\nVerwende die beschnittene INT8-Convrot-Variante, damit der Speicherbedarf des Diffusionsmodells auch auf Consumer-GPUs handhabbar bleibt und gleichzeitig die synchronisierte Audiogenerierung erhalten bleibt.\n\nStelle sicher, dass sowohl die VAE-Nodes für Video als auch für Stereo-Audio korrekt in der ComfyUI-Pipeline zugeordnet sind, um stumme oder beschädigte Dual-Stream-Ausgaben zu vermeiden.",
   "summary": "Comfy-Org hat das beschnittene INT8-Convrot-ref2va-Diffusionsmodell für MiniMax-H3 veröffentlicht, das synchronisierte Video- und Stereo-Audiogenerierung ermöglicht.",
@@ -3747,6 +3773,10 @@
  "n-5319d16f15": {
   "summary": "Forschende stellten auf der NeurIPS 2026 Midpoint Generative Models vor, eine Methode zum Training von Einschritt-Generatoren, die Flow Matching als Verlustfunktion verwendet. Der Ansatz beruht auf einer Symmetrie des Flow Matching um den Mittelpunkt zwischen zwei Verteilungen.",
   "title": "Midpoint Generative Models: Einschritt-Generatoren, trainiert mit Flow-Matching-Verlust"
+ },
+ "n-531be64b8b": {
+  "summary": "Ai2 trainierte seinen Forschungsagenten DR Tulu 2 in einer Suchumgebung, die 17,52 US-Dollar zur Erstellung kostete, anstatt eine kommerzielle Such-API zu bezahlen. Der Agent mit 4 Milliarden Parametern schlug bei neun von zehn Tests größere offene Konkurrenten und beendete die Tests knapp hinter Qwen3.5-397B, einem Modell, das 100-mal so groß ist.",
+  "title": "Ai2 trainiert Forschungsagenten DR Tulu 2 in einer simulierten Suchumgebung für 17,52 US-Dollar"
  },
  "n-533d2ee054": {
   "research_notes": "Installiere das Paket für das Betriebssystem und die CPU und öffne dann Settings → Setup.\n\nLade die begleitende Browser-Erweiterung, kopple sie, wähle aus, wo ChatGPT läuft, und melde dich an.\n\nWähle einen Projektordner aus und lege ausdrücklich fest, welche Datei- und Befehlsberechtigungen ChatGPT zur Verfügung stehen.\n\nErstelle den dokumentierten Tunnel und den eingeschränkten OpenAI-API-Schlüssel, verbinde beide und füge anschließend den angezeigten Core MCP Server in ChatGPT hinzu.\n\nWähle ein Projekt und ein Modell aus und starte dann die Aufgabe in der Anwendung.\n\nLies den Hinweis zum verantwortungsvollen Umgang, bevor du dich verbindest: Browser-Automatisierung, lokale Aufzeichnung und MCP-Zugriff heben die Bedingungen des Anbieters, Nutzungslimits, Sicherheitsentscheidungen und Workspace-Regeln nicht auf.\n\nHalte Projektordner und Fähigkeiten eng begrenzt freigegeben; der dokumentierte Core-Connector trennt freigegebene Dateien, Patches, Terminal-Arbeit, Pläne und Worker von optionalen Desktop- und Plugin-Connectoren.\n\nLass die lokale Steuerungs-API deaktiviert, sofern kein lokaler Überwachungs-Workflow sie benötigt, denn Prozesse, die den Benutzerdatenordner lesen können, können bei aktivierter API aufgezeichnete Chat-Inhalte auslesen.\n\nVerwende für den Alltag stabile Releases; das Projekt bezeichnet Canary-Builds als nicht unterstützt und potenziell fehlerhaft.",
@@ -4042,6 +4072,10 @@
   "summary": "Die Daten von OpenRouter bis zum 1. Dezember listen Gemini 4 Neon als Google-Modell mit 11,1 % der angezeigten Implementierungsausgaben. Die Seite belegt weder einen erstmaligen täglichen Ausgabenvorsprung noch ordnet sie die gesamte Google-Nutzung Neon zu.",
   "title": "Gemini 4 Neon taucht in den Implementierungsausgaben-Rankings von OpenRouter auf"
  },
+ "n-5ac4b1f5e6": {
+  "summary": "Anthropic und OpenAI veröffentlichten eine gemeinsame Erklärung vom 2. Dezember, wonach unabhängige Tests nicht veröffentlichter Modelle Schwachstellen in der Mathematik hinter weit verbreiteter Verschlüsselung aufzeigten. Die Unternehmen meldeten die Erkenntnisse der US-Regierung, benennen die betroffenen Algorithmen nicht und veröffentlichen ihre Methoden nicht, und geben an, dass für normale Nutzer keine unmittelbare Gefahr bestehe. Zudem verschoben sie den Zeitplan für die Migration ihrer eigenen Systeme auf post-quantenverschlüsselung bis zum ersten Halbjahr 2027 und verpflichteten sich zu stärkeren Schutzmaßnahmen, damit ihre Modelle nicht zur Entwicklung neuer Angriffe auf Verschlüsselung beitragen.",
+  "title": "Anthropic und OpenAI melden Schwachstellen in der Verschlüsselung, die bei Tests nicht veröffentlichter Modelle entdeckt wurden"
+ },
  "n-5ac53c2267": {
   "evolution_summary": "Dieses Modell markiert den Übergang zur nativen NVFP4-Hardwarebeschleunigung auf Blackwell-GPUs, die lokal Reasoning auf dem Niveau von GPT-4 ermöglicht. Es unterstützt spekulatives Decoding über eigene Drafter-Modelle für einen vierfach höheren Durchsatz.",
   "research_notes": "Die native Unterstützung erfordert NVIDIA-Blackwell-Tensorkerne (RTX-5000-Serie) für feinkörnige Block-Skalierung; ältere Architekturen wie Hopper benötigen Software-Emulation über vLLM.",
@@ -4283,6 +4317,10 @@
   "research_notes": "Lesen Sie die Theorem-Aussage der Arbeit und prüfen Sie, ob ihr erzwungener, C/D-Geltungsbereich mit der untersuchten Frage übereinstimmt.\n\nKlonen Sie das öffentliche Lean-Repository, installieren Sie dessen deklarierte Lean-Toolchain, führen Sie `lake exe cache get` aus und anschließend `lake build`.\n\nFür einen separaten Prüfweg folgen Sie den Anweisungen des Repositorys zu ComparatorChallenges, statt einen lokalen Build allein als unabhängige Verifikation zu betrachten.\n\nHalten Sie den mathematischen Geltungsbereich explizit: Unterscheiden Sie die glatte, extern erzwungene Konstruktion in den Alternativen C/D von ungeforcten Navier–Stokes-Fragen.\n\nFixieren Sie die Revision des Manuskripts und verfolgen Sie Annahmen und Gleichungsabhängigkeiten, bevor Sie aus einer KI-generierten Formalisierung Schlüsse ziehen.\n\nNutzen Sie nach Möglichkeit einen zweiten Beweisprüfungsweg; das Repository dokumentiert Comparator getrennt von seinem standardmäßigen Lean-Build.",
   "summary": "OpenAI hat ein Lean-4-Repository veröffentlicht, das seine behaupteten Ergebnisse zu Navier–Stokes und Euler begleitet, mit Anweisungen zum Build und zur unabhängigen Prüfung.",
   "title": "OpenAI veröffentlicht Lean-Zertifikate zu Navier–Stokes"
+ },
+ "n-5faea1ae4c": {
+  "summary": "Ai2 veröffentlichte Molmo 3, ein offenes Modell für Bild- und Videoverständnis in Versionen mit 4B und 8B Parametern unter Apache 2.0, das Kamerawinkel, metrische Tiefe und Oberflächennormalen schätzt sowie Objekte in 2D und 3D lokalisiert. Gewichte, Trainingsdaten und Code wurden veröffentlicht, unterstützt durch vLLM; einige Datensätze werden später bereitgestellt. Ein Web-Agentenmodell, molmoweb2_9B, macht Screenshots, trifft Entscheidungen und führt Browseraktionen aus, um Aufgaben abzuschließen.",
+  "title": "Ai2 veröffentlicht offenes vision-sprachliches Modell Molmo 3 mit 3D-Räumlicher Wahrnehmung"
  },
  "n-5fb7b8ba70": {
   "summary": "Am 15.06.2026 verlinkte ein Projektupdate das ComfyUI-Node-Repository von TensorForger für Flow Upscaler sowie die zugehörige Hugging-Face-Ressource. Dies ist ein wesentlicher öffentlicher Verbreitungspunkt für die Entwicklungslinie von Flow Upscaler, wobei die datierten Links allein jedoch weder eine Version, einen Funktionsumfang noch einen Release-Status belegen.",
@@ -4750,6 +4788,10 @@
   "summary": "Ein Positionspapier, das für die NeurIPS 2026 angenommen wurde, definiert fünf strukturelle Kriterien für künstliche Neugier in Agenten auf Basis von Sprachmodellen. Es zeigt, dass stochastisches Sampling und Prompt-Variationen die internen Weltrepräsentationen nicht aktualisieren, und dass echte Exploration prädiktive Modellierung, persistente Zustandsaktualisierungen und die intrinsische Generierung von Zielen erfordert.",
   "title": "Positionspapier definiert architektonische Anforderungen an Neugier in Agenten auf Basis von Sprachmodellen"
  },
+ "n-6a228200b7": {
+  "summary": "Andon Labs gab Claude Fable 5.2, GPT-6.2 Astra und Gemini 4 Neon jeweils fünf Unternehmen, mit 1.000 USD pro Unternehmen und 77 Stunden ohne menschliche Operateure, beginnend am 30. November. Fable erzielte 11 Verkäufe mit insgesamt 698 USD, endete aber dennoch mit Verlusten, mit einem durchschnittlichen Verlust von 203 USD pro Unternehmen. Gemini erzielte einen Verkauf und GPT keinen, wobei GPT den geringsten Verlust mit 89 USD erlitt.",
+  "title": "Andon Labs MMM-Bench: KI-Modelle führen jeweils fünf Unternehmen mit 1.000 USD für 77 Stunden"
+ },
  "n-6a32bb5cfd": {
   "research_notes": "Öffnen Sie Kling Video Generation und wählen Sie Kling 4.5 Preview aus.\n\nWählen Sie einen reinen Textprompt, ein erstes Bild oder erstes und letztes Bild im Keyframes-Modus; legen Sie eine Dauer von 3 bis 45 Sekunden und ein verfügbares Seitenverhältnis fest.\n\nErzeugen Sie zunächst einen 480p Draft, um die Szene zu beurteilen, und nach der Prüfung das finale 1080p-Video.\n\nFür Enterprise-API-Arbeit nutzen Sie den Director Mode für die integrierte Prompt-Optimierung oder den Precision Mode, wenn das Team über ein detailliertes Storyboard und einen ausgereiften Prompting-Workflow verfügt.\n\nFormulieren Sie klare, vollständige und logisch geordnete Prompts mit konsistenten Prioritäten, insbesondere wenn Sie Shot-Reihenfolge, visuelle Details, Aktionen und Tempo festlegen.\n\nTesten Sie Bildausschnitt, Bewegung und Dialog im 480p Draft Mode, bevor Sie Budget für das finale 1080p-Video ausgeben.\n\nNutzen Sie den Director Mode, sofern das Team nicht zuverlässig detaillierte, produktionsreife Prompts liefern kann; reservieren Sie den Precision Mode für Enterprise-Storyboard-Workflows.",
   "summary": "Die offiziellen Seiten von Kling beschreiben Kling 4.5 Preview als ein 3- bis 45-sekündiges Text-und-Bild-Videomodell, das Kreativschaffenden im Web und auf dem Desktop zur Verfügung steht, mit 480p-Drafts, 1080p-Finals, MCP, CLI und Plugins. Der offizielle Launch-Preis beginnt bei $0.014 pro Sekunde für 480p und $0.072 pro Sekunde für 1080p.",
@@ -5016,6 +5058,10 @@
  "n-701c94a6a1": {
   "summary": "Am 25.03.2026 enthielt die Entwicklungslinie von PEARL einen Link auf das GitHub-Repository des Projekts. Die vorliegenden Belege zeigen, dass das Repository an diesem Datum referenziert wurde, lassen jedoch nicht erkennen, ob dies eine Veröffentlichung, die Erstellung des Repositories oder eine bestimmte Änderung der Funktionalität markierte.",
   "title": "Auf das GitHub-Repository von PEARL wurde verwiesen"
+ },
+ "n-7047b51350": {
+  "summary": "BiRefNet v2 ist ein neues Hintergrundentfernungsmodell, das seine Masken auf einem nahezu eingefrorenen DINOv3-Backbone aufbaut, wobei nur die letzten Blöcke feinabgestimmt werden. Es ist in vier Varianten erhältlich (DIS5K, Lite DIS5K, COD und HRSOD), mit BF16-Safetensors-Gewichten und unter der MIT-Lizenz stehendem Code. Bei 1024 px erreicht es 18,4 FPS mit einem Spitzen-Speicherbedarf von 3,2 GB auf einer RTX 5090, im Vergleich zu 15,3 FPS und 3,5 GB bei der vorherigen Version.",
+  "title": "BiRefNet v2 Hintergrundentfernungsmodell mit vier Varianten veröffentlicht"
  },
  "n-7071875109": {
   "summary": "Am 29.03.2026 verlinkte eine datierte PixelSmile-Mitteilung die Projektwebsite, das Quellcode-Repository, die Download-Seite für das Modell und eine interaktive Demo. Damit ist dokumentiert, dass Projekt, Code und Demonstration öffentlich zugänglich sind; die vorliegenden Belege lassen jedoch nicht erkennen, ob die einzelnen Ressourcen an diesem Tag erstmals veröffentlicht wurden.",
@@ -6184,6 +6230,10 @@
   "summary": "Am 19.05.2026 verwies die Entwicklungslinie mm-ctx auf einen öffentlichen Hugging Face Space unter https://huggingface.co/spaces/vlm-run/mm-ctx. Der vorliegende Nachweis belegt diesen öffentlichen Projektverweis, lässt jedoch nicht erkennen, ob damit ein Launch, ein Update, eine Demo oder ein anderer konkreter Meilenstein markiert wurde.",
   "title": "mm-ctx: Verweis auf öffentlichen Hugging Face Space"
  },
+ "n-8af3519692": {
+  "summary": "Entwickler haben Looped Qwen4-35B-A3B veröffentlicht, ein 35 MB großes Add-on-Modul, das Daten dreimal durch Zwischenlayer leitet, ohne die Gewichte des Basismodells zu ändern. Die Veröffentlichung meldet Gewinne von bis zu 7,1 % bei anspruchsvollen Mathematik- und Wissenschaftsaufgaben sowie bis zu 26 % weniger Reasoning-Tokens. Die Gewichte und Launch-Tools stehen unter Apache 2.0 zur Verfügung, mit mehreren Builds für verschiedene GPUs.",
+  "title": "Looped Qwen4-35B-A3B fügt 35 MB großes Looping-Modul für tieferes Reasoning hinzu, Gewichte unter Apache 2.0"
+ },
  "n-8b5f11bc11": {
   "summary": "Am 18.06.2026 wurden Links zu einem GGUF-Modell Qwopus3.6-27B-Coder-MTP, zum Modell Qwopus3.6-27B-v2 sowie zu einer Anleitung zur Konvertierung von Qwen-MTP in GGUF erfasst. In der Zusammenschau deuten die datierten Verweise auf eine verteilbare Coder-MTP-GGUF-Variante und den unmittelbaren Kontext ihrer Modellkonvertierung hin. Es handelt sich um einen wesentlichen Entwicklungsschritt, wobei die Links allein jedoch weder Leistungsdaten, Trainingsdetails, Lizenzbedingungen noch den Veröffentlichungsstatus belegen.",
   "title": "Qwopus3.6-27B-Coder-MTP-GGUF-Artefakt verlinkt"
@@ -6351,6 +6401,10 @@
  "n-8f015e2031": {
   "summary": "Comet, ein Motion-Diffusion-Modell, rekonstruiert vollständige Körperbewegungen aus am Kopf getragenen Sensoren, indem es dies als generatives Motion-Inpainting formuliert. Durch rauschbewusste Konditionierung geht es mit unzuverlässigen Detektionen um und übertrifft bisherige Methoden hinsichtlich Bewegungsgenauigkeit und -qualität auf Motion-Capture- und Real-World-Benchmarks.",
   "title": "Comet rekonstruiert vollständige Körperbewegungen aus egozentrischen Beobachtungen mit einem Motion-Diffusion-Modell"
+ },
+ "n-8f18af36f2": {
+  "summary": "DeltaSR, ein 4-fach-Video-Vergrößerer, der auf Spike-Neuronen basiert und nur die veränderten 4x4-Fliesen jedes Frames neu berechnet, wurde mit Code auf GitHub und Gewichten auf Hugging Face veröffentlicht. Das Modell verfügt über 1,8 Millionen Gewichte (8-Bit) und 10-Bit-Aktivierungen und läuft auf einem M1 Max bei ruhigen Szenen wie Videokonferenzen mit 31–43 fps, bei Bewegung mit etwa 12 fps und mit 21–23 ms pro Frame auf einer RTX 2080 Ti. Ein einstellbarer Wachsamkeitsparameter (τ) tauscht Qualität gegen Geschwindigkeit: bei einer Videokonferenz senkte das Erhöhen von τ1 auf τ8 die Rechenlast von 49,5 auf 17 bei einem Verlust von etwa 0,8 dB.",
+  "title": "DeltaSR 4x-Video-Vergrößerer mit Spike-Neuronen veröffentlicht, die nur veränderte Fliesen neu berechnen"
  },
  "n-8f2e77690e": {
   "summary": "Am 20.08.2026 wurden die öffentliche Projektseite und das GitHub-Repository von AVA-Encoder gemeinsam als Referenzpunkt für das Projekt erfasst. Die angegebenen Links belegen eine öffentliche Präsenz des Projekts, belegen jedoch weder ein bestimmtes Release, ein Ergebnis, eine Modellversion noch eine Codeänderung an diesem Datum.",
@@ -6734,6 +6788,10 @@
   "research_notes": "Lade den Foundation-1-Checkpoint und seine model_config.json herunter, lege beide in einen gemeinsamen Modell-Unterordner und wähle dieses Modell dann in RC Stable Audio Tools aus.\n\nBetreibe RC Stable Audio Tools lokal mit Python 3.10 und den angepinnten Abhängigkeiten, und starte dann die Gradio-Oberfläche mit python run_gradio.py.\n\nErstelle einen Prompt aus Instrument oder Sub-Familie, Klangfarbe, musikalischem Verhalten, FX, Tonart, Takten und BPM; gib Takte und BPM an, damit die angeforderte Dauer zur beabsichtigten Loop-Struktur passt.\n\nFür ein spielbares Instrument nutze den Keybed-Workflow, um tonhöhenspezifische Samples zu generieren, und exportiere das zusammengesetzte Keybed dann als DecentSampler oder SFZ.\n\nNutze das strukturierte Vokabular statt breiter Genre-Beschreibungen: Beginne mit einer klaren Instrumentenidentität, füge ein bis drei Klangfarbdeskriptoren hinzu und ergänze dann musikalische Struktur, Tonart, Takte und BPM.\n\nHalte die Generierungsdauer an den angeforderten Takten und der BPM ausgerichtet; der Herausgeber empfiehlt RC Stable Audio Tools, weil es die zeitliche Ausrichtung übernimmt.\n\nNutze den Samples-Checkpoint, wenn Qualität bei kurzen Loops oder One-Shots zählt, und den Keybeds-Checkpoint, wenn klangfarbliche Konsistenz über alle Tonhöhen hinweg erforderlich ist; laut Herausgeber geht das längere Keybed-Training auf Kosten einer etwas breiteren Loop-Qualität für diese Konsistenz.",
   "summary": "Foundation-1 ist ein lokal betreibbares Text-zu-Sample-Modell für BPM-, tonart- und taktbewusste Loops für die Musikproduktion, dessen dokumentierte Oberfläche RC Stable Audio Tools ist.",
   "title": "Foundation-1: Strukturiertes Musik-Sample-Modell angekündigt"
+ },
+ "n-97bfe08901": {
+  "summary": "Microsofts Freehand ist ein Agenten-Harness, der dem Modell die meisten Kontrollmöglichkeiten durch ein einzelnes Bash-Tool und eine Laufzeitbeschreibung von etwa 200 Wörtern überlässt. In fünf Bereichen und drei Frontier-Modellfamilien schlug es die nativen Harnesses von Codex, Claude Code und Gemini CLI in allen 11 Einstellungen, mit einem Durchschnitt von +5,1 Punkten bei 49 % geringeren Kosten. Bei schwächeren Modellen gewinnen die nativen Harnesses um 5 bis 6,7 Punkte.",
+  "title": "Microsofts Freehand-Agenten-Harness schlägt Codex, Claude Code und Gemini CLI bei Frontier-Modellen"
  },
  "n-97c6278d46": {
   "evolution_summary": "Ende April 2026 als Weiterentwicklung der Serie Qwen3.5 MoE veröffentlicht, führte es „Thinking Preservation“ für die Konsistenz des Reasonings über mehrere Turns ein. Seit Mai 2026 unterstützt es native Multi-Token-Prediction (MTP) in lokalen Inferenz-Engines wie llama.cpp, was die Leistung auf Consumer-Hardware verbessert.",
@@ -8109,6 +8167,10 @@
   "summary": "OpenAI hat 12 neue mathematische Manuskripte veröffentlicht, darunter einen rund 150 Seiten umfassenden vorgeschlagenen Beweis der erweiterten Riemann-Hypothese. Der Mathematikprofessor Abhishek Saha bezeichnete den Beweis als \"einen psychedelischen Traum, heraufbeschworen von einer übermenschlichen KI\", während der MIT-Mathematiker Andrew Sutherland sagte, die vorgeschlagenen Beweise hätten die Lean-Tests bestanden.",
   "title": "OpenAI veröffentlicht 12 mathematische Manuskripte, darunter einen vorgeschlagenen Beweis der erweiterten Riemann-Hypothese"
  },
+ "n-b6a73f2df8": {
+  "summary": "Strata hat eine schichtweise quantisierte Version von Qwen4-35B-A3B veröffentlicht, die auf Laptops mit 6 GB VRAM ausgelegt ist, und bietet diese in den Varianten Compact (11,49 GB, 89,3 % Übereinstimmung beim nächsten Token mit dem Original), Balanced (22,64 GB, 96,8 %) und Ultra (28,08 GB, 97,6 %). Ein Vorhersagemodul von 0,16 GiB entscheidet, welche der 10.240 Experten des Modells im VRAM verbleiben, während der Rest bei Bedarf aus dem RAM oder der Festplatte geladen wird. Die Version wurde an ihrem ersten Tag mehr als 24.000 Mal heruntergeladen.",
+  "title": "Strata veröffentlicht schichtweise quantisierte Qwen4-35B-A3B-Version für Laptops mit 6 GB VRAM"
+ },
  "n-b6bcd73fe6": {
   "summary": "Gradium, die kommerzielle Ausgründung von Kyutai, hat am 15. Dezember drei offene englischsprachige Text-to-Speech-Modelle auf Hugging Face veröffentlicht: Phonon 4.5M, Phonon 6.8M und Phonon 13M. Sie sind mehr als fünfmal kleiner als das bisherige Phonon 31M, erreichen dabei eine ähnliche Sprachqualität und laufen auf dem Gerät, ohne Server oder Internetverbindung. In der 8-Bit-Version mit Codec wiegen sie 11,5 bis 22,1 MB.",
   "title": "Gradium veröffentlicht drei kleine offene englische TTS-Modelle: Phonon 4.5M, 6.8M und 13M"
@@ -8131,6 +8193,10 @@
  "n-b6dd6a7b74": {
   "summary": "Kling 4.5 Preview ist jetzt verfügbar, mit Early Access für Abonnenten. Das Modell erzeugt Videos mit 3 bis 45 Sekunden Länge in einem einzigen Durchlauf mit bis zu 1080p, akzeptiert Prompts mit bis zu 16.000 Token und bietet einen günstigeren Draft-Modus mit 480p sowie native Stereo-Audiospur mit Musik, Gesang, Effekten und Dialogen. Das Modell unterstützt 26 Sprachen sowie die Integration über MCP und CLI.",
   "title": "Kling 4.5 Preview startet mit 45-Sekunden-Videos, 1080p-Ausgabe und nativem Stereo-Sound"
+ },
+ "n-b6f431bba5": {
+  "summary": "Game-Anything, eine agentenbasierte Erweiterung, wurde auf GitHub veröffentlicht und verwandelt jedes von einem Benutzer eingegebene Thema in ein Browser-Spiel. Der Agent stellt einige Fragen, erstellt eine erste Version zum Spielen und nimmt Feedback für Änderungen entgegen. Die Veröffentlichung umfasst 16 Starter-Spiele, die direkt im Browser geöffnet werden und Themen wie das Verabreichen von Tabletten an einen Patienten, die Steuerung der Zinssätze einer Zentralbank und eine Gerichtsszenario abdecken.",
+  "title": "Game-Anything auf GitHub verwandelt jedes Thema in ein Browser-Spiel, mit 16 Starter-Spielen"
  },
  "n-b6f91643fa": {
   "research_notes": "Übermitteln Sie Zielmarken-Domains und zentrale kommerzielle Produktschlagwörter, um das Tracking-Profil zu konfigurieren.\n\nWählen Sie Ziel-Plattformen für konversationelle KI sowie Abfragesets aus, um die Ausgangswerte für die Erwähnungshäufigkeit und den Share of Voice zu messen.\n\nPrüfen Sie die Diagnosedaten zu Präferenzen der Wettbewerber und die zitierten externen Quellen, um Lücken bei Inhalten und Autorität zu erkennen.\n\nSetzen Sie vorgeschlagene On-Page-Inhaltsstrukturen und Platzierungen von Drittquellen-Zitaten um, um die Empfehlungsquoten in KI-Systemen zu verbessern.\n\nPriorisieren Sie die Sicherung von Markenerwähnungen in maßgeblichen Fachmedien und Branchenverzeichnissen, die generative Suchmaschinen häufig als Primärquellen zitieren.\n\nVerfolgen Sie die Sichtbarkeit der Marke und Stimmungsveränderungen über mehrere unabhängige KI-Engines hinweg, statt ausschließlich auf ein einziges konversationelles Modell zu optimieren.",
@@ -8272,6 +8338,10 @@
   "summary": "Ein Open-Source-Skill für Yandex.Direct wurde dem Repository polyakov-claude-skills hinzugefügt. Er lässt sich als Plugin yandex-direct installieren. Für die Nutzung sind eine registrierte OAuth-App mit der Berechtigung direct:api, ein genehmigter Antrag für die Direct API und ein Benutzer-Token erforderlich.",
   "title": "Yandex.Direct-Skill für KI-Agenten nach sechsmonatiger Verzögerung veröffentlicht"
  },
+ "n-ba508b3c70": {
+  "summary": "tela ist ein C++20- und CUDA-Inferenz-Engine für MiniMaxH3, die als einzelne Binärdatei aus der Kommandozeile oder als Server ausgeführt wird. Die Autoren berichten von bis zu 81 % Geschwindigkeitssteigerung gegenüber ComfyUI und kalten Starts, die 2,4 bis 3,2-mal schneller sind. Es unterstützt Video mit Audio, Bilder bis zu 16,8 Megapixel, INT4 (11,8 GB) und NVFP4 (12,8 GB) Gewichte für Blackwell-GPUs, Streaming, den VRAM-Verbrauch auf 6 GB reduziert, sowie LoRA in Diffusers- und Kohya-Formaten.",
+  "title": "tela: C++20/CUDA-Inferenz-Engine für MiniMaxH3 mit CLI- und HTTP-Server"
+ },
  "n-ba6ade4c05": {
   "summary": "Am 24.03.2026 verwies der Eintrag auf ein Hugging-Face-Repository mit dem Namen Qwen3.5-27B-Claude-4.6-Opus-Reasoning-Distilled-GGUF. Der datierte Link deutet darauf hin, dass ein öffentliches Modellprojekt-Artefakt unter diesem Namen verfügbar war oder referenziert wurde; die versiegelten Belege belegen jedoch weder dessen Inhalt, Herkunft noch Details zur Veröffentlichung.",
   "title": "Hugging-Face-Repository für Qwen3.5-27B Claude 4.6 Opus Reasoning Distilled GGUF aufgetaucht"
@@ -8326,6 +8396,10 @@
   "summary": "Die Implementierung bietet parallele und sequenzielle Rekursion für JobBench, LAB und WorkBuddy-Bench; die Betreiber sind für die Konfiguration der Netzwerkbeschränkungen der Evaluation verantwortlich.",
   "title": "Harness² unterstützt Benchmark-Experimente mit OpenCode und Codex"
  },
+ "n-bb312f10f1": {
+  "summary": "Anthropic gab an, dass etwa 10 Prozent der US-Gespräche auf Claude.ai an Wahltag politische Themen berührten, der höchste Anteil, den es während einer US-Wahl gesehen hat. Je weniger Medienberichterstattung eine Kandidatenwahl oder ein Volksentscheid erhielt, desto häufiger baten Nutzer Claude um Hilfe bei der Entscheidung, wie sie abstimmen sollten.",
+  "title": "Claude-Nutzer suchten nach mehr Abstimmungshinweisen, wo die Medienberichterstattung dünn war"
+ },
  "n-bb316e0623": {
   "summary": "Cloudflare hat Clef-2 veröffentlicht, ein Entscheidungsmodell, das einen Zustand als Text, JSON, Bild oder Video sowie eine Liste von Fragen entgegennimmt und in einem Durchlauf Wahrscheinlichkeiten für jede Antwortoption zurückgibt. Es basiert auf Qwen4-35B-A3B in BF16 mit einem eigenen Schema-Head und steht unter der Apache 2.0-Lizenz. Interne Tests des Decision Index ergeben MMLU 97,6, GPQA Diamond 71,9, Tool-Auswahl 99,4 und Klassifikation von Bankanfragen 96.",
   "title": "Cloudflare veröffentlicht Clef-2, ein Entscheidungsmodell mit Wahrscheinlichkeitsausgaben"
@@ -8369,6 +8443,10 @@
   "research_notes": "Umfasst 6B Parameter und die S3-DiT-Architektur; enthält spezialisierte ComfyUI-Workflows und unterstützt den Textencoder Engineer V4 für mehr Vielfalt in den Ergebnissen.",
   "summary": "Z-Anime ist ein spezialisiertes Bildgenerierungsmodell, das aus der Architektur Z-Image (S3-DiT) von Alibaba mit 6 Milliarden Parametern feinabgestimmt wurde. Es liefert hochwertige Anime-Ästhetik und unterstützt sowohl traditionelle tag-basierte als auch natürlichsprachliche beschreibende Prompts.",
   "title": "Z-Anime: S3-DiT-6B-Modell für hochwertige Anime-Generierung"
+ },
+ "n-bd3dbafee4": {
+  "summary": "Die Release Candidate vLLM v0.35.0rc2 enthält eine Reparatur für ein XPU-CI-Problem, das Qwen3-30B auf dem V1 KV-Connector-Pfad betrifft. Die Reparatur, die aus dem Commit 1920eae übernommen wurde, richtet sich an die BMG-Testkonfiguration.",
+  "title": "vLLM v0.35.0rc2 Release Candidate repariert Qwen3-30B V1 KV-Connector-Problem auf XPU"
  },
  "n-bd49bc44b7": {
   "summary": "Am 31.07.2026 wurde die Entwicklungslinie mit der Hugging-Face-Ressource für LTX-2.3 Black Magic LoRA in Verbindung gebracht. Der datierte Link belegt ein öffentliches Projektartefakt, die vorliegenden Belege lassen jedoch weder dessen Veröffentlichungsstadium noch Fähigkeiten oder Nutzungsbedingungen erkennen.",
@@ -8515,9 +8593,17 @@
   "summary": "Ein Text-zu-Bild-Modell von Baidu mit 8 Milliarden Parametern auf Basis der Diffusion-Transformer-(DiT-)Architektur. Es nutzt Distribution Matching Distillation (DMD) und Reinforcement Learning, um in nur 8 Inferenzschritten hochwertige Bilder zu erzeugen.",
   "title": "ERNIE-Image-Turbo 8B: Open-Weight-Diffusion-Transformer"
  },
+ "n-c2cb7af42c": {
+  "summary": "OpenAI und Anthropic veröffentlichten eine gemeinsame Erklärung, in der sie mitteilten, dass ihre unabhängige Forschung Schwachstellen in einigen kryptographischen Verfahren festgestellt habe, die das Internet schützen und die auf der zugrundeliegenden Mathematik beruhen. Die Unternehmen gaben an, dass die NIST-Post-Quantum-Standards nicht betroffen seien, und dass die US-Regierung seit Tagen oder Wochen über die Erkenntnisse informiert war. Sie riefen Organisationen auf, sich bis spätestens Q1 2027 auf Post-Quantum-Kryptographie umzustellen.",
+  "title": "OpenAI und Anthropic melden Schwachstellen in einigen Internetkryptographie-Verfahren"
+ },
  "n-c2e38d5935": {
   "summary": "Am 31.03.2026 verlinkte der Eintrag auf eine Base44-Superagent-Seite und auf die Base44-Dokumentation. Damit ist belegt, dass an diesem Datum auf eine als Superagent bezeichnete Base44-Oberfläche verwiesen wurde. Allein aus den Links lassen sich weder eine Produkteinführung noch eine neue Funktion noch die tatsächliche Nutzung dieser Oberfläche ableiten.",
   "title": "Auf Base44s Superagent-Seite und Dokumentation wurde verwiesen"
+ },
+ "n-c2e42b6e2d": {
+  "summary": "Strata veröffentlichte eine schichtweise quantisierte Version von Qwen4-35B-A3B, die auf Consumer-Laptops mit 6 GB VRAM ausgelegt ist. Ein Vorhersagemodul von 0,16 GiB hält die am häufigsten genutzten der 10.240 Experten des Modells im VRAM und lädt den Rest bei Bedarf aus dem Arbeitsspeicher oder der Festplatte, wobei eine Lookup-Table-Datei von 11,52 GB im Arbeitsspeicher gehalten wird. Es werden drei Varianten angeboten: Compact (11,49 GB, 89,3 % Übereinstimmung beim nächsten Token mit dem Original), Balanced (22,64 GB, 96,8 %) und Ultra (28,08 GB, 97,6 %), und die Version wurde an ihrem ersten Tag über 24.000 Mal heruntergeladen.",
+  "title": "Strata veröffentlicht quantisierte Low-VRAM-Version von Qwen4-35B-A3B"
  },
  "n-c31dab3e02": {
   "research_notes": "Wählen Sie M4 in MiniMax Code aus, beschreiben Sie das Projekt und die Randbedingungen, prüfen Sie das erzeugte Ergebnis im In-App-Browser und fordern Sie anschließend Überarbeitungen an und testen Sie das geänderte Ergebnis erneut.\n\nBei API-Arbeiten prüfen Sie, ob M4 für das Konto verfügbar ist, verwenden Sie die dokumentierte Preisgestaltung und den dokumentierten Zugangsweg und überwachen Sie den abgerechneten Token-Verbrauch getrennt von den Abonnement-Kontingenten.\n\nNutzen Sie Kontext dort wiederholt, wo es sinnvoll ist: Der veröffentlichte Preis für gecachte Eingabe-Tokens liegt unter dem Preis für ungecachte Eingabe-Tokens, die tatsächlichen Aufgabenkosten sollten Sie jedoch anhand der aktuellen Kontoabrechnung validieren.\n\nPrüfen Sie das erzeugte Ergebnis in der Zielumgebung und testen Sie gewünschte Änderungen, bevor Sie ein Ergebnis öffentlich teilen.",
@@ -8810,6 +8896,10 @@
   "research_notes": "Wird häufig in professionelle Workflows als Nachbearbeitungsschritt für Assets integriert, die mit Tools wie Trellis oder Tripo AI erzeugt wurden.",
   "summary": "Modddif ist eine KI-gestützte Plattform für die Texturierung, Verfeinerung und Bereinigung von 3D-Modellen. Sie ist auf die Erzeugung multiansichtiger Texturen, das Texture-Inpainting und die Erstellung von PBR-Maps spezialisiert, um rohe KI-generierte Meshes zu verbessern.",
   "title": "Modddif — KI-Toolkit für Texturierung und Verfeinerung von 3D-Modellen"
+ },
+ "n-c9377da242": {
+  "summary": "Forscher trainierten den 4-Milliarden-Parameter-Agenten DR Tulu 2 in einer virtuellen Kopie einer Suchumgebung, wodurch die Kosten für Suchabfragen von 4548 USD auf 17,52 USD gesenkt wurden und der Agent in 9 von 10 Tests andere offene KI-Agenten übertraf. Gewichte, Code und Datensätze wurden als Open Source veröffentlicht.",
+  "title": "DR Tulu 2 in simulierter Suchumgebung trainiert und als Open Source veröffentlicht"
  },
  "n-c969bb3002": {
   "summary": "Am 29.03.2026 wurde Pulse of Motion mit einer öffentlichen Projektseite, Quellcode-Repositories, einer Modellressource und einem Leaderboard-Link in Verbindung gebracht. Zusammengenommen deuten diese verlinkten Ressourcen auf einen wesentlichen öffentlichen Projektmeilenstein hin, wobei sich die genauen Veröffentlichungsangaben und die Version allein aus den gesicherten Belegen nicht ableiten lassen.",
@@ -9208,6 +9298,10 @@
  "n-d25599c67c": {
   "summary": "Anthropic hat überarbeitete Empfehlungen für Claude Code veröffentlicht. Demnach ist die Einrichtung der Umgebung inzwischen wichtiger als die Formulierung der Prompts, weil Modelle über Stunden hinweg autonom arbeiten. Die zehn Empfehlungen umfassen das Kürzen von CLAUDE.md, das Vermeiden emphatischer Anweisungen wie IMPORTANT oder MUST, das erneute Ausführen von /doctor prompt-audit nach Modellwechseln, die Nutzung von Auto Mode, Sandboxing, das Schreiben von Tests vor dem Code, das Ausführen von /verify und das Delegieren größerer, sitzungsübergreifender Aufgaben. In einem Experiment von Anthropic bemerkten Menschen nur 14 % der absichtlich eingefügten gefährlichen Befehle, während die automatische Prüfung 89 % blockierte.",
   "title": "Anthropic veröffentlicht zehn aktualisierte Best Practices für die Arbeit mit Claude Code"
+ },
+ "n-d2637f3026": {
+  "summary": "Das Vibe-Coding-Startup Anything hat seinen KI-App-Baukasten etwa ein Jahr nach einer Bewertung von 100 Mio. USD geschlossen. Es empfiehlt seinen Kunden für den App-Bau die Migration zum Konkurrenten Replit.",
+  "title": "Anything schließt seinen KI-App-Baukasten und empfiehlt Kunden die Umstellung auf Replit"
  },
  "n-d2bc181ad0": {
   "summary": "Am 13.06.2026 wurde MiniMax M3 über ein öffentliches GitHub-Projektrepository, eine Hugging-Face-Modellseite und die Dokumentation zur Textgenerierung von MiniMax verlinkt. Zusammen markieren diese Verweise einen bedeutsamen öffentlichen Entwicklungsschritt, indem sie die Quellcode-, Modellverteilungs- und Nutzungsdokumentation des Projekts miteinander verbinden.",
@@ -10333,6 +10427,10 @@
   "summary": "Kandinsky ImageSR 2.0 bietet kalibrierte Kreativitätsstufen von 0–8 für die lokale Bildvergrößerung um den Faktor x2 und x4 mit dokumentiertem Standardwert und kachelbasierter Ausgabemischung.",
   "title": "Kandinsky ImageSR 2.0 ergänzt kalibrierte Kreativitätsregler für kachelbasiertes Bild-Upscaling"
  },
+ "n-ebd388275c": {
+  "summary": "Der Quellcode für MatAnyone-E, ein schnelles Videomatting-Modell, wurde veröffentlicht. Ein Demo-Bereich und ComfyUI-Knoten werden für eine spätere Veröffentlichung angekündigt.",
+  "title": "Quellcode für das schnelle Videomatting-Modell MatAnyone-E veröffentlicht"
+ },
  "n-ebdb008a9d": {
   "research_notes": "Lesen Sie die Offenlegung des Emittenten im Geschäftsbericht, um die frühere SEC-Untersuchung und die Wells-Mitteilungen von der später eingereichten Zivilklage zu unterscheiden.\n\nLesen Sie die Litigation Release der SEC, um die Vorwürfe der Aufsichtsbehörde, die rechtlichen Ansprüche und die geforderten Abhilfemaßnahmen nachzuvollziehen.\n\nLesen Sie die ausführliche Stellungnahme von Freedom parallel zur Darstellung der SEC, wenn Sie Gegenparteirisiken, Governance-Risiken oder Anlagerisiken bewerten.",
   "summary": "Freedom Holding erklärt, die Vorwürfe der SEC seien unbegründet, und kündigt an, sich in dem Zivilverfahren vor Gericht zu verteidigen.",
@@ -10581,6 +10679,10 @@
   "summary": "Ein separates Community-Projekt hat eine experimentelle gemischt präzise MLX-Konvertierung veröffentlicht; sie ist keine Upstream-Modellrevision.",
   "title": "AliceAI-Foundation-80B-A3B-Base: MLX-Konvertierung veröffentlicht"
  },
+ "n-eff9823050": {
+  "summary": "Anthropic hat Verlustwerte für seine Modelle veröffentlicht. Die Werte können nicht direkt mit denen von OpenAI verglichen werden, da die beiden Unternehmen unterschiedliche Tokenizer und Datensätze verwenden.",
+  "title": "Anthropic veröffentlicht Verlustwerte für seine Modelle"
+ },
  "n-f04d00d806": {
   "summary": "ACE Music hat V1 Flash veröffentlicht, eine offene, schlanke Version seines geschlossenen Flaggschiff-Modells V1. Es läuft lokal auf GPUs mit 8 GB VRAM, erzeugt Titel mit bis zu 10 Minuten Länge in 48-kHz-Stereo, mit Gesang in 30 Sprachen oder als Instrumentalstücke, und rendert einen vollständigen Titel in 24 Sekunden auf einer RTX 5090.",
   "title": "ACE Music veröffentlicht offenes V1-Flash-Musikmodell für 8 GB VRAM"
@@ -10822,6 +10924,10 @@
   "research_notes": "Aktivieren Sie die kostenpflichtige Abrechnung für ein Google-AI-Studio-Konto und erstellen Sie einen Gemini-API-Schlüssel.\n\nStarten Sie eine interaktive Sitzung über client.interactions.create, wobei als model genie-4 angegeben wird.\n\nVerbinden Sie sich über WebRTC oder WebSocket mit der Streaming-Sitzung und senden Sie ein world_setup-Ereignis mit einem Seed-Prompt oder einem 16:9-Bild.\n\nStreamen Sie Echtzeit-Steuereingaben der Nutzer, etwa WASD-Navigation und Textprompts während der Sitzung, um die simulierte Umgebung dynamisch zu durchqueren und zu verändern.\n\nRufen Sie complete() auf dem Interaction-Objekt auf, wenn die Sitzung beendet ist, um die serverseitige Generierung zu beenden und die Abrechnung abzuschließen.\n\nRufen Sie interaction.complete() explizit in Terminierungs- und Fehlerbehandlungsblöcken auf, um den Echtzeit-Stream zu schließen und fortlaufende Abrechnung für Videoausgabe-Token zu vermeiden.\n\nErzeugen Sie mit interactions.authTokens.create kurzlebige Einmal-Sitzungstoken, wenn sich Web-Clients per WebRTC verbinden, damit langlebige Gemini-API-Schlüssel geheim bleiben.\n\nPlatzieren Sie Client-Sitzungen und Backend-Proxies nahe den Serverregionen in Nordamerika, Westeuropa oder Ostasien, um Round-Trip-Latenzen unter 150 Millisekunden für eine reaktionsschnelle Steuerung zu halten.",
   "summary": "Genie 4 ist ein interaktives Weltmodell, das über Google AI Studio und die Gemini-v1beta-Interactions-API für Entwickler zugänglich ist. Das Modell bietet Echtzeit-Tastatursteuerung, Textkonditionierung zur Laufzeit und synchronisiertes Stereo-Audio mit 48 kHz bei 720p und 24 fps. Die Generierung wird über WebRTC und WebSockets gestreamt, mit SynthID-Wasserzeichen und verpflichtenden Aufrufen zum Abschluss der Sitzung. Die Veröffentlichung überführt die interaktive Weltsimulation in eine kommerziell verfügbare Entwickler-API.",
   "title": "Google DeepMind veröffentlicht die API für das interaktive Weltmodell Genie 4"
+ },
+ "n-f6632e258b": {
+  "summary": "DeltaSR ist ein 4-facher Video-Upscaler mit einem 1,8-Millionen-Parametern-Modell, 8-Bit-Gewichten und 10-Bit-Aktivierungen, der nur die veränderten 4x4-Rahmenkacheln mit Hilfe von Spiking-Neuronen neu berechnet. Er erreicht auf einem M1 Max bei statischen Szenen wie Videokonferenzen 31–43 fps, bei dynamischem Material etwa 12 fps und auf einer RTX 2080 Ti 21–23 ms pro Frame. Ein einstellbarer Alertness-Parameter ändert die Spiking-Schwelle ohne Neu-Training; das Anheben von τ1 auf τ8 bei einer Videokonferenz reduziert die Arbeitslast von 49,5 auf 17 bei einem Verlust von etwa 0,8 dB.",
+  "title": "DeltaSR: 4-facher Video-Upscaler, der nur veränderte Rahmenkacheln mit Spiking-Neuronen neu berechnet"
  },
  "n-f686305d6a": {
   "research_notes": "Simulieren Sie optische diskrete Fourier-Transformationen lokal mit dem Open-Source-SDK von Q.ANT in Python oder C, bevor Sie auf physische photonische Hardware deployen.\n\nInstallieren Sie den Q.ANT NPU Gen 2+ Co-Prozessor in einen standardmäßigen PCIe-Steckplatz innerhalb eines Servers mit einer AMD-Instinct-Host-GPU.\n\nPartitionieren Sie die Modellausführung, indem Sie Fourier-transformierbare Attention-Schichten dem photonischen NPU zuordnen, während verbleibende dichte und speichergebundene Schichten auf der Host-GPU verbleiben.\n\nValidieren Sie Fourier-transformierte Ersatzschichten für neuronale Netze gegen herkömmliche Attention-Mechanismen in einer CPU-Simulation, um die Genauigkeitsverluste des Modells vor der physischen Auslagerung zu messen.\n\nZielen Sie auf Modelle mit Engpässen bei der Sequenzlänge, bei denen optische Einzeldurchgang-Fourier-Transformationen den maximalen Latenz- und Energievorteil gegenüber elektronischer quadratischer Attention erzielen.",
