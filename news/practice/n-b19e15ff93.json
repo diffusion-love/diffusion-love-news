@@ -1,0 +1,6 @@
+{
+ "schema_version": "practice-note-v1",
+ "news_id": "n-b19e15ff93",
+ "title": "In practice",
+ "text": "Ava runs entirely in the browser. Silero VAD (WASM) gates the microphone, LFM3-Omni-2B (about 2B parameters, outputting text and speech) generates the reply, and TalkingHead drives lip-sync from the phoneme stream the model returns. Runtime settings are shader-f16 on WebGPU (Chrome or Edge), with inference running in a WebWorker so the 3D scene keeps its frame rate, and chunked loading of the 1.6 GB GGUF weights cached in IndexedDB. Barge-in trims conversation history to the part of the reply actually spoken, and the system prompt can be swapped without reloading weights. The trade-off is a small model rather than a 70B+ cloud model, in exchange for privacy and low latency. The uncanny-valley effect of 3D avatars remains a limitation."
+}
