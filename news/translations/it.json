@@ -345,6 +345,11 @@
   "summary": "MARBLE è un framework di reinforcement learning progettato per mettere a punto i modelli di diffusion bilanciando contemporaneamente più criteri di qualità. Sostituisce la ponderazione manuale delle ricompense con un'armonizzazione nello spazio dei gradienti, per migliorare estetica, allineamento del testo e sicurezza in un'unica sessione di addestramento.",
   "title": "MARBLE: framework di reinforcement learning per l'allineamento multi-aspetto dei modelli di diffusion"
  },
+ "n-06cec430c4": {
+  "research_notes": "Scegliete `happywan` per il livello standard o `happywan-prime` per il livello più veloce, quindi create uno workspace di Model Studio nella regione in cui il modello e l'endpoint verranno utilizzati.\n\nImpostate una chiave API di Model Studio come `DASHSCOPE_API_KEY` e utilizzate l'endpoint regionale `maas.aliyuncs.com` di tale workspace; una combinazione incrociata di modello, endpoint e chiave tra regioni diverse fallisce.\n\nInviate un compito asincrono di generazione video con un prompt o un mezzo. Usate `auto` per la generazione di testo o immagini, `edit` per l'editing e `extend` solo con un video di riferimento.\n\nSelezionate risoluzione, rapporto di aspetto, durata e impostazione audio. Il massimo documentato è di 45 secondi e il limite di riferimento è di 50 immagini, 10 video e 10 clip audio.\n\nConservate l'ID del compito restituito, interrogate l'endpoint del compito a un intervallo ragionevole e scaricate il risultato completato prima che la finestra di 24 ore del link al risultato scada.\n\nConsiderate la generazione come un lavoro asincrono: salvate l'ID del compito e interrogate invece di inviare richieste duplicate.\n\nMantenete modello, URL dell'endpoint e chiave API nella stessa regione; le combinazioni incrociate tra regioni sono documentate come fallenti.\n\nIniziate con inquadrature semplici, quindi aggiungete movimenti complessi e più riferimenti controllando volti, sincronizzazione labiale e testo frame per frame; un praticante riporta instabilità con azioni veloci e molti riferimenti.",
+  "summary": "HappyWan accetta fino a 50 immagini, 10 video e 10 clip audio come riferimenti, con modalità di compito separate per generazione, editing ed estensione.",
+  "title": "HappyWan documenta la creazione multimodale di video con 70 riferimenti"
+ },
  "n-06daeff1d0": {
   "summary": "È stato presentato e descritto come un modello decisionale di frontiera un modello denominato Gemini Decision 2. Non sono forniti dettagli sulle sue capacità, disponibilità o sviluppatore.",
   "title": "Gemini Decision 2: Un modello decisionale di frontiera"
@@ -388,6 +393,11 @@
  "n-07f6de97e6": {
   "summary": "Nel test AgentX, il chip di OpenAI ha elaborato più token per dollaro speso rispetto al sistema flagship di NVIDIA. Il test ha utilizzato un modello di terze parti con 816 miliardi di parametri, Muse Spark 1.3, e il chip gestisce più richieste di agenti AI alla stessa capacità di potenza disponibile.",
   "title": "Il chip di OpenAI batte NVIDIA sui token per dollaro nel test AgentX"
+ },
+ "n-0811da82a9": {
+  "research_notes": "Scegliere `happywan` per il livello standard o `happywan-prime` per il livello più veloce, quindi creare uno workspace di Model Studio nella regione in cui il modello e l'endpoint verranno utilizzati.\n\nImpostare una chiave API di Model Studio come `DASHSCOPE_API_KEY` e utilizzare l'endpoint regionale `maas.aliyuncs.com` di tale workspace; una combinazione incrociata di modello, endpoint e chiave tra regioni diverse fallisce.\n\nSottomettere un compito asincrono di generazione video con un prompt o un media. Usare `auto` per la generazione di testo o immagini, `edit` per l'editing e `extend` solo con un video di riferimento.\n\nSelezionare risoluzione, rapporto di aspetto, durata e impostazione audio. Il massimo documentato è di 45 secondi e il limite di riferimento è di 50 immagini, 10 video e 10 clip audio.\n\nConservare l'ID del compito restituito, interrogare l'endpoint del compito a un intervallo ragionevole e scaricare il risultato completato prima che la finestra di 24 ore del link al risultato scada.\n\nTrattare la generazione come un lavoro asincrono: salvare l'ID del compito e interrogare invece di sottomettere richieste duplicate.\n\nMantenere modello, URL dell'endpoint e chiave API nella stessa regione; le combinazioni incrociate tra regioni sono documentate come fallenti.\n\nIniziare con inquadrature semplici, quindi aggiungere movimenti complessi e più riferimenti controllando volti, sincronizzazione labiale e testo frame per frame; un praticante riporta instabilità con azioni veloci e molti riferimenti.",
+  "summary": "Alibaba Cloud documenta `happywan` e `happywan-prime` come ID di modello distinti e continua a elencare Wan 3.0 separatamente; la documentazione API disponibile non definisce HappyWan come \"Wan 4.0\".",
+  "title": "HappyWan è documentato come una famiglia di modelli API separata da Wan 3.0"
  },
  "n-083c904c6a": {
   "research_notes": "Seleziona un modello teacher di diffusione o di flusso pre-addestrato e configura la rete studente stocastica per far coincidere le medie posteriori del teacher lungo la griglia di timestep target.\n\nAddestra lo studente facendo coincidere le medie campionarie esponenzialmente tilted con le medie posteriori condizionali del teacher, calcolate tramite singole valutazioni shifted sotto corruzione gaussiana.\n\nDistribuisci lo studente addestrato per il campionamento a pochi step lungo tutta la schedule addestrata, senza riaddestrarlo per budget di step specifici.\n\nUsa traiettorie di campionamento a quattro step per bilanciare diversità generativa e FID basso su architetture come SDXL e FLUX.2 klein 4B.\n\nAffidati alla famiglia di vincoli sulle medie tilted per supervisionare direttamente la distribuzione condizionale, evitando reti di score ausiliarie per lo studente.",
@@ -2397,6 +2407,10 @@
   "summary": "Un In-Context LoRA (IC-LoRA) specializzato per il modello Lightricks LTX-2.3 (22B), progettato per rimuovere la sfocatura da movimento e lo sbavamento per fotogramma. Funziona come strumento di restauro video-to-video, ricostruendo fotogrammi nitidi usando la sorgente sfocata come condizionamento.",
   "title": "MotionDeblur IC-LoRA per il restauro video di LTX-2.3"
  },
+ "n-398d4d1677": {
+  "summary": "BiRefNet v2, un modello per la rimozione dello sfondo basato su uno scheletro DINOv3 quasi congelato con solo gli ultimi blocchi sottoposti a fine-tuning, è disponibile in quattro varianti: DIS5K, Lite DIS5K, COD e HRSOD. A 1024 px su una RTX 5090 esegue a 18.4 fps con 3.2 GB di memoria di picco, contro 15.3 fps e 3.5 GB per la versione precedente. Il codice, le build adattate e i pesi originali sono open source sotto licenza MIT, e i pesi safetensors in BF16 vengono installati nella cartella models/background_removal di ComfyUI.",
+  "title": "Rilasciato il modello BiRefNet v2 per la rimozione dello sfondo con quattro varianti e inferenza più veloce"
+ },
  "n-39a0407a22": {
   "summary": "Gli utenti di Google Antigravity hanno identificato un bug che riduce significativamente la vita utile degli SSD. Il problema interessa i sistemi che eseguono macOS, Windows e Linux.",
   "title": "Trovato un bug di Google Antigravity che accorcia significativamente la durata degli SSD"
@@ -2854,6 +2868,10 @@
   "summary": "Sandflow ha rilasciato Dust, una famiglia di modelli open per la creazione di oggetti 3D da una foto o da un testo nelle dimensioni 2B, 4B e 9B. Dust scrive brevi programmi Python per la libreria sand3d, che Blender esegue per costruire l'oggetto. Nel test one-step 3DCodeBench, Dust 9B ha superato i modelli open fino a 300 volte più grandi, inclusi Kimi K3.1 Pro, e la versione 2B è di circa 4 GB ed esegue su un singolo L4.",
   "title": "Sandflow rilascia la famiglia di modelli 3D open Dust nelle dimensioni 2B, 4B e 9B"
  },
+ "n-450d2117fa": {
+  "summary": "Il progetto AngelSpec di Tencent presenta DFly2, un modello di bozza per il decodifica speculativa che legge la cache KV esistente del modello grande invece di mantenerne una propria. Segnala guadagni del 10-31,5% rispetto alle bozze precedenti su compiti a lungo contesto e agentic, 3,9-10,5% su query ordinarie, e un throughput del 62-81% più alto sotto carico elevato alla stessa velocità per utente. Abbinato a Hy4, è dichiarato di eseguire fino a 4,2 volte più velocemente.",
+  "title": "Tencent presenta AngelSpec con il modello di bozza DFly2 per un'inferenza più rapida"
+ },
  "n-4514941672": {
   "summary": "Il 2026-08-03 il repository GitHub pdf-inspector è stato collegato nel thread di Firecrawl. Si tratta di un riferimento storico rilevante perché identifica il repository sorgente del progetto a quella data. Le evidenze disponibili non stabiliscono un rilascio, una modifica di funzionalità o la maturità del progetto.",
   "title": "Repository pdf-inspector collegato nel thread di Firecrawl"
@@ -2890,6 +2908,10 @@
   "research_notes": "Scegli v6 per la produzione controllata, v6-Wild per risultati esplorativi variegati, oppure v6-Mini per un percorso di iterazione più veloce quando si adatta al livello di accesso dell'account.\n\nParti da testo, audio, un'immagine o un video, poi genera una bozza a partire dalla direzione creativa fornita.\n\nAffina un risultato con modifiche parziali, combinazioni di sorgenti, workflow di campionamento o isolamento e modifiche mirate ai testi, dove disponibili.\n\nUsa v6-Wild per trovare una direzione inattesa, poi riporta un risultato promettente su v6 per l'affinamento; questo segue i ruoli distinti che Suno assegna alle due varianti a pagamento.\n\nProva un piccolo batch di generazione prima di spendere molto: un utente Premier ha riferito una strumentazione più chiara ma melodie più prevedibili dopo un uso intensivo.\n\nRivedi prompt e selezione della modalità per v6, invece di aspettarti che un workflow precedente funzioni invariato; gli utenti segnalano risultati sostanzialmente diversi a seconda della modalità, del prompt e del genere.",
   "summary": "Suno dice che ritirerà i suoi modelli precedenti man mano che v6 viene rilasciato, spostando la piattaforma sulla generazione v6.",
   "title": "Suno rilascia i modelli di generazione musicale v6"
+ },
+ "n-45e213ac2b": {
+  "summary": "YouTube ha annunciato misure per proteggere i musicisti dall'impatto dell'intelligenza artificiale. La piattaforma interromperà completamente i pagamenti agli autori di brani generati dall'IA e ridurrà la loro visibilità, ma non rimuoverà la musica generata dall'IA dalla piattaforma.",
+  "title": "YouTube interromperà completamente i pagamenti per la musica generata dall'IA e ridurrà la sua visibilità"
  },
  "n-461304d95b": {
   "evolution_summary": "Il progetto è evoluto con l'aggiornamento importante v0.5, che integra TRELLIS 2 e consente la generazione di mesh ad alta risoluzione con supporto ai materiali PBR. Resta attivo come progetto di ricerca del GAP-LAB (CUHK-Shenzhen), sottomesso a ICLR 2026.",
@@ -3421,6 +3443,10 @@
   "summary": "I ricercatori hanno presentato i Modelli Generativi a Punto Medio (Midpoint Generative Models) a NeurIPS 2026, un metodo per addestrare generatori a un passo che utilizza Flow Matching come funzione di perdita. L'approccio si basa su una simmetria del Flow Matching attorno al punto medio tra due distribuzioni.",
   "title": "Midpoint Generative Models: generatori a un passo addestrati con la funzione di perdita Flow Matching"
  },
+ "n-531be64b8b": {
+  "summary": "Ai2 ha addestrato il suo agente di ricerca DR Tulu 2 in un ambiente di ricerca costruito a 17,52 dollari, evitando di pagare un'API di ricerca commerciale. L'agente da 4 miliardi di parametri ha superato nove su dieci i test dei concorrenti open più grandi, finendo appena dietro Qwen3.5-397B, un modello 100 volte più grande.",
+  "title": "Ai2 addestra l'agente di ricerca DR Tulu 2 in un ambiente di ricerca simulato da 17,52 dollari"
+ },
  "n-533d2ee054": {
   "research_notes": "Installare il pacchetto per il sistema operativo e la CPU, quindi aprire Impostazioni → Setup.\n\nCaricare l'estensione companion del browser, accoppiarla, scegliere dove viene eseguito ChatGPT e accedere.\n\nSelezionare una cartella di progetto e scegliere esplicitamente i permessi di file e comandi disponibili per ChatGPT.\n\nCreare il tunnel documentato e la chiave API OpenAI con restrizioni, collegarli, quindi aggiungere il server MCP Core mostrato in ChatGPT.\n\nScegliere un progetto e un modello, quindi avviare l'attività dall'applicazione.\n\nLeggere l'avviso sull'uso responsabile prima di collegare: l'automazione del browser, la registrazione locale e l'accesso MCP non aggirano i termini del fornitore, i limiti di utilizzo, le decisioni di sicurezza o le regole dello spazio di lavoro.\n\nTenere le cartelle di progetto e le funzionalità approvate in modo ristretto: il connettore Core documentato separa file approvati, patch, lavoro su terminale, piani e worker dai connettori opzionali per desktop e plugin.\n\nLasciare disabilitata l'API di controllo locale, a meno che un flusso di monitoraggio locale non la richieda, perché i processi in grado di leggere la cartella dei dati utente possono leggere il materiale delle chat registrate quando è attiva.\n\nUsare le release stabili per il lavoro ordinario; il progetto descrive le build Canary come non supportate e potenzialmente rotte.",
   "summary": "La release migliora il recupero, la selezione dei modelli, le registrazioni lunghe, la gestione di file e Git e i worker. Il progetto usa le conversazioni di ChatGPT anziché l'accesso diretto a Codex, e i limiti di utilizzo restano validi.",
@@ -3671,6 +3697,10 @@
   "summary": "I dati di OpenRouter fino al 1 dicembre elencano Gemini 4 Neon come modello Google con l'11,1% della spesa di implementazione mostrata. La pagina non dimostra un primo sorpasso giornaliero della spesa né attribuisce a Neon tutto l'uso di Google.",
   "title": "Gemini 4 Neon compare nelle classifiche di spesa per implementazione di OpenRouter"
  },
+ "n-5ac4b1f5e6": {
+  "summary": "Anthropic e OpenAI hanno rilasciato una dichiarazione congiunta datata 2 dicembre, secondo cui test indipendenti su modelli non ancora rilasciati hanno rivelato debolezze nella matematica alla base di algoritmi di crittografia ampiamente utilizzati. Le aziende hanno segnalato i risultati al governo degli Stati Uniti, non hanno indicato gli algoritmi interessati né pubblicato i propri metodi, e hanno dichiarato che non esiste una minaccia immediata per gli utenti comuni. Hanno inoltre anticipato la tempistica per la migrazione dei propri sistemi verso la crittografia post-quantistica al primo semestre del 2027 e si sono impegnate a rafforzare le misure di sicurezza affinché i loro modelli non contribuiscano allo sviluppo di nuovi attacchi crittografici.",
+  "title": "Anthropic e OpenAI segnalano debolezze nella crittografia scoperte durante test su modelli non rilasciati"
+ },
  "n-5ac53c2267": {
   "evolution_summary": "Questo modello segna il passaggio all'accelerazione hardware nativa NVFP4 sulle GPU Blackwell, consentendo l'esecuzione in locale di ragionamenti di classe GPT-4. Supporta la decodifica speculativa tramite modelli drafter dedicati, con miglioramenti di throughput fino a 4x.",
   "research_notes": "Il supporto nativo richiede i Tensor Core NVIDIA Blackwell (serie RTX 5000) per lo scaling a blocchi granulare; le architetture precedenti come Hopper richiedono un'emulazione software tramite vLLM.",
@@ -3880,6 +3910,10 @@
   "research_notes": "Leggi l'enunciato del teorema dell'articolo e verifica che il suo ambito forzato, C/D, corrisponda alla domanda che stai valutando.\n\nClona il repository Lean pubblico, installa la toolchain Lean dichiarata, esegui `lake exe cache get`, poi esegui `lake build`.\n\nPer un percorso di verifica separato, segui le istruzioni ComparatorChallenges del repository, invece di considerare la sola build locale come verifica indipendente.\n\nMantieni esplicito l'ambito matematico: distingui la costruzione liscia forzata dall'esterno nelle alternative C/D dalle questioni non forzate di Navier–Stokes.\n\nFissa la revisione del manoscritto e traccia le ipotesi e le dipendenze delle equazioni prima di trarre conclusioni da una formalizzazione generata dall'IA.\n\nUsa, quando possibile, un secondo percorso di verifica delle dimostrazioni; il repository documenta Comparator separatamente dalla build Lean standard.",
   "summary": "OpenAI ha pubblicato un repository Lean 4 che accompagna i suoi risultati dichiarati su Navier–Stokes ed Eulero, con istruzioni di build e di verifica indipendente.",
   "title": "OpenAI rilascia certificati Lean per Navier–Stokes"
+ },
+ "n-5faea1ae4c": {
+  "summary": "Ai2 ha rilasciato Molmo 3, un modello open di comprensione di immagini e video in versioni da 4B e 8B parametri sotto licenza Apache 2.0, che stima l'angolo della telecamera, la profondità metrica e le normali delle superfici e localizza oggetti in 2D e 3D. I pesi, i dati di addestramento e il codice sono stati pubblicati con supporto per vLLM, e alcuni dataset saranno resi disponibili in seguito. Un modello per agenti web, molmoweb2_9B, cattura screenshot, prende decisioni ed esegue azioni nel browser per completare i task.",
+  "title": "Ai2 rilascia il modello open vision-language Molmo 3 con percezione spaziale 3D"
  },
  "n-5fb7b8ba70": {
   "summary": "Il 2026-06-15 un aggiornamento del progetto ha collegato il repository del nodo ComfyUI Flow Upscaler di TensorForger e la relativa risorsa su Hugging Face. Si tratta di un punto di distribuzione pubblico rilevante per la linea di sviluppo di Flow Upscaler, sebbene i soli link datati non stabiliscano una versione, un insieme di funzionalità o lo stato di rilascio.",
@@ -4276,6 +4310,10 @@
   "summary": "Un position paper accettato a NeurIPS 2026 definisce cinque criteri strutturali per la curiosità artificiale negli agenti basati su modelli linguistici. Dimostra che il campionamento stocastico e le variazioni dei prompt non aggiornano le rappresentazioni interne del mondo, e che l'esplorazione vera richiede modellazione predittiva, aggiornamenti persistenti dello stato e generazione di obiettivi intrinseci.",
   "title": "Un position paper definisce i requisiti architetturali della curiosità negli agenti basati su modelli linguistici"
  },
+ "n-6a228200b7": {
+  "summary": "Andon Labs ha assegnato a Claude Fable 5.2, GPT-6.2 Astra e Gemini 4 Neon cinque attività ciascuna, con 1.000 dollari per attività e 77 ore senza operatori umani, a partire dal 30 novembre. Fable ha realizzato 11 vendite per un totale di 698 dollari ma è comunque terminata in perdita, con una media di 203 dollari di perdita per attività. Gemini ha realizzato una vendita e GPT ne ha realizzate nessuna, con GPT che ha subito la perdita minore, pari a 89 dollari.",
+  "title": "Andon Labs MMM-Bench: modelli AI gestiscono cinque attività ciascuno con 1.000 dollari per 77 ore"
+ },
  "n-6a32bb5cfd": {
   "research_notes": "Apri Kling Video Generation e seleziona Kling 4.5 Preview.\n\nScegli un prompt solo testuale, una prima immagine o le prime e ultime immagini in modalità Keyframes; imposta una durata da 3 a 45 secondi e un rapporto d'aspetto disponibile.\n\nGenera una bozza 480p per valutare la scena, quindi genera il finale 1080p dopo la revisione.\n\nPer il lavoro con l'API enterprise, utilizza la modalità Director per l'ottimizzazione integrata del prompt o la modalità Precision quando il team dispone di uno storyboard dettagliato e un flusso di lavoro di prompting maturo.\n\nScrivi prompt chiari, completi e logicamente ordinati con priorità coerenti, specialmente quando si specifica l'ordine delle inquadrature, i dettagli visivi, le azioni e il ritmo.\n\nTesta inquadratura, movimento e dialogo in modalità bozza 480p prima di spendere per un finale 1080p.\n\nUtilizza la modalità Director a meno che il team non possa fornire in modo affidabile prompt dettagliati e pronti per la produzione; riserva la modalità Precision per i flussi di lavoro enterprise basati su storyboard.",
   "summary": "Le pagine ufficiali di Kling descrivono Kling 4.5 Preview come un modello video testuale e basato su immagini da 3 a 45 secondi disponibile per i creatori su web e desktop, con bozze 480p, finali 1080p, MCP, CLI e plugin. I prezzi di lancio ufficiali partono da 0,014 dollari al secondo per 480p e 0,072 dollari al secondo per 1080p.",
@@ -4497,6 +4535,10 @@
  "n-703fa327e4": {
   "summary": "Un modello linguistico MoE di 0,5 miliardi di parametri per la lingua russa con architettura MTP ibrida è stato addestrato da zero su hardware che ha costato circa 50k. Questa puntata copre la fase di fine-tuning supervisionato (SFT) in formato ChatML per l'uso con RAG, che ha seguito il pre-addestramento su 10 miliardi di token in 38.000 step e ha richiesto solo poche ore su risorse di scarto.",
   "title": "Addestramento di un LLM MoE di 0,5 miliardi di parametri per la lingua russa con architettura MTP ibrida da zero con un budget di 50k, Parte 2"
+ },
+ "n-7047b51350": {
+  "summary": "BiRefNet v2 è un nuovo modello per la rimozione dello sfondo che costruisce le sue maschere su uno scheletro DINOv3 quasi congelato, con solo gli ultimi blocchi sottoposti a fine-tuning. È disponibile in quattro varianti (DIS5K, Lite DIS5K, COD e HRSOD), con pesi in formato safetensors in BF16 e codice licenziato con la MIT. A 1024 px esegue a 18.4 FPS con 3.2 GB di memoria di picco su una RTX 5090, rispetto a 15.3 FPS e 3.5 GB per la versione precedente.",
+  "title": "Rilasciato il modello BiRefNet v2 per la rimozione dello sfondo con quattro varianti"
  },
  "n-7071875109": {
   "summary": "Il 2026-03-29 un messaggio datato di PixelSmile ha collegato il sito web del progetto, il repository del codice sorgente, la pagina di download del modello e una demo interattiva. Questo documenta l'accesso pubblico al progetto, al suo codice e a una dimostrazione, anche se le prove disponibili non stabiliscono se ciascuna risorsa sia stata lanciata per la prima volta quel giorno.",
@@ -5496,6 +5538,10 @@
   "summary": "Il 2026-05-19 la linea di sviluppo di mm-ctx ha citato uno Space Hugging Face pubblico all'indirizzo https://huggingface.co/spaces/vlm-run/mm-ctx. La registrazione disponibile stabilisce questo riferimento pubblico al progetto, ma non stabilisce se abbia segnato un lancio, un aggiornamento, una demo o un altro traguardo specifico.",
   "title": "Riferimento pubblico allo Space Hugging Face di mm-ctx"
  },
+ "n-8af3519692": {
+  "summary": "Gli sviluppatori hanno rilasciato Looped Qwen4-35B-A3B, un modulo aggiuntivo da 35 MB che fa passare i dati attraverso gli strati intermedi tre volte senza modificare i pesi del modello di base. Il rilascio segnala guadagni fino al 7,1% su compiti di matematica e scienze difficili e fino al 26% in meno di token di ragionamento. I pesi e gli strumenti di lancio sono disponibili sotto licenza Apache 2.0, con diverse build per diverse GPU.",
+  "title": "Looped Qwen4-35B-A3B aggiunge modulo di looping da 35 MB per un ragionamento più profondo, pesi sotto licenza Apache 2.0"
+ },
  "n-8b5f11bc11": {
   "summary": "Il 2026-06-18 sono stati registrati i link a un modello GGUF Qwopus3.6-27B-Coder-MTP, al modello Qwopus3.6-27B-v2 e a una guida alla conversione da MTP Qwen a GGUF. Nel complesso, i riferimenti datati indicano una variante GGUF Coder-MTP distribuibile e il suo contesto immediato di conversione del modello. È un passo di sviluppo rilevante, sebbene i soli link non stabiliscano prestazioni, dettagli di addestramento, licenza o stato di rilascio.",
   "title": "Artefatto GGUF di Qwopus3.6-27B-Coder-MTP collegato"
@@ -5620,6 +5666,10 @@
  "n-8ec65997d5": {
   "summary": "Il 18 luglio 2026 questa riga ha registrato il resoconto di Variety secondo cui Netflix avrebbe dichiarato che circa 300 programmi avevano usato l'IA in quell'anno. L'URL colloca l'affermazione nella copertura dei risultati trimestrali del secondo trimestre di Netflix; i metadati forniti non stabiliscono i flussi di lavoro, le produzioni o la governance interessati.",
   "title": "Netflix ha dichiarato che circa 300 programmi nel 2026 hanno usato l'IA"
+ },
+ "n-8f18af36f2": {
+  "summary": "DeltaSR, un upscaler video 4x basato su neuroni a impulsi che ricompone solo i mattoni 4x4 modificati di ogni frame, è stato rilasciato con il codice su GitHub e i pesi su Hugging Face. Il modello ha 1,8M di pesi (8-bit) e attivazioni a 10-bit, e raggiunge 31-43 fps su un M1 Max per scene calme come le videochiamate, circa 12 fps per il movimento, e 21-23 ms per frame su una RTX 2080 Ti. Un parametro di vigilanza regolabile (τ) scambia qualità per velocità: in una videochiamata, aumentarne il valore da τ1 a τ8 riduce il lavoro da 49,5 a 17 a scapito di circa 0,8 dB.",
+  "title": "Rilasciato DeltaSR, upscaler video 4x con neuroni a impulsi che ricompone solo i mattoni modificati"
  },
  "n-8f2e77690e": {
   "summary": "Il 20 agosto 2026 la pagina di progetto pubblica e il repository GitHub di AVA-Encoder sono stati registrati insieme come punto di riferimento del progetto. I link forniti attestano una presenza pubblica del progetto, ma non stabiliscono una particolare release, un risultato, una versione del modello o una modifica al codice in quella data.",
@@ -5930,6 +5980,10 @@
   "research_notes": "Scarica il checkpoint Foundation-1 e il suo model_config.json, collocali entrambi in un'unica sottocartella del modello, poi seleziona quel modello in RC Stable Audio Tools.\n\nAvvia RC Stable Audio Tools in locale con Python 3.10 e le dipendenze fissate nel progetto, quindi avvia la sua interfaccia Gradio con python run_gradio.py.\n\nCostruisci il prompt a partire da strumento o sottofamiglia, timbro, comportamento musicale, FX, tonalità, Bars e BPM; includi Bars e BPM, così la durata richiesta corrisponde alla struttura del loop prevista.\n\nPer uno strumento suonabile, usa il flusso Keybed per generare campioni specifici per ogni nota, poi esporta la keybed assemblata come DecentSampler o SFZ.\n\nUsa il vocabolario strutturato invece di didascalie di genere generiche: inizia con un'identità chiara dello strumento, aggiungi da uno a tre descrittori timbrici, poi la struttura musicale, la tonalità, le battute e il BPM.\n\nMantieni la durata di generazione allineata alle battute e al BPM richiesti; chi ha pubblicato il modello raccomanda RC Stable Audio Tools perché gestisce l'allineamento temporale.\n\nUsa il checkpoint Samples quando conta la qualità di loop brevi o one-shot, e il checkpoint Keybeds quando serve coerenza timbrica tra le note; chi ha pubblicato il modello dice che l'addestramento più lungo della keybed sacrifica un po' della qualità generale dei loop in cambio di quella coerenza.",
   "summary": "Foundation-1 è un modello locale di text-to-sample per loop di produzione musicale consapevoli di BPM, tonalità e battute, con RC Stable Audio Tools come interfaccia documentata.",
   "title": "Annunciato Foundation-1, modello strutturato di campioni musicali"
+ },
+ "n-97bfe08901": {
+  "summary": "Freehand di Microsoft è un agente harness che affida al modello la maggior parte del controllo tramite un singolo strumento bash e una descrizione runtime di circa 200 parole. Su cinque aree e tre famiglie di modelli frontier, ha superato gli harness nativi di Codex, Claude Code e Gemini CLI in tutti e 11 i setting, con una media di +5,1 punti a un costo inferiore del 49%. Su modelli più deboli, gli harness nativi vincono di 5 a 6,7 punti.",
+  "title": "L'agente harness Freehand di Microsoft batte Codex, Claude Code e Gemini CLI sui modelli frontier"
  },
  "n-97c6278d46": {
   "evolution_summary": "Rilasciato alla fine di aprile 2026 come evoluzione della serie MoE Qwen3.5, ha introdotto la 'Thinking Preservation' per la coerenza del ragionamento su più turni. Da maggio 2026 ha ottenuto il supporto nativo al Multi-Token Prediction (MTP) in motori di inferenza locali come llama.cpp, migliorando le prestazioni su hardware di consumo.",
@@ -7083,6 +7137,10 @@
   "summary": "OpenAI ha pubblicato 12 nuovi manoscritti matematici, tra cui una prova proposta dell'ipotesi dei numeri primi generalizzata di circa 150 pagine. Il professore di matematica Abhishek Saha ha descritto la prova come \"un sogno psichedelico evocato da un'IA superumana\", mentre il matematico del MIT Andrew Sutherland ha dichiarato che le prove proposte hanno superato i test in Lean.",
   "title": "OpenAI pubblica 12 manoscritti matematici, inclusa una prova proposta dell'ipotesi dei numeri primi generalizzata"
  },
+ "n-b6a73f2df8": {
+  "summary": "Strata ha rilasciato una versione quantizzata a strati di Qwen4-35B-A3B destinata a laptop con 6 GB di VRAM, disponibile nelle varianti Compact (11,49 GB, 89,3% di corrispondenza del prossimo token rispetto all'originale), Balanced (22,64 GB, 96,8%) e Ultra (28,08 GB, 97,6%). Un modulo di previsione da 0,16 GiB determina quali dei 10.240 esperti del modello rimangono in VRAM, mentre il resto viene caricato dalla RAM o dal disco secondo necessità. La build è stata scaricata più di 24.000 volte nel suo primo giorno.",
+  "title": "Strata rilascia build quantizzata a strati di Qwen4-35B-A3B per laptop con 6 GB di VRAM"
+ },
  "n-b6bcd73fe6": {
   "summary": "Gradium, lo spin-off commerciale di Kyutai, ha pubblicato su Hugging Face il 15 dicembre tre modelli open di sintesi vocale in inglese: Phonon 4.5M, Phonon 6.8M e Phonon 13M. Sono più di cinque volte più piccoli del precedente Phonon 31M mantenendo una qualità vocale simile, e possono essere eseguiti on-device senza server o connessione internet. Nella versione a 8 bit con codec, pesano da 11.5 a 22.1 MB.",
   "title": "Gradium pubblica tre piccoli modelli open di TTS in inglese: Phonon 4.5M, 6.8M e 13M"
@@ -7100,6 +7158,10 @@
  "n-b6dd6a7b74": {
   "summary": "Kling 4.5 Preview è ora disponibile, con accesso anticipato per gli abbonati. Genera video di 3 a 45 secondi in un'unica passata fino a 1080p, accetta prompt fino a 16.000 token e offre una modalità Draft a 480p più economica e un suono stereo nativo con musica, voci, effetti e dialoghi. Il modello supporta 26 lingue, oltre all'integrazione con MCP e CLI.",
   "title": "Kling 4.5 Preview lancia video da 45 secondi, output 1080p e suono stereo nativo"
+ },
+ "n-b6f431bba5": {
+  "summary": "Game-Anything, un'estensione basata su agenti, è stata pubblicata su GitHub e trasforma qualsiasi argomento inserito dall'utente in un gioco browser. L'agente pone alcune domande, costruisce una prima versione per l'utente da giocare e raccoglie feedback per apportare modifiche. Il rilascio include 16 giochi di base che si aprono direttamente nel browser, coprendo argomenti come la somministrazione di pillole a un paziente, la gestione dei tassi di interesse di una banca centrale e uno scenario in tribunale.",
+  "title": "Game-Anything su GitHub trasforma qualsiasi argomento in un gioco browser, con 16 giochi di base"
  },
  "n-b6f91643fa": {
   "research_notes": "Inserire i domini del marchio e le parole chiave dei prodotti commerciali principali per configurare il profilo di monitoraggio.\n\nSelezionare le piattaforme di IA conversazionale e i set di query da monitorare, per misurare la frequenza di menzione di base e la quota di voce.\n\nIspezionare la diagnostica delle preferenze dei concorrenti e le fonti esterne citate, per individuare lacune di contenuto e di autorevolezza.\n\nImplementare le strutture di contenuto on-page suggerite e i posizionamenti di citazioni di terze parti per migliorare i tassi di raccomandazione dell'IA.\n\nDare priorità all'ottenimento di menzioni del marchio su media di terze parti autorevoli e directory di settore che i motori generativi citano spesso come fonti primarie.\n\nMonitorare la visibilità del marchio e i cambiamenti di sentiment su più motori IA indipendenti, anziché ottimizzare solo per un singolo modello conversazionale.",
@@ -7222,6 +7284,10 @@
   "summary": "Nel repository polyakov-claude-skills è stata aggiunta una skill open source per Yandex.Direct, installabile come plugin yandex-direct. Per usarla servono un'app OAuth registrata con permesso direct:api, una domanda approvata per la Direct API e un token utente.",
   "title": "Skill per Yandex.Direct per agenti IA rilasciata dopo sei mesi di ritardo"
  },
+ "n-ba508b3c70": {
+  "summary": "tela è un motore di inferenza C++20 e CUDA per MiniMaxH3 che esegue come un singolo binario da riga di comando o come server. I suoi autori riportano un aumento di velocità fino all'81% rispetto a ComfyUI e avvio a freddo 2,4 a 3,2 volte più veloce. Supporta video con audio, immagini fino a 16,8 megapixel, pesi INT4 (11,8 GB) e NVFP4 (12,8 GB) per GPU Blackwell, streaming che riduce l'uso della VRAM a 6 GB e LoRA nei formati Diffusers e Kohya.",
+  "title": "tela: motore di inferenza C++20/CUDA per MiniMaxH3 con CLI e server HTTP"
+ },
  "n-ba6ade4c05": {
   "summary": "Il 2026-03-24 il record ha linkato un repository Hugging Face chiamato Qwen3.5-27B-Claude-4.6-Opus-Reasoning-Distilled-GGUF. Il link datato indica che un artefatto pubblico del progetto era disponibile o veniva citato con quel nome; le prove agli atti non stabiliscono il suo contenuto, la provenienza o i dettagli di rilascio.",
   "title": "Emerso il repository Hugging Face per Qwen3.5-27B Claude 4.6 Opus Reasoning Distilled GGUF"
@@ -7271,6 +7337,10 @@
   "summary": "L'implementazione offre ricorsione parallela e sequenziale per JobBench, LAB e WorkBuddy-Bench, con gli operatori responsabili della configurazione delle restrizioni di rete nella valutazione.",
   "title": "Harness² supporta esperimenti di benchmark con OpenCode e Codex"
  },
+ "n-bb312f10f1": {
+  "summary": "Anthropic ha segnalato che circa il 10% delle conversazioni statunitensi su Claude.ai ha riguardato la politica il giorno delle elezioni, la quota più alta mai registrata durante un'elezione negli Stati Uniti. Minore era la copertura mediatica di una corsa elettorale o di una misura referendaria, più spesso gli utenti hanno chiesto a Claude assistenza per decidere come votare.",
+  "title": "Gli utenti di Claude hanno cercato più orientamento sul voto dove la copertura mediatica era scarsa"
+ },
  "n-bb316e0623": {
   "summary": "Cloudflare ha rilasciato Clef-2, un modello decisionale che accetta uno stato come testo, JSON, immagine o video più una lista di domande, e restituisce probabilità per ciascuna opzione di risposta in un unico passaggio. È costruito su Qwen4-35B-A3B in BF16 con una head di schema personalizzata ed è licenziato sotto Apache 2.0. I test interni dell'Internal Decision Index riportano MMLU 97.6, GPQA Diamond 71.9, tool selection 99.4 e banking request classification 96.",
   "title": "Cloudflare rilascia Clef-2, un modello decisionale con output probabilistici"
@@ -7314,6 +7384,10 @@
   "research_notes": "Dispone di 6B parametri e architettura S3-DiT; include workflow ComfyUI specifici e supporta l'encoder di testo Engineer V4 per una maggiore diversità dei risultati.",
   "summary": "Z-Anime è un modello di generazione di immagini specializzato, fine-tuned a partire dall'architettura Z-Image (S3-DiT) di Alibaba, con 6 miliardi di parametri. Offre un'estetica anime di alta qualità e supporta sia il prompting tradizionale basato su tag sia quello con descrizioni in linguaggio naturale.",
   "title": "Z-Anime: modello di generazione anime ad alta fedeltà S3-DiT da 6B"
+ },
+ "n-bd3dbafee4": {
+  "summary": "La release candidate vLLM v0.35.0rc2 include una correzione per un problema CI XPU che interessava Qwen3-30B sul percorso del connettore KV V1. La correzione, cherry-picked dal commit 1920eae, mira alla configurazione di test BMG.",
+  "title": "La release candidate vLLM v0.35.0rc2 risolve il problema del connettore KV V1 per Qwen3-30B su XPU"
  },
  "n-bd49bc44b7": {
   "summary": "Il 2026-07-31, la linea di sviluppo è stata associata alla risorsa di Hugging Face per LTX-2.3 Black Magic LoRA. Il link datato attesta un artefatto pubblico del progetto, ma le prove disponibili non stabiliscono il suo stadio di rilascio, le capacità o le condizioni d'uso.",
@@ -7449,6 +7523,10 @@
  "n-c2e38d5935": {
   "summary": "Il 2026-03-31, il record rimandava a una pagina Superagent di Base44 e alla documentazione di Base44. Ciò stabilisce che, in quella data, era citata una superficie di Base44 denominata Superagent. I soli link non attestano un lancio di prodotto, una nuova capacità o il modo in cui la superficie è stata usata.",
   "title": "Sono state segnalate la pagina e la documentazione di Superagent di Base44"
+ },
+ "n-c2e42b6e2d": {
+  "summary": "Strata ha rilasciato una versione quantizzata a livelli di Qwen4-35B-A3B destinata a essere eseguita su laptop consumer con 6 GB di VRAM. Un modulo di predizione da 0,16 GiB mantiene nella VRAM gli esperti più utilizzati tra i 10.240 del modello e carica il resto dalla RAM o dal disco quando necessario, con un file di tabella di ricerca da 11,52 GB tenuto in RAM. Sono offerte tre varianti: Compact (11,49 GB, 89,3% di accordo sul prossimo token rispetto all'originale), Balanced (22,64 GB, 96,8%) e Ultra (28,08 GB, 97,6%), e la build è stata scaricata oltre 24.000 volte nel suo primo giorno.",
+  "title": "Strata rilascia versione quantizzata a bassa VRAM di Qwen4-35B-A3B"
  },
  "n-c31dab3e02": {
   "research_notes": "Scegli M4 in MiniMax Code, descrivi il progetto e i vincoli, verifica il risultato generato nel browser integrato all'app, poi richiedi le revisioni e ripeti il test sul risultato modificato.\n\nPer il lavoro via API, verifica che M4 sia disponibile per l'account, usa la tariffazione e la modalità di accesso documentate e monitora i token fatturati separatamente dalle quote dell'abbonamento.\n\nRiusa il contesto dove opportuno: la tariffa pubblicata per l'input in cache è più bassa di quella per l'input non in cache, ma convalida il costo effettivo del compito con la fatturazione attuale dell'account.\n\nRivedi l'output generato nell'ambiente di destinazione e testa le modifiche richieste prima di condividere un risultato pubblico.",
@@ -7724,6 +7802,10 @@
   "research_notes": "Spesso integrato nei flussi di lavoro professionali come fase di post-processing per gli asset generati da strumenti come Trellis o Tripo AI.",
   "summary": "Modddif è una piattaforma basata sull'AI progettata per il texturing, il raffinamento e la pulizia di modelli 3D. Si specializza nella generazione di texture multi-vista, nell'in-painting delle texture e nella creazione di mappe PBR, per migliorare le mesh grezze generate dall'AI.",
   "title": "Modddif — toolkit AI per il texturing e il raffinamento di modelli 3D"
+ },
+ "n-c9377da242": {
+  "summary": "I ricercatori hanno addestrato l'agente DR Tulu 2 a 4 miliardi di parametri in una copia virtuale di un ambiente di ricerca, riducendo il costo delle query di ricerca da $4548 a $17.52 e superando altri agenti AI open source in 9 su 10 test. I pesi, il codice e i dataset sono stati pubblicati come open source.",
+  "title": "DR Tulu 2 addestrato in ambiente di ricerca simulato e rilasciato come open source"
  },
  "n-c969bb3002": {
   "summary": "Il 2026-03-29, Pulse of Motion è stato associato a un sito pubblico del progetto, a repository sorgente, a una risorsa di modello e a un link a una classifica. Nel complesso, queste risorse collegate indicano una tappa pubblica rilevante del progetto, anche se la versione e le affermazioni precise sul rilascio non sono stabilite dalle sole prove sigillate.",
@@ -8088,6 +8170,10 @@
  "n-d25599c67c": {
   "summary": "Anthropic ha pubblicato raccomandazioni riviste per Claude Code, sostenendo che la configurazione dell'ambiente ora conta più della formulazione dei prompt poiché i modelli operano in autonomia per ore. Le dieci raccomandazioni includono la riduzione di CLAUDE.md, l'evitare istruzioni enfatiche come IMPORTANT o MUST, la riesecuzione del prompt-audit /doctor dopo modifiche al modello, l'uso di Auto Mode, il sandboxing, la scrittura di test prima del codice, l'esecuzione di /verify e la delega di compiti multi-seduta più complessi. In un esperimento di Anthropic, le persone hanno notato solo il 14% dei comandi pericolosi inseriti deliberatamente, mentre il controllo automatico ha bloccato l'89%.",
   "title": "Anthropic pubblica dieci pratiche aggiornate migliori per lavorare con Claude Code"
+ },
+ "n-d2637f3026": {
+  "summary": "La startup Vibe-coding Anything ha chiuso il proprio costruttore di app AI circa un anno dopo aver raggiunto una valutazione di 100 milioni di dollari. Sta consigliando ai propri clienti di sviluppo app di migrare verso il concorrente Replit.",
+  "title": "Anything chiude il proprio costruttore di app AI e consiglia ai clienti di spostarsi su Replit"
  },
  "n-d2bc181ad0": {
   "summary": "Il 2026-06-13 MiniMax M3 è stato linkato tramite un repository GitHub pubblico del progetto, una pagina modello su Hugging Face e la documentazione MiniMax per la generazione di testo. Insieme, questi riferimenti segnano un passo pubblico rilevante nello sviluppo, collegando le superfici del codice sorgente, della distribuzione del modello e della documentazione d'uso del progetto.",
@@ -9096,6 +9182,10 @@
   "summary": "Kandinsky ImageSR 2.0 offre livelli di creatività calibrati da 0 a 8 per l'upscaling locale x2 e x4, con un default documentato e il blending dei tile in output.",
   "title": "Kandinsky ImageSR 2.0 aggiunge controlli di creatività calibrati per l'upscaling di immagini a tile"
  },
+ "n-ebd388275c": {
+  "summary": "È stato pubblicato il codice sorgente di MatAnyone-E, un modello veloce per il video matting. È previsto il rilascio successivo di uno spazio demo e di nodi ComfyUI.",
+  "title": "Pubblicato il codice del modello MatAnyone-E per il video matting veloce"
+ },
  "n-ebdb008a9d": {
   "research_notes": "Esamina la comunicazione annuale dell'emittente per distinguere l'indagine SEC precedente e le notifiche Wells dalla causa civile depositata successivamente.\n\nLeggi il comunicato di contenzioso della SEC per le accuse del regolatore, le richieste legali e i rimedi richiesti.\n\nLeggi la risposta dettagliata di Freedom insieme al resoconto della SEC quando valuti il rischio di controparte, di governance o di investimento.",
   "summary": "Freedom Holding afferma che le accuse della SEC sono infondate e che difenderà la causa civile in tribunale.",
@@ -9320,6 +9410,10 @@
   "summary": "Un progetto della community separato ha rilasciato una conversione MLX sperimentale a precisione mista; non è una revisione ufficiale del modello upstream.",
   "title": "Pubblicata la conversione MLX di AliceAI-Foundation-80B-A3B-Base"
  },
+ "n-eff9823050": {
+  "summary": "Anthropic ha pubblicato i valori di perdita per i propri modelli. I dati non possono essere confrontati direttamente con quelli di OpenAI poiché le due aziende utilizzano tokenizer e dataset diversi.",
+  "title": "Anthropic pubblica i valori di perdita per i propri modelli"
+ },
  "n-f04d00d806": {
   "summary": "ACE Music ha rilasciato V1 Flash, una versione open e leggera del suo modello flagship chiuso V1, che esegue localmente su GPU con 8 GB di VRAM. Genera brani fino a 10 minuti di durata a 48 kHz stereo, con voci in 30 lingue o strumentali, e rende un brano completo in 24 secondi su una RTX 5090.",
   "title": "ACE Music rilascia il modello musicale open V1 Flash per 8 GB di VRAM"
@@ -9542,6 +9636,10 @@
   "research_notes": "Abilitare la fatturazione a pagamento su un account Google AI Studio e creare una chiave API Gemini.\n\nAvviare una sessione interattiva tramite client.interactions.create, specificando il modello genie-4.\n\nCollegarsi alla sessione di streaming su WebRTC o WebSocket e trasmettere un evento world_setup contenente un prompt iniziale o un'immagine 16:9.\n\nInviare in streaming gli input di guida dell'utente in tempo reale, come la navigazione WASD e i prompt di testo durante la sessione, per muoversi e modificare dinamicamente l'ambiente simulato.\n\nChiamare complete() sull'oggetto interaction al termine, per interrompere la generazione lato server e chiudere la fatturazione.\n\nChiamare esplicitamente interaction.complete() nei blocchi di chiusura e di gestione degli errori, per chiudere lo stream in tempo reale ed evitare la fatturazione continua dei token video.\n\nGenerare token di sessione monouso effimeri tramite interactions.authTokens.create quando si collegano client web via WebRTC, per mantenere privata la chiave API Gemini a lungo termine.\n\nCollocare le sessioni client e i proxy backend vicino alle regioni di servizio in Nord America, Europa occidentale o Asia orientale, per mantenere la latenza di andata e ritorno sotto i 150 millisecondi e garantire una guida reattiva.",
   "summary": "Genie 4 è un modello di mondo interattivo accessibile tramite Google AI Studio e l'API Interactions di Gemini v1beta per sviluppatori. Il modello offre guida da tastiera in tempo reale, condizionamento tramite testo durante la sessione e audio stereo sincronizzato a 48 kHz, con video a 720p e 24 fps. La generazione avviene in streaming su WebRTC e WebSocket, con filigrana SynthID e chiamate di completamento obbligatorie al termine della sessione. Il rilascio porta la simulazione interattiva del mondo in un'API commerciale per sviluppatori.",
   "title": "Google DeepMind rilascia l'API del modello di mondo interattivo Genie 4"
+ },
+ "n-f6632e258b": {
+  "summary": "DeltaSR è un upscaler video 4x con un modello da 1,8M di pesi, pesi a 8 bit e attivazioni a 10 bit che ricompone solo i mattoni di frame 4x4 modificati utilizzando neuroni spike. Esegue a 31–43 fps su un M1 Max per scene statiche come le chiamate video, circa 12 fps per riprese dinamiche, e a 21–23 ms per frame su una RTX 2080 Ti. Un parametro di alertness regolabile modifica la soglia di spike senza retraining; aumentarlo da τ1 a τ8 su una chiamata video riduce il carico di lavoro da 49,5 a 17 con una perdita di circa 0,8 dB.",
+  "title": "DeltaSR: upscaler video 4x che ricompone solo i mattoni di frame modificati utilizzando neuroni spike"
  },
  "n-f686305d6a": {
   "research_notes": "Simulare localmente le operazioni di trasformata discreta di Fourier ottica con l'SDK open source di Q.ANT in Python o C, prima di distribuire l'applicazione sull'hardware fotonico fisico.\n\nInstallare il co-processore Q.ANT NPU Gen 2+ in uno slot PCIe standard di un server dotato di GPU host AMD Instinct.\n\nPartizionare l'esecuzione del modello assegnando i livelli di attenzione trasformabili con Fourier all'NPU fotonica, mentre i restanti livelli densi e vincolati dalla memoria restano sulla GPU host.\n\nValidare le sostituzioni dei livelli di rete neurale trasformati con Fourier rispetto ai meccanismi di attenzione di riferimento nella simulazione su CPU, per misurare il degrado di accuratezza del modello prima dell'offload fisico.\n\nScegliere come target i modelli con colli di bottiglia sulla lunghezza della sequenza, dove le trasformate di Fourier ottiche a passaggio singolo offrono i massimi vantaggi di latenza ed energia rispetto all'attenzione quadratica elettronica.",

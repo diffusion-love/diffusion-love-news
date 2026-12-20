@@ -1,0 +1,11 @@
+{
+ "id": "n-06cec430c4",
+ "lang": "it",
+ "model": "qwen3.5-9b",
+ "research_notes": "Scegliete `happywan` per il livello standard o `happywan-prime` per il livello più veloce, quindi create uno workspace di Model Studio nella regione in cui il modello e l'endpoint verranno utilizzati.\n\nImpostate una chiave API di Model Studio come `DASHSCOPE_API_KEY` e utilizzate l'endpoint regionale `maas.aliyuncs.com` di tale workspace; una combinazione incrociata di modello, endpoint e chiave tra regioni diverse fallisce.\n\nInviate un compito asincrono di generazione video con un prompt o un mezzo. Usate `auto` per la generazione di testo o immagini, `edit` per l'editing e `extend` solo con un video di riferimento.\n\nSelezionate risoluzione, rapporto di aspetto, durata e impostazione audio. Il massimo documentato è di 45 secondi e il limite di riferimento è di 50 immagini, 10 video e 10 clip audio.\n\nConservate l'ID del compito restituito, interrogate l'endpoint del compito a un intervallo ragionevole e scaricate il risultato completato prima che la finestra di 24 ore del link al risultato scada.\n\nConsiderate la generazione come un lavoro asincrono: salvate l'ID del compito e interrogate invece di inviare richieste duplicate.\n\nMantenete modello, URL dell'endpoint e chiave API nella stessa regione; le combinazioni incrociate tra regioni sono documentate come fallenti.\n\nIniziate con inquadrature semplici, quindi aggiungete movimenti complessi e più riferimenti controllando volti, sincronizzazione labiale e testo frame per frame; un praticante riporta instabilità con azioni veloci e molti riferimenti.",
+ "source_sha256": "532324ede376e93c31f4e1d61e0d1d22c2a25b5101f7d60f8d369fea60357028",
+ "summary": "HappyWan accetta fino a 50 immagini, 10 video e 10 clip audio come riferimenti, con modalità di compito separate per generazione, editing ed estensione.",
+ "title": "HappyWan documenta la creazione multimodale di video con 70 riferimenti",
+ "translated_at": "2026-12-19",
+ "translation": "machine"
+}
