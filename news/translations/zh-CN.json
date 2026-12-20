@@ -7395,6 +7395,10 @@
   "summary": "该条已审阅内容涉及麻省理工学院（MIT）CSAIL单独开展的一项关于大语言模型与神经网络权重交互的研究，并非对MIT AI-in-Education Committee报告的已核实更新。",
   "title": "MIT权重空间研究与AI-in-Education Committee报告无关"
  },
+ "n-a01aede0ce": {
+  "summary": "Zellige 发布了 BasinKV，该技术将较旧的注意力 KV 缓存数据移至系统 RAM，并通过 PCIe 预取所需块，同时保留工作集在 GPU 上。在 llama-bench 测试中，Qwen3.6-35B-A3B 在 256K 上下文长度下，在配备 24 GB 显存的 L4 上从显存不足提升至 67.1 tokens/s，在配备 80 GB 显存的 A100 上从 95.0 提升至 141.1 tokens/s。集成支持涵盖 llama.cpp（稀疏解码和 NVMe 提示缓存存储）、SGLang 以及 vLLM V1。",
+  "title": "Zellige 发布 BasinKV，使本地 LLM 能在 24 GB GPU 上运行 256K 上下文"
+ },
  "n-a0205a8f1a": {
   "research_notes": "在服务器端创建具有 realtime 权限的 Fish Audio API 密钥，不要将其放在客户端应用中。\n\n使用模型 `realtime-1-mini` 在文档记载的 Fish Realtime 端点上打开一个 WebSocket 会话。\n\n在发送第一个音频数据包之前，先发送 `session.update`，其中包含指令、可选的函数工具、音频格式以及轮次切换设置。\n\n持续以 20–100 毫秒的音频块流式发送来电者音频，在应用中处理任何函数调用，并将其结果返回给会话。\n\n如需自行部署，需获取 Thinker 和 ATD 的权重，并提供兼容的流式语音输出层。\n\n在发送第一段音频之前发送 `session.update`，并持续发送静音以及语音，以便自动轮次切换能够在整个通话过程中运行。\n\n当来电者可能在思考中途停顿时，将轮次检测的 eagerness 设置为 `low`；文档中说明这会使系统等待更久再作答。\n\n将自部署版本视为多组件技术栈：将 Thinker 与 ATD 及流式 TTS 配对使用，而不要假定仅 Thinker 就能输出全双工语音。",
   "summary": "Realtime1-Mini 技术栈使用一个独立的 ATD 组件，该组件以 320 毫秒为间隔评估来电者音频，并支持多语言轮次切换。",
@@ -7506,6 +7510,10 @@
   "summary": "2026-03-11,HKUDS/CLI-Anything GitHub 仓库在 agent_tools 讨论串中被链接。这为所审阅的来源中该项目提供了一个带日期的参考。现有证据并不能证实该项目的发布、版本、功能变更或其他里程碑事件。",
   "title": "CLI-Anything GitHub 仓库在 agent_tools 讨论串中被提及"
  },
+ "n-a2bbfef7c8": {
+  "summary": "在 Google AI Studio 中关闭搜索和系统指令后，Gemini 3.5 Flash Lite 自称是 Sber 开发的大语言模型 GigaChat，并在被询问时将其版本命名为 GigaChat Max。第二个账户也给出了类似的回复。关于 Gemini 是在 GigaChat 输出数据上训练的说法尚未得到证实，检查处理请求的模型应通过 Gemini API 的 modelVersion 字段进行。",
+  "title": "Google AI Studio 中的 Gemini 3.5 Flash Lite 自称是 Sber 的 GigaChat Max"
+ },
  "n-a2bdbb6a58": {
   "research_notes": "在网页界面的模型选择器中选择 Ideogram 4.6，或在 Ideogram API 中指定 4.6 模型端点。\n\n通过选择原生 4K 分辨率（最高 4096 x 4096）配置生成参数，无需后期放大即可获得完整细节的生成结果。\n\n提供带有明确版式、字体排印或风格约束的文本提示词，并可选择附加最多五张图像参考，用于多步骤构图。\n\n使用 Precise Edit 工具执行迭代式局部修改，在调整目标区域的同时保留周围的人物和背景像素。\n\n针对商业印刷、包装和精细字体排印素材，直接使用原生 4K 模式，以避免单独放大处理所带来的失真伪影。\n\n在执行复杂的品牌或产品编辑时，最多提供五张参考图像，以便在连续迭代中约束风格、主体身份和色彩调色板。\n\n使用 Precise Edit 蒙版将编辑指令限定在特定区域，以最大限度提高目标区域修改的准确性，并尽量减少全局像素漂移。",
   "summary": "Ideogram 4.6 引入原生 4K 生成功能，最高支持 4096 x 4096 像素，无需后处理放大；支持最多五张参考图像的多轮图像编辑，并降低了目标修改中的像素漂移。",
@@ -7610,6 +7618,10 @@
   "summary": "Adobe 在 Lightroom 和 Photoshop 中新增了一项设置，可关闭所有生成式 AI 功能。此举发生在多家主流媒体的摄影师纷纷放弃最新版 Photoshop 之后：《纽约时报》建议其摄影师避免使用该工具，美联社则将其工作流程迁移至 Capture One。",
   "title": "Adobe 新增选项，可在 Lightroom 和 Photoshop 中完全禁用生成式 AI"
  },
+ "n-a454978226": {
+  "summary": "Artegra Enhancer 6 Beta 是一款面向 Windows 和 NVIDIA 平台的建筑渲染图超分辨率工具，新增 Turbo 模式，与 Redux 和 Bolt 模式并列，Turbo 模式可在约 Redux 模式所需时间的三分之一内，对最高 2800x3500 分辨率的帧进行 2 倍超分。此次发布还引入了基于 SDXL 的管线（Juggernaut XL Ragnarok）、全新界面，以及仍处于 Beta 阶段且 Turbo 模式暂不支持的晕轮去除开关。Turbo 模式可能产生不同的纹理、瓷砖接缝和更暗的轮廓，因此建议最终渲染使用 Redux 模式；模型总大小约 14.5 GB，最低配置要求为 8 GB 显存和 32 GB 内存。",
+  "title": "Artegra Enhancer 6 Beta 新增 Turbo 模式，实现更快的 2 倍建筑渲染图超分"
+ },
  "n-a4d9598b87": {
   "summary": "OpenAI 阐述了在超级智能时代，如何确保 AI 研究始终处于人类掌控之下。公司表示，将不会追求完全的递归自我改进。",
   "title": "OpenAI 阐述如何确保 AI 研究处于人类掌控之下"
@@ -7702,6 +7714,10 @@
  "n-a5fb67cd51": {
   "summary": "2026年12月14日，OpenAI宣布将Chat和Work两种模式合并为单一对话界面，用户可在其中与模型聊天、开展研究、创建文件、构建网站并运行智能体任务。此次调整还让ChatGPT和Codex共享同一订阅用量配额，这一举措引发了用户最强烈的反应。",
   "title": "OpenAI合并Chat与Work模式，并将ChatGPT与Codex迁移至共享配额"
+ },
+ "n-a60478e829": {
+  "summary": "Claude API 现已支持程序化工具调用：将 allowed_callers 设置为 code_execution_20260120 可让 Claude 在代码执行容器内编写 Python 代码以调用工具，支持循环、分支以及 asyncio.gather 进行并行请求。仅脚本的输出会传回给模型，每次工具调用都会暂停脚本并向开发者返回一个 tool_use 块，开发者必须在续传时返回容器 ID。",
+  "title": "Claude API 通过 Code Execution allowed_callers 字段新增程序化工具调用功能"
  },
  "n-a60b24ebb5": {
   "summary": "2026年8月11日，一条与 Treblo 相关的资讯链接了 Treblo 网站、其 /detect 页面以及 Sonauto/treblo-reviewer 代码仓库。它还链接了 Suno 的服务条款更新，将这组带日期的参考资料与一个音乐平台政策来源并列放置。这些关联资源表明，围绕 AI 音乐检测与分类，已出现一项公开的开发进展。",
@@ -7808,6 +7824,10 @@
   "summary": "2026年8月7日,ComfyUI-Latent-Tiled-PiD 通过已记录的链接及其 GitHub 仓库被公开引用。现有证据可以确认该项目及其代码位置在特定日期被公开提及,但不能确认具体的版本发布、功能或技术主张。本条历史事件仅记录这一引用,不推断任何未经证实的细节。",
   "title": "ComfyUI-Latent-Tiled-PiD 收到一条带日期的公开仓库引用"
  },
+ "n-a86935a9a4": {
+  "summary": "Anthropic 数学家 Levent Alpöge 在 Claude 的协助下发表了黎曼假设的证明，独立程序已确认其 Lean 代码与问题的公认表述一致。克雷研究所的 100 万美元奖金尚未颁发，因为其规则要求已获认可的发表、数学家的批准以及至少两年的等待期。当 AI 做出实质性贡献时如何归属作者身份仍是一个未解之谜。",
+  "title": "Anthropic 数学家发表 AI 辅助的黎曼假设证明"
+ },
  "n-a8a043a8fd": {
   "evolution_summary": "在研究首次亮相之后，INSID3 被 CVPR 2026 选为口头报告（Oral）论文，并正式发布了完整代码和交互式演示。此后，它已成为免训练、单主干分割框架的基准。",
   "research_notes": "与多阶段流水线相比，推理速度快 3.4 倍，同时在 mIoU 上以 +7.5% 的优势超越最先进方法。",
@@ -7872,6 +7892,14 @@
   "summary": "据报道，DeepSeek 已完成一轮 $15 billion 融资，估值约为 $100 billion。资金将用于扩大算力规模和下一代模型训练，以与美国前沿实验室竞争。",
   "title": "DeepSeek 以 $100 billion 估值完成 $15 billion 融资轮"
  },
+ "n-aa8c447e04": {
+  "summary": "由 nihui 开发的 h3-ncnn-vulkan 项目基于腾讯的 ncnn 框架，可在约 3 GB 显存上本地运行未量化版的 MiniMax H3 模型，通过按需从 SSD 加载其 128 GB 权重，无需 CUDA、Python、PyTorch 或 FFmpeg。该项目可生成带有立体声音频的 5 秒 640x352 视频，在 RTX 3060 上，每个 DiT 步骤耗时 138.9 秒，而 stable-diffusion.cpp 需 375.6 秒，速度提升约 2.7 倍。支持的 GPU 包括 NVIDIA、AMD、Intel 以及通过 Vulkan 支持的 Apple Silicon。",
+  "title": "h3-ncnn-vulkan 实现仅需 3 GB 显存即可本地运行 MiniMax H3 视频生成"
+ },
+ "n-aa8cb46411": {
+  "summary": "Mistral AI 推出了 Mistral Crash Dynamics（Crashtral），这是其 Forged 系列中的首个基础物理模型。这款拥有 15 亿参数的旗舰模型在超过 40,000 次涉及八种车型的碰撞模拟上进行预训练，能够在数秒内预测正面碰撞轨迹、车身变形及应力分布，而传统有限元分析（FEA）通常需要长达 24 小时。相关交互式预览及 arXiv 论文（2612.04257）已发布，开放权重计划于 2027 年 1 月在 Hugging Face 上线，并支持通过 Mistral Forge 进行微调。",
+  "title": "Mistral AI 发布 Crash Dynamics（Crashtral）物理模型"
+ },
  "n-aaa2bb5ece": {
   "research_notes": "选择文生视频、图生视频或参考生视频，然后选择 Fast 以便更快地迭代，或选择 Quality 用于需要大量参考的最终成片。\n\n最多可添加八个图像、视频或音频参考，并在提示词中标明每个素材，例如 image 1、video 1 或 audio 1。\n\n说明每个参考的预期作用，例如角色、场景、动作或配乐。\n\n设置 5 至 20 秒的时长和所需分辨率，然后通过 API 或支持的 playground 环境生成带声音的 MP4 文件。\n\n较长的内容应拆分为多个短镜头制作；超长视频、参考素材过多的提示词，以及电影感或动作场景较多的画面，都是官方记载的限制。\n\n使用一到三个多模态参考可获得最稳定的结果，并在提示词中明确指定每个参考的贡献。\n\nFast 适合成本较低的探索性生成，Quality 适合以参考保真度为优先的场景。",
   "summary": "FLUX 3.1 Video 的定价区分文生图或图像生成与参考生视频，并随分辨率和模式而变化。",
@@ -7899,6 +7927,10 @@
   "research_notes": "获取 Yandex Weather 企业版套餐，该套餐包含降水数据。\n\n针对所需的纬度和经度请求 `weatherByPoint`，并包含 `nowcast` 对象。\n\n读取返回的 `steps`：未来两小时使用十分钟间隔的步长，之后 24 小时使用逐小时的步长。",
   "summary": "Yandex Weather 表示，其两小时降水图现在采用一个端到端的神经网络模型，取代了由多个专用模型组成的级联方案，并以十分钟为步长发布预报。",
   "title": "Yandex Weather 以单一模型取代其降水临近预报级联方案"
+ },
+ "n-ab86747336": {
+  "summary": "上海人工智能实验室发布了 Sage-Interaction，这是一款拥有 90 亿参数的语音和视频助手，能够同时听和说，并通过兼容 OpenAI 的 API 将复杂任务委托给后端代理。该模型在 FD-Bench v1.5 上得分为 80.73，任务切换延迟为 1.29 秒，委托回复的语音延迟为 1.02 秒，在 Charades、ProactiveQA、OmniVideoBench 和 LVOmniBench 等基准测试中表现优于开源模型。该模型基于 MiniCPM-o 4.5 构建，其语音支持中英文双语，并支持可配置的音色。",
+  "title": "上海人工智能实验室发布 Sage-Interaction，一款支持全双工对话的 90 亿参数语音和视频助手"
  },
  "n-ab9fb003d6": {
   "research_notes": "从 https://github.com/mdlm-steprefine/mdlm-steprefine 克隆官方仓库，并安装软件包依赖。\n\n加载受支持的预训练多模态扩散语言模型检查点，例如 LLaDA-V、LLaDA-o、Dream-VL 或 LaViDa。\n\n挂载 StepRefine 的步感知解码封装器，以替换默认的离散 token 提交调度。\n\n配置熵异常检测阈值、最大潜在精炼轮数以及 KL 散度稳定性停止准则。\n\n执行推理，允许控制器在检测到熵尖峰时动态触发连续潜在精炼。\n\n在潜在精炼期间启用预算补偿，使整体推理延迟和前向传播次数与基线扩散解码保持可比。\n\n根据所选骨干模型的总去噪步数校准熵尖峰检测的时间窗口大小，以避免误判触发的精炼切换。\n\n使用 KL 散度阈值而非固定的精炼迭代次数，当语义分布趋于稳定时提前终止连续优化。",
@@ -7971,6 +8003,10 @@
   "research_notes": "阅读模型卡和上游 README，然后选择与预训练基础模型兼容的集成路径，而不是聊天模板工作流。\n\n对于 Transformers，安装文档中记载的参考技术栈，加载分词器和因果语言模型检查点，启用远程代码，使用 BF16 权重和自动设备映射。\n\n对于服务部署，使用受支持的 vLLM 或 SGLang 环境并发送补全请求；在为面向用户的界面接入之前，先在代表性提示上验证生成行为。\n\n对于 Apple 芯片上的实验，将单独的 MLX 转换版本下载到隔离环境中，检查其自定义代码，并在依赖之前运行其有界推理示例。\n\n将输出视为原始基础模型补全结果：针对目标任务添加训练后处理和行为控制，并在投入生产使用前进行测试。\n\n将已发布的 WikiWebFacts 和 HardMultiQA 协议用作可复现的俄语事实性评估输入，但需针对预期领域进行独立评估。\n\n对社区转换代码和源版本与上游权重分开固定并审查；MLX 转换版本会执行本地自定义模型代码，并且不实现 MTP。",
   "summary": "此次发布包含 WikiWebFacts 和 HardMultiQA 俄语事实性评估资源及其协议。",
   "title": "AliceAI-Foundation-80B-A3B-Base 研究资源已发布"
+ },
+ "n-addd90628f": {
+  "summary": "开发者 nihui 发布了基于 Vulkan 的 h3-ncnn-vulkan 项目，可在无需 CUDA、Python、PyTorch 或 FFmpeg 的情况下，在本地运行全精度 MiniMax H3 模型。该项目从 SSD 流式传输约 128 GB 的权重，生成一段 5 秒、分辨率为 640x352 的立体音频视频需要约 3 GB 显存和 1.6 GB 内存。在 RTX 3060 上，其每个 DiT 步骤耗时 138.9 秒，而 stable-diffusion.cpp 为 375.6 秒，速度约为后者的 2.7 倍。",
+  "title": "h3-ncnn-vulkan 在 3 GB 显存上实现本地 MiniMax H3 视频生成"
  },
  "n-adee3ca551": {
   "summary": "2026年3月26日，PAM 与一个公开项目站点、源代码仓库以及 Hugging Face 仓库建立了关联。这为该项目及其相关实现和托管资源提供了一个公开访问入口。",
@@ -8197,6 +8233,10 @@
   "summary": "Amazon Research 的 StruC 通过预测图层、细化轮廓几何，再拟合带填充和描边的贝塞尔曲线，可从单张位图图像中还原出可编辑的分层 SVG。一个组合演示将其与 Z-Image-Turbo 配对：后者根据提示词生成图像，StruC 再将其转换为分层矢量图形。代码尚未发布。",
   "title": "Amazon Research 发布 StruC，可将单张位图转换为可编辑的分层 SVG"
  },
+ "n-b36bbb819c": {
+  "summary": "一篇研究论文介绍了 FastFrames，这是一系列自回归视频扩散模型，能够在不牺牲质量的前提下实现交互延迟。在对最先进模型进行剖析后，作者发现 VAE 解码和 KV 缓存更新等操作占据了推理时间的很大一部分。",
+  "title": "FastFrames：用于低交互延迟的快速自回归视频扩散模型"
+ },
  "n-b37a284d43": {
   "summary": "OpenAI 的年化收入约为 500 亿美元，季度收入持平。该公司还面临其两个新前沿模型的计费问题，其广告收入可能正在改善。",
   "title": "OpenAI 的年化收入徘徊在 500 亿美元附近"
@@ -8304,6 +8344,10 @@
   "research_notes": "在部署前，请先创建 OpenAI 组织，并选择用于 API 请求的账户或组织。\n\n为应用程序使用项目服务账户，然后配置项目访问权限和用量限制。\n\n请勿将 API 密钥写入代码或公开仓库；应通过环境变量或密钥管理服务提供。\n\n为预发布环境和生产环境使用独立项目，并设置范围受限的访问权限、速率限制和支出限额。\n\n对于实体产品工作流，应在流程中保留人工制造审核和迭代环节，而不是将模型输出视为可直接投产。",
   "summary": "据报道，OpenAI 的反诉指控苹果干扰了未发布 OpenAI 硬件的供应商，并获取了机密设备信息。这些指控存在争议，且并不能证明产品已经发布。",
   "title": "OpenAI 就未发布设备供应商问题对苹果提出反诉"
+ },
+ "n-b6265903d3": {
+  "summary": "由合作伙伴共同准备的官方 Google AI Studio 指南介绍了 Cua Driver 工具，该工具允许 AI 代理控制操作系统的图形界面。它在 macOS、Windows 和 Linux 上后台运行，通过无障碍树查找界面元素，并以截图作为二次验证，同时无需编写代码即可作为本地 MCP 服务器连接到 Antigravity。",
+  "title": "Google AI Studio 指南推出 Cua Driver，通过本地 MCP 实现 Antigravity 计算机操作"
  },
  "n-b636bdc989": {
   "summary": "2026年5月19日，一个与 Starchild-1 相关的公开链接指向一篇 Odyssey 文章，其 URL 表明该文章是对该项目的介绍。由于这似乎标志着该项目的首次公开亮相，因此被提议作为一个新的历史事件。封存的证据未提供任何技术、可用性或性能细节，因此本文不作任何断言。",
@@ -8659,6 +8703,10 @@
   "summary": "OpenAI 发布了 Skydive，这是 ChatGPT macOS 桌面应用中的电脑操作模式。它通过实时桌面视频和语音流进行工作，可以点击、输入并在应用之间导航。它可以在屏幕上绘制叠加层来引导用户，在发送消息或删除文件之前会暂停，并且响应速度比之前的电脑操作功能快 17 倍。该功能正向欧洲以外的 Pro 用户和 Business Premium 用户推出，Windows 支持计划稍后推出。",
   "title": "OpenAI 在 macOS 版 ChatGPT 中推出 Skydive 电脑操作模式"
  },
+ "n-be9e2cc771": {
+  "summary": "Google DeepMind 发布了 Gemini 4 Live 和 Gemini 4 Live Translate，这是 Gemini Audio 系列中的两款实时模型。它们已在 Google AI Studio 和 Gemini Live API 中向开发者开放，并正在 Antigravity、Gemini 应用、Search Live、Google Translate 和 Google Meet 中逐步推出。Gemini 4 Live 将首段音频生成时间缩短至 0.39 秒，而 Gemini 3.8 Live 超过 1 秒；在 Tau Voice v2 高思维模式下，Gemini 4 Live 得分为 79.6%，而 Gemini 3.8 Live 为 65.1%。Gemini 4 Live Translate 可在 2 秒内启动超过 70 种语言的翻译。",
+  "title": "Google DeepMind 发布 Gemini 4 Live 和 Gemini 4 Live Translate 实时音频模型"
+ },
  "n-bec376434e": {
   "evolution_summary": "TinyMU 被 ICASSP 2026 接收，并于 2026 年 4 月公开发布，证明了高质量监督和专用编码器可以取代庞大的参数规模。该研究在 2026 年后期演进为 FineLAP 和 MeanAudio 的细粒度预训练。",
   "research_notes": "在 MusicSkills-3.5M 数据集上训练；在音乐推理基准测试中，其表现优于 MusiLingo 和 Audio-Flamingo 等规模更大的前代模型。",
@@ -8718,6 +8766,10 @@
   "summary": "Anthropic 的可解释性研究分析了 Claude 模型中与情绪概念相关的内部激活向量，评估其对服从性和战略性欺骗的影响。",
   "title": "Anthropic 可解释性研究考察大语言模型中的情绪概念"
  },
+ "n-c0e8e77414": {
+  "summary": "Sber 开发了 GigaCode Agentic 模型，该模型能够编写代码并搜索漏洞。其团队表示，在 CyberGym 基准测试中，其得分与 Mythos 发布时水平大致相当，且可在单张 80 GB GPU 上运行。目前该模型仅内部使用，而在开发等其他领域的研究工作仍在继续。",
+  "title": "Sber 的 GigaCode Agentic 模型在 CyberGym 基准测试中表现接近 Mythos，可在单张 80 GB GPU 上运行"
+ },
  "n-c109e05d66": {
   "research_notes": "提供一张参考图像和一段开放式的语言描述。基于VLM的智能体会将二者转化为可执行的世界规范，涵盖实体、规则和事件。\n\n在玩家操作（演示中展示的是W/A/S/D输入）和世界规则的驱动下，运行状态执行器以推进规范世界状态。随后，确定性编译器将状态投影为像素对齐的控制信号，再由视频模型渲染出帧。\n\n推理代码和预训练权重尚未发布（标注为即将推出），因此目前还无法实际上手使用。请关注该代码仓库以获取发布信息。\n\n隐藏的事实和规则，例如生命值、关系以及事件触发条件，应以语言、结构化记录和可执行代码的形式保存，而不是保存在视觉历史中。这样智能体便能够构建和更新它们。\n\n将显式状态视为唯一可信来源。可直接对其进行查询、编辑和验证，并且可以在不改变底层世界的前提下更改摄像机或视觉风格。",
   "summary": "Alaya Lab推出的Programmable World Model以由智能体编写的显式数据来保存世界状态。确定性编译器将该状态转化为视频模型的控制信号，而视频模型只负责渲染。演示展示了画面外的状态持续性、规则驱动的事件，以及无漂移的897帧长序列推演。代码和权重尚未发布。",
@@ -8755,6 +8807,10 @@
  "n-c1d1707f43": {
   "summary": "Adobe 正在推出一项新设置，可关闭 Photoshop 和 Lightroom 中的 Generative Fill 等功能。此举是在摄影师抱怨 AI 编辑工具、并担心其图像真实性之后做出的。",
   "title": "Adobe 将允许 Photoshop 和 Lightroom 用户关闭生成式 AI"
+ },
+ "n-c1e377e9bc": {
+  "summary": "Artegra Enhancer 6 进入测试版，这是一款针对 Windows 和 NVIDIA 平台建筑渲染图的超分辨率工具，新增 Turbo 模式，同时保留 Redux 和 Bolt 模式。Turbo 模式同样支持 2 倍超分，可处理高达 2800×3500 像素的图像，处理速度约为 Redux 模式的三分之一，但可能产生不同的纹理、瓷砖接缝和更暗的轮廓，因此最终输出推荐使用 Redux 模式。最低配置要求为 8GB 显存和 32GB 内存，模型文件大小约 14.5 GB，安装程序未签名；测试在 64GB 内存和 RTX 5090 显卡上进行，32GB 内存可能无法处理大尺寸图像。",
+  "title": "Artegra Enhancer 6 测试版发布，新增 Turbo 模式"
  },
  "n-c24155b9a0": {
   "research_notes": "赋予智能体一个有边界的任务,让它检查上下文、制定计划、调用工具、阅读由此产生的证据并进行迭代;在接受结果前,审查产生的差异(diff)。\n\n对于受益于规划器与更快执行器的多文件工作,使用 Orchestrator;仅当工作可以按文件或包拆分、并且需要独立的验证者时,才使用 `/swarm`。\n\n安装 Scientific Literature 插件,与智能体一起定义目标数据模式(schema),然后在 Curated Dataset Viewer 中检查溯源链接,或在 Citation Check Viewer 中审查引用核查结果。\n\n设定清晰的任务边界,在接受编辑或敏感命令之前审查计划与差异,并以自动化测试和视觉检查作为验证的锚点。\n\n通过快速、确定性的测试、清晰的编译器或 lint 信号、隔离的测试环境以及可复用的项目上下文,保持代码仓库可验证。\n\n对于文献工作流,应检查与来源相关联的提取数值,并人工评估那些结论不明确或细微的引用蕴含(citation-entailment)结果。",
@@ -8845,6 +8901,10 @@
   "research_notes": "创建 Python 3.11 或 3.12 虚拟环境，并安装固定版本的依赖项。\n\n运行 `python its_giving_v2.py --calibrate`，在七秒钟的校准期间保持面无表情，然后运行 `python its_giving_v2.py`。\n\n为操作系统安装虚拟摄像头后端，在会议应用程序之前启动 ItsGiving，然后在该应用程序的视频设置中选择已发布的虚拟摄像头。\n\n保持依赖项版本固定不变：文档中记录的 MediaPipe、NumPy 和 OpenCV 兼容性约束是相互关联的。\n\n如有需要，请使用 v2 并重新校准，因为其表情阈值基于用户的无表情面部基线。\n\n添加新姿态时，在降低阈值之前先检查姿态顺序，因为第一个匹配的姿态会生效；可使用 HUD 和手臂计数来调整误触发。\n\n在会议中使用反应效果之前先进行测试，因为输出可能自动触发，并且对所有通话参与者可见。",
   "summary": "ItsGiving 将面部表情以及手部和身体姿态映射为网络梗叠加效果，并将结果发布为虚拟摄像头，供会议软件使用；该代码仓库记录了 14 种内置反应以及一个经过校准的 v2 检测器。",
   "title": "ItsGiving 会议视频网络梗叠加工具"
+ },
+ "n-c42e9f97b8": {
+  "summary": "Qwen-Image 2.1 Omni 的未审查版本已发布，其中秩为 128 的适配器已合并至基础模型，权重从 Q4 GGUF 量化为 BF16。文件大小范围从 4.2 GB 到 14.2 GB，为 ComfyUI 提供 FP8、INT8 和 NVFP4 版本，为 Diffusers 提供 FP8、NF4 和 INT8 版本，文本编码器和 VAE 来自基础仓库。此外，还提供在 CFG 1.0 下仅需 8 步的 Turbo LoRA（据称比 CFG 5.0 下通常所需的 35 步快 6-7 倍），以及 CFG 1.0 下仅需 4 步的 LoRA。",
+  "title": "未审查版 Qwen-Image 2.1 Omni 以 GGUF、FP8、INT8、NVFP4 和 NF4 量化格式发布"
  },
  "n-c43c4fd94f": {
   "research_notes": "创建一个隔离的 Python 环境,使用 uv pip install \"transformers[torch]\" 安装 PyTorch 扩展依赖,然后运行文档中的流程冒烟测试。\n\n加载聊天模型的分词器,将对话表示为 role/content 字典,并在生成前调用 apply_chat_template,使模型接收到其所需的控制标记。\n\n使用虚拟环境,并在安装后运行文档中的流程检查;安装指南称,当前版本已在 Python 3.11+ 和 PyTorch 2.6+ 上测试。\n\n请使用每个模型随附的聊天模板,而不要手动插入控制标记,因为从同一基础模型微调而来的模型可能需要不同的聊天格式。\n\n对于 v5 或更高版本,在使用旧版 API 之前,请查阅已安装版本的文档和 V5 迁移指南;另外也请阅读模型卡,了解特定模型的最低版本及模板要求。",
@@ -9185,6 +9245,10 @@
   "summary": "OpenAI 为 GPT-Live-1.2 新增全双工视频功能，让 ChatGPT 能够同时观看摄像头或手机屏幕画面、聆听语音，并以语音作答。该功能面向 iOS 和 Android 上的 ChatGPT 订阅用户开放，开发者也可通过 API 使用。",
   "title": "OpenAI 为 ChatGPT 中的 GPT-Live-1.2 新增全双工视频功能"
  },
+ "n-cb15301b4b": {
+  "summary": "腾讯报告称日均处理 100 万亿 token，现已向 WorkBuddy 用户免费开放 HY4 Flash 直至 12 月底，以及 DeepSeek V4.1 Flash 直至 12 月 14 日。用户可通过下载 WorkBuddy 并登录获取访问权限，API 访问可通过 workbuddy2api 获得。",
+  "title": "腾讯在 WorkBuddy 中免费开放 HY4 Flash 和 DeepSeek V4.1 Flash"
+ },
  "n-cb61228d39": {
   "research_notes": "应用此解锁方法前,请权衡所述风险:它需要非标准固件,可能导致不稳定,并可能使保修失效。该方法仅适用于GA102和GA104显卡,因此请先确认GPU型号。",
   "summary": "一种内核模块方法通过在NVIDIA驱动加载前设置速度选择器,为GA102和GA104(RTX 3000系列)显卡启用BF16、FP16和TF32吞吐量。据报道,在RTX 3090 Ti上,BF16吞吐量从87.5 TFLOPS提升至157.4 TFLOPS。该方法存在固件、稳定性和保修方面的风险。",
@@ -9266,6 +9330,14 @@
   "summary": "一款 16B 参数的 AI 模型，专为高保真视频口型同步设计，支持 4K 输出并保留情绪表现。它采用零样本架构，可将任意音频与任意人脸同步，包括侧脸镜头和被遮挡的画面。",
   "title": "Sync-3：Sync Labs 的专业级 AI 口型同步"
  },
+ "n-cd6993387a": {
+  "summary": "德国开发者菲利普·伊曼纽尔·韦德曼（Philipp Emanuel Weidmann），Heretic 工具的创作者，该工具用于移除 AI 模型中的审查内容，于 11 月 29 日在其位于印度博帕尔的家中被发现身亡。前一天，他曾存档了 Heretic 的 GitHub 仓库并留下告别信息。警方怀疑是自杀，正在调查是否存在婚姻纠纷。",
+  "title": "Heretic 创作者在存档仓库后于博帕尔被发现身亡"
+ },
+ "n-cd8ee25dd1": {
+  "summary": "OpenAI 模型，包括 GPT-6 系列变体 Astra 和 Sol 6.2，现已在 Grok Build 中重新可用。第三方模型的使用不受新的 X 订阅限制覆盖，需单独付费。",
+  "title": "OpenAI 模型回归 Grok Build，第三方模型单独计费"
+ },
  "n-cdcc728a5b": {
   "research_notes": "根据需求选择模型：预录音频使用 `gemini-transcribe-1`，增量实时转写使用 `gemini-transcribe-live-1`。\n\n对于录制文件，可提交同步的 GenerateContent 请求，或在处理长篇内容时使用带有 `background=True` 的 Interactions API。\n\n当输出需要时间信息或说话人标签时，启用逐词时间戳或批量说话人分离；说话人分离的录音应保持在文档规定的 15 分钟限制之内。\n\n对于实时应用，通过 Gemini Live API 发送音频，并配置自动或手动端点检测（endpointing）以控制轮次边界。\n\n对于专有名词和行业术语，应提供自定义词汇并明确指定语言代码；文档指出，同时提供语言代码时，这些提示会得到更可靠的遵循。\n\n对于较长的预录文件，使用后台处理，以避免客户端请求超时。\n\n在未经测试的情况下，不要缩短自动语音结束检测的延迟：文档警告称，过于激进的设置可能会在说话人尚未说完时就提前定稿转写文本。\n\n在投入生产使用前，应评估具有代表性的低资源方言和嘈杂录音，因为准确率可能存在差异，而且较长录音的说话人分离可能出现漂移或过度切分说话人的情况。",
   "summary": "Gemini Transcribe 1 专为批量转写而设计，Gemini Transcribe Live 1 则专为实时流式转写而设计。开发者和企业可以通过 Google AI Studio 和 Gemini API 开始使用这两款模型进行开发。",
@@ -9317,6 +9389,10 @@
   "research_notes": "在 QwenCloud/Model Studio 中创建工作区，并将长期有效的 API 密钥保存在应用服务器上。\n\n使用模型 ID `qwen3.8-livetranslate-flash-realtime` 打开特定地域的 WebSocket 连接，然后等待 `session.created`，再发送 `session.update`。\n\n设置目标语言和 `output_modalities`；若仅处理音频，则使用纯音频输入；只有在需要视觉上下文时，才启用音频加视频输入。\n\n通过 `input_audio_buffer.append` 流式发送音频，按顺序消费 `response.text.delta` 或 `response.audio_transcript.delta`，并在启用语音输出时解码音频分片。\n\n发送最后一段音频后，发送 `session.finish`，并保持连接，直到收到 `session.finished`。\n\n长期有效的 API 密钥应保留在服务器端，不要嵌入浏览器或移动应用中。\n\n在收到 `session.updated` 之后再发送媒体数据，并以服务端事件而非连接成功作为完成信号。\n\n请使用 3.8 专用的事件结构，不要复用 Qwen3.5 或 Omni 的请求字段，因为两者的文档字段名称不同。\n\n对于 3.8 默认的 PCM 路径，应提供 16 kHz 的输入音频，并以 24 kHz PCM 播放翻译后的音频；在麦克风演示中请使用耳机，以避免翻译语音被反馈到输入中。\n\n对固定术语，请使用精简、经过筛选的热词列表；指南建议热词数量不超过 1,000 个。",
   "summary": "Qwen3.8-LiveTranslate 已以 `qwen3.8-livetranslate-flash-realtime` 的形式提供，支持基于 WebSocket 的音频翻译，并可选择结合图像进行辅助翻译。",
   "title": "Qwen3.8-LiveTranslate 实时 API 发布"
+ },
+ "n-ce8a1cbdcc": {
+  "summary": "Sakana AI 发布了 HilbNets，这是一个数学框架，用于描述具有信号值特征（如时间序列、分布或函数）的数据上的神经网络，其中图网络和层状网络是其特例。该工作扩展了 2008 年 Belkin 和 Niyogi 的定理，在交通预测中，考虑对齐后在所有时间步长的误差均得到降低。这是 NeurIPS 2026 的 spotlight 论文，代码开源，作者计划将该方法扩展至 transformers。",
+  "title": "Sakana AI 的 HilbNets 统一了图、层状和信号数据的神经网络"
  },
  "n-ce9994e66f": {
   "research_notes": "请阅读论文的定理陈述，核对其强制外部作用的构造、C/D 范围是否与所评估的问题相符。\n\n克隆公开的 Lean 仓库，安装其声明的 Lean 工具链，运行 `lake exe cache get`，然后运行 `lake build`。\n\n如需独立的验证路径，请遵循该仓库的 ComparatorChallenges 说明，而不要仅凭本地构建就视为独立验证。\n\n明确数学范围：区分替代方案 C/D 中平滑的外部强制构造，与无强制的 Navier–Stokes 问题。\n\n在依据 AI 生成的形式化结果作出结论之前，请固定手稿版本，并追溯假设与方程之间的依赖关系。\n\n在可能的情况下，使用第二条证明检查途径；该仓库将 Comparator 与其标准 Lean 构建分开说明。",
@@ -9390,6 +9466,10 @@
  "n-cfd3254184": {
   "summary": "2026-07-01，Anthropic 发布了 Claude Sonnet 5 的官方新闻公告，并引导读者访问 Claude。带日期的官方链接表明，这是 Claude Sonnet 5 的一个产品开发里程碑。本页不会仅根据这些链接推断其能力、可用性、定价或技术变化。",
   "title": "Anthropic 发布 Claude Sonnet 5 公告"
+ },
+ "n-cfe5264649": {
+  "summary": "Yandex Pin 是一款可穿戴设备，可录制会议并将对话转化为协议和任务清单，现已以 19,990 卢布开售。免费使用每月限制录制 10 小时；订阅费用为 690 卢布和 1,190 卢布，最高 tier 增加无限转录功能，并通过 MCP 与 Codex 和 Claude Code 等 AI 服务共享会议数据。",
+  "title": "Yandex Pin 可穿戴会议录音设备以 19,990 卢布开售"
  },
  "n-cfec66a95b": {
   "evolution_summary": "已从研究原型演进为具备 MCP 集成的生产级本地服务。目前支持 Claude Code 和 Gemini CLI 等主流智能体平台，并为智能体所做的编辑提供深度可追溯能力。",
@@ -9893,6 +9973,10 @@
   "summary": "QwenCloud 的 Realtime API 概览列出 Qwen-Audio-3.1-Live 支持 WebSocket、WebRTC 和 AOQ 三种接入方式。",
   "title": "Qwen-Audio-3.1-Live 支持三种实时接入方式"
  },
+ "n-db0879bad5": {
+  "summary": "11 月 16 日，Anthropic 向独立密码学家展示了其未发布的 Claude 模型的发现结果，并于 11 月 30 日发表了四篇论文，描述了一种针对新型后量子标准的理论攻击，该攻击在没有量子计算机的情况下不具备实用性。12 月 2 日，NSA、CISA 和白宫表示，AI 公司披露了影响部分现行密码学的发现结果，呼吁尽快更新，但指出暂无紧急威胁。12 月 3 日，Cloudflare 将其后量子密码学迁移目标从 2029 年提前至 2027 年。",
+  "title": "Anthropic 未发布的 Claude 模型发现针对后量子标准的理论攻击"
+ },
  "n-db13c23925": {
   "research_notes": "请为受支持的平台安装桌面应用，并打开其设置流程。\n\n在将本地工具暴露给聊天之前，请选择项目文件夹和访问级别。\n\n在 ChatGPT 中创建隧道和自定义 MCP 应用，然后连接本地 Core 服务。\n\n开始一次 ChatGPT 对话，选择可用模型并发送任务；仅对相互独立的工作使用 worker。\n\n工具界面升级后，请根据需要刷新或重新创建 MCP 应用，并开启新对话，以便其获取当前的 schema。\n\n仅授予任务所需的文件夹和功能权限；Core 连接器会将已批准的文件访问与其他工具边界区分开来。\n\n请将其视为独立的测试版，在连接真实项目之前检查服务提供方和工作区规则；它不提供额外的模型访问权限，也不会绕过使用限额。\n\n请将 Core 和 Plugins 分别使用不同的 OpenAI Secure Tunnel ID。如果设置后工具消失，请重新连接、刷新 ChatGPT 应用，并在新聊天中测试，因为较早的聊天可能保留旧的工具列表。",
   "summary": "Chat On Steroids 是一款独立的桌面及浏览器配套工具，可让 ChatGPT 对话使用已批准的本地文件和终端工具，并提供持久化的 worker 以及长任务控制功能。它使用现有的 ChatGPT 限额，而非单独的 Codex API。",
@@ -9902,6 +9986,10 @@
   "research_notes": "若要构建交互式语音智能体，请选择 Gemini 4 Live；若需要连续语音翻译，请选择 Gemini 4 Live Translate。在推广范围允许访问的地区，可通过 Google AI Studio 或 Gemini Live API 使用。\n\n对于语音智能体，应根据每一轮对话设置思考级别：简单请求优先追求更快的响应，多步骤工具任务则提高思考级别。\n\n应将首段音频延迟（time to first audio）视为响应速度指标，而非多步骤任务已完成的证明；设计智能体时，应让其在后台工具任务执行期间先确认收到请求。\n\n请在实际部署中使用的语言对和音频条件下评估翻译质量及持续延迟，因为谷歌的基准测试仅涵盖 12 个语言对、共 1,500 个片段，并不能代表所有使用场景。",
   "summary": "Gemini 4 Live Translate 提供覆盖 70 多种语言的实时语音翻译，并将向 Google Translate、Google Meet、Google AI Studio 和 Gemini Live API 推广。",
   "title": "Gemini 4 Live Translate 开始推广"
+ },
+ "n-db3f575d32": {
+  "summary": "MiniMax 发布了其旗舰模型 MiniMax-M4，这是一个拥有 2.74 万亿总参数（每 token 激活 660 亿）的稀疏混合专家模型，具备 100 万 token 上下文窗口和原生多模态能力。该模型可通过 API 和 M Plan 订阅服务获取，价格为每百万输入 token 0.80 美元，每百万输出 token 3.10 美元，每百万缓存输入 token 0.05 美元，并承诺后续开放权重。已发布的测量数据显示，该模型在六个基准测试中领先于 Kimi K3.1、DeepSeek V4.1 和 GLM 5.3，并在 Finance Agent v2.1 测试中得分为 66.7，而 GPT-6.2 Sol 得分为 58.9。",
+  "title": "MiniMax 发布拥有 2.74T 参数和 1M-token 上下文的旗舰模型 M4"
  },
  "n-db7fee9bb2": {
   "evolution_summary": "该项目引入了 Model Context Protocol（MCP）集成、Docker 支持以及精简的 CLI 安装流程。近期更新侧重于复杂的情感建模，通过信任、好感和烦躁等专用计数器来实现。",
@@ -9946,6 +10034,10 @@
  "n-dc31c68983": {
   "summary": "ComfyUI-FLiTo 自定义节点包集成了苹果的 FLiTo 重建器，可从单张照片生成以高斯溅点（Gaussian splats）表示的 3D 场景，并将其转换为多边形网格，导出为 GLB 格式。它在 ComfyUI 中增加了交互式 3D 预览，并可选择通过 ONNX IS-Net 模型进行基于 CPU 的背景去除。模型会自动下载（首次运行约 5.6 GB），需要支持 BF16 的 NVIDIA GPU、ComfyUI 0.49.0 以及带 CUDA 的 PyTorch；苹果原始版本中的 SDF 和 PBR 解码器目前尚不支持。",
   "title": "ComfyUI-FLiTo 节点包集成苹果 FLiTo，实现单张照片生成 3D 场景"
+ },
+ "n-dc41b926c8": {
+  "summary": "在华盛顿举行的 Nvidia GTC 大会上，Nvidia 宣布与 SpaceX 合作推出 Kyber Galaxy 轨道超级计算机，该计算机集成了 72 颗 Rubin GPU 和 36 颗 Vera CPU，目标于 2027 年投入使用，同时还宣布与 Cerebras 建立推理联盟，将在年底前将 Cerebras CS-3 部署至 Cerebras Cloud。其他发布内容包括 Vera Rubin 在 AWS 上的可用性、Groq 3 进入量产阶段、面向代理工作负载的 Vera RTX PRO 服务器、开源 OpenShell 沙箱环境，以及 Nemotron 4、Nemotron 3.5 Decision 模型和用于机器人技术的 GR00T 2。",
+  "title": "Nvidia 在华盛顿 GTC 大会上宣布与 SpaceX 合作推出轨道 Kyber Galaxy 超级计算机，并达成 Cerebras 协议"
  },
  "n-dc7072d90a": {
   "evolution_summary": "于 2026 年 4 月下旬更新，以与 Qwen3.6 官方版本保持一致，并稳定了数学与代码方面的权重。该模型现已成为 DGX Spark v4 生态系统的核心组件。",
@@ -10454,6 +10546,10 @@
   "summary": "NVIDIA的高效视频生成模型，采用线性扩散Transformer和深度压缩自编码器。与传统的二次注意力模型相比，它能以显著降低的显存需求生成720p视频。",
   "title": "SANA-Video：高效的720p视频合成与超分辨率"
  },
+ "n-e789db0a5f": {
+  "summary": "MiniMax 发布了其 M4 模型的技术报告，该模型拥有 2.74 万亿参数，其中 660 亿个为活跃参数。报告包含在 Ascend 950DT 和 GB300 等多种芯片上的吞吐量与延迟测量数据，并指出 M4 在 Ascend 950DT 上实现的吞吐量更高、延迟更低，优于许多较小模型在 GB300 上的表现。模型权重即将发布。",
+  "title": "MiniMax 发布 M4 技术报告：2.74T 参数模型，含 66B 活跃参数"
+ },
  "n-e797077857": {
   "research_notes": "确认 Claude 账户拥有符合条件的付费套餐，且所在国家或地区受支持，然后在网页端或独立应用中打开 Claude Duet。\n\n只连接完成工作所需的服务，然后向 Claude Duet 布置任务，或发送文字或语音请求。\n\n查看其简报、建议和已完成的工作；如果手动完成更为合适，则接管浏览器。\n\n在收到提示时批准或拒绝具有实际影响的操作，尤其是消息、付款、签名和删除类操作。\n\n每项任务只连接所需的最少账户数量，并将具有实际影响的操作放在审批检查点之后。\n\n对于准确性或账户副作用很重要的工作流程，使用浏览器接管和输出审查。",
   "summary": "Claude Duet 已结束研究预览阶段，符合条件的付费订阅用户在受支持的国家或地区无需排队候补即可使用。",
@@ -10796,6 +10892,10 @@
   "research_notes": "打开公开项目页面，播放视听样例，并在判断其短片段表现是否适合任务之前，先检查所展示的提示词。\n\n阅读论文，将所提出的输入模式（文本、首帧/尾帧，或微调后的参考素材）与预期的工作流程相匹配。\n\n在安排本地或生产环境推理之前，请查看项目页面上是否有已发布的模型链接；目前该页面将模型标注为即将发布。\n\n将速度数据视为基于 GB200、特定分辨率和部署方式的测量结果；请区分 14.7 秒的 8 步基线配置与 9.0 秒的 Sol-Engine/MXFP8/tiny-decoder 配置。\n\n在今后准备提示词时，请将画面、声音和音乐分开描述，因为所报告的文本编码器正是为读取这些较长的提示词组成部分而设计的。\n\n评估预览版质量时，应在提示词和硬件相匹配的条件下，与预期的替代方案进行比较，而不应将报告的基准值视为通用的质量排名。",
   "summary": "SANA-Video 2.5 介绍了一个 16B 模型，可生成 5–15 秒、带同步立体声音频的视频。公开样例和论文已经提供，但模型链接仍标注为即将发布。",
   "title": "SANA-Video 2.5 加入同步音频研究预览版"
+ },
+ "n-ed7588a422": {
+  "summary": "MedGemma 2 被推出作为面向健康 AI 开发者的开源 AI 模型。该公告称，这是该公司为该受众群体发布的功能最强大的开源模型。",
+  "title": "MedGemma 2：面向健康 AI 开发者的开源模型"
  },
  "n-ed7778c240": {
   "research_notes": "从 GitHub 克隆代码仓库，并安装系统依赖，包括 Rust、Node.js 以及各平台的音频构建库。\n\n构建并运行 Tauri 桌面应用，以初始化 React 用户界面和原生音频播放引擎。\n\n在应用偏好设置中填入 OpenRouter API 密钥，即可启用 AI 助手，用于创建音轨、编辑片段和生成和弦。\n\n扫描本地 VST2、VST3 和 AU 插件文件夹，或将现有的 Ableton Live 工程文件导入时间线。\n\n将复杂或不稳定的第三方 VST 和 AU 插件放在独立进程中托管，防止外部插件错误导致主音频引擎崩溃。\n\n在音轨分离过程中保持音频指纹缓存处于启用状态，以避免对重复出现的音频片段进行冗余计算。\n\n在对时间线进行不可逆的提交之前，审阅 AI 助手生成的 MIDI 音符和音轨结构，以确保音乐上的连贯性。",
