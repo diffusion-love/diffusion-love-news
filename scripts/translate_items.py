@@ -51,6 +51,7 @@ import time
 import urllib.error
 import urllib.request
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -155,6 +156,12 @@ def load_json(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def load_many(paths: list[Path]) -> list:
+    """The files' contents in the given order. Opening ~30 000 small files one by one took over 20 minutes on a busy disk."""
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        return list(pool.map(load_json, paths))
+
+
 def write_json(path: Path, value) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(value, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
@@ -181,8 +188,7 @@ def source_hash(fields: dict[str, str]) -> str:
 
 def items() -> dict[str, dict]:
     out = {}
-    for path in sorted(ITEMS.glob("n-*.json")):
-        item = load_json(path)
+    for item in load_many(sorted(ITEMS.glob("n-*.json"))):
         if isinstance(item.get("id"), str) and ID_RE.match(item["id"]):
             out[item["id"]] = item
     return out
@@ -196,7 +202,8 @@ def records(lang: str) -> dict[str, dict]:
     folder = OUT / lang
     if not folder.is_dir():
         return {}
-    return {p.stem: load_json(p) for p in sorted(folder.glob("n-*.json"))}
+    paths = sorted(folder.glob("n-*.json"))
+    return {p.stem: rec for p, rec in zip(paths, load_many(paths))}
 
 
 def plan(lang: str, corpus: dict[str, dict]) -> dict[str, list[str]]:
@@ -974,10 +981,11 @@ def cmd_check(args) -> int:
         if lang not in LANGS:
             errors.append(f"{lang}: not a site language")
             continue
-        for item_id, rec in records(lang).items():
+        have = records(lang)
+        for item_id, rec in have.items():
             errors += [f"{lang}/{item_id}: {e}" for e in validate_record(lang, item_id, rec)]
         expected = {k: {f: v[f] for f in FIELDS if isinstance(v.get(f), str) and v[f]}
-                    for k, v in records(lang).items() if k in corpus}
+                    for k, v in have.items() if k in corpus}
         bundle_path = OUT / f"{lang}.json"
         if not bundle_path.is_file() or load_json(bundle_path) != expected:
             errors.append(f"{lang}.json is not current: run `bundle --lang {lang}`")
