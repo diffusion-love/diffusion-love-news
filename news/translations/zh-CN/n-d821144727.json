@@ -1,0 +1,11 @@
+{
+ "id": "n-d821144727",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "登录 Hugging Face，并在下载前于模型仓库上接受受限的 Ideogram 4.6 非商业许可条款。\n\n下载完整的 bf16 权重（约需 80 GB 显存），或从 ComfyUI 格式的仓库下载单文件 INT8、FP8 或 NF4 量化权重（24 GB 显存的 GPU 需 9 GB 至 18 GB）。\n\n遵循官方仓库中的代码和安装说明，并更新 ComfyUI 以使用原生支持，复用 Qwen3-VL 文本加载器、Flux2 VAE、BasicGuider 和 SamplerCustomAdvanced 节点。\n\n配置 12 步、不使用无分类器引导（CFG）的 Euler 流匹配采样，并提供简洁的自然语言生成或定向编辑提示词（由 Qwen3-VL-8B Magic Prompt 在内部扩展）。\n\n在 RTX 3090 或 RTX 4090 等 24 GB 显存的消费级 GPU 上运行时，选择单文件 INT8、FP8 或 NF4 量化权重（9 GB 至 18 GB）；完整的 bf16 权重则留给约 80 GB 显存的硬件。\n\n在不使用 CFG 的情况下运行 12 个采样步，并使用 Euler 流匹配采样器设置。\n\n用自然语言指定定向编辑，以触发 snapback 和参考 latent 机制，从而保持未编辑的皮肤、头发和背景像素不变；需要确定性的种子复现时，管理 Qwen3-VL Magic Prompt 扩展。\n\n在将模型作为公共 API 或商业服务托管之前，请核实是否符合 Ideogram 4.6 非商业许可的收入资格（年收入低于 $1M USD），并取得企业协议。",
+ "source_sha256": "2dd833fbc3ac3baeba11182423f5d51cebe24e0ce348f736740efd6bd107bf3b",
+ "summary": "Ideogram 4.6 dev 发布了 9.3B 参数权重，集成 Qwen3-VL-8B Magic Prompt，兼容 VAE，并通过 Hugging Face 提供可在 24 GB 显存的本地 GPU 上使用的单文件量化版本（9 GB 至 18 GB）。该版本支持顺序编辑和 12 步无 CFG 推理，并受 Ideogram 4.6 非商业许可约束。",
+ "title": "Ideogram 4.6 dev 以单文件 ComfyUI 权重和量化版本打包发布",
+ "translated_at": "2026-12-23",
+ "translation": "machine"
+}
