@@ -252,8 +252,9 @@ deterministically (date desc, id desc) so file diffs stay clean.
 ### `_published.json` (publish and change days)
 `{ "schema": "published-v1", "items": { "<id>": { "published", "modified", "locales": { "<lang>" } } } }`,
 all `YYYY-MM-DD` UTC. Built by `scripts/build_published.py` from main's first-parent history:
-`published` = the commit that added the item, `modified` = its last change, `locales[lang]` = the
-later of `modified` and the last change of that translation. The item's own date stays
+`published` = the commit that added the item, `modified` = the last change of its text (title,
+summary, research notes; new tags and links do not count), `locales[lang]` = the later of `modified`
+and the last change of that translation's text. The item's own date stays
 `source.posted_at`; these days drive the sitemap `lastmod` and keep backfilled news (posted long
 before it was published) out of the Atom feed of fresh news.
 
