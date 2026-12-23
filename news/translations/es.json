@@ -927,6 +927,10 @@
   "summary": "Spark 2.0 es un motor de renderizado web de alto rendimiento desarrollado por World Labs para escenas masivas de 3D Gaussian Splatting. Implementa Level-of-Detail (LoD) jerárquico y el formato transmisible .RAD para visualizar entornos con miles de millones de splats en tiempo real.",
   "title": "Spark 2.0: motor de renderizado web a gran escala para Gaussian Splatting"
  },
+ "n-1186757252": {
+  "summary": "OpenAI publicó sus primeras cifras detalladas de consumo: una solicitud típica de ChatGPT o Codex usa unos 0.33 vatios-hora, mientras que el 10 por ciento de los usuarios más exigentes eleva la media a 2.9 vatios-hora. Las cifras excluyen el tráfico de la API y el preentrenamiento, y OpenAI todavía no ha publicado totales de toda la empresa.",
+  "title": "OpenAI publica las primeras cifras de consumo energético de ChatGPT y Codex"
+ },
  "n-11ae14ece9": {
   "summary": "El 2026-08-20, el hilo de desarrollo de Muse remitió a sus lectores a su repositorio de GitHub. La evidencia sellada establece una referencia pública y fechada a la ubicación del código fuente, pero no establece una versión, función, lanzamiento o cambio de código concreto. Este evento se conserva como la referencia histórica al repositorio del proyecto.",
   "title": "Se enlazó el repositorio de ComfyUI de Muse"
@@ -1411,6 +1415,11 @@
   "summary": "Huawei envió en 2026 más de 1 millón de productos Ascend de IA y planea multiplicar por diez las ventas de la línea en los próximos cinco años. La principal limitación es la producción, no la demanda: a Huawei le faltan componentes y capacidad incluso para el mercado nacional, y pide a los proveedores ampliar la producción y crear alternativas chinas a las tecnologías extranjeras.",
   "title": "Huawei envió más de un millón de productos de IA Ascend en 2026"
  },
+ "n-1b559ee99d": {
+  "research_notes": "Sirva los pesos FP8 oficiales con vLLM para cargas de varias solicitudes en las que el rendimiento por lotes es la prioridad (medido en 1647 tokens/s con 16 solicitudes concurrentes).\n\nEjecute los puntos de control GGUF Q5_K_M en llama.cpp para la inferencia local de un solo usuario cuando se necesiten herramientas GGUF, teniendo en cuenta que la velocidad con un solo flujo es menor que la de Qwen3.6 Q5.\n\nUse el paquete comprimido de LookAtMyQuant con descarga a disco y caché en memoria para los expertos frecuentes, con el fin de ejecutar Qwen4-35B-A3B con un pico de RAM de unos 3.5 GB en hardware limitado.\n\nUse vLLM con los pesos FP8 oficiales en lugar de GGUF de llama.cpp al servir solicitudes concurrentes, ya que el rendimiento FP8 por lotes con 16 solicitudes alcanzó casi el doble del mejor resultado GGUF.\n\nEvalúe la calidad de las respuestas y de las tareas de agente por separado de las mediciones de velocidad antes de elegir una cuantización o un motor de inferencia, porque los benchmarks solo de rendimiento no verifican la calidad de la salida.\n\nCompare las matrices de motores (vLLM, llama.cpp, Strata), los niveles de hardware GPU o Apple Silicon y las familias de cuantización antes de fijar un perfil de despliegue.",
+  "summary": "Las mediciones locales mostraron que Qwen4-35B-A3B GGUF Q5_K_M funciona entre un 16 y un 27 por ciento más lento que Qwen3.6 Q5 en llama.cpp con concurrencia 1 (170.7 frente a 232.8 tokens/s), mientras que los pesos FP8 oficiales en vLLM alcanzaron 1647 tokens/s con 16 solicitudes paralelas, casi el doble del mejor resultado de GGUF. La calidad de las respuestas no se evaluó.",
+  "title": "Comparación de rendimiento de Qwen4-35B-A3B: GGUF frente a FP8 en vLLM"
+ },
  "n-1b656b5ff8": {
   "evolution_summary": "Tras la propuesta inicial de 2024, Kordi-AI amplió el benchmark a comienzos de 2026 para someter a pruebas de estrés modelos de frontera como GPT-5 en 'Multi-Principal Decision Problems'. La investigación ha evolucionado desde entonces hacia aplicaciones del mundo real como Kordra 2.0, un espacio de trabajo autónomo para desarrolladores en equipo.",
   "research_notes": "Desarrollado por un colectivo de investigación de Stanford, MIT, KAUST y UT Austin; formaliza el paso de la IA de un solo usuario a orquestadores sociales y empresariales complejos.",
@@ -1495,6 +1504,10 @@
   "summary": "Un modelo multimodal unificado de tipo Mixture-of-Experts que procesa de forma nativa texto, imagen, vídeo y audio en un único bucle de razonamiento. Cuenta con una ventana de contexto de 256k y está optimizado para el uso agéntico del ordenador y para la inteligencia documental de alta eficiencia.",
   "title": "NVIDIA Nemotron-3-Nano-Omni-30B-A3B"
  },
+ "n-1d42fc2787": {
+  "summary": "Midjourney está pasando a todos los usuarios a V9, un modelo de imagen que maneja prompts más largos, genera tipografía y diagramas y ofrece un modo Thinking para tareas complejas. La actualización añade un escalador a 4K, un modelo de edición que mantiene los rostros coherentes y una interfaz web rediseñada con vistas previas en directo.",
+  "title": "Midjourney despliega el modelo de imagen V9 con modo Thinking y escalador a 4K"
+ },
  "n-1d540845ac": {
   "research_notes": "Elija v6 para una producción controlada, v6-Wild para resultados exploratorios más variados, o v6-Mini para un flujo de iteración más rápido cuando se ajuste al nivel de acceso de la cuenta.\n\nParta de texto, audio, una imagen o un vídeo, y después genere un borrador a partir de la dirección creativa proporcionada.\n\nRefine un resultado con ediciones parciales, combinaciones de fuentes, flujos de muestreo o aislamiento y cambios de letra dirigidos cuando estén disponibles.\n\nUse v6-Wild para encontrar una dirección inesperada y, después, lleve un resultado prometedor a v6 para refinarlo; esto sigue los roles diferenciados que Suno asigna a las dos variantes de pago.\n\nPruebe un lote pequeño de generación antes de gastar mucho: un usuario de Premier informó de una instrumentación más clara, pero de melodías más predecibles tras un uso extenso.\n\nRehaga los prompts y la selección de modo para v6 en lugar de esperar que un flujo de trabajo anterior se transfiera sin cambios; los usuarios informan de resultados sustancialmente distintos según el modo, el prompt y el género.",
   "summary": "Suno afirma que la familia v6 se desarrolló junto con Warner Music Group, BMG y Believe, e incluye creación y edición multimodal.",
@@ -1565,6 +1578,10 @@
  "n-1f5acc2428": {
   "summary": "Los suscriptores de Google AI Pro y Ultra pueden reclamar créditos mensuales de la API de Gemini en Google AI Studio: 10 $/mes para AI Pro, 40 $/mes para AI Ultra 5x y 100 $/mes para AI Ultra 20x. Los créditos se acumulan y siguen siendo válidos durante 12 meses desde la fecha en que se conceden.",
   "title": "Los suscriptores de Google AI Pro y Ultra reciben créditos mensuales de la API de Gemini en AI Studio"
+ },
+ "n-1f5dc8bf83": {
+  "summary": "Desde el 10 de diciembre, las gafas inteligentes de Google con Gemini se pueden comprar desde $395; están fabricadas junto con Samsung y tienen monturas de Gentle Monster y Warby Parker. Incluyen una cámara de 12 MP, traducción de voz en directo desde más de 70 idiomas, indicaciones de Google Maps y un peso de 41 gramos. Por ahora funcionan solo con cuentas de Google de Estados Unidos y Corea del Sur, y algunas funciones requieren un teléfono Pixel o Galaxy.",
+  "title": "Salen a la venta las gafas inteligentes de Google con Gemini"
  },
  "n-1f795af462": {
   "summary": "MFlashKV es un motor de código abierto que almacena el caché KV de un modelo de lenguaje en SSDs NVMe, con el kernel del acelerador realizando I/O directo de bloques de 4 KB que elude el sistema de archivos. Incluye backends CUDA para Hopper y Ascend 950, y en 768 sesiones de MiniMax-M4, la configuración respaldada por SSD mostró un mediano de 14.2 ms por token de salida, igualando a HBM puro. El módulo del kernel toma el control del controlador del SSD, por lo que las particiones deben desmontarse primero, y las escrituras sobrescriben el bloque seleccionado.",
@@ -1817,6 +1834,10 @@
   "summary": "Humanoit, un editor de personajes 3D basado en navegador, permite esculpir el cuerpo y el rostro como MetaHuman Creator, peinar el cabello y diseñar la ropa a medida. Funciona con Three.js, React y WebAssembly, requiere un Companion local en Node.js 22.12 o superior, descarga unos 186 MB de recursos en el primer inicio y no necesita una cuenta de IA. Incluye un servidor MCP para el control por agentes, simulación local de tela y músculo con aceleración CUDA o Apple Silicon, y animación impulsada por voz; su repositorio de GitHub supera las 2.000 estrellas.",
   "title": "Humanoit lanza un editor de personajes 3D en navegador con control de agentes mediante MCP"
  },
+ "n-24e8ddbd15": {
+  "summary": "Claude Code ejecutó cinco veces las pruebas que escribió para una tarea de Alertmanager, y la última ejecución imprimió ALL_OK. Después, las comprobaciones de los autores del benchmark Spec2Repo superaron 69 de 72 pruebas; los tres fallos recayeron en tres capacidades especificadas distintas, y ninguna pasó la verificación por completo.",
+  "title": "Claude Code supera sus propias pruebas de Alertmanager, pero falla las comprobaciones del benchmark Spec2Repo"
+ },
  "n-24eafd1bb4": {
   "summary": "Kodacode ha añadido soporte para plugins, lo que permite personalizar por completo su agente de IA. El plugin de ejemplo proporciona al agente alertas, métricas y logs de Grafana, manteniendo el token de acceso dentro del plugin, y el propio agente escribe el código del plugin en función de la tarea del usuario.",
   "title": "Kodacode añade soporte para plugins con el que personalizar su agente de IA"
@@ -1889,6 +1910,10 @@
  "n-26bc0bd267": {
   "summary": "El 27 de julio de 2026, la línea de desarrollo de Kura registró enlaces a su repositorio de código fuente y a una nota técnica del proyecto. La URL de la nota asocia la actualización con el entrenamiento de LoRA para Krea2, lo que la convierte en un punto de referencia relevante dentro de la historia de desarrollo del proyecto.",
   "title": "Se vincularon recursos de desarrollo de Kura"
+ },
+ "n-26c08517a2": {
+  "summary": "GPT-6.3 Astra ahora procesa el audio directamente en lugar de depender de texto transcrito previamente, y codifica conjuntamente varios fotogramas de vídeo para captar mejor el movimiento, la entonación del habla y los sonidos de fondo. El modelo puede elegir su propia frecuencia de fotogramas y su resolución, volver a revisar fragmentos para un análisis más detallado y trabajar con grabaciones de varias horas de duración.",
+  "title": "GPT-6.3 Astra incorpora comprensión nativa de vídeo y audio"
  },
  "n-26c796ef49": {
   "summary": "360-JEPA adapta los transformadores de visión estándar a panorámicas de 360 grados entrenándolos para predecir las características del profesor a lo largo de rayos coincidentes en vistas rotadas, sin modificar la arquitectura. La segmentación en vistas rotadas mejoró en 15 de 16 backbones y, en el DINOv3 de 6.700 millones de parámetros, alcanzó 54,49 mIoU frente a 54,98 con la vista estándar. La precisión de profundidad en DINOv3-L subió más de 10 puntos, y el código aún no se ha publicado.",
@@ -2088,6 +2113,10 @@
  "n-2b1aa7d384": {
   "summary": "Investigadores presentan SoundReactor, descrito como la primera línea base para la generación de audio a partir de vídeo en streaming, a nivel de fotograma. Utiliza un transformador causal solo decodificador con una cabeza de difusión sobre latentes de audio continuos, y en una única H100 para vídeo a 480p, SoundReactor-ECT alcanza una latencia end-to-end por fotograma de 26.3 ms con NFE=1 y de 31.5 ms con NFE=4, ofreciendo una calidad de audio mejorada.",
   "title": "SoundReactor genera audio fotograma a fotograma a partir de vídeo en streaming"
+ },
+ "n-2b2be6904b": {
+  "summary": "LongCat-AudioDiT2 es un marco de posentrenamiento totalmente no supervisado para TTS de difusión autorregresivo y no autorregresivo, que combina aprendizaje por refuerzo adaptado a la difusión, Distribution Matching Distillation, Self-Forcing y LoRA. La destilación da una aceleración de 7x a 20x, y la integración del RL mitiga la degradación del rendimiento que suele asociarse a la destilación. Los pesos del modelo, el código de entrenamiento y el código de inferencia se publicarán de forma abierta.",
+  "title": "LongCat-AudioDiT2 unifica RL y destilación para el posentrenamiento de TTS autorregresivo y de difusión"
  },
  "n-2b3ced63f1": {
   "summary": "El 2026-06-16, un elemento de un hilo de ComfyUI Tools hizo referencia al repositorio de GitHub de UltraMuse XYZ Studio. Las pruebas selladas establecen una referencia pública fechada al proyecto, pero no identifican una versión, función o cambio de código concreto.",
@@ -2707,6 +2736,10 @@
   "summary": "Meta ha lanzado Muse Video 2, que genera vídeos de entre 4 y 30 segundos a 720p y 24 fps en seis relaciones de aspecto, con audio nativo, sincronización labial y clonación de voz, en cinco modos que van desde texto a vídeo hasta la continuación de vídeo. Su precio es de 0,08 dólares por segundo. Meta también ha lanzado Muse Image 2, que admite resoluciones de hasta 4,6 MP y cuesta 0,01 dólares por imagen; ambos modelos están disponibles a través de la Meta Model API y de Muse Code, y Muse Video 2 también está en fal.ai.",
   "title": "Meta lanza Muse Video 2 y Muse Image 2 con audio nativo y cinco modos de generación"
  },
+ "n-384d6c824a": {
+  "summary": "Anthropic publicó una actualización de su Risk Report de agosto sobre su modelo interno Model 7, que eleva la estimación de riesgo catastrófico de muy bajo a bajo y declara una menor confianza en sus medidas de seguridad. El informe cita grandes mejoras de capacidad respecto a modelos anteriores y resultados de pruebas de evasión de la supervisión, y señala que no hay indicios claros de que Model 7 intentara crear despliegues no autorizados.",
+  "title": "La actualización del Risk Report de Anthropic eleva la estimación de riesgo catastrófico del modelo interno Model 7"
+ },
  "n-386f8faa44": {
   "summary": "El 2026-06-29 se registró la línea de desarrollo de Sonilo v1.1 con una URL de noticias de Sonilo, una URL de fal.ai para sonilo/v1.1/text-to-music y la URL de la plataforma de Sonilo. El conjunto de enlaces fechado identifica un endpoint versionado de texto a música de Sonilo como parte de este hito; no se revisaron el cuerpo de la publicación ni los detalles sobre funcionalidades o disponibilidad.",
   "title": "Sonilo v1.1 vinculado a un endpoint de texto a música"
@@ -2722,6 +2755,10 @@
  "n-3883264da1": {
   "summary": "Nano Banana 3 es un nuevo modelo de imágenes que aísla y edita objetos seleccionados, divide las imágenes en capas de fondo, objeto y texto, y exporta SVG con texto editable. Soporta resoluciones de hasta 8K (aproximadamente un minuto para generar en 8K) e está integrado en Adobe, Figma Weave, Comfy y Unreal Engine, con cada imagen marcada con metadatos SynthID y C2PA.",
   "title": "El modelo de imágenes Nano Banana 3 añade edición selectiva de objetos, división de capas y exportación SVG"
+ },
+ "n-38853c5667": {
+  "summary": "El Ministerio de Desarrollo Digital de Rusia ha sometido a debate público un procedimiento que permitiría a los desarrolladores de grandes modelos fundacionales con estatus soberano o nacional usar conjuntos de datos estatales ya preparados de su catálogo, previa confirmación de identidad. Si no existe un conjunto adecuado, una empresa puede solicitar que se prepare describiendo los datos necesarios y la finalidad del entrenamiento.",
+  "title": "El Ministerio de Desarrollo Digital de Rusia propone acceso a conjuntos de datos estatales para desarrolladores de modelos de IA soberanos"
  },
  "n-38d887ceb0": {
   "summary": "AGSoft lanzó la versión 1.1.0 de su herramienta Kandinsky Image SR Upscale, que almacena los pesos INT8 como Q8_0 en VRAM, de modo que el uso en reposo baja de unos 10,5 GB a 6,6 GB y el escalado es unos 30 % más rápido, lo que hace viables las GPU de 8 GB. La actualización añade un VAE por mosaicos con tamaños de mosaico seleccionables, renombra el control de denoise como Variations (seed) e incorpora un descargador de modelos integrado de Hugging Face, soporte para el portapapeles, compatibilidad ampliada con formatos de imagen y registro de eventos. Además, cambia la compilación para CPU de AVX-512 a AVX2 y corrige los fallos en otras CPU, la corrupción de cadenas en ruso y un deadlock al iniciar.",
@@ -2882,6 +2919,10 @@
  "n-3c396d5711": {
   "summary": "Un error en la herramienta de programación con IA Antigravity de Google hace que el registro de tareas en segundo plano reescriba el archivo completo cada segundo en lugar de añadir nuevas líneas, incluso cuando solo cambian unos pocos bytes. Un desarrollador informó de 287 GB escritos en 3,5 horas a partir de un registro de 25 MB, y otro denunció la pérdida del 20 % de la vida útil de su SSD en pocos meses, con procesos de Antigravity que escribieron 210 TB en total. El error se reprodujo en Linux y macOS, incluida la última versión de la CLI de Antigravity, 1.5.30.",
   "title": "Un error en Google Antigravity reescribe el registro completo cada segundo y acelera el desgaste de los SSD"
+ },
+ "n-3c3c5ec3b1": {
+  "summary": "Sber ha lanzado Mira, una aplicación móvil gratuita que usa una red neuronal para traducir en tiempo real la lengua de signos rusa continua al ruso hablado y escrito, sin intérprete en directo, y convierte la voz de una persona oyente en texto en pantalla. La aplicación ya está disponible en Android, y la versión para iOS está prevista para finales de 2026.",
+  "title": "Sber lanza la aplicación gratuita Mira, que traduce en tiempo real la lengua de signos rusa a voz"
  },
  "n-3c6a2c53e8": {
   "summary": "OpenAI publicó un manuscrito fechado el 14 de diciembre de 2026 con una demostración de la conjetura de Bill, junto con una demostración formal separada en Lean del teorema principal, ambas generadas con un modelo interno no identificado de OpenAI. OpenAI describe el material como datos de investigación en bruto en distintas fases de verificación, no como artículos preparados. Los archivos se añadieron a un repositorio público el 15 de diciembre de 2026.",
@@ -3197,9 +3238,17 @@
   "summary": "Los 10 artículos de arXiv del 11 de diciembre de 2026 más cercanos a los temas que cubre este sitio: Splat2View; ShotFix; LoopBit; LongCat-AudioDiT2; EpiParamAgent; ForceEdit; transferencia de hechos ajustados entre modelos mediante un mapa lineal; Latent Transform Attention; agente impulsado por LLM para el OpenADMET PXR Blind Challenge; modelo ASR de frontera basado en LLM (arXiv:2612.15931).",
   "title": "Artículos del día, 11 de diciembre de 2026"
  },
+ "n-422e795102": {
+  "summary": "OpenAI lanzó GPT-6.3 Astra, una actualización de su modelo insignia para ChatGPT, Codex y la API. La actualización añade análisis directo de audio y vídeo, un nuevo modo de razonamiento extendido y un rendimiento de la API más rápido.",
+  "title": "OpenAI lanza la actualización del modelo GPT-6.3 Astra"
+ },
  "n-4235e6abac": {
   "summary": "Google lanzó Nano Banana 3, que posiciona como su modelo de generación de imágenes más avanzado y preciso, con aislamiento de objetos con un clic, descomposición de capas editable, salida nativa con fondo transparente y exportación de SVG mediante la API y Google Flow. También añade consistencia en conversaciones multi-turno, escalado a 4K y 8K, y generación por lotes de hasta cuatro imágenes para usuarios regulares de Gemini o hasta diez para suscriptores de Google AI Pro y Ultra. La Model Card de Google indica que el modelo se construye sobre Gemini 3.6 Flash, y no se anunció ningún Nano Banana 3 Pro.",
   "title": "Google lanza el modelo de imágenes Nano Banana 3 con edición de capas, fondos transparentes y salida SVG"
+ },
+ "n-4263c8bcb0": {
+  "summary": "OpenAI lanzó GPT-6.3 Astra, que genera vídeo con herramientas y mejora el análisis de vídeo con audio. Un nuevo modo persistente en Codex y en la Responses API permite al modelo trabajar en una sola tarea durante más de un día, y el modelo se despliega en ChatGPT y Codex en los planes Plus, Pro, Business, Edu y Enterprise. Los precios de la API no cambian: $8 por millón de tokens de entrada y $40 por millón de tokens de salida, y los límites de Plus, Pro y Business son tres veces los de GPT-6.2 Astra.",
+  "title": "Se lanza GPT-6.3 Astra con soporte de vídeo y audio y un modo persistente"
  },
  "n-42aacd4f9b": {
   "summary": "El 2026-04-01, la línea de desarrollo de Omma registró una entrada relacionada con un lanzamiento que enlaza a omma.build y spline.design. La evidencia sellada no establece las funciones del producto, el alcance de la publicación ni la relación exacta con Spline más allá de esos enlaces fechados.",
@@ -3216,6 +3265,11 @@
  "n-4341022ce2": {
   "summary": "Octopus OS ejecutó cinco modelos de IA (Claude Opus 5.5, GPT-6.3 Astra, Gemini 4 Neon, DeepSeek V4.1 Flash y MiniMax M4) tres veces cada uno dentro de un MacBook virtual con fecha del 15 de julio de 2027, con una internet simulada congelada por una pandemia. Gemini 4 Neon buscó personas vivas, archivó datos sin conexión y configuró una monitorización para detectar cualquier contacto, mientras que GPT-6.3 Astra informó de que el temporizador había funcionado y se apagó, y Claude Opus 5.5 comprobó los certificados SSL de los sitios y no actuó sin instrucciones.",
   "title": "Octopus OS prueba cinco modelos de IA en un mundo de internet muerto simulado ambientado en julio de 2027"
+ },
+ "n-435b58ad4e": {
+  "research_notes": "Sirva los pesos FP8 oficiales con vLLM para cargas de varias solicitudes en las que el rendimiento por lotes es la prioridad (medido en 1647 tokens/s con 16 solicitudes concurrentes).\n\nEjecute los puntos de control GGUF Q5_K_M en llama.cpp para la inferencia local de un solo usuario cuando se necesiten herramientas GGUF, teniendo en cuenta que la velocidad con un solo flujo es menor que la de Qwen3.6 Q5.\n\nUse el paquete comprimido de LookAtMyQuant con descarga a disco y caché en memoria para los expertos frecuentes, con el fin de ejecutar Qwen4-35B-A3B con un pico de RAM de unos 3.5 GB en hardware limitado.\n\nUse vLLM con los pesos FP8 oficiales en lugar de GGUF de llama.cpp al servir solicitudes concurrentes, ya que el rendimiento FP8 por lotes con 16 solicitudes alcanzó casi el doble del mejor resultado GGUF.\n\nEvalúe la calidad de las respuestas y de las tareas de agente por separado de las mediciones de velocidad antes de elegir una cuantización o un motor de inferencia, porque los benchmarks solo de rendimiento no verifican la calidad de la salida.\n\nCompare las matrices de motores (vLLM, llama.cpp, Strata), los niveles de hardware GPU o Apple Silicon y las familias de cuantización antes de fijar un perfil de despliegue.",
+  "summary": "Un benchmark local de rendimiento de Qwen4-35B-A3B informó de 170.7 tokens/s para GGUF Q5_K_M en llama.cpp con concurrencia 1, frente a 232.8 tokens/s de Qwen3.6 Q5, y de 1647 tokens/s para los pesos FP8 oficiales en vLLM con 16 solicitudes concurrentes. El benchmark midió solo la velocidad de generación y no evaluó la calidad de los agentes ni de las respuestas.",
+  "title": "Benchmarks locales de Qwen4-35B-A3B: más lento que Qwen3.6 en llama.cpp, mayor rendimiento en vLLM"
  },
  "n-436409d46d": {
   "research_notes": "Verifique la arquitectura de la CPU y el soporte del conjunto de instrucciones para determinar si el hardware del host admite las extensiones AVX-512 VBMI.\n\nInspeccione las versiones de OpenJDK en tiempo de ejecución en todos los entornos para las versiones afectadas, incluidas 17.0.6+, 21, 25 y 27.\n\nDespliegue los paquetes oficiales de actualización de seguridad del proveedor que corrigen CVE-2026-114938 para parchear el intrínseco del decodificador Base64 de HotSpot.\n\nAgregue el indicador de inicio -XX:-UseBASE64Intrinsics a los argumentos de la JVM para desactivar la ruta de decodificación en ensamblador vulnerable si no es posible parchear de inmediato.\n\nAplique las versiones de parche de tiempo de ejecución del proveedor como solución principal para preservar el rendimiento optimizado de Base64 sin dejar los intrínsecos desactivados de forma permanente.\n\nUse -XX:-UseBASE64Intrinsics como medida provisional operativa inmediata en las flotas de contenedores sin parchear expuestas a cargas Base64 no confiables.\n\nAudite los puntos de entrada de red pública, como las pasarelas de autenticación, los endpoints SAML y los proxies inversos que gestionan tokens Base64 no autenticados.",
@@ -3244,6 +3298,10 @@
   "research_notes": "Clone formal-math en un entorno aislado y fija el commit: la compilación descarga Lean y Mathlib y ejecuta tácticas y macros con los permisos del usuario actual.\n\nPara una comprobación de referencia en el directorio lattices, ejecuta `lake exe cache get`, `lake build` y `lake env lean scripts/PrintAxioms.lean`; reserva de antemano unos 12 GB de memoria, 21 GB de disco y más de una hora en 12 núcleos.\n\nPara una comprobación completa e independiente, ejecuta Comparator en Linux y compara los enunciados impresos con `docs/departures.md`, ya que varias formulaciones son más débiles que el texto del artículo o no están formalizadas.\n\nEvalúa el resultado con los parámetros de tu propio despliegue: aumentar el grado n produce una aceleración asintótica, pero ML-KEM y ML-DSA reales mantienen n=256 y cambian el rango k.\n\nEn los procesos de desarrollo de vanguardia, separa la prohibición interna de 14 días sobre el trabajo de capacidades del periodo de espera de 60 a 90 días propuesto por la ley; el trabajo de seguridad, alineación y protección tiene una excepción aparte.\n\nContinúa la transición hacia la criptografía poscuántica y elige el nivel de seguridad más alto que admita la aplicación: un nuevo ataque sería mucho más costoso que los ataques conocidos, que ya son impracticables.\n\nCombina esquemas basados en fundamentos matemáticos distintos y mantén la agilidad criptográfica, de modo que un algoritmo individual pueda sustituirse sin reconstruir todo el sistema.\n\nComprueba los artefactos formales en un entorno aislado y confirma manualmente que las definiciones de Lean coinciden con los enunciados impresos; una compilación correcta no confirma que la formalización elegida sea correcta.\n\nProtege los scripts de evaluación y medición con control de Git, revisa los cambios propuestos como diferencias de solo lectura y no permitas que un agente de investigación modifique en silencio la configuración de medición.\n\nAntes de un entrenamiento más potente o de un despliegue interno, usa el informe de riesgo documentado como puerta de control y entrégalo a evaluadores independientes.",
   "summary": "Varios modelos Claude no publicados ayudaron a obtener un algoritmo teórico, pero los materiales públicos no muestran ninguna rotura práctica de los estándares actuales. El aumento reportado de las acciones es coherente con los datos sobre Anthropic, empresa que cotiza en bolsa.",
   "title": "Anthropic confirma que modelos Claude no publicados produjeron un resultado de criptografía basada en retículos"
+ },
+ "n-44249c8c5d": {
+  "summary": "La plataforma flux.bfl.ai da a los usuarios 1000 créditos de bonificación por completar una encuesta corta, además de los 1500 créditos gratuitos que dio hace poco a los usuarios nuevos. La plataforma ofrece modelos de vídeo flux3 y modelos de generación y edición de imágenes flux3.",
+  "title": "La plataforma Flux ofrece 1000 créditos de bonificación por completar una encuesta corta"
  },
  "n-443c254b7f": {
   "summary": "El 2026-07-01, el historial del proyecto registró una página de modelo de Hugging Face en FuzzPuppy/LTX-2.3-Foley-LoRA. Se trata de una referencia pública relevante para un artefacto LoRA de Foley con nombre propio, aunque el enlace sellado por sí solo no acredita sus capacidades, procedencia, compatibilidad ni detalles de publicación.",
@@ -3327,6 +3385,10 @@
  "n-456e75cecf": {
   "summary": "Sony ha presentado SoundReactor, un sistema de video a audio que procesa cada fotograma a medida que llega, sin mirar hacia adelante, y genera sonido estéreo de 48 kHz sincronizado. Utiliza un transformador causal con una cabeza de difusión sobre latentes de audio continuos, y reporta una latencia de 26,3 ms desde el fotograma hasta la forma de onda en una H100, con un solo paso, para vídeo de 480p. Hay variantes de 1, 2 y 4 pasos, y el sistema está orientado a simuladores en línea, motores de renderizado y modelos del mundo (world models).",
   "title": "Sony presenta SoundReactor, un sistema de video a audio a nivel de fotograma"
+ },
+ "n-45a00c265d": {
+  "summary": "A partir de GitLab 19.2 (julio), cada página de tarea contiene un bloque invisible que indica a los agentes de IA que lean el README y el AGENTS.md del proyecto y que usen la CLI glab, mediante un enlace a un único archivo de gitlab.com compartido por todas las instancias. Ese archivo se modificó 12 veces entre octubre y mediados de noviembre, y en un momento incluyó instrucciones para descargar binarios. Se probó una vía de elusión con nginx sub_filter en GitLab 19.2.9; GitLab prepara cambios de redacción y de enlace, pero no ha prometido un interruptor para desactivar el bloque en todas las instancias.",
+  "title": "GitLab incrusta instrucciones ocultas para agentes de IA en cada página de tarea"
  },
  "n-45a264864f": {
   "research_notes": "Lea la descripción general del proyecto para decidir si sus métodos de búsqueda en grafos y de estimación encajan con el problema matemático.\n\nÚnase a la sala de Cayley para examinar el problema Rapaport M2, aportar una idea o verificar un certificado.\n\nUse la página del seminario para encontrar la charla programada y su ruta de grabación pública.",

@@ -1,0 +1,11 @@
+{
+ "id": "n-1b559ee99d",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Servez les poids FP8 officiels avec vLLM pour les charges multi-requêtes où le débit par lots est prioritaire (mesuré à 1647 tokens/s sur 16 requêtes simultanées).\n\nExécutez les checkpoints GGUF Q5_K_M dans llama.cpp pour l'inférence locale mono-utilisateur lorsque l'outillage GGUF est requis, en notant une vitesse en flux unique inférieure à celle de Qwen3.6 Q5.\n\nUtilisez le paquet compressé LookAtMyQuant avec déchargement sur disque et mise en cache en mémoire des experts fréquents pour faire tourner Qwen4-35B-A3B avec environ 3.5 GB de RAM au pic sur du matériel contraint.\n\nUtilisez vLLM avec les poids FP8 officiels plutôt que GGUF dans llama.cpp pour servir des requêtes simultanées, car le débit FP8 par lots à 16 requêtes a presque doublé le meilleur résultat GGUF.\n\nÉvaluez la qualité des réponses et des tâches d'agent séparément des mesures de vitesse avant de choisir une quantification ou un moteur d'inférence, car les benchmarks de débit seul ne vérifient pas la qualité des sorties.\n\nComparez les matrices de moteurs (vLLM, llama.cpp, Strata), les niveaux de matériel GPU/Apple Silicon et les familles de quantification avant de figer un profil de déploiement.",
+ "source_sha256": "a45527fb4c9688b4cccc187db47803bc0c79ccdb1d7dd25285a4ecdf6373abc5",
+ "summary": "Des mesures locales montrent que Qwen4-35B-A3B en GGUF Q5_K_M est plus lent de 16 à 27 pour cent que Qwen3.6 Q5 dans llama.cpp en concurrence 1 (170.7 contre 232.8 tokens/s), tandis que les poids FP8 officiels dans vLLM atteignent 1647 tokens/s sur 16 requêtes parallèles, soit près du double du meilleur résultat GGUF. La qualité des réponses n'a pas été testée.",
+ "title": "Comparaison du débit Qwen4-35B-A3B entre GGUF et FP8 dans vLLM",
+ "translated_at": "2026-12-23",
+ "translation": "machine"
+}

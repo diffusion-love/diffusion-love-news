@@ -1,0 +1,11 @@
+{
+ "id": "n-1b559ee99d",
+ "lang": "ko",
+ "model": "claude-haiku-5-5",
+ "research_notes": "동시 요청 처리량이 우선인 다중 요청 작업에는 공식 FP8 가중치를 vLLM으로 제공하십시오(동시 요청 16개에서 1647 토큰/초로 측정되었습니다).\n\nGGUF 도구가 필요할 때 단일 사용자 로컬 추론에는 llama.cpp에서 GGUF Q5_K_M 체크포인트를 실행하십시오. 단일 스트림 속도는 Qwen3.6 Q5보다 낮습니다.\n\n사양이 제한된 하드웨어에서 Qwen4-35B-A3B를 피크 RAM 약 3.5 GB 안에서 실행하려면, LookAtMyQuant 압축 패키지를 디스크 오프로딩 및 자주 쓰이는 전문가(expert)의 메모리 내 캐싱과 함께 사용하십시오.\n\n동시 요청을 처리할 때는 llama.cpp의 GGUF 대신 공식 FP8 가중치를 vLLM과 함께 쓰십시오. 16개 요청 배치에서 FP8 처리량은 최고의 GGUF 결과의 거의 두 배에 도달했습니다.\n\n양자화나 추론 엔진을 고르기 전에 답변 품질과 에이전트 작업 품질을 속도 측정과 따로 평가하십시오. 처리량만 재는 벤치마크는 출력 품질을 검증하지 못하기 때문입니다.\n\n배포 프로필을 확정하기 전에 엔진 비교표(vLLM, llama.cpp, Strata), GPU 및 Apple Silicon 하드웨어 등급, 양자화 계열을 비교하십시오.",
+ "source_sha256": "a45527fb4c9688b4cccc187db47803bc0c79ccdb1d7dd25285a4ecdf6373abc5",
+ "summary": "로컬 측정에서 Qwen4-35B-A3B GGUF Q5_K_M은 동시성 1에서 llama.cpp 기준 Qwen3.6 Q5보다 16~27% 느리게 돌았습니다(170.7 대 232.8 토큰/초). 반면 vLLM의 공식 FP8 가중치는 병렬 요청 16개에서 1647 토큰/초를 기록해, 최고의 GGUF 결과의 거의 두 배였습니다. 답변 품질은 시험하지 않았습니다.",
+ "title": "Qwen4-35B-A3B GGUF 대 vLLM FP8 처리량 비교",
+ "translated_at": "2026-12-23",
+ "translation": "machine"
+}
