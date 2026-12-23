@@ -1,0 +1,11 @@
+{
+ "id": "n-5f1eb2c0dd",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Servez les poids FP8 officiels avec vLLM pour les charges multi-requêtes où le débit par lots est prioritaire (mesuré à 1647 tokens/s sur 16 requêtes simultanées).\n\nExécutez les checkpoints GGUF Q5_K_M dans llama.cpp pour l'inférence locale mono-utilisateur lorsque l'outillage GGUF est requis, en notant une vitesse en flux unique inférieure à celle de Qwen3.6 Q5.\n\nUtilisez le paquet compressé LookAtMyQuant avec déchargement sur disque et mise en cache en mémoire des experts fréquents pour faire tourner Qwen4-35B-A3B avec environ 3.5 GB de RAM au pic sur du matériel contraint.\n\nUtilisez vLLM avec les poids FP8 officiels plutôt que GGUF dans llama.cpp pour servir des requêtes simultanées, car le débit FP8 par lots à 16 requêtes a presque doublé le meilleur résultat GGUF.\n\nÉvaluez la qualité des réponses et des tâches d'agent séparément des mesures de vitesse avant de choisir une quantification ou un moteur d'inférence, car les benchmarks de débit seul ne vérifient pas la qualité des sorties.\n\nComparez les matrices de moteurs (vLLM, llama.cpp, Strata), les niveaux de matériel GPU/Apple Silicon et les familles de quantification avant de figer un profil de déploiement.",
+ "source_sha256": "e28aeb30b488315b2c433b69ec8c805d8029d04593412387a868355619bef473",
+ "summary": "Une variante compressée par la communauté de Qwen4-35B-A3B, LookAtMyQuant (paquet de 14.7 GB), utilise le déchargement sur disque, la rétention en mémoire des experts fréquents, une compression à précision mixte et une distillation supplémentaire pour atteindre un pic d'environ 3.5 GB de RAM. L'auteur annonce un score de 85 pour cent, soit 2 points de pourcentage de moins que le modèle complet, avec une consommation mémoire environ 20x plus faible ; cette valeur n'a pas encore été vérifiée indépendamment.",
+ "title": "La version compressée LookAtMyQuant de Qwen4-35B-A3B vise un pic de 3.5 GB de RAM",
+ "translated_at": "2026-12-23",
+ "translation": "machine"
+}
