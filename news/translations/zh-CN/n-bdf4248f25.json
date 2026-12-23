@@ -1,0 +1,11 @@
+{
+ "id": "n-bdf4248f25",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "在使用本地硬件之前，先通过官方 Hugging Face Space 演示直接在浏览器中试用该流程。\n\n在 Linux 上克隆官方 GitHub 仓库，并按照仓库说明设置 Python 环境。\n\n在 FAIR Noncommercial Research License 下下载 Grog3D 模型权重（包括 ss_flow、geo_flow、可选的 tex_flow，以及冻结的 VGGT-Omega 和 TRELLIS.2 组件）。\n\n提供一张或多张未标定位姿的 RGB 图像或视频帧，用 VGGT-Omega 估计相机位姿和点云，并生成 .ply 网格（位于第一帧相机坐标系中）或可选的带 PBR 贴图的 .glb 文件。\n\n在为本地高显存 GPU 基础设施投入资源之前，先使用托管的 Hugging Face Space 演示检查示例视角上的场景补全质量。\n\n为获得最可靠的点云定位，请提供分辨率一致、范围有限的室内或中等尺度场景的 RGB 图像或视频帧；无界的户外场景若包含天空或远处背景，则缺乏几何锚点。\n\n在将模型权重或生成的资产集成到任何工作流之前，请先核实是否符合 FAIR Noncommercial Research License。",
+ "source_sha256": "642f2bca214c59999d3bea9ff73aeccbf9c1894bf6ae61aa5d33e6a52240d83e",
+ "summary": "Grog3D 是 Meta（Reality Labs）与加州大学圣地亚哥分校开源的 3D 场景重建与生成模型，可将一张或多张未标定位姿的 RGB 图像转换为完整的 3D 网格。它将 VGGT-Omega 前馈重建器和本地交叉注意力点到体素编码器，与三个基于 TRELLIS.2 的 1.35B 流匹配 Transformer（ss_flow、geo_flow、tex_flow）结合。限制：权重采用 FAIR Noncommercial Research License，本地推理面向高显存 GPU。结论：适用于稀疏视角场景补全的非商业研究，不适用于商业生产或低显存消费级显卡。",
+ "title": "Meta 与加州大学圣地亚哥分校发布 Grog3D，用于稀疏视角 3D 场景生成",
+ "translated_at": "2026-12-23",
+ "translation": "machine"
+}
