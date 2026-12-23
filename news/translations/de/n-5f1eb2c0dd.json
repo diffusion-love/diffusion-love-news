@@ -1,0 +1,11 @@
+{
+ "id": "n-5f1eb2c0dd",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Offizielle FP8-Gewichte mit vLLM für Workloads mit mehreren Anfragen bereitstellen, wenn der Batch-Durchsatz Vorrang hat (gemessen: 1647 tokens/s bei 16 gleichzeitigen Anfragen).\n\nGGUF-Q5_K_M-Checkpoints in llama.cpp für lokale Inferenz eines einzelnen Nutzers betreiben, wenn GGUF-Werkzeuge nötig sind; die Geschwindigkeit eines einzelnen Streams liegt dabei unter der von Qwen3.6 Q5.\n\nDas komprimierte Paket von LookAtMyQuant mit Auslagerung auf die Festplatte und In-Memory-Caching häufig genutzter Experten einsetzen, um Qwen4-35B-A3B auf begrenzter Hardware mit etwa 3.5 GB Spitzen-RAM zu betreiben.\n\nFür gleichzeitige Anfragen vLLM mit offiziellen FP8-Gewichten statt llama.cpp mit GGUF nutzen, denn der FP8-Batch mit 16 Anfragen erreichte fast das Doppelte des besten GGUF-Ergebnisses.\n\nAntwort- und Agentenqualität getrennt von Geschwindigkeitsmessungen bewerten, bevor eine Quantisierung oder eine Inferenz-Engine gewählt wird, denn reine Durchsatz-Benchmarks prüfen die Ausgabequalität nicht.\n\nEngine-Matrizen (vLLM, llama.cpp, Strata), Hardware-Stufen für GPU und Apple Silicon sowie Quantisierungsfamilien vergleichen, bevor ein Bereitstellungsprofil festgelegt wird.",
+ "source_sha256": "e28aeb30b488315b2c433b69ec8c805d8029d04593412387a868355619bef473",
+ "summary": "Eine von der Community komprimierte LookAtMyQuant-Variante von Qwen4-35B-A3B (Paket 14.7 GB) nutzt Auslagerung auf die Festplatte, In-Memory-Haltung häufiger Experten, gemischte Präzision bei der Komprimierung und zusätzliche Destillation, um bei etwa 3.5 GB RAM Spitzenwert zu liegen. Der Autor meldete 85 Prozent, 2 Prozentpunkte unter dem vollen Modell, bei rund 20x niedrigerem Speicherverbrauch. Eine unabhängige Prüfung dieses Ergebnisses liegt noch nicht vor.",
+ "title": "Komprimierter Qwen4-35B-A3B-Build von LookAtMyQuant zielt auf 3.5 GB Spitzen-RAM",
+ "translated_at": "2026-12-23",
+ "translation": "machine"
+}

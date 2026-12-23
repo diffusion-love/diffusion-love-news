@@ -1,0 +1,11 @@
+{
+ "id": "n-5f1eb2c0dd",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Sirva los pesos FP8 oficiales con vLLM para cargas de varias solicitudes en las que el rendimiento por lotes es la prioridad (medido en 1647 tokens/s con 16 solicitudes concurrentes).\n\nEjecute los puntos de control GGUF Q5_K_M en llama.cpp para la inferencia local de un solo usuario cuando se necesiten herramientas GGUF, teniendo en cuenta que la velocidad con un solo flujo es menor que la de Qwen3.6 Q5.\n\nUse el paquete comprimido de LookAtMyQuant con descarga a disco y caché en memoria para los expertos frecuentes, con el fin de ejecutar Qwen4-35B-A3B con un pico de RAM de unos 3.5 GB en hardware limitado.\n\nUse vLLM con los pesos FP8 oficiales en lugar de GGUF de llama.cpp al servir solicitudes concurrentes, ya que el rendimiento FP8 por lotes con 16 solicitudes alcanzó casi el doble del mejor resultado GGUF.\n\nEvalúe la calidad de las respuestas y de las tareas de agente por separado de las mediciones de velocidad antes de elegir una cuantización o un motor de inferencia, porque los benchmarks solo de rendimiento no verifican la calidad de la salida.\n\nCompare las matrices de motores (vLLM, llama.cpp, Strata), los niveles de hardware GPU o Apple Silicon y las familias de cuantización antes de fijar un perfil de despliegue.",
+ "source_sha256": "e28aeb30b488315b2c433b69ec8c805d8029d04593412387a868355619bef473",
+ "summary": "Una variante de Qwen4-35B-A3B comprimida por la comunidad con LookAtMyQuant (paquete de 14.7 GB) usa descarga a disco, retención en memoria de los expertos frecuentes, compresión de precisión mixta y destilación adicional para alcanzar un pico de unos 3.5 GB de RAM. Su autor informó de una puntuación de 85 por ciento, 2 puntos porcentuales por debajo del modelo completo, con un uso de memoria unas 20 veces menor; todavía no hay una verificación independiente de esa puntuación.",
+ "title": "La versión comprimida LookAtMyQuant de Qwen4-35B-A3B apunta a un pico de 3.5 GB de RAM",
+ "translated_at": "2026-12-23",
+ "translation": "machine"
+}
