@@ -18,6 +18,7 @@ news/
 ├── _organizations.json   # organization_slug → company news + owned projects
 ├── _aliases.json         # canonical_family ← [slug_aliases, ...]
 ├── all.json              # full bundle: { schema_version, total, records: [...] }
+├── _tasks.json           # { schema, model, total, items: { news_id: [task, ...] } }, see below
 ├── _community.json       # derived: { schema, total, works: [...] } of community/, newest first
 ├── _published.json       # derived from git history: publish day, change day, per-language change day
 ├── community/
@@ -32,6 +33,14 @@ news/
         ├── _index.json        # derived: id → {title, translated_at, fresh}
         └── n-{10-char-hex}.json   # one record per item and language
 ```
+
+### Tasks
+
+`_tasks.json` (`diffusion-love/news-tasks/1`) says what a reader would use the announced thing for:
+`generate`, `edit`, `upscale`, `video`, `train`, `control`, `animation`, `audio`, `speed`, `3d`. The
+news pipeline's model names the tasks from the item's title and summary, so an entry can be wrong; an
+empty list means "asked, no task". An item that is not listed has not been asked yet. The file is not
+built by `scripts/build_news.py` and never changes an item.
 
 ### Community works
 
