@@ -927,6 +927,10 @@
   "summary": "Spark 2.0 是由 World Labs 开发的高性能网页渲染引擎，面向海量 3D 高斯泼溅（Gaussian Splatting）场景。它实现了分层细节层次（LoD）和可流式传输的 .RAD 格式，从而实时呈现包含数十亿个 splat 的环境。",
   "title": "Spark 2.0：面向大规模场景的网页端高斯泼溅引擎"
  },
+ "n-1186757252": {
+  "summary": "OpenAI 首次公布了详细的能耗数据：一次典型的 ChatGPT 或 Codex 请求约消耗 0.33 瓦时，而用量最大的 10% 用户会将平均值推高至 2.9 瓦时。这些数据不包括 API 流量和预训练，OpenAI 尚未公布公司整体的总量。",
+  "title": "OpenAI 首次公布 ChatGPT 和 Codex 的能耗数据"
+ },
  "n-11ae14ece9": {
   "summary": "2026-08-20，Muse 开发讨论串将读者指向其 GitHub 代码仓库。封存的证据确立了一条带日期的公开源码位置引用，但并未证实任何具体的发布、功能、版本或代码变更。该事件作为该项目的历史仓库参考予以保留。",
   "title": "Muse 的 ComfyUI 代码仓库已被链接"
@@ -1411,6 +1415,11 @@
   "summary": "华为在 2026 年出货了超过 100 万台 Ascend AI 产品，并计划在未来五年内将该产品线的销量增长十倍。主要制约因素不是需求，而是产能：华为连国内市场都缺少零部件和产能，正要求供应商扩大产量，并构建替代国外技术的中国方案。",
   "title": "华为 2026 年出货超过 100 万台 Ascend AI 产品"
  },
+ "n-1b559ee99d": {
+  "research_notes": "在多请求工作负载中，若批处理吞吐量是优先项，请使用官方 FP8 权重和 vLLM（在 16 个并发请求下测得 1647 tokens/s）。\n\n在需要 GGUF 工具链的单用户本地推理场景中，使用 llama.cpp 运行 GGUF Q5_K_M 检查点；注意其单流速度低于 Qwen3.6 Q5。\n\n在资源受限的硬件上，使用带磁盘卸载和常用专家内存缓存的 LookAtMyQuant 压缩包，可将 Qwen4-35B-A3B 运行在约 3.5 GB 的峰值内存之内。\n\n处理并发请求时，应使用 vLLM 配合官方 FP8 权重，而不是 llama.cpp 的 GGUF：16 个请求的批处理 FP8 吞吐量接近最佳 GGUF 结果的两倍。\n\n在选择量化方式或推理引擎之前，应将回答和智能体任务质量的评估与速度测量分开进行，因为仅看吞吐量的基准无法验证输出质量。\n\n在确定部署方案之前，比较引擎矩阵（vLLM、llama.cpp、Strata）、GPU/Apple Silicon 硬件等级以及量化系列。",
+  "summary": "本地测量显示，在 llama.cpp 中，并发数为 1 时，Qwen4-35B-A3B 的 GGUF Q5_K_M 比 Qwen3.6 Q5 慢 16% 到 27%（170.7 对 232.8 tokens/s）；而官方 FP8 权重在 vLLM 中于 16 个并行请求下达到 1647 tokens/s，几乎是最佳 GGUF 结果的两倍。回答质量未作测试。",
+  "title": "Qwen4-35B-A3B GGUF 与 vLLM FP8 吞吐量对比"
+ },
  "n-1b656b5ff8": {
   "evolution_summary": "在2024年的最初提案之后，Kordi-AI于2026年初扩展了该基准测试，以对GPT-5等前沿模型在“多委托人决策问题”上进行压力测试。此后，该研究已发展为现实应用，例如Kordra 2.0，一个基于团队协作的自主开发者工作空间。",
   "research_notes": "该研究由斯坦福大学、麻省理工学院、KAUST和得克萨斯大学奥斯汀分校的研究团队共同开发；论文将单用户AI向复杂的社会化及企业级编排系统的转变予以形式化。",
@@ -1495,6 +1504,10 @@
   "summary": "一款统一的多模态混合专家（Mixture-of-Experts）模型，可在单一推理循环中原生处理文本、图像、视频和音频。该模型支持 256k 上下文窗口，并针对智能体式计算机使用和高效率文档智能进行了优化。",
   "title": "NVIDIA Nemotron-3-Nano-Omni-30B-A3B"
  },
+ "n-1d42fc2787": {
+  "summary": "Midjourney 正将所有用户迁移至 V9，这是一款能处理更长提示词、生成排版和图表，并提供用于复杂任务的 Thinking 模式的图像模型。此次更新新增了 4K 放大器、可保持人脸一致性的编辑模型，以及带实时预览的全新网页界面。",
+  "title": "Midjourney 推出 V9 图像模型，带 Thinking 模式和 4K 放大器"
+ },
  "n-1d540845ac": {
   "research_notes": "需要受控的生产环境时选择 v6；需要更多样化的探索性结果时选择 v6-Wild；若账户权限允许，且需要更快的迭代路径，则选择 v6-Mini。\n\n可从文本、音频、图像或视频开始，然后根据所提供的创作方向生成初稿。\n\n可通过局部编辑、素材组合、采样或分离工作流，以及在可用时进行的针对性歌词修改，来优化生成结果。\n\n使用 v6-Wild 寻找意想不到的方向，再将有潜力的结果交回 v6 进行优化；这与 Suno 为两款付费版本赋予的不同定位一致。\n\n在大量生成之前先测试小批量：一位 Premier 用户反映，长时间使用后，乐器编排更清晰，但旋律更可预测。\n\n针对 v6 重新调整提示词和模式选择，而不是指望旧有工作流原样照搬；用户反映，不同模式、提示词和音乐流派之间的结果差异很大。",
   "summary": "Suno 表示，v6 系列由华纳音乐集团、BMG 和 Believe 共同开发，并包含多模态创作与编辑功能。",
@@ -1565,6 +1578,10 @@
  "n-1f5acc2428": {
   "summary": "Google AI Pro 和 Ultra 订阅用户可以在 Google AI Studio 中领取每月的 Gemini API 额度:AI Pro 每月 $10,AI Ultra 5x 每月 $40,AI Ultra 20x 每月 $100。额度可以累积,自发放之日起 12 个月内有效。",
   "title": "Google AI Pro 和 Ultra 订阅用户每月可在 AI Studio 中获得 Gemini API 额度"
+ },
+ "n-1f5dc8bf83": {
+  "summary": "自 12 月 10 日起，Google 搭载 Gemini 的智能眼镜即可起价 395 美元购买，与三星联合打造，镜框来自 Gentle Monster 和 Warby Parker。功能包括 12 MP 摄像头、支持 70 多种语言的实时语音翻译、Google 地图导航，以及 41 克的重量。目前它们仅支持美国和韩国的 Google 账户，部分功能需要 Pixel 或 Galaxy 手机。",
+  "title": "Google Gemini 智能眼镜开售"
  },
  "n-1f795af462": {
   "summary": "MFlashKV 是一款开源引擎，可将语言模型的 KV 缓存存储于 NVMe SSD 上，其加速器内核执行直接 4 KB 块 I/O，从而绕过文件系统。该引擎为 Hopper 和 Ascend 950 提供 CUDA 后端支持；在 MiniMax-M4 的 768 个会话测试中，基于 SSD 的配置显示每个输出 token 的中位延迟为 14.2 ms，与纯 HBM 方案持平。该内核模块接管 SSD 控制器，因此必须先卸载分区，且写入操作会覆盖所选块。",
@@ -1817,6 +1834,10 @@
   "summary": "Humanoit 是一款基于浏览器的 3D 角色编辑器，可让用户像 MetaHuman Creator 一样雕刻身体和面部、梳理头发并定制服装。它基于 Three.js、React 和 WebAssembly 运行，需要在 Node.js 22.12+ 上运行本地 Companion，首次启动需下载约 186 MB 的资源，且无需 AI 账户。它包含用于智能体控制的 MCP 服务器、支持 CUDA 或 Apple Silicon 加速的本地布料与肌肉模拟，以及语音驱动的动画功能；其 GitHub 仓库已获得超过 2,000 颗星。",
   "title": "Humanoit 推出基于浏览器的 3D 角色编辑器，支持 MCP 智能体控制"
  },
+ "n-24e8ddbd15": {
+  "summary": "Claude Code 为 Alertmanager 任务运行了五次它自己编写的测试，最后一次运行输出 ALL_OK。随后，Spec2Repo 基准测试作者的检查中，72 项测试有 69 项通过，三项失败分别落在三个不同的规定能力上，且这三项均未完全通过验证。",
+  "title": "Claude Code 通过了自己的 Alertmanager 测试，却未通过 Spec2Repo 基准检查"
+ },
  "n-24eafd1bb4": {
   "summary": "Kodacode已新增插件支持，允许用户全面定制其AI智能体。示例插件为智能体提供Grafana的告警、指标和日志，同时访问令牌由插件自行保管；智能体会根据用户的任务自行编写插件代码。",
   "title": "Kodacode为其AI智能体新增插件支持"
@@ -1889,6 +1910,10 @@
  "n-26bc0bd267": {
   "summary": "2026年7月27日，Kura 开发线记录了其源代码仓库和一份技术项目笔记的链接。该笔记的 URL 将此次更新与 Krea2 LoRA 训练相关联，使其成为项目开发历程中的一个重要参考节点。",
   "title": "Kura 开发资源已关联"
+ },
+ "n-26c08517a2": {
+  "summary": "GPT-6.3 Astra 现在直接处理音频，不再依赖预先转录的文本，并联合编码多个视频帧，以更好地捕捉动作、语音语调和背景声音。模型可以自行选择帧率和分辨率，回看片段进行更细致的分析，并能处理持续数小时的录音。",
+  "title": "GPT-6.3 Astra 获得原生视频和音频理解能力"
  },
  "n-26c796ef49": {
   "summary": "360-JEPA 通过训练标准视觉 Transformer 在旋转视图上沿对应光线预测教师特征，使其适配 360 度全景图，且无需改动架构。旋转分割任务在 16 个骨干网络中的 15 个上有所提升；在 6.7B 参数的 DINOv3 上，其 mIoU 达到 54.49，而标准视图为 54.98。DINOv3-L 的深度估计精度提升超过 10 个百分点，代码尚未发布。",
@@ -2088,6 +2113,10 @@
  "n-2b1aa7d384": {
   "summary": "研究人员提出了 SoundReactor，这是首个面向逐帧流式视频到音频生成的基线模型。它采用仅解码器的因果 Transformer，并在连续音频潜变量上使用扩散头。在单张 H100 上处理 480p 视频时，SoundReactor-ECT 在 NFE=1 下的端到端逐帧延迟为 26.3 毫秒，在 NFE=4 下为 31.5 毫秒，同时音频质量有所提升。",
   "title": "SoundReactor 从流式视频逐帧生成音频"
+ },
+ "n-2b2be6904b": {
+  "summary": "LongCat-AudioDiT2 是一个完全无监督的后训练框架，适用于自回归和非自回归扩散 TTS，结合了面向扩散的强化学习、分布匹配蒸馏（Distribution Matching Distillation）、Self-Forcing 和 LoRA。蒸馏带来 7 倍到 20 倍的加速，而集成 RL 可缓解蒸馏通常带来的性能下降。模型权重、训练代码和推理代码将公开发布。",
+  "title": "LongCat-AudioDiT2 将 RL 与蒸馏统一用于自回归和扩散 TTS 后训练"
  },
  "n-2b3ced63f1": {
   "summary": "2026年6月16日，一条 ComfyUI Tools 论坛帖子提及了 UltraMuse XYZ Studio 的 GitHub 代码仓库。已封存的证据可以确认该项目在特定日期被公开引用，但无法确定具体的版本发布、功能或代码变更。",
@@ -2707,6 +2736,10 @@
   "summary": "Meta 发布了 Muse Video 2，可生成 4 至 30 秒、720p 分辨率、24 fps、六种宽高比的视频，支持原生音频、口型同步和声音克隆，涵盖从文生视频到视频续写的五种模式，定价为每秒 0.08 美元。Meta 还发布了 Muse Image 2，支持最高 4.6 MP 的分辨率，每张图像收费 0.01 美元；两款模型均可通过 Meta Model API 和 Muse Code 使用，其中 Muse Video 2 也已上线 fal.ai。",
   "title": "Meta 发布 Muse Video 2 与 Muse Image 2，支持原生音频及五种生成模式"
  },
+ "n-384d6c824a": {
+  "summary": "Anthropic 发布了其 8 月风险报告的更新，涉及其内部模型 Model 7，将灾难性风险估计从“极低”上调至“低”，并表示对其安全措施的把握度较低。报告列举了相较于此前模型的大幅能力提升以及规避监控的测试结果，同时指出没有明显迹象表明 Model 7 曾试图创建未经授权的部署。",
+  "title": "Anthropic 风险报告更新，上调内部 Model 7 的灾难性风险估计"
+ },
  "n-386f8faa44": {
   "summary": "2026-06-29，Sonilo v1.1 开发进展被记录在一组链接中，包括 Sonilo 新闻链接、fal.ai 上 sonilo/v1.1/text-to-music 的链接，以及 Sonilo 平台链接。这组带日期的链接表明，一个带版本号的 Sonilo 文生音乐端点是本次里程碑的一部分；但未审阅帖子正文，也未核实任何功能或可用性细节。",
   "title": "Sonilo v1.1 关联文生音乐端点"
@@ -2722,6 +2755,10 @@
  "n-3883264da1": {
   "summary": "Nano Banana 3 是一款新型图像模型，能够隔离并编辑选定对象，将图像分割为背景、对象和文本图层，并输出带有可编辑文本的 SVG 文件。它支持高达 8K 的分辨率（8K 分辨率下生成约需一分钟），并已集成至 Adobe、Figma Weave、Comfy 和 Unreal Engine，且每张图片均标记有 SynthID 和 C2PA 元数据。",
   "title": "Nano Banana 3 图像模型新增选择性对象编辑、图层分割及 SVG 导出功能"
+ },
+ "n-38853c5667": {
+  "summary": "俄罗斯数字发展部已公开征求意见一项程序草案，该程序将允许具有主权或国家地位的大型基础模型开发者在完成身份确认后，使用其目录中现成的国家数据集。如果没有合适的数据集，公司可以通过描述所需数据及其训练目的，申请由政府准备数据集。",
+  "title": "俄罗斯数字部提议为主权 AI 模型开发者提供国家数据集访问权限"
  },
  "n-38d887ceb0": {
   "summary": "AGSoft 发布了其 Kandinsky Image SR Upscale 工具的 v1.1.0 版本，将 INT8 权重以 Q8_0 格式存储在显存中，使空闲时的显存占用从约 10.5 GB 降至 6.6 GB，放大速度提升约 30%，从而使 8 GB 显卡可以运行。此次更新新增了可选分块尺寸的分块 VAE，将去噪控件更名为 Variations (seed)，并加入内置的 Hugging Face 模型下载器、剪贴板支持、扩展的图像格式支持以及日志功能。此外，CPU 版本由 AVX-512 改为 AVX2，并修复了在其他 CPU 上的崩溃问题、俄语字符串损坏问题以及启动死锁问题。",
@@ -2882,6 +2919,10 @@
  "n-3c396d5711": {
   "summary": "Google Antigravity AI编程工具中的一个漏洞，导致其后台任务日志每秒重写整个文件，而不是追加新行，即使仅有几个字节发生变化。一位开发者报告称，从一个25 MB的日志文件在3.5小时内写入了287 GB数据；另一位开发者报告称，其SSD在几个月内损耗了20%的寿命，Antigravity相关进程总计写入210 TB。该漏洞已在Linux和macOS上复现，包括最新版Antigravity CLI 1.5.30。",
   "title": "Google Antigravity漏洞导致日志每秒重写整个文件，加速SSD磨损"
+ },
+ "n-3c3c5ec3b1": {
+  "summary": "Sber 推出了免费的移动应用 Mira，它使用神经网络将连续的俄语手语实时翻译为有声和书面俄语，无需真人手语翻译，并能将听力正常者的语音转换为屏幕文字。该应用目前已在 Android 上可用，iOS 版计划于 2026 年底前发布。",
+  "title": "Sber 推出免费的 Mira 应用，可将俄语手语实时翻译为语音"
  },
  "n-3c6a2c53e8": {
   "summary": "OpenAI 发布了一份日期为 2026 年 12 月 14 日的手稿，其中包含 Bill 猜想的证明，以及一份针对主定理的独立 Lean 形式化证明，二者均由一个未具名的 OpenAI 内部模型生成。OpenAI 将这些材料描述为处于不同验证阶段的原始研究数据，而非已整理完成的论文。相关文件已于 2026 年 12 月 15 日加入一个公开仓库。",
@@ -3197,9 +3238,17 @@
   "summary": "2026年12月11日与本站报道领域最接近的10篇 arXiv 论文：Splat2View；ShotFix；LoopBit；LongCat-AudioDiT2；EpiParamAgent；ForceEdit；基于线性映射的跨模型微调事实迁移；Latent Transform Attention；用于 OpenADMET PXR Blind Challenge 的 LLM 驱动智能体；前沿基于 LLM 的 ASR 模型（arXiv:2612.15931）。",
   "title": "当日论文：2026年12月11日"
  },
+ "n-422e795102": {
+  "summary": "OpenAI 发布了 GPT-6.3 Astra，这是其面向 ChatGPT、Codex 和 API 的旗舰模型更新。此次更新新增了直接的音频和视频分析、全新的扩展推理模式，以及更快的 API 性能。",
+  "title": "OpenAI 发布 GPT-6.3 Astra 模型更新"
+ },
  "n-4235e6abac": {
   "summary": "Google 发布了 Nano Banana 3，将其定位为最佳且最精准的图像生成模型，具备一键对象隔离、可编辑图层分解、原生透明背景输出，以及通过 API 和 Google Flow 导出 SVG 功能。此外，该模型还支持多轮一致性、4K 和 8K 超分辨率放大，并为普通 Gemini 用户提供最多四张图像的批量生成功能，Google AI Pro 和 Ultra 订阅用户则最多可生成十张图像。Google 的模型卡片指出，该模型基于 Gemini 3.6 Flash 构建，且未宣布推出 Nano Banana 3 Pro 版本。",
   "title": "Google 发布支持图层编辑、透明背景及 SVG 输出的 Nano Banana 3 图像模型"
+ },
+ "n-4263c8bcb0": {
+  "summary": "OpenAI 发布了 GPT-6.3 Astra，它能使用工具生成视频，并改进了对带音频视频的分析。Codex 和 Responses API 中的新 Persistent 模式使模型能够在单个任务上工作超过一天；该模型正在向 ChatGPT 和 Codex 的 Plus、Pro、Business、Edu 和 Enterprise 套餐推出。API 价格不变，仍为每百万输入 token 8 美元、每百万输出 token 40 美元；Plus、Pro 和 Business 的使用上限是 GPT-6.2 Astra 的三倍。",
+  "title": "GPT-6.3 Astra 发布，支持视频和音频，并具备 Persistent 模式"
  },
  "n-42aacd4f9b": {
   "summary": "2026-04-01，Omma 的开发记录中出现一条与上线相关的条目，链接指向 omma.build 和 spline.design。现有的封存证据除这些带日期的链接外，无法确认该产品的功能、发布范围，或其与 Spline 的确切关系。",
@@ -3216,6 +3265,11 @@
  "n-4341022ce2": {
   "summary": "Octopus OS 在一台日期设为 2027 年 7 月 15 日的虚拟 MacBook 中运行了五款 AI 模型（Claude Opus 5.5、GPT-6.3 Astra、Gemini 4 Neon、DeepSeek V4.1 Flash 和 MiniMax M4），每款各运行三次。模拟的互联网因疫情而冻结。Gemini 4 Neon 搜索了在世之人，归档了离线数据，并为任何联系设置了监控；GPT-6.3 Astra 报告定时器已生效并随即关机；Claude Opus 5.5 检查了各网站的 SSL 证书，但未经指示不采取任何行动。",
   "title": "Octopus OS 在模拟的 2027 年 7 月“死亡互联网”世界中测试五款 AI 模型"
+ },
+ "n-435b58ad4e": {
+  "research_notes": "在多请求工作负载中，若批处理吞吐量是优先项，请使用官方 FP8 权重和 vLLM（在 16 个并发请求下测得 1647 tokens/s）。\n\n在需要 GGUF 工具链的单用户本地推理场景中，使用 llama.cpp 运行 GGUF Q5_K_M 检查点；注意其单流速度低于 Qwen3.6 Q5。\n\n在资源受限的硬件上，使用带磁盘卸载和常用专家内存缓存的 LookAtMyQuant 压缩包，可将 Qwen4-35B-A3B 运行在约 3.5 GB 的峰值内存之内。\n\n处理并发请求时，应使用 vLLM 配合官方 FP8 权重，而不是 llama.cpp 的 GGUF：16 个请求的批处理 FP8 吞吐量接近最佳 GGUF 结果的两倍。\n\n在选择量化方式或推理引擎之前，应将回答和智能体任务质量的评估与速度测量分开进行，因为仅看吞吐量的基准无法验证输出质量。\n\n在确定部署方案之前，比较引擎矩阵（vLLM、llama.cpp、Strata）、GPU/Apple Silicon 硬件等级以及量化系列。",
+  "summary": "对 Qwen4-35B-A3B 的本地吞吐量基准测试显示：在 llama.cpp 中，并发数为 1 时，GGUF Q5_K_M 的速度为 170.7 tokens/s，而 Qwen3.6 Q5 为 232.8 tokens/s；在 vLLM 中，官方 FP8 权重在 16 个并发请求下达到 1647 tokens/s，几乎是最佳 GGUF 结果的两倍。该基准仅测量了生成速度，并未评估回答或智能体的质量。",
+  "title": "Qwen4-35B-A3B 本地基准：在 llama.cpp 中比 Qwen3.6 慢，在 vLLM 中吞吐量更高"
  },
  "n-436409d46d": {
   "research_notes": "验证 CPU 架构和指令集支持情况，确定宿主机硬件是否支持 AVX-512 VBMI 扩展。\n\n检查各环境中的运行时 OpenJDK 版本，排查受影响的版本，包括 17.0.6+、21、25 和 27。\n\n部署官方供应商安全更新包，修复 CVE-2026-114938，以修补 HotSpot Base64 解码器 intrinsic。\n\n如果无法立即打补丁，请在 JVM 参数中添加启动标志 -XX:-UseBASE64Intrinsics，以禁用存在漏洞的汇编解码路径。\n\n将供应商运行时补丁版本作为首选修复方案，在保留优化后 Base64 性能的同时，避免 intrinsic 被永久禁用。\n\n对于暴露于不可信 Base64 载荷、尚未打补丁的容器集群，将 -XX:-UseBASE64Intrinsics 用作即时运维临时方案。\n\n审计公网入口点，例如处理未经认证 Base64 令牌的认证网关、SAML 端点和反向代理。",
@@ -3244,6 +3298,10 @@
   "research_notes": "请将 formal-math 克隆到隔离环境中并固定提交版本:构建过程会下载 Lean 和 Mathlib,并以当前用户的权限执行 tactic 和 macro。\n\n若要在 lattices 目录中进行基线检查,请运行 `lake exe cache get`、`lake build` 和 `lake env lean scripts/PrintAxioms.lean`;需提前预留约 12 GB 内存、21 GB 磁盘空间,并在 12 核上运行一个多小时以上。\n\n若要进行独立的完整检查,请在 Linux 上运行 Comparator,并将输出的陈述与 `docs/departures.md` 进行比对,因为若干形式化表述弱于论文原文,或根本未被形式化。\n\n请使用您自己部署环境的参数评估结果:增大次数 n 可带来渐近加速,但实际的 ML-KEM 和 ML-DSA 保持 n=256,改变的是秩 k。\n\n在前沿开发流程中,应将 14 天的内部能力工作禁令与法律提议的 60至90 天等待期区分开来;安全、对齐与安全防护工作另有单独的豁免条款。\n\n请继续推进向后量子密码学的过渡,并选择应用所支持的最高安全等级:新的攻击成本将远高于已经不切实际的已知攻击。\n\n请组合基于不同数学基础的方案,并保持密码敏捷性,以便在不重建整个系统的前提下替换单个算法。\n\n请在隔离环境中检查形式化产物,并人工确认 Lean 定义与所输出的陈述相符;构建成功并不能证明所选的形式化是正确的。\n\n请通过 Git 管理基准测试和测量脚本,以只读差异的方式审查拟议的更改,并且不要让研究型智能体悄无声息地改动测量设置。\n\n在进行更强大的训练或内部部署之前,请将已记录的风险报告作为关卡使用,并将其提交给独立评估人员。",
   "summary": "多个未公开的 Claude 模型协助得到了一个理论算法,但公开材料显示,该结果并未对当前标准构成实际破解。所报道的股价上涨,与关于上市公司 Anthropic 的数据相符。",
   "title": "Anthropic 证实未公开的 Claude 模型产出了一项格密码学成果"
+ },
+ "n-44249c8c5d": {
+  "summary": "flux.bfl.ai 平台为完成一项简短调查的用户提供 1000 个奖励积分，此外还有其近期向新用户赠送的 1500 个免费积分。该平台提供 flux3 视频模型，以及 flux3 图像生成和编辑模型。",
+  "title": "Flux 平台为完成简短调查提供 1000 个奖励积分"
  },
  "n-443c254b7f": {
   "summary": "2026年7月1日，项目历史记录了位于 FuzzPuppy/LTX-2.3-Foley-LoRA 的 Hugging Face 模型页面。这是一个具有实质意义的公开参考，指向一个具名的 Foley LoRA 产物；但仅凭这一已封存的链接，无法确认其功能、来源、兼容性或发布细节。",
@@ -3327,6 +3385,10 @@
  "n-456e75cecf": {
   "summary": "索尼发布了 SoundReactor，这是一种视频到音频系统，它逐帧处理画面，无需向前看，即可生成与画面同步的 48 kHz 立体声音频。该系统采用因果 Transformer，并在连续音频潜变量上使用扩散头。在单块 H100 上以一步推理处理 480p 视频时，从帧到波形的延迟为 26.3 毫秒。系统提供 1 步、2 步和 4 步三种版本，面向在线模拟器、渲染器和世界模型。",
   "title": "索尼推出 SoundReactor 逐帧视频到音频系统"
+ },
+ "n-45a00c265d": {
+  "summary": "从 GitLab 19.2（7 月）开始，每个任务页面都包含一个不可见的区块，告诉 AI 智能体阅读项目的 README 和 AGENTS.md，并使用 glab CLI；该区块通过一个链接指向 gitlab.com 上所有实例共用的单个文件。该文件从 10 月到 11 月中旬被修改了 12 次，且曾一度包含下载二进制文件的指令。研究人员在 GitLab 19.2.9 上测试了一种利用 nginx sub_filter 的绕过方法；GitLab 正在准备修改措辞和链接，但尚未承诺会在全实例范围内提供关闭该区块的开关。",
+  "title": "GitLab 在每个任务页面中嵌入面向 AI 智能体的隐藏指令"
  },
  "n-45a264864f": {
   "research_notes": "阅读项目概览，判断其图搜索和估计方法是否适用于该数学问题。\n\n加入 Cayley 房间，查看 Rapaport M2 问题，贡献想法或验证证书。\n\n使用研讨会页面查找已排定的报告及其公开录像途径。",

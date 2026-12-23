@@ -1,0 +1,11 @@
+{
+ "id": "n-435b58ad4e",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "在多请求工作负载中，若批处理吞吐量是优先项，请使用官方 FP8 权重和 vLLM（在 16 个并发请求下测得 1647 tokens/s）。\n\n在需要 GGUF 工具链的单用户本地推理场景中，使用 llama.cpp 运行 GGUF Q5_K_M 检查点；注意其单流速度低于 Qwen3.6 Q5。\n\n在资源受限的硬件上，使用带磁盘卸载和常用专家内存缓存的 LookAtMyQuant 压缩包，可将 Qwen4-35B-A3B 运行在约 3.5 GB 的峰值内存之内。\n\n处理并发请求时，应使用 vLLM 配合官方 FP8 权重，而不是 llama.cpp 的 GGUF：16 个请求的批处理 FP8 吞吐量接近最佳 GGUF 结果的两倍。\n\n在选择量化方式或推理引擎之前，应将回答和智能体任务质量的评估与速度测量分开进行，因为仅看吞吐量的基准无法验证输出质量。\n\n在确定部署方案之前，比较引擎矩阵（vLLM、llama.cpp、Strata）、GPU/Apple Silicon 硬件等级以及量化系列。",
+ "source_sha256": "b8fcf2502befaf69b4cc1c762e04e02d7296383e4547805e1361a88575f16150",
+ "summary": "对 Qwen4-35B-A3B 的本地吞吐量基准测试显示：在 llama.cpp 中，并发数为 1 时，GGUF Q5_K_M 的速度为 170.7 tokens/s，而 Qwen3.6 Q5 为 232.8 tokens/s；在 vLLM 中，官方 FP8 权重在 16 个并发请求下达到 1647 tokens/s，几乎是最佳 GGUF 结果的两倍。该基准仅测量了生成速度，并未评估回答或智能体的质量。",
+ "title": "Qwen4-35B-A3B 本地基准：在 llama.cpp 中比 Qwen3.6 慢，在 vLLM 中吞吐量更高",
+ "translated_at": "2026-12-23",
+ "translation": "machine"
+}

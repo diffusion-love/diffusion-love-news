@@ -1,0 +1,11 @@
+{
+ "id": "n-435b58ad4e",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Offizielle FP8-Gewichte mit vLLM für Workloads mit mehreren Anfragen bereitstellen, wenn der Batch-Durchsatz Vorrang hat (gemessen: 1647 tokens/s bei 16 gleichzeitigen Anfragen).\n\nGGUF-Q5_K_M-Checkpoints in llama.cpp für lokale Inferenz eines einzelnen Nutzers betreiben, wenn GGUF-Werkzeuge nötig sind; die Geschwindigkeit eines einzelnen Streams liegt dabei unter der von Qwen3.6 Q5.\n\nDas komprimierte Paket von LookAtMyQuant mit Auslagerung auf die Festplatte und In-Memory-Caching häufig genutzter Experten einsetzen, um Qwen4-35B-A3B auf begrenzter Hardware mit etwa 3.5 GB Spitzen-RAM zu betreiben.\n\nFür gleichzeitige Anfragen vLLM mit offiziellen FP8-Gewichten statt llama.cpp mit GGUF nutzen, denn der FP8-Batch mit 16 Anfragen erreichte fast das Doppelte des besten GGUF-Ergebnisses.\n\nAntwort- und Agentenqualität getrennt von Geschwindigkeitsmessungen bewerten, bevor eine Quantisierung oder eine Inferenz-Engine gewählt wird, denn reine Durchsatz-Benchmarks prüfen die Ausgabequalität nicht.\n\nEngine-Matrizen (vLLM, llama.cpp, Strata), Hardware-Stufen für GPU und Apple Silicon sowie Quantisierungsfamilien vergleichen, bevor ein Bereitstellungsprofil festgelegt wird.",
+ "source_sha256": "b8fcf2502befaf69b4cc1c762e04e02d7296383e4547805e1361a88575f16150",
+ "summary": "Ein lokaler Durchsatz-Benchmark von Qwen4-35B-A3B meldete 170.7 tokens/s für GGUF Q5_K_M in llama.cpp bei Parallelität 1, gegenüber 232.8 tokens/s für Qwen3.6 Q5, sowie 1647 tokens/s für die offiziellen FP8-Gewichte in vLLM bei 16 gleichzeitigen Anfragen. Der Benchmark maß nur die Generierungsgeschwindigkeit und prüfte weder die Qualität der Antworten noch die von Agenten.",
+ "title": "Qwen4-35B-A3B lokal im Benchmark: langsamer als Qwen3.6 in llama.cpp, höherer Durchsatz in vLLM",
+ "translated_at": "2026-12-23",
+ "translation": "machine"
+}

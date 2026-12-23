@@ -1,0 +1,11 @@
+{
+ "id": "n-435b58ad4e",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Sirva los pesos FP8 oficiales con vLLM para cargas de varias solicitudes en las que el rendimiento por lotes es la prioridad (medido en 1647 tokens/s con 16 solicitudes concurrentes).\n\nEjecute los puntos de control GGUF Q5_K_M en llama.cpp para la inferencia local de un solo usuario cuando se necesiten herramientas GGUF, teniendo en cuenta que la velocidad con un solo flujo es menor que la de Qwen3.6 Q5.\n\nUse el paquete comprimido de LookAtMyQuant con descarga a disco y caché en memoria para los expertos frecuentes, con el fin de ejecutar Qwen4-35B-A3B con un pico de RAM de unos 3.5 GB en hardware limitado.\n\nUse vLLM con los pesos FP8 oficiales en lugar de GGUF de llama.cpp al servir solicitudes concurrentes, ya que el rendimiento FP8 por lotes con 16 solicitudes alcanzó casi el doble del mejor resultado GGUF.\n\nEvalúe la calidad de las respuestas y de las tareas de agente por separado de las mediciones de velocidad antes de elegir una cuantización o un motor de inferencia, porque los benchmarks solo de rendimiento no verifican la calidad de la salida.\n\nCompare las matrices de motores (vLLM, llama.cpp, Strata), los niveles de hardware GPU o Apple Silicon y las familias de cuantización antes de fijar un perfil de despliegue.",
+ "source_sha256": "b8fcf2502befaf69b4cc1c762e04e02d7296383e4547805e1361a88575f16150",
+ "summary": "Un benchmark local de rendimiento de Qwen4-35B-A3B informó de 170.7 tokens/s para GGUF Q5_K_M en llama.cpp con concurrencia 1, frente a 232.8 tokens/s de Qwen3.6 Q5, y de 1647 tokens/s para los pesos FP8 oficiales en vLLM con 16 solicitudes concurrentes. El benchmark midió solo la velocidad de generación y no evaluó la calidad de los agentes ni de las respuestas.",
+ "title": "Benchmarks locales de Qwen4-35B-A3B: más lento que Qwen3.6 en llama.cpp, mayor rendimiento en vLLM",
+ "translated_at": "2026-12-23",
+ "translation": "machine"
+}
