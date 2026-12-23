@@ -1249,6 +1249,27 @@ def aggregate_domains(items: list[dict[str, Any]]) -> list[dict[str, str]]:
     return [by_slug[slug] for slug in sorted(by_slug)]
 
 
+def shared_link_value(url: str, field: str, links: list[dict[str, Any]]) -> Any:
+    """The one value of `field` for a URL several items link to, or None.
+
+    `status` is what the last look at the page found, and `unverified` means nobody looked, so the
+    newest look wins. `reference` is the kind given to a host nobody named, so a named kind wins.
+    Any other disagreement is still an error. Same rule as the pipeline's feed builder.
+    """
+    stated = [link for link in links if link.get(field) is not None]
+    if field == "status":
+        looked = [link for link in stated if link[field] != "unverified"] or stated
+        # stable sort: on equal or missing dates the later item wins
+        newest = sorted(looked, key=lambda link: link["verified_at"] or "")
+        return newest[-1][field] if newest else None
+    values = {json.dumps(link[field], ensure_ascii=False, sort_keys=True): link[field] for link in stated}
+    if field == "kind" and len(values) > 1:
+        values.pop('"reference"', None)
+    if len(values) > 1:
+        raise ContractError(f"link {url!r} has conflicting non-null {field!r} metadata")
+    return next(iter(values.values()), None)
+
+
 def aggregate_links(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
     by_url: dict[str, list[tuple[str, dict[str, Any]]]] = defaultdict(list)
     for item in sorted(items, key=chronological_key):
@@ -1260,17 +1281,9 @@ def aggregate_links(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
         occurrences = by_url[url]
         shared: dict[str, Any] = {}
         for field in LINK_SHARED_METADATA_FIELDS:
-            values = {
-                json.dumps(link[field], ensure_ascii=False, sort_keys=True): link[field]
-                for _, link in occurrences
-                if link.get(field) is not None
-            }
-            if len(values) > 1:
-                raise ContractError(
-                    f"link {url!r} has conflicting non-null {field!r} metadata"
-                )
-            if values:
-                shared[field] = next(iter(values.values()))
+            value = shared_link_value(url, field, [link for _, link in occurrences])
+            if value is not None:
+                shared[field] = value
 
         verified_at = [
             link["verified_at"]

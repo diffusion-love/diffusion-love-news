@@ -178,6 +178,16 @@ class NewsContractTest(unittest.TestCase):
         with self.assertRaisesRegex(build_news.ContractError, "conflicting non-null 'kind'"):
             build_news.aggregate_links([left, right])
 
+    def test_link_status_is_the_newest_look_and_a_named_kind_wins(self):
+        older = self.item("n-4444444444", "2026-05-01", "Link Test")
+        newer = self.item("n-5555555555", "2026-12-20", "Link Test")
+        older["links"] = [{**self.link("code", False, "2026-05-01T00:00:00Z"), "status": "live"}]
+        newer["links"] = [{**self.link("reference", True, "2026-12-20T00:00:00Z"), "status": "unverified"}]
+
+        link = build_news.aggregate_links([older, newer])[0]
+
+        self.assertEqual((link["status"], link["kind"]), ("live", "code"))
+
     def test_link_preserves_contextual_primary_and_verification_metadata(self):
         older = self.item("n-6666666666", "2026-01-01", "Link Test")
         newer = self.item("n-7777777777", "2026-01-02", "Link Test")
