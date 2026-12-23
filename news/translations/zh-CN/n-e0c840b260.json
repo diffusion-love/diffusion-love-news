@@ -1,0 +1,11 @@
+{
+ "id": "n-e0c840b260",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "在使用本地硬件之前，先通过官方 Hugging Face Space 演示直接在浏览器中试用该流程。\n\n在 Linux 上克隆官方 GitHub 仓库，并按照仓库说明设置 Python 环境。\n\n在 FAIR Noncommercial Research License 下下载 Grog3D 模型权重（包括 ss_flow、geo_flow、可选的 tex_flow，以及冻结的 VGGT-Omega 和 TRELLIS.2 组件）。\n\n提供一张或多张未标定位姿的 RGB 图像或视频帧，用 VGGT-Omega 估计相机位姿和点云，并生成 .ply 网格（位于第一帧相机坐标系中）或可选的带 PBR 贴图的 .glb 文件。\n\n在为本地高显存 GPU 基础设施投入资源之前，先使用托管的 Hugging Face Space 演示检查示例视角上的场景补全质量。\n\n为获得最可靠的点云定位，请提供分辨率一致、范围有限的室内或中等尺度场景的 RGB 图像或视频帧；无界的户外场景若包含天空或远处背景，则缺乏几何锚点。\n\n在将模型权重或生成的资产集成到任何工作流之前，请先核实是否符合 FAIR Noncommercial Research License。",
+ "source_sha256": "32a46608a8aea4c8e9c30310ca2ec3b52ef76d210b368376b3d4041a85fff405",
+ "summary": "Grog3D 是来自 Meta Reality Labs 与加州大学圣地亚哥分校的稀疏视角 3D 场景生成系统，仅使用合成数据训练，即可泛化到真实的室内和室外拍摄。它将前馈重建与 TRELLIS.2 稀疏体素生成相衔接，使可见表面保持与输入照片一致，同时合成被遮挡的区域。限制：非商业许可和高内存硬件要求限制了部署。结论：适用于学术原型设计和资产研究，在标准前馈模型得到的重建不完整时，它能够补足。",
+ "title": "Grog3D 项目页面详述在多项基准上以合成数据训练的场景补全能力",
+ "translated_at": "2026-12-23",
+ "translation": "machine"
+}

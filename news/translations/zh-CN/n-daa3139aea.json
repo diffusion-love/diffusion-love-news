@@ -1,0 +1,11 @@
+{
+ "id": "n-daa3139aea",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "在使用本地硬件之前，先通过官方 Hugging Face Space 演示直接在浏览器中试用该流程。\n\n在 Linux 上克隆官方 GitHub 仓库，并按照仓库说明设置 Python 环境。\n\n在 FAIR Noncommercial Research License 下下载 Grog3D 模型权重（包括 ss_flow、geo_flow、可选的 tex_flow，以及冻结的 VGGT-Omega 和 TRELLIS.2 组件）。\n\n提供一张或多张未标定位姿的 RGB 图像或视频帧，用 VGGT-Omega 估计相机位姿和点云，并生成 .ply 网格（位于第一帧相机坐标系中）或可选的带 PBR 贴图的 .glb 文件。\n\n在为本地高显存 GPU 基础设施投入资源之前，先使用托管的 Hugging Face Space 演示检查示例视角上的场景补全质量。\n\n为获得最可靠的点云定位，请提供分辨率一致、范围有限的室内或中等尺度场景的 RGB 图像或视频帧；无界的户外场景若包含天空或远处背景，则缺乏几何锚点。\n\n在将模型权重或生成的资产集成到任何工作流之前，请先核实是否符合 FAIR Noncommercial Research License。",
+ "source_sha256": "cf711351a9589876a6c99cf21d2d2cac171d1a35d0923d258481dce4d9740b67",
+ "summary": "Grog3D（3D Grounded Generation of Complete Scenes from Sparse Views）是 Meta Reality Labs 与加州大学圣地亚哥分校的研究成果，作者为 Chinmay Talegaonkar、Roman Shapovalov、Andrea Vedaldi 和 Tom Monnier。它将稀疏体素 3D 生成建立在 VGGT-Omega 点云之上，而不是仅限于孤立对象的生成。功能：从未标定位姿的照片中重建可见场景结构；通过三个 1.35B 流模型生成被遮挡的几何和可选的 PBR 材质（基础色、金属度、粗糙度）。限制：以非商业研究许可发布，本地运行需要高显存的 Linux GPU 硬件。结论：对测试有据可依的场景补全的研究人员有用，而商业用户仍受许可限制。",
+ "title": "Grog3D 将 VGGT-Omega 重建与 TRELLIS.2 流匹配生成相结合",
+ "translated_at": "2026-12-23",
+ "translation": "machine"
+}
