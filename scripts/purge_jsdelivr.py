@@ -31,6 +31,7 @@ CRITICAL_PATHS = (
     "news/_projects.json",
     "news/_published.json",
     "news/_tags.json",
+    "news/_tasks.json",
     "news/_years.json",
     "news/all.json",
 )
