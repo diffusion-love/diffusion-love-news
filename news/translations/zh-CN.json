@@ -7475,6 +7475,10 @@
   "summary": "随着 SpaceX 于 8 月收购该公司，Cursor 已更名为 Grok Build。该 IDE、云代理和第三方模型得以保留，而界面则从头重写，据称速度提升 3 至 10 倍，同时内存占用更低。代理窗口不再依赖 VS Code 内部机制，繁重任务在独立线程中运行，且该产品专为数十甚至数百个并行代理而设计。",
   "title": "SpaceX 收购后 Cursor 更名为 Grok Build"
  },
+ "n-98728d244c": {
+  "summary": "DreamLite2 是一个 0.39B 参数的混合 DiT 图像模型，是今年四月发布的第一版的后继版本。它在 iPhone 17 Pro 上仅用四步即可在不到两秒内生成 1024×1024 图像。同一模型可处理文生图、基于指令的编辑，以及合成 2–4 张图像；它在 ImgEdit 4.05、GEdit 7.40 和 MoI 0.72 上领先于参数量低于 1B 的模型，在生成方面落后于 Looped-DiT，但运行速度更快。",
+  "title": "DreamLite2：0.39B 参数图像模型，在 iPhone 17 Pro 上不到 2 秒生成 1024×1024 图像"
+ },
  "n-98748fda4d": {
   "research_notes": "为远程沙箱工作创建 Managed Agent 交互时，对于需要在初始请求结束后继续运行的任务，请设置 `background: true`，并保存返回的交互 ID，以便轮询、流式传输或重新连接。\n\n仅挂载任务所需的远程 MCP 服务器和内置工具；当本地业务逻辑必须在客户端执行时，则使用自定义函数。\n\n当可复现性、延迟或成本至关重要时，应显式选择或固定 Managed Agent 模型。7 月的默认模型是 Gemini 3.6 Flash，Flash-Lite 则是成本更低的选项。\n\n对于机器人，可将负责电机控制的低层 VLA 与 Gemini Robotics ER 2 搭配使用，由后者负责指令理解、任务规划、基于视频的进度跟踪以及工具调用。\n\n对于长时间运行的交互，应使用后台执行，而不是保持 HTTP 连接开启；同时保存交互 ID，并明确处理各类终止状态。\n\n可使用环境钩子在沙箱中对工具调用前后进行控制，例如阻止、代码检查或审计操作。\n\n应将 Flash Cyber 视为通过 CodeMender 使用的受限安全工作流，而非通用的补丁修复端点；其首次部署仅限于政府机构和可信合作伙伴。\n\n对于对吞吐量敏感的任务，可使用 Flash-Lite；但应将其成本与此前的 Flash-Lite 版本进行对比评估，而不要仅凭 Lite 这一名称就认定它是更便宜的运营选择。",
   "summary": "Gemini Robotics ER 2 可规划多步骤机器人任务，持续监控视频以跟踪进度并进行恢复，同时协调多个机器人。",
@@ -7672,6 +7676,10 @@
   "summary": "Vidu 发布了 Q4 Preview，这是一款旗舰视频模型，专注于富有表现力的演绎、电影级镜头运用和视觉特效，起价为每秒 $0.014。它支持最多 15 张图像参考和 3 段音频参考，并支持 2K/4K 输出。Vidu 同时提供新用户邀请码，并推出了为期 72 小时的积分促销活动。",
   "title": "Vidu Q4 Preview 旗舰视频生成器正式上线"
  },
+ "n-9b8ef0d0a6": {
+  "summary": "Cohere 发布了 Transcribe 2，这是两款采用 Apache 2.0 协议的开源语音识别模型，参数量分别为 2B 和 450M，从头开始在 14 种语言上训练，其中不包括俄语。公司报告，在七个开源英语基准上，其词错误率为 4.39%，而 Whisper large-v3 为 6.26%；2B 模型在 Open ASR Leaderboard 的开源模型中排名第一，总体排名第三。模型可通过 transformers、Cohere API 以及 Superwhisper 和 Handy 听写应用使用。",
+  "title": "Cohere 以 Apache 2.0 协议发布开源语音识别模型 Transcribe 2"
+ },
  "n-9bab984caa": {
   "summary": "2026年6月3日，SANA Streaming 的开发线被关联到 NVIDIA 的 SANA Streaming 项目页面。这是该项目公开开发历程中的一个重要参考节点，但现有证据并未确定任何具体的发布、功能或性能声明。",
   "title": "SANA Streaming 项目页面被引用"
@@ -7826,6 +7834,11 @@
  "n-9ea8310012": {
   "summary": "Humanoit 已以 MIT 许可证开源其基于浏览器的 3D 角色编辑器，该编辑器集身体与面部塑形、头发梳理和服装版型设计于一体，并配有本地配套工具。项目基于 Three.js 0.181.2 和 React 19 构建，发布后不久在 GitHub 上获得超过 1500 颗星。它包含通过 ONNX Runtime 实现的本地 Speech2Face 口型同步、供 AI 智能体使用的内嵌 stdio MCP 服务器，并支持导出为 GLB、OBJ、CSV 和 PNG 格式。",
   "title": "Humanoit 以 MIT 许可证开源其基于浏览器的 3D 角色编辑器"
+ },
+ "n-9ececcc216": {
+  "research_notes": "在 Hugging Face 上登录，并在下载前接受模型仓库中受限的 Ideogram 4.6 非商业许可条款。\n\n下载完整的 bf16 权重（需约 80 GB 显存），或从 ComfyUI 格式仓库下载单文件 INT8、FP8 或 NF4 量化权重（9 GB 至 18 GB，适用于 24 GB 显存 GPU）。\n\n按官方仓库中的代码和安装说明操作，并更新 ComfyUI 以原生支持该模型，复用 Qwen3-VL 文本加载器、Flux2 VAE、BasicGuider 和 SamplerCustomAdvanced 节点。\n\n配置 12 步、无 CFG 的 Euler 流匹配采样，并提供简洁的自然语言生成提示或定向编辑提示（由 Qwen3-VL-8B Magic Prompt 在内部扩展）。\n\n在 RTX 3090 或 RTX 4090 等 24 GB 显存消费级 GPU 上运行时，选择单文件 INT8、FP8 或 NF4 量化权重（9 GB 至 18 GB）；完整 bf16 权重保留给约 80 GB 显存的硬件。\n\n以无分类器自由引导（CFG）的方式运行 12 个采样步，使用 Euler 流匹配采样器配置。\n\n用自然语言指定定向编辑，以触发 snapback 与参考潜变量机制，从而保持未编辑的皮肤、头发和背景像素不变；当需要确定性的种子复现时，需管理 Qwen3-VL Magic Prompt 的扩展。\n\n在通过企业协议获得授权之前，不得将模型作为公共 API 或商业服务托管；并需先核实是否符合 Ideogram 4.6 非商业许可的收入条件（年营收低于 $1M USD）。",
+  "summary": "Ideogram 发布了 Ideogram 4.6 dev 的受限开放权重，这是一个 9.3B 参数的扩散 Transformer，使用 Qwen3-VL-8B 文本编码器，并采用 12 步无 CFG 的 Euler 流匹配采样器。该模型支持最高 4K 生成、排版，以及带 snapback 机制的多步定向编辑，以保留未编辑区域。权重提供 bf16 版本，以及适用于 24 GB 显存 GPU 的量化版本，授权为 Ideogram 4.6 非商业许可。该许可仅允许年营收低于 $1M USD 的实体商用，并禁止未经企业协议而公开托管 API。",
+  "title": "Ideogram 4.6 dev 开放权重以受限非商业许可发布"
  },
  "n-9f193d1639": {
   "summary": "谷歌已为免费版 Gemini Mac 应用开放 Computer Use 功能，允许 AI 在后台填写网页表单或编辑照片，无需接管屏幕或鼠标。此次更新还新增了 Apple Mail 集成、文件创建功能，以及可通过 Alt+G 打开的 Windows 迷你聊天窗口。",
@@ -8155,9 +8168,17 @@
   "summary": "Dexter-1 0.8B 是一款面向智能体工作流的公开视觉动作模型，采用 Apache-2.0 许可，并附有相关的服务端、客户端和 MCP 代码链接。",
   "title": "Dexter-1 GUI 动作模型发布"
  },
+ "n-a5619d0b41": {
+  "summary": "Google 发布了 Gemini Transcribe 1 和 Gemini Transcribe Live 1 两款语音识别模型，相比前代更快、更准确，价格最多降低 36%。其中实时模型在 Artificial Analysis 的流式基准测试中排名第三，词错误率为 2.58%。",
+  "title": "Google 发布 Gemini Transcribe 1 与 Gemini Transcribe Live 1 语音模型"
+ },
  "n-a56ace467a": {
   "summary": "dflow_2b v1.0 是一款紧凑型图像生成模型，其最终训练 checkpoint 位于第 68.7 万步，提供三个预设：euler_ancestral_contrastive、er_sde_coarse_drop 和 er_sde_offset_30。它可通过 Python 和 ComfyUI 运行，约需 8 GB 显存，其工作流现已放入 example_workflows 目录，并可在 ComfyUI 中通过 Workflow -> Browse Templates 查看。",
   "title": "dflow_2b v1.0 最终 checkpoint 发布，这是一款紧凑型图像生成模型"
+ },
+ "n-a56b709fd5": {
+  "summary": "一名此前没有任何机器学习经验的参赛者借助 Claude Code，赢得了 AI Journey Contest 2026 的协调裁判赛道（即 Cloud.ru 赛道）。该参赛者原本预计会获得第五名左右。",
+  "title": "前考古学家借助 Claude Code 赢得 AI Journey Contest 2026 的 Cloud.ru 赛道"
  },
  "n-a56b9d31b6": {
   "evolution_summary": "2026 年初作为基于云的沙盒推出，2026 年 4 月演进为原生 macOS 应用。最初仅面向 $200/month 的 Max 套餐开放，2026 年 5 月扩展到所有 Pro 和 Enterprise 订阅用户，并弃用了旧版 Perplexity Mac 应用。",
@@ -8244,6 +8265,11 @@
  "n-a71683e99c": {
   "summary": "Anthropic 发布了更新后的 Claude Code 建议，指出由于模型可以自主工作数小时，环境配置现在比提示词更重要。这十条建议包括精简 CLAUDE.md、避免使用 IMPORTANT、MUST 等强调性措辞、每次更换模型后运行 /doctor prompt-audit，以及使用 Auto Mode。在 Anthropic 的实验中，Auto Mode 拦截了 89% 被刻意插入的危险命令，而人工只察觉到 14%。其他建议涵盖沙箱隔离、先编写并锁定测试再编写代码、使用 /verify 检查应用，以及让不同的 AI 代理分别审查代码。",
   "title": "Anthropic 更新 Claude Code 最佳实践，将环境配置置于提示词之上"
+ },
+ "n-a717582235": {
+  "research_notes": "确认您持有符合条件的个人 @gmail.com Google AI Ultra 订阅，而非 Workspace、企业版或较低级别的套餐。\n\n打开七款受支持的第三方编程代理之一：OpenCode、OpenClaw、Hermes Agent、Amp、Pi、omp 或 fx。\n\n在代理的模型提供方设置中选择 Google 账户登录，而不是输入 Gemini API 密钥，然后使用单独的奖励月度配额，从四种受支持的模型中进行选择。\n\n企业部署时，请管理员启用模型，并在公司范围的 Gemini 代理推广中配置团队代理。\n\n请勿将机密或专有的企业代码库通过个人 Google AI Ultra 第三方编程代理试点发送，因为依据免费 Gemini API 条款提交的请求可能被存储并用于模型训练。\n\n不要依赖 AI Ultra 第三方编程代理试点完成需要图像生成、Search grounding 或服务器端 Deep Research 的任务，因为试点期间不支持这些功能。\n\n组织工作流应使用公司范围的 Gemini 代理推广（启用管理员许可的模型和团队代理），而不是个人 @gmail.com 消费版 Ultra 试点登录。",
+  "summary": "在一项截至 2027 年 1 月 9 日的 30 天实验中，个人 Google AI Ultra 订阅用户可通过 Google 账户登录七款第三方编程工具（OpenCode、OpenClaw、Hermes Agent、Amp、Pi、omp 和 fx），使用四种模型，并享有独立的月度配额。该实验不包含图像生成、Search grounding 和服务器端 Deep Research，并适用免费 Gemini API 的存储与训练条款。",
+  "title": "Google 在第三方编程工具中以账户登录方式测试 AI Ultra 配额"
  },
  "n-a71a838b34": {
   "evolution_summary": "发布后，该模型被 LH-Tech-AI 加入“Top Image Classification Models”合集。开发者表示计划推出使用预训练主干的 v2 版本，以提升文档和医学影像等特定边缘场景的准确率。",
@@ -8485,6 +8511,10 @@
   "summary": "谷歌在 Gemini 应用中推出了主动式 Agent 标签页,将聊天、日程安排和后台任务整合到一个连续的对话线程中。该功能在 Android、iOS、网页版、macOS 和 Windows 上免费提供,首批地区为美国、加拿大、澳大利亚和韩国。基于 Gemini 4 Live 的 Gemini Live Agent 功能已在全球范围内推出,支持超过 70 种语言。",
   "title": "谷歌推出主动式 Gemini Agent 标签页,整合聊天、日程安排与后台任务"
  },
+ "n-acd081d2b0": {
+  "summary": "MWS AI Cowork 办公 AI 代理已经发布，是 Claude Cowork 和 ChatGPT Work 等工具的俄罗斯市场版本。用户只需一次性下达指令并授予文件访问权限，代理便会制定分步计划并执行任务，用户可在进度信息流中查看已完成的步骤。",
+  "title": "面向俄罗斯企业环境的 MWS AI Cowork 办公 AI 代理发布"
+ },
  "n-ad0cafa504": {
   "summary": "MiniMax H3 Accelerator 是一款 ComfyUI 节点，可加速 MiniMax H3 视频生成、参考图/视频驱动生成及图像编辑。它采用 Residual Forecast 跳过模型调用，并借助 Reference Cache 复用参考媒体的计算结果，对于大型视频参考还提供仅缓存模式。在 RTX 3090 Ti 上，文生视频耗时从 148 秒降至 82 秒（提速 1.8 倍），带视频的 Ref2VA 从 770 秒降至 240 秒（提速 3.2 倍），说话人像约快 2.1 倍，4 MP 图像编辑约快 1.3 倍；预设可能会改变图像和音频，单张小尺寸照片的提速效果有限。",
   "title": "用于 ComfyUI 的 MiniMax H3 Accelerator 节点视频采样最高提速 3.2 倍"
@@ -8509,6 +8539,10 @@
  "n-ad51494448": {
   "summary": "DopeRef 是一个用于 ComfyUI 的 MiniMaxH3 混合构建版本，其运动部分取自 FL2VA，参考图处理部分取自 Ref2VA，旨在消除快速运动时的拖影和折叠伪影。约一百个张量被修改，完整的合并配方已公开，同时提供数 GB 的 LoRA 增量，以及 21 和 40 GB 的现成 checkpoint。它无需自定义节点即可安装到标准 ComfyUI 中，是以满强度应用 LoRA 的紧凑基础模型。",
   "title": "DopeRef：结合两个 MiniMaxH3 构建版本的 ComfyUI 混合模型，减少运动伪影"
+ },
+ "n-ad97ac50d6": {
+  "summary": "Sophon-Realtime v2 是一款 29B 参数的开放全双工语音模型，用户停止说话后约半秒即可响应，并能在继续推理的同时并行处理。它在 Big Bench Audio 上得分 97.1，而 OpenAI 最佳模型为 96.6；支持 14 种语言，以英语和中文为主。全精度运行需要单张 80 GB GPU，4 位量化版本需要 32 GB；同时提供 GGUF 版本，在 Mac 上约需 23 GB。",
+  "title": "Sophon-Realtime v2 开放全双工语音模型以 Apache-2.0 协议发布"
  },
  "n-ad9c9181f8": {
   "summary": "2026年6月10日，ABot-Earth 0.5 已可通过其项目网站、一个交互式图表查看器 URL 和一个 GitHub 代码仓库公开查阅。这是一条具有实质意义的开发历程记录，因为它确立了一条具体的公开项目脉络及其主要技术参考资料。",
@@ -8555,6 +8589,11 @@
   "research_notes": "配置全局生成种子与环境先验,以初始化宏观规划层,用于区域生态、水文和交通网络的规划。\n\n提供智能体的位置与朝向向量以投影移动走廊,从而为即将加载的空间瓦片提前触发微观规划。\n\n调用本地确定性程序化编译,将已批准的微观规划决策转换为可渲染的 3D 地形、植被与聚落资产。\n\n发出自然语言指令以更新运行时实体或瓦片属性,并将修改后的状态持久化到按瓦片存储的世界记录数据库中。\n\n将规划时域与沿预测走廊进行的几何编译解耦,以保持稳定的帧率并避免计算峰值。\n\n在微观规划器中强制执行严格的瓦片间边界约束,以避免相互独立编译的单元之间出现视觉与拓扑接缝。\n\n当智能体穿越大范围距离时,依赖于基于每瓦片种子与变更记录的重新编译,而不是在内存中缓存高多边形网格。",
   "summary": "WorldStream 提出了一种流式 3D 世界模型架构,它将宏观与微观分层规划与确定性的局部编译相结合,沿玩家的移动走廊维持无限地形并保留持久化编辑。",
   "title": "WorldStream 借助分层规划实现开放式 3D 世界流式生成"
+ },
+ "n-aed572ac01": {
+  "research_notes": "确认您持有符合条件的个人 @gmail.com Google AI Ultra 订阅，而非 Workspace、企业版或较低级别的套餐。\n\n打开七款受支持的第三方编程代理之一：OpenCode、OpenClaw、Hermes Agent、Amp、Pi、omp 或 fx。\n\n在代理的模型提供方设置中选择 Google 账户登录，而不是输入 Gemini API 密钥，然后使用单独的奖励月度配额，从四种受支持的模型中进行选择。\n\n企业部署时，请管理员启用模型，并在公司范围的 Gemini 代理推广中配置团队代理。\n\n请勿将机密或专有的企业代码库通过个人 Google AI Ultra 第三方编程代理试点发送，因为依据免费 Gemini API 条款提交的请求可能被存储并用于模型训练。\n\n不要依赖 AI Ultra 第三方编程代理试点完成需要图像生成、Search grounding 或服务器端 Deep Research 的任务，因为试点期间不支持这些功能。\n\n组织工作流应使用公司范围的 Gemini 代理推广（启用管理员许可的模型和团队代理），而不是个人 @gmail.com 消费版 Ultra 试点登录。",
+  "summary": "Google 向各种规模的企业开放了其企业版 Gemini 代理，提供团队代理和管理员启用的模型；同时推出官方 Antigravity 及第三方试点，允许个人 @gmail.com Google AI Ultra 订阅用户直接通过 Google 账户登录，使用七款第三方编程代理，试点截至 2027 年 1 月 9 日。在第三方试点中，依据免费 Gemini API 条款提交的请求可能被存储，并用于训练。",
+  "title": "Google 向所有企业开放 Gemini 代理，并推出 Antigravity Ultra 试点"
  },
  "n-aefede82fd": {
   "summary": "2026年8月3日，sana 讨论串中的一条消息链接了 Sol-Attn 项目主页以及 NVlabs/Sana 的 `sol-engine` 分支。这些引用共同标记了 Sol-Attn 项目一次公开记录在案的开发步骤，值得纳入其历史记录予以审阅。现有证据无法确定该日期对应的是发布公告、正式版本发布还是代码更新。",
@@ -8629,6 +8668,10 @@
   "research_notes": "在 QwenCloud/Model Studio 中创建工作空间，并将长期有效的 API 密钥保存在应用服务器上。\n\n使用模型 ID `qwen3.8-livetranslate-flash-realtime` 打开区域 WebSocket 连接，然后等待 `session.created`，再发送 `session.update`。\n\n设置目标语言和 `output_modalities`；若仅处理音频，则使用纯音频输入；只有在需要视觉上下文时，才启用音频加视频输入。\n\n使用 `input_audio_buffer.append` 流式发送音频，按顺序消费 `response.text.delta` 或 `response.audio_transcript.delta`；启用语音输出时，对音频分块进行解码。\n\n发送最后一段音频后，发送 `session.finish`，并保持连接开启，直至收到 `session.finished`。\n\n长期有效的 API 密钥应保留在服务器端，不要将其嵌入浏览器或移动应用中。\n\n在收到 `session.updated` 之前不要发送媒体数据；应以服务器事件而非连接成功作为完成信号。\n\n请使用 3.8 专用的事件模式，不要复用 Qwen3.5 或 Omni 的请求字段，因为两者的文档字段名称有所不同。\n\n对于 3.8 默认的 PCM 路径，应提供 16 kHz 的输入，并以 24 kHz PCM 播放翻译后的音频；在麦克风演示中请使用耳机，以避免翻译后的语音被再次输入。\n\n对固定术语使用一份精简且经过整理的热词列表；指南建议热词数量不超过 1,000 个。",
   "summary": "Qwen3.8-LiveTranslate 通过 QwenCloud 实时 API 提供说话人分离、双语文本与语音翻译，以及可选的视觉上下文支持。",
   "title": "Qwen3.8-LiveTranslate 实时同声传译发布"
+ },
+ "n-affbf92702": {
+  "summary": "用于 Ideogram 4.6 的 TurboTime LoRA 可将生成步数从 12 步减至 4 步，也可实验性地减至 2 步；它在 ComfyUI 中叠加于官方权重之上。使用 2 步时，排版效果变弱，编辑时的图像漂移增加，因此推荐 4 步模式。速度数据是在 Diffusers 中测得的，而非 ComfyUI。",
+  "title": "Ideogram 4.6 TurboTime LoRA 将生成步数从 12 步减至 4 步"
  },
  "n-b00dc0cb51": {
   "summary": "RedsMiniMaxOutpaint 是一款全新的 ComfyUI 节点，用于视频扩图（outpainting），基于 Ref2VA 和 ReFrameVideo LoRA 构建。它提供画布编辑器，支持宽高比预设和裁剪，最多可使用三张参考图像，具备自动 token 预算分配功能，并为长视频提供滑动窗口机制，同时支持 Turbo 与标准模式、实时生成预览以及内置模型下载器。用户既可以通过标准提示词延展视频，也可以利用参考图像为帧添加新内容。",
@@ -8797,6 +8840,10 @@
  "n-b3f3b611a3": {
   "summary": "2026年7月26日，一条开发动态链接了 Nanbeige4.2-3B 的 Hugging Face 模型页面、一份相关量化基础模型条目的筛选列表，以及一个推理空间（inference space）。这为该模型及其相关部署选项确立了一个带日期的公开访问入口。",
   "title": "Nanbeige4.2-3B 公开模型与推理资源已链接"
+ },
+ "n-b4125d8500": {
+  "summary": "Anthropic 已向用户开放 Claude Duet，这是一个主动式代理，可监控已连接的邮件、日历和工作聊天，并自行承接任务。它默认运行 Opus 5.5，拥有自己的云端计算机和浏览器，与普通聊天及 Claude Code 共享用量限额。它可通过浏览器以及 Mac、iOS 和 Android 使用，面向所有付费订阅用户开放；英国、瑞士和欧盟的访问将稍后开放。",
+  "title": "Anthropic 向所有付费订阅用户开放 Claude Duet 主动式代理"
  },
  "n-b4240c10c7": {
   "research_notes": "请安装当前版本的 ComfyUI-piFlow，并加载当前的 pi-H3 1.5 工作流，而不是旧版 1.0 工作流。\n\n使用 MiniMax H3 FL2VA 基础模型，并在 pi-H3 Adapter 节点中选择 2 步或 4 步的 pi-H3 1.5 适配器。\n\n对于 DWD 输出，请使用共享的 1.5 调度器参数 max_raw_t 1.0 和 final_step_size_scale 0.5；提示词请采用官方 MiniMax H3 格式的详细描述。\n\n除非某个镜头需要与 VAE 解码输出进行对比，否则优先使用 DWD 适配器；项目推荐 DWD，并表示其工作流会跳过视频 VAE 解码器。\n\n请使用详细、结构化的 MiniMax H3 提示词；简短或格式松散的提示词可能使 1.5 版本的结果比 1.0 版本更差。\n\n如有对应 GPU 架构的 Spark-Attn 工作流，请优先使用；官方工作流文档指出，在其稀疏注意力选项中，它与稠密注意力最为接近。",
@@ -9291,6 +9338,10 @@
   "summary": "Dexter-1 0.8B 是一个开放权重的视觉-语言-动作模型，可将简短指令和屏幕像素转换为鼠标操作。它设计为在独立的规划型 LLM 之下运行，且本版本不支持键入。",
   "title": "Steelman Labs 发布 Dexter-1 0.8B，面向基于鼠标的计算机操作"
  },
+ "n-befc751dd8": {
+  "summary": "Anthropic 的对齐研究团队发表了一篇文章，发现在描述某种特定行为的文章上预训练的模型，开始复现该行为。研究结果尚未解答如何缓解这一效应的问题。",
+  "title": "Anthropic 研究：在描述某种行为的文章上预训练，可能使模型复现该行为"
+ },
  "n-bf0c633970": {
   "summary": "ACE Music 发布了用于本地 GPU 流式歌曲生成的 V1 Flash 模型，可生成最长 10 分钟、48 kHz 立体声的音频，支持 30 种语言的人声演唱，其中包括俄语。Comfy-Org 在发布当天推出了 ComfyUI 版本和工作流。完整文件在磁盘上约占 13 GB，其中包括 1.9 GB 的 INT4 量化版本。",
   "title": "ACE Music 发布开源 V1 Flash 歌曲模型，当天附带 ComfyUI 版本和工作流"
@@ -9445,6 +9496,10 @@
  "n-c2e42b6e2d": {
   "summary": "Strata 发布了一个针对 Qwen4-35B-A3B 模型的逐层量化版本，旨在运行于配备 6 GB 显存的消费级笔记本电脑上。0.16 GiB 的预测模块将模型 10,240 个专家中最常用的部分保留在显存中，并根据需要从内存或磁盘加载其余部分，同时 11.52 GB 的查找表文件驻留在内存中。提供三个版本：Compact（11.49 GB，与原始模型的下一个 token 一致性为 89.3%）、Balanced（22.64 GB，96.8%）和 Ultra（28.08 GB，97.6%），该构建版本在发布首日下载量超过 24,000 次。",
   "title": "Strata 发布低显存量化版 Qwen4-35B-A3B"
+ },
+ "n-c311fc8dc2": {
+  "summary": "Google 发布了两款 Gemini 语音转写模型。Transcribe 1 每次请求最多处理 8 小时音频，支持 93 种语言，提供词级时间戳，可在最长 15 分钟的录音中区分最多 8 位说话人，并支持 1,000 个词条的自定义词表；Transcribe Live 1 是一款实时模型，支持 88 种语言，可处理 8 kHz 或 16 kHz 的音频流。两者均可通过 Gemini API 和 AI Studio 使用，Google 计划将其引入 YouTube 字幕及自有应用。",
+  "title": "Google 发布 Gemini Transcribe 1 与 Transcribe Live 1 语音模型"
  },
  "n-c31dab3e02": {
   "research_notes": "在 MiniMax Code 中选择 M4，描述项目和约束条件，在应用内浏览器中检查生成结果，然后提出修改要求并重新测试已更改的结果。\n\n对于 API 相关工作，请先确认账户可以使用 M4，使用官方文档中的定价和访问路径，并将计费的 token 用量与订阅配额分开监控。\n\n在适当的情况下复用上下文：已公布的缓存输入费率低于未缓存输入费率，但请以当前账户计费为准，核实实际任务成本。\n\n在分享公开结果之前，请在目标环境中审查生成的输出，并测试所要求的修改。",
@@ -10021,6 +10076,10 @@
   "summary": "该候选发布版修复了针对核心混合模型的稠密前缀缓存默认设置未能正确应用的问题。",
   "title": "vLLM v0.29.0rc6 修复混合模型缓存默认设置"
  },
+ "n-cec503a3a4": {
+  "summary": "英国 AI 安全研究所（AISI）构建了三个新的网络靶场，并测试了 Moonshot 的开放权重模型 Kimi K3.1 Pro 与 Anthropic 的闭源模型 Claude Mythos 5。在第一个靶场中，Kimi 完成 10 次尝试中的 3 次，Mythos 5 为 2 次；平均推进到第 20 步（共 23 步），Mythos 5 为第 19 步；每次成功入侵的成本约为 $42。两个模型都未完成最难的靶场（该靶场没有预先设置的弱点）。AISI 指出，Mythos 5 与 Kimi 的开放权重之间约有五个月的时间差。",
+  "title": "UK AISI：开放权重的 Kimi K3.1 Pro 在网络靶场测试中略胜闭源的 Claude Mythos 5"
+ },
  "n-ced223aa89": {
   "summary": "2026年7月29日，MLSLabsRenderer-Lite 开发线被记录下了其公开项目网站和 MLSLabs Gaussian Splatting Renderer UE 代码仓库的链接。仅就这些带日期的链接而言，这为该项目的渲染器开发确立了一个可追溯的公开参考节点，但并不能确定具体的发布版本、功能集或版本号。",
   "title": "MLSLabsRenderer-Lite 的公开项目与代码仓库参考"
@@ -10219,6 +10278,10 @@
  "n-d3132fe9a3": {
   "summary": "EntroLUT 是 .elut 权重格式以及用于以约 0.835 比特/权重存储 Qwen3.8-27B Huffman 编码的 CUDA/Triton 内核的研究发布版本，将权重压缩至 2.37 GB，仅需 6.12 GB 活跃显存。这些内核比 cuBLAS BF16 快高达 7.65 倍，比 W4A16 Triton 快高达 4.9 倍，在单张 L40S 上达到 212.6 tokens/s。WikiText-2 困惑度为 23.21，而 BF16 为 7.02，GSM8K 数学能力依然较弱，因此该项目目前尚不能替代日常使用中的 Q4。",
   "title": "EntroLUT 利用 CUDA 内核中的 Huffman 解码将 Qwen3.8-27B 压缩至 0.835 比特/权重"
+ },
+ "n-d3245cc26e": {
+  "summary": "Spaghetti Splatting 是一种新的体渲染方法，它将曲线近似为与低频核卷积的折线，把高斯 splatting 方法扩展到曲线类基元。在一般场景上，它与最先进方法保持竞争力；在线状几何上优于专门方法；并原生支持抗锯齿以及 Beta 核等非高斯核。其长而连续的束状结构适合用于物理模拟。",
+  "title": "Spaghetti Splatting：通过卷积实现可微分的曲线基元渲染"
  },
  "n-d3641add96": {
   "summary": "2026年6月8日，Higgs Audio v3 TTS 的公开资源陆续上线，相关链接覆盖 Boson AI 博客页面、Hugging Face 模型页面、演示空间、产品工作区和文档。同一批带日期的链接还包括一个独立的 ComfyUI 集成仓库，因此这被视为该项目一次具有实质意义的公开开发事件。",
