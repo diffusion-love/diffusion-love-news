@@ -34,7 +34,7 @@ REVALIDATE = "no-cache"
 WORKERS = 16
 CHUNK = 400  # blobs read from git and uploaded per round
 SPA_FILES = ("_meta.json", "_community.json", "head.json", "cards.json", "_index.json", "all.json",
-             "_projects.json", "_organizations.json")
+             "_projects.json", "_organizations.json", "_tasks.json")
 SPA_TRANSLATION_VIEWS = ("head.json", "cards.json")
 
 
