@@ -23,6 +23,7 @@ import subprocess
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
@@ -34,6 +35,9 @@ LOCALES = ("de", "es", "fr", "ko", "ru", "zh-CN")
 # The site serves English at the root and the other languages under a lowercase prefix
 # (diffusion-love-web PR 184, 2026-12-05).
 SITE_PREFIX = {"en": "", "ru": "/ru","de": "/de", "es": "/es", "fr": "/fr", "ko": "/ko", "zh-CN": "/zh-cn"}
+# Languages whose item pages the site offers to search (owner 2026-12-23; diffusion-love-web
+# docs/seo-index-policy.md). The other pages stay open to readers and answer noindex,follow.
+SEARCH_LANGS = ("en", "ru")
 HREFLANG = {"en": "en", "ru": "ru", "de": "de", "es": "es", "fr": "fr", "ko": "ko", "zh-CN": "zh-CN"}
 # Owner 2026-11-25: feed.xml is the feed of fresh news; a backfilled item keeps its post date and
 # stays out. Measured on main 2026-11-25 (scripts/build_published.py): 130 items reached the
@@ -408,13 +412,31 @@ def page_url(lang: str, item_id: str) -> str:
     return f"{SITE}{SITE_PREFIX[lang]}/item/{item_id}"
 
 
+def is_outside(url: str | None) -> bool:
+    """A source to judge the item by: any address that is not a page of this site."""
+    if not url:
+        return False
+    host = urllib.parse.urlsplit(url).hostname or ""
+    return host.removeprefix("www.") != urllib.parse.urlsplit(SITE).hostname
+
+
+def repeats_of(index: list[dict]) -> dict[str, str]:
+    """repeat id -> the item shown in its place: same headline, same day, lowest id (the site's src/lib/news/repeats.ts)."""
+    groups: dict[tuple[str, str], list[str]] = {}
+    for e in index:
+        groups.setdefault(((e.get("date") or "")[:10], (e.get("title") or "").strip().lower()), []).append(e["id"])
+    return {i: min(ids) for ids in groups.values() for i in ids if i != min(ids)}
+
+
 def head_facts(html: str) -> dict:
     canonical = re.search(r'<link rel="canonical" href="([^"]+)"', html)
     alternates = dict((m.group(1), m.group(2)) for m in
                       re.finditer(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"', html))
     published = re.search(r'"datePublished":"([^"]+)"', html)
+    robots = re.search(r'<meta name="robots" content="([^"]+)"', html)
     links = set(re.findall(r'href="(?:/[a-z-]+)?/item/(n-[0-9a-f]{10})"', html))
     return {"canonical": canonical.group(1) if canonical else None, "alternates": alternates,
+            "noindex": bool(robots) and "noindex" in robots.group(1),
             "news_article": '"@type":"NewsArticle"' in html,
             "date_published": published.group(1) if published else None, "item_links": links}
 
@@ -438,6 +460,8 @@ def run_live(root: Path, ids: list[str], sha: str | None, *, wait_min: int = 0, 
     published = (Tree(root).read("news/_published.json") or {}).get("items", {})
     translations = {lang: set((Tree(root).read(f"news/translations/{lang}/_index.json") or {}).keys())
                     for lang in LOCALES}
+    index = Tree(root).read("news/_index.json") or []
+    entries, repeats = {e["id"]: e for e in index}, repeats_of(index)
     deadline = time.time() + wait_min * 60
     while True:
         try:
@@ -453,6 +477,8 @@ def run_live(root: Path, ids: list[str], sha: str | None, *, wait_min: int = 0, 
         return report
     try:
         _, sitemap = get(f"{SITE}/sitemap.xml", timeout=120)
+        if "<sitemapindex" in sitemap:  # over 10,000 addresses the site serves an index of parts
+            sitemap = "".join(get(part, timeout=120)[1] for part in re.findall(r"<loc>([^<]+)</loc>", sitemap))
         feeds = {lang: get(f"{SITE}{SITE_PREFIX[lang]}/feed.xml")[1] for lang in ("en", "ru")}
     except OSError as exc:
         report.unk("S0.fetch", "-", str(exc))
@@ -467,8 +493,19 @@ def run_live(root: Path, ids: list[str], sha: str | None, *, wait_min: int = 0, 
             for lang in LOCALES:
                 if lang not in langs and (item_id, "S9.locales") not in allowed:
                     report.fail("S9.locales", item_id, f"published {pub['published']}, still no {lang} page")
+        # An article or an earlier item with the same headline owns the text: the page names it as
+        # canonical and is not offered to search itself.
+        first = repeats.get(item_id)
+        elsewhere = article_of(item) or first
+        offered = [lang for lang in langs if lang in SEARCH_LANGS] \
+            if not elsewhere and is_outside(entries.get(item_id, {}).get("primary_link")) else []
         for lang in langs:
             url = page_url(lang, item_id)
+            canonical = url
+            if article_of(item):
+                canonical = article_of(item)
+            elif first:
+                canonical = page_url(lang if lang == "en" or first in translations[lang] else "en", first)
             try:
                 code, html = get(url)
             except OSError as exc:
@@ -483,10 +520,13 @@ def run_live(root: Path, ids: list[str], sha: str | None, *, wait_min: int = 0, 
                 report.fail("S1.news_article", item_id, f"{url}: no NewsArticle JSON-LD")
             if not (f["date_published"] or "").startswith(p or "?"):
                 report.fail("S2.date_published", item_id, f"{url}: datePublished {f['date_published']} != {p}")
-            if f["canonical"] != url:
+            if f["canonical"] != canonical:
                 report.fail("S3.canonical", item_id, f"{url}: canonical {f['canonical']}")
+            if f["noindex"] != (lang not in offered and not elsewhere):
+                report.fail("S10.robots", item_id, f"{url}: noindex is {f['noindex']}")
             for other in langs:
-                if f["alternates"].get(HREFLANG[other]) != page_url(other, item_id):
+                named = page_url(other, item_id) if lang in offered and other in offered else None
+                if f["alternates"].get(HREFLANG[other]) != named:
                     report.fail("S4.hreflang", item_id, f"{url}: hreflang {other} missing or wrong")
             for pred in preds_of(item):
                 if pred not in f["item_links"]:
@@ -494,7 +534,10 @@ def run_live(root: Path, ids: list[str], sha: str | None, *, wait_min: int = 0, 
             want = None
             if pub:
                 want = pub["modified"] if lang == "en" else pub["locales"].get(lang, pub["modified"])
-            if url not in lastmod:
+            if lang not in offered:
+                if f"<loc>{url}</loc>" in sitemap:
+                    report.fail("S5.sitemap", item_id, f"{url} is closed to search and still in sitemap.xml")
+            elif url not in lastmod:
                 report.fail("S5.sitemap", item_id, f"{url} not in sitemap.xml")
             elif want and lastmod[url] != want:
                 report.fail("S6.lastmod", item_id, f"{url}: lastmod {lastmod[url]} != publish/change day {want}")
