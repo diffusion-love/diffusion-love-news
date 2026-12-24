@@ -1,0 +1,11 @@
+{
+ "id": "n-78d5ce5942",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Verwenden Sie eine CUDA-Maschine mit einer NVIDIA-Hopper-GPU für das Prefill im Log-Zustand. Installieren Sie das Repository in einer Umgebung, die zu den dokumentierten Anforderungen an PyTorch, CUDA und Triton passt.\n\nLaden Sie einen trainierten Ark-Checkpoint mit ArkForCausalLM und dem passenden Tokenizer. Generieren Sie danach auf CUDA, wobei das Modell im Evaluationsmodus läuft.\n\nFür direkte Aufrufe mit Cache reservieren Sie genug Cache-Kapazität für Prompt- und generierte Token, führen Sie das Prefill einmal aus, decodieren Sie ein Token nach dem anderen und setzen Sie den Cache vor einer Wiederverwendung zurück.\n\nMessen Sie das Decodieren mit Cache getrennt nach dem Prefill und ändern Sie pro Lauf nur eines von Prompt-Länge, Generierungslänge oder Batch-Größe.\n\nMessen Sie Ark bei der Kontextlänge und Batch-Form, die für den Einsatz vorgesehen sind. Der angegebene Geschwindigkeitsvergleich ist eine Messung mit 64K und einem Modell mit 2B und keine allgemeine Zusage für den Betrieb.\n\nLegen Sie die Cache-Kapazität ausdrücklich fest und setzen Sie einen statischen Cache zwischen Anfragen zurück, damit kein Zustand einer früheren Generierung wiederverwendet wird.\n\nBewerten Sie Qualität und Speicherbedarf getrennt. Das Routing hält eine rekurrente Zusammenfassung für nicht gehaltene Einträge bereit, exakter Abruf ist aber nur für gehaltene Cache-Einträge möglich.",
+ "source_sha256": "6d4a65895d1ab4d8068346e7c7b44588cbece19f783ecfb411957021e2605bbc",
+ "summary": "Ark ist eine Forschungsarchitektur für Sprachmodelle, die jedes Token entweder an die Speicherung im Softmax-KV-Cache oder an einen normalisierten linearen rekurrenten Zustand leitet. Das Paper bewertet Modelle von 400M bis 2B, das Repository stellt Code, Konfigurationen und einen 2B-Checkpoint bereit. Die Ergebnisse gelten nur für die getesteten Einstellungen.",
+ "title": "Ark führt Routing pro Token zwischen KV-Cache und rekurrentem Speicher ein",
+ "translated_at": "2026-12-22",
+ "translation": "machine"
+}

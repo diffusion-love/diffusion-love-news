@@ -1,0 +1,11 @@
+{
+ "id": "n-78d5ce5942",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Utilisez une machine CUDA équipée d'un GPU NVIDIA Hopper pour le préremplissage de l'état logarithmique ; installez le dépôt dans un environnement correspondant aux exigences PyTorch, CUDA et Triton documentées.\n\nChargez un point de contrôle Ark entraîné avec ArkForCausalLM et son tokenizer compatible, puis générez sur CUDA avec le modèle en mode évaluation.\n\nPour les appels directs avec cache, allouez une capacité de cache suffisante pour les tokens du prompt et ceux générés, préremplissez une fois, décodez un token à la fois, et réinitialisez le cache avant réutilisation.\n\nMesurez le décodage avec cache séparément après le préremplissage, en changeant à chaque essai une seule des valeurs suivantes : longueur du prompt, longueur de génération ou taille de lot.\n\nMesurez Ark à la longueur de contexte et à la forme de lot prévues pour le déploiement ; la comparaison de vitesse annoncée porte sur une mesure à 64K sur un modèle de 2B, et non sur une garantie générale de service.\n\nDimensionnez explicitement la capacité du cache et réinitialisez le cache statique entre les requêtes, pour éviter de réutiliser l'état d'une génération précédente.\n\nÉvaluez séparément la qualité et la mémoire : le routage conserve un résumé récurrent pour les entrées non retenues, mais le rappel exact n'est disponible que pour les entrées de cache retenues.",
+ "source_sha256": "6d4a65895d1ab4d8068346e7c7b44588cbece19f783ecfb411957021e2605bbc",
+ "summary": "Ark est une architecture de modèle de langage de recherche qui oriente chaque token soit vers le stockage KV-cache softmax, soit vers un état récurrent linéaire normalisé. L'article évalue des modèles de 400M à 2B, et le dépôt fournit le code, les configurations et un point de contrôle de 2B ; ses résultats restent limités aux réglages testés.",
+ "title": "Ark introduit un routage par token entre cache KV et mémoire récurrente",
+ "translated_at": "2026-12-22",
+ "translation": "machine"
+}
