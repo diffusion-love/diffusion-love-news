@@ -1,0 +1,11 @@
+{
+ "id": "n-78d5ce5942",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Use una máquina CUDA con una GPU NVIDIA Hopper para el prefill del estado logarítmico; instale el repositorio en un entorno que coincida con los requisitos de PyTorch, CUDA y Triton documentados.\n\nCargue un punto de control entrenado de Ark con ArkForCausalLM y su tokenizador compatible, y genere en CUDA con el modelo en modo de evaluación.\n\nPara llamadas directas con caché, reserve capacidad de caché suficiente para los tokens de la indicación y los generados, haga el prefill una vez, decodifique un token cada vez y reinicie la caché antes de reutilizarla.\n\nHaga benchmark de la decodificación con caché por separado tras el prefill, cambiando en cada ejecución solo una de estas variables: longitud de la indicación, longitud de generación o tamaño de lote.\n\nHaga benchmark de Ark con la longitud de contexto y la forma de lote previstas para el despliegue; la comparación de velocidad informada es una medición de un modelo de 2B con 64K, no una garantía general de servicio.\n\nDefina de forma explícita la capacidad de la caché y reinicie una caché estática entre solicitudes para no reutilizar el estado de una generación anterior.\n\nEvalúe la calidad y la memoria por separado: el enrutamiento conserva un resumen recurrente para las entradas no retenidas, pero el recuerdo exacto solo está disponible para las entradas de caché retenidas.",
+ "source_sha256": "6d4a65895d1ab4d8068346e7c7b44588cbece19f783ecfb411957021e2605bbc",
+ "summary": "Ark es una arquitectura de modelo de lenguaje de investigación que envía cada token al almacenamiento de caché KV softmax o a un estado lineal recurrente normalizado. El artículo evalúa modelos de 400M a 2B, y el repositorio ofrece código, configuraciones y un punto de control de 2B; sus resultados se limitan a las configuraciones probadas.",
+ "title": "Ark introduce el enrutamiento por token entre la caché KV y la memoria recurrente",
+ "translated_at": "2026-12-22",
+ "translation": "machine"
+}
