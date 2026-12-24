@@ -1,0 +1,11 @@
+{
+ "id": "n-9ab5a8e0ad",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Instale el repositorio en modo de desarrollo editable con pip install -e \".[dev]\".\n\nEjecute expertflow doctor y, a continuación, use expertflow profile con el modelo objetivo y la VRAM disponible para inspeccionar el hardware y derivar los ajustes del pool.\n\nPara la ruta de vLLM, defina EXPERTFLOW_ENABLE=1 y VLLM_PLUGINS=expertflow; configure las ranuras calientes y una reserva de VRAM solo después de perfilar el equipo de destino.\n\nValide la instalación con pytest -v antes de comparar el rendimiento con el vLLM original, con el mismo modelo, la misma versión, la misma GPU, la misma concurrencia y la misma carga de contexto.\n\nEjecute doctor y profile antes de elegir las ranuras de expertos calientes, porque el repositorio usa esas comprobaciones para tener en cuenta la capacidad de la GPU, el ancho de banda de PCIe y la VRAM disponible.\n\nMantenga una reserva de VRAM al activar el plugin de vLLM; el ajuste documentado EXPERTFLOW_VRAM_RESERVE_GIB es el control explícito del margen frente a errores OOM.\n\nTrate las cifras de rendimiento y calidad como específicas de cada configuración hasta reproducirlas localmente; la versión compara varias versiones de vLLM, tipos de hardware, cuantizaciones y niveles de concurrencia.",
+ "source_sha256": "8487aa71d41a56ade4a4e0a9892ba1aa99497edb06ecede21e4eae5d283e311b",
+ "summary": "ExpertFlow publicó un motor MLX independiente junto a su plugin de vLLM. El proyecto documenta una demostración en un MacBook M5 de 24 GB con un modelo Qwen3.6-35B-A3B de 4 bits y 20.4 GB, pero sus resultados de rendimiento no están verificados de forma independiente.",
+ "title": "ExpertFlow publica una ruta MLX para la inferencia de Qwen3.6 MoE",
+ "translated_at": "2026-12-22",
+ "translation": "machine"
+}

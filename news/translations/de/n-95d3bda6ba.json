@@ -1,0 +1,11 @@
+{
+ "id": "n-95d3bda6ba",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Für die direkte Nutzung in Python installieren Sie die angeheftete Transformers-Version und laden rwb-ai/BerryLM-OS mit trust_remote_code=True. Rendern Sie Nachrichten vor der Generierung über die mitgelieferte Chat-Vorlage.\n\nVerwenden Sie in der Chat-Vorlage enable_thinking=False, wenn eine direkte Antwort besser ist. Die Standardvorlage gibt vor der endgültigen Antwort einen Reasoning-Abschnitt aus.\n\nFür Serving mit vLLM oder SGLang nutzen Sie die Branches der Modellkarte, solange deren BerryLM-Pull-Requests nicht zusammengeführt sind. Starten Sie den Server dann mit den Parsern berrylm für Reasoning und Tool-Calls.\n\nNutzen Sie das FP8-Artefakt für unterstütztes beschleunigtes Serving oder das GGUF-Artefakt mit einem llama.cpp-Build, der BerryLM unterstützt. Verwenden Sie DFlash2 nur mit einem Server, der für spekulatives Decoding mit DFlash konfiguriert ist.\n\nSetzen Sie Kontext- und Limits für gleichzeitige Sequenzen auf den verfügbaren GPU-Speicher. Das dokumentierte BF16-Modell allein benötigt 34 GiB, und der KV-Cache für den vollen Kontext kommt mit etwa 5 GiB hinzu.\n\nInstallieren Sie flash-linear-attention, wenn die Geschwindigkeit bei langen Prompts wichtig ist. Ohne das Paket ist der dokumentierte Torch-Referenzpfad korrekt, aber langsamer.\n\nNehmen Sie nicht an, dass vorgelagerte Releases von vLLM, SGLang oder llama.cpp BerryLM OS unterstützen, bevor die verlinkten Pull-Requests zusammengeführt sind. Nutzen Sie die dokumentierten Quellrevisionen oder prüfen Sie zuerst ein neueres Release.",
+ "source_sha256": "b13289921382cf49ca3513cc42c01e84bcfe74eb8e51de9df47419adcf595f96",
+ "summary": "BerryLM OS ist jetzt als BF16-, FP8- und GGUF-Gewichte verfügbar. Die Modellkarte beschreibt ein russisch-englisches hybrides MoE-Modell mit insgesamt etwa 18.3B Parametern, davon 3.2B aktiv, und einem Kontextfenster von 256K Token.",
+ "title": "BerryLM OS mit Gewichten unter Apache 2.0 veröffentlicht",
+ "translated_at": "2026-12-22",
+ "translation": "machine"
+}

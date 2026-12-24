@@ -1,0 +1,11 @@
+{
+ "id": "n-95d3bda6ba",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Pour un usage direct en Python, installez la version épinglée de Transformers et chargez rwb-ai/BerryLM-OS avec trust_remote_code=True ; générez les messages via le template de chat fourni avant la génération.\n\nUtilisez enable_thinking=False dans le template de chat lorsqu'une réponse directe est préférable ; le template par défaut émet une section de raisonnement avant la réponse finale.\n\nPour un service vLLM ou SGLang, utilisez les branches de la fiche modèle tant que leurs pull requests BerryLM ne sont pas fusionnées, puis lancez le serveur avec les analyseurs berrylm de raisonnement et d'appels d'outils.\n\nUtilisez l'artefact FP8 pour un service accéléré pris en charge, ou l'artefact GGUF avec une build de llama.cpp compatible BerryLM ; n'utilisez DFlash2 qu'avec un serveur configuré pour le décodage spéculatif DFlash.\n\nRéglez le contexte et les limites de séquences simultanées selon la mémoire GPU disponible : le modèle BF16 documenté occupe à lui seul 34 GiB, et le cache KV à contexte complet ajoute environ 5 GiB.\n\nInstallez flash-linear-attention lorsque la vitesse sur les prompts longs compte ; sans lui, le chemin de référence Torch documenté est correct mais plus lent.\n\nNe supposez pas que les versions amont de vLLM, SGLang ou llama.cpp prennent en charge BerryLM OS tant que leurs pull requests liées ne sont pas fusionnées ; utilisez les révisions de source documentées ou validez d'abord une version plus récente.",
+ "source_sha256": "b13289921382cf49ca3513cc42c01e84bcfe74eb8e51de9df47419adcf595f96",
+ "summary": "BerryLM OS est désormais disponible en poids BF16, FP8 et GGUF. La fiche modèle décrit un MoE hybride russe-anglais d'environ 18.3B paramètres au total, 3.2B actifs, avec une fenêtre de contexte de 256K tokens.",
+ "title": "Publication des poids de BerryLM OS sous licence Apache 2.0",
+ "translated_at": "2026-12-22",
+ "translation": "machine"
+}

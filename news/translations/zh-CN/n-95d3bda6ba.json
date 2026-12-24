@@ -1,0 +1,11 @@
+{
+ "id": "n-95d3bda6ba",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "若要在 Python 中直接使用，请安装固定版本的 Transformers 发布版，并以 trust_remote_code=True 加载 rwb-ai/BerryLM-OS；生成之前，先用所提供的聊天模板渲染消息。\n\n当需要直接给出答案时，在聊天模板中使用 enable_thinking=False；默认模板会在最终答案之前输出一段推理内容。\n\n对于 vLLM 或 SGLang 服务，在其 BerryLM 拉取请求尚未合并期间，使用模型卡中的分支，然后以 berrylm 推理与工具调用解析器启动服务器。\n\n对于受支持的加速服务，使用 FP8 版本；或者结合支持 BerryLM 的 llama.cpp 构建版使用 GGUF 版本；只有在服务器配置为 DFlash 投机解码时才使用 DFlash2。\n\n将上下文和并发序列数限制设置为可用的 GPU 显存：文档中的 BF16 模型本身就需要 34 GiB，完整上下文的 KV 缓存还会增加约 5 GiB。\n\n当长提示词的速度很重要时，安装 flash-linear-attention；若不安装，文档中的 Torch 参考路径虽然正确，但速度较慢。\n\n在链接的拉取请求合并之前，不要假定上游 vLLM、SGLang 或 llama.cpp 的发布版本支持 BerryLM OS；应使用文档中的源码版本，或先验证更新的发布版本。",
+ "source_sha256": "b13289921382cf49ca3513cc42c01e84bcfe74eb8e51de9df47419adcf595f96",
+ "summary": "BerryLM OS 现以 BF16、FP8 和 GGUF 权重提供。模型卡描述其为俄英混合 MoE 模型，总参数约 18.3B，激活参数 3.2B，上下文窗口为 256K token。",
+ "title": "BerryLM OS 权重以 Apache 2.0 许可发布",
+ "translated_at": "2026-12-22",
+ "translation": "machine"
+}
