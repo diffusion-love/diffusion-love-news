@@ -1,0 +1,11 @@
+{
+ "id": "n-5967f17726",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "使用 Transformers 及其所需的自定义代码加载 BF16 模型，然后在生成之前应用所提供的聊天模板。\n\n需要本地 OpenAI 兼容端点时，通过 vLLM 或 SGLang 提供完整模型服务。\n\n对于本地量化部署，使用 llama.cpp 或 Ollama 运行官方 Q6_K GGUF；当内存压力或更长上下文优先时，选择 Q4_K_M。\n\n普通聊天和问答使用 preserve_thinking=false；多轮工具调用、办公任务或编程代理则使用 true。\n\n通过聊天模板传递工具，并优先使用 XML 工具调用格式；JSON 仍可作为兼容选项。\n\n对于 8–16 GB 设备，将 Q6_K 作为均衡的本地档位；对于 8 GB 设备或需要更长上下文的工作，使用 Q4_K_M，并在内存紧张时启用 KV 缓存量化。",
+ "source_sha256": "24685d236855220106bc825930a1f298165b46fd5b3ed5a981efe9e220a39f66",
+ "summary": "公开的模型卡资料将 Nanbeige4.3-3B 描述为开放权重的本地模型，没有官方付费 API；移动 CPU 和前沿模型的性能对比仍未经验证。",
+ "title": "Nanbeige4.3-3B 本地模型发布情况报道",
+ "translated_at": "2026-12-22",
+ "translation": "machine"
+}

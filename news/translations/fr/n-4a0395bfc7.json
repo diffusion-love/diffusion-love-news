@@ -1,0 +1,11 @@
+{
+ "id": "n-4a0395bfc7",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Créez un environnement virtuel Python 3.12 et installez `magenta-rt[mlx]` sur un Mac Apple Silicon ; utilisez le backend JAX pour le travail hors ligne ou par lots ailleurs.\n\nTéléchargez les ressources partagées MusicCoCa et SpectroStream avec `mrt models init --a2a`, puis téléchargez `mrt3_base` avec `mrt models download mrt3_base --a2a`.\n\nGénérez un accompagnement à partir d'un fichier WAV avec `mrt mlx generate --input-audio song.wav --prompt \"flute\" --role bass -o out.wav`.\n\nPour une application continue, transmettez le `A2AStreamState` renvoyé à chaque appel suivant de `generate()` tout en fournissant des fragments audio à 48 kHz ; les prompts, le rôle et le guidage peuvent changer d'un fragment à l'autre.\n\nUtilisez `mrt3_base` pour le streaming temps réel uniquement sur une machine Apple Silicon Pro ou Max prise en charge ; utilisez l'inférence hors ligne lorsque l'appareil ne peut pas générer plus vite que la lecture.\n\nCommencez avec les valeurs par défaut publiées : température 1.0, top-k 30, guidage de style 1.4, guidage audio 0.6 et guidage de rôle 3.6, puis ajustez-les délibérément selon l'entrée et le rôle musical souhaité.\n\nUtilisez un casque pour l'exemple d'entrée en direct fourni afin d'éviter le larsen avec le microphone, et validez la latence sur le Mac visé avec le benchmark du projet avant toute session en direct.",
+ "source_sha256": "3c2325ec8df5671ed78aafec87d28b1d5e9e62466aafed30458cfe3626dfda8e",
+ "summary": "Magenta RealTime 3 génère un accompagnement full-duplex à partir d'un audio en direct, avec un pilotage du style et du rôle musical. Son décalage causal de 320 ms est conçu pour compenser le retard du pipeline de streaming.",
+ "title": "Publication du modèle d'accompagnement Magenta RealTime 3",
+ "translated_at": "2026-12-22",
+ "translation": "machine"
+}
