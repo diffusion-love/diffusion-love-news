@@ -1,0 +1,11 @@
+{
+ "id": "n-dc8a668ffd",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "克隆模型仓库并安装其依赖；使用 GPU 时，应先安装与 CUDA 兼容的 PyTorch 版本。\n\n运行 infer.py，并提供精度设置、文本、语音种子、性别和输出 WAV 路径，以获得确定性的录音室语音。\n\n进行语音克隆时，通过 --ref-wav 提供一段干净的 3-10 秒单人说话参考音频；无需参考文本转录。\n\n若要部署不依赖 PyTorch 的 CPU 版本，请使用 ONNX 软件包和 ONNX Runtime 依赖运行 onnx/infer_onnx.py。\n\n对于发音含糊的俄语单词，使用明确的 '+' 重音标记；在延迟允许的情况下，对于难以发音的情况，将 n_candidates 提高到 4-6。\n\n将速度保持在默认值 1.0；低于 0.9 的值可能导致不自然的停顿。\n\n使用干净、无混响、单人说话的 3-10 秒参考片段；音乐、混响和削波会降低克隆保真度。\n\n仅在获得同意的情况下使用语音克隆，并遵守模型权重的 OpenRAIL 负责任使用条款。",
+ "source_sha256": "2e464a079e1180238e549bbcbf2120d188848b137e1935742421453b89f766d7",
+ "summary": "Mat-TTS v2 是一款开放的俄语 24 kHz 语音合成模型，支持确定性的声音，可选择使用无需转录的短参考音频进行克隆，并提供面向 CPU 的 ONNX 文件。其公布的基准测试由作者自行运行，应仅作参考。",
+ "title": "Mat-TTS v2 发布俄语 NCM-CFM 语音合成",
+ "translated_at": "2026-12-22",
+ "translation": "machine"
+}

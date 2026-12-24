@@ -1,0 +1,11 @@
+{
+ "id": "n-9ececcc216",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "在 Hugging Face 上登录，并在下载前接受模型仓库中受限的 Ideogram 4.6 非商业许可条款。\n\n下载完整的 bf16 权重（需约 80 GB 显存），或从 ComfyUI 格式仓库下载单文件 INT8、FP8 或 NF4 量化权重（9 GB 至 18 GB，适用于 24 GB 显存 GPU）。\n\n按官方仓库中的代码和安装说明操作，并更新 ComfyUI 以原生支持该模型，复用 Qwen3-VL 文本加载器、Flux2 VAE、BasicGuider 和 SamplerCustomAdvanced 节点。\n\n配置 12 步、无 CFG 的 Euler 流匹配采样，并提供简洁的自然语言生成提示或定向编辑提示（由 Qwen3-VL-8B Magic Prompt 在内部扩展）。\n\n在 RTX 3090 或 RTX 4090 等 24 GB 显存消费级 GPU 上运行时，选择单文件 INT8、FP8 或 NF4 量化权重（9 GB 至 18 GB）；完整 bf16 权重保留给约 80 GB 显存的硬件。\n\n以无分类器自由引导（CFG）的方式运行 12 个采样步，使用 Euler 流匹配采样器配置。\n\n用自然语言指定定向编辑，以触发 snapback 与参考潜变量机制，从而保持未编辑的皮肤、头发和背景像素不变；当需要确定性的种子复现时，需管理 Qwen3-VL Magic Prompt 的扩展。\n\n在通过企业协议获得授权之前，不得将模型作为公共 API 或商业服务托管；并需先核实是否符合 Ideogram 4.6 非商业许可的收入条件（年营收低于 $1M USD）。",
+ "source_sha256": "453e86620cdc18f61753aaebc4ea73ca809fa827d3666a3156573cfb63ae35c7",
+ "summary": "Ideogram 发布了 Ideogram 4.6 dev 的受限开放权重，这是一个 9.3B 参数的扩散 Transformer，使用 Qwen3-VL-8B 文本编码器，并采用 12 步无 CFG 的 Euler 流匹配采样器。该模型支持最高 4K 生成、排版，以及带 snapback 机制的多步定向编辑，以保留未编辑区域。权重提供 bf16 版本，以及适用于 24 GB 显存 GPU 的量化版本，授权为 Ideogram 4.6 非商业许可。该许可仅允许年营收低于 $1M USD 的实体商用，并禁止未经企业协议而公开托管 API。",
+ "title": "Ideogram 4.6 dev 开放权重以受限非商业许可发布",
+ "translated_at": "2026-12-22",
+ "translation": "machine"
+}
