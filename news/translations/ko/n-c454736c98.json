@@ -1,0 +1,11 @@
+{
+ "id": "n-c454736c98",
+ "lang": "ko",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Apple Silicon Mac에 Python 3.12 가상 환경을 만들고 `magenta-rt[mlx]`를 설치하라. 다른 환경에서 오프라인이나 배치 작업을 할 때는 JAX 백엔드를 쓰라.\n\n공유 MusicCoCa와 SpectroStream 리소스를 `mrt models init --a2a` 로 받은 뒤, `mrt3_base`를 `mrt models download mrt3_base --a2a` 로 받으라.\n\nWAV 파일로 반주를 생성하려면 `mrt mlx generate --input-audio song.wav --prompt \"flute\" --role bass -o out.wav` 를 실행하라.\n\n연속 애플리케이션이라면, 48 kHz 오디오 청크를 공급하면서 반환된 `A2AStreamState`를 다음 `generate()` 호출마다 넘기라. 청크 사이에 프롬프트, 역할, 가이던스를 바꿀 수 있다.\n\n`mrt3_base`의 실시간 스트리밍은 지원되는 Apple Silicon Pro 또는 Max 장비에서만 쓰라. 장비가 재생 속도보다 빠르게 생성하지 못하면 오프라인 추론을 쓰라.\n\n공개된 기본값으로 시작하라: 온도 1.0, top-k 30, 스타일 가이던스 1.4, 오디오 가이던스 0.6, 역할 가이던스 3.6. 그다음 입력과 원하는 음악적 역할에 맞게 의도적으로 조정하라.\n\n제공된 실시간 입력 예제에서는 마이크 피드백을 막기 위해 헤드폰을 쓰라. 라이브 세션 전에는 프로젝트 벤치마크로 대상 Mac의 지연 시간을 검증하라.",
+ "source_sha256": "4db45109f7c5cf7bbb1c4e7343b4c87d7b40abefa8046cbde13ca72b7818772e",
+ "summary": "Magenta RealTime 3는 라이브 입력에서 반응성 있는 반주를 만드는 로컬 오디오-오디오 모델이다. 40 ms 스테레오 48 kHz 프레임을 출력하며, 베이스, 드럼, 기타 목표 역할을 지원한다.",
+ "title": "Magenta RealTime 3 음악 반주 모델 공개",
+ "translated_at": "2026-12-22",
+ "translation": "machine"
+}

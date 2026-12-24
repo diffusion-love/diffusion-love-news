@@ -1,0 +1,11 @@
+{
+ "id": "n-c454736c98",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Cree un entorno virtual de Python 3.12 e instale `magenta-rt[mlx]` en un Mac con Apple Silicon; use el backend JAX para el trabajo sin conexión o por lotes en otras máquinas.\n\nDescargue los recursos compartidos MusicCoCa y SpectroStream con `mrt models init --a2a` y, después, descargue `mrt3_base` con `mrt models download mrt3_base --a2a`.\n\nGenere un acompañamiento a partir de un archivo WAV con `mrt mlx generate --input-audio song.wav --prompt \"flute\" --role bass -o out.wav`.\n\nPara una aplicación continua, pase el `A2AStreamState` devuelto a cada siguiente llamada a `generate()` y suministre fragmentos de audio de 48 kHz; las indicaciones, el rol y la guía pueden cambiar entre fragmentos.\n\nUse `mrt3_base` para el streaming en tiempo real solo en un equipo Apple Silicon Pro o Max compatible; use la inferencia sin conexión cuando el dispositivo no pueda generar más rápido que la reproducción.\n\nEmpiece con los valores predeterminados publicados: temperatura 1.0, top-k 30, guía de estilo 1.4, guía de audio 0.6 y guía de rol 3.6, y ajuste después de forma deliberada según la entrada y el rol musical deseado.\n\nUse auriculares con el ejemplo de entrada en directo incluido para evitar la retroalimentación del micrófono, y valide la latencia en el Mac previsto con el benchmark del proyecto antes de una sesión en directo.",
+ "source_sha256": "4db45109f7c5cf7bbb1c4e7343b4c87d7b40abefa8046cbde13ca72b7818772e",
+ "summary": "Magenta RealTime 3 es un modelo local de audio a audio que produce acompañamiento con respuesta inmediata a partir de una entrada en directo. Genera fotogramas estéreo de 40 ms a 48 kHz y admite roles objetivo de bajo, batería y otros instrumentos.",
+ "title": "Se publica el modelo de acompañamiento musical Magenta RealTime 3",
+ "translated_at": "2026-12-22",
+ "translation": "machine"
+}
