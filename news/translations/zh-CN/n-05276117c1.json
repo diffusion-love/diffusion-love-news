@@ -1,0 +1,11 @@
+{
+ "id": "n-05276117c1",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "只在文生视频时选择 Agnes Video 3.0 Preview；模型 ID 使用 agnes-video-3.0-preview，模式设为 text。\n\n通过 POST /v1/videos 提交包含提示词、模型和模式的生成请求；Preview 版本使用文档中给出的 1080P 设置。\n\n保存返回的 video_id，并在生成完成前持续用该标识查询。\n\n不要在不同模型之间复用 Video 2.5、Video 2.5 Flash 和 Video V2.0 的请求参数；它们的 schema 不同，混用参数可能导致校验失败。\n\n对已提交的 Preview 任务应按 video_id（而非 task_id）轮询；遇到短暂延迟时，应继续轮询同一个已付费任务，而不是重新创建重复任务。",
+ "source_sha256": "b9a9e13e44ae93760f1d414a97fb79739f4b45084995895aa83ad3a4b93c11eb",
+ "summary": "该 Preview 仅限文生视频生成；其公布的基准排名来自开启音频的盲测偏好评估，共 6,362 票。",
+ "title": "Agnes Video 3.0 Preview 新增仅限文本的 1080p 路径",
+ "translated_at": "2026-12-22",
+ "translation": "machine"
+}

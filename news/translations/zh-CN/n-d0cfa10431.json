@@ -1,0 +1,11 @@
+{
+ "id": "n-d0cfa10431",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "使用 pip install . 安装软件包，然后运行 fast-dpdfnet optimize --model baseline --output-dir ./models，下载上游模型并生成优化后的 ONNX 变体。\n\n对 8 kHz 或 16 kHz、16 位 PCM WAV 输入，运行 fast-dpdfnet enhance noisy.wav clean.wav。\n\n对于服务场景，为每个流创建一个 StreamState，并使用 process_chunk 或 process_batch；在规划容量之前，先在部署机器上运行随附的基准命令。\n\n将公布的吞吐量数字视为与硬件相关：在目标机器上，用拟使用的精度、分块大小和并发流数量运行 fast-dpdfnet benchmark。\n\n需要替换现有 sherpa-onnx DPDFNet 集成时，使用可直接替换的 ONNX 文件；若目标是批量处理并发流，则使用流式运行时。",
+ "source_sha256": "a24896528cce1483de88d243c5030b4335a8af26bf12c4f982debb75303d2548",
+ "summary": "Fast-DPDFNet 支持 40-100 ms 的音频分块以及可选的 INT8 权重；其公布的速度提升来自仓库中在指定 CPU 配置下的基准测试。",
+ "title": "Fast-DPDFNet 文档：流式语音降噪",
+ "translated_at": "2026-12-22",
+ "translation": "machine"
+}
