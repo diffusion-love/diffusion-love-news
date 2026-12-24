@@ -1,6 +1,7 @@
 import copy
 import importlib.util
 import json
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -168,6 +169,31 @@ class NewsContractTest(unittest.TestCase):
         )
         with self.assertRaises(build_news.ContractError):
             build_news.build_outputs([record], [], {"missing-family": {**identity, "family_slug": "missing-family"}})
+
+    def test_index_names_the_main_item_of_a_repeat(self):
+        records = [
+            self.family_member(f"n-777777777{n}", f"2026-01-0{n}", summary="One release.") for n in (1, 2, 3)
+        ]
+        repeats = {"n-7777777772": "n-7777777771", "n-7777777773": "n-9999999999"}
+
+        index = json.loads(build_news.build_outputs(records, repeats=repeats)["_index.json"])
+
+        self.assertEqual({e["id"]: e.get("repeat_of") for e in index},
+                         {"n-7777777771": None, "n-7777777772": "n-7777777771", "n-7777777773": None})
+
+    def test_repeats_file_must_be_understood(self):
+        with tempfile.TemporaryDirectory() as folder:
+            news = Path(folder)
+            self.assertEqual(build_news.load_repeats(news), {})
+            (news / "decisions").mkdir()
+            path = news / "decisions" / "repeats.json"
+            path.write_text('{"main": {"n-2": "n-1"}}', encoding="utf-8")
+            self.assertEqual(build_news.load_repeats(news), {"n-2": "n-1"})
+            for broken in ("{", "[]", "{}", '{"main": {"n-2": 1}}', '{"main": {"n-3": "n-2", "n-2": "n-1"}}'):
+                with self.subTest(broken=broken):
+                    path.write_text(broken, encoding="utf-8")
+                    with self.assertRaises(build_news.ContractError):
+                        build_news.load_repeats(news)
 
     def test_link_rejects_incompatible_shared_metadata(self):
         left = self.item("n-4444444444", "2026-01-01", "Link Test")
