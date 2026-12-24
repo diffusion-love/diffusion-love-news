@@ -1,0 +1,11 @@
+{
+ "id": "n-95d3bda6ba",
+ "lang": "ko",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Python에서 직접 쓰려면 고정된 Transformers 릴리스를 설치하고, rwb-ai/BerryLM-OS를 trust_remote_code=True로 불러오라. 생성 전에 제공된 채팅 템플릿으로 메시지를 렌더링하라.\n\n직접 답변을 원하면 채팅 템플릿에서 enable_thinking=False를 쓰라. 기본 템플릿은 최종 답변 앞에 추론 섹션을 출력한다.\n\nvLLM이나 SGLang으로 서빙하려면, BerryLM 풀 리퀘스트가 아직 병합되지 않은 동안에는 모델 카드의 브랜치를 쓰고, berrylm 추론 및 도구 호출 파서로 서버를 시작하라.\n\n지원되는 가속 서빙에는 FP8 산출물을, BerryLM을 지원하는 llama.cpp 빌드에서는 GGUF 산출물을 쓰라. DFlash2는 DFlash 추측 디코딩이 설정된 서버에서만 쓰라.\n\n문맥과 동시 시퀀스 한도를 사용 가능한 GPU 메모리에 맞게 정하라. 문서화된 BF16 모델만 34 GiB를 쓰며, 전체 문맥 KV 캐시는 약 5 GiB를 더 쓴다.\n\n긴 프롬프트의 속도가 중요하면 flash-linear-attention을 설치하라. 설치하지 않으면 문서화된 Torch 참조 경로는 정확하지만 더 느리다.\n\n연결된 풀 리퀘스트가 병합되기 전까지는 upstream vLLM, SGLang, llama.cpp 릴리스가 BerryLM OS를 지원한다고 가정하지 마라. 문서화된 소스 리비전을 쓰거나 더 새로운 릴리스를 먼저 검증하라.",
+ "source_sha256": "b13289921382cf49ca3513cc42c01e84bcfe74eb8e51de9df47419adcf595f96",
+ "summary": "BerryLM OS는 이제 BF16, FP8, GGUF 가중치로 제공된다. 모델 카드는 총 약 18.3B 파라미터, 활성 3.2B 파라미터, 256K 토큰 문맥 창을 가진 러시아어-영어 하이브리드 MoE라고 설명한다.",
+ "title": "Apache 2.0 라이선스로 BerryLM OS 가중치 공개",
+ "translated_at": "2026-12-22",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-9ab5a8e0ad",
+ "lang": "ko",
+ "model": "claude-haiku-5-5",
+ "research_notes": "저장소를 편집 가능한 개발 모드로 설치하라: pip install -e \".[dev]\".\n\nexpertflow doctor를 실행한 뒤, 대상 모델과 사용 가능한 VRAM을 넣고 expertflow profile을 실행해 하드웨어를 점검하고 풀 설정을 도출하라.\n\nvLLM 경로에서는 EXPERTFLOW_ENABLE=1과 VLLM_PLUGINS=expertflow를 설정하라. 핫 슬롯과 VRAM 예약량은 대상 호스트를 프로파일링한 뒤에만 정하라.\n\n같은 모델, 버전, GPU, 동시성, 문맥 작업 부하에서 기본 vLLM과 처리량을 비교하기 전에, pytest -v로 설치를 검증하라.\n\n핫 전문가 슬롯을 고르기 전에 doctor와 profile을 실행하라. 저장소는 이 점검으로 GPU 성능, PCIe 대역폭, 사용 가능한 VRAM을 계산한다.\n\nvLLM 플러그인을 켤 때는 VRAM 예약량을 유지하라. 문서화된 EXPERTFLOW_VRAM_RESERVE_GIB 설정이 명시적인 OOM 여유 공간 제어 수단이다.\n\n로컬에서 재현하기 전까지 처리량과 품질 수치는 해당 구성에만 해당하는 값으로 취급하라. 공개 자료는 여러 vLLM 버전, 하드웨어 종류, 양자화, 동시성 수준을 비교한다.",
+ "source_sha256": "8487aa71d41a56ade4a4e0a9892ba1aa99497edb06ecede21e4eae5d283e311b",
+ "summary": "ExpertFlow는 vLLM 플러그인과 별도로 MLX 엔진을 공개했다. 프로젝트 문서에는 24 GB MacBook M5에서 20.4 GB 4비트 Qwen3.6-35B-A3B 모델을 시연한 내용이 있지만, 성능 결과는 독립적으로 검증되지 않았다.",
+ "title": "ExpertFlow, Qwen3.6 MoE 추론용 MLX 경로 공개",
+ "translated_at": "2026-12-22",
+ "translation": "machine"
+}
