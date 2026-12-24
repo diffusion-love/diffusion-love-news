@@ -1011,6 +1011,23 @@ def load_project_identities(news_dir: Path) -> dict[str, dict[str, Any]]:
     return identities
 
 
+def load_repeats(news_dir: Path) -> dict[str, str]:
+    """news/decisions/repeats.json: an item that tells an event again -> the main item of that event."""
+    path = news_dir / "decisions" / "repeats.json"
+    if not path.is_file():
+        return {}
+    try:
+        main = load_json_text(path.read_text(encoding="utf-8"))["main"]
+    except (OSError, json.JSONDecodeError, DuplicateKeyError, KeyError, TypeError) as exc:
+        raise ContractError(f"decisions/repeats.json: expected an object with a main mapping: {exc}") from exc
+    if not isinstance(main, dict) or not all(isinstance(value, str) for value in main.values()):
+        raise ContractError("decisions/repeats.json: main must map item ids to item ids")
+    chained = sorted(set(main) & set(main.values()))
+    if chained:
+        raise ContractError(f"decisions/repeats.json: a main item is itself a repeat: {chained}")
+    return main
+
+
 def load_community(news_dir: Path) -> list[dict[str, Any]]:
     """Every news/community/*.json record, newest first; no directory means no works yet."""
     folder = news_dir / "community"
@@ -1517,12 +1534,18 @@ def build_outputs(
     records: list[dict[str, Any]],
     community: list[dict[str, Any]] | None = None,
     identities: dict[str, dict[str, Any]] | None = None,
+    repeats: dict[str, str] | None = None,
 ) -> dict[str, bytes]:
     community = community or []
     identities = identities or {}
     ordered = sorted(records, key=chronological_key, reverse=True)
     generated_at = deterministic_timestamp(records)
     projections = [projection(item) for item in ordered]
+    published = {item["id"] for item in ordered}
+    for entry in projections:
+        main_id = (repeats or {}).get(entry["id"])
+        if main_id in published:  # the list also names news that has no item yet
+            entry["repeat_of"] = main_id
 
     tags: dict[str, list[str]] = defaultdict(list)
     categories: dict[str, list[str]] = defaultdict(list)
@@ -1661,7 +1684,7 @@ def run(news_dir: Path, check: bool, validate_only: bool) -> int:
     if validate_only:
         print(f"validated {len(records)} canonical items and {len(community)} community works")
         return 0
-    outputs = build_outputs(records, community, load_project_identities(news_dir))
+    outputs = build_outputs(records, community, load_project_identities(news_dir), load_repeats(news_dir))
     outputs.update(build_view_outputs(records, news_dir))
     if check:
         mismatches = [
