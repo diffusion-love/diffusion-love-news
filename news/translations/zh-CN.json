@@ -304,6 +304,11 @@
   "summary": "OpenAI 在 GitHub 上发布了官方的“使用 ChatGPT 登录”开发工具包（Sign in with ChatGPT DevKit），其中包括后端、UI 组件和一个示例应用。该工具包允许本地和开源应用程序在不使用 API 密钥的情况下，利用已登录用户的 ChatGPT Plus 或 Pro 订阅额度运行 AI 功能，但开发工具包许可证禁止用于商业、雇主或客户用途，商业用途需要与 OpenAI 另行签署书面协议。",
   "title": "OpenAI 为非商业应用发布“使用 ChatGPT 登录”开发工具包"
  },
+ "n-05276117c1": {
+  "research_notes": "只在文生视频时选择 Agnes Video 3.0 Preview；模型 ID 使用 agnes-video-3.0-preview，模式设为 text。\n\n通过 POST /v1/videos 提交包含提示词、模型和模式的生成请求；Preview 版本使用文档中给出的 1080P 设置。\n\n保存返回的 video_id，并在生成完成前持续用该标识查询。\n\n不要在不同模型之间复用 Video 2.5、Video 2.5 Flash 和 Video V2.0 的请求参数；它们的 schema 不同，混用参数可能导致校验失败。\n\n对已提交的 Preview 任务应按 video_id（而非 task_id）轮询；遇到短暂延迟时，应继续轮询同一个已付费任务，而不是重新创建重复任务。",
+  "summary": "该 Preview 仅限文生视频生成；其公布的基准排名来自开启音频的盲测偏好评估，共 6,362 票。",
+  "title": "Agnes Video 3.0 Preview 新增仅限文本的 1080p 路径"
+ },
  "n-052770a8bf": {
   "summary": "2026年8月13日，有内容引用了 Rest2Art 的公开项目网站和 GitHub 代码仓库链接。这是一份具有实质意义的公开开发记录，因为它确立了该项目及其源代码在特定日期的公开入口。本提案不会仅根据这些链接推断该项目的功能、发布状态或实现细节。",
   "title": "Rest2Art 项目网站和源代码仓库已公开分享"
@@ -498,6 +503,11 @@
  "n-0852dc1008": {
   "summary": "2026-06-23，一个 BytePlus Ark 推广链接以模型名称标识了 SeedDance 2.5。这是该项目面向公众的一个重要进展步骤，但仅凭带日期的链接，无法确定其发布细节、能力或可用性条款。",
   "title": "SeedDance 2.5 通过 BytePlus Ark 进行了推广"
+ },
+ "n-085fe85f0b": {
+  "research_notes": "确认您持有符合条件的个人 @gmail.com Google AI Ultra 订阅，而非 Workspace、企业版或较低级别的套餐。\n\n打开七款受支持的第三方编程代理之一：OpenCode、OpenClaw、Hermes Agent、Amp、Pi、omp 或 fx。\n\n在代理的模型提供方设置中选择 Google 账户登录，而不是输入 Gemini API 密钥，然后使用单独的奖励月度配额，从四种受支持的模型中进行选择。\n\n企业部署时，请管理员启用模型，并在公司范围的 Gemini 代理推广中配置团队代理。\n\n请勿将机密或专有的企业代码库通过个人 Google AI Ultra 第三方编程代理试点发送，因为依据免费 Gemini API 条款提交的请求可能被存储并用于模型训练。\n\n不要依赖 AI Ultra 第三方编程代理试点完成需要图像生成、Search grounding 或服务器端 Deep Research 的任务，因为试点期间不支持这些功能。\n\n组织工作流应使用公司范围的 Gemini 代理推广（启用管理员许可的模型和团队代理），而不是个人 @gmail.com 消费版 Ultra 试点登录。",
+  "summary": "工程师 Jeff Klingner 在 Google 工作 14 年后公开辞职。他指出，Google 已放弃此前反对开发 AI 武器的立场，并警告说，把 Gemini 研究集中于 AI 辅助编程和递归式自我改进，正在以鲁莽的速度加速 AI 发展。",
+  "title": "Google 工程师 Jeff Klingner 因 AI 武器立场和发展速度辞职"
  },
  "n-088aac8506": {
   "research_notes": "在Canva编辑器中打开项目，从侧边栏工具中选择Dream Lab。\n\n输入描述性提示词，详细说明预期的主体、构图和视觉风格。\n\n可选择上传风格参考图像，或应用美学预设以引导视觉输出。\n\n生成视觉候选图，并将选定的图像直接放置到画布上，作为可编辑的布局元素。\n\n在文本提示词之外提供参考图像，以锚定特定的品牌美学色板和布局结构。\n\n针对结构化的商业布局使用经模板训练的原生模型，在这类场景中，空间层级和文字排版优先于写实的图库照片。",
@@ -914,6 +924,11 @@
   "summary": "12月14日的简报报告，截至12月8日共有237名AI员工，涵盖共享工作、销售与业务拓展、业务战略、业务改革，以及营销与品牌工作；而NEC的第一方发布稿则称运营人员规模约为200人。",
   "title": "NEC在12月14日简报中报告237名AI员工"
  },
+ "n-1080a3a31d": {
+  "research_notes": "打开 Microsoft 365 管理中心，为您的欧盟或欧洲自由贸易联盟（EFTA）租户配置 Anthropic 子处理方以及“模型托管于欧盟”设置，以便为所有用户启用 Claude、将其范围限定到特定安全组，或将其关闭。\n\n检查 flex 路由配置；如果推理不得回落到美国、加拿大或澳大利亚，请关闭高峰负载路由。\n\n确保配置 Microsoft Purview 敏感度标签和数据防泄漏（DLP）策略，使数据在进入 Copilot Chat、Copilot Cowork（按 Copilot Credits 计费）、Copilot Code 或 Microsoft 365 应用中的 Claude 模型之前，先经过预检治理检查。\n\n当需要更严格的合规或分阶段推广管理时，应在 Microsoft 365 管理中心将 Claude 的访问权限限定到特定安全组，而不是依赖租户范围的默认设置。\n\n如果组织政策禁止跨区域推理，请检查“模型托管于欧盟”和 flex 路由设置，关闭向美国、加拿大或澳大利亚的高峰负载路由，同时保持 Microsoft Purview 敏感度标签和数据防泄漏策略处于启用状态。",
+  "summary": "Microsoft 已将 Anthropic 作为子处理方接入 Copilot Chat、Copilot Cowork、Copilot Code 以及 Microsoft 365 应用中的 Copilot。提示词和响应仍受企业数据保护（Enterprise Data Protection）覆盖，不会用于训练基础模型，并会由 Microsoft Purview 敏感度标签和数据防泄漏策略进行预检。管理员可以关闭 Claude，或将其限定到特定安全组。",
+  "title": "Microsoft 将 Anthropic 纳入 Microsoft 365 Copilot 中 Claude 的子处理方"
+ },
  "n-1090fd35c4": {
   "research_notes": "在 Claude Console 中创建账户，选择身份验证方式，然后从 Messages API 或托管智能体（managed-agent）配置开始。\n\n使用官方 SDK 或直接调用 REST 接口向 Claude API 发送请求，然后使用 Models API 查看可用模型。\n\n根据功能可用性、合规需求、计费方式和基础设施，在第一方 API 与受支持的云平台之间进行选择。\n\n向 Claude 提供清晰、明确的任务指令，并定义所需输出，而不是依赖隐含的上下文。\n\n对于长文档输入，将源材料置于请求之前，使用 XML 标签组织多份文档，并要求在分析之前先给出相关引文。",
   "summary": "纳斯达克宣布，Anthropic, PBC 将于 2026 年 12 月 21 日开盘前加入纳斯达克 100 指数，依据其快速纳入（Fast Entry）条款，并与每年 12 月的定期调整同时进行。",
@@ -955,6 +970,10 @@
   "research_notes": "打开公开项目页面，播放视听样例，并在判断其短片段表现是否符合任务需求之前，先检查所展示的提示词。\n\n阅读论文，将所提出的输入模式（文本、首帧/尾帧，或微调后的参考素材）与预期工作流程相匹配。\n\n在安排本地或生产环境推理之前，请先查看项目页面是否提供已发布的模型链接；目前该页面将模型标注为即将推出。\n\n请将速度数据视为基于 GB200、特定分辨率和特定部署方式的测量结果，并区分 14.7 秒的 8 步基线配置与 9.0 秒的 Sol-Engine/MXFP8/tiny-decoder 配置。\n\n在今后准备提示词时，请将画面、声音和音乐分开描述，因为所报告的文本编码器正是为读取这些较长的提示词组成部分而设计的。\n\n评估预览版质量时，应在提示词和硬件保持一致的前提下，与预期的替代方案进行比较，而不应将报告的基准测试数值视为通用的质量排名。",
   "summary": "SANA-Video 2.5 介绍了一个 16B 模型，可生成 5–15 秒、带同步立体声音频的视频。公开样例和论文已经发布，但模型链接仍标注为即将推出。",
   "title": "SANA-Video 2.5 新增同步音频研究预览版"
+ },
+ "n-11e46701f0": {
+  "summary": "Getty Images 在英国针对 Stability AI 的版权上诉中败诉：上诉法院一致裁定，模型权重中不包含任何用于训练的受版权保护照片的副本，因此不存在侵权复制品。该裁决预计不会成为 AI 与版权问题的最终结论。",
+  "title": "英国上诉法院裁定，在 Getty v. Stability AI 案中 AI 模型权重不包含训练照片的副本"
  },
  "n-11e8a99b4c": {
   "evolution_summary": "该项目已从面向开发者的多智能体 IDE 转型为面向消费者的本地生产力应用。目前它集成了模型上下文协议（MCP），并作为一个自主的“数字同事”运行，持续维护一个持久的上下文图谱。",
@@ -1510,6 +1529,11 @@
   "summary": "GigaAgent 报告了对 AIRI 的 OCC-4B 进行的一项测试；模型卡记录了该模型的信息，但并未独立验证其所报告的性能提升。",
   "title": "GigaAgent 报告测试 AIRI 的 OCC-4B 模型"
  },
+ "n-1cd68cf68b": {
+  "research_notes": "只在文生视频时选择 Agnes Video 3.0 Preview；模型 ID 使用 agnes-video-3.0-preview，模式设为 text。\n\n通过 POST /v1/videos 提交包含提示词、模型和模式的生成请求；Preview 版本使用文档中给出的 1080P 设置。\n\n保存返回的 video_id，并在生成完成前持续用该标识查询。\n\n不要在不同模型之间复用 Video 2.5、Video 2.5 Flash 和 Video V2.0 的请求参数；它们的 schema 不同，混用参数可能导致校验失败。\n\n对已提交的 Preview 任务应按 video_id（而非 task_id）轮询；遇到短暂延迟时，应继续轮询同一个已付费任务，而不是重新创建重复任务。",
+  "summary": "Agnes Video 是面向开发者和创意团队的 API 视频生成系列。",
+  "title": "Agnes Video 3.0 Preview"
+ },
  "n-1cfc0e728d": {
   "evolution_summary": "体现了 Nemotron 3 系列从各模态独立模型转向统一“Omni”架构的演进；更大的 Super 和 Ultra 版本计划于 2026 年底推出。",
   "research_notes": "采用 Mamba-Transformer 混合骨干网络，总参数量为 30B，每个 token 激活 3B 参数。",
@@ -1595,6 +1619,10 @@
   "summary": "自 12 月 10 日起，Google 搭载 Gemini 的智能眼镜即可起价 395 美元购买，与三星联合打造，镜框来自 Gentle Monster 和 Warby Parker。功能包括 12 MP 摄像头、支持 70 多种语言的实时语音翻译、Google 地图导航，以及 41 克的重量。目前它们仅支持美国和韩国的 Google 账户，部分功能需要 Pixel 或 Galaxy 手机。",
   "title": "Google Gemini 智能眼镜开售"
  },
+ "n-1f69961764": {
+  "summary": "Jiajun Fan 及合著者描述了一种无梯度方案：一个开放语言模型检查自身的权重和激活值，并编写 Python 补丁来修改它们，无需更强的教师模型。在新的数学任务上，一个 27B 模型在多次独立重启中相比其基础权重最多提升了 6.6 个点；在图像任务中，基于完整副本的文本修复使一个受损的孪生模型恢复到 83% 的准确率。作者未将该方法与解码调优或随机编辑进行比较，也未检查对其他能力的遗忘，且每次会话都从基础权重开始。",
+  "title": "论文提出语言模型权重的无梯度自我重写方法"
+ },
  "n-1f795af462": {
   "summary": "MFlashKV 是一款开源引擎，可将语言模型的 KV 缓存存储于 NVMe SSD 上，其加速器内核执行直接 4 KB 块 I/O，从而绕过文件系统。该引擎为 Hopper 和 Ascend 950 提供 CUDA 后端支持；在 MiniMax-M4 的 768 个会话测试中，基于 SSD 的配置显示每个输出 token 的中位延迟为 14.2 ms，与纯 HBM 方案持平。该内核模块接管 SSD 控制器，因此必须先卸载分区，且写入操作会覆盖所选块。",
   "title": "MFlashKV 开源引擎将 LLM KV 缓存从内存迁移至 NVMe SSD"
@@ -1602,6 +1630,10 @@
  "n-1f9869c2f3": {
   "summary": "一名开发者将 Claude 连接至一架价值 100 美元的 Ryze Tello 四旋翼无人机，该无人机仅配备前置摄像头和高度传感器，并指令其在无地图的情况下于公寓内寻找隐藏于墙上的图片。每一步耗时约 9 秒，无人机在等待 Claude 响应时悬停，有时需等待完整的 14 秒。一个独立的距离估算模型和防护脚本会取消任何使无人机与障碍物距离小于 35 厘米的移动，两次测试飞行均未发生事故，且均在两分钟内成功定位到图片。",
   "title": "开发者测试由 Claude 控制的 Ryze Tello 无人机进行室内图片搜索"
+ },
+ "n-1fcd2f0fa5": {
+  "summary": "Black Forest Labs 发布了其首个语言模型 Flung 8B。它沿用 Flux 图像生成器的思路，从噪声中逐步塑造文本，每次前向传播最多生成 6.5 个 token，且相比同类扩散模型质量损失更小。公司的长期目标是打造一个同时处理文本和图像的统一模型。",
+  "title": "Black Forest Labs 发布基于 Flux 图像技术构建的语言模型 Flung 8B"
  },
  "n-1fe9c7f75b": {
   "summary": "谷歌发布 Gemini Live Duplex 1，这是一款全双工语音模型，能够同时进行说话、聆听，并查看屏幕或摄像头画面。该模型在 Artificial Analysis 语音模型排行榜上位居第一。它支持超过 2,000 种声音，主要针对英语进行了优化。开发者可通过 Google AI Studio 和 API 使用该模型，对话费用为每分钟 9 美分，包含视频时为每分钟 10.5 美分，推理与工具调用另行计费。",
@@ -1668,6 +1700,11 @@
  "n-217a81a637": {
   "summary": "Humanoit 是一款基于浏览器的 3D 角色编辑器，现已以 MIT 许可证开源，编辑器及其本地 Companion 源代码均已发布在 GitHub 上。该编辑器集成了身体与面部塑形、头发造型以及基于 2D 版型的服装模拟功能，底层采用 Three.js 0.181.2、React 19 和 WebAssembly 求解器构建。它内置了一个 stdio MCP 服务器，使 AI 智能体能够调节滑块、渲染视图，并导出 GLB、OBJ、CSV 和 PNG 格式文件。该项目在发布后不久便获得了超过 1,500 个 GitHub Star。",
   "title": "Humanoit：开源 MIT 浏览器 3D 角色编辑器，内置面向 AI 智能体的 MCP 服务器"
+ },
+ "n-21916d09c0": {
+  "research_notes": "确认您持有符合条件的个人 @gmail.com Google AI Ultra 订阅，而非 Workspace、企业版或较低级别的套餐。\n\n打开七款受支持的第三方编程代理之一：OpenCode、OpenClaw、Hermes Agent、Amp、Pi、omp 或 fx。\n\n在代理的模型提供方设置中选择 Google 账户登录，而不是输入 Gemini API 密钥，然后使用单独的奖励月度配额，从四种受支持的模型中进行选择。\n\n企业部署时，请管理员启用模型，并在公司范围的 Gemini 代理推广中配置团队代理。\n\n请勿将机密或专有的企业代码库通过个人 Google AI Ultra 第三方编程代理试点发送，因为依据免费 Gemini API 条款提交的请求可能被存储并用于模型训练。\n\n不要依赖 AI Ultra 第三方编程代理试点完成需要图像生成、Search grounding 或服务器端 Deep Research 的任务，因为试点期间不支持这些功能。\n\n组织工作流应使用公司范围的 Gemini 代理推广（启用管理员许可的模型和团队代理），而不是个人 @gmail.com 消费版 Ultra 试点登录。",
+  "summary": "Google 在七个外部编程代理（OpenCode、OpenClaw、Hermes Agent、Amp、Pi、omp 和 fx）中开通了个人 Google AI Ultra 账户授权，四种模型享有单独的每月配额，有效期至 2027 年 1 月 9 日。图像生成、Search grounding 和服务器端 Deep Research 不受支持；试点还适用免费 Gemini API 的数据保留条款。",
+  "title": "Google AI Ultra 第三方代理授权以 30 天试用形式运行"
  },
  "n-21a093efcb": {
   "research_notes": "通过官方议程门户访问 AI Journey 会议平台和技术专题存档。\n\n查阅 Science Day 的会议录像以及 Sber 线性注意力实现和智能体架构相关的研究论文。\n\n在处理最长达 100 万 token 的超长上下文窗口时评估线性注意力机制，以避免计算量随序列长度呈二次方增长。\n\n在将自主智能体操作集成到企业运营之前，先在受控测试沙箱中隔离网络安全 LLM 的评估。",
@@ -1792,6 +1829,11 @@
  "n-2393a845fa": {
   "summary": "2026年7月21日，Ramp Router 开发线同时关联到其产品页面和一个单独的申请访问页面。这些带日期的链接表明，该项目已进入面向公众开放访问的一步。具体的公告措辞、功能特性和可用性条款尚未经过核实。",
   "title": "Ramp Router 申请访问里程碑"
+ },
+ "n-23bec2538f": {
+  "research_notes": "确认您持有符合条件的个人 @gmail.com Google AI Ultra 订阅，而非 Workspace、企业版或较低级别的套餐。\n\n打开七款受支持的第三方编程代理之一：OpenCode、OpenClaw、Hermes Agent、Amp、Pi、omp 或 fx。\n\n在代理的模型提供方设置中选择 Google 账户登录，而不是输入 Gemini API 密钥，然后使用单独的奖励月度配额，从四种受支持的模型中进行选择。\n\n企业部署时，请管理员启用模型，并在公司范围的 Gemini 代理推广中配置团队代理。\n\n请勿将机密或专有的企业代码库通过个人 Google AI Ultra 第三方编程代理试点发送，因为依据免费 Gemini API 条款提交的请求可能被存储并用于模型训练。\n\n不要依赖 AI Ultra 第三方编程代理试点完成需要图像生成、Search grounding 或服务器端 Deep Research 的任务，因为试点期间不支持这些功能。\n\n组织工作流应使用公司范围的 Gemini 代理推广（启用管理员许可的模型和团队代理），而不是个人 @gmail.com 消费版 Ultra 试点登录。",
+  "summary": "在一项截至 2027 年 1 月 9 日的 30 天实验中，个人 Google AI Ultra 订阅用户通过 Google 账户登录，即可在 OpenCode、OpenClaw、Hermes Agent、Amp、Pi、omp 和 fx 中使用四种模型，并享有单独的每月奖励配额。图像生成、Search grounding 和服务器端 Deep Research 不在其中；依据免费 Gemini API 条款提交的请求可能被存储，并用于训练。",
+  "title": "Google AI Ultra 编程代理试点不含图像生成、Search grounding 和 Deep Research"
  },
  "n-23c8fa0661": {
   "summary": "Lyria 4.0 现已在 Google Flow Music、Google AI Studio 和 Gemini API 中提供，可生成 48 kHz 的录音棚级音频，单次最长 5 分钟。它可以替换单个词或单句歌词，更改人声的语言或风格，并在不重新生成整首曲目的情况下替换单个分轨。所有曲目均带有 SynthID 水印。",
@@ -2069,6 +2111,10 @@
   "summary": "Apple 发布了 FLiTo，这是一个单步模型，可将单张图像转换为带视角相关颜色的 3D Gaussians 以及网格。它在 B200 上耗时 0.2 秒，在 MacBook M5 Max 上耗时 3.2 秒。该模型由 LiTo 流匹配教师模型蒸馏而来，在 B200 上实现约 25 倍加速，其 Hugging Face 权重包括一个 4.1 GB 的单步变体和两个四步版本。",
   "title": "Apple 发布 FLiTo 单步图像转 3D 模型"
  },
+ "n-2975eed30f": {
+  "summary": "Anthropic 开放了 Claude Duet 的使用权限。这是一个主动式代理，可监控已连接的邮件、日历和工作聊天，并自行承接任务。它默认使用 Opus 5.5，运行在其自有的云端计算机和浏览器上，并与普通聊天及 Claude Code 共享用量限额。它可通过浏览器以及 Mac、iOS 和 Android 在所有付费套餐中使用；英国、瑞士和欧盟的可用性将稍后推出。",
+  "title": "Anthropic 开放 Claude Duet 主动式代理的使用权限"
+ },
  "n-2988748edd": {
   "research_notes": "从基准仓库中选择一个 XR 评估任务，并向编码智能体提供自然语言规范和可编辑的项目脚手架。\n\n部署编码智能体，以在脚手架内生成应用、添加所需功能或修复空间相关的缺陷。\n\n使用自动化脚本化和自适应交互序列，在消费级 XR 硬件或模拟器上通过基准测试工具运行生成的应用。\n\n通过程序化断言和视觉验证收集评估结果，并计算总体 Pass@1 表现。\n\n针对持续的多模态交互和视觉断言，而非静态代码差异或纯函数单元测试，来评估 XR 编码智能体。\n\n构造智能体提示词和工具 API 时，需明确考虑异步传感器生命周期和具身空间坐标系。",
   "summary": "研究人员在 arXiv 上发布了 GenXR-Bench，建立了一个包含 112 项专家任务的评估框架，涵盖应用生成、功能实现和缺陷修复，用于评估 AI 编码智能体在交互式 3D 空间计算方面的能力。其中表现最好的被评模型取得了 50.9% 的 Pass@1。",
@@ -2102,6 +2148,10 @@
   "research_notes": "以修改版 MIT 许可证作为开放权重模型发布；尤其擅长 SWE-Bench Pro 和长周期任务分解。",
   "summary": "Moonshot AI 的旗舰 1T 参数 MoE 模型，专为复杂的长周期自主智能体任务设计。它支持原生多模态，并具有 262K 上下文窗口，针对软件工程与协同进行了优化。",
   "title": "Kimi K2.6：Moonshot AI 前沿智能体 LLM"
+ },
+ "n-2abe09c2a0": {
+  "summary": "Qwen4-35B-A3B 的一个专用移动端版本，通过把数据卸载到磁盘，将峰值内存控制在 3.5 GB 以内，其中 KV 缓存和运行时约占 450 MB。它得分 85%，比完整模型低 2 个百分点，而内存占用约少 20 倍。该版本应用了混合精度压缩和额外蒸馏，将最常用的专家保留在内存中，其余专家则在需要时从存储中加载。",
+  "title": "Qwen4-35B-A3B 移动版通过磁盘卸载，在 3.5 GB 内存上本地运行"
  },
  "n-2ad2a422cc": {
   "research_notes": "在签订多年期企业平台合同之前，监测公司官方新闻稿和美国证券交易委员会（SEC）备案文件，以核实高管领导层的稳定性和合规披露情况。\n\n建立多供应商应急预案，并审核硬件供应链中的出口合规文件，以减轻监管执法可能带来的运营中断风险。",
@@ -2270,6 +2320,10 @@
   "summary": "对经由 DeepSeek Harness 接入的四家 API 聚合服务（ProxyAPI、Polza.ai、AITunnel、TeamoRouter）进行对比评测，衡量多步骤智能体运行中的延迟、令牌消耗和计费一致性。",
   "title": "DeepSeek Harness 在四家 LLM 聚合服务上的基准测试"
  },
+ "n-2e305aa3a7": {
+  "summary": "MWS 发布了 MWS AI Cowork，这是一款为俄罗斯企业环境打造的 AI 办公代理，定位为 Claude Cowork 和 ChatGPT Work 的替代产品。用户提供指令并授权访问相关文件后，代理会制定分步计划并逐步执行，进度可在信息流中查看。",
+  "title": "MWS AI Cowork：适配俄罗斯企业环境的 AI 办公代理"
+ },
  "n-2e50545f16": {
   "research_notes": "访问 Shortical 官方选角门户的 License Your Face 落地页。\n\n填写入组问卷,提供您的法定全名、主要电子邮箱和电话号码。\n\n提供个人社交媒体账户的直接链接,这些账户中应包含可用于选角评估的代表性面部照片。\n\n等待 Shortical 选角制作人审核,并在收到正式的虚拟形象授权合同后,就具体项目的报酬条款进行协商。\n\n确保提交的社交媒体资料展示清晰、未经编辑的高分辨率面部照片,涵盖多种光照条件和角度,以便进行自动与人工角色匹配。\n\n在签署制作协议之前,要求合同明确规定数字肖像使用的具体范围、期限、精神权利限制以及角色背景。",
   "summary": "Shortical 发布了选角条款,允许申请人提供自己的面部肖像用于生成式 AI 视频制作。平台会先通过社交媒体资料评估投稿,再签发针对具体项目的使用协议。",
@@ -2395,6 +2449,10 @@
  "n-3085449d6d": {
   "summary": "OpenAI 为其 Dots 个人智能体分配了 dotmail.com 域名下的专属电子邮件地址，Plus 套餐用户可以使用。用户可以通过邮件客户端发送任务，转发邮件和附件以供处理，将智能体添加到抄送邮件线程中，并让它给他人写信、接收回复并对回复进行分析。",
   "title": "OpenAI 为 Dots 个人智能体提供专属电子邮件地址"
+ },
+ "n-30ae65afa8": {
+  "summary": "Anthropic 发布了 Claude Duet，这是一个主动式 AI 代理，拥有自己的虚拟 PC，即使用户不在使用，它也能完成任务，例如整理邮件、准备新闻摘要、查找信息以及协助工作事务。该代理以独立应用的形式提供。",
+  "title": "Anthropic 发布 Claude Duet，一个拥有自己虚拟 PC 的主动式 AI 代理"
  },
  "n-30e2413dd3": {
   "research_notes": "在本地使用 Q.ANT 的开源 SDK（Python 或 C）模拟光学离散傅里叶变换操作，然后再部署到物理光子硬件上。\n\n将 Q.ANT NPU Gen 2+ 协处理器安装到配备 AMD Instinct 主机 GPU 的服务器中的标准 PCIe 插槽内。\n\n划分模型执行：将可进行傅里叶变换的注意力层映射到光子 NPU 上，同时将其余稠密层和访存受限层保留在主机 GPU 上。\n\n在 CPU 模拟中，将傅里叶变换后的神经网络层替换与基线注意力机制进行对比验证，以在物理卸载前衡量模型精度下降情况。\n\n以序列长度存在瓶颈的模型为目标：在这类模型上，光学单遍傅里叶变换相较于电子二次复杂度注意力可带来最大的延迟和能耗收益。",
@@ -12413,6 +12471,10 @@
   "summary": "Pillowfort支持基于提示词、草图和重混的创作方式，可构建可在浏览器中运行的2D和3D游戏，并支持分享和ZIP导出。",
   "title": "Pillowfort正式推出AI辅助游戏画布"
  },
+ "n-fa52902b96": {
+  "summary": "ComfyUI-DWD-UltraFrame 1.1 版已发布，这是一个为 ComfyUI 提供 DWD UltraFrame 节点的软件包。公告未提供此版本具体变更的细节。",
+  "title": "ComfyUI-DWD-UltraFrame v1.1 发布"
+ },
  "n-fa87b7e1ce": {
   "research_notes": "将提供的 SVG 示例作为当前的实际上手入口：下载一个示例并在浏览器中打开；如果音频自动播放被拦截，请点击场景。\n\n通过路径、渐变和分组元素编辑视觉结构；通过文本元素编辑排版文字；通过定时变换或 CSS 关键帧编辑动效。\n\n将 CodeAudio 视为由浏览器解码的内容：其 SVG 系数由所含的 JavaScript 方法读取，而非由原生 SVG 音频播放功能读取。\n\n保持生成或编辑的作品在结构上分离为分组的视觉元素、文本元素和动画规则，以便在不重新生成整个场景的情况下修改各个部分。\n\n在依赖复杂的 SVG 输出之前，请先在目标浏览器中进行测试；有从业者反映，部分浏览器引擎中非简单的 SVG 滤镜可能运行缓慢或失效。\n\n在 Qwen-SVG 发布可运行版本及其访问条款之前，不要围绕它规划生产环境的生成流程。",
   "summary": "Qwen-SVG 展示了可编辑的场景，包含视觉元素、文本、动画和音频，同时指出 SVG 目前尚无法完整呈现现实世界的复杂性。",
@@ -12627,6 +12689,10 @@
   "research_notes": "采用 Apache-2.0 与 MIT 双重许可。项目遵循“自带密钥”（Bring Your Own Key）模式，并通过“Skills are files”机制（即借助 Markdown 文件扩展智能体能力）形成了独特的设计。",
   "summary": "Open Design 是一款本地优先的设计产物生成器，可与多种编码智能体 CLI 集成，提供 Claude Design 的开源替代方案。它采用基于技能（skill）的架构，并通过扫描用户系统中可用的 AI 智能体，支持离线生成。",
   "title": "Open Design：本地优先的开源 AI 设计引擎"
+ },
+ "n-ff28453aa6": {
+  "summary": "Code Any Shape 是一个基于 Qwen3.5-4B 微调而来的 4.54B 参数模型，可以根据一张灰色 518×518 渲染图，一次性生成 Blender 代码，在单块 GPU 上每个形状约需 3.2 秒。在 CAS-Bench 上，80.7% 的形状的 Chamfer 距离在 0.02 以内，而最强的 Blender Python 模型为 47.5%；其输出是带有命名尺寸的代码，而非网格。运行该模型需要 Blender 5.0.1 和 geofunc，模型、代码和演示链接均已公开。",
+  "title": "Code Any Shape 将一张图像转换为 Blender Python 代码形式的 3D 物体"
  },
  "n-ff2f9c66c1": {
   "research_notes": "从发布讨论中链接的地址下载 Dexter-1 0.8B 权重。\n\n将 Dexter 与一个单独的 LLM 配合使用：由后者负责规划任务和错误恢复，Dexter 则作为屏幕像素到鼠标动作的执行器。\n\n发送一条简短的鼠标操作指令（例如点击某个目标，或将控件拖动到指定位置），并附上当前的屏幕画面。\n\n将规划和错误恢复交给较大的规划模型，把 Dexter 用于频繁的光标级操作，发挥其体积小的优势。\n\n当前的工作流应围绕鼠标操作设计，文本输入需通过其他机制完成，因为此版本不支持键入。\n\n不要假设模型需要页面结构：文档中的工作流仅基于屏幕像素运行，不依赖 DOM 或无障碍树。",
