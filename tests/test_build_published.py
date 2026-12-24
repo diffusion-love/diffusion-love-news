@@ -27,17 +27,41 @@ class BuildPublishedTest(unittest.TestCase):
             ru = root / "news" / "translations" / "ru"
             items.mkdir(parents=True)
             ru.mkdir(parents=True)
-            (items / "n-aaaaaaaaaa.json").write_text('{"v": 1}')
+            (items / "n-aaaaaaaaaa.json").write_text('{"title": "A", "tags": []}')
             commit(root, "2026-07-01", "add item")
-            (ru / "n-aaaaaaaaaa.json").write_text('{"t": 1}')
+            (ru / "n-aaaaaaaaaa.json").write_text('{"title": "RU", "source_sha256": "1"}')
             commit(root, "2026-07-03", "translate")
-            (items / "n-aaaaaaaaaa.json").write_text('{"v": 2}')
-            commit(root, "2026-07-05", "relations")
+            (items / "n-aaaaaaaaaa.json").write_text('{"title": "A", "summary": "More is known.", "tags": []}')
+            commit(root, "2026-07-05", "text")
             (items / "n-bbbbbbbbbb.json").write_text('{"v": 1}')  # not committed yet
             data = bp.build(root, today="2026-07-09")["items"]
             self.assertEqual(data["n-aaaaaaaaaa"], {"published": "2026-07-01", "modified": "2026-07-05",
                                                     "locales": {"ru": "2026-07-05"}})
             self.assertEqual(data["n-bbbbbbbbbb"]["published"], "2026-07-09")
+
+    def test_a_change_without_text_does_not_move_the_day(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            subprocess.run(["git", "-C", tmp, "init", "-q"], check=True)
+            item = root / "news" / "items" / "n-aaaaaaaaaa.json"
+            ru = root / "news" / "translations" / "ru" / "n-aaaaaaaaaa.json"
+            item.parent.mkdir(parents=True)
+            ru.parent.mkdir(parents=True)
+            item.write_text('{"title": "A", "tags": []}')
+            ru.write_text('{"title": "RU", "source_sha256": "1"}')
+            commit(root, "2026-07-01", "add")
+            item.write_text('{"title": "A", "summary": "More is known.", "tags": []}')
+            commit(root, "2026-07-03", "text")
+            item.write_text('{"title": "A", "summary": "More is known.", "tags": ["x"], "evolution": {"next": "n-b"}}')
+            ru.write_text('{"title": "RU", "source_sha256": "2"}')
+            commit(root, "2026-07-05", "relations")
+            want = {"published": "2026-07-01", "modified": "2026-07-03", "locales": {"ru": "2026-07-03"}}
+            self.assertEqual(bp.build(root, today="2026-07-09")["items"]["n-aaaaaaaaaa"], want)
+
+            item.write_text('{"title": "A", "summary": "More is known.", "tags": ["x", "y"]}')  # not committed yet
+            self.assertEqual(bp.build(root, today="2026-07-09")["items"]["n-aaaaaaaaaa"], want)
+            item.write_text('{"title": "A", "summary": "It is out.", "tags": ["x", "y"]}')
+            self.assertEqual(bp.build(root, today="2026-07-09")["items"]["n-aaaaaaaaaa"]["modified"], "2026-07-09")
 
     def test_shallow_clone_is_not_checked(self):
         with tempfile.TemporaryDirectory() as tmp:
