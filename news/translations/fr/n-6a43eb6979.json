@@ -1,0 +1,11 @@
+{
+ "id": "n-6a43eb6979",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Clonez CodecOPSD, copiez son dossier comfyui dans ComfyUI/custom_nodes/ComfyUI-CodecOPSD, installez les dépendances du dossier avec le Python de ComfyUI, puis redémarrez ComfyUI.\n\nPlacez les fichiers de base MiniMax-H3 Ref2VA indiqués, le LoRA Pika H3 Flex et codecopsd_minimax_h3_ref2va.safetensors dans les dossiers de modèles de ComfyUI précisés par le guide d'intégration.\n\nChargez un flux Ref2VA fourni et conservez les deux nœuds CodecOPSD dans le chemin du modèle : le nœud référence-vers-vidéo effectue l'élagage, et le nœud LoRA CodecOPSD adapte le modèle aux jetons conservés.\n\nUtilisez d'abord les valeurs par défaut fournies : une chute de priorité de 70% est décrite comme le réglage le plus stable pour une vidéo de référence RGB ordinaire ; réduisez la chute pour un fort mouvement de caméra ou des scènes chargées.\n\nN'installez pas le dépôt CodecOPSD complet dans ComfyUI, car il fixe sa propre version de PyTorch ; installez seulement les dépendances du nœud ComfyUI avec le Python de ComfyUI.\n\nComparez avec la référence sur le même GPU, les mêmes références, la même résolution, le même nombre d'images, le même échantillonneur et la même graine, car les configurations accélérées publiées combinent l'élagage avec d'autres optimisations.",
+ "source_sha256": "536d0e50dbc7b8355c485f8f1a02c962fe2b8fa45cc63801d25f9f2c06ec5e77",
+ "summary": "CodecOPSD ajoute l'élagage des jetons de référence et un flux LoRA d'accompagnement pour MiniMax-H3 Ref2VA dans ComfyUI. L'intégration utilise deux nœuds personnalisés : charger le LoRA seul ne reproduit donc pas le flux documenté.",
+ "title": "Intégration LoRA CodecOPSD publiée pour MiniMax-H3 Ref2VA",
+ "translated_at": "2026-12-23",
+ "translation": "machine"
+}

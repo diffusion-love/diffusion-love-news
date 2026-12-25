@@ -1,0 +1,11 @@
+{
+ "id": "n-6a43eb6979",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "克隆 CodecOPSD，将其 comfyui 文件夹复制到 ComfyUI/custom_nodes/ComfyUI-CodecOPSD，使用 ComfyUI 的 Python 安装该文件夹的依赖，然后重启 ComfyUI。\n\n按集成指南的规定，将列出的 MiniMax-H3 Ref2VA 基础文件、Pika H3 Flex LoRA 和 codecopsd_minimax_h3_ref2va.safetensors 放入 ComfyUI 的模型文件夹。\n\n加载随附的 Ref2VA 工作流，并在模型路径中保留两个 CodecOPSD 节点：参考到视频节点负责剪枝，CodecOPSD LoRA 节点使模型适配保留下来的 token。\n\n先使用随附的默认值：70% 的优先级丢弃被描述为普通 RGB 参考视频最稳定的设置；若摄像机运动强烈或画面复杂，请降低丢弃比例。\n\n不要将完整的 CodecOPSD 仓库安装到 ComfyUI 中，因为它固定了自己的 PyTorch 版本；只需使用 ComfyUI 的 Python 安装 ComfyUI 节点所需的依赖。\n\n在同一 GPU、参考素材、分辨率、帧数、采样器和种子下与基线进行对比，因为已发布的加速配置把剪枝与其他优化结合在一起。",
+ "source_sha256": "536d0e50dbc7b8355c485f8f1a02c962fe2b8fa45cc63801d25f9f2c06ec5e77",
+ "summary": "CodecOPSD 为 ComfyUI 中的 MiniMax-H3 Ref2VA 增加了参考 token 剪枝和配套的 LoRA 工作流。该集成使用两个自定义节点，因此仅加载 LoRA 无法复现文档中的工作流。",
+ "title": "发布面向 MiniMax-H3 Ref2VA 的 CodecOPSD LoRA 集成",
+ "translated_at": "2026-12-23",
+ "translation": "machine"
+}
