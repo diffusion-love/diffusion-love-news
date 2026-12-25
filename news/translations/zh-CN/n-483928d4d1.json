@@ -1,0 +1,11 @@
+{
+ "id": "n-483928d4d1",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "克隆代码仓库，并针对已安装的 HIP 或 CUDA 架构从源码构建引擎。\n\n使用上游配置准备兼容的 Qwen3.8-Flash-Next 模型，并将运行配置指向本地构建的可执行文件。\n\n为目标工作负载记录路由跟踪，用所提供的工具创建专家掩码，先关闭浮动层，然后根据可用内存设置 float-extras。\n\n选择 float-extras 时请保留数 GiB 的内存；仓库估计在 UD-IQ3_XXS 上，每层每增加一个槽位约需 94 MiB。\n\n做性能决策时，请使用经过实测的浮动槽位路径；静态掩码和自定义基础尺寸只有回放结果，没有基准测试结果。\n\n每次只更改一个可选的分叉设置，并在相同的模型、提示词和硬件上进行对比，与仓库基准测试表的做法一致。",
+ "source_sha256": "50edb0fe22d40469bd94d97342c09fa72b59f0e60d790d94ef510224b085d549",
+ "summary": "该分支记录了在经过测试的 RTX 5060 笔记本电脑和 RX 7800 XT 台式机配置上，可选启用的推理与内存改动。它不是官方的 Strata 版本，其报告的增益也未经独立复现。",
+ "title": "Strata Scoria 发布仅限 Linux 的 Qwen3.8-Flash-Next 调优细节",
+ "translated_at": "2026-12-23",
+ "translation": "machine"
+}
