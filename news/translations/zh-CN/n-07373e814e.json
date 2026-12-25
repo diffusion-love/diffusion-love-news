@@ -1,0 +1,11 @@
+{
+ "id": "n-07373e814e",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "对于开放模型蒸馏，请创建一个已开通计费的 Google Cloud 项目，并启用 Gemini 平台和 Cloud Storage API。\n\n安装 `google-genai`，为所选项目和区域初始化 GenAI 客户端，将 JSONL 训练数据放入 Cloud Storage，并以 GLM 5.2 MaaS 作为教师模型、以受支持的 Qwen 3 或 Gemma 3 作为学生模型，提交 `DISTILLATION` 调优任务。\n\n将生成的模型产物部署到 Gemini 平台端点，或从 Cloud Storage 导出，用于其他部署目标。\n\n对于面向 Chrome 的 HTTPS 站点，检查所提供证书链中的每一份证书是否使用 ECDSA P-256 CA 密钥；并在规定的截止日期前获取并安装替换证书链。\n\n当教师模型在目标任务上明显优于学生模型时使用蒸馏；Google 表示，若学生模型已接近教师模型，或任务是简短检索，收益会较小。\n\n使用带有提示词和标准答案补全的留出验证数据集；仅含提示词的数据可用于训练，因为补全由教师模型提供。\n\n除非需要固定的区域范围，否则通过全局端点启动调优，因为它会选择一个有可用容量的区域，同时只计费一个任务。\n\n将迁移视为证书链任务，与 CA 或托管服务商协调，并在 Chrome 开始显示中间页面警告之前替换受影响的证书链。",
+ "source_sha256": "9332f2d59eeb0bdede6bc67e0d392ad2af10d04850e16670425df254ad6a5158",
+ "summary": "Chrome 表示，证书链中包含使用 ECDSA P-256 证书颁发机构密钥的站点，需要在 2027 年 3 月 15 日之前更换证书链；届时受影响的访问将收到全页警告。",
+ "title": "Chrome 计划自 2027 年 3 月起对 P-256 CA 证书链发出警告",
+ "translated_at": "2026-12-23",
+ "translation": "machine"
+}

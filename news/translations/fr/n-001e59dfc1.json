@@ -1,0 +1,11 @@
+{
+ "id": "n-001e59dfc1",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Pour la distillation de modèles ouverts, créez un projet Google Cloud facturé et activez les API de la plateforme Gemini et de Cloud Storage.\n\nInstallez `google-genai`, initialisez un client GenAI pour le projet et la région choisis, placez les données d'entraînement JSONL dans Cloud Storage, puis soumettez une tâche de réglage `DISTILLATION` avec GLM 5.2 MaaS comme enseignant et un élève Qwen 3 ou Gemma 3 pris en charge.\n\nDéployez les artefacts de modèle générés sur un point de terminaison de la plateforme Gemini, ou exportez-les depuis Cloud Storage vers une autre cible de déploiement.\n\nPour un site HTTPS destiné à Chrome, inspectez chaque certificat de la chaîne servie à la recherche d'une clé de CA ECDSA P-256, puis obtenez et installez une chaîne de remplacement avant l'échéance annoncée.\n\nUtilisez la distillation lorsque l'enseignant est nettement meilleur que l'élève sur la tâche visée ; Google indique que les gains sont plus faibles lorsque l'élève est déjà proche de l'enseignant ou que la tâche est une recherche courte.\n\nUtilisez un jeu de données de validation mis de côté, avec des invites et des complétions de référence ; des données composées seulement d'invites sont acceptables pour l'entraînement, car l'enseignant fournit les complétions.\n\nLancez le réglage via le point de terminaison global, sauf si un périmètre régional fixe est requis, car il sélectionne une région disposant de capacité tout en facturant une seule tâche.\n\nTraitez la migration comme une tâche de chaîne de certificats : coordonnez-vous avec la CA ou l'hébergeur, et remplacez une chaîne touchée avant que Chrome ne commence à afficher des interstitiels.",
+ "source_sha256": "ba3c171a3dfca772c09217ba5eb49616c4318dfedb8d3e52511d487c06fe9692",
+ "summary": "Chrome indique qu'à partir du 15 mars 2027 il entend cesser de faire confiance aux clés des autorités de certification utilisant ECDSA P-256 ; les sites dont les certificats remontent à une CA touchée doivent obtenir un nouveau certificat pour rester approuvés par défaut.",
+ "title": "Chrome prévoit de cesser de faire confiance aux clés de CA ECDSA P-256",
+ "translated_at": "2026-12-23",
+ "translation": "machine"
+}
