@@ -1,0 +1,11 @@
+{
+ "id": "n-c8e2b78c6e",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Use Linux con una GPU NVIDIA y CUDA 12, y luego cree y active el entorno Conda suministrado.\n\nDescargue el archivo de datos de ejemplo, descomprímalo junto al repositorio y ejecute infer.py con una configuración de escena suministrada, el checkpoint del 2026-12-05 y un directorio de salida.\n\nRenderice el rollout generado con render.py; instale las dependencias opcionales de renderizado indicadas solo si necesita salida de vídeo.\n\nPara una prueba sin instalación, use las demos de WebGPU en un navegador compatible y ajuste las iteraciones, el amortiguamiento o la configuración de malla mientras observa los indicadores de contacto y de gradiente.\n\nEmpiece con una configuración y un checkpoint suministrados, en lugar de tratar el repositorio actual como un conjunto de herramientas de entrenamiento; los autores lo describen explícitamente como una versión simplificada de inferencia.\n\nPresupueste las iteraciones según el movimiento, no solo según el número de triángulos: el caso de breakdance indicado necesitó 20 iteraciones de NeDO tras una ejecución de 5 iteraciones que produjo NaN, a pesar de tener menos triángulos que la prueba de escaleras de dos capas.\n\nInterprete por separado las mejoras de residuo y los resultados de FPS efectivos indicados; el proyecto mide la precisión del solver con el mismo tiempo de reloj, mientras que el rendimiento de la animación depende del presupuesto de iteraciones elegido.",
+ "source_sha256": "25b6bc61bfccbab78a0867fc12a91e0b693dd5846204cf5db2cb466f8a356e48",
+ "summary": "NeDO está disponible públicamente como una implementación simplificada de inferencia bajo Apache-2.0, con pesos preentrenados y escenas de ejemplo; su repositorio oficial excluye por ahora el entrenamiento y el historial configurable.",
+ "title": "Ya está publicada la versión simplificada de inferencia de tela neuronal NeDO",
+ "translated_at": "2026-12-22",
+ "translation": "machine"
+}
