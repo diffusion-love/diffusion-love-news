@@ -1,0 +1,11 @@
+{
+ "id": "n-07373e814e",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Para la ruta de destilación de modelos abiertos, cree un proyecto de Google Cloud con facturación activa y habilite las APIs de Gemini platform y Cloud Storage.\n\nInstale `google-genai`, inicialice un cliente GenAI para el proyecto y la región seleccionados, coloque los datos de entrenamiento JSONL en Cloud Storage y envíe un trabajo de ajuste `DISTILLATION` con GLM 5.2 MaaS como profesor y un estudiante Qwen 3 o Gemma 3 compatible.\n\nDespliegue los artefactos del modelo generado en un endpoint de Gemini platform, o expórtelos desde Cloud Storage para otro destino de despliegue.\n\nPara un sitio HTTPS orientado a Chrome, inspeccione cada certificado de la cadena servida en busca de una clave de CA ECDSA P-256, y obtenga e instale una cadena de reemplazo antes de la fecha límite indicada.\n\nUse la destilación cuando el profesor sea claramente mejor que el estudiante en la tarea objetivo; Google indica que las ganancias son menores cuando el estudiante ya se acerca al profesor o la tarea es una recuperación corta.\n\nUse un conjunto de validación separado con prompts y completions de referencia; los datos solo con prompts son aceptables para el entrenamiento, porque el profesor proporciona las completions.\n\nLance el ajuste a través del endpoint global, salvo que se requiera un ámbito regional fijo, porque así se elige una región con capacidad y se factura un único trabajo.\n\nTrate la migración como una tarea de cadena de certificados, coordínese con la CA o con el proveedor de alojamiento y reemplace la cadena afectada antes de que Chrome empiece a mostrar intersticiales.",
+ "source_sha256": "9332f2d59eeb0bdede6bc67e0d392ad2af10d04850e16670425df254ad6a5158",
+ "summary": "Chrome indica que los sitios cuya cadena de certificados incluye un certificado de autoridad ECDSA P-256 necesitan una cadena de reemplazo antes del 15 de marzo de 2027, momento en que las visitas afectadas recibirán una advertencia a página completa.",
+ "title": "Chrome planea una advertencia por cadenas de CA P-256 a partir de marzo de 2027",
+ "translated_at": "2026-12-23",
+ "translation": "machine"
+}
