@@ -1,0 +1,11 @@
+{
+ "id": "n-3348279db1",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Installez le dépôt en mode développement éditable avec pip install -e \".[dev]\".\n\nLancez expertflow doctor, puis utilisez expertflow profile avec le modèle cible et la VRAM disponible pour inspecter le matériel et dériver les réglages de pool.\n\nPour la voie vLLM, réglez EXPERTFLOW_ENABLE=1 et VLLM_PLUGINS=expertflow ; ne définissez les emplacements chauds et la réserve de VRAM qu'après avoir profilé la machine cible.\n\nValidez l'installation avec pytest -v avant de comparer le débit avec le vLLM standard, sur le même modèle, la même version, le même GPU, la même concurrence et la même charge de contexte.\n\nLancez doctor et profile avant de choisir les emplacements d'experts chauds, car le dépôt s'appuie sur ces contrôles pour tenir compte de la capacité du GPU, de la bande passante PCIe et de la VRAM disponible.\n\nGardez une réserve de VRAM lorsque vous activez le plugin vLLM ; le réglage documenté EXPERTFLOW_VRAM_RESERVE_GIB est la commande explicite de marge contre les dépassements de mémoire.\n\nConsidérez les chiffres de débit et de qualité comme propres à la configuration tant qu'ils ne sont pas reproduits localement : la version compare plusieurs versions de vLLM, types de matériel, quantifications et niveaux de concurrence.",
+ "source_sha256": "19d661d13b313688f5a3d7033e91e47660959d8f8baa271c0b0af4fb4203c134",
+ "summary": "ExpertFlow a publié un plugin vLLM sous Apache-2.0 pour le déchargement MoE, activé avec VLLM_PLUGINS=expertflow. Les résultats de performance publiés pour Qwen3.6-35B-A3B sont établis par le projet et attendent une reproduction indépendante.",
+ "title": "ExpertFlow publie un plugin vLLM sans fork",
+ "translated_at": "2026-12-22",
+ "translation": "machine"
+}

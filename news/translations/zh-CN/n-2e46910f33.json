@@ -1,0 +1,11 @@
+{
+ "id": "n-2e46910f33",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "选择部署目标：完整模型需要一块 80 GB GPU，4 位版本需要一块 32 GB GPU，MLX 版本在 Apple silicon 上约需 23 GB 内存。\n\n下载对应的 v2 权重，创建文档中规定的 Python 3.12 环境，并安装固定版本的 vLLM、vLLM-Omni 和 duplexjev-vLLM 依赖。\n\n启动所提供的服务，并让兼容 OpenAI-Realtime 风格的客户端连接文档中给出的 WebSocket 端点，或使用随附的音频客户端示例。\n\n对于使用工具的语音流程，通过文档中的网关声明工具，并在部署前测试由此产生的等待决策行为。\n\n评估实际的语音输出，而不只是内部推理轨迹：论文在 1,000 道 Big Bench Audio 题目上衡量了承诺策略，并报告了延迟上的权衡。\n\n对于 v2 开放软件包，保持文档中规定的依赖版本 duplexjev-vllm 0.6.0，并选择与可用 GPU 或 Apple silicon 内存相匹配的构建。\n\n将工具调用视为轮次管理配置：声明工具后，网关会等待决策，输出简短的语音状态，并根据工具结果创建新的回复。",
+ "source_sha256": "3fdb89ada9d47c79a5f1e08fdc0249a4ad2655c0e11c9e8aec643716d08ebee3",
+ "summary": "Sophon-Realtime v2 描述了一个 29B 全双工语音-语言模型版本，其中 27B 模型在生成语音的同时私下进行推理。其预印本报告了 Apache-2.0 权重、代码和评估脚本，并将 97.6% 的承诺策略实验与 97.1% 的已发布系统语音输出结果区分开来。",
+ "title": "Sophon-Realtime v2 采用锚点生成器语音架构",
+ "translated_at": "2026-12-22",
+ "translation": "machine"
+}

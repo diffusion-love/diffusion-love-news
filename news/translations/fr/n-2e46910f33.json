@@ -1,0 +1,11 @@
+{
+ "id": "n-2e46910f33",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Choisissez la cible de déploiement : le modèle complet demande un GPU de 80 GB, la version 4 bits un GPU de 32 GB, et la version MLX environ 23 GB de mémoire Apple silicon.\n\nTéléchargez les poids v2 correspondants, créez l'environnement Python 3.12 documenté et installez les dépendances épinglées vLLM, vLLM-Omni et duplexjev-vLLM.\n\nLancez le service fourni et connectez un client de type OpenAI-Realtime au point d'accès WebSocket documenté, ou utilisez l'exemple de client audio inclus.\n\nPour les flux vocaux qui utilisent des outils, déclarez les outils via la passerelle documentée et testez le comportement d'attente de décision qui en résulte avant le déploiement.\n\nÉvaluez la parole réellement produite, et non seulement une trace de raisonnement interne : l'article mesure la politique d'engagement sur 1,000 questions Big Bench Audio et signale un compromis sur la latence.\n\nGardez la version de dépendance documentée pour le paquet ouvert v2, duplexjev-vllm 0.6.0, et utilisez la build adaptée à la mémoire GPU ou Apple silicon disponible.\n\nConsidérez l'appel d'outils comme une configuration de gestion des tours : lorsque des outils sont déclarés, la passerelle attend une décision, émet un bref statut oral, puis crée une nouvelle réponse à partir du résultat de l'outil.",
+ "source_sha256": "3fdb89ada9d47c79a5f1e08fdc0249a4ad2655c0e11c9e8aec643716d08ebee3",
+ "summary": "Sophon-Realtime v2 décrit une version audio-langage full-duplex de 29B paramètres, avec un modèle de 27B qui raisonne en privé tout en produisant la parole. Sa prépublication indique des poids sous Apache-2.0, du code et des scripts d'évaluation, et distingue une expérience de politique d'engagement à 97.6% d'un résultat de sortie vocale du système publié à 97.1%.",
+ "title": "Sophon-Realtime v2 ajoute une architecture vocale anchor-producer",
+ "translated_at": "2026-12-22",
+ "translation": "machine"
+}
