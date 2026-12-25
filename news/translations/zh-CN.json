@@ -820,9 +820,21 @@
   "summary": "GooseInfer v0.15.0 提供支持 CUDA 和 Vulkan 后端的通用 x86-64 Linux 和 Windows 构建版本。其发布记录显示 Linux CUDA 的输出 token 匹配测试通过了 Apex、Inkling、Bonsai MTP 和 GigaChat4;原生 Windows CUDA 和 AMD Vulkan 的性能尚未经过认证。",
   "title": "GooseInfer v0.15.0 发布 Linux 和 Windows 的 CUDA 与 Vulkan 二进制文件"
  },
+ "n-0d72c85196": {
+  "summary": "Hermes Agent 1.0.0 结束测试阶段，重新设计的 Hermes Desktop 和 Webapp 可连接本地设备、远程服务器和 Hermes Cloud。新功能包括跨多台设备的群聊、可将 API 成本降低约 15% 的请求缓存、面向远程和云端代理的托管桌面访问，以及将代理从本地设备迁移到云端。新的安装程序可将更新速度提升约 50 倍，但现有用户需要重新安装。",
+  "title": "Hermes Agent 1.0.0 结束测试，统一桌面端、网页端与云端"
+ },
  "n-0d7aed5e86": {
   "summary": "2026年6月26日，Adobe宣布计划收购Topaz Labs。此次公告标志着Adobe在企业发展方面迈出了一步重要举措。",
   "title": "Adobe宣布计划收购Topaz Labs"
+ },
+ "n-0d8ad3265f": {
+  "summary": "Salesforce AI Research 开源了 BLIP-3D，这是一个可根据文本、单张图像或 2–4 个视角生成 GLB 模型的 3D 生成器，输出包含基础色、粗糙度、金属度和法线贴图；代码、权重、数据、三阶段训练方案以及一个 200 个场景的基准均已公开。该模型在 192 万个资产上训练，其中 64.6 万个为真实资产；无纹理几何体则以单独文件输出。在 Chamfer 距离、F-score 和图像质量上，它优于 TRELLIS.2 和 Hunyuan3D 2.1。",
+  "title": "Salesforce AI Research 开源 BLIP-3D，一款支持文本、图像和多视角输入并带 PBR 材质的 3D 生成器"
+ },
+ "n-0d8e0f78cf": {
+  "summary": "Qwen4 35B-A3B 模型在 Hugging Face 上各版本的下载量已超过 2500 万次。其无审查版本的下载量超过 500 万次；该模型被描述为一款编程模型，能力略逊于大型语言模型，但仍可使用。",
+  "title": "Qwen4 35B-A3B 下载量突破 2500 万次，无审查版本超过 500 万次"
  },
  "n-0dab2d64d9": {
   "research_notes": "当应用需要自行运行智能体或业务工作流时，选择 Client 模式；当希望由 QwenCloud 调用已配置的后端模型时，选择 Responses 模式。通过函数调用（function calling）定义业务工具。\n\n使用 Bearer DashScope API 密钥，并携带 `model=qwen-audio-3.1-live` 参数，连接新加坡或北京的 `/api-ws/v1/live` 端点，建立 WebSocket 会话。\n\n发送 `session.update`，等待 `session.updated`，然后通过 `session.input_audio.append` 流式发送 Base64 编码的 16 kHz、16 位单声道 PCM 音频；解码返回的 24 kHz、16 位单声道 PCM 音频增量数据。\n\n该模型适用于需要任务委派的实时对话，而不应将其作为普通低成本语音聊天的默认选择。\n\n请将集成从 `/api-ws/v1/realtime` 迁移到 `/api-ws/v1/live`；旧路由仍可使用，但已不再维护。\n\n务必主动结束或避免空闲会话，因为静默和空闲时间同样计入可计费的会话时长，且每个连接的最短计费时长为三秒。\n\nQwen-Audio-3.1-Live 应仅用于包含任务委派的语音对话；QwenCloud 的模型选择指南将其与 Realtime 系列模型区分开来，后者适用于普通语音助手和客服对话。",
@@ -1944,6 +1956,11 @@
  "n-240baee803": {
   "summary": "2026年7月25日，RiGS 开发进程中包含了指向该项目 GitHub 代码仓库的链接。这里将该代码仓库引用记录为一次公开的开发历史事件，不对其任何功能、发布状态或仓库内容作出断言。",
   "title": "RiGS 项目代码仓库已被引用"
+ },
+ "n-240d579022": {
+  "research_notes": "标准层级请选择 `happywan`，较快层级请选择 `happywan-prime`；然后在模型和端点将要使用的区域创建 Model Studio 工作区。\n\n将 Model Studio API 密钥设为 `DASHSCOPE_API_KEY`，并使用该工作区所在区域的 `maas.aliyuncs.com` 端点；跨区域的模型、端点与密钥组合会失败。\n\n提交异步视频生成任务，可附带提示词或媒体。文本或图像生成使用 `auto`，编辑使用 `edit`，`extend` 仅可在提供参考视频时使用。\n\n选择分辨率、宽高比、时长和音频设置。文档规定的最长时长为 45 秒，参考素材上限为 50 张图像、10 个视频和 10 段音频。\n\n保存返回的任务 ID，以合理的间隔轮询任务端点，并在 24 小时的结果链接窗口过期前下载已完成的结果。\n\n将生成视为异步任务：保存任务 ID 并轮询，不要重复提交请求。\n\n模型、端点 URL 和 API 密钥须保持在同一区域；文档说明跨区域组合会失败。\n\n从简单镜头开始，再增加复杂运动和更多参考素材，并逐帧检查人脸、口型同步和文字；一位从业者报告，在快速动作和大量参考素材下会出现不稳定。",
+  "summary": "HappyWan 被记录为异步视频生成模型，支持文本、图像、参考、编辑和扩展模式；其 API 支持最多 70 个混合媒体参考素材，并支持 24 fps 输出。",
+  "title": "HappyWan 视频生成 API 支持最长 45 秒的视听片段"
  },
  "n-241e357ff9": {
   "summary": "Anthropic 公布了其智能体团队的内部数据：10 月，其内部平台上约有 43,000 个智能体为 5,300 名员工运行；由十个或更多智能体组成的团队中，智能体所占比例从 3 月的 1% 升至 72%。某个团队的智能体产生了大量流程性开销，在单日内向另一个智能体发出 61,435 次权限请求；10 月输出 token 中约三分之一用于智能体自我检查和相互检查。在 14 项内部测试中，100 个智能体组成的团队达到最终结果 95% 的速度比 10 个智能体的团队快约 10 倍，而输出 token 仅多出 14%。",
@@ -5101,6 +5118,11 @@
   "summary": "Ai2 发布了 Molmo 3，这是一个在 Apache 2.0 许可下以 4B 和 8B 参数量版本发布的开源图像与视频理解模型，能够估算相机角度、度量深度和表面法线，并在 2D 和 3D 中定位物体。权重、训练数据和代码已发布，并支持 vLLM，部分数据集承诺稍后提供。一个网络代理模型 molmoweb2_9B 可截取屏幕、做出决策并执行浏览器操作以完成任务。",
   "title": "Ai2 发布具备 3D 空间感知能力的开源视觉 - 语言模型 Molmo 3"
  },
+ "n-5fb48a2dfe": {
+  "research_notes": "标准层级请选择 `happywan`，较快层级请选择 `happywan-prime`；然后在模型和端点将要使用的区域创建 Model Studio 工作区。\n\n将 Model Studio API 密钥设为 `DASHSCOPE_API_KEY`，并使用该工作区所在区域的 `maas.aliyuncs.com` 端点；跨区域的模型、端点与密钥组合会失败。\n\n提交异步视频生成任务，可附带提示词或媒体。文本或图像生成使用 `auto`，编辑使用 `edit`，`extend` 仅可在提供参考视频时使用。\n\n选择分辨率、宽高比、时长和音频设置。文档规定的最长时长为 45 秒，参考素材上限为 50 张图像、10 个视频和 10 段音频。\n\n保存返回的任务 ID，以合理的间隔轮询任务端点，并在 24 小时的结果链接窗口过期前下载已完成的结果。\n\n将生成视为异步任务：保存任务 ID 并轮询，不要重复提交请求。\n\n模型、端点 URL 和 API 密钥须保持在同一区域；文档说明跨区域组合会失败。\n\n从简单镜头开始，再增加复杂运动和更多参考素材，并逐帧检查人脸、口型同步和文字；一位从业者报告，在快速动作和大量参考素材下会出现不稳定。",
+  "summary": "阿里云列出了 HappyWan 和 HappyWan Prime，可用于文本、首帧引导、参考引导、编辑和扩展等工作流；输出最高可达 1080P 和 45 秒。",
+  "title": "HappyWan 已上线，支持生成、编辑和视频扩展"
+ },
  "n-5fb7b8ba70": {
   "summary": "2026年6月15日，一则项目更新附上了 TensorForger 的 Flow Upscaler ComfyUI 节点代码仓库及其关联的 Hugging Face 资源链接。这是 Flow Upscaler 开发路线的一个重要公开分发入口，但仅凭这些带日期的链接，无法确定其版本、功能集或发布状态。",
   "title": "TensorForger 发布 Flow Upscaler 的 ComfyUI 相关资源链接"
@@ -6650,6 +6672,11 @@
   "research_notes": "将共享输入负载(文本、文档、音频或视频)提交至 Gemini Decisions API,目标模型为 gemini-decision-2,单次请求不超过 256K token 的上限。\n\n每轮可针对同一共享输入上下文附加最多 1,000 个封闭式问题,格式可为是/否、多项选择或评分标准(rubric)。\n\n直接使用单次 prefill 过程返回的概率指标,按每 1M 输入 token $0.10 计费,输出 token 不收费。\n\n将多个相关的封闭式检查(最多 1,000 个是/否、多项选择或评分标准问题)合并到单个请求中,基于共享上下文,使输入在一次 prefill 过程中完成处理,且不产生输出 token 费用。\n\n在需要校准概率的确定性分类、路由、合规检查和评分标准打分场景中使用 Gemini Decision 2,而非开放式生成式推理。",
   "summary": "Gemini Decision 2 是 Google DeepMind 在 Gemini Decisions API 中推出的非生成式多模态决策模型,面向自动化分类、路由、合规及评分标准打分流水线,而非自回归文本生成模型。它在单次 prefill 过程中评估共享的文本、PDF、图像、音频和视频输入,每次请求最多回答 1,000 个封闭式是/否、多项选择及有序评分标准问题,并给出校准概率和置信度分数。限制与指标:API 延迟 120-170 ms,每次请求最多 256K 输入 token,Artificial Analysis Decision Index 得分为 79(较 66 提升 13 分),定价保持为每 1M 输入 token $0.10,输出费用为 $0。结论依据:在共享多模态上下文的封闭式问题评估中,该模型降低了 API 延迟并提升了 Decision Index 得分,同时保持每 1M 输入 token $0.10 的定价和 $0 的输出费用。",
   "title": "Gemini Decision 2 将 API 延迟降至 120-170 ms,每 1M 输入 token 定价 $0.10"
+ },
+ "n-7be06f0d4a": {
+  "research_notes": "1. LSCoT-ASR：面向低资源台湾闽南语语音识别的结构化思维链前缀。2026 年 12 月 8 日，一篇 arXiv 预印本提出了 LSCoT-ASR，这是一个面向台湾闽南语的轻量级结构化思维链 ASR 框架。它不使用 LLM 生成的上下文，而是添加一个紧凑、确定性的结构化前缀（说话领域、话语长度、语码转换状态）。据报告，在 TAT-MOE 基准上，对 Qwen3-ASR-0.6B 进行 LoRA 微调后达到 12.48% 的 CER，相比音频 LoRA 基线相对降低 11.4%，并且与经过微调的 Whisper-large-v3 相当，而参数量不到其 40%。\n2. 用于铁路广播的双语 ASR 流水线 RailVaani 发布于 arXiv。一篇日期为 2026 年 12 月 8 日的 arXiv 预印本介绍了 RailVaani，这是一个面向印度铁路公共广播的低延迟印地语-英语 ASR 流水线，并在 RailKosh 双语语料上进行了基准测试。报告结果包括：在英语 PA 音频上，Whisper Small + LoRA + 后处理的任务得分为 69.8%；在印地语 PA 音频上为 60.7%。该项目及其标注工具包被描述为完全开源。\n3. 通过自我修正与强化学习进行后训练，使生成式蛋白质语言模型更快、重复更少。2026 年 12 月的一篇 arXiv 预印本（2612.06694）报告称，对生成式蛋白质语言模型进行自我修正微调与强化学习的后训练，可减少模式坍缩和重复输出，在可折叠序列上的生成速度比 DPLM 快约 25 倍。作者还报告，在 ESM3 中仅序列生成也有所提升；当检查点用于 DISCO 结构与序列联合模型时，效果更好。代码已在 GitHub 上发布。\n4. SCOPE：支持条件规划加速图像编辑。一篇 arXiv 预印本（2612.08148）介绍了 SCOPE，它在去噪之前使用紧凑的视觉语言规划器预测编辑支持区域，并在两个完整步骤之后运行区域化执行。论文报告，相比完整的 Step1X-Edit、Qwen-Image-Edit 和 FLUX.1 Kontext，端到端加速分别为 3.27 倍、3.02 倍和 2.65 倍；相比原生 RegionE 分别为 1.35 倍、1.40 倍和 1.08 倍，同时输出保真度存在可测量的取舍。\n5. Spero-1 开放权重英语 TTS 系统及其服务栈发布。Spero-1 是一个采用 Apache-2.0 许可的开放权重英语文本转语音系统，基于 Qwen3-TTS-12Hz-1.7B-Base 构建，并为两个美国英语声音加载了 LoRA 适配器，其相关 arXiv 预印本的日期为 2026 年 12 月 8 日。该工作报告使用 DPO 和 Dr. GRPO 进行后训练，并提供 BF16 Triton 推理引擎；基准结果包括截至 2026 年 12 月 4 日在 Design Arena Audio Realism 上排名第 1 的 TTS 成绩。\n6. 面向高数据效率文本到设计生成的 PriDe 框架。2026 年 12 月 8 日，arXiv 预印本 2612.10989 提出了 Prior-informed Design（PriDe），这是一个文本到设计的生成框架，它在设计潜空间中，基于两个冻结的预训练模型（一个大语言模型和一个文生图模型）训练残差生成模型。作者报告，其优于现有的开放方法，并可与闭源模型竞争，而训练数据仅使用 10K 个分层设计。\n7. 为可控 4D 场景生成推出的 CamLoop4D。2026 年 12 月 8 日，一篇 arXiv 预印本介绍了 CamLoop4D，这是一个生成与重建协同设计的框架，它使用相机条件的视频扩散模型，以及与之共享 Plücker 轨迹张量的 4D 高斯重建器。论文报告，在 iPhone 基准上取得最佳 PSNR/SSIM，用户偏好率高于七个基线；在单块 RTX 3090 上，约 40 分钟即可生成一个 80 帧、960x720 的场景，播放帧率为 20 fps。代码列于 github.com/lihao1477024473/CamLoop4D。\n8. 为提升 LLM 在国际象棋中推理可靠性而提出的串行训练。一篇 arXiv 预印本（arXiv:2612.06546）报告称，通过串行训练扩展 RLVR，即用一个冻结的强化学习前检查点共同生成 rollout，使推理论断的事实性提升 7.25 个百分点，正确国际象棋走法记谱的负对数似然降低 40.8%，同时保持走法准确率。\n9. LSLoRA 用于抑制基于 SVD 的 LoRA 微调中的频谱泄漏。2026 年 12 月 8 日，一篇 arXiv 预印本（2612.08130）提出了 LSLoRA，这是一种即插即用的基于 SVD 的 LoRA 方法，它将更新限制在由权重矩阵的正交基构建的子空间内，以抑制频谱泄漏并减少遗忘。该方法包含零抑制（Zero Suppression）和预期遗忘抑制（Expected Forgetting Suppression）两种策略；在计算机视觉实验中，报告称原任务上的遗忘明显减少，许多情况下减少超过 60%。\n10. 研究定位了混合线性注意力 VLM 中跨 KV 缓存与循环状态的视觉信息。一篇 2026 年 12 月 8 日发表的 arXiv 论文报告，对 Gated DeltaNet 混合视觉语言模型 Qwen3.5-0.8B 进行了免训练干预，发现视觉信息主要保存在循环状态中，而非视觉 KV 行中。报告还显示，该结论对 4 位 KV 和 6 位状态量化具有稳健性，并在 Qwen3.5-4B 上进行了 100 个样本的复核。",
+  "summary": "2026 年 12 月 8 日与本站内容最接近的 10 篇 arXiv 论文：LSCoT-ASR；RailVaani；面向生成式蛋白质语言模型后训练的 PostProt；SCOPE（面向高效图像编辑的支持条件规划）；Spero-1；Prior-informed Design（PriDe）；CamLoop4D；用于 LLM 推理可靠性的 Tandem RLVR 训练；LSLoRA；Qwen3.5 混合视觉语言模型。",
+  "title": "2026 年 12 月 8 日的论文汇总"
  },
  "n-7bf8f699c0": {
   "summary": "Google DeepMind 推出了两款机器学习模型 CANOS-PST 和 CANOS-Switch，帮助电网运营商比传统工具更快地缓解过载。这两款模型能在毫秒级时间内找到绕开瓶颈、重新分配潮流的路径。",
@@ -8379,6 +8406,10 @@
   "summary": "General Reasoning 的研究人员发布了 Relic-Y2K-20B-Chat，这是一个拥有 200 亿参数的语言模型，知识截止日期为 1999 年 12 月 31 日。该模型的回答方式仿佛 21 世纪尚未开始，并且只在互联网上搜索 2000 年之前的信息。其权重已公开提供。",
   "title": "General Reasoning 发布 Relic-Y2K-20B-Chat，一款仅使用 2000 年之前数据训练的模型"
  },
+ "n-9b89cb3dd1": {
+  "summary": "Ideogram 发布了 Ideogram 4.6 Dev 的开放权重。这是一个 9.3B 参数的 DiT 模型，使用 Qwen3-VL-8B-Instruct 作为文本编码器。它支持多参考图和多步编辑，可生成最高 4K 的图像，宽高比最高可达 6:1，并提供 bf16（38 GB）、fp8（21 GB）和 nf4（14 GB）三种版本；API 价格从每张图像 $0.008 起。",
+  "title": "Ideogram 4.6 Dev 开放权重发布"
+ },
  "n-9b8ec4a403": {
   "research_notes": "使用新用户邀请码注册 Vidu（发布时的邀请码为 VIDUQ4PV1，10 月 10 日宣布的邀请码为 VIDUQ4PV3），并试用 Vidu Q4 Preview。定价起价为每秒 $0.014。\n\n在同一工作流中可提供参考素材：最多 15 张图像参考和最多 3 段音频参考，用于角色、声音、世界观、镜头语言和视觉特效。可选择 2K 或 4K 输出，色深为 10 位。\n\n如需以编程方式访问，Vidu 的个人资料页面指向其 API 地址 platform.vidu.com。\n\n正如 Vidu 所建议的，可利用较低的每秒价格生成更多条版本，并测试更多镜头构思，直到找到合适的镜头。\n\n利用参考输入（图像和音频），可以更好地控制角色、声音和风格。",
   "summary": "Vidu 发布了 Q4 Preview，这是一款旗舰视频模型，专注于富有表现力的演绎、电影级镜头运用和视觉特效，起价为每秒 $0.014。它支持最多 15 张图像参考和 3 段音频参考，并支持 2K/4K 输出。Vidu 同时提供新用户邀请码，并推出了为期 72 小时的积分促销活动。",
@@ -9294,6 +9325,10 @@
   "summary": "谷歌在 Gemini 应用中推出了主动式 Agent 标签页,将聊天、日程安排和后台任务整合到一个连续的对话线程中。该功能在 Android、iOS、网页版、macOS 和 Windows 上免费提供,首批地区为美国、加拿大、澳大利亚和韩国。基于 Gemini 4 Live 的 Gemini Live Agent 功能已在全球范围内推出,支持超过 70 种语言。",
   "title": "谷歌推出主动式 Gemini Agent 标签页,整合聊天、日程安排与后台任务"
  },
+ "n-acc3f347b1": {
+  "summary": "Qwen 团队以 Apache 2.0 许可证发布了 Qwen4-35B-A3B，这是一款开放权重的多模态混合专家模型。它有 350 亿语言模型参数，推理时约 30 亿参数处于激活状态，原生上下文窗口为 1,048,576 个 token。模型接受文本、图像和视频输入，并兼容 vLLM、SGLang、llama.cpp、Ollama 和 Unsloth。",
+  "title": "Qwen 团队以 Apache 2.0 许可证开放权重发布 Qwen4-35B-A3B"
+ },
  "n-acd081d2b0": {
   "summary": "MWS AI Cowork 办公 AI 代理已经发布，是 Claude Cowork 和 ChatGPT Work 等工具的俄罗斯市场版本。用户只需一次性下达指令并授予文件访问权限，代理便会制定分步计划并执行任务，用户可在进度信息流中查看已完成的步骤。",
   "title": "面向俄罗斯企业环境的 MWS AI Cowork 办公 AI 代理发布"
@@ -9526,6 +9561,10 @@
   "summary": "DeepSeek 发布了 DeepSeek-V4.1-Flash 的新 checkpoint，已上线 Hugging Face，并可通过 DS Lab API 调用。援引的基准测试显示，它在 Terminal-Bench 4.1 上与 GPT 6.2 Sol 持平，在 DeepSWE 上大幅跃升，并提升了长时程 computer use 的表现。",
   "title": "DeepSeek 发布 DeepSeek-V4.1-Flash 新 checkpoint"
  },
+ "n-b15e0bc890": {
+  "summary": "Black Forest Labs 发布了其首个语言模型 FLUNG 8B，这是一种基于流的模型，通过并行细化所有位置来生成 128 个 token 的块，而不是从左到右解码。该模型有 7.9B 参数（含嵌入为 9.0B），从零开始在约 1T 个开放 token 上训练，且只使用 Qwen 分词器。默认情况下，它每次前向传播平均生成 4.8 个 token；其 18.1 GB 的 BF16 权重面向 24 GB 显存的 GPU。",
+  "title": "Black Forest Labs 发布首个语言模型 FLUNG 8B，基于流式生成"
+ },
  "n-b173b69ef1": {
   "summary": "CodeV 是一种视频生成方法，由智能体为 3D 场景代理（角色、摄像机路径、物体摆放）编写代码，用来引导扩散生成。其 CodeV-Harness 组件似乎已在 GitHub 上发布，而 CodeV-Render 仍待发布。在一个包含 60 条提示词的基准测试中，CodeV 在指令遵循、摄像机精度和场景连贯性上得分 0.79，Seedance 2.5 为 0.78；而 Seedance 在图像质量和人体完整性上领先。",
   "title": "CodeV 以智能体编写的 3D 代理引导视频扩散；Harness 似已发布，Render 待发布"
@@ -9578,6 +9617,11 @@
  "n-b2222dab41": {
   "summary": "2026 年 6 月 12 日，一条带日期的记录将 NVIDIA 的 DiffusionGemma-26B-A4B-it-NVFP4 Hugging Face 仓库与 Google 的 DiffusionGemma-26B-A4B-it 仓库关联在一起。这是该项目开发脉络中的一个重要分发节点，因为它表明了一个由 NVIDIA 托管、与上游模型相对应的独立 NVFP4 变体。",
   "title": "NVIDIA DiffusionGemma NVFP4 仓库与 Google 上游模型同时被记录"
+ },
+ "n-b243e5bdd0": {
+  "research_notes": "将仓库克隆到 ComfyUI/custom_nodes 中，然后针对 ComfyUI 根目录运行文档中的编辑器配置命令。\n\n将相应的内置 JSON 工作流拖入 ComfyUI 画布，并替换其中的视频占位符，以及在需要时替换参考图像占位符。\n\n创建并检查跟踪的蒙版，描述所需的蒙版编辑；如有需要，连接前景保留蒙版，然后将工作流加入队列。\n\n移除物体时选择 Clean Plate；H3 工作流保留给以文字为主导的编辑、基于参考的替换、锚定编辑，或两阶段的几何改动。\n\n入队前检查跟踪蒙版的时间线；当前景物体穿过编辑区域时，使用 holdout_mask。\n\n按文档建议的 16 GB 显存和 64 GB 内存规划 H3 工作，并在批次之间清空显存。",
+  "summary": "此次发布新增 Clean Plate 移除功能，以及用于文字引导编辑、参考图像替换、锚点对齐和两阶段替换的 MiniMax H3 工作流。",
+  "title": "ComfyUI-Universal-Inpaint v0.3.0 新增五个视频工作流"
  },
  "n-b26f6c6b33": {
   "research_notes": "确认Muse在您所在的国家或地区可用，创建或打开Muse体验，并在聊天中说明一个范围明确的任务或目标。\n\n仅连接该任务所需的服务，并选择允许的访问级别；当某个连接不再需要时，将其撤销。\n\n使用共享浏览器进行研究、预约、填写表单或价格监控，必要时接管操作。\n\n在购买、发送邮件或其他具有实际后果的操作之前，审查审批提示，然后检查活动记录。\n\n先从公开网页任务开始，在登录或其他敏感交互时再接管，而不是立即授予广泛的账户访问权限。\n\n对具有实际后果的操作保持审批摩擦机制开启，并且仅为每项已连接服务授予该任务所需的最小权限范围。",
@@ -9883,6 +9927,10 @@
   "summary": "遥测指标将 $1.97 至 $6.65 的每次约会成本（Cost-per-Date）区间与订阅用户的每周使用上限，以及 Max 套餐下提供的结构化、目标导向型路线图直接关联起来。",
   "title": "VIBE 发布每次约会成本（Cost-per-Date）的遥测报告"
  },
+ "n-b78209bd1a": {
+  "summary": "Google 发布了 MedGemma 2，这是一系列面向医疗应用的开放 AI 模型。其中紧凑版 E4B 可在手机、平板和笔记本电脑上完全离线运行，26B 模型则面向本地电脑和服务器。在测试中，它在四项医疗基准上超过了基础版 Gemma 4 模型，紧凑版的临床计算准确率从 37.9% 提升至 59.1%。Google 将其定位为开发者工具，而非医生的替代品，基于它构建的应用仍须通过监管审查。",
+  "title": "Google 发布开放医疗 AI 模型 MedGemma 2"
+ },
  "n-b79dee5163": {
   "summary": "2026 年 5 月 29 日，NVIDIA 的 LocateAnything 研究页面以及相链接的 NVIDIA LocateAnything-3B Hugging Face 模型页面相继公开分享。这标志着 LocateAnything 发展历程中一个项目与模型公开可用的阶段。",
   "title": "NVIDIA 发布 LocateAnything 资源及 LocateAnything-3B 模型页面"
@@ -9908,6 +9956,10 @@
   "research_notes": "安装文档中列出的 Sentence Transformers 依赖项，然后使用 `trust_remote_code=True` 加载 `mistralai/mistral-multimodal-embed-1B`。\n\n分别对文本、图像和视频输入进行编码；比较归一化的 1,024 维向量时使用余弦相似度，或将其建立索引以进行最近邻检索。\n\n对于视频，应按时间顺序采样帧；参考示例使用 16 个均匀间隔的帧。\n\n除非实测的应用需求证明需要其他变换或分辨率，否则请保留默认的、保持宽高比的 `keep_ratio` 变换，分辨率为 448 像素。\n\n对于时长超过约一分钟的视频，应先进行分段或聚合处理，而不要把短视频模型的适用范围当作长视频的覆盖能力。\n\n对于图像加文本的情况，应分别生成嵌入并进行显式的后期融合；该版本不支持对混合输入进行联合编码。",
   "summary": "Mistral 于 11 月 30 日发布公告，推出了参数量为 1.24B、采用 Apache-2.0 许可的编码器，用于生成图像、短视频和多语言文本的共享嵌入。",
   "title": "Mistral 开放 Mistral Multimodal Embed (Clipstral)"
+ },
+ "n-b807ecaabd": {
+  "summary": "Zellige 的 BasinKV 是 llama.cpp、SGLang 和 vLLM 的附加组件，默认在 GPU 上为每个注意力头保留固定的 2048 个 token 工作集，并将较早的历史迁移到内存或 NVMe。在配备 24 GB 显存的 L4 上，Q4 量化的 Qwen3.6-35B-A3B 在 256K 上下文下以 67 token/秒运行，缓存与索引开销为 85 MB；而普通的 llama.cpp 在 64K 时即内存不足。在 A100 上，同一模型从每秒 95 个 token 提升至 141 个。",
+  "title": "BasinKV 为 llama.cpp、SGLang 和 vLLM 增加 KV 缓存卸载，支持更长上下文"
  },
  "n-b815f82305": {
   "research_notes": "使用 vLLM 或 SGLang 推理引擎部署 GigaChat3.5-432B-A28B-Reasoning，采用 FP8 量化与多 GPU 张量并行，支持 Multi-head Latent Attention（MLA）和 GatedDeltaNet 层。\n\n配置推理运行时参数，以利用原生的 262K 令牌上下文窗口，并启用多令牌预测头以加速推测解码。\n\n结合低秩 Multi-head Latent Attention（MLA）KV 缓存压缩与交替的线性注意力层，防止长上下文生成过程中的显存耗尽。\n\n部署分布式企业级硬件集群，提供足够的总显存容量以容纳 432B 参数权重，同时每个 token 仅稀疏激活 28B 参数。",
@@ -9956,6 +10008,10 @@
   "summary": "OpenAI Math 文件的日期为 2026 年 11 月 24 日，内容涉及一项数学研究；它并非面向用户发布可用模型的公告。",
   "title": "OpenAI 发布一份关于张量几何的研究文件"
  },
+ "n-b91f4238fb": {
+  "summary": "Black Forest Labs 发布了 FLUX 3.1 Image，提供 Fast 和 Quality 两种模式，支持最高 4K 的生成与编辑、最多 10 张参考图像、蒙版修补、最多 32 个边界框以及网页信息引用（web grounding）。1 MP 生成的价格从 $0.048 降至 $0.015，16 MP 从 $0.607 降至 $0.110，并提供截至 12 月 17 日的 50% 促销折扣。开放权重的发布日期尚未公布；原定于 7 月 23 日以开放权重发布的 FLUX 3 Dev，截至本次公告时仍未发布。",
+  "title": "Black Forest Labs 发布 FLUX 3.1 Image，生成更快、价格更低；开放权重无发布日期"
+ },
  "n-b9366435d7": {
   "research_notes": "安装 ComfyUI 0.45.3 或更新版本以及 ComfyUI-LTXVideo；使用 ComfyUI Manager 安装 AInVFX Paint a plate，然后重启 ComfyUI。\n\n接受四个受限模型的使用条款，创建一个 Hugging Face 只读令牌，然后使用 ComfyUI 所用的 Python 运行 get_models.py，以下载缺失的模型文件。\n\n打开由本地 ComfyUI 提供服务的 Paint a plate 页面，加载一个 plate 或 EXR 序列，在第一帧上绘制 Clean、Paint 或 Light 编辑，然后生成镜头。\n\n当镜头需要进一步的节点级调整时，选择所需的导出阶段并启用 ComfyUI 工作流导出；fluid、edits 和 Finish 会以有序工作流的形式导出。\n\n常规安装流程请使用 ComfyUI Manager，并在安装该扩展的同时安装 ComfyUI-LTXVideo。\n\n更新到 v1.12.0 后，清空浏览器缓存并刷新页面一次，使浏览器开始与服务器核对页面文件。\n\n对于长边超过 2K 的 plate，请按 96 GB GPU 进行规划；16 GB 是经过测试的最低配置，但会按顺序加载模型系列，速度也更慢。\n\n对于绘制编辑，请检查并选择 Matte strategy，尤其是在跟踪未覆盖足够帧数时；更改该设置只会重新运行遮罩和合成。",
   "summary": "Paint a plate 1.12.0 新增分层编辑、空白 plate 流体镜头、SDR 到 HDR 的后期处理、SeedVR2 7B 超分辨率放大，以及图层和 ComfyUI 工作流的导出功能。",
@@ -9995,6 +10051,10 @@
  "n-ba07ad5fd3": {
   "summary": "NAMVIS 是来自俄罗斯开发者团队的一种新视角合成方法，无需扩散模型，即可从一张或多张照片生成物体的新视角。该方法以由粗到细的方式构建图像，每个尺度通过单次前向传播预测，并在每个尺度上都施加相机条件。它渲染一帧 256x256 图像仅需 0.6 秒，而最佳扩散模型需要 2 秒，最高加速达 28 倍。在 Objaverse、GSO 和 OmniObject3D 上，该方法报告了最佳的 PSNR、SSIM 和 LPIPS 指标。代码已开源，并已在 NeurIPS 2026 上发表。对三维表示的支持计划在后续版本中提供。",
   "title": "NAMVIS：无扩散模型的多尺度新视角合成，附开源代码"
+ },
+ "n-ba45ab88bc": {
+  "summary": "Black Forest Labs 发布了 FLUX 3.1 Image，提供 Fast 和 Quality 两种模式，支持最高 4K 的生成与编辑、最多 10 张参考图像、蒙版修补、最多 32 个边界框以及网页信息引用（web grounding）。Fast 模式下 1 MP 生成约需 2.7 秒；每 1 MP 的价格从 $0.048 降至 $0.015，每 16 MP 从 $0.607 降至 $0.110，截至 12 月 17 日提供 50% 折扣。访问方式为 API 和企业授权；原定于 7 月 23 日发布的 FLUX 3 Dev 以及 FLUX 3.1 的开放权重，目前均未设定发布日期。",
+  "title": "FLUX 3.1 Image 发布，生成更快、价格更低；开放权重仍未公布"
  },
  "n-ba48bf042f": {
   "research_notes": "使用 `/plugin marketplace add artwist-polyakov/polyakov-claude-skills` 添加插件市场，然后通过 `/plugin install yandex-direct` 安装该技能。也可以将技能文件夹复制到 ~/.claude/skills/（全局）或 .claude/skills/（按项目）中。\n\n获取 Direct API 访问权限。创建一个带有 direct:api 权限的 OAuth 应用，并保存其 ClientID。在同一账户下，在 Direct API 设置中提交申请，选择完全访问权限。然后获取用户令牌。\n\n将 config/.env.example 复制为 config/.env，填写 YANDEX_DIRECT_TOKEN，如有需要还要填写 YANDEX_DIRECT_ACCOUNT。账户值为客户端登录名，例如广告后台 URL 中的 ulogin 参数。然后运行 `uv run scripts/whoami.py` 和 `uv run scripts/accounts.py` 进行验证。\n\n切勿将 .env 文件、令牌或 Authorization 请求头输出到对话、调试日志或命令行中。\n\n在处理多个广告账户或并行运行命令时，请显式传入 --account 参数。这样可使命令不受通过 `accounts.py --use` 保存的选择影响，保持独立。\n\n在 API 申请中，请如实描述该工具。建议的模式是：在任何写入操作之前显示“修改前 → 修改后”，执行用户批准的任务，重新读取数据并报告实际结果。该工具不执行任何资金操作，并将令牌保留在本地。",
@@ -11277,6 +11337,11 @@
   "research_notes": "为远程沙箱工作创建 Managed Agent 交互;若工作需要在初始请求之后继续运行,请设置 background: true,并保留返回的交互 ID,以便轮询、流式传输或重新连接。\n\n仅挂载任务所需的远程 MCP 服务器和内置工具;当本地业务逻辑必须在客户端执行时,使用自定义函数。\n\n当可复现性、延迟或成本至关重要时,请明确选择或固定 Managed Agent 模型;7 月的默认模型为 Gemini 3.6 Flash,Flash-Lite 是成本较低的选项。\n\n对于机器人,可将执行电机控制的较底层 VLA 与 Gemini Robotics ER 2 搭配使用,由后者负责指令理解、任务规划、基于视频的进度跟踪和工具调用。\n\n对于长时间运行的交互,应使用后台执行,而不是保持 HTTP 连接打开;保留交互 ID,并明确处理终止状态。\n\n使用环境钩子在沙箱中对工具调用前后进行控制,例如拦截、代码检查或审计操作。\n\n应将 Flash Cyber 视为通过 CodeMender 使用的受限安全工作流,而非普遍可用的补丁端点;其首次部署仅限政府机构和可信合作伙伴。\n\n对于吞吐量敏感的任务,使用 Flash-Lite;并将其成本与此前的 Flash-Lite 版本进行比较评估,而不要仅凭 Lite 这一名称就认定其为更经济的运营选择。",
   "summary": "Managed Agents 现已默认使用 Gemini 3.6 Flash,并新增模型选择、环境钩子、预算控制、定时触发器以及免费层访问权限。",
   "title": "Managed Agents 新增 3.6 Flash 默认设置与沙箱钩子"
+ },
+ "n-d420cebfd6": {
+  "research_notes": "标准层级请选择 `happywan`，较快层级请选择 `happywan-prime`；然后在模型和端点将要使用的区域创建 Model Studio 工作区。\n\n将 Model Studio API 密钥设为 `DASHSCOPE_API_KEY`，并使用该工作区所在区域的 `maas.aliyuncs.com` 端点；跨区域的模型、端点与密钥组合会失败。\n\n提交异步视频生成任务，可附带提示词或媒体。文本或图像生成使用 `auto`，编辑使用 `edit`，`extend` 仅可在提供参考视频时使用。\n\n选择分辨率、宽高比、时长和音频设置。文档规定的最长时长为 45 秒，参考素材上限为 50 张图像、10 个视频和 10 段音频。\n\n保存返回的任务 ID，以合理的间隔轮询任务端点，并在 24 小时的结果链接窗口过期前下载已完成的结果。\n\n将生成视为异步任务：保存任务 ID 并轮询，不要重复提交请求。\n\n模型、端点 URL 和 API 密钥须保持在同一区域；文档说明跨区域组合会失败。\n\n从简单镜头开始，再增加复杂运动和更多参考素材，并逐帧检查人脸、口型同步和文字；一位从业者报告，在快速动作和大量参考素材下会出现不稳定。",
+  "summary": "HappyWan 请求会创建一个任务，需在处理完成后再取回。任务 ID 和已完成结果的链接有 24 小时的取回窗口。",
+  "title": "HappyWan 使用异步生成任务"
  },
  "n-d42609e6ba": {
   "summary": "comfyui-zld ComfyUI 节点包发布 1.0.0 版本，新增基于 LiteCa 方法的分组残差缓存（Grouped Residual Cache）以及 QUASAR 稀疏注意力。该节点包还包含用于生成加速、guider、采样器、LTX2 和 MiniMaxH3 视频、音视频同步、种子搜索、MOSSImage 细节增强以及 FLUX.2 Klein 的节点。",

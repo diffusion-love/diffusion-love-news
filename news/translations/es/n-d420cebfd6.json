@@ -1,0 +1,11 @@
+{
+ "id": "n-d420cebfd6",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Elija `happywan` para el nivel estándar o `happywan-prime` para el nivel más rápido, y luego cree un espacio de trabajo de Model Studio en la región donde se usarán el modelo y el endpoint.\n\nDefina una clave de API de Model Studio como `DASHSCOPE_API_KEY` y use el endpoint regional `maas.aliyuncs.com` de ese espacio de trabajo; una combinación de modelo, endpoint y clave de regiones distintas falla.\n\nEnvíe una tarea asíncrona de generación de vídeo con un prompt o un medio. Use `auto` para la generación a partir de texto o imagen, `edit` para la edición y `extend` solo con un vídeo de referencia.\n\nSeleccione la resolución, la relación de aspecto, la duración y la opción de audio. El máximo documentado es de 45 segundos, y el límite de referencias es de 50 imágenes, 10 vídeos y 10 clips de audio.\n\nGuarde el ID de tarea devuelto, consulte el endpoint de la tarea con un intervalo razonable y descargue el resultado terminado antes de que expire su ventana de enlace de 24 horas.\n\nTrate la generación como un trabajo asíncrono: guarde el ID de tarea y consulte, en lugar de enviar solicitudes duplicadas.\n\nMantenga el modelo, la URL del endpoint y la clave de API en la misma región; las combinaciones entre regiones están documentadas como fallidas.\n\nEmpiece con planos sencillos y luego añada movimiento complejo y más referencias, comprobando caras, sincronización labial y texto fotograma a fotograma; un profesional informa de inestabilidad con acción rápida y muchas referencias.",
+ "source_sha256": "ba922331965b393704a7e1cbad8f8454976f821a9de4cbfe38e824a2328c55b0",
+ "summary": "Las solicitudes a HappyWan crean una tarea que debe consultarse después del procesamiento. Los ID de tarea y los enlaces de resultados terminados tienen una ventana de recuperación de 24 horas.",
+ "title": "HappyWan usa tareas de generación asíncronas",
+ "translated_at": "2026-12-22",
+ "translation": "machine"
+}

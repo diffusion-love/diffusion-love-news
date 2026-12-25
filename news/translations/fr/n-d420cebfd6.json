@@ -1,0 +1,11 @@
+{
+ "id": "n-d420cebfd6",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Choisissez `happywan` pour le palier standard ou `happywan-prime` pour le palier plus rapide, puis créez un espace de travail Model Studio dans la région où le modèle et le point de terminaison seront utilisés.\n\nDéfinissez une clé API Model Studio sous `DASHSCOPE_API_KEY` et utilisez le point de terminaison régional `maas.aliyuncs.com` de cet espace de travail ; une combinaison de modèle, de point de terminaison et de clé issus de régions différentes échoue.\n\nSoumettez une tâche de génération vidéo asynchrone avec une invite ou un média. Utilisez `auto` pour la génération à partir de texte ou d'image, `edit` pour l'édition, et `extend` uniquement avec une vidéo de référence.\n\nChoisissez la résolution, le format d'image, la durée et le réglage audio. La durée maximale documentée est de 45 secondes, et la limite de référence est de 50 images, 10 vidéos et 10 clips audio.\n\nConservez l'identifiant de tâche renvoyé, interrogez le point de terminaison de la tâche à un intervalle raisonnable, puis téléchargez le résultat terminé avant l'expiration de sa fenêtre de 24 heures pour le lien de résultat.\n\nTraitez la génération comme une tâche asynchrone : enregistrez l'identifiant de tâche et interrogez-la au lieu d'envoyer des requêtes en double.\n\nGardez le modèle, l'URL du point de terminaison et la clé API dans la même région ; les combinaisons entre régions sont documentées comme échouant.\n\nCommencez par des plans simples, puis ajoutez des mouvements complexes et davantage de références, en vérifiant image par image les visages, la synchronisation labiale et le texte ; un praticien signale une instabilité avec une action rapide et de nombreuses références.",
+ "source_sha256": "ba922331965b393704a7e1cbad8f8454976f821a9de4cbfe38e824a2328c55b0",
+ "summary": "Les requêtes HappyWan créent une tâche qui doit être récupérée après le traitement. Les identifiants de tâche et les liens de résultat terminés disposent d'une fenêtre de récupération de 24 heures.",
+ "title": "HappyWan utilise des tâches de génération asynchrones",
+ "translated_at": "2026-12-22",
+ "translation": "machine"
+}
