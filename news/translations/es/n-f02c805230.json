@@ -1,0 +1,11 @@
+{
+ "id": "n-f02c805230",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Elija un SDK oficial, implemente el servidor más pequeño que sea útil con herramientas, recursos o prompts, y conéctelo a la aplicación host prevista.\n\nEjecute el servidor en local en MCP Inspector y pruebe sus llamadas a herramientas con un cliente en memoria antes de desplegarlo.\n\nPara un servidor remoto 2026-07-28, sirva las solicitudes Streamable HTTP de forma independiente e incluya la versión de protocolo actual y los metadatos del cliente en cada solicitud.\n\nAl admitir ambas eras del protocolo, use una ruta de migración de SDK que seleccione el comportamiento de red correcto y rechace las solicitudes con versiones no coincidentes.\n\nMantenga el estado de la aplicación explícito: devuelva un handle emitido por el servidor desde una llamada a herramienta y exija ese handle como argumento normal en las llamadas posteriores, en lugar de depender de una sesión de transporte.\n\nPruebe el comportamiento del servidor en local con Inspector y un cliente en memoria antes de conectar un host real o desplegar un endpoint HTTP.\n\nPara despliegues con OAuth, valide el emisor, mantenga la vinculación al emisor con las credenciales almacenadas y gestione los scopes insuficientes mediante una nueva autorización o una ruta de error explícita.\n\nNo empiece nuevas implementaciones con los comportamientos obsoletos Roots, Sampling, Logging o HTTP+SSE heredado; planifique la migración dentro del plazo de obsolescencia indicado.",
+ "source_sha256": "1a24e5fbc012bf8f9c27e6eea7e6542f2622594a12e373019f7fe3de56389c0b",
+ "summary": "La revisión del Model Context Protocol de 2026-07-28 elimina las sesiones de protocolo y la inicialización, incluye la versión y los metadatos del cliente en cada solicitud, y permite que cualquier instancia del servidor detrás de un balanceador de carga atienda las solicitudes.",
+ "title": "MCP 2026-07-28 adopta un núcleo de protocolo sin estado",
+ "translated_at": "2026-12-22",
+ "translation": "machine"
+}
