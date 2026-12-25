@@ -1,0 +1,11 @@
+{
+ "id": "n-092aca258b",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "在 Apple silicon Mac 上创建 Python 3.12 虚拟环境并安装 `magenta-rt[mlx]`；在其他平台上进行离线或批量工作时，使用 JAX 后端。\n\n使用 `mrt models init --a2a` 下载共享的 MusicCoCa 和 SpectroStream 资源，然后使用 `mrt models download mrt3_base --a2a` 下载 `mrt3_base`。\n\n使用 `mrt mlx generate --input-audio song.wav --prompt \"flute\" --role bass -o out.wav` 从 WAV 文件生成伴奏。\n\n对于持续运行的应用，将返回的 `A2AStreamState` 传入每次后续的 `generate()` 调用，同时提供 48 kHz 音频分块；提示词、角色和引导强度可以在不同分块之间改变。\n\n只有在受支持的 Apple silicon Pro 或 Max 机器上，才使用 `mrt3_base` 进行实时流式处理；如果设备生成速度无法快于播放速度，则使用离线推理。\n\n先采用公布的默认值：temperature 1.0、top-k 30、风格引导 1.4、音频引导 0.6、角色引导 3.6，然后根据输入和所需的音乐角色有意识地调整。\n\n使用所提供的实时输入示例时请佩戴耳机，以避免麦克风反馈；在正式现场使用前，请使用项目基准在目标 Mac 上验证延迟。",
+ "source_sha256": "2863326bb8611a8344c3ddcc4d169a043b2749850290c3bb154561323a178d71",
+ "summary": "Magenta RealTime 3 是一个本地音乐模型，可根据实时音频生成伴奏，并提供角色和风格控制。它采用 2.3B 流式模型，面向交互式音乐工作流。",
+ "title": "Magenta RealTime 3 发布实时音频伴奏功能",
+ "translated_at": "2026-12-22",
+ "translation": "machine"
+}
