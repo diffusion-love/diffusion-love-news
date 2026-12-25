@@ -12,6 +12,11 @@
   "summary": "diffusion.love 发布了一份明确的项目与公司发展图谱契约，其中纳入了经审阅者批准的项目与公司发展脉络，以及一个以提交哈希寻址的 Knowledge Space 桥接层，其中包含可供智能体直接使用的简报。",
   "title": "diffusion.love 发布明确的项目与公司发展图谱契约"
  },
+ "n-001e59dfc1": {
+  "research_notes": "对于开放模型蒸馏，请创建一个已开通计费的 Google Cloud 项目，并启用 Gemini 平台和 Cloud Storage API。\n\n安装 `google-genai`，为所选项目和区域初始化 GenAI 客户端，将 JSONL 训练数据放入 Cloud Storage，并以 GLM 5.2 MaaS 作为教师模型、以受支持的 Qwen 3 或 Gemma 3 作为学生模型，提交 `DISTILLATION` 调优任务。\n\n将生成的模型产物部署到 Gemini 平台端点，或从 Cloud Storage 导出，用于其他部署目标。\n\n对于面向 Chrome 的 HTTPS 站点，检查所提供证书链中的每一份证书是否使用 ECDSA P-256 CA 密钥；并在规定的截止日期前获取并安装替换证书链。\n\n当教师模型在目标任务上明显优于学生模型时使用蒸馏；Google 表示，若学生模型已接近教师模型，或任务是简短检索，收益会较小。\n\n使用带有提示词和标准答案补全的留出验证数据集；仅含提示词的数据可用于训练，因为补全由教师模型提供。\n\n除非需要固定的区域范围，否则通过全局端点启动调优，因为它会选择一个有可用容量的区域，同时只计费一个任务。\n\n将迁移视为证书链任务，与 CA 或托管服务商协调，并在 Chrome 开始显示中间页面警告之前替换受影响的证书链。",
+  "summary": "Chrome 表示，自 2027 年 3 月 15 日起，它打算停止信任使用 ECDSA P-256 的证书颁发机构（CA）密钥；证书链指向受影响 CA 的站点，需要新证书才能默认继续受信任。",
+  "title": "Chrome 计划停止信任 ECDSA P-256 CA 密钥"
+ },
  "n-001ff7d4e6": {
   "research_notes": "打开 Gemini 的图像体验，从模板或提示词开始，并在需要起始构图或风格时使用图库。\n\n上传参考图像或将颜色和字体保存为自定义风格，然后在后续的图像生成或编辑中使用该风格。\n\n对于工作任务，在支持的 Gemini 代理界面中说明期望的结果，然后审查其提议的结果，并在发送或应用之前批准敏感操作。\n\n在 Google Chat 中，提及授权团队 mini 以进行受限工作；在 Google Docs 中，在评论中提及它以请求建议的编辑。\n\n将图像生成视为迭代编辑工作流：当需要保留周围构图时，一次针对一个对象。\n\n使用参考图像和保存的风格进行可重复的视觉工作，然后在重新使用前验证生成的结果。\n\n保持对外部通信和其他敏感操作的人工审批，并为团队 mini 使用最小权限访问。\n\n当图像来源或编辑历史很重要时，检查 SynthID 和 C2PA 来源信息。",
   "summary": "Google 于 12 月 9 日开始分阶段全球推出 Gemini 工作代理。Google 表示，该代理直接在 Workspace 中可用，并与连接的工具互操作，而 Workspace 客户访问正在逐步推出，专用 mini 仍处于预览阶段。",
@@ -50,9 +55,9 @@
   "title": "Anthropic 发布 Claude Opus 5.5"
  },
  "n-00945df848": {
-  "research_notes": "在开始工作之前，请先注册、连接并索引代码仓库，以便 Devin 掌握所需的代码库上下文。\n\n遇到不明确的任务时，使用 Ask 模式进行检查并制定计划；确定范围后，切换到 Agent 模式进行代码修改、测试并提交拉取请求。\n\n选择代码仓库和可用的智能体，为任务明确成功标准，然后检查生成的草稿拉取请求及其检查结果。\n\n提供具体的范围、设计约束、相关文件或示例以及可衡量的完成标准，而不是提出开放式的请求。\n\n将较大的工作拆分为可验证的子任务，并为每个聚焦的单元使用单独的会话。\n\n在评审之前，要求进行明确的验证，例如测试、构建检查、代码检查（linting）、浏览器验证或录制的操作流程。",
-  "summary": "Cognition 表示，其以 780 亿美元估值融资超过 30 亿美元，由 Founders Fund、General Catalyst、Lightspeed、Khosla Ventures 和 Avenir 领投。",
-  "title": "Cognition 以 780 亿美元估值融资超过 30 亿美元"
+  "research_notes": "在开始会话之前，先连接并索引代码仓库。\n\n使用 Ask 模式检查代码库，将不清晰的请求转化为限定范围的计划，然后发送给 Agent 模式。\n\n选择代码仓库和智能体，提供具体的上下文和验收标准，然后让 Devin 实现并测试改动。\n\n合并之前，通过团队常规的分支保护和 CI 审查 Devin 提交的拉取请求。\n\n提供明确的范围、决策、相关文件或参考资料，以及可衡量的成功标准；避免提出需要尚未提供的产品或架构选择的开放式请求。\n\n在打开拉取请求之前，要求通过测试、代码检查、类型检查或其他既定验证。\n\n将较大的项目拆分为聚焦且可验证的会话，并将分支保护和人工拉取请求审查作为发布关口。",
+  "summary": "Cognition 表示，其融资额超过 $3 billion，估值为 $78 billion。据其报告，收入年化运行率超过 $1.4 billion，自 9 月以来 Devin 每日合并的拉取请求增长了 95%。",
+  "title": "Cognition 宣布融资超过 $3 billion，估值 $78 billion"
  },
  "n-00aacc4eec": {
   "research_notes": "加入 Nunchux AI 候补名单，即可获得专有 Nunchux Attention 的使用权限。据称，MiniMax-H3 的免费访问即将开放。\n\n仅在部分去噪调度中运行 V-Smooth。B200 基准测试仅在前四分之一的去噪步骤中使用它，其余步骤关闭，其加速比已按时间加权相应计算。\n\n评估低比特注意力时，既要看速度，也要看其与 BF16 参考结果的保真度（PSNR 越高越接近参考），基准测试与 SageAttention2 的对比也是如此。",
@@ -76,6 +81,10 @@
   "research_notes": "通过将 ComfyUI-piFlow 克隆到 ComfyUI 的 custom_nodes 目录中，或通过 ComfyUI-Manager 安装，即可安装自定义节点（需要 ComfyUI v0.45.0 或更高版本）。\n\n从 Hugging Face 下载 pi-H3 蒸馏适配器（例如采用 int8_convrot 优化的 2 步或 4 步 DWD 检查点），并将其与基础 MiniMax H3 模型权重一起放入 ComfyUI 的 models 目录中。\n\n将 ComfyUI-piFlow/workflows/ 中的捆绑工作流模板（例如 pi-H3.json 或 pi-H3-DWD.json）加载到 ComfyUI 画布中。\n\n配置文本提示词、最高 768p 的分辨率以及可选的首帧或尾帧图像条件，然后以 2 至 4 步执行采样，即可生成带同步音频的视频。\n\n此外，也可以无需本地部署，直接使用官方 Hugging Face Space 以交互方式测试该模型。\n\n使用 DWD（Decoding Without a Decoder，免解码器解码）检查点变体可以消除视频 VAE 解码开销，实现最高的生成速度。\n\n在 ComfyUI 环境中部署时，选择 int8_convrot 优化适配器可以降低内存占用，同时保持 768p 的保真度。\n\n在运行 ComfyUI-piFlow 工作流之前，请确保 ComfyUI 已更新至 v0.45.0 或更高版本，以避免自定义节点不兼容的问题。\n\n快速原型制作和草稿审阅使用 2 步采样；当需要更高的运动连贯性和时间细节时，则切换为 4 步采样。",
   "summary": "Lakonik 发布了 pi-H3，这是一个开源项目，将 MiniMax H3 蒸馏为一个快速的 768p 视频生成器，可在 2 至 4 个采样步内完成生成。该架构引入了 Decoding Without a Decoder（DWD），通过在最后一步直接预测像素来绕过视频 VAE 解码。项目提供了 Hugging Face 上的适配器权重、LakonLab 中的代码、ComfyUI-piFlow 中的自定义节点，以及交互式 Hugging Face Space 演示。",
   "title": "Lakonik 发布开源蒸馏视频模型 pi-H3"
+ },
+ "n-010a9b7ea3": {
+  "summary": "NVIDIA 发布了 AnyFlow 2.0，这是一种无需训练数据、通过蒸馏大型扩散 Transformer 来减少步数生成图像或视频的方法。此次更新加入了双向蒸馏和自回归视频后训练，并在 FLUX.3-Base、Wan2.1-14B 等模型上进行了测试。在 L2 多样性指标上，它得分 25.41，高于 SMD（20.71）和 PDD（23.71）；代码和 LoRA 集合也已发布。",
+  "title": "NVIDIA 发布 AnyFlow 2.0，一种加速生成模型的方法"
  },
  "n-012413c9c3": {
   "research_notes": "当应用需要运行自身的智能体或业务工作流时，选择 Client 模式；当希望 QwenCloud 调用已配置的后端模型时，选择 Responses 模式。通过 function calling 定义业务工具。\n\n使用 Bearer DashScope API 密钥，并附带 `model=qwen-audio-3.1-live`，连接新加坡或北京地域的 `/api-ws/v1/live` 端点，建立 WebSocket 会话。\n\n发送 `session.update`，等待 `session.updated`，然后通过 `session.input_audio.append` 流式发送 Base64 编码的 16 kHz、16 位单声道 PCM 音频；解码返回的 24 kHz、16 位单声道 PCM 音频增量数据。\n\n该模型适用于需要任务委派的实时对话，而不应将其作为普通低成本语音聊天的默认选择。\n\n请将集成从 `/api-ws/v1/realtime` 迁移到 `/api-ws/v1/live`；旧路由仍可使用，但已不再维护。\n\n请主动结束或避免空闲会话，因为静默和空闲时间同样计入可计费的会话时长，且每个连接至少计费三秒。\n\nQwen-Audio-3.1-Live 应保留给带有任务委派的语音对话使用；QwenCloud 的模型选择指南将其与 Realtime 系列模型区分开来，后者用于普通语音助手和客服对话。",
@@ -114,6 +123,11 @@
   "summary": "Comfy Org 发布了 Comfy Tatami，这是其首个自研开放权重模型，用于生成 2K PBR 材质，采用商业友好的 Apache-2.0 许可证。该模型基于 Qwen-Image-Edit-2509 构建并附带五个 LoRA，使用 3,543 份 Quixel Megascans 材质和 2,869 份 MatSynth 材质进行训练。输入纹理或文本提示后，它可输出五张无缝贴图：Base color、Normal、Height、Roughness 和 AO，不包含 Metalness 贴图。此次发布还为 ComfyUI 新增了原生无缝平铺节点和 Texture Generator 应用，项目由 Alexis Rolland 负责领导。",
   "title": "Comfy Org 发布 Comfy Tatami，一款采用 Apache-2.0 许可证的开放权重 2K PBR 材质模型"
  },
+ "n-019ab0f0aa": {
+  "research_notes": "对于开放模型蒸馏，请创建一个已开通计费的 Google Cloud 项目，并启用 Gemini 平台和 Cloud Storage API。\n\n安装 `google-genai`，为所选项目和区域初始化 GenAI 客户端，将 JSONL 训练数据放入 Cloud Storage，并以 GLM 5.2 MaaS 作为教师模型、以受支持的 Qwen 3 或 Gemma 3 作为学生模型，提交 `DISTILLATION` 调优任务。\n\n将生成的模型产物部署到 Gemini 平台端点，或从 Cloud Storage 导出，用于其他部署目标。\n\n对于面向 Chrome 的 HTTPS 站点，检查所提供证书链中的每一份证书是否使用 ECDSA P-256 CA 密钥；并在规定的截止日期前获取并安装替换证书链。\n\n当教师模型在目标任务上明显优于学生模型时使用蒸馏；Google 表示，若学生模型已接近教师模型，或任务是简短检索，收益会较小。\n\n使用带有提示词和标准答案补全的留出验证数据集；仅含提示词的数据可用于训练，因为补全由教师模型提供。\n\n除非需要固定的区域范围，否则通过全局端点启动调优，因为它会选择一个有可用容量的区域，同时只计费一个任务。\n\n将迁移视为证书链任务，与 CA 或托管服务商协调，并在 Chrome 开始显示中间页面警告之前替换受影响的证书链。",
+  "summary": "Google Cloud 当前文档列出 GLM 5.2 MaaS 作为蒸馏教师模型，以及八个 Qwen 3 和 Gemma 3 学生模型；任务通过 GenAI SDK 运行，生成的产物可以导出。",
+  "title": "Google Cloud 记录了开放模型蒸馏微调方法"
+ },
  "n-019c913613": {
   "evolution_summary": "此版本紧随 Qwen3.6 官方发布之后推出，并引入了用于复杂推理的 'Thinking' 模式。它显著优化了在 Mac 上的推理速度，据报道其速度是早期社区 3-bit 移植版本的两倍。",
   "research_notes": "需要在聊天模板中启用 'preserve_thinking'；对关键层（嵌入层/预测层）使用 5-bit 精度，以保持语义质量。",
@@ -141,6 +155,10 @@
  "n-024061059c": {
   "summary": "Black Forest Labs 发布了 FLUNG 8B，这是一个基于流匹配（flow matching）训练的 80 亿参数研究文本模型，使用约 1 万亿个 token 进行训练，用交叉熵替代了 MSE。该模型于 12 月 3 日发布，与 FLUX 3.1 Image 一同推出。权重文件大小约为 18.1 GB（BF16 格式），并附带 CC BY-NC 4.0 许可证，仅允许非商业使用。",
   "title": "Black Forest Labs 发布基于流匹配的研究文本模型 FLUNG 8B"
+ },
+ "n-026046359f": {
+  "summary": "Google 已开始对部分 Antigravity 账户要求额外的身份验证。一些用户在登录时会看到“需要验证”的提示，在确认身份之前无法使用。用户报告的变通方法包括：通过一个开源扩展切换为短信验证码，通过新加坡、香港或日本连接，以及用手机摄像头扫描二维码或通过 YouTube 进行确认。推出的范围以及受影响的账户仍不清楚。",
+  "title": "Google 开始要求部分 Antigravity 账户进行身份验证"
  },
  "n-027e1985da": {
   "summary": "有说法称，OpenAI 的一个 AI 模型已证伪广义庞加莱猜想，这是另一个千禧年大奖难题。一种证明方法已在 Lean 形式化语言中得到验证，Anthropic 研究员 Levent Alpöge 似乎也得出了类似结果。",
@@ -435,6 +453,11 @@
   "summary": "本站所涵盖内容最接近的 2026 年 12 月 16 日 arXiv 论文共 10 篇：SketchFluid；EvoCanvas；VideoGeneralist；Semantics from Structure；SurgJev；TV-GS；LargeGS；CamTrace；AudioLoop；FlourishFinder。",
   "title": "每日论文，2026 年 12 月 16 日"
  },
+ "n-07373e814e": {
+  "research_notes": "对于开放模型蒸馏，请创建一个已开通计费的 Google Cloud 项目，并启用 Gemini 平台和 Cloud Storage API。\n\n安装 `google-genai`，为所选项目和区域初始化 GenAI 客户端，将 JSONL 训练数据放入 Cloud Storage，并以 GLM 5.2 MaaS 作为教师模型、以受支持的 Qwen 3 或 Gemma 3 作为学生模型，提交 `DISTILLATION` 调优任务。\n\n将生成的模型产物部署到 Gemini 平台端点，或从 Cloud Storage 导出，用于其他部署目标。\n\n对于面向 Chrome 的 HTTPS 站点，检查所提供证书链中的每一份证书是否使用 ECDSA P-256 CA 密钥；并在规定的截止日期前获取并安装替换证书链。\n\n当教师模型在目标任务上明显优于学生模型时使用蒸馏；Google 表示，若学生模型已接近教师模型，或任务是简短检索，收益会较小。\n\n使用带有提示词和标准答案补全的留出验证数据集；仅含提示词的数据可用于训练，因为补全由教师模型提供。\n\n除非需要固定的区域范围，否则通过全局端点启动调优，因为它会选择一个有可用容量的区域，同时只计费一个任务。\n\n将迁移视为证书链任务，与 CA 或托管服务商协调，并在 Chrome 开始显示中间页面警告之前替换受影响的证书链。",
+  "summary": "Chrome 表示，证书链中包含使用 ECDSA P-256 证书颁发机构密钥的站点，需要在 2027 年 3 月 15 日之前更换证书链；届时受影响的访问将收到全页警告。",
+  "title": "Chrome 计划自 2027 年 3 月起对 P-256 CA 证书链发出警告"
+ },
  "n-0739891476": {
   "evolution_summary": "该项目于 2026 年 4 月发布后，迅速新增了官方 ComfyUI 支持；2026 年 5 月，它完成了一个里程碑式的进展，全面集成到 Hugging Face Diffusers 库中。此后，社区贡献者陆续发布了 GGUF 和 FP8 量化版本，使这个 30GB+ 的模型能够在消费级 GPU 上运行。",
   "research_notes": "该架构采用闭环系统，理解模型会参与指导生成过程，从而减少复杂空间变换中的幻觉问题。",
@@ -470,6 +493,10 @@
   "research_notes": "在前沿模型上使用 Freehand，而不是较弱的模型，因为较弱的模型依赖原生 harness 的结构化工作流、专用工具和记忆压缩护栏。\n\n为能力较强的模型提供极简的环境描述（约 200 词的系统提示）、一个通用 bash 工具、自行管理的上下文，以及每轮遥测（上下文大小、token、成本、耗时），而不是硬编码工作流、固定超时或自动截断上下文。",
   "summary": "Freehand 是一个开源的极简智能体 harness，来自微软研究院、西安交通大学、浙江大学和复旦大学，论文题为“Freehand: The Bitter Lesson Comes to Agent Harnesses”。它的系统提示约 200 词，不含行为工作流，只有一个 bash 工具，上下文由模型自行管理、不做自动压缩，并有一个每轮显示上下文大小、token、成本和耗时的计量器。在 5 个领域、3 个前沿模型系列的 11 组对比设置中，它与 Codex、Claude Code、Gemini CLI、OpenCode、Pi 和 DeepSeek Harness 进行了比较，运行时间缩短 17% 到 62%，成本降低 49%。",
   "title": "Freehand：面向前沿模型的开源极简智能体 harness"
+ },
+ "n-07bc7eb5d0": {
+  "summary": "NVIDIA 推出了 AnyFlow 2.0，这是一种无需训练数据、通过重新训练大型扩散 Transformer 以更少步数生成图像或视频的方法。它将双向蒸馏与防止帧漂移的自回归视频后训练分支相结合，并在 FLUX.3-Base、Wan2.1-14B 以及带声音的 H3-33B 等设置上进行了测试。在 L2 多样性指标上，它得分 25.41，而 SMD 为 20.71，PDD 为 23.71。",
+  "title": "NVIDIA 的 AnyFlow 2.0 以更少采样步数加速图像和视频扩散模型"
  },
  "n-07c02e9b31": {
   "research_notes": "从项目 README 中下载一个已发布的 SVG 示例源文件,并在浏览器中打开以渲染该可视化文档。\n\n对于视听示例,如果浏览器阻止音频自动播放,请点击渲染出的场景。\n\n像编辑普通源代码一样修改 SVG 中的文本、路径、渐变、变换或动画关键帧,然后在浏览器中重新加载以查看结果。",
@@ -568,6 +595,11 @@
   "summary": "QClaw 是一个零配置的 AI 智能体生态系统，可通过移动端界面自动完成桌面任务。它在 Windows 或 Mac 设备上本地运行，并借助混元 3.0 模型进行复杂的多步骤推理。",
   "title": "QClaw：腾讯桌面 AI 自动化智能体"
  },
+ "n-094341f873": {
+  "research_notes": "根据工作负载选择部署环境：云端、办公室、数据中心或边缘。\n\n将工作负载与所需的平台层对应，例如 AI、仿真、数字孪生、图形或数据中心计算。\n\n以 NVIDIA 的芯片、系统、软件、库和模型作为相关的全栈组件，构建并运行应用。",
+  "summary": "公开记录显示，参议院就出口管制举行了听证会，NVIDIA 首席执行官黄仁勋出席；随后，一个委员会要求保存与出口管制监督及交易对手相关的记录。",
+  "title": "黄仁勋作证后，NVIDIA 面临国会出口管制审查"
+ },
  "n-0948d8e4a5": {
   "evolution_summary": "自该项目于 2026 年 3 月随论文一同发布以来，其发展重心已转向生态系统集成。当前路线图的优先事项包括：集成 ARC-Chapter 以降低计算成本、推出低成本的选择性素材读取模式，以及未来支持 Claude Code MCP。",
   "research_notes": "该系统使用 LiteLLM 进行模型编排，并提取音乐节拍和能量信号，以确保剪辑与节奏变化保持一致。",
@@ -593,6 +625,11 @@
   "research_notes": "安装 Node.js，然后克隆 SuperSplat（git clone https://github.com/playcanvas/supersplat.git），进入文件夹并运行 npm install。该 README 针对的是 SuperSplat v2.27.3。\n\n克隆 supersplat-snap 仓库，并将 src/tools/align-tool.ts、src/camera.ts、src/main.ts 和 src/ui/bottom-toolbar.ts 复制到 SuperSplat 克隆中对应的文件夹。\n\n在 SuperSplat 文件夹中运行 npm run develop，打开 http://localhost:3000，然后强制刷新（Ctrl+Shift+R）。\n\n通过 SuperSplat 的 Open 菜单加载两个或更多 splat 文件，然后点击底部工具栏中的 ⊕（Align）图标。该图标出现在标尺/测量工具之后。\n\n在 Scene Manager 中选择 Splat A（基准/参考），然后在视口中点击可识别的特征，放置点 A1、A2、A3……接着选择 Splat B，并按相同顺序点击对应特征，放置 B1、B2、B3……对任何其他 splat 重复此操作。\n\n点击 Align，使 B（以及 C、D……）变换到与 A 对齐。检查面板中的残差。如果残差较大，请添加更多点，或使用 X/Y/Z 拖动输入框调整点，然后使用 SuperSplat 内置的导出功能导出。\n\n不要将所有控制点放在地面等平面上。三个共面点无法确定唯一的3D旋转。\n\n将点放在不同高度（例如柱子或结构的顶部、地面点、长椅或墙壁的顶部、树根与较高的树枝）。点在3D空间中分布越开，对齐越准确；4–6 个分布良好的点最为理想。\n\n在次要 splat 上按与 Splat A 相同的顺序放置点，使 A1↔B1、A2↔B2 等一一对应。",
   "summary": "Supersplat-snap 是 SuperSplat v2.27.3 的附加补丁，通过成对控制点和 Umeyama 方法对齐两个或多个高斯 splat 场景。它支持迭代重新对齐、完整撤销，并支持 .splat 和 .ply 文件。",
   "title": "Supersplat-snap：基于控制点的高斯泼溅多场景对齐"
+ },
+ "n-09bd46d56a": {
+  "research_notes": "1. Qure-VL 长尾放射学报告生成模型推出。一篇于 2026-12-04 发布的 arXiv 预印本介绍了 Qure-VL，这是一个基于 Qwen3.5-2B 构建的紧凑型视觉语言模型，参数为 2.73B，用于胸部 X 光报告，涵盖 100 多个发现概念，并配有 132 标签的 ML-Decoder 头，用于逐项发现的决策控制。作者报告，在 32 项发现上的宏观 AUROC 为 0.887，在一个回顾性的 31,000 张片子队列上，CheXbert 微观 F1 为 0.539。\n2. 研究人员提出用于 Total War: Pharaoh 的端侧智能体式 LLM 游戏助手。一篇于 2026-12-04 发布的 arXiv 预印本描述了一种端侧游戏助手，它读取引擎的游戏状态和开发者文档，使用一个带有混合检索工具和游戏状态检索工具的小型本地 LLM。作者在 336 个问题上进行了评估，并报告完整系统在大多数类别中优于各项消融版本。\n3. MARPA：用于个性化体力活动推荐的多智能体 LLM 框架推出。arXiv 预印本（2612.04820，2026-12-04 公布）介绍了 MARPA，这是一个多智能体大语言模型框架，结合时序可穿戴设备体力活动分析、饮食摄入和用户情境，生成个性化推荐。在 20 位专家参与的评估中，完整的多智能体配置使报告质量比基线提高了 34.7%。\n4. 为演进腾讯机器学习平台 LLM 智能体的技能而提出的 SkillTide。2026-12-04，一篇 arXiv 预印本提出了 SkillTide，这是一种通过依据生产反馈演进技能来管理腾讯基于 LLM 的机器学习平台智能体的方法。论文报告，该方法在 30 个团队中进行了为期六个月的部署，月活跃用户 1,277 人；与技能相关的缺陷任务比例从 15.29% 降至 3.05%；在为期一周的对比中，平均修复工作量减少了 89.8%。\n5. 面向银行智能体人工升级的 BankGateBench 基准发布。2026-12-04，一篇 arXiv 预印本（2612.04538）推出了 BankGateBench，这是一个包含 558 个合成场景的基准，用于测试 LLM 银行智能体能否识别需要人工复核的操作。在所评估的三个模型中，表现最佳的模型解决了 46.6% 的场景集。\n6. 在 arXiv 上发布的面向工具使用型 LLM 智能体的 TURF 不确定性量化方法。2026-12-04，一篇 arXiv 预印本提出了 TURF，这是一种免训练方法，通过结合重复工具使用推演中执行结果的离散程度与语义分歧，对聚合的 LLM 智能体任务结果的失败风险进行排序。它报告了在四个工具使用环境和三种 LLM 骨干上的评估，并提出了 TURF-Fixed 和 TURF-Adaptive 两种采样变体。\n7. 用于 LLM 智能体航空航天设计评估的 GenAI Workbench 推出。一篇 arXiv 预印本（arXiv:2612.04639）介绍了 GenAI Workbench（GAIW），其中 LLM 智能体角色负责规划、生成、评审并运行火箭设计任务，所有仿真均委托给 RocketPy。在 66 项任务、5,940 次运行中，评估了六种开放权重模型配置，设置了不同的 token 和仿真器调用预算，报告了顶点高度预测、设计生成和稳定性修复的通过率，以及关于阻力系数差距和随预算变化的排名的结论。\n8. 为框架条件下的论文到代码生成而提出的 Paper2Frame。研究人员发布了 arXiv 论文 2612.04688，提出 Paper2Frame，这是一种 LLM 智能体方法，借助扩展点和可复用组件，在共享框架内实现研究算法；并在三个框架下的 12 篇联邦学习论文上，使用 FrameJudge 评分方法进行了评估。\n9. PsyCogSim：用于 LLM 合成精神科访谈的、基于 CBT 的认知模型。研究人员推出 PsyCogSim，这是一个多智能体 LLM 系统，用于生成以基于 CBT 的认知模型为指导的合成精神科访谈文本。在 2026 年 12 月 4 日发布的 arXiv 预印本中，他们报告，与匹配的基线相比，认知模型条件化在 11 个维度中的 10 个上提高了有序评分；与 Carl Rogers 访谈文本相比结果参差不齐，并且高于 PsyCo Diagnosis 以及大多数 NPR 访谈文本。作者指出，该研究依赖 LLM 评判者，且比较样本较小。\n10. 为校准 LLM 智能体信任而提出的因果主张-信任图。一篇 arXiv 预印本（arXiv:2612.04824）提出了因果主张-信任图，用于追踪专门化 LLM 子智能体的失败原因、持续性、范围和解决状态，并推出了 CausalTrustBench 基准（200 个基础任务，800 个回合）。报告结果显示，感知原因的信任更新降低了委派遗憾和虚假主张存活率，并将信任校准误差从 0.068 降至 0.024；但仅凭该图并不能稳定地超过技能条件基线，且下游任务成功率几乎没有变化。",
+  "summary": "2026 年 12 月 4 日 arXiv 上与本站所涵盖内容最接近的 10 篇论文：Qure-VL；端侧游戏集成助手（arXiv:2612.04595）；MARPA；SkillTide；BankGateBench；TURF（Trajectory Uncertainty via Risk Fusion）；GenAI Workbench；Paper2Frame；PsyCogSim；因果主张-信任图。",
+  "title": "2026 年 12 月 4 日论文精选"
  },
  "n-09c692d16f": {
   "research_notes": "使用图像扩展功能安装 Sentence Transformers，加载 FRIDA-Embeddings-V2-2B，然后使用文档规定的查询路径和文档路径对查询与文档进行编码。\n\n将文本、页面图像或图文混合文档放入同一批次中发送；若使用传统向量索引，可采用仅稠密向量，若用于重排序，则保留词元向量。\n\n对于决策任务，需提供共享的文档状态、问题以及允许的候选项，然后使用返回的候选项分数，而非期望模型生成文字说明。\n\n当索引规模和延迟至关重要时使用稠密检索；当能够承担词元级匹配的开销时使用后期交互；当稠密的第一轮检索可将重排序限制在候选子集上时，使用两阶段检索。\n\n将决策问题和候选选项保留在共享的请求上下文之内，并对后续关键操作进行验证，因为该模型只对所提供的选项进行排序。",
@@ -632,6 +669,11 @@
  "n-0a0cbb6799": {
   "summary": "研究人员推出了 Model Specializer，这是一个智能体系统，领域专家可以通过自然语言，在自有数据上对大语言模型进行专业化改造。该系统会自动完成数据分析、数据划分、指标选择和基线评估，然后将任务分派给监督微调（Supervised Fine-Tuning）或自动提示词优化（Automated Prompt Optimization）。在 5 项主要任务的 50 次运行中，该系统在 76% 的运行中提升了留出集上的表现。其中，开源模型平均提升 11.7 个百分点，基于 API 的模型平均提升 7.5 个百分点。",
   "title": "Model Specializer：智能体系统让领域专家通过自然语言微调大模型"
+ },
+ "n-0a10e2d7a6": {
+  "research_notes": "安装该扩展并同时安装 Drama 3 依赖；只有在需要完整的口型同步工作流时，才安装两个 H3 扩展及口型同步依赖。\n\n若进行带口型同步的词语替换，加载 `workflow_infill_video.json`；若要保留原始视频流，则加载 `workflows/workflow_video_audio_only.json`。\n\n加载视频并转写，在 Word Editor 中查找并替换词语，必要时在 Timeline 中调整所选短语的边界。\n\n若要口型同步，设置所选说话人的中心坐标并运行 Replace；从 `output/Drama3_T8/` 中取回 MP4 和 FLAC 文件。\n\n使用 H3 口型同步时，被替换的短语内应是单一说话人镜头，且没有突兀的剪切。\n\n优先使用 1.0-3.5 秒、音节数相近的替换；若在较长的独白中编辑，则使用 Word context 并保留前后 1–3 秒的上下文。\n\n对于连续的大型 H3 任务，应在任务之间卸载模型，或在处理一两个大型片段后重启 ComfyUI，以降低分块 VAE 显存不足的风险。",
+  "summary": "该版本记录了使用 SAM 3.1 实现 24 fps 口型同步的 MiniMax H3、针对所选俄语双唇音的自动重试，以及一个无需重新编码视频即可更改音频的独立工作流。",
+  "title": "ComfyUI Drama 3 Word Editor v0.4.0 新增口型同步与纯音频工作流"
  },
  "n-0a1838ff3d": {
   "summary": "2026 年 7 月 22 日，开发记录中链接了 Seed Audio 1.0 的官方产品页面以及 BytePlus Voice 控制台的开通路径。这些带日期的官方链接表明，该项目已迈出面向公众的产品发布与用户上手的一步，但它们并不能确定具体的公告措辞、功能范围、可用性或发布范围。",
@@ -997,6 +1039,10 @@
  "n-10d776c4f6": {
   "summary": "RePixel 是一款免费、本地的图像超分辨率工具，采用 Rust 编写，模型原生实现并支持 GPU 加速，而非封装在 Python 之上。它包含 Real-ESRGAN、RealPLKSR、DAT、GFPGAN 以及生成式 Kandinsky ImageSR 2.0，后者需要 16 GB 内存和 8.1 GB 的下载量，而 35 MB 的安装程序会单独获取模型权重。其处理速度约为每源像素 4 微秒，将一张 1920×1280 的照片放大至 7680×5120 大约需要 10 秒，目前仅支持 Apple Silicon，部分模型在其他平台上可在 CPU 上运行。",
   "title": "RePixel：免费本地 Rust 图像超分辨率工具，配备 GPU 加速模型，目前仅支持 Apple Silicon"
+ },
+ "n-10fc2cac4b": {
+  "summary": "Pillowfort 现已面向美国、印度、日本、墨西哥、尼日利亚、巴基斯坦和菲律宾 18 岁及以上的用户开放。使用需要登录个人 Google 账户。",
+  "title": "Pillowfort 现已面向包括美国和日本在内的七个国家的成年人开放"
  },
  "n-110bebc860": {
   "evolution_summary": "在 2.0 版本发布之后，该引擎新增了用于沉浸式 WebXR 支持的 SparkXr，以及面向动画 splat 的实验性线性混合蒙皮。它已从简单的渲染器发展为面向复合 3D 世界的完整流式传输平台。",
@@ -8657,6 +8703,10 @@
   "summary": "2026年6月8日，LoomVideo 通过一组相互链接的公开项目、源代码和模型资源得以呈现。这是该项目发展历程中的一个重要传播里程碑，不过仅凭所提供的链接，尚无法确定具体版本、能力范围或发布状态。",
   "title": "LoomVideo 项目、代码与模型资源已公开分享"
  },
+ "n-9d02d60ee6": {
+  "summary": "百度的 PaddleOCR-VL-1.8 文档解析器可将扫描件、照片和 PDF 转换为 Markdown，现新增 PP-DocLayoutV4 版面模型。版面模型预测四边形并估算页面几何以校正透视，而 0.9B 参数的识别器保持不变，其训练数据针对罕见字符、少数民族文字、复杂表格和公式进行了重建。此次更新在 OmniDocBench v1.6 上得分 97.44，在支持 17 种语言的 MDPBench 上得分 91.02。",
+  "title": "百度以新的 PP-DocLayoutV4 版面模型更新 PaddleOCR-VL-1.8"
+ },
  "n-9d0a17a328": {
   "research_notes": "如果需要最快上手，请选择托管 API 方式：在 Kimi API 平台创建凭证，并选择 `kimi-k3.1-pro` 或 `kimi-k3.1-pro-highspeed`。\n\n如需自行管理推理，请获取官方模型仓库，并采用受支持的部署方式，例如 vLLM 或 SGLang；只能在经过适当安全保护的环境中开放其 OpenAI 兼容的 chat-completions 端点。\n\n在支持的情况下发送文本、图像或视频输入，然后根据任务需要使用模型的推理、流式输出、视觉和工具调用选项。",
   "summary": "英国 AI 安全研究所（AISI）在其受控网络靶场上得到了相近的结果：Kimi K3.1 Pro 在 10 次尝试中完整解出 Doing Life 的次数为 3 次，Mythos 5 为 2 次。两个模型都未完成最难的靶场。AISI 表示，该结果并不能证明其在真实网络或漏洞利用开发中的表现。",
@@ -13183,6 +13233,10 @@
   "summary": "ACE Music 发布了 V1 Flash，这是其闭源旗舰 V1 模型的开源轻量版本，可在显存为 8 GB 的 GPU 上本地运行。它可生成最长 10 分钟的 48 kHz 立体声音乐，人声支持 30 种语言，也可生成纯器乐；在 RTX 5090 上渲染一首完整歌曲仅需 24 秒。",
   "title": "ACE Music 发布开源 V1 Flash 音乐模型，8 GB 显存即可运行"
  },
+ "n-f06ac62b98": {
+  "summary": "MiniMax 宣布推出 M4 模型，总参数 2.74 万亿，生成时有 660 亿参数处于激活状态。公司称，其架构对高带宽内存的依赖较少，因此该模型可在不同厂商的芯片上运行；所列任务包括开发、芯片设计、计算机控制和 3D 建模。定价为每百万输入 token $0.80、每百万输出 token $3.10，权重承诺稍后发布。",
+  "title": "MiniMax 发布总参数 2.74 万亿的 M4 模型"
+ },
  "n-f0729c5c16": {
   "research_notes": "先阅读模型卡和上游 README，然后选择与预训练基础模型兼容的集成路径，而不是聊天模板工作流。\n\n对于 Transformers，安装文档中的参考技术栈，加载分词器和因果语言模型检查点，启用远程代码，使用 BF16 权重和自动设备映射。\n\n对于服务部署，使用受支持的 vLLM 或 SGLang 配置并发送补全请求；在将面向用户的界面接入之前，先在有代表性的提示上验证生成行为。\n\n对于 Apple 芯片上的实验，将单独的 MLX 转换版本下载到隔离环境中，检查其自定义代码，并在依赖之前运行其有边界的推理示例。\n\n将输出视为原始基础模型的补全结果：针对目标任务添加训练后和行为控制，并在投入生产使用前进行测试。\n\n将已发布的 WikiWebFacts 和 HardMultiQA 协议用作可复现的俄语事实性评估输入，但需针对预期领域进行独立评估。\n\n对社区转换代码和源版本进行固定与审查，并与上游权重分开处理；MLX 转换会执行本地自定义模型代码，且未实现 MTP。",
   "summary": "上游模型页面称，该检查点为预训练模型，未经过训练后处理或对齐。",
@@ -13667,6 +13721,10 @@
   "summary": "2026年12月10日提交的一个ComfyUI GitHub议题报告称，在RTX 5060 Ti 16 GB上，Ideogram 4.6 INT8在编辑时会忽略参考图像，而同一工作流中的BF16编辑功能正常，INT8文生图也正常。该议题提交时仍处于开放状态，原因可能是ComfyUI的实现错误，而非量化本身所致。",
   "title": "ComfyUI中Ideogram 4.6 INT8编辑功能忽略参考图像（未解决的缺陷）"
  },
+ "n-fb0fe916e5": {
+  "summary": "AGSoft 为 ComfyUI 发布了 MiniMax H3 Latent Upscaler Segments 自定义节点，可按时间片段放大较长的 H3 视频，每次仅在内存中保留一个片段（预设为 1 到 30 秒）。片段长度取决于 GPU 显存：8 GB 为 39 或 56 帧，12 到 16 GB 为 124 帧（5 秒），24 GB 及以上为 243 到 736 帧。该节点可无缝拼接片段，将色调锚定到源素材，原样传递音频，中断后可恢复，并支持经典界面和 Nodes 2.0；可通过 ComfyUI Manager、Git 或批处理文件安装。",
+  "title": "AGSoft 为 ComfyUI 发布 MiniMax H3 Latent Upscaler Segments 节点"
+ },
  "n-fb2564cb47": {
   "summary": "微软研究院将在 NeurIPS 2026 上以口头报告形式展示其中 7 篇论文。研究涵盖前沿 AI 能力、基础研究、效率以及现实影响。",
   "title": "微软研究院在 NeurIPS 2026 上展示 7 篇口头报告论文"
@@ -13818,6 +13876,10 @@
   "research_notes": "可通过 Meta Model API 或 Muse Code 访问 Muse Video 2 和 Muse Image 2，也可通过 fal.ai 运行 Muse Video 2。\n\n参阅 Muse Video 2 开发者指南，配置 4 至 30 秒的 720p 生成、同步音频、尾帧延展或自然语言视频到视频编辑。\n\n估算 API 支出时，Muse Video 2 按生成视频和输入视频合计每秒 $0.08 计费，Muse Image 2 按每张成功生成的图像 $0.01 计费。\n\n在 Meta Model API 上规划 Muse Video 2 编辑或延展调用的预算时，生成输出的秒数以及输入或参考视频的秒数均按每秒 $0.08 计入。",
   "summary": "Meta AI 在 Meta Model API 和 Muse Code 上发布了 Muse Video 2 与 Muse Image 2，其中 Muse Video 2 还可通过 fal.ai 使用。Muse Video 2 可生成 4 至 30 秒的 720p 视频片段，带原生音频，支持尾帧延展和自然语言视频到视频编辑，生成视频与输入视频均按每秒 $0.08 计费；Muse Image 2 支持最高 4.6 百万像素，每张成功生成的图像收费 $0.01。",
   "title": "Meta 在 Meta Model API 和 Muse Code 上线 Muse Video 2 与 Muse Image 2"
+ },
+ "n-fe82d87cfa": {
+  "summary": "Google 发布了 Gemini 4 Live 对话模型，与上一版本相比，其回复之间的停顿缩短为原来的三分之一；并新增开发者模式，可监控摄像头或屏幕，并在有变化时发声。Gemini 4 Live Translate 可用俄语及其他 70 种语言进行实时语音翻译，Google 称其速度是上一版本的两倍，回声处理也更好；此次更新正逐步推送到 Google Translate 和 Google Meet。在 API 中，Gemini 4 Live 的价格为每百万输入音频 token $3、每百万输出 token $12，Live Translate 为 $3.50 和 $21；Google 估计其翻译成本为每小时 $2.20。",
+  "title": "Google 发布 Gemini 4 Live 与 Live Translate 语音模型"
  },
  "n-fe9036dfac": {
   "evolution_summary": "该项目从早期研究原型发展为完整的多智能体系统，包括 PlayDeveloper、PlayRefiner 和 PlayTester 组件。它入选 FSE 2026，被视为 GUI 自动程序修复领域的一项重大进展。",
