@@ -1,0 +1,11 @@
+{
+ "id": "n-a4987e3d43",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "安装扩展并同时安装 Drama 3 依赖；只有在需要完整的口型同步工作流时，才安装两个 H3 扩展及口型同步依赖。\n\n若进行带口型同步的词语替换，加载 `workflow_infill_video.json`；若要保留原始视频流，则加载 `workflows/workflow_video_audio_only.json`。\n\n加载视频并转写，在 Word Editor 中查找并替换词语，必要时在 Timeline 中调整所选短语的边界。\n\n若要口型同步，设置所选说话人的中心坐标并运行 Replace；从 `output/Drama3_T8/` 中取回 MP4 和 FLAC 文件。\n\n使用 H3 口型同步时，被替换的短语内应是单一说话人镜头，且没有突兀的剪切。\n\n优先使用 1.0–3.5 秒、音节数相近的替换；若在较长的独白中编辑，则使用 Word context 并保留前后 1–3 秒的上下文。\n\n对于连续的大型 H3 任务，应在任务之间卸载模型，或在处理一两个大型片段后重启 ComfyUI，以降低分块 VAE 显存不足的风险。",
+ "source_sha256": "96e12147286b373b2d2191273698649afbd5c6a5ff6340ba58d6b1a476047893",
+ "summary": "v0.4.0 新增 `Drama3LipSyncVideo` 工作流，用于需要重新生成嘴部动作的词语替换，并附带一个纯音频工作流和六组前后对比示例。",
+ "title": "ComfyUI Drama 3 Word Editor v0.4.0 新增 H3 与 SAM 3.1 口型同步",
+ "translated_at": "2026-12-23",
+ "translation": "machine"
+}
