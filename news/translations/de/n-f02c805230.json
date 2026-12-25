@@ -1,0 +1,11 @@
+{
+ "id": "n-f02c805230",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Wählen Sie ein offizielles SDK, implementieren Sie den kleinsten nützlichen Server mit Tools, Ressourcen oder Prompts und verbinden Sie ihn mit der vorgesehenen Host-Anwendung.\n\nStarten Sie den Server lokal im MCP Inspector und testen Sie seine Tool-Aufrufe mit einem In-Memory-Client, bevor Sie ihn bereitstellen.\n\nFür einen entfernten Server nach der Spezifikation vom 2026-07-28 bedienen Sie die Streamable-HTTP-Anfragen unabhängig voneinander und senden die aktuelle Protokollversion und Client-Metadaten mit jeder Anfrage.\n\nWenn beide Protokollgenerationen unterstützt werden sollen, nutzen Sie einen SDK-Migrationspfad, der das richtige Wire-Verhalten wählt und versionsfremde Anfragen ablehnt.\n\nHalten Sie den Anwendungszustand explizit: Geben Sie ein vom Server erzeugtes Handle aus einem Tool-Aufruf zurück und verlangen Sie es in späteren Aufrufen als gewöhnliches Argument, statt sich auf eine Transportsitzung zu verlassen.\n\nTesten Sie das Serververhalten lokal mit dem Inspector und einem In-Memory-Client, bevor Sie einen echten Host verbinden oder einen HTTP-Endpunkt bereitstellen.\n\nBei OAuth-Bereitstellungen prüfen Sie den Aussteller, binden die gespeicherten Zugangsdaten an den Aussteller und behandeln unzureichende Berechtigungen über erneute Autorisierung oder einen ausdrücklichen Fehlerpfad.\n\nBeginnen Sie keine neuen Implementierungen mit veralteten Roots, Sampling, Logging oder dem alten HTTP+SSE-Verhalten; planen Sie die Migration innerhalb der genannten Auslauffrist.",
+ "source_sha256": "1a24e5fbc012bf8f9c27e6eea7e6542f2622594a12e373019f7fe3de56389c0b",
+ "summary": "Die Revision des Model Context Protocol entfernt Protokollsitzungen und die Initialisierung, trägt Version und Client-Metadaten mit jeder Anfrage und ermöglicht, dass Anfragen von jeder Serverinstanz hinter einem Load Balancer beantwortet werden.",
+ "title": "MCP 2026-07-28 übernimmt einen zustandslosen Protokollkern",
+ "translated_at": "2026-12-23",
+ "translation": "machine"
+}

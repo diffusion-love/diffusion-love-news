@@ -1,0 +1,11 @@
+{
+ "id": "n-f02c805230",
+ "lang": "fr",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Choisissez un SDK officiel, implémentez le plus petit serveur utile avec des outils, des ressources ou des prompts, et connectez-le à l'application hôte visée.\n\nLancez le serveur localement dans MCP Inspector et testez ses appels d'outils avec un client en mémoire avant de le déployer.\n\nPour un serveur distant 2026-07-28, traitez les requêtes Streamable HTTP de façon indépendante, et incluez à chaque requête la version actuelle du protocole ainsi que les métadonnées du client.\n\nLorsque vous prenez en charge les deux ères du protocole, utilisez un chemin de migration du SDK qui choisit le bon comportement sur le fil et rejette les requêtes dont la version ne correspond pas.\n\nGardez l'état de l'application explicite : renvoyez un handle émis par le serveur depuis un appel d'outil, et exigez-le comme argument ordinaire dans les appels suivants, au lieu de compter sur une session de transport.\n\nTestez le comportement du serveur localement avec Inspector et un client en mémoire avant de connecter un hôte réel ou de déployer un point de terminaison HTTP.\n\nPour les déploiements OAuth, validez l'émetteur, conservez la liaison à l'émetteur avec les identifiants stockés, et gérez les portées insuffisantes par une nouvelle autorisation ou par un chemin d'erreur explicite.\n\nNe commencez pas de nouvelles implémentations sur les comportements dépréciés Roots, Sampling, Logging ou HTTP+SSE hérité ; planifiez la migration dans la fenêtre de dépréciation annoncée.",
+ "source_sha256": "1a24e5fbc012bf8f9c27e6eea7e6542f2622594a12e373019f7fe3de56389c0b",
+ "summary": "La révision du Model Context Protocol supprime les sessions de protocole et l'initialisation, transporte la version et les métadonnées du client avec chaque requête, et permet à toute instance de serveur derrière un répartiteur de charge de traiter les requêtes.",
+ "title": "MCP 2026-07-28 adopte un cœur de protocole sans état",
+ "translated_at": "2026-12-22",
+ "translation": "machine"
+}
