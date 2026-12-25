@@ -473,8 +473,11 @@ def run_live(root: Path, ids: list[str], sha: str | None, *, wait_min: int = 0, 
         if path.is_file():
             items[item_id] = json.loads(path.read_text(encoding="utf-8"))
     published = (Tree(root).read("news/_published.json") or {}).get("items", {})
-    translations = {lang: set((Tree(root).read(f"news/translations/{lang}/_index.json") or {}).keys())
-                    for lang in LOCALES}
+    # A translation older than its English text counts as absent: the site shows the English original in its place
+    # (the site's src/lib/news/translationFreshness.ts).
+    records = {lang: Tree(root).read(f"news/translations/{lang}/_index.json") or {} for lang in LOCALES}
+    translations = {lang: {i for i, entry in rows.items() if entry.get("fresh") is not False}
+                    for lang, rows in records.items()}
     index = Tree(root).read("news/_index.json") or []
     entries, repeats = {e["id"]: e for e in index}, repeats_of(index)
     deadline = time.time() + wait_min * 60
@@ -504,10 +507,11 @@ def run_live(root: Path, ids: list[str], sha: str | None, *, wait_min: int = 0, 
     for item_id, item in sorted(items.items()):
         p, pub = posted(item), published.get(item_id)
         langs = ["en"] + [lang for lang in LOCALES if item_id in translations[lang]]
-        if pub and (today - date.fromisoformat(pub["published"])).days > LOCALE_GRACE_DAYS:
-            for lang in LOCALES:
-                if lang not in langs and (item_id, "S9.locales") not in allowed:
-                    report.fail("S9.locales", item_id, f"published {pub['published']}, still no {lang} page")
+        for lang in LOCALES if pub else ():
+            what = "modified" if item_id in records[lang] else "published"  # a new text gets the same days as a new item
+            if (lang not in langs and (item_id, "S9.locales") not in allowed
+                    and (today - date.fromisoformat(pub[what])).days > LOCALE_GRACE_DAYS):
+                report.fail("S9.locales", item_id, f"{what} {pub[what]}, still no {lang} page")
         # An article or an earlier item with the same headline owns the text: the page names it as
         # canonical and is not offered to search itself.
         first = repeats.get(item_id)
