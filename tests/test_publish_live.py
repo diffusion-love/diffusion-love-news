@@ -78,6 +78,18 @@ class PublishLiveTest(unittest.TestCase):
     def test_the_site_as_the_policy_describes_it_is_clean(self):
         self.assertEqual(self.findings(), set())
 
+    def test_an_item_taken_off_the_site_answers_404(self):
+        gone = "n-00000000ff"
+        for code, expected in ((404, set()), (200, {("S11.taken_down", gone + ":")})):
+            with tempfile.TemporaryDirectory() as tmp:
+                site = Site(Path(tmp))
+                (site.root / "news" / "decisions").mkdir(parents=True)
+                write(site.root, pp.TAKEN_DOWN, {"rejected": [{"id": gone, "reason": "old release"}]})
+                get = lambda url, **kw: (code, "") if url == pp.page_url("en", gone) else site.get(url, **kw)
+                report = pp.run_live(Path(tmp), [gone], None, get=get)
+                self.assertEqual(report.checked, 1)
+                self.assertEqual({tuple(line.split()[1:3]) for line in report.fails}, expected)
+
     def test_a_map_in_parts_is_read_whole(self):
         def split(site):
             site.split = True
