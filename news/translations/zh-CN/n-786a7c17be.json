@@ -1,0 +1,11 @@
+{
+ "id": "n-786a7c17be",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "托管路线：通过 Cohere 的音频转写 API 发送音频文件，模型使用 `cohere-transcribe-2.0` 或 `cohere-transcribe-2.0-nano`；需要计时时，请求 `verbose_json` 并启用词级时间戳。\n\n本地推理：通过文档中的 Transformers ASR 流水线加载 `CohereLabs/cohere-transcribe-2.0`，然后将音频交给该流水线处理。\n\n若要在 macOS 上使用本地对比界面，请安装演示应用文档中列出的 Python 和 ffmpeg 依赖，然后用任一检查点运行它。\n\n对于短于四秒的片段，请传入已知语言；对于较长的片段，或预期会出现语码转换或方言变体时，使用自动检测。\n\n如果经常出现语码转换或追求最高的转写准确率，请使用完整模型；如果更看重较低的计算需求，则评估 Nano 版本。\n\n除非服务栈通过 WebSocket 明确增加了语音活动检测分段，否则请将实时转写视为分段的离线处理。",
+ "source_sha256": "ede8618be168dc80903321d7edcee965d62b90c4c1852de04659a7c5097b7b41",
+ "summary": "Cohere 发布了 Apache-2.0 许可的 Transcribe 2 和 Transcribe 2 Nano 语音识别模型，参数量分别为 2B 和 450M，覆盖 14 种语言。",
+ "title": "Cohere 发布 Transcribe 2 开放权重语音识别模型",
+ "translated_at": "2026-12-23",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-6a43eb6979",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Clone CodecOPSD, copie su carpeta comfyui en ComfyUI/custom_nodes/ComfyUI-CodecOPSD, instale los requisitos de esa carpeta con el Python de ComfyUI y reinicie ComfyUI.\n\nColoque los archivos base de MiniMax-H3 Ref2VA indicados, la LoRA Pika H3 Flex y codecopsd_minimax_h3_ref2va.safetensors en las carpetas de modelos de ComfyUI que especifica la guía de integración.\n\nCargue un flujo Ref2VA suministrado y conserve ambos nodos de CodecOPSD en la ruta del modelo: el nodo de referencia a vídeo realiza la poda y el nodo LoRA de CodecOPSD adapta el modelo a los tokens retenidos.\n\nUse primero los valores por defecto suministrados: una caída de prioridad del 70% se describe como el ajuste más estable para vídeo de referencia RGB normal; reduzca la caída para movimiento de cámara fuerte o escenas recargadas.\n\nNo instale el repositorio completo de CodecOPSD dentro de ComfyUI, porque fija su propia versión de PyTorch; instale solo los requisitos de los nodos de ComfyUI con el Python de ComfyUI.\n\nCompare con la línea base en la misma GPU, las mismas referencias, la misma resolución, el mismo número de fotogramas, el mismo sampler y la misma semilla, porque las configuraciones aceleradas publicadas combinan la poda con otras optimizaciones.",
+ "source_sha256": "536d0e50dbc7b8355c485f8f1a02c962fe2b8fa45cc63801d25f9f2c06ec5e77",
+ "summary": "CodecOPSD añade poda de tokens de referencia y un flujo de trabajo con LoRA complementaria para MiniMax-H3 Ref2VA en ComfyUI. La integración usa dos nodos personalizados, así que cargar solo la LoRA no reproduce el flujo documentado.",
+ "title": "Publicada la integración de LoRA CodecOPSD para MiniMax-H3 Ref2VA",
+ "translated_at": "2026-12-23",
+ "translation": "machine"
+}
