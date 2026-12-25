@@ -1,0 +1,11 @@
+{
+ "id": "n-78327096e8",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "ComfyUI auf Version 0.45.0 oder neuer aktualisieren, damit die Kompatibilität mit den benutzerdefinierten pi-Flow-Node-Architekturen gewährleistet ist.\n\nDas Custom-Node-Paket ComfyUI-piFlow installieren, indem das Repository in das Verzeichnis custom_nodes geklont wird.\n\nDie Adapter-Gewichte pi-H3 mit 2 oder 4 Schritten sowie den optionalen Verfeinerungs-Checkpoint DWD ohne Decoder von Hugging Face herunterladen.\n\nDen mitgelieferten Workflow pi-H3 bzw. pi-H3-DWD als JSON in ComfyUI laden, Text-Prompts oder Referenzbilder konfigurieren und den Sampling-Prozess ausführen.\n\nDie DWD-Variante ohne Decoder verwenden, wenn auf Hardware mit begrenztem VRAM gearbeitet wird; so entfällt der Speicheraufwand des vollen Video-VAE.\n\nINT8-ConvRot-quantisierte Gewichte für die lokale Generierung auf Consumer-GPUs mit 24 GB wie der RTX 3090 einsetzen; so entstehen 480p-Clips in etwa 14-Sekunden-Generierungszeit.\n\nDen 4-Schritt-Adapter statt des 2-Schritt-Adapters wählen, wenn Szenen komplexe, schnelle Bewegungen oder präzise Feindetails erfordern.",
+ "source_sha256": "f45ec24aafdfb1794e1ce1cce8d1f1d833dcefd7a0000d1dfdc94e25df39f0d2",
+ "summary": "pi-H3 führte die Destillation ohne Decoder (DWD) für MiniMax H3 ein; sie umgeht das Video-VAE, senkt Speicheraufwand und Latenz und stabilisiert zweistufige Bewegungen.",
+ "title": "pi-H3 mit Beschleunigung ohne Decoder veröffentlicht",
+ "translated_at": "2026-12-23",
+ "translation": "machine"
+}
