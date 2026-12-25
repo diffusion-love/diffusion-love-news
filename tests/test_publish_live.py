@@ -3,6 +3,7 @@ import json
 import sys
 import tempfile
 import unittest
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,7 +39,7 @@ class Site:
         write(root, "news/_published.json", {"items": {i: {"published": DAY, "modified": DAY, "locales": {}} for i in source}})
         for lang in pp.LOCALES:
             write(root, f"news/translations/{lang}/_index.json", {i: {} for i in source})
-        self.pages, self.split = {}, False
+        self.root, self.pages, self.split = root, {}, False
         for i in source:
             for lang in langs:
                 offered = i == OPEN and lang in ("en", "ru")
@@ -95,6 +96,22 @@ class PublishLiveTest(unittest.TestCase):
             site.pages[pp.page_url("de", OPEN)]["noindex"] = False
             site.sitemap.append(pp.page_url("de", OPEN))
         self.assertEqual(self.findings(damage), {("S10.robots", OPEN + ":"), ("S5.sitemap", OPEN + ":")})
+
+    def test_a_translation_older_than_its_text_counts_as_absent(self):
+        # 2026-12-25: 21 items with new English texts answered in German with the English page, as designed
+        def rewritten(modified):
+            def damage(site):
+                write(site.root, "news/translations/de/_index.json",
+                      {OPEN: {"fresh": False}, OWN: {}, ARTICLE: {}, REPEAT: {}})
+                days = {i: {"published": DAY, "modified": DAY, "locales": {}} for i in (OPEN, OWN, ARTICLE, REPEAT)}
+                days[OPEN]["modified"] = modified
+                write(site.root, "news/_published.json", {"items": days})
+                site.pages[pp.page_url("de", OPEN)].update(canonical=pp.page_url("en", OPEN), noindex=False)
+                site.pages[pp.page_url("de", REPEAT)]["canonical"] = pp.page_url("en", OPEN)
+            return damage
+        lastmod = {("S6.lastmod", OPEN + ":")}  # the fixture's map keeps the old day
+        self.assertEqual(self.findings(rewritten(date.today().isoformat())) - lastmod, set())
+        self.assertIn(("S9.locales", OPEN + ":"), self.findings(rewritten(DAY)))
 
     def test_a_repeat_the_feed_names_points_to_its_main_item(self):
         # 2026-12-25: n-35210a9d45 (Molmo 3, 4 December) is a repeat of n-a79c354294 (3 December, another headline)
