@@ -48,6 +48,9 @@ FRESH_DAYS = 7
 # by up to three days (22-25.11). After this many days a missing language page is a loss.
 LOCALE_GRACE_DAYS = 3
 ALLOWED_LOSSES = "checks/allowed-losses.json"
+# Items the owner took off the site: {"schema_version": "1", "rejected": [{"id", "reason", "decided_at"}]}.
+# The composer keeps the same file on `pending`.
+TAKEN_DOWN = "news/decisions/rejected.json"
 USER_AGENT = "diffusion-love-publish-check/1"
 SITE = "https://diffusion.love"
 CDN = "https://cdn.jsdelivr.net/gh/diffusion-love/diffusion-love-news@"
@@ -170,6 +173,19 @@ def load_allowed(root: Path, report: Report) -> dict[tuple[str, str], str]:
             continue
         allowed[(entry["id"], entry["check"])] = entry["reason"]
     return allowed
+
+
+def load_taken_down(root: Path, report: Report) -> set[str]:
+    path = root / TAKEN_DOWN
+    if not path.is_file():
+        return set()
+    ids = set()
+    for entry in json.loads(path.read_text(encoding="utf-8"))["rejected"]:
+        if not entry.get("reason"):
+            report.fail("P0.taken_down", entry.get("id", "?"), "an item taken off the site needs a reason")
+            continue
+        ids.add(entry["id"])
+    return ids
 
 
 # ---------------------------------------------------------------- pr mode
@@ -389,10 +405,16 @@ def run_pr(root: Path, base: str, *, offline: bool = False, get: Callable = fetc
     base_translations = {lang: set((base_tree.read(f"news/translations/{lang}/_index.json") or {}).keys())
                          for lang in LOCALES}
     allowed, used = load_allowed(root, report), set()
+    taken_down = load_taken_down(root, report)
+    for item_id in sorted(taken_down & set(items)):
+        report.fail("P0.taken_down", item_id, f"taken off the site by {TAKEN_DOWN}, but its file is here")
     for item_id, item in items.items():
         check_item(item_id, item, items, indexes, report, strict=item_id in touched)
         report.checked += 1
     for item_id in sorted(touched):
+        if item_id in taken_down and item_id not in items:
+            report.notes.append(f"[INFO] L0.item_removed {item_id}: taken off the site ({TAKEN_DOWN})")
+            continue
         base_item = base_tree.read(f"news/items/{item_id}.json")
         bt = {lang for lang in LOCALES if item_id in base_translations[lang]}
         ht = {lang for lang in LOCALES if item_id in indexes["translations"][lang]}
@@ -503,6 +525,16 @@ def run_live(root: Path, ids: list[str], sha: str | None, *, wait_min: int = 0, 
         return report
     lastmod = dict(re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>", sitemap))
     report.files = 3
+    for item_id in sorted(load_taken_down(root, report) & set(ids) - set(items)):
+        url = page_url("en", item_id)
+        try:
+            code, _ = get(url)
+        except OSError as exc:
+            report.unk("S11.taken_down", item_id, str(exc))
+            continue
+        if code not in (404, 410) or url in lastmod:
+            report.fail("S11.taken_down", item_id, f"{url} answers {code}, in the sitemap: {url in lastmod}")
+        report.checked += 1
     touched = []
     for item_id, item in sorted(items.items()):
         p, pub = posted(item), published.get(item_id)

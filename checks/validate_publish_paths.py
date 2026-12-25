@@ -84,6 +84,9 @@ def self_test() -> int:
         "index date != post date": (lambda r: _feed(r, [a, b], index_dates={b["id"]: "2026-11-25"}),
                                     {"P1.feed_date"}),
         "removed translation": (lambda r: _feed(r, [a, b], drop_lang="ko"), {"L5.locale_lost"}),
+        "item removed": (lambda r: _remove(r, a, b, decided=False), {"L0.item_removed"}),
+        "item taken off the site": (lambda r: _remove(r, a, b, decided=True), set()),
+        "item taken off the site, file left": (lambda r: _decide(r, b), {"P0.taken_down"}),
         "dropped article": (lambda r: _feed(r, [a, _with(b, ["knowledge"], None)]), {"L3.article_lost", "P3.article"}),
     }
     bad = []
@@ -106,6 +109,17 @@ def self_test() -> int:
         return 1
     print(f"SELF-TEST: checks={len(cases)}")
     return 0
+
+
+def _decide(root: Path, item: dict) -> None:
+    _write(root, pp.TAKEN_DOWN, {"schema_version": "1", "rejected": [{"id": item["id"], "reason": "old release"}]})
+
+
+def _remove(root: Path, kept: dict, gone: dict, *, decided: bool) -> None:
+    (root / "news" / "items" / f"{gone['id']}.json").unlink()
+    _feed(root, [kept])
+    if decided:
+        _decide(root, gone)
 
 
 def _with(item: dict, path: list[str], value) -> dict:
