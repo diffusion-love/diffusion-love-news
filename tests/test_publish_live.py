@@ -96,6 +96,15 @@ class PublishLiveTest(unittest.TestCase):
             site.sitemap.append(pp.page_url("de", OPEN))
         self.assertEqual(self.findings(damage), {("S10.robots", OPEN + ":"), ("S5.sitemap", OPEN + ":")})
 
+    def test_a_repeat_the_feed_names_points_to_its_main_item(self):
+        # 2026-12-25: n-35210a9d45 (Molmo 3, 4 December) is a repeat of n-a79c354294 (3 December, another headline)
+        index = [{"id": "n-1", "date": "2026-12-04", "title": "Molmo 3 is out", "repeat_of": "n-9"},
+                 {"id": "n-2", "date": "2026-12-04", "title": "molmo 3 is out "},
+                 {"id": "n-9", "date": "2026-12-03", "title": "Molmo 3 released"},
+                 {"id": "n-3", "date": "2026-12-03", "title": "Molmo 3 released"},
+                 {"id": "n-4", "date": "2026-12-03", "title": "Alone", "repeat_of": "n-gone"}]
+        self.assertEqual(pp.repeats_of(index), {"n-1": "n-9", "n-3": "n-9"})
+
     def test_a_repeat_with_its_own_canonical_is_found(self):
         def damage(site):
             site.pages[pp.page_url("fr", REPEAT)]["canonical"] = pp.page_url("fr", REPEAT)

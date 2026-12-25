@@ -421,11 +421,26 @@ def is_outside(url: str | None) -> bool:
 
 
 def repeats_of(index: list[dict]) -> dict[str, str]:
-    """repeat id -> the item shown in its place: same headline, same day, lowest id (the site's src/lib/news/repeats.ts)."""
+    """repeat id -> the item shown in its place, by the site's rule (src/lib/news/repeats.ts): the main item the
+    feed names in `repeat_of`, else the lowest id among the items with the same headline on the same day."""
+    ids = {e["id"] for e in index}
+    named = {e["id"]: e["repeat_of"] for e in index if e.get("repeat_of") in ids - {e["id"]}}
+    mains = set(named.values())
+
+    def rank(item_id: str) -> tuple[int, str]:  # a main item stands before an ordinary one, that before a repeat
+        return (0 if item_id in mains else 2 if item_id in named else 1), item_id
+
     groups: dict[tuple[str, str], list[str]] = {}
     for e in index:
         groups.setdefault(((e.get("date") or "")[:10], (e.get("title") or "").strip().lower()), []).append(e["id"])
-    return {i: min(ids) for ids in groups.values() for i in ids if i != min(ids)}
+    repeats = {}
+    for group in groups.values():
+        first = min(group, key=rank)
+        for item_id in group:
+            main = named.get(item_id) or named.get(first) or first
+            if main != item_id and item_id not in mains:
+                repeats[item_id] = main
+    return repeats
 
 
 def head_facts(html: str) -> dict:
