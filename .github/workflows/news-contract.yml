@@ -29,10 +29,12 @@ jobs:
         with:
           python-version: "3.11"
       # An approval copies one item from pending to main; the indexes are derived from the
-      # items and would be stale until rebuilt. Rebuild here - committed on main, left in
+      # items and would be stale until rebuilt; the language bundles are derived from the translation
+      # records in the same way, so a change carries records only. Rebuild here - committed on main, left in
       # the runner's tree on a pull request - and only then check.
       - name: Rebuild the derived indexes
         run: |
+          python scripts/translate_items.py bundle
           python scripts/build_news.py
           python scripts/build_published.py
 
@@ -72,6 +74,7 @@ jobs:
             echo "push raced with another commit (attempt $attempt)"
             git fetch -q origin main
             git reset -q --hard origin/main
+            python scripts/translate_items.py bundle
             python scripts/build_news.py
             python scripts/build_published.py
             if git diff --quiet -- news; then
