@@ -1,0 +1,11 @@
+{
+ "id": "n-3348279db1",
+ "lang": "de",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Installieren Sie das Repository im editierbaren Entwicklungsmodus mit pip install -e \".[dev]\".\n\nFühren Sie expertflow doctor aus und verwenden Sie danach expertflow profile mit dem Zielmodell und dem verfügbaren VRAM, um die Hardware zu prüfen und die Pool-Einstellungen abzuleiten.\n\nSetzen Sie für den vLLM-Pfad EXPERTFLOW_ENABLE=1 und VLLM_PLUGINS=expertflow. Legen Sie Hot Slots und eine VRAM-Reserve erst fest, nachdem Sie den Zielhost profiliert haben.\n\nPrüfen Sie die Installation mit pytest -v, bevor Sie den Durchsatz mit Standard-vLLM vergleichen, und zwar auf demselben Modell, in derselben Version, auf derselben GPU, mit gleicher Parallelität und gleichem Kontext.\n\nFühren Sie doctor und profile aus, bevor Sie Hot-Expert-Slots wählen, denn das Repository nutzt diese Prüfungen, um GPU-Leistung, PCIe-Bandbreite und verfügbaren VRAM zu berücksichtigen.\n\nHalten Sie beim Aktivieren des vLLM-Plugins eine VRAM-Reserve vor. Die dokumentierte Einstellung EXPERTFLOW_VRAM_RESERVE_GIB ist die ausdrückliche Steuerung für den OOM-Puffer.\n\nBehandeln Sie Durchsatz- und Qualitätswerte als konfigurationsspezifisch, bis sie lokal reproduziert sind. Das Release vergleicht mehrere vLLM-Versionen, Hardwaretypen, Quantisierungen und Parallelitätsstufen.",
+ "source_sha256": "19d661d13b313688f5a3d7033e91e47660959d8f8baa271c0b0af4fb4203c134",
+ "summary": "ExpertFlow hat ein vLLM-Plugin unter Apache-2.0 für das Auslagern von MoE-Gewichten veröffentlicht, das mit VLLM_PLUGINS=expertflow aktiviert wird. Die veröffentlichten Leistungsergebnisse für Qwen3.6-35B-A3B stammen vom Projekt selbst und warten auf eine unabhängige Reproduktion.",
+ "title": "ExpertFlow veröffentlicht ein vLLM-Plugin ohne Fork",
+ "translated_at": "2026-12-22",
+ "translation": "machine"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "n-3348279db1",
+ "lang": "zh-CN",
+ "model": "claude-haiku-5-5",
+ "research_notes": "使用 pip install -e \".[dev]\" 以可编辑的开发模式安装该仓库。\n\n运行 expertflow doctor，然后结合目标模型和可用显存，使用 expertflow profile 检查硬件并推导池化设置。\n\n对于 vLLM 路径，设置 EXPERTFLOW_ENABLE=1 和 VLLM_PLUGINS=expertflow；只有在对目标主机完成性能分析之后，才设置热专家槽位和显存预留。\n\n在与原版 vLLM 进行吞吐量对比之前，先运行 pytest -v 验证安装；对比时需使用相同的模型、版本、GPU、并发数和上下文工作负载。\n\n在选择热专家槽位之前先运行 doctor 和 profile，因为仓库依靠这些检查来核算 GPU 能力、PCIe 带宽和可用显存。\n\n启用 vLLM 插件时保留显存预留；文档中的 EXPERTFLOW_VRAM_RESERVE_GIB 设置是明确的显存溢出（OOM）余量控制项。\n\n在本地复现之前，应将吞吐量和质量数据视为依赖具体配置的结果；该版本比较了多个 vLLM 版本、硬件类型、量化方式和并发级别。",
+ "source_sha256": "19d661d13b313688f5a3d7033e91e47660959d8f8baa271c0b0af4fb4203c134",
+ "summary": "ExpertFlow 发布了一个用于 MoE 卸载的 Apache-2.0 vLLM 插件，通过 VLLM_PLUGINS=expertflow 启用。其公布的 Qwen3.6-35B-A3B 性能结果由项目方自行得出，有待独立复现。",
+ "title": "ExpertFlow 发布无需分叉的 vLLM 插件",
+ "translated_at": "2026-12-22",
+ "translation": "machine"
+}
