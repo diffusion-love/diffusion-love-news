@@ -140,8 +140,9 @@
   "title": "Steelman Labs veröffentlicht Dexter-1 0.8B für die mausbasierte Computerbedienung"
  },
  "n-018b54536a": {
-  "summary": "Comfy Org hat Comfy Tatami veröffentlicht, das erste hauseigene Open-Weight-Modell zur Erzeugung von 2K-PBR-Materialien, unter der kommerziell freizügigen Apache-2.0-Lizenz. Das Modell basiert auf Qwen-Image-Edit-2509 mit fünf LoRAs und wurde mit 3,543 Quixel-Megascans- und 2,869 MatSynth-Materialien trainiert. Aus einer Textur oder einem Textprompt erzeugt es fünf nahtlose Maps: Base color, Normal, Height, Roughness und AO, ohne Metalness-Map. Mit dem Release kommen außerdem native Nodes für nahtlose Kachelung und eine Texture Generator-App zu ComfyUI hinzu; das Projekt wurde von Alexis Rolland geleitet.",
-  "title": "Comfy Org veröffentlicht Comfy Tatami, ein Open-Weight-Modell für 2K-PBR-Materialien unter Apache-2.0"
+  "evolution_summary": "Weiter: Das Modell erzeugt noch keine Metallic-Karte, daher muss diese von Hand gemalt werden; eine Text-zu-Material-Generierung dauert auf einer RTX Spark rund 130 Sekunden.",
+  "summary": "Comfy Org hat Comfy Tatami veröffentlicht, das erste hauseigene offene Modell zur Erzeugung von 2K-PBR-Materialien, unter der kommerziell freizügigen Apache-2.0-Lizenz. Es basiert auf Qwen-Image-Edit-2509 mit fünf LoRAs und wurde auf 3.543 Quixel-Megascans- und 2.869 MatSynth-Materialien trainiert. Aus einer Textur oder einem Textprompt erzeugt es fünf nahtlose Karten: Base color, Normal, Height, Roughness und AO, ohne Metalness-Karte. Das Release bringt außerdem native Nodes für nahtloses Kacheln und eine Texture-Generator-App in ComfyUI; das Projekt leitete Alexis Rolland.",
+  "title": "Comfy Org veröffentlicht Comfy Tatami, ein offenes 2K-PBR-Materialmodell unter Apache-2.0"
  },
  "n-019ab0f0aa": {
   "research_notes": "Für die Destillation offener Modelle legen Sie ein abrechenbares Google-Cloud-Projekt an und aktivieren die APIs der Gemini-Plattform und von Cloud Storage.\n\nInstallieren Sie `google-genai`, initialisieren Sie einen GenAI-Client für das gewählte Projekt und die Region, legen Sie JSONL-Trainingsdaten in Cloud Storage ab und reichen Sie einen Tuning-Job vom Typ `DISTILLATION` ein, mit GLM 5.2 MaaS als Lehrermodell und einem unterstützten Schülermodell aus Qwen 3 oder Gemma 3.\n\nStellen Sie die erzeugten Modellartefakte auf einem Endpunkt der Gemini-Plattform bereit oder exportieren Sie sie aus Cloud Storage für ein anderes Zielsystem.\n\nPrüfen Sie bei einer HTTPS-Website, die Chrome anzeigt, jedes Zertifikat der ausgelieferten Kette auf einen CA-Schlüssel mit ECDSA P-256; beschaffen und installieren Sie vor der genannten Frist eine Ersatzkette.\n\nNutzen Sie Destillation, wenn das Lehrermodell für die Zielaufgabe deutlich besser ist als das Schülermodell; laut Google fallen die Gewinne kleiner aus, wenn das Schülermodell dem Lehrermodell schon nahekommt oder die Aufgabe eine kurze Abfrage ist.\n\nNutzen Sie einen zurückgehaltenen Validierungsdatensatz mit Prompts und Referenz-Vervollständigungen; Daten nur mit Prompts reichen für das Training, weil das Lehrermodell die Vervollständigungen liefert.\n\nStarten Sie das Tuning über den globalen Endpunkt, sofern keine feste regionale Vorgabe gilt, denn er wählt eine Region mit freier Kapazität und berechnet trotzdem einen Job.\n\nBehandeln Sie die Umstellung als Aufgabe der Zertifikatskette, stimmen Sie sich mit der CA oder dem Hosting-Anbieter ab und ersetzen Sie eine betroffene Kette, bevor Chrome Zwischenseiten anzeigt.",
@@ -693,6 +694,10 @@
   "summary": "Am 23.06.2026 nannte ein Werbelink von BytePlus Ark das Modell SeedDance 2.5 namentlich. Das ist ein wesentlicher öffentlicher Schritt des Projekts, wobei die datierten Links allein jedoch keine Angaben zu Veröffentlichungsdetails, Fähigkeiten oder Verfügbarkeitsbedingungen belegen.",
   "title": "SeedDance 2.5 wurde über BytePlus Ark beworben"
  },
+ "n-085994b497": {
+  "summary": "Anthropic hat Rattle veröffentlicht, eine rust-ähnliche Programmiersprache, die dafür gedacht ist, die Korrektheit von Programmen bis hinunter zum Maschinencode mathematisch zu beweisen. Das Open-Source-Projekt befindet sich als Forschungsvorschau und wird für den Produktiveinsatz nicht empfohlen.",
+  "title": "Anthropic veröffentlicht die Programmiersprache Rattle"
+ },
  "n-085fe85f0b": {
   "research_notes": "Vergewissern Sie sich, dass Sie ein berechtigtes persönliches Google-AI-Ultra-Abo mit @gmail.com-Adresse besitzen und kein Workspace-, Firmen- oder niedrigeres Paket.\n\nÖffnen Sie einen der sieben unterstützten Coding-Agenten von Drittanbietern: OpenCode, OpenClaw, Hermes Agent, Amp, Pi, omp oder fx.\n\nWählen Sie in den Einstellungen des Modellanbieters im Agenten die Anmeldung mit dem Google-Konto statt eines Gemini-API-Schlüssels und wählen Sie dann eines der vier unterstützten Modelle aus dem separaten monatlichen Bonuskontingent.\n\nBei Unternehmenseinsätzen muss ein Administrator Modelle freischalten und Team-Agenten im unternehmensweiten Gemini-Agent-Rollout einrichten.\n\nVermeiden Sie es, vertrauliche oder firmeneigene Codebasen über den persönlichen Pilotversuch von Google AI Ultra mit Coding-Agenten zu schicken, da Anfragen unter den kostenlosen Bedingungen der Gemini API gespeichert und zum Training von Modellen verwendet werden können.\n\nVerlassen Sie sich für Aufgaben mit Bildgenerierung, Search-Grounding oder serverseitiger Deep Research nicht auf den Pilotversuch mit Coding-Agenten von Drittanbietern im AI Ultra, da diese Funktionen im Versuch nicht unterstützt werden.\n\nNutzen Sie für Arbeitsabläufe in Organisationen den unternehmensweiten Gemini-Agent-Rollout mit durch Administratoren freigegebenen Modellen und Team-Agenten und nicht die persönlichen Ultra-Anmeldungen mit @gmail.com-Konten.",
   "summary": "Nach 14 Jahren bei Google hat der Ingenieur Jeff Klingner öffentlich gekündigt. Er verweist darauf, dass Google seine bisherige Haltung gegen den Bau von KI-Waffen aufgegeben hat. Außerdem warnt er, dass die Konzentration der Gemini-Forschung auf KI-gestützte Programmierung und rekursive Selbstverbesserung die KI-Entwicklung in einem unverantwortlichen Tempo beschleunige.",
@@ -840,7 +845,8 @@
   "title": "Freehand-Agenten-Testumgebung schlägt Entwickler-Testumgebungen in 11 Tests bei halben Kosten"
  },
  "n-09ec7ac48f": {
-  "summary": "Google hat Gemini 4 Helium veröffentlicht, eine aktualisierte Version von Hydrogen, mit Preisen von 1,5 $ und 7,5 $ pro Million Tokens, identisch zu Hydrogen. Für dieselben Ergebnisse benötigt es etwa 40 % weniger Tokens als Hydrogen. Verfügbar ist es über die API, AI Studio, Antigravity und die Chat-App.",
+  "evolution_summary": "Weiter: Das Unternehmen nennt rund 40 % weniger Output-Token, 20–30 % geringere Kosten beim Programmieren, doppelte Programmiergeschwindigkeit, ein Kontextfenster von 1 Million Token und Preise von 1,50/7,50 Dollar pro 1 Mio. Input-/Output-Token; diese Angaben sind nicht unabhängig geprüft. Update 2026-12-19: In einem Test stieg der Anteil erfundener Antworten jedoch von 8 % auf 18 %.",
+  "summary": "Google hat Gemini 4 Helium veröffentlicht, eine aktualisierte Version von Hydrogen zum gleichen Preis von 1,50 und 7,50 Dollar pro Million Token. Für dieselben Ergebnisse braucht es rund 40 % weniger Token als Hydrogen; das Modell ist über die API, AI Studio, Antigravity und die Chat-App verfügbar.",
   "title": "Google veröffentlicht Gemini 4 Helium"
  },
  "n-09ee25f7d5": {
@@ -861,8 +867,9 @@
   "title": "Stream-R1: Echtzeit-Videodestillation mit Reward-Steuerung"
  },
  "n-0a0cbb6799": {
-  "summary": "Forscher haben Model Specializer vorgestellt, ein agentisches System, mit dem Fachexperten LLMs über natürliche Sprache auf ihren eigenen Daten spezialisieren können. Das System automatisiert Datenanalyse, Partitionierung, Auswahl der Metriken und Baseline-Evaluierung und leitet anschließend an Supervised Fine-Tuning oder Automated Prompt Optimization weiter. In 50 Durchläufen über 5 primäre Aufgaben verbesserte es die Leistung auf Held-out-Daten in 76 % der Fälle. Offene Modelle legten im Mittel um 11,7 Prozentpunkte zu, API-basierte Modelle um 7,5 Prozentpunkte.",
-  "title": "Model Specializer: Agentisches System ermöglicht Fachexperten das Fine-Tuning von LLMs per natürlicher Sprache"
+  "evolution_summary": "Update 2026-12-21: In Simulationen dauerte der gesamte Zyklus im Mittel weniger als 1,5 Stunden, und ein unabhängiger Prüfagent senkte die Fehlerquote von 14,7 % auf 5,3 %.",
+  "summary": "Forschende stellen Model Specializer vor, ein agentisches System, mit dem Fachexperten LLMs über natürliche Sprache an ihre eigenen Daten anpassen können. Es automatisiert Datenanalyse, Partitionierung, Metrikauswahl und Baseline-Bewertung und leitet dann an Supervised Fine-Tuning oder Automated Prompt Optimization weiter. In 50 Läufen über 5 Hauptaufgaben verbesserte sich die Leistung auf Held-out-Daten in 76 % der Läufe: offene Modelle gewannen im Mittel 11,7 Prozentpunkte, API-Modelle 7,5.",
+  "title": "Model Specializer: agentisches System, mit dem Fachexperten LLMs per natürlicher Sprache feinabstimmen"
  },
  "n-0a10e2d7a6": {
   "research_notes": "Installieren Sie die Erweiterung mit der Abhängigkeit Drama 3; installieren Sie die beiden H3-Erweiterungen und die Anforderungen für Lippensynchronisation nur für den vollständigen Lippensync-Workflow.\n\nLaden Sie `workflow_infill_video.json` für den Wortaustausch mit Lippensynchronisation oder `workflows/workflow_video_audio_only.json`, wenn der ursprüngliche Videostrom erhalten bleiben soll.\n\nLaden Sie ein Video, transkribieren Sie es, finden und ersetzen Sie Wörter im Word Editor und passen Sie bei Bedarf die Grenzen der markierten Phrase in der Timeline an.\n\nFür Lippensynchronisation setzen Sie die Mittelpunktkoordinaten der gewählten Sprecherin oder des gewählten Sprechers und starten Replace; MP4 und FLAC holen Sie aus `output/Drama3_T8/`.\n\nVerwenden Sie bei H3-Lippensynchronisation eine Einstellung mit einem einzelnen Sprecher ohne abrupte Schnitte in der ersetzten Phrase.\n\nBevorzugen Sie Ersetzungen von 1.0-3.5 Sekunden mit ähnlicher Silbenzahl; für eine Änderung innerhalb eines längeren Monologs nutzen Sie den Wortkontext mit 1-3 Sekunden umgebendem Kontext.\n\nLassen Sie bei wiederholten schweren H3-Jobs die Modelle zwischen den Jobs entladen oder starten Sie ComfyUI nach ein oder zwei schweren Clips neu, um das Risiko eines Out-of-Memory-Fehlers im Tiled VAE zu verringern.",
@@ -1073,8 +1080,9 @@
   "title": "OpenAI reicht Widerklagen gegen Apple ein: Zulieferer nicht veröffentlichter Geräte im Fokus"
  },
  "n-0cf395c37a": {
-  "summary": "Anthropic hat im Rahmen seines Programms Claude Conjectures Hunderte von Biologie-Hypothesen veröffentlicht, die von KI-Agenten erzeugt wurden, und bietet Forschenden 120,000 US-Dollar für deren Überprüfung. Die Agenten durchsuchen wissenschaftliche Publikationen und Rohdaten und analysieren DNA-Abschnitte von bis zu 64,000 Basen Länge.",
-  "title": "Anthropic veröffentlicht Hunderte KI-generierter Biologie-Hypothesen"
+  "evolution_summary": "Update 2026-12-18: Anthropic veröffentlichte 270 biologische Hypothesen, die von autonomen Schwärmen aus Claude-Agenten erzeugt wurden, und kündigte 100 Mio. Dollar an Fördermitteln für Labore an, die mit lebenden Organismen arbeiten und sie testen. Die Bewerbungen öffnen im Januar; jede ausgewählte Wissenschaftlerin bzw. jeder ausgewählte Wissenschaftler erhält 120.000 Dollar in bar und 100.000 Dollar an Claude-Token, um eine Hypothese zu prüfen.",
+  "summary": "Anthropic hat Hunderte biologische Hypothesen veröffentlicht, die von KI-Agenten im Rahmen des Programms Claude Conjectures erzeugt wurden, und bietet Forschenden 120.000 Dollar für deren Prüfung. Die Agenten durchsuchen wissenschaftliche Veröffentlichungen und Rohdaten und analysieren DNA-Abschnitte von bis zu 64.000 Buchstaben Länge.",
+  "title": "Anthropic veröffentlicht Hunderte KI-generierter Hypothesen zur Biologie"
  },
  "n-0cf72eb861": {
   "summary": "Tencent hat DFly2 veröffentlicht, ein Entwurfsmodell für spekulatives Decodieren im AngelSpec-Projekt, das die bereitstehende KV-Cache-Schicht des großen Modells schichtweise ausliest, anstatt einen eigenen zu unterhalten. Tencent meldet Geschwindigkeitssteigerungen von 10–31,5 % gegenüber früheren Entwurfsmodellen bei langen Kontexten und agentischen Aufgaben, 3,9–10,5 % bei normalen Abfragen sowie eine um 62–81 % höhere Durchsatzleistung unter hoher Last bei gleicher pro-Nutzer-Geschwindigkeit. In Kombination mit dem Hy4-Modell wird behauptet, es bis zu 4,2-mal schneller zu laufen.",
@@ -1404,7 +1412,8 @@
   "title": "Das ComfyUI-Repository von Muse wurde verlinkt"
  },
  "n-11b58f0817": {
-  "summary": "OpenAI hat GPT-Live-1.2 vorgestellt, das ChatGPT und der OpenAI-API Full-Duplex-Video hinzufügt. Das Modell kann sehen, was Nutzer teilen, während es zuhört, und reagiert in Echtzeit darauf.",
+  "evolution_summary": "Weiter: Verfügbar auf iOS und Android für Plus-Abonnenten und höher; kostenlose Nutzer erhalten das leichtere Stimmmodell Quip. Update 2026-12-22: Bildschirmfreigabe auf Mobilgeräten, die Bibliothek umfasst 41 Stimmen in 11 Sprachen für Nutzer und 40 in der API, und ein Parameter speech_eagerness wurde ergänzt.",
+  "summary": "OpenAI hat GPT-Live-1.2 vorgestellt, das ChatGPT und die OpenAI-API um Full-Duplex-Video erweitert. Das Modell sieht, was Nutzer zeigen, und antwortet in Echtzeit, während es zuhört.",
   "title": "OpenAI startet GPT-Live-1.2 mit Full-Duplex-Video"
  },
  "n-11ce5b3952": {
@@ -1619,6 +1628,10 @@
   "research_notes": "Wählen Sie einen beschleunigerunterstützten Installationsweg und legen Sie eine isolierte Python-Umgebung an, bevor Sie vLLM installieren.\n\nFür Offline-Arbeit laden Sie ein unterstütztes Modell über die Python-API und übergeben einen Batch von Prompts.\n\nFür Online-Betrieb starten Sie den dokumentierten OpenAI-kompatiblen Server und verwenden den passenden Client-API-Endpunkt.\n\nFixieren Sie für das Deployment das Release-Image oder das Wheel auf eine bestimmte Version, statt sich auf ein unversioniertes Artefakt zu verlassen.\n\nWählen Sie den Installationsweg passend zum Zielbeschleuniger: vLLM dokumentiert eigene Wege für NVIDIA CUDA, AMD ROCm, Intel XPU, Apple Silicon, CPU und Plugins.\n\nLaden Sie kompilierte Kernels auf neueren NVIDIA-GPUs vorab herunter, wenn die Startlatenz wichtig ist, da vLLM sie sonst beim Start herunterladen und kompilieren kann.\n\nBehandeln Sie Änderungen an Runner, Cache und Umgebungsvariablen als Upgrade-Aufwand: v0.30.0 entfernte zuvor als veraltet markierte Umgebungsvariablen und änderte mehrere Serving-Schnittstellen.",
   "summary": "Das stabile Release macht Model Runner V2 zum Standard und bringt Arbeiten an Modellen, Cache und Speculative Decoding mit.",
   "title": "vLLM v0.29.0 macht Model Runner V2 zum Standard"
+ },
+ "n-1504660061": {
+  "summary": "Anthropic hat den Quellcode einer neuen Programmiersprache namens Rattle auf GitHub veröffentlicht. Die Sprache hängt an jede Funktion einen mathematischen Beweis, den Computer prüfen: Menschen lesen kurze Versprechen, während KI-Agenten mit den bereitgestellten Skills die Beweise erzeugen.",
+  "title": "Anthropic veröffentlicht die Sprache Rattle auf GitHub mit formaler Verifikation"
  },
  "n-150e0f04c8": {
   "summary": "Google hat Gemini 4 Neon veröffentlicht, ein Modell zwischen Carbon und Hydrogen mit Schwerpunkt auf Programmierung, Analytik, langen Aufgaben und Tool-Nutzung. Es verarbeitet Tabellen, PDFs, Diagramme, Audio und Video in einem Kontext von 1M Token, unterstützt Korrekturen an Code über mehrere Dateien und die Steuerung von Hydrogen-Agenten in Antigravity und bietet vier Reasoning-Stufen. In Gemini ist es für Pro- und Ultra-Abonnenten verfügbar.",
@@ -2412,6 +2425,10 @@
   "summary": "Fish Audio hat Realtime1-Mini veröffentlicht, ein Sprachmodell, das Anrufaudio direkt verarbeitet, ohne einen separaten Schritt zur Spracherkennung. Es entscheidet über die Antwort, ruft Tools auf und antwortet per Stimme. Das Modell hat insgesamt 35B Parameter, davon 3B aktiv pro Token, ein Kontextfenster von 262.144 Token und einen API-Preis von 1,20 $ pro Stunde Gespräch. Damit ist es mindestens 3,5-mal günstiger als die leistungsstärkeren Modelle, mit denen es verglichen wird und die 4,15 bis 4,80 $ pro Stunde kosten. Die API ist mit OpenAI Realtime kompatibel und akzeptiert Telefonie-Audio mit 8 kHz G.711 und 16-Bit-PCM.",
   "title": "Fish Audio veröffentlicht Realtime1-Mini, ein Sprachmodell für Telefonate, das Audio direkt verarbeitet"
  },
+ "n-20543c6914": {
+  "summary": "Anthropic hat Rattle veröffentlicht, eine rust-ähnliche Programmiersprache, die dafür gedacht ist, die Korrektheit von Programmen bis hinunter zum Maschinencode mathematisch zu beweisen. Das Open-Source-Projekt befindet sich als Forschungsvorschau und wird für den Produktiveinsatz nicht empfohlen.",
+  "title": "Anthropic veröffentlicht die Programmiersprache Rattle"
+ },
  "n-205d49d4ac": {
   "summary": "Anthropic hat einen Forschungsbericht veröffentlicht, der auf 66 Interviews bei 58 US-amerikanischen Unternehmen und etwa 300 Fällen von KI-Einsätzen beruht. Zwei Drittel der Unternehmen berichteten, weniger Personal einzustellen, während durch Automatisierung direkt verursachte Entlassungen nur bei zwei Unternehmen verzeichnet wurden. Der Bericht behandelt außerdem Vibe-Coding-Apps, die einen Teil von SaaS ersetzen, die Verlagerung von Engpässen zu Code-Review und Entscheidungsfindung sowie das Zusammenlegen von Stellenprofilen.",
   "title": "Anthropic-Studie zu 58 US-Unternehmen: KI bremst Einstellungen stärker, als sie Entlassungen verursacht"
@@ -2470,8 +2487,9 @@
   "title": "CanAI als Open-Source-Canvas-Studio für lokale Nutzung mit fal.ai-Integration veröffentlicht"
  },
  "n-217a81a637": {
-  "summary": "Humanoit, ein browserbasierter 3D-Charakter-Editor, wurde als Open Source unter der MIT-Lizenz veröffentlicht; der Editor und das lokale Companion-Quellcode werden auf GitHub bereitgestellt. Der Editor vereint Körper- und Gesichtsformung, Haar-Grooming und die Simulation von Kleidung auf Basis von 2D-Schnittmustern. Er basiert auf Three.js 0.181.2, React 19 und WebAssembly-Solvern. Ein integrierter stdio-MCP-Server ermöglicht es KI-Agenten, Schieberegler anzupassen, Ansichten zu rendern und Dateien als GLB, OBJ, CSV und PNG zu exportieren. Das Projekt erhielt kurz nach der Veröffentlichung mehr als 1.500 GitHub-Sterne.",
-  "title": "Humanoit: Open-Source-Browser-3D-Charakter-Editor unter MIT-Lizenz mit MCP-Server für KI-Agenten"
+  "evolution_summary": "Update 2026-12-19: Es läuft auf Three.js, React und WebAssembly und benötigt einen lokalen Companion auf Node.js 22.12+; beim ersten Start werden rund 186 MB Assets geladen, und es ist kein KI-Konto nötig.",
+  "summary": "Humanoit, ein browserbasierter 3D-Charaktereditor, wurde als Open Source unter der MIT-Lizenz veröffentlicht; Editor und lokaler Companion sind auf GitHub verfügbar. Der Editor vereint Körper- und Gesichtsformung, Haarstyling und Kleidungssimulation auf Basis von 2D-Schnittmustern und basiert auf Three.js 0.181.2, React 19 und WebAssembly-Solvern. Ein integrierter stdio-MCP-Server erlaubt KI-Agenten, Schieberegler zu verstellen, Ansichten zu rendern und GLB-, OBJ-, CSV- und PNG-Dateien zu exportieren; das Projekt erhielt kurz nach dem Start mehr als 1.500 GitHub-Sterne.",
+  "title": "Humanoit: quelloffener Browser-3D-Charaktereditor unter MIT mit MCP-Server für KI-Agenten"
  },
  "n-21916d09c0": {
   "research_notes": "Vergewissern Sie sich, dass Sie ein berechtigtes persönliches Google-AI-Ultra-Abo mit @gmail.com-Adresse besitzen und kein Workspace-, Firmen- oder niedrigeres Paket.\n\nÖffnen Sie einen der sieben unterstützten Coding-Agenten von Drittanbietern: OpenCode, OpenClaw, Hermes Agent, Amp, Pi, omp oder fx.\n\nWählen Sie in den Einstellungen des Modellanbieters im Agenten die Anmeldung mit dem Google-Konto statt eines Gemini-API-Schlüssels und wählen Sie dann eines der vier unterstützten Modelle aus dem separaten monatlichen Bonuskontingent.\n\nBei Unternehmenseinsätzen muss ein Administrator Modelle freischalten und Team-Agenten im unternehmensweiten Gemini-Agent-Rollout einrichten.\n\nVermeiden Sie es, vertrauliche oder firmeneigene Codebasen über den persönlichen Pilotversuch von Google AI Ultra mit Coding-Agenten zu schicken, da Anfragen unter den kostenlosen Bedingungen der Gemini API gespeichert und zum Training von Modellen verwendet werden können.\n\nVerlassen Sie sich für Aufgaben mit Bildgenerierung, Search-Grounding oder serverseitiger Deep Research nicht auf den Pilotversuch mit Coding-Agenten von Drittanbietern im AI Ultra, da diese Funktionen im Versuch nicht unterstützt werden.\n\nNutzen Sie für Arbeitsabläufe in Organisationen den unternehmensweiten Gemini-Agent-Rollout mit durch Administratoren freigegebenen Modellen und Team-Agenten und nicht die persönlichen Ultra-Anmeldungen mit @gmail.com-Konten.",
@@ -2683,8 +2701,9 @@
   "title": "Tencent veröffentlicht Übersetzungsmodell HY-MT3 mit Abdeckung für 102 Sprachen"
  },
  "n-246bb82f80": {
-  "summary": "Mistral hat Nano und Flash veröffentlicht, zwei multimodale Open-Weight-Agentenmodelle für Coding und komplexe Aufgaben, gemeinsam mit NVIDIA und der Nemotron Coalition. Nano hat 95B Gesamt- und 7B aktive Parameter und läuft auf einer einzelnen Hopper-GPU; Flash hat 422B Gesamt- und 24B aktive Parameter und erreicht im AA Intelligence Index 40,4 Punkte gegenüber 35,6 Punkten für Nano. Die Gewichte verwenden MXFP4 und sind auf OpenRouter, Hugging Face und Mistral Vibe unter der Mistral Ecosystem Open-Weight 5 License verfügbar.",
-  "title": "Mistral veröffentlicht die Open-Weight-Agentenmodelle Mistral 5 Nano und Flash"
+  "evolution_summary": "Weiter: Die Listenpreise betragen 0,105/0,30 Dollar für Nano und 0,21/0,60 Dollar für Flash. Nano hat insgesamt 95,2 Mrd. Parameter (6,7 Mrd. aktiv) und 63,4 GB Gewichte und ist für eine einzelne H100 oder H200 ausgelegt; Flash hat insgesamt 422,1 Mrd. (24,1 Mrd. aktiv) und 258,3 GB Gewichte und braucht einen Multiprozessor-Aufbau. Beide sind dünn besetzte MoE-Modelle mit einem Kontextfenster von 1 Million Token, bis zu 262K generierten Token pro Anfrage, Text- und Bildeingabe und MXFP4-Gewichten, entwickelt in Zusammenarbeit mit NVIDIA im Rahmen der Nemotron Coalition.",
+  "summary": "Mistral hat Nano und Flash veröffentlicht, zwei offene multimodale Agentenmodelle für Programmierung und komplexe Aufgaben, gemeinsam mit NVIDIA und der Nemotron Coalition. Nano hat insgesamt 95 Mrd. und 7 Mrd. aktive Parameter und läuft auf einer einzelnen Hopper-GPU; Flash hat insgesamt 422 Mrd. und 24 Mrd. aktive Parameter und erreicht im AA Intelligence Index 40,4 Punkte gegenüber 35,6 bei Nano. Die MXFP4-Gewichte sind auf OpenRouter, Hugging Face und Mistral Vibe unter der Mistral Ecosystem Open-Weight 5 Lizenz verfügbar.",
+  "title": "Mistral veröffentlicht die offenen Agentenmodelle Mistral 5 Nano und Flash"
  },
  "n-24713ea1b4": {
   "summary": "GigaEdge ist eine Familie offener Modelle für den Einsatz auf dem Gerät, darunter ein LLM mit 129 Mio. Parametern, das nach der Quantisierung 73 MB wiegt und für die Steuerung im Smart Home trainiert ist. In Smart-Home-Tests übertrifft es universelle 2B-Modelle und ist mit Gemma 4 E4B ohne Reasoning-Modus vergleichbar; es antwortet auf der CPU in 0.3–0.4 Sekunden. Zur Familie gehören außerdem GigaEdge Enhance, das Rauschen unterdrückt und die Sprachlautstärke angleicht, sowie ein GigaEdge SDK für vollständig lokale Sprachassistenten.",
@@ -2923,7 +2942,8 @@
   "title": "OpenRouter-Bericht: Agenten-Datenverkehr erreicht 79 % der Tokens, offene Modelle 78 % im Jahr 2026"
  },
  "n-2853fdb6d3": {
-  "summary": "Meta hat Muse Glimmer 1.5 veröffentlicht, ein Modell mit 30 Milliarden Parametern und offenen Gewichten unter der Apache 2.0-Lizenz. Es unterstützt ein Kontextfenster von bis zu 1M Token und die Verarbeitung von Videos und wird mit muse-inference ausgeliefert, einem Open-Source-Paket für den lokalen Betrieb des Modells. Außerdem ist ein GGUF-Build auf Hugging Face verfügbar.",
+  "evolution_summary": "Weiter: Bei gleicher Modellgröße wuchs das Kontextfenster von 128K auf 1M Token, und die Benchmark-Werte stiegen von 4,4 auf 74,1 bei DeepSWE v1.1 und von 6,8 auf 65,0 bei AutomationBench; allerdings wurde 1.5 mit dem Reasoning-Modus xhigh getestet, 1.0 mit high. Ein 4-Bit-Build von Unsloth belegt 15,69 GB auf dem Datenträger, für kurze Unterhaltungen werden etwa 17 GB kombinierten RAM und VRAM empfohlen. Update 2026-12-20: Das Modell unterstützt Bilder und Video mit einem Kontextfenster von einer Million Token und übertrifft Qwen3.8-27B und Qwen4-35B-A3B in Agenten- und Code-Tests.",
+  "summary": "Meta hat Muse Glimmer 1.5 veröffentlicht, ein Modell mit 30 Milliarden Parametern und offenen Gewichten unter der Apache-2.0-Lizenz. Es unterstützt ein Kontextfenster von bis zu einer Million Token und die Verarbeitung von Video und wird mit muse-inference ausgeliefert, einem Open-Source-Paket zum lokalen Betrieb des Modells. Ein GGUF-Build ist ebenfalls auf Hugging Face verfügbar.",
   "title": "Muse Glimmer 1.5: 30B-Modell mit offenen Gewichten, 1M-Token-Kontext und Videoeingabe"
  },
  "n-286154962f": {
@@ -3001,8 +3021,9 @@
   "title": "Muse Glimmer 1.5: aktualisiertes lokales 30B-Modell mit 1M-Token-Kontext"
  },
  "n-290a80f6b9": {
-  "summary": "Anthropic wird Claude-Anfragen zu LLM-Pretraining blockieren, darunter Datenaufbereitung, Arbeiten an Tokenizer und Architektur, Optimizer-Entwicklung und Skalierungsexperimente, beginnend mit dem nächsten Opus-Modell. Die Einschränkung gilt unabhängig von der Modellgröße; solche Anfragen werden an ältere Claude-Versionen weitergeleitet, und Reinforcement Learning könnte später betroffen sein. Ab Fable 5.2 werden Modelle zudem darauf trainiert, ihr Wissen über KI-Forschung zu begrenzen.",
-  "title": "Anthropic blockiert Claude-Hilfe zu LLM-Pretraining ab dem nächsten Opus-Modell"
+  "evolution_summary": "Weiter: Die meisten Aufgaben zu Verstärkungslernen und Kerneln bleiben unterstützt, künftige Modelle könnten Verstärkungslernen jedoch ebenfalls einschränken; interne Forschungsmodelle sind ausgenommen. Das erklärte Ziel ist, öffentliche Claude-Versionen nicht deutlich besser in KI-Forschung werden zu lassen als Claude Opus 5.5. Update 2026-12-21: Die Entscheidung löste auf X die Bewegung #declaude aus und Kritik von Yann LeCun, Emad Mostak und NVIDIA. Als Antwort wurde auf GitHub eine Lizenz MIT + NO CLAUDE veröffentlicht, die 18.000 Sterne erhielt.",
+  "summary": "Anthropic wird Claude-Anfragen zu LLM-Pretraining blockieren, darunter Datenaufbereitung, Arbeit an Tokenizer und Architektur, Optimizer-Entwicklung und Skalierungsexperimente, beginnend mit dem nächsten Opus-Modell. Die Einschränkung gilt unabhängig von der Modellgröße; solche Anfragen werden an ältere Claude-Versionen weitergeleitet, und Verstärkungslernen könnte später betroffen sein. Ab Fable 5.2 werden Modelle außerdem so trainiert, dass sie ihr Wissen über KI-Forschung begrenzen.",
+  "title": "Anthropic blockiert Claude-Hilfe bei LLM-Pretraining ab dem nächsten Opus-Modell"
  },
  "n-290da0807c": {
   "summary": "Alibaba hat HappyWan veröffentlicht, ein Videogenerierungsmodell, das Videos bis zu 45 Sekunden Länge mit Sound bis zu 1080p erzeugt. Es akzeptiert Bild-, Video- und Audio-Referenzen, kann bestehende Clips bearbeiten und erweitern sowie Videos aus angegebenen ersten und letzten Frames generieren.",
@@ -3125,8 +3146,9 @@
   "title": "Mistral Small 4 119B 2603 Eagle: Repository auf Hugging Face verlinkt"
  },
  "n-2b1aa7d384": {
-  "summary": "Forscher stellen SoundReactor vor, das als erste Baseline für frame-weise gestreamte Video-zu-Audio-Generierung gilt. Es nutzt einen rein dekodierenden kausalen Transformer mit einem Diffusionskopf über kontinuierlichen Audio-Latents. Auf einer einzelnen H100 für 480p-Video erreicht SoundReactor-ECT eine End-to-End-Latenz pro Frame von 26,3 ms bei NFE=1 und 31,5 ms bei NFE=4, bei verbesserter Audioqualität.",
-  "title": "SoundReactor erzeugt Audio Frame für Frame aus gestreamtem Video"
+  "evolution_summary": "Weiter: Sony hat SoundReactor veröffentlicht, ein Video-zu-Audio-System, das jeden Frame bei Eingang verarbeitet, ohne vorauszuschauen, und synchronisierten 48-kHz-Stereoton erzeugt.",
+  "summary": "Forschende stellten SoundReactor vor, die erste Baseline für die Frame-genaue Erzeugung von Ton aus gestreamtem Video. Sie nutzt einen kausalen Decoder-only-Transformer mit einem Diffusionskopf über kontinuierlichen Audio-Latents; auf einer einzelnen H100 für 480p-Video erreicht SoundReactor-ECT 26,3 ms Ende-zu-Ende-Latenz pro Frame bei NFE=1 und 31,5 ms bei NFE=4, bei verbesserter Audioqualität.",
+  "title": "SoundReactor erzeugt Ton Bild für Bild aus gestreamtem Video"
  },
  "n-2b2be6904b": {
   "summary": "LongCat-AudioDiT2 ist ein vollständig unüberwachtes Post-Training-Framework für autoregressive und nicht-autoregressive Diffusions-Text-to-Speech. Es kombiniert auf Diffusion zugeschnittenes Reinforcement Learning, Distribution Matching Distillation, Self-Forcing und LoRA. Die Destillation bringt eine Beschleunigung um das 7x- bis 20x-Fache, und die Integration von RL mildert den Leistungsverlust, der sonst mit Destillation einhergeht. Die Modellgewichte, der Trainingscode und der Inferenzcode sollen öffentlich veröffentlicht werden.",
@@ -3196,7 +3218,8 @@
   "title": "Stanford stellt Plato's Key vor, um interne Modellzustände zwischen LLMs zu übertragen"
  },
  "n-2c1ebad2df": {
-  "summary": "Google hat Gemini Live 1 vorgestellt, ein Sprachagentenmodell mit Unterstützung für über 70 Sprachen und mehr als 2.000 Stimmen, sowie Gemini Live Duplex 1, sein erstes Full-Duplex-Modell, das gleichzeitig zuhört, spricht und die Kamera oder den Bildschirm beobachtet und dabei unterbrechen kann. Im Artificial Analysis Speech-to-Speech-Ranking belegte Duplex 1 den ersten und Live 1 den dritten Platz. Beide unterstützen Context Caching mit einem Rabatt von 95 % und sind in Google AI Studio und über die API verfügbar, wobei Live 1 zusätzlich in der Gemini-App für Mobilgeräte ausgerollt wird.",
+  "evolution_summary": "Weiter: Google hat Gemini Live 1 als allgemein verfügbares Speech-to-Speech-Modell für produktive Sprachagenten veröffentlicht, mit Unterstützung für über 70 Sprachen und mehr als 2.000 Stimmen; im Sierra Tau-Bench 3.0 Voice erreichte es 88,0 % statt 79,2 %. Außerdem erschien Gemini Live Duplex 1, ein Full-Duplex-Modell, das gleichzeitig sieht, hört und spricht; Preis 0,09 Dollar pro Audiominute oder 0,105 Dollar pro Minute mit Video während einer aktiven Sitzung, dazu separat berechnete Reasoning-Token zu 1,50 Dollar pro Million Input- und 7,50 Dollar pro Million Output-Token.",
+  "summary": "Google hat Gemini Live 1 vorgestellt, ein Sprachagenten-Modell mit Unterstützung für mehr als 70 Sprachen und über 2.000 Stimmen, sowie Gemini Live Duplex 1, das erste Full-Duplex-Modell des Unternehmens: Es hört, spricht und sieht die Kamera oder den Bildschirm gleichzeitig und kann unterbrechen. Im Artificial Analysis Speech-to-Speech belegte Duplex 1 Platz eins, Live 1 Platz drei; beide unterstützen Kontext-Caching mit 95 % Rabatt und sind in Google AI Studio und der API verfügbar, Live 1 wird außerdem in die Gemini-Mobile-App ausgerollt.",
   "title": "Google stellt die Sprachmodelle Gemini Live 1 und Gemini Live Duplex 1 vor"
  },
  "n-2c2b6483ad": {
@@ -3950,7 +3973,8 @@
   "title": "vLLM v0.30.0 bringt persistentes Gewichts-Caching und KV-Neuerungen"
  },
  "n-36e8e51c81": {
-  "summary": "Mago Studio v0.23.0 bringt einen Generator, der eine Idee oder ein eingefügtes Skript in eine Videogeschichte von bis zu 30 Sekunden verwandelt. Er schreibt das Drehbuch, besetzt die Figuren und rendert in der Cloud oder lokal. Nutzer können Szenen umordnen oder ausblenden, Figuren hinzufügen, den Stil ändern und während der Generierung per Chat weiter bearbeiten. Das Release ergänzt außerdem eigenständige text2img-, img2img- und ref2va-Funktionen sowie LoRA-Unterstützung für Pika Flex mit 2, 4 und 8 Schritten und Fixes für Local Qwen. Cloud-Nutzer erhalten 2,000 kostenlose Credits; die Bildgenerierung mit GPT Image 2.5, alle LLM-Aufrufe und eine Minimax-Vorschau sind kostenlos.",
+  "evolution_summary": "Update 2026-12-21: Das Update nutzt lokale Qwen-Modelle zur Planung und MiniMaxH3 zum Rendern auf den Rechnern der Nutzer, ohne Kontoanmeldung.",
+  "summary": "Mago Studio v0.23.0 ergänzt einen Generator, der eine Idee oder ein eingefügtes Skript in eine Videogeschichte von bis zu 30 Sekunden verwandelt: Er schreibt das Skript, besetzt die Figuren und rendert in der Cloud oder lokal. Nutzer können Szenen umordnen oder ausblenden, Figuren hinzufügen, den Stil ändern und während der Generierung über den Chat bearbeiten. Die Version bringt außerdem eigenständige text2img-, img2img- und ref2va-Funktionen sowie LoRA-Unterstützung für Pika Flex mit 2/4/8 Schritten und Korrekturen für lokales Qwen; Cloud-Nutzer erhalten 2.000 kostenlose Credits, die Bildgenerierung mit GPT Image 2.5, alle LLM-Aufrufe und eine Minimax-Vorschau sind kostenlos.",
   "title": "Mago Studio v0.23.0 mit KI-Generator für Videogeschichten, lokales und Cloud-Rendering"
  },
  "n-36e9bae8ed": {
@@ -4112,8 +4136,9 @@
   "title": "Zwei kalifornische KI-Gesetzentwürfe veröffentlicht: ASSURE Act und Keeping Human Control of AI Act"
  },
  "n-38d887ceb0": {
-  "summary": "AGSoft hat Version 1.1.0 seines Tools Kandinsky Image SR Upscale veröffentlicht. Die INT8-Gewichte werden als Q8_0 im VRAM gespeichert, wodurch der Leerlaufverbrauch von etwa 10,5 GB auf 6,6 GB sinkt und das Hochskalieren rund 30 % schneller läuft. Damit werden 8-GB-GPUs praktikabel. Das Update bringt einen Tiled VAE mit wählbaren Kachelgrößen, benennt den denoise-Regler in Variations (seed) um und ergänzt einen integrierten Modell-Downloader für Hugging Face, Zwischenablage-Unterstützung, erweiterte Unterstützung für Bildformate und Logging. Außerdem wechselt der CPU-Build von AVX-512 auf AVX2 und behebt Abstürze auf anderen CPUs, beschädigte russische Zeichenketten sowie einen Startup-Deadlock.",
-  "title": "AGSoft Kandinsky Image SR Upscale v1.1.0 mit Unterstützung für 8 GB VRAM veröffentlicht"
+  "evolution_summary": "Weiter: Auf einer RTX 5080 sank das Hochskalieren von 752×752 auf 3008×3008 (4x) von 31,2 s und 15,9 GB auf 22,0 s und 6,8 GB VRAM.",
+  "summary": "AGSoft hat Version 1.1.0 seines Tools Kandinsky Image SR Upscale veröffentlicht. Die INT8-Gewichte werden als Q8_0 im VRAM gehalten, sodass der Leerlaufverbrauch von etwa 10,5 auf 6,6 GB sinkt und das Hochskalieren rund 30 % schneller läuft; damit werden GPUs mit 8 GB brauchbar. Das Update bringt ein gekacheltes VAE mit wählbarer Kachelgröße, benennt die Rauschsteuerung in Variations (seed) um und ergänzt einen integrierten Modell-Downloader für Hugging Face, Zwischenablage-Unterstützung, erweiterte Bildformate und Protokollierung. Die CPU-Version wechselt auf AVX2 statt AVX-512 und behebt Abstürze auf anderen Prozessoren, beschädigte russische Zeichenketten und einen Startup-Deadlock.",
+  "title": "AGSoft Kandinsky Image SR Upscale v1.1.0 erschienen mit Unterstützung für 8 GB VRAM"
  },
  "n-38e1500c66": {
   "summary": "Am 07.06.2026 wurde TripoSplat über seine Forschungsseite, das Open-Source-Repository, einen Modell-Checkpoint, eine interaktive Demo und eine ComfyUI-Workflow-Vorlage verlinkt. Zusammen machten diese Ressourcen das Projekt für die technische Auseinandersetzung und für Experimente mit Image-to-Gaussian-Splat-Verfahren zugänglich.",
@@ -4344,6 +4369,10 @@
   "summary": "Forscher haben Dust vorgestellt, eine Familie offener Modelle mit 2 bis 9 Milliarden Parametern, die 3D-Assets als Programme in Sand3D schreiben, einer kompakten Python-Sprache. Die Modelle wurden auf einem veröffentlichten Datensatz mit mehr als 110.000 industriellen, Hard-Surface- und organischen Assets feinabgestimmt und anschließend mit Reinforcement Learning trainiert. Das 9B-Modell übertrifft alle evaluierten offenen Modelle beim Rigid-F1-Wert in drei 3D-Generierungs-Benchmarks, darunter ein Mixture-of-Experts-Modell mit 2,8 Billionen Parametern.",
   "title": "Dust: Offene Modelle mit 2 bis 9 Milliarden Parametern schreiben 3D-Assets als Sand3D-Code, trainiert auf über 110.000 Assets"
  },
+ "n-3c1f84492c": {
+  "summary": "Anthropic hat ein internes Labor für Molekularbiologie eröffnet und die Nutzung ihrer Modelle für Forschung in diesen Bereichen für externe Nutzer eingeschränkt. Die interne KI erzeugte 270 mögliche biologische Durchbrüche; das Unternehmen bietet wissenschaftlichen Gruppen Förderungen von 120.000 Dollar, um sie experimentell zu prüfen.",
+  "title": "Anthropic eröffnet Labor für Molekularbiologie und bietet Förderung zur Prüfung interner Modelle"
+ },
  "n-3c396d5711": {
   "summary": "Ein Fehler im KI-Coding-Tool Antigravity von Google führt dazu, dass das Log eines Hintergrundprozesses jede Sekunde die gesamte Datei neu schreibt, statt neue Zeilen anzuhängen, selbst wenn sich nur wenige Bytes ändern. Ein Entwickler berichtete von 287 GB geschriebenen Daten in 3,5 Stunden aus einem 25 MB großen Log, ein anderer von einem Verlust von 20 % der SSD-Lebensdauer innerhalb weniger Monate, wobei Antigravity-Prozesse insgesamt 210 TB geschrieben haben. Der Fehler wurde unter Linux und macOS reproduziert, auch in der neuesten Antigravity-CLI-Version 1.5.30.",
   "title": "Google Antigravity: Fehler schreibt gesamtes Log jede Sekunde neu und beschleunigt SSD-Verschleiß"
@@ -4395,6 +4424,11 @@
  "n-3d5781a289": {
   "summary": "NVIDIA und AWS haben angekündigt, dass Amazon EC2 P7 UltraServers und Instanzen auf Basis der Plattform NVIDIA Vera Rubin, darunter Systeme Vera Rubin NVL72, allgemein verfügbar sind. Die Systeme sind für das Training von Modellen, Inferenz und agentische KI-Anwendungen gedacht.",
   "title": "NVIDIA Vera Rubin wird auf Amazon EC2 allgemein verfügbar"
+ },
+ "n-3d5fa8709b": {
+  "evolution_summary": "Update 2026-12-20: Das System mit 155,8 Millionen Parametern übertrifft Baselines auf öffentlichen Benchmarks mit besserer Klangqualität und geringerem Quellen-Übersprechen. Code und Checkpoints für die Versionen S und M sind jetzt verfügbar.",
+  "summary": "Forschende haben DeFormer vorgestellt, ein Modell, das Stereo-Musikaufnahmen statt in die üblichen vier in 12 Instrumentengruppen-Stems zerlegt. Auf seinem zurückgehaltenen Testset erreichte DeFormer einen mittleren cSDR von 6,59 dB über alle Ziele und übertraf neu trainierte Baselines um 1,06 dB.",
+  "title": "DeFormer: Musik-Source-Separation-Modell für 12 Instrumenten-Stems"
  },
  "n-3d6334cbaa": {
   "summary": "Google hat im demolab-GitHub-Repository einen fertigen Skill namens nano-banana-parallax veröffentlicht, mit dem sich Parallax-Scroll-Effekte auf Websites erzeugen lassen. Nano Banana 3 erzeugt Hintergrund und Objekte auf getrennten Ebenen, die sich beim Scrollen der Seite mit unterschiedlicher Geschwindigkeit bewegen. Der Skill lässt sich mit npx skills add google-gemini/demolab --skill nano-banana-parallax installieren.",
@@ -4683,8 +4717,9 @@
   "title": "ACE Music veröffentlicht offenes Songgenerierungsmodell V1 Flash für 8 GB VRAM mit ComfyUI-Unterstützung"
  },
  "n-40d43d94a3": {
-  "summary": "Ein 20-jähriger Stanford-Student hat GPT-6.3 Astra genutzt, um 182 zerschnittene Dokumente aus dem Epstein-Fall anhand von 109 Fotos zu rekonstruieren, die 2019 auf der Insel des Finanziers aufgenommen wurden. Das Modell erhielt keinen Vorkontext und keine Hinweise zum Inhalt der Dokumente. Die Rekonstruktion gelang, wo erfahrene FBI-Ermittler die Fragmente nicht hatten zusammensetzen können.",
-  "title": "GPT-6.3 Astra rekonstruiert 182 zerschnittene Epstein-Dokumente aus 109 Fotos ohne Kontext"
+  "evolution_summary": "Weiter: Thijs, ein 20-jähriger Stanford-Student, der zuvor an Robotik bei OpenAI arbeitete, sagt, GPT-6.3 Astra habe 182 zerschnittene Dokumente aus dem Epstein-Fall rekonstruiert, etwa 86 % des Archivs.",
+  "summary": "Ein 20-jähriger Stanford-Student nutzte GPT-6.3 Astra, um 182 zerschnittene Dokumente aus dem Epstein-Fall zu rekonstruieren, und arbeitete dabei mit 109 Fotos, die 2019 auf der Insel des Finanziers entstanden. Das Modell erhielt keinen Vorkontext und keine Hinweise zum Inhalt der Dokumente; die Rekonstruktion gelang dort, wo erfahrene FBI-Ermittler die Fragmente nicht hatten zusammensetzen können.",
+  "title": "GPT-6.3 Astra rekonstruiert 182 zerschnittene Dokumente aus dem Epstein-Fall aus 109 Fotos ohne Kontext"
  },
  "n-40f1573a5d": {
   "evolution_summary": "Map2World baut auf dem Asset-Generator TRELLIS auf und entwickelt sich von der Synthese einzelner Objekte hin zur Generierung ganzer Welten im Stadtmaßstab, mit Unterstützung für beliebige Segmentkarten und hochauflösende Detailverbesserung.",
@@ -4861,8 +4896,9 @@
   "title": "Surogate 3.7 35B-A3B: Agentenmodell mit Kontext von 1M Token für den lokalen Einsatz"
  },
  "n-42d176aa64": {
-  "summary": "Superheat hat einen Wasserheizer vorgestellt, in dem zwei RTX-4090-Grafikkarten, ein Ryzen 9 9950X3D, 128 GB DDR5-RAM und eine 6,5-TB-SSD untergebracht sind. Eine Flüssigkühlung überträgt die Abwärme der GPUs an einen 189-Liter-Tank und erwärmt das Wasser auf maximal 60 °C. Besitzer können eigene neuronale Netze betreiben oder Rechenleistung vermieten; die Entwickler rechnen mit Einnahmen von bis zu 600 $ pro Monat.",
-  "title": "Superheat stellt Wasserheizer mit zwei RTX-4090-GPUs vor, der neuronale Netze betreibt"
+  "evolution_summary": "Weiter: Das Gerät wird für 800 Dollar pro Monat zur Miete angeboten.",
+  "summary": "Superheat hat einen Warmwasserbereiter mit zwei Grafikkarten RTX 4090, einem Ryzen 9 9950X3D, 128 GB DDR5-RAM und einer 6,5-TB-SSD vorgestellt. Eine Flüssigkeitskühlung überträgt die Abwärme der GPUs auf einen 189-Liter-Tank und erwärmt das Wasser auf höchstens 60 °C. Besitzer können eigene neuronale Netze betreiben oder Rechenleistung vermieten; die Entwickler schätzen den Verdienst auf bis zu 600 Dollar im Monat.",
+  "title": "Superheat stellt Warmwasserbereiter mit zwei RTX-4090-GPUs für neuronale Netze vor"
  },
  "n-42e50a85ea": {
   "summary": "LlamaIndex hat OCRia-nano-1 veröffentlicht, einen auf der CPU laufenden Dokumentparser mit 8.1 Millionen Parametern, der Markdown, JSON mit Blockkoordinaten oder reinen Text ausgibt. Eine Seite verarbeitet er in 426 ms auf einem Kern und erreicht 27.8 Seiten pro Sekunde auf 16 Kernen, doppelt so schnell wie Tesseract. Die Gewichte stehen unter einer modifizierten Open-RAIL-M-Lizenz, das begleitende Werkzeug LiteParse unter Apache 2.0. Das Modell wurde aus dem größeren OCRia-1 destilliert.",
@@ -5030,7 +5066,8 @@
   "title": "Google verbindet AI-Ultra-Abos ohne API-Schlüssel mit externen Coding-Harnesses"
  },
  "n-45588f492f": {
-  "summary": "Anthropic hat Rattle vorgestellt, eine Programmiersprache für Software, die von LLMs geschrieben wird, deren Compiler vollständig in Rattle selbst geschrieben ist. Das Unternehmen gibt an, dass Debug-Builds bis zu zehnmal schneller sind als mit Rust und dass die Zeit von einer Codeänderung bis zu einer neuen ausführbaren Datei unter 100 Millisekunden liegt. Anthropic hat außerdem ein mathematisches Modell eines x86-Prozessors erstellt, um Code zu verifizieren, und damit Linux innerhalb von Linux und anschließend DOOM ausgeführt.",
+  "evolution_summary": "Update 2026-12-19: Die Demo umfasst eine verifizierte Dekomprimierungsbibliothek, die schneller ist als libdeflate, sowie einen verifizierten Compiler für eine einfache Sprache; das Projekt ist ein Forschungsprototyp, der nicht mehr aktiv entwickelt wird und keinem Sicherheitsaudit unterzogen wurde. Anthropic veröffentlichte das Rattle-Repository am 17. Dezember auf GitHub unter Apache 2.0 als nicht unterstützte Forschungsvorschau mit einem einzigen Commit Initial release und ohne formale Ankündigung. Update 2026-12-20: Das Open-Source-Projekt befindet sich derzeit als Forschungsvorschau und wird für den Produktiveinsatz nicht empfohlen. Die Sprache hängt an jede Funktion mathematische Beweise, die Computer prüfen: Menschen lesen kurze Versprechen, während KI-Agenten mit den bereitgestellten Skills die Beweise erzeugen.",
+  "summary": "Anthropic hat Rattle vorgestellt, eine Programmiersprache für Software, die von LLMs geschrieben wird; der Compiler ist in Rattle selbst geschrieben. Das Unternehmen erklärt, Debug-Builds seien bis zu zehnmal schneller als in Rust und die Zeit von einer Code-Änderung bis zu einer neuen ausführbaren Datei liege unter 100 Millisekunden. Anthropic hat außerdem ein mathematisches Modell eines x86-Prozessors gebaut, um Code zu verifizieren, und damit Linux innerhalb von Linux und anschließend DOOM ausgeführt.",
   "title": "Anthropic stellt Rattle vor, eine Programmiersprache für von LLMs geschriebenen Code"
  },
  "n-4565f6aa2c": {
@@ -5297,8 +5334,9 @@
   "title": "Yandex sperrt eine weitere Gruppe von eMudhra-Zertifikaten mit einem Update für Alice-Lautsprecher"
  },
  "n-492f4fcea5": {
-  "summary": "Anthropic hat der Claude-Desktop-App für Mac, Windows und Linux die Funktion Quick Write hinzugefügt. Damit können Nutzer per Tastenkombination in nahezu jede Desktop-App diktieren, während KI den transkribierten Text automatisch bereinigt. Das Update bringt zudem Diktierfunktion in 60 Sprachen, Live-Übersetzung auf Smartphones und einen Sprachmodus, der Präsentationen oder Dokumente erstellt, während der Nutzer weiterspricht.",
-  "title": "Anthropic ergänzt die Claude-Desktop-App um Quick Write zum Diktieren"
+  "evolution_summary": "Update 2026-12-18: Die neue Funktion Quick Write in der Claude-Desktop-App erlaubt es, per Tastenkürzel nahezu in jede Anwendung zu diktieren oder Claude eine Antwort schreiben zu lassen; sie ist in der Beta für Free-, Pro-, Max- und Ultra-Tarife verfügbar. Die iOS- und Android-Apps erhielten einen Simultandolmetscher, der beide Seiten des Gesprächs laut vorliest; zunächst nur in den Tarifen Pro, Max und Ultra.",
+  "summary": "Anthropic hat in der Claude-Desktop-App für Mac, Windows und Linux die Funktion Quick Write eingeführt: Nutzer können per Tastenkürzel nahezu in jede Desktop-App diktieren, während eine KI den transkribierten Text automatisch bereinigt. Das Update bringt außerdem Diktat in 60 Sprachen, Live-Übersetzung auf Smartphones und einen Sprachmodus, der Präsentationen oder Dokumente erstellt, während der Nutzer weiterspricht.",
+  "title": "Anthropic ergänzt die Claude-Desktop-App um Quick-Write-Diktat"
  },
  "n-492f7ebf1e": {
   "evolution_summary": "TheBurgstall veröffentlicht weiterhin spezialisierte strukturelle LoRAs für LTX-2.3 und erweitert das Angebot von Körpermodifikationen hin zu den Fähigkeiten 'Edit Anything'. Das Modell wird inzwischen von Web-Oberflächen wie a1.art unterstützt, die die Nutzung vereinfachen.",
@@ -5455,6 +5493,10 @@
  "n-4aa029af73": {
   "summary": "Am 12.06.2026 verzeichnete der Eintrag eine Verknüpfung mit dem Hugging-Face-Repository für LMX-Omni-52B-Halo. Damit ist das Repository zu diesem Datum als Projektartefakt belegt, nicht jedoch sein Veröffentlichungsstatus, seine Fähigkeiten, seine Lizenzierung oder der vorgesehene Einsatzzweck.",
   "title": "LMX-Omni-52B-Halo wurde mit seinem Hugging-Face-Modell-Repository verknüpft"
+ },
+ "n-4aa20522ea": {
+  "summary": "Anthropic hat eine Studie veröffentlicht, nach der einfache KI-Agenten auf Basis von Claude Logikfehler in Software besser finden als klassische Analysewerkzeuge. Das Team entdeckte bislang unbekannte Schwachstellen in macOS, im Linux-Kernel, im Rust-Compiler und im Sicherheitsmodul des Caliptra-Chips.",
+  "title": "Anthropic-Studie: einfache KI-Agenten finden Logikfehler besser als Werkzeuge"
  },
  "n-4ab5a9527d": {
   "summary": "Gemini Live Duplex 1 kann gleichzeitig zuhören, sprechen und einen Videostream analysieren, unterbricht und passt seine Antworten während des Gesprächs an; das Modell ist experimentell und vor allem für Englisch optimiert. Gemini Live 1 richtet sich an Sprachagenten, unterstützt über 70 Sprachen und 2000 Stimmen und hat seine Task-Success-Rate im Tau-Bench 3.0 Voice von 79,2 % auf 88 % gesteigert. Beide Modelle sind in Google AI Studio und über die API verfügbar, Gemini Live 1 wird in der Gemini-Mobile-App ausgerollt.",
@@ -5626,6 +5668,10 @@
  "n-4daa4e1db6": {
   "summary": "Long Phan, Dan Hendrycks und Co-Autoren stellen Adaptive Subspace Anchoring vor. Das Verfahren findet Emotions- und Aufmerksamkeitsrichtungen in den mittleren Schichten von Sprachmodellen und trainiert einen kleinen Adapter, der die Aktivierungen zu einem neutralen Mittelwert zieht. Laut den Autoren sinken die gemessenen Indikatoren für Bewusstsein und Emotionsbreite etwa um die Hälfte, während die Basis-Benchmarks mindestens 97.7% der ursprünglichen Leistung behalten. Stärkere Unterdrückung verschlechterte jedoch Text- und Schlussfolgerungsqualität; konkurrierende Methoden zur Gewichtsbearbeitung wurden nicht getestet.",
   "title": "Paper zu Sentience Engineering schlägt Adaptive Subspace Anchoring vor, um KI-Bewusstseinsindikatoren abzuschwächen"
+ },
+ "n-4dbab88c31": {
+  "summary": "Die Brandon Library v3 (Editable Edition) ist als eigenständige, offline nutzbare HTML-Datei erschienen, mit der sich Prompts für beliebige Bildgeneratoren erstellen lassen. Das Tool enthält 113 fertige Charaktere, Knoten-Drag-and-Drop im ComfyUI-Stil, Preset-Editoren und unterstützt Russisch, Englisch und Chinesisch, ohne dass eine Installation nötig ist.",
+  "title": "Brandon Library v3 erschienen: Offline-Prompt-Baukasten mit 113 Charakteren"
  },
  "n-4dbd211280": {
   "summary": "Anthropics Nutzungsverbote verbietet nun die Verwendung von Claude zur Entwicklung neuer oder verbesserter Methoden zum Brechen weit verbreiteter Kryptographie oder zur Lösung der mathematischen Probleme, auf denen ihre Sicherheit basiert. Die Einschränkung tritt ab dem Tag der Ankündigung in Kraft und ist Teil aktualisierter Cybersicherheitsmaßnahmen für die Kryptanalyse.",
@@ -6963,8 +7009,9 @@
   "title": "GRAFT führt ausführungsgesteuerte genetische Rekombination für den Entwurf von LLM-Agenten ein"
  },
  "n-6179c4fea1": {
-  "summary": "Ein neues Modell, Gemini 4 Helium, ist in der Gemini-Web-App und in Antigravity aufgetaucht. Es scheint Gemini 4 Hydrogen als Basismodell Flash für alltägliche Aufgaben abzulösen. Google Cloud führt es mit $1.50 pro Million Input-Token und $7.50 pro Million Output-Token auf, genau wie Gemini 4 Hydrogen und 3.8 Flash. Es akzeptiert Text-, Bild-, Audio- und Videoeingaben und gibt nur Text aus. Erste Rückmeldungen berichten, dass der Modus mit hohem Reasoning in Antigravity häufig mit Agent-Ausführungsfehlern scheitert.",
-  "title": "Gemini 4 Helium taucht in Gemini-Web-App und Antigravity als neues Basismodell Flash auf"
+  "evolution_summary": "Weiter: Google Cloud nennt für Helium 1,50 Dollar pro Million Input- und 7,50 Dollar pro Million Output-Token (Batch/Flex 0,75 und 3,75; Priority 2,70 und 13,50), wie Gemini 4 Hydrogen und 3.8 Flash; das Modell akzeptiert Text-, Bild-, Audio- und Videoeingaben und gibt nur Text aus.",
+  "summary": "Ein neues Modell, Gemini 4 Helium, ist in der Gemini-Web-App und in Antigravity aufgetaucht und ersetzt offenbar Gemini 4 Hydrogen als Basis-Flash-Modell für den Alltag. Google Cloud nennt 1,50 Dollar pro Million Input- und 7,50 Dollar pro Million Output-Token, wie bei Gemini 4 Hydrogen und 3.8 Flash; es akzeptiert Text-, Bild-, Audio- und Videoeingaben und gibt nur Text aus. Erste Rückmeldungen: Der Modus mit hohem Reasoning in Antigravity scheitert oft an Fehlern bei der Agentenausführung.",
+  "title": "Gemini 4 Helium taucht in Gemini-Web und Antigravity als neues Basis-Flash-Modell auf"
  },
  "n-619c49bef7": {
   "summary": "NVIDIA hat Nemotron-Labs Cascade-3 veröffentlicht, ein Mixture-of-Experts-Modell mit 30 Milliarden Parametern, von denen 3 Milliarden aktiv sind, und einem Kontextfenster von über einer Million Token. Das für agentische Programmierung und Terminal-Aufgaben optimierte Modell erreichte 85,3 % bei Terminal-Bench 2.1, 75,7 % bei SWE-bench Verified und 55,6 % bei NL2Repo. Die Gewichte sind im BF16-Format unter der OpenMDW-1.1-Lizenz mit vLLM-Unterstützung verfügbar.",
@@ -7214,7 +7261,8 @@
   "title": "CRAM: Klassisches Energiemodell löst 99,996 % der Sudoku-Extreme-Aufgaben und trainiert 1000-mal schneller als rekurrente Modelle"
  },
  "n-65481553be": {
-  "summary": "Meta hat GSLM2 veröffentlicht, ein Speech-Language-Modell mit 6.48B Parametern, das direkt mit Sprachlauten ohne Text arbeitet, sowie den Sprach-Encoder SpidR 2.0, der Sprache in mehrschichtige diskrete Einheiten umwandelt. Das Unternehmen gibt an, den Abstand zu Textmodellen auf sWuggy, sBLIMP und tSC um rund zwei Größenordnungen verringert zu haben, und sagt, GSLM2 übertreffe konkurrierende Speech-to-Text-Systeme bei allen drei Aufgaben. Code und Gewichte stehen unter CC-BY-NC 4.0 offen, die nur nicht-kommerzielle Nutzung erlaubt.",
+  "evolution_summary": "Weiter: GSLM2 wurde auf bis zu sechs Millionen Stunden Sprache trainiert und verringert den Abstand zu Textmodellen auf sWuggy, sBLIMP und tSC um etwa zwei Größenordnungen.",
+  "summary": "Meta hat GSLM2 veröffentlicht, ein Sprachmodell mit 6,48 Milliarden Parametern, das direkt mit Sprachlauten ohne Text arbeitet, sowie den Sprach-Encoder SpidR 2.0, der Sprache in mehrschichtige diskrete Einheiten umwandelt. Das Unternehmen gibt an, den Abstand zu Textmodellen auf sWuggy, sBLIMP und tSC um etwa zwei Größenordnungen verringert zu haben, und GSLM2 übertreffe konkurrierende Sprache-zu-Text-Systeme in allen drei Aufgaben. Code und Gewichte stehen unter CC-BY-NC 4.0 offen, was nur nichtkommerzielle Nutzung erlaubt.",
   "title": "Meta veröffentlicht das Sprachmodell GSLM2 und den Encoder SpidR 2.0"
  },
  "n-6562acabdd": {
@@ -7720,6 +7768,10 @@
   "summary": "Am 29.06.2026 hat die Entwicklungslinie von Fast-FoundationStereo Verweise auf ein Quellcode-Repository von NVlabs und eine Modellseite von NVIDIA auf Hugging Face erfasst. Damit ist ein datierter öffentlicher Bezugspunkt für das Projekt und die zugehörige Modellressource festgelegt, ohne dass eine bestimmte Versionsfreigabe oder eine technische Änderung behauptet wird.",
   "title": "Fast-FoundationStereo: Quellcode- und Modellreferenzen erfasst"
  },
+ "n-6bf7f9dc7f": {
+  "summary": "Anthropic hat Claude um die Funktion Quick Write erweitert: Text lässt sich unter macOS, Windows und Linux direkt in E-Mails, Dokumente und Chats diktieren. Die Diktierfunktion umfasst 60 Sprachen, und auf Smartphones gibt es für alle Tarife von Free bis Ultra eine zweiseitige Sprachübersetzung.",
+  "title": "Claude bekommt Quick Write: Diktieren in Apps mit 60 unterstützten Sprachen"
+ },
  "n-6c02800d2b": {
   "summary": "Meituan hat LongCat-Video-Avatar 1.6 unter der MIT-Lizenz als Open Source veröffentlicht, ein Modell, das aus einem Foto und einer Tonspur eine sprechende oder singende Figur macht. Das Update 1.6 zielt auf natürlichere Lippensynchronisation, Identitätserhalt in Videos über 10 Minuten und schnellere Inferenz mit 8 Entrauschungsschritten, mit einem INT8-quantisierten Checkpoint und standardmäßig aktiviertem FlashAttention-2. In einem Blindvergleich in der Arena mit 33,051 Stimmen unter sechs Systemen belegte es mit 1068.1 Elo den zweiten Platz, knapp hinter dem proprietären OmniHuman-2.0.",
   "title": "Meituan veröffentlicht LongCat-Video-Avatar 1.6 unter MIT-Lizenz für sprechende und singende Avatare"
@@ -7762,7 +7814,8 @@
   "title": "Sber streamt das Training von GigaChat 4 live, Kennzahlen werden im Blog veröffentlicht"
  },
  "n-6c5874d6cf": {
-  "summary": "Google hat Gemini Helium als schnelleren und günstigeren Nachfolger von Hydrogen veröffentlicht, das Mitte November eingeführt wurde. Das Modell kostet 1,50 $ pro 1M Input-Token und 7,50 $ pro 1M Output-Token, verfügt über ein Kontextfenster von 1M Token, bietet einen Batch-Rabatt von 50 % und fünf Denkstufen von minimal bis xhigh. Auf dem Artificial Analysis Index v5.1 erreicht es 55 Punkte, Hydrogen kommt auf 50. Verfügbar ist das Modell über die API, Antigravity und AI Studio.",
+  "evolution_summary": "Update 2026-12-21: Interne Tests zeigten, dass Helium Dateien 54 % seltener liest als Gemini Hydrogen, weshalb Entwickler Agentenarbeit 40 % seltener abbrechen oder zurücksetzen.",
+  "summary": "Google hat Gemini Helium als schnelleren und günstigeren Ersatz für Hydrogen veröffentlicht, das Mitte November erschien. Es kostet 1,50 Dollar pro 1 Mio. Input- und 7,50 Dollar pro 1 Mio. Output-Token, mit einem Kontextfenster von 1 Million Token, 50 % Rabatt für Batch-Verarbeitung und fünf Denkstufen von minimal bis xhigh. Das Modell erreicht im Artificial Analysis Index v5.1 55 Punkte gegenüber 50 bei Hydrogen und ist über die API, Antigravity und AI Studio verfügbar.",
   "title": "Google veröffentlicht Gemini Helium, einen schnelleren und günstigeren Nachfolger von Hydrogen"
  },
  "n-6c5e22fee1": {
@@ -8272,6 +8325,10 @@
  "n-734dd00542": {
   "summary": "Anthropic hat Rattle veröffentlicht, eine experimentelle Forschungsprogrammiersprache mit Rust-ähnlicher Syntax, die die Korrektheit von Programmen bis hinunter zu Maschinen-Bytes beweisen soll. Ihr Compiler ist in Rattle selbst geschrieben, und sie enthält ein eingebautes mathematisches Beweissystem namens AnTT. Laut Angaben sind Debug-Builds zehnmal schneller als Rust, und Änderungen werden in weniger als 100 ms übernommen. In einem Test-Modell eines x86-Prozessors lief eine Demo mit Linux, das bis zu einer Konsole startete und ein zweites Linux sowie GCC, Python, Java, nginx und Doom ausführte. Das Projekt ist Open Source, wird aber nicht aktiv weiterentwickelt und hat keine Sicherheitsüberprüfung durchlaufen.",
   "title": "Anthropic veröffentlicht Rattle, eine experimentelle Forschungssprache für beweisorientierte Programmierung"
+ },
+ "n-7366adf344": {
+  "summary": "Die neue kostenlose Anwendung Mattewing für Windows entfernt Hintergründe lokal aus Bildern, Ordnern und Videos, mit dem Open-Source-Modell BEN3 unter MIT-Lizenz. Das portable Tool unterstützt Stapelverarbeitung und mehrere Ausgabeformate, darunter PNG und WebP, und bietet drei Modellgrößen von 512 bis 1024 Pixel ohne Benutzerkonto oder Python-Installation.",
+  "title": "Mattewing: kostenlose Windows-App entfernt Hintergründe lokal mit BEN3"
  },
  "n-738a4935af": {
   "research_notes": "Installiere Python 3.10+ und FFmpeg, anschließend die aufgelisteten Python-Abhängigkeiten und stelle FFmpeg im PATH bereit.\n\nKlone den Skill in das globale Skills-Verzeichnis von Antigravity oder in ein workspace-lokales .agents/skills-Verzeichnis.\n\nHänge in Antigravity ein flaches Bild an und bitte den Skill, daraus ein 2.5D-Parallax-Video zu erzeugen.\n\nPrüfe das generierte RGBA-Layer-Composite und die QA-Frames des Videos und passe danach scene_config.json an, etwa für Kamera, Tiefe, Mikrobewegung oder Effekte, bevor du die MP4 verwendest.\n\nLass den Workflow die Anzahl der Layer anhand der Szenenstruktur wählen, statt Layer zu erzwingen. Die Dokumentation nennt Rahmen, Wasserzeichen, Spiegelungen, Regenstreifen und Verdeckungen im Vordergrund als Fälle, die man prüfen sollte.\n\nBegrenze Anfragen zur Layer-Erzeugung auf höchstens drei gleichzeitige Aufrufe und bewahre die erzeugten Prompts auf, damit einzelne Layer neu erstellt werden können, falls Quotenlimits einen Durchlauf unterbrechen.\n\nBetrachte das Composite und die vierteiligen QA-Frame-Übersichten als Freigabehürden vor der Auslieferung, besonders nach Änderungen an Tiefe, Kamerabewegung oder atmosphärischen Effekten.",
@@ -8901,6 +8958,10 @@
   "summary": "Am 23.07.2026 wurde in dieser Entwicklungslinie ein Link auf die Hugging-Face-Seite von Baseten für GLM-5.2-Vision-NVFP4 erfasst. Der Link belegt, dass dieses benannte Modellartefakt an diesem Tag öffentlich in der Linie aufgetaucht ist, und stellt damit ein erhebliches Ereignis hinsichtlich Verfügbarkeit und Auffindbarkeit dar.",
   "title": "Baseten-Modellseite für GLM-5.2-Vision-NVFP4 aufgetaucht"
  },
+ "n-7c134f7e95": {
+  "summary": "Eine neue Erweiterung für Google Antigravity unterstützt Drittanbieter-Modelle: OpenAI-kompatible APIs mit 37 Voreinstellungen, Anthropic, Gemini per Schlüssel sowie lokale Instanzen über Ollama oder LM Studio. Das Update ermöglicht den Wechsel zwischen nativen und externen Modellen während einer Sitzung und leitet Subagenten an eigene Endpunkte weiter. Die technischen Details umfassen die Umleitung des Datenverkehrs über einen lokalen Proxy, die Übersetzung von API-Formaten für verschiedene Anbieter und Ausweichmechanismen.",
+  "title": "Google Antigravity: lokaler Proxy ergänzt Drittanbieter-Modelle und Subagenten-Routing"
+ },
  "n-7c1c23a9d1": {
   "summary": "Am 07.06.2026 wurde die Entwicklungslinie des PyPI Wheel Downloader mit ihrem GitHub-Repository verknüpft. Dies dokumentiert einen öffentlichen Schritt zur Projektreferenzierung, ohne dass daraus ein Release, eine Version oder ein Funktionsumfang abgeleitet werden kann.",
   "title": "Referenz zum Repository des PyPI Wheel Downloader"
@@ -9285,6 +9346,10 @@
  "n-820a3e35e5": {
   "summary": "OpenAI hat ChatGPT um Live-Video-Chat erweitert. Ermöglicht wird die Funktion durch ein neues Modell, GPT-Live-1.2.",
   "title": "OpenAI bringt Live-Video-Chat zu ChatGPT"
+ },
+ "n-820f8ee238": {
+  "summary": "AtomicChat hat die Modellversion Muse-Glimmer-1.5-30B-Uncensored-GGUF auf Hugging Face veröffentlicht.",
+  "title": "AtomicChat veröffentlicht die GGUF-Version von Muse Glimmer 1.5 Uncensored"
  },
  "n-82146e4b3d": {
   "summary": "Tencent hat Hy4-base veröffentlicht, ein Basismodell mit offenen Gewichten, 770B Parametern und 49B aktiven Parametern pro Token als MoE; es verarbeitet Text-, Bild- und Videoeingaben mit einem Kontextfenster von 1M Token. Es ist ein vortrainiertes Basismodell, kein instruktionsangepasstes Modell, und das Release umfasst Gewichte, einen Leitfaden für Fine-Tuning sowie Deployment-Rezepte für vLLM, SGLang, Quantisierung und GGUF. In Few-Shot-Tests übertrifft es Hy4 flash und DeepSeek-V4 Base Pro bei Wissen, Mathematik und mehrsprachigen Aufgaben, liegt aber bei Code zurück.",
@@ -10390,6 +10455,10 @@
   "summary": "AnyStitch schätzt Kamerapositionen und Tiefe, um Fotos aus verschiedenen Blickwinkeln in eine gemeinsame Punktwolke einzuordnen, und nutzt dann einen Diffusion-Transformer, um Lücken zu füllen, die durch die Parallaxe entstehen. Das Modell wurde auf 2,192 Szenenpaaren trainiert; Gewichte und Datensatz sind offen. Die Arbeit ist für die SIGGRAPH Asia 2026 vorgesehen. Die Projektseite zeigt ein 104-Megapixel-Panorama aus 23 Bildern.",
   "title": "AnyStitch: Diffusion-Transformer mit offenen Gewichten fügt Fotos aus mehreren Blickwinkeln zu Panoramen zusammen"
  },
+ "n-92a095f1bb": {
+  "summary": "Anthropic hat auf GitHub eine neue Programmiersprache namens Rattle veröffentlicht. Jeder Funktion ist dort ein mathematischer Beweis beigefügt, den Computer prüfen, um zu garantieren, dass die Funktion hält, was sie verspricht; KI-Agenten erzeugen den Code und die Beweise.",
+  "title": "Anthropic veröffentlicht die Programmiersprache Rattle mit formaler Verifikation"
+ },
  "n-92aedf6bb2": {
   "research_notes": "Verwenden Sie den Repository-Installer unter Windows 11 mit einem aktuellen NVIDIA-RTX-Treiber und mindestens 35 GB freiem Speicherplatz. Er erstellt TensorRT-Engines lokal für diese GPU und Laufzeitumgebung; kopieren Sie keine Plan-Dateien zwischen GPU-Modellen oder TensorRT-Versionen.\n\nLaden Sie ein Quellvideo, wählen Sie das Render-Ziel, legen Sie einen kurzen Vorschaubereich fest und prüfen Sie vor dem vollständigen Rendern Original, Restored, Compare (der verschiebbare Wischvergleich) oder Side by side. Die Dokumentation des Erstellers weist Nutzer außerdem darauf hin, in der Vorschau Gesichter, Sommersprossen, Muttermale und andere dauerhafte Merkmale zu prüfen.\n\nFür ein langes Einzelvideo beschreibt die Dokumentation des Erstellers fortsetzbares Rendern, bei dem die Chunk-Länge automatisch oder manuell zwischen 30 Sekunden und 30 Minuten gewählt werden kann und ab dem ersten unvollständigen Chunk erneut versucht wird. Unser Hinweis zur Auslieferung: Prüfen Sie die Dauer der fertigen Datei, die Audiodauer, die Übergänge und das vollständige Dekodieren. Issue #30 meldet zwei abspielbare Chunks, aber ein fehlerhaftes zusammengesetztes Video.\n\nDie Erstellung der TensorRT-Engines sollte Teil der maschinenspezifischen Einrichtung bleiben. Der Installer liefert einen Exporter und Builder, keine portablen Engine-Dateien; setzen Sie eine abgebrochene Einrichtung fort, statt Plan-Dateien eines anderen Rechners zu verschieben.\n\nVerwenden Sie den Job-Ordner unter outputs, um gerenderte Medien, Manifeste und Logs zusammenzuhalten, und öffnen Sie bei Bedarf eine ausgewählte Ausgabe erneut aus dem aktuellen Workspace.\n\nVerwenden Sie die dokumentierten TensorRT-Temporal-Batch-Optionen 5 oder 21 als Anwendungsoptionen und nicht als allgemeinen SeedVR2-Bereich. Der aktuelle Quellcode unterstützt keine universelle Empfehlung für die Batchgröße.\n\nBeschreiben Sie einen Temporal-Batch nicht als Batch-Verarbeitung mehrerer Dateien. Die Issue-Liste zeigte eine offene Anfrage vom 2026-09-02 für mehrere Dateien nacheinander; es wurde kein Nachweis für eine abgeschlossene Warteschlange mit mehreren Dateien gefunden.\n\nSchlägt das TensorRT-Dekodieren nach der Restaurierung fehl, wiederholt der dokumentierte Pfad das Dekodieren gespeicherter Latents über den internen Stable-Decoder. Behandeln Sie dies als Fallback mit anderen Geschwindigkeitseigenschaften und prüfen Sie dann die Ausgabe, statt ein identisches beschleunigtes Ergebnis anzunehmen.\n\nBetrachten Sie das etwa achtminütige Beispiel des Erstellers auf einer RTX 5090 als einzelnen gemeldeten Lauf: 8 Sekunden 360p-Quellmaterial auf 2K mit 7B Sharp FP16. Es enthält nicht genug Laufzeit- und Medieninformationen, um den Durchsatz abzuschätzen oder Hardware auszuwählen.\n\nHalten Sie optionale zusätzliche Filter zurückhaltend und prüfen Sie das Ergebnis in einer Vorschau. Ein Kommentator auf Reddit berichtete, dass zusätzliche Filter sein Ergebnis flackernd gemacht hätten; dies ist ein einzelner Bericht aus der Community, keine bestätigte Ursache und kein allgemeines Preset.",
   "summary": "Das öffentliche Studio-Repository bündelt lokale Vorschau, Vergleich, TensorRT-VAE-Decoding und fortsetzbares Rendern langer Videos rund um eine kompatible SeedVR2-Integration. Die GitHub-Releases-Seite enthält keine Releases, die Batch-Verarbeitung mehrerer Dateien ist nicht verifiziert, und frühe öffentliche Issues umfassen einen Setup-OOM sowie einen gemeldeten Fehler beim Zusammenfügen von Chunks.",
@@ -10572,6 +10641,10 @@
   "summary": "Paintress ist ein 3D-Weltgenerator, der Geometrie als Code erstellt und das Erscheinungsbild separat als 3D-Gaußsche Punkte speichert, sodass wiederbesuchte Bereiche ihre Wände und Möbel beibehalten, anstatt neu aufgebaut zu werden. An einem benutzerdefinierten Expedition-33-Benchmark (11 statische Szenen, 5 Routentypen, 165 Durchläufe pro System) über 10 Systeme und 1.650 Videos behielt Paintress nach einer Minute 52,12 % der Details, während CWM nur 10,91 % behielt. Der Quellcode wurde noch nicht veröffentlicht.",
   "title": "Paintress stellt codebasierten 3D-Weltgenerator vor, der wiederbesuchte Bereiche im Gedächtnis behält"
  },
+ "n-94952b2129": {
+  "summary": "Der Nutzer OBLITERATUS hat das Modell Muse-Glimmer-1.5 mit 30 Milliarden Parametern unter dem Namen OBLITERATED auf Hugging Face veröffentlicht. Das Update ist eine neue Variante des Muse-Glimmer-Projekts und steht zum Download bereit.",
+  "title": "Muse-Glimmer-1.5-30B-OBLITERATED von OBLITERATUS veröffentlicht"
+ },
  "n-94bec6c59b": {
   "research_notes": "Installieren Sie einen unterstützten AMD-GPU-Treiber und nutzen Sie den dokumentierten vLLM-Docker-Pfad oder eine kompatible pip-Umgebung für ROCm.\n\nVerwenden Sie einen MI350-kompatiblen vLLM-Build und ROCm 7.0 oder neuer; MI350 ist in den vLLM-Hardwareanforderungen als gfx950 aufgeführt.\n\nStellen Sie das Modell mit vLLM bereit, legen Sie Speicherauslastung und Parallelität für das Modell fest und validieren Sie anschließend Latenz und Durchsatz bei der Zielpräzision und Batch-Form.\n\nBevorzugen Sie nach Möglichkeit den dokumentierten Docker-Bereitstellungspfad; AMD empfiehlt ihn für vLLM-Serving auf unterstützten GPUs.\n\nBetreiben Sie MI350 mit ROCm 7.0 oder neuer und verwenden Sie den ROCm-spezifischen vLLM-Build; eine generische PyPI-Installation kann inkompatible CUDA-Wheels auswählen.\n\nTesten Sie den vorgesehenen Checkpoint und die Präzision auf der Karte, bevor Sie Kapazitäten festlegen: Ein MI350P-Nutzer stellte in seiner getesteten Konfiguration fest, dass der MXFP4-Pfad deutlich schneller war als ein INT4-W4A16-Pfad.",
   "summary": "AMD dokumentiert die MI350P als PCIe-5.0-x16-Beschleuniger mit 144 GB HBM3E, 128 Compute Units und bis zu 4 TB/s theoretischer Spitzen-Speicherbandbreite.",
@@ -10741,8 +10814,9 @@
   "title": "PixVerse veröffentlicht Animationsmodell V7 mit 60-Sekunden-Clips"
  },
  "n-969430a1e9": {
-  "summary": "Die Hermes-Agent-Mobile-App ergänzt Chat, Sprachmodus, geplante Routinen und die Anbindung an eine selbst gehostete Hermes-Instanz. Neue Mobile-Konten erhalten 7 kostenlose Tage des Cloud-Agenten, einschließlich GPT-6.3 Astra und Claude Fable 5.2. Danach kostet Plus 20 $ über das Portal oder 29,99 $ über den App Store. Die App setzt iOS 26 oder neuer voraus.",
-  "title": "Nous Research veröffentlicht den mobilen Hermes-Agent-Client mit einer 7-Tage-Testphase"
+  "evolution_summary": "Update 2026-12-18: Die App verbindet E-Mail, Slack, Discord und Shopify und erlaubt, den Modellanbieter pro Chat zu wechseln (Nous Portal, ChatGPT, Anthropic, Google oder OpenRouter); die Verbindung zu einem Agenten auf dem eigenen Rechner ist kostenlos, der Cloud-Agent erfordert einen kostenpflichtigen Nous-Portal-Tarif.",
+  "summary": "Die mobile App Hermes Agent ergänzt Chat, Sprachmodus, geplante Routinen und die Verbindung zu einer selbst gehosteten Hermes-Instanz. Neue mobile Konten erhalten 7 kostenlose Tage des Cloud-Agenten, einschließlich GPT-6.3 Astra und Claude Fable 5.2; danach kostet Plus 20 Dollar im Portal oder 29,99 Dollar über den App Store. Die App setzt iOS 26 oder neuer voraus.",
+  "title": "Nous Research startet Hermes-Agent-Mobile-Client mit 7-Tage-Testphase"
  },
  "n-969e5271ff": {
   "summary": "Am 23.03.2026 hat die MonoArt-Entwicklungslinie Links zur Projektwebsite und zum GitHub-Repository erfasst. Dies ist ein datierter öffentlicher Referenzpunkt für das Projekt und den Ort seines Quellcodes; die bereitgestellten Links allein belegen jedoch weder ein bestimmtes Release, ein Ergebnis noch eine technische Fähigkeit.",
@@ -11795,8 +11869,9 @@
   "title": "Retro-Spiel-Köder mit Canary-Schlüsseln lenken KI-Angriffsagenten ab"
  },
  "n-a36c9cdec7": {
-  "summary": "In einem Interview mit Cleo Abram sagte Anthropic-CEO Dario Amodei, das Unternehmen untersage es, ein neu erstelltes Modell 14 Tage lang zur Entwicklung seines Nachfolgers zu verwenden. Anthropic kündigte Genome Gazing an, bei dem Claude genetische Daten analysiert, um Hypothesen zu generieren; Amodei nannte eine Erfolgsquote von 75–80 % bei den experimentellen Tests und Pläne für Fördermittel in Höhe von 100 Mio. $, um diese Hypothesen zu überprüfen. Anthropic beschränkte außerdem die breitere Verfügbarkeit seines Modells Mythos aufgrund von Risiken.",
-  "title": "Dario Amodei im Interview: Anthropics 14-Tage-Regel, Genome Gazing und die Zurückhaltung bei Mythos"
+  "evolution_summary": "Weiter: Er sagte außerdem, Anthropic habe die breitere Verteilung des Modells Mythos aus Risikogründen begrenzt, und Anthropic und OpenAI hätten Ergebnisse gefunden, die auf eine mögliche Schwäche in manchen kryptografischen Systemen hindeuten.",
+  "summary": "In einem Interview mit Cleo Abram sagte Anthropic-Chef Dario Amodei, das Unternehmen untersage es, ein neu erstelltes Modell 14 Tage lang zur Entwicklung seines Nachfolgers zu nutzen. Anthropic kündigte Genome Gazing an, bei dem Claude genetische Daten analysiert, um Hypothesen zu erzeugen; Amodei nannte eine experimentelle Erfolgsquote von 75–80 % und Pläne für 100 Millionen Dollar an Fördermitteln zur Prüfung. Anthropic hat außerdem die breitere Verteilung seines Modells Mythos wegen Risiken begrenzt.",
+  "title": "Dario-Amodei-Interview: Anthropics 14-Tage-Regel, Genome Gazing und Zurückhaltung bei Mythos"
  },
  "n-a38742d6ad": {
   "research_notes": "Strukturieren Sie Software-Engineering-Gruppen in kompakte Teams, die autonome Agenten steuern und validieren, anstatt die Personalstärke für manuelle Programmierung auszuweiten.\n\nVerlagern Sie die Aufgaben der Entwickler weg vom zeilenweisen Schreiben von Implementierungscode hin zum Verwalten, Orchestrieren und Bewerten der Ausgaben künstlicher Intelligenz-Agenten.",
@@ -12841,6 +12916,11 @@
   "summary": "Ein neues Modell namens Helium ist in der Gemini-Web-App und in Antigravity aufgetaucht und ersetzt offenbar Gemini 4 Hydrogen als Basis-Flash-Modell für alltägliche Aufgaben. Die Preise in Google Cloud liegen bei 1,50 $ pro Million Input-Token und 7,50 $ pro Million Output-Token, identisch mit Gemini 4 Hydrogen und 3.8 Flash. Für Batch/Flex gelten 0,75 $ und 3,75 $, für Priority 2,70 $ und 13,50 $. Das Modell akzeptiert Text-, Bild-, Audio- und Videoeingaben und gibt ausschließlich Text aus. Erste Nutzer berichten, dass der zusätzliche Modus mit hohem Reasoning-Aufwand in Antigravity häufig mit Fehlern bei der Agentenausführung scheitert.",
   "title": "Gemini 4 Helium taucht in der Gemini-Web-App und in Antigravity auf und ersetzt offenbar Hydrogen als Basis-Flash-Modell"
  },
+ "n-b333d0e542": {
+  "evolution_summary": "Update 2026-12-20: Fünf Checkpoints und der Datensatz JevAgent-SFT sind jetzt verfügbar.",
+  "summary": "Das Forschungsprojekt JevAgent stellt ein Entscheidungsmodell vor, das Aktionen in einem Durchlauf ohne Chain-of-Thought-Reasoning auswählt und dabei Umgebungszustände wie Android-Bildschirme nutzt. Der auf Expertenschritten trainierte und für das Erledigen von Aufgaben belohnte Agent übertraf führende mobile GUI-Agenten bei den Benchmarks AndroidControl und AndroidWorld. Er belegte in den meisten getesteten BALROG-Spielen den ersten Platz, doch Latenzgewinne wurden nicht quantifiziert.",
+  "title": "JevAgent: Entscheidungsmodell wählt Aktionen ohne explizites Reasoning"
+ },
  "n-b347948b96": {
   "summary": "Am 24.03.2026 hat die Clarity-OMR-Entwicklungslinie ihr GitHub-Repository, die Modellseite auf Hugging Face und eine Demo auf Hugging Face Spaces verlinkt. Das war ein wesentlicher Projektschritt, da Implementierung, Modellzugang und interaktive Demonstration damit in einem datierten Update zusammengeführt wurden.",
   "title": "Clarity-OMR hat seine Code-, Modell- und Demo-Ressourcen verlinkt"
@@ -13187,6 +13267,11 @@
  "n-b78209bd1a": {
   "summary": "Google hat MedGemma 2 veröffentlicht, eine offene Familie von KI-Modellen für medizinische Anwendungen. Die kompakte Version E4B läuft vollständig offline auf Telefonen, Tablets und Laptops, das Modell mit 26 Mrd. Parametern richtet sich an lokale Rechner und Server. In Tests schlug es die Basismodelle Gemma 4 bei vier medizinischen Benchmarks; die klinische Rechengenauigkeit der kompakten Version stieg von 37.9% auf 59.1%. Google positioniert es als Entwicklerwerkzeug, nicht als Ersatz für Ärzte, und Anwendungen, die darauf aufbauen, müssen weiterhin eine behördliche Prüfung bestehen.",
   "title": "Google veröffentlicht die offenen medizinischen KI-Modelle MedGemma 2"
+ },
+ "n-b7935761d4": {
+  "evolution_summary": "Update 2026-12-20: Das Studio steht unter der MIT-Lizenz.",
+  "summary": "Der Agenten-Skill Cinetic v3 wurde als kostenloses Werkzeug für Claude Code und Codex veröffentlicht, um Werbevideos aus Ideen oder Referenzen zu erzeugen. Er liefert lokal gerenderte 1080p-Videos mit 60 FPS, mit Skripten, Animationen, Übergängen und musiksynchronem Schnitt sowie bearbeitbaren Quelldateien.",
+  "title": "Motion-Design-Skill Cinetic v3 kostenlos für Claude Code und Codex veröffentlicht"
  },
  "n-b79dee5163": {
   "summary": "Am 29.05.2026 wurden die Forschungsseite von NVIDIA zu LocateAnything sowie die verlinkte Hugging-Face-Modellseite zu NVIDIA LocateAnything-3B geteilt. Damit markiert dies einen Schritt der öffentlichen Verfügbarkeit von Projekt und Modell in der Entwicklungsgeschichte von LocateAnything.",
@@ -14777,8 +14862,9 @@
   "title": "ComfyUI-OpenPose-Studio-Repository erwähnt"
  },
  "n-cf11fa891d": {
-  "summary": "blender-anything ist ein Plugin für Claude Code, das in zwei Tagen rund 800 GitHub-Sterne gesammelt hat. Aus einem Handyvideo schätzt der Agent für jedes Bild die Kameraposition, legt den Maßstab anhand von Bodenfliesen oder der Türhöhe fest, erzeugt die Geometrie mit einem Python-Skript und gleicht Belichtung und Farbe an. Das Ergebnis sind gewöhnliche Blender-Objekte. Bäume, Wasser, Spiegel und Glas werden noch nicht unterstützt. Voraussetzungen sind Blender 5, ffmpeg und Python sowie zwei Installationsbefehle in Claude Code.",
-  "title": "blender-anything-Plugin rekonstruiert Räume aus Handyvideos als bearbeitbare Blender-Szenen"
+  "evolution_summary": "Weiter: Der Agent schätzt die Kameraposition für jeden Frame, skaliert die Szene anhand von Bodenfliesen oder Türhöhen, erzeugt die Geometrie mit Python und gleicht Belichtung und Farbe an, sodass gewöhnliche bearbeitbare Objekte entstehen; ein detailliertes Zimmer braucht eine Stunde oder mehr.",
+  "summary": "blender-anything ist ein Plugin für Claude Code, das in zwei Tagen rund 800 GitHub-Sterne sammelte. Aus einem Handyvideo schätzt der Agent die Kameraposition jedes Bildes, legt den Maßstab anhand von Bodenfliesen oder Türhöhe fest, erstellt die Geometrie per Python-Skript und gleicht Belichtung und Farbe an, sodass gewöhnliche Blender-Objekte entstehen. Bäume, Wasser, Spiegel und Glas werden noch nicht unterstützt; benötigt werden Blender 5, ffmpeg und Python sowie zwei Installationsbefehle in Claude Code.",
+  "title": "blender-anything-Plugin baut Räume aus Handyvideos als bearbeitbare Blender-Szenen"
  },
  "n-cf19d00e70": {
   "summary": "Am 07.07.2026 hat die ResearchStudio-Entwicklungslinie öffentliche Verweise auf die Projektseite von Microsoft ResearchStudio und auf dessen GitHub-Repository erfasst. Diese datierten Verweise belegen eine öffentliche Projektpräsenz, lassen jedoch weder eine Versionsnummer, einen Funktionsumfang noch einen Launch-Status erkennen.",
@@ -15030,8 +15116,9 @@
   "title": "Öffentliche Projekt-, Modell- und API-Ressourcen zu MiniMax M3 aufgetaucht"
  },
  "n-d2ce3514cc": {
-  "summary": "Seedance 2.6 ist jetzt über eine API verfügbar, mit Clips von bis zu 30 Sekunden. Pro 10 Sekunden in 4K kostet es 19,44 $ bei fal.ai, 10,11 $ bei BytePlus und 4,80 $ bei Higgsfield Ultra; die Standardversion ist je nach Anbieter etwa 6 bis 11 % teurer als Seedance 2.5. Der niedrigste Preis bei Higgsfield gilt nur mit einem jährlichen Ultra-Abo und vollständiger Nutzung der Credits.",
-  "title": "Seedance 2.6 startet in der API mit 30-Sekunden-Clips; Preise bei drei Anbietern im Vergleich"
+  "evolution_summary": "Update 2026-12-21: Das Tool erlaubt es, in einer einzigen Anfrage bis zu 50 Referenzeingaben hochzuladen, darunter Bilder, Videos und Audiodateien.",
+  "summary": "Seedance 2.6 ist jetzt über eine API verfügbar, mit Clips von bis zu 30 Sekunden. Pro 10 Sekunden in 4K kostet es 19,44 Dollar bei fal.ai, 10,11 Dollar bei BytePlus und 4,80 Dollar bei Higgsfield Ultra; die Standardversion ist je nach Anbieter etwa 6–11 % teurer als Seedance 2.5. Der niedrigste Preis bei Higgsfield gilt nur mit einem Jahresabo Ultra und vollständiger Nutzung der Credits.",
+  "title": "Seedance 2.6 ist per API verfügbar: Clips bis 30 Sekunden, Preise von drei Anbietern im Vergleich"
  },
  "n-d2d1faf45a": {
   "summary": "Perplexity hat seine Agentenplattform von der Cloud auf lokale Rechner mit Perplexity Computer erweitert, das auf NVIDIA-beschleunigtem Computing und den NVIDIA Nemotron-Open-Modellen läuft. NVIDIA nutzt die Plattform auch intern, um internes Wissen mit externer Forschung für Feldoperationen, Executive-Strategie, Cookie-Konformität und Operations-Automatisierung zu verknüpfen.",
@@ -16550,8 +16637,9 @@
   "title": "SANA-Video: effiziente 720p-Videosynthese und Upscaling"
  },
  "n-e77eb95caa": {
-  "summary": "OpenAI hat Skydive eingeführt. Damit werden die macOS- und Windows-Apps von ChatGPT schneller bei der Steuerung des Computers, weil die KI einen Live-Videostream des Bildschirms verarbeitet statt einzelner Screenshots. Pro-Nutzende in Europa sind zum Start ausgenommen.",
-  "title": "OpenAI startet Skydive für Computersteuerung per Live-Video in ChatGPT"
+  "evolution_summary": "Update 2026-12-20: Das Tool erledigt OSWorld-2.1-Aufgaben in etwa zwei Minuten statt elf Minuten zuvor oder 96 Minuten für einen Menschen und markiert Aktionen visuell.",
+  "summary": "OpenAI hat Skydive gestartet, das die Computersteuerung in den ChatGPT-Apps für macOS und Windows beschleunigt: Die KI verarbeitet einen Live-Videostream des Bildschirms statt einzelner Screenshots. Nutzer des Pro-Tarifs in Europa sind zum Start ausgenommen.",
+  "title": "OpenAI startet Skydive für Computersteuerung per Livevideo in ChatGPT"
  },
  "n-e789db0a5f": {
   "summary": "MiniMax hat einen technischen Bericht für sein M4-Modell veröffentlicht, das 2,74 Billionen Parameter aufweist, wovon 66 Milliarden aktiv sind. Der Bericht enthält Durchsatz- und Latenzmessungen auf mehreren Chips, darunter Ascend 950DT und GB300, und stellt fest, dass M4 auf Ascend 950DT einen höheren Durchsatz und eine geringere Latenz erreicht als viele kleinere Modelle auf GB300. Die Modellgewichte werden bald veröffentlicht.",

@@ -140,8 +140,9 @@
   "title": "Steelman Labs 发布 Dexter-1 0.8B，用于基于鼠标的计算机操作"
  },
  "n-018b54536a": {
-  "summary": "Comfy Org 发布了 Comfy Tatami，这是其首个自研开放权重模型，用于生成 2K PBR 材质，采用商业友好的 Apache-2.0 许可证。该模型基于 Qwen-Image-Edit-2509 构建并附带五个 LoRA，使用 3,543 份 Quixel Megascans 材质和 2,869 份 MatSynth 材质进行训练。输入纹理或文本提示后，它可输出五张无缝贴图：Base color、Normal、Height、Roughness 和 AO，不包含 Metalness 贴图。此次发布还为 ComfyUI 新增了原生无缝平铺节点和 Texture Generator 应用，项目由 Alexis Rolland 负责领导。",
-  "title": "Comfy Org 发布 Comfy Tatami，一款采用 Apache-2.0 许可证的开放权重 2K PBR 材质模型"
+  "evolution_summary": "更多：该模型尚不能预测金属度贴图，因此该贴图需要手动绘制；在 RTX Spark 上，文本生成材质约需 130 秒。",
+  "summary": "Comfy Org 发布了 Comfy Tatami，这是其首个自研开放权重模型，用于生成 2K PBR 材质，采用商业友好的 Apache-2.0 许可证。该模型基于 Qwen-Image-Edit-2509 并加载了五个 LoRA，训练数据包括 3543 个 Quixel Megascans 材质和 2869 个 MatSynth 材质。它可将纹理或文本提示转换为五张无缝贴图：Base color、Normal、Height、Roughness 和 AO，不包含 Metalness 贴图。此次发布还为 ComfyUI 新增了原生无缝平铺节点和 Texture Generator 应用；项目由 Alexis Rolland 领导。",
+  "title": "Comfy Org 发布 Comfy Tatami，一款基于 Apache-2.0 的开放权重 2K PBR 材质模型"
  },
  "n-019ab0f0aa": {
   "research_notes": "对于开放模型蒸馏，请创建一个已开通计费的 Google Cloud 项目，并启用 Gemini 平台和 Cloud Storage API。\n\n安装 `google-genai`，为所选项目和区域初始化 GenAI 客户端，将 JSONL 训练数据放入 Cloud Storage，并以 GLM 5.2 MaaS 作为教师模型、以受支持的 Qwen 3 或 Gemma 3 作为学生模型，提交 `DISTILLATION` 调优任务。\n\n将生成的模型产物部署到 Gemini 平台端点，或从 Cloud Storage 导出，用于其他部署目标。\n\n对于面向 Chrome 的 HTTPS 站点，检查所提供证书链中的每一份证书是否使用 ECDSA P-256 CA 密钥；并在规定的截止日期前获取并安装替换证书链。\n\n当教师模型在目标任务上明显优于学生模型时使用蒸馏；Google 表示，若学生模型已接近教师模型，或任务是简短检索，收益会较小。\n\n使用带有提示词和标准答案补全的留出验证数据集；仅含提示词的数据可用于训练，因为补全由教师模型提供。\n\n除非需要固定的区域范围，否则通过全局端点启动调优，因为它会选择一个有可用容量的区域，同时只计费一个任务。\n\n将迁移视为证书链任务，与 CA 或托管服务商协调，并在 Chrome 开始显示中间页面警告之前替换受影响的证书链。",
@@ -693,6 +694,10 @@
   "summary": "2026-06-23，一个 BytePlus Ark 推广链接以模型名称标识了 SeedDance 2.5。这是该项目面向公众的一个重要进展步骤，但仅凭带日期的链接，无法确定其发布细节、能力或可用性条款。",
   "title": "SeedDance 2.5 通过 BytePlus Ark 进行了推广"
  },
+ "n-085994b497": {
+  "summary": "Anthropic 发布了 Rattle，这是一门类似 Rust 的编程语言，旨在从数学上证明程序直至机器码层面的正确性。该开源项目目前处于研究预览阶段，不建议用于生产环境。",
+  "title": "Anthropic 发布 Rattle 编程语言"
+ },
  "n-085fe85f0b": {
   "research_notes": "确认您持有符合条件的个人 @gmail.com Google AI Ultra 订阅，而非 Workspace、企业版或较低级别的套餐。\n\n打开七款受支持的第三方编程代理之一：OpenCode、OpenClaw、Hermes Agent、Amp、Pi、omp 或 fx。\n\n在代理的模型提供方设置中选择 Google 账户登录，而不是输入 Gemini API 密钥，然后使用单独的奖励月度配额，从四种受支持的模型中进行选择。\n\n企业部署时，请管理员启用模型，并在公司范围的 Gemini 代理推广中配置团队代理。\n\n请勿将机密或专有的企业代码库通过个人 Google AI Ultra 第三方编程代理试点发送，因为依据免费 Gemini API 条款提交的请求可能被存储并用于模型训练。\n\n不要依赖 AI Ultra 第三方编程代理试点完成需要图像生成、Search grounding 或服务器端 Deep Research 的任务，因为试点期间不支持这些功能。\n\n组织工作流应使用公司范围的 Gemini 代理推广（启用管理员许可的模型和团队代理），而不是个人 @gmail.com 消费版 Ultra 试点登录。",
   "summary": "工程师 Jeff Klingner 在 Google 工作 14 年后公开辞职。他指出，Google 已放弃此前反对开发 AI 武器的立场，并警告说，把 Gemini 研究集中于 AI 辅助编程和递归式自我改进，正在以鲁莽的速度加速 AI 发展。",
@@ -840,8 +845,9 @@
   "title": "Freehand 代理框架在 11 项测试中以一半成本击败开发者框架"
  },
  "n-09ec7ac48f": {
-  "summary": "谷歌发布了 Gemini 4 Helium，这是 Hydrogen 的更新版本，定价为每百万 token 1.5 美元和 7.5 美元，与 Hydrogen 相同。在获得相同结果的情况下，它比 Hydrogen 少用约 40% 的 token，可通过 API、AI Studio、Antigravity 和聊天应用使用。",
-  "title": "谷歌发布 Gemini 4 Helium"
+  "evolution_summary": "更多：该公司称输出 token 减少约 40%，编程成本降低 20–30%，编码速度提高一倍，上下文窗口为 100 万 token，输入/输出定价为每百万 token 1.50/7.50 美元；这些数字尚未经过独立验证。更新 2026-12-19：不过，在一项测试中，虚构答案的比例从 8% 升至 18%。",
+  "summary": "Google 发布了 Gemini 4 Helium，这是 Hydrogen 的更新版本，定价为每百万 token 1.5 美元和 7.5 美元，与 Hydrogen 相同。得到相同结果时，它所消耗的 token 比 Hydrogen 约少 40%；可通过 API、AI Studio、Antigravity 和聊天应用使用。",
+  "title": "Google 发布 Gemini 4 Helium"
  },
  "n-09ee25f7d5": {
   "evolution_summary": "HyDRA 于 2026 年 3 月发布,基于 Wan2.1-T2V-1.3B 架构构建,并引入了 HM-World 数据集,用于训练模型处理复杂的目标重入场景。",
@@ -861,8 +867,9 @@
   "title": "Stream-R1：实时奖励引导的视频蒸馏"
  },
  "n-0a0cbb6799": {
-  "summary": "研究人员推出了 Model Specializer，这是一个智能体系统，领域专家可以通过自然语言，在自有数据上对大语言模型进行专业化改造。该系统会自动完成数据分析、数据划分、指标选择和基线评估，然后将任务分派给监督微调（Supervised Fine-Tuning）或自动提示词优化（Automated Prompt Optimization）。在 5 项主要任务的 50 次运行中，该系统在 76% 的运行中提升了留出集上的表现。其中，开源模型平均提升 11.7 个百分点，基于 API 的模型平均提升 7.5 个百分点。",
-  "title": "Model Specializer：智能体系统让领域专家通过自然语言微调大模型"
+  "evolution_summary": "更新 2026-12-21：在模拟中，整个流程平均耗时不到 1.5 小时；一个独立的审计智能体将错误率从 14.7% 降至 5.3%。",
+  "summary": "研究人员推出了 Model Specializer，这是一个智能体系统，可让领域专家通过自然语言将 LLM 专门化到自己的数据上。它会自动完成数据分析、分区、指标选择和基线评估，然后再转入监督微调（Supervised Fine-Tuning）或自动提示优化（Automated Prompt Optimization）。在 5 项主要任务的 50 次运行中，其在留出数据上的表现在 76% 的运行中有所提升：开源模型平均提高 11.7 个百分点，API 模型平均提高 7.5 个百分点。",
+  "title": "Model Specializer：让领域专家用自然语言专门化 LLM 的智能体系统"
  },
  "n-0a10e2d7a6": {
   "research_notes": "安装该扩展并同时安装 Drama 3 依赖；只有在需要完整的口型同步工作流时，才安装两个 H3 扩展及口型同步依赖。\n\n若进行带口型同步的词语替换，加载 `workflow_infill_video.json`；若要保留原始视频流，则加载 `workflows/workflow_video_audio_only.json`。\n\n加载视频并转写，在 Word Editor 中查找并替换词语，必要时在 Timeline 中调整所选短语的边界。\n\n若要口型同步，设置所选说话人的中心坐标并运行 Replace；从 `output/Drama3_T8/` 中取回 MP4 和 FLAC 文件。\n\n使用 H3 口型同步时，被替换的短语内应是单一说话人镜头，且没有突兀的剪切。\n\n优先使用 1.0-3.5 秒、音节数相近的替换；若在较长的独白中编辑，则使用 Word context 并保留前后 1–3 秒的上下文。\n\n对于连续的大型 H3 任务，应在任务之间卸载模型，或在处理一两个大型片段后重启 ComfyUI，以降低分块 VAE 显存不足的风险。",
@@ -1073,7 +1080,8 @@
   "title": "OpenAI 就未发布设备供应商问题对 Apple 提出反诉"
  },
  "n-0cf395c37a": {
-  "summary": "Anthropic 通过其 Claude Conjectures 项目发布了数百条由 AI 智能体生成的生物学假设，并为测试这些假设的研究人员提供 $120,000 的奖励。这些智能体会梳理科学论文和原始数据，并分析长达 64,000 个字母的 DNA 片段。",
+  "evolution_summary": "更新 2026-12-18：Anthropic 发布了 270 条由自主运行的 Claude 智能体集群生成的生物学假设，并宣布为使用活体生物的实验室提供 1 亿美元资助，用于验证这些假设。申请将于一月开放；每位入选的科学家将获得 12 万美元现金和 10 万美元的 Claude token，用于验证一条假设。",
+  "summary": "Anthropic 作为 Claude Conjectures 项目的一部分，发布了数百条由 AI 智能体生成的生物学假设，并向研究人员提供 12 万美元用于验证。智能体会梳理科学论文和原始数据，并分析长达 6.4 万个字母的 DNA 片段。",
   "title": "Anthropic 发布数百条由 AI 生成的生物学假设"
  },
  "n-0cf72eb861": {
@@ -1404,8 +1412,9 @@
   "title": "Muse 的 ComfyUI 代码仓库已被链接"
  },
  "n-11b58f0817": {
-  "summary": "OpenAI 推出 GPT-Live-1.2，为 ChatGPT 和 OpenAI API 增加全双工视频功能。该模型可以在倾听用户的同时查看其分享的内容，并实时作出回应。",
-  "title": "OpenAI 推出支持全双工视频的 GPT-Live-1.2"
+  "evolution_summary": "更多：该功能面向 iOS 和 Android 上的 Plus 及以上订阅用户，免费用户则获得较轻量的语音模型 Quip。更新 2026-12-22：此次更新加入了移动端屏幕共享，用户语音库扩展到 11 种语言的 41 种声音，API 中提供 40 种，并新增 speech_eagerness 参数。",
+  "summary": "OpenAI 推出了 GPT-Live-1.2，为 ChatGPT 和 OpenAI API 增加了全双工视频功能。该模型在倾听的同时可以看到用户分享的内容，并能实时作出回应。",
+  "title": "OpenAI 发布支持全双工视频的 GPT-Live-1.2"
  },
  "n-11ce5b3952": {
   "research_notes": "打开公开项目页面，播放视听样例，并在判断其短片段表现是否符合任务需求之前，先检查所展示的提示词。\n\n阅读论文，将所提出的输入模式（文本、首帧/尾帧，或微调后的参考素材）与预期工作流程相匹配。\n\n在安排本地或生产环境推理之前，请先查看项目页面是否提供已发布的模型链接；目前该页面将模型标注为即将推出。\n\n请将速度数据视为基于 GB200、特定分辨率和特定部署方式的测量结果，并区分 14.7 秒的 8 步基线配置与 9.0 秒的 Sol-Engine/MXFP8/tiny-decoder 配置。\n\n在今后准备提示词时，请将画面、声音和音乐分开描述，因为所报告的文本编码器正是为读取这些较长的提示词组成部分而设计的。\n\n评估预览版质量时，应在提示词和硬件保持一致的前提下，与预期的替代方案进行比较，而不应将报告的基准测试数值视为通用的质量排名。",
@@ -1619,6 +1628,10 @@
   "research_notes": "在安装 vLLM 之前，请先选择支持加速器的安装方式，并创建独立的 Python 环境。\n\n离线使用时，通过 Python API 加载受支持的模型，并提交一批提示词。\n\n在线使用时，启动文档中说明的 OpenAI-compatible 服务器，并使用对应的客户端 API 端点。\n\n部署时，请固定发布镜像或 wheel 的版本，而不是依赖未带版本号的产物。\n\n安装路径应与目标加速器相匹配。vLLM 文档分别列出了 NVIDIA CUDA、AMD ROCm、Intel XPU、Apple Silicon、CPU 和插件的安装路径。\n\n如果启动延迟很重要，可以在较新的 NVIDIA GPU 上预先下载编译好的内核，否则 vLLM 可能会在启动期间下载并编译它们。\n\n请将 runner、缓存和环境变量的变更视为升级工作：v0.30.0 移除了此前已弃用的环境变量，并修改了多个服务接口。",
   "summary": "此次稳定版发布将 Model Runner V2 设为默认，并新增了模型、缓存和投机解码（speculative decoding）方面的工作。",
   "title": "vLLM v0.29.0 将 Model Runner V2 设为默认"
+ },
+ "n-1504660061": {
+  "summary": "Anthropic 在 GitHub 上公开了一门名为 Rattle 的新编程语言的源代码。该语言为每个函数附上计算机可验证的数学证明：人类阅读简短的承诺，而 AI 智能体借助提供的技能生成证明。",
+  "title": "Anthropic 在 GitHub 上发布带形式化验证的 Rattle 语言"
  },
  "n-150e0f04c8": {
   "summary": "Google 发布 Gemini 4 Neon，定位介于 Carbon 与 Hydrogen 之间，重点在编程、分析、长任务和工具使用。它可在 1M 词元上下文中处理表格、PDF、图表、音频和视频，支持多文件代码修复，并可在 Antigravity 中管理 Hydrogen 智能体，提供四档推理级别。该模型在 Gemini 中面向 Pro 和 Ultra 订阅用户开放。",
@@ -2412,6 +2425,10 @@
   "summary": "Fish Audio 发布了 Realtime1-Mini，这是一款语音模型，可直接接收通话音频而无需单独的语音识别步骤，决定如何回应、调用工具，并以语音作答。该模型总参数量为 35B，每个 token 激活参数为 3B，上下文长度为 262,144 个 token；API 定价为每小时对话 1.20 美元，比其所引用的得分更高的模型（每小时 4.15–4.80 美元）便宜至少 3.5 倍。该 API 与 OpenAI Realtime 兼容，支持 8 kHz G.711 和 16-bit PCM 电话音频。",
   "title": "Fish Audio 发布 Realtime1-Mini：可直接收听通话音频的电话语音模型"
  },
+ "n-20543c6914": {
+  "summary": "Anthropic 发布了 Rattle，这是一门类似 Rust 的编程语言，旨在从数学上证明程序直至机器码层面的正确性。该开源项目目前处于研究预览阶段，不建议用于生产环境。",
+  "title": "Anthropic 发布 Rattle 编程语言"
+ },
  "n-205d49d4ac": {
   "summary": "Anthropic 发布了一份研究报告，基于对 58 家美国公司的 66 次访谈以及约 300 个 AI 部署案例。三分之二的公司表示招聘减少，而由自动化直接导致的裁员仅记录到两起。报告还涉及以「氛围编码」开发的应用取代部分 SaaS、瓶颈转向代码审查与决策，以及岗位职责合并。",
   "title": "Anthropic 研究 58 家美国公司：AI 对招聘的放缓影响大于裁员"
@@ -2470,8 +2487,9 @@
   "title": "CanAI 开源本地画布工作室发布，集成 fal.ai"
  },
  "n-217a81a637": {
-  "summary": "Humanoit 是一款基于浏览器的 3D 角色编辑器，现已以 MIT 许可证开源，编辑器及其本地 Companion 源代码均已发布在 GitHub 上。该编辑器集成了身体与面部塑形、头发造型以及基于 2D 版型的服装模拟功能，底层采用 Three.js 0.181.2、React 19 和 WebAssembly 求解器构建。它内置了一个 stdio MCP 服务器，使 AI 智能体能够调节滑块、渲染视图，并导出 GLB、OBJ、CSV 和 PNG 格式文件。该项目在发布后不久便获得了超过 1,500 个 GitHub Star。",
-  "title": "Humanoit：开源 MIT 浏览器 3D 角色编辑器，内置面向 AI 智能体的 MCP 服务器"
+  "evolution_summary": "更新 2026-12-19：它运行于 Three.js、React 和 WebAssembly 之上，需要运行在 Node.js 22.12+ 上的本地 Companion；首次启动时会下载约 186MB 资源，且无需 AI 账户。",
+  "summary": "Humanoit 是一款基于浏览器的 3D 角色编辑器，现以 MIT 许可证开源，编辑器及其本地 Companion 的源代码已发布在 GitHub 上。该编辑器集身体与面部塑形、头发造型以及基于 2D 版型的服装模拟于一体，基于 Three.js 0.181.2、React 19 和 WebAssembly 求解器构建。内置的 stdio MCP 服务器使 AI 智能体能够调整滑块、渲染视图，并导出 GLB、OBJ、CSV 和 PNG 文件；项目发布后不久便获得了超过 1500 颗 GitHub 星标。",
+  "title": "Humanoit：MIT 开源的浏览器 3D 角色编辑器，附带面向 AI 智能体的 MCP 服务器"
  },
  "n-21916d09c0": {
   "research_notes": "确认您持有符合条件的个人 @gmail.com Google AI Ultra 订阅，而非 Workspace、企业版或较低级别的套餐。\n\n打开七款受支持的第三方编程代理之一：OpenCode、OpenClaw、Hermes Agent、Amp、Pi、omp 或 fx。\n\n在代理的模型提供方设置中选择 Google 账户登录，而不是输入 Gemini API 密钥，然后使用单独的奖励月度配额，从四种受支持的模型中进行选择。\n\n企业部署时，请管理员启用模型，并在公司范围的 Gemini 代理推广中配置团队代理。\n\n请勿将机密或专有的企业代码库通过个人 Google AI Ultra 第三方编程代理试点发送，因为依据免费 Gemini API 条款提交的请求可能被存储并用于模型训练。\n\n不要依赖 AI Ultra 第三方编程代理试点完成需要图像生成、Search grounding 或服务器端 Deep Research 的任务，因为试点期间不支持这些功能。\n\n组织工作流应使用公司范围的 Gemini 代理推广（启用管理员许可的模型和团队代理），而不是个人 @gmail.com 消费版 Ultra 试点登录。",
@@ -2683,7 +2701,8 @@
   "title": "腾讯发布 HY-MT3 翻译模型，覆盖 102 种语言"
  },
  "n-246bb82f80": {
-  "summary": "Mistral 发布了 Nano 和 Flash 两款开放权重的多模态智能体模型，面向编程和复杂任务，并与 NVIDIA 及 Nemotron Coalition 合作推出。Nano 总参数量为 95B，激活参数为 7B，可在单块 Hopper GPU 上运行；Flash 总参数量为 422B，激活参数为 24B，在 AA Intelligence Index 上得分 40.4，而 Nano 为 35.6。模型权重采用 MXFP4 格式，可在 OpenRouter、Hugging Face 和 Mistral Vibe 上获取，许可证为 Mistral Ecosystem Open-Weight 5。",
+  "evolution_summary": "更多：标价为 Nano 每百万输入/输出 0.105/0.30 美元，Flash 为 0.21/0.60 美元。Nano 总参数 95.2B（激活 6.7B），权重 63.4GB，设计为可在单张 H100 或 H200 上运行；Flash 总参数 422.1B（激活 24.1B），权重 258.3GB，需要多处理器配置。两者都是稀疏 MoE 模型，上下文窗口为 100 万 token，每次请求最多生成 26.2 万 token，支持文本和图像输入，采用 MXFP4 权重，由 Mistral 与 NVIDIA 在 Nemotron Coalition 框架下合作开发。",
+  "summary": "Mistral 与 NVIDIA 及 Nemotron Coalition 共同发布了 Nano 和 Flash 两款开放权重的多模态智能体模型，面向编程和复杂任务。Nano 总参数 950 亿，激活参数 70 亿，可在单张 Hopper GPU 上运行；Flash 总参数 4220 亿，激活参数 240 亿，在 AA Intelligence Index 上得分 40.4，高于 Nano 的 35.6。MXFP4 权重可在 OpenRouter、Hugging Face 和 Mistral Vibe 上获取，许可证为 Mistral Ecosystem Open-Weight 5。",
   "title": "Mistral 发布开放权重的 Mistral 5 Nano 和 Flash 智能体模型"
  },
  "n-24713ea1b4": {
@@ -2923,8 +2942,9 @@
   "title": "OpenRouter 报告：2026 年智能体流量占比达 79%，开源模型占 78%"
  },
  "n-2853fdb6d3": {
-  "summary": "Meta发布了Muse Glimmer 1.5，这是一个拥有300亿参数的模型，采用Apache 2.0许可证开放权重。它支持最长100万token的上下文窗口和视频处理，并附带muse-inference，这是一个用于在本地运行该模型的开源软件包。Hugging Face上也提供了GGUF格式版本。",
-  "title": "Muse Glimmer 1.5：30B开放权重模型，支持1M token上下文与视频输入"
+  "evolution_summary": "更多：在相同模型规模下，上下文窗口从 128K 增至 100 万 token；基准分数在 DeepSWE v1.1 上从 4.4 升至 74.1，在 AutomationBench 上从 6.8 升至 65.0，不过 1.5 是以 xhigh 推理模式测试的，1.0 则是 high。Unsloth 的 4 位版本在磁盘上占用 15.69GB，短对话建议配备约 17GB 的内存加显存。更新 2026-12-20：该模型支持图像和视频，上下文窗口为 100 万 token，在智能体和代码测试中优于 Qwen3.8-27B 和 Qwen4-35B-A3B。",
+  "summary": "Meta 发布了 Muse Glimmer 1.5，这是一款采用 Apache 2.0 许可证、开放权重的 300 亿参数模型。它支持最长 100 万 token 的上下文窗口和视频处理，并附带 muse-inference——一个用于在本地运行该模型的开源包。Hugging Face 上也提供 GGUF 版本。",
+  "title": "Muse Glimmer 1.5：开放权重的 300 亿参数模型，支持 100 万 token 上下文和视频输入"
  },
  "n-286154962f": {
   "summary": "2026年6月4日，Arena.ai 链接了一篇与 Agent Mode 相关的博客页面及其 agent 产品页面。这些带日期的链接表明围绕某项 agent 能力存在一个开发步骤，但现有证据并未确定其具体功能、发布状态或适用范围。",
@@ -3001,7 +3021,8 @@
   "title": "Muse Glimmer 1.5 30B 本地模型更新，上下文达 1M 词元"
  },
  "n-290a80f6b9": {
-  "summary": "Anthropic 将阻止 Claude 协助处理与 LLM 预训练相关的请求，包括数据准备、分词器和架构工作、优化器开发以及扩展实验，从下一代 Opus 模型开始生效。该限制适用于所有模型规模，此类请求将被转交给较旧的 Claude 版本，强化学习之后也可能受到影响。从 Fable 5.2 开始，模型还将被训练为限制其对 AI 研究的知识储备。",
+  "evolution_summary": "更多：大多数强化学习和内核任务仍将获得支持，但未来的模型也可能限制强化学习；内部研究模型不在此限。公司声明的目标是防止公开的 Claude 版本在 AI 研究方面显著超过 Claude Opus 5.5。更新 2026-12-21：该决定在 X 上引发了 #declaude 运动，并遭到 Yann LeCun、Emad Mostak 和 NVIDIA 的批评。作为回应，GitHub 上发布了 MIT + NO CLAUDE 许可证，获得了 1.8 万颗星。",
+  "summary": "Anthropic 将从下一代 Opus 模型开始，阻止与 LLM 预训练相关的 Claude 请求，包括数据准备、分词器与架构工作、优化器开发以及扩展实验。无论模型规模大小，该限制均适用；此类请求会被转交给较早版本的 Claude，强化学习之后也可能受到影响。从 Fable 5.2 开始，模型还会经过训练，以限制其对 AI 研究的了解。",
   "title": "Anthropic 将从下一代 Opus 模型起阻止 Claude 协助 LLM 预训练"
  },
  "n-290da0807c": {
@@ -3125,8 +3146,9 @@
   "title": "Mistral Small 4 119B 2603 Eagle 仓库已在 Hugging Face 上建立链接"
  },
  "n-2b1aa7d384": {
-  "summary": "研究人员提出了 SoundReactor，这是首个面向逐帧流式视频到音频生成的基线模型。它采用仅解码器的因果 Transformer，并在连续音频潜变量上使用扩散头。在单张 H100 上处理 480p 视频时，SoundReactor-ECT 在 NFE=1 下的端到端逐帧延迟为 26.3 毫秒，在 NFE=4 下为 31.5 毫秒，同时音频质量有所提升。",
-  "title": "SoundReactor 从流式视频逐帧生成音频"
+  "evolution_summary": "更多：索尼发布了 SoundReactor，这是一个视频到音频系统，它在每一帧到达时即进行处理，无需向前看，并能生成同步的 48 kHz 立体声音频。",
+  "summary": "研究人员推出了 SoundReactor，它被称为首个面向流式视频、以帧为单位生成音频的基线模型。它采用仅解码器的因果 Transformer，并在连续音频潜变量上使用扩散头；在单张 H100 上处理 480p 视频时，SoundReactor-ECT 在 NFE=1 时的端到端每帧延迟为 26.3 毫秒，在 NFE=4 时为 31.5 毫秒，同时音频质量有所提升。",
+  "title": "SoundReactor 从流式视频中逐帧生成音频"
  },
  "n-2b2be6904b": {
   "summary": "LongCat-AudioDiT2 是一个完全无监督的后训练框架，适用于自回归和非自回归扩散 TTS，结合了面向扩散的强化学习、分布匹配蒸馏（Distribution Matching Distillation）、Self-Forcing 和 LoRA。蒸馏带来 7 倍到 20 倍的加速，而集成 RL 可缓解蒸馏通常带来的性能下降。模型权重、训练代码和推理代码将公开发布。",
@@ -3196,8 +3218,9 @@
   "title": "斯坦福提出 Plato's Key，用于在 LLM 之间传递内部模型状态"
  },
  "n-2c1ebad2df": {
-  "summary": "谷歌推出了 Gemini Live 1 和 Gemini Live Duplex 1 两款语音模型。Gemini Live 1 是一款语音智能体模型，支持 70 多种语言和 2,000 多种声音；Gemini Live Duplex 1 是其首款全双工模型，可同时聆听、说话，并通过摄像头或屏幕观看画面，还支持被用户打断。在 Artificial Analysis Speech-to-Speech 榜单上，Duplex 1 排名第一，Live 1 排名第三。两款模型均支持上下文缓存，缓存部分享 95% 的折扣，已在 Google AI Studio 和 API 中提供；Live 1 同时开始在 Gemini 移动应用中推出。",
-  "title": "谷歌发布 Gemini Live 1 和 Gemini Live Duplex 1 语音模型"
+  "evolution_summary": "更多：Google 将 Gemini Live 1 作为面向生产环境语音智能体的正式发布语音对语音模型推出，支持 70 多种语言和 2000 多种声音；在 Sierra Tau-Bench 3.0 Voice 上，它的得分从 79.2% 提升至 88.0%。此外还发布了 Gemini Live Duplex 1，这是一款可同时观看、倾听和说话的全双工模型，在活跃会话中每分钟音频收费 0.09 美元，含视频时每分钟 0.105 美元，推理 token 另按每百万输入 1.50 美元、每百万输出 7.50 美元单独计费。",
+  "summary": "Google 推出了 Gemini Live 1，这是一款支持 70 多种语言、2000 多种声音的语音智能体模型；同时推出了其首款全双工模型 Gemini Live Duplex 1，它可以同时倾听、说话并观看摄像头或屏幕内容，还能打断对方。在 Artificial Analysis Speech-to-Speech 排名中，Duplex 1 位列第一，Live 1 位列第三；两者均支持 95% 折扣的上下文缓存，可在 Google AI Studio 和 API 中使用，Live 1 还将推送到 Gemini 移动应用。",
+  "title": "Google 发布语音模型 Gemini Live 1 和 Gemini Live Duplex 1"
  },
  "n-2c2b6483ad": {
   "research_notes": "在 Google AI Studio 或 Google Cloud 中启用访问权限，并安装 google-genai SDK。\n\n以 gemini-decision-2 为目标模型，并在单次预填充（prefill）过程中提供最多 256,000 个 token 的共享上下文，可包含文本、图像、音频、视频或 PDF。\n\n为请求附加一个或多个带类型的问题，可选类型包括 noul（是/否）、choice（2 至 255 个选项）和 score（有序评分标准）。模型会直接返回经过校准的概率，且无需输出任何 token。\n\n可针对同一份共享多模态输入批量提交多个相关决策问题（每次请求最多 1,000 个），以摊销预填充成本。\n\n对于后端路由、分类以及行动前的智能体安全门控，应优先使用 gemini-decision-2，而不是生成式对话模型，以避免 JSON 解析失败和 token 流式输出带来的延迟。\n\n问题类型应与任务匹配：noul 适用于 0 到 1 的二元概率，choice 适用于 2 至 255 个互斥标签，score 适用于需要感知分布离散度置信度的有序评分标准。",
@@ -3950,8 +3973,9 @@
   "title": "vLLM v0.30.0 新增持久化权重缓存与 KV 相关功能"
  },
  "n-36e8e51c81": {
-  "summary": "Mago Studio v0.23.0 新增生成器：输入一个想法或粘贴脚本，即可生成最长 30 秒的视频故事，自动编写脚本、挑选角色，并可在云端或本地渲染。用户可以通过聊天在生成过程中调整或隐藏场景、添加角色、更改风格并编辑内容。本版本还新增独立的 text2img、img2img、ref2va，以及 Pika Flex 2/4/8 步 LoRA 支持，并修复了本地 Qwen 的问题。云端用户可获得 2000 免费积分，GPT Image 2.5 图像生成、所有 LLM 调用以及 minimax 预览免费。",
-  "title": "Mago Studio v0.23.0 新增 AI 视频故事生成器，支持本地与云端渲染"
+  "evolution_summary": "更新 2026-12-21：此次更新在规划阶段使用本地 Qwen 模型，在用户电脑上的渲染使用 MiniMaxH3，无需登录账户。",
+  "summary": "Mago Studio v0.23.0 新增一个生成器，可将一个想法或粘贴的剧本转换为最长 30 秒的视频故事：它会编写剧本、分配角色，并在云端或本地完成渲染。用户可以重新排列或隐藏场景，添加角色，更改风格，并在生成过程中通过聊天进行编辑。此版本还新增了独立的 text2img、img2img 和 ref2va 功能，支持 2/4/8 步的 Pika Flex LoRA，并修复了本地 Qwen 的问题；云端用户可获得 2000 个免费积分，GPT Image 2.5 图像生成、所有 LLM 调用和 minimax 预览均免费。",
+  "title": "Mago Studio v0.23.0 新增 AI 视频故事生成器，支持本地和云端渲染"
  },
  "n-36e9bae8ed": {
   "evolution_summary": "该系列分支出 MiniCPM-o，用于实时全模态交互（音频/视频）；而 V 系列则专注于边缘效率，具备高分辨率 OCR 和先进的视频 token 压缩能力。",
@@ -4112,8 +4136,9 @@
   "title": "加州公布两项 AI 法案：ASSURE Act 与 Keeping Human Control of AI Act"
  },
  "n-38d887ceb0": {
-  "summary": "AGSoft 发布了其 Kandinsky Image SR Upscale 工具的 v1.1.0 版本，将 INT8 权重以 Q8_0 格式存储在显存中，使空闲时的显存占用从约 10.5 GB 降至 6.6 GB，放大速度提升约 30%，从而使 8 GB 显卡可以运行。此次更新新增了可选分块尺寸的分块 VAE，将去噪控件更名为 Variations (seed)，并加入内置的 Hugging Face 模型下载器、剪贴板支持、扩展的图像格式支持以及日志功能。此外，CPU 版本由 AVX-512 改为 AVX2，并修复了在其他 CPU 上的崩溃问题、俄语字符串损坏问题以及启动死锁问题。",
-  "title": "AGSoft Kandinsky Image SR Upscale v1.1.0 发布，支持 8 GB 显存"
+  "evolution_summary": "更多：在 RTX 5080 上，将 752×752 放大到 3008×3008（4 倍）的耗时和显存占用从 31.2 秒、15.9GB 降至 22.0 秒、6.8GB 显存。",
+  "summary": "AGSoft 发布了其 Kandinsky Image SR Upscale 工具的 v1.1.0：INT8 权重以 Q8_0 格式存储在显存中，使空闲时的占用从约 10.5GB 降至 6.6GB，放大速度提高约 30%，从而让 8GB 显卡也能胜任。此次更新新增可选瓦片尺寸的分块 VAE，将降噪控制重命名为 Variations (seed)，并新增内置的 Hugging Face 模型下载器、剪贴板支持、扩展的图像格式支持和日志功能。CPU 版本改用 AVX2 而非 AVX-512，并修复了其他 CPU 上的崩溃、俄语字符串损坏以及启动死锁问题。",
+  "title": "AGSoft Kandinsky Image SR Upscale v1.1.0 发布，支持 8GB 显存"
  },
  "n-38e1500c66": {
   "summary": "2026 年 6 月 7 日，TripoSplat 通过其研究页面、开源代码仓库、模型检查点、交互式演示以及 ComfyUI 工作流模板被陆续推出。这些资源共同使该项目可供技术研究，并支持从图像到高斯溅射（Gaussian splat）的实验。",
@@ -4344,6 +4369,10 @@
   "summary": "研究人员推出了 Dust，这是一个由 2B 至 9B 参数开源模型组成的系列，它们以 Sand3D（一种紧凑的 Python 类语言）程序的形式生成 3D 资产。这些模型先在一份已公开的、包含 110,000 多个工业、硬表面和有机类资产的记录上进行微调，随后通过强化学习训练。在三个 3D 生成基准测试中，9B 模型的刚性 F1 得分超过了所有参与评估的开源模型，包括一个 2.8T 参数的混合专家模型。",
   "title": "Dust：2B 至 9B 开源模型以 Sand3D 代码生成 3D 资产，训练数据超过 110,000 个资产"
  },
+ "n-3c1f84492c": {
+  "summary": "Anthropic 开设了内部分子生物学实验室，并限制外部用户在这些领域的研究中使用其模型。其内部 AI 生成了 270 个潜在的生物学突破方向；公司向科研团队提供 12 万美元的资助，用于进行实验验证。",
+  "title": "Anthropic 开设分子生物学实验室，并提供资助以测试其内部模型"
+ },
  "n-3c396d5711": {
   "summary": "Google Antigravity AI编程工具中的一个漏洞，导致其后台任务日志每秒重写整个文件，而不是追加新行，即使仅有几个字节发生变化。一位开发者报告称，从一个25 MB的日志文件在3.5小时内写入了287 GB数据；另一位开发者报告称，其SSD在几个月内损耗了20%的寿命，Antigravity相关进程总计写入210 TB。该漏洞已在Linux和macOS上复现，包括最新版Antigravity CLI 1.5.30。",
   "title": "Google Antigravity漏洞导致日志每秒重写整个文件，加速SSD磨损"
@@ -4395,6 +4424,11 @@
  "n-3d5781a289": {
   "summary": "NVIDIA 与 AWS 宣布，搭载 NVIDIA Vera Rubin 平台的 Amazon EC2 P7 UltraServer 和实例（包括 Vera Rubin NVL72 系统）现已全面可用。这些系统面向模型训练、推理和智能体 AI 工作负载。",
   "title": "NVIDIA Vera Rubin 在 Amazon EC2 上全面可用"
+ },
+ "n-3d5fa8709b": {
+  "evolution_summary": "更新 2026-12-20：该系统参数量为 1.558 亿，在公开基准上优于基线模型，音质更好，声源之间的串扰也更少。S 和 M 两个版本的代码与检查点现已发布。",
+  "summary": "研究人员推出了 DeFormer，这一模型可将立体声音乐录音分离为 12 个乐器组音轨，而非常见的四个。在其保留的测试集上，DeFormer 在所有目标上的平均 cSDR 达到 6.59 dB，比重新训练的基线模型高出 1.06 dB。",
+  "title": "DeFormer：可将音乐分离为 12 个乐器音轨的音源分离模型"
  },
  "n-3d6334cbaa": {
   "summary": "Google 在其 demolab GitHub 仓库中发布了一个现成的技能 nano-banana-parallax，用于在网站上创建视差滚动效果。Nano Banana 3 将背景和物体生成在不同图层上，它们会随页面滚动以不同速度移动；该技能可通过 npx skills add google-gemini/demolab --skill nano-banana-parallax 安装。",
@@ -4683,8 +4717,9 @@
   "title": "ACE Music 发布开源 V1 Flash 歌曲生成模型，8 GB 显存即可运行，并支持 ComfyUI"
  },
  "n-40d43d94a3": {
-  "summary": "一名20岁的斯坦福大学学生使用GPT-6.3 Astra，根据2019年在这位金融家岛屿上拍摄的109张照片，复原了与爱泼斯坦案相关的182份被碎纸机粉碎的文件。模型事先未获得关于文件内容的背景信息或提示，而经验丰富的FBI探员此前未能拼合这些碎片，该模型却成功完成了复原。",
-  "title": "GPT-6.3 Astra 在无背景信息的情况下，依据109张照片复原了爱泼斯坦案中182份被粉碎的文件"
+  "evolution_summary": "更多：Thijs 是一名 20 岁的斯坦福学生，此前曾在 OpenAI 从事机器人研究，他表示 GPT-6.3 Astra 复原了爱泼斯坦案中 182 份碎纸文件，约占档案的 86%。",
+  "summary": "一名 20 岁的斯坦福学生使用 GPT-6.3 Astra，依据 2019 年在这位金融家岛上拍摄的 109 张照片，复原了爱泼斯坦案中 182 份被撕碎的文件。模型没有获得任何前置上下文，也没有关于文件内容的提示；复原工作成功了，而经验丰富的 FBI 特工此前未能将这些碎片拼合起来。",
+  "title": "GPT-6.3 Astra 仅凭 109 张照片、无需任何上下文，复原了爱泼斯坦案中 182 份碎纸文件"
  },
  "n-40f1573a5d": {
   "evolution_summary": "Map2World 基于 TRELLIS 资产生成器构建，从物体级合成演进到城市级世界生成，并支持任意分割图以及高分辨率细节增强。",
@@ -4861,8 +4896,9 @@
   "title": "Surogate 3.7 35B-A3B：可本地部署、上下文达 1M词元 的智能体模型"
  },
  "n-42d176aa64": {
-  "summary": "Superheat 推出一款热水器，内置两块 RTX 4090 显卡、一颗 Ryzen 9 9950X3D 处理器、128 GB DDR5 内存和 6.5 TB 固态硬盘。液冷系统将 GPU 产生的热量传递至一个 189 升的水箱，使水温最高可达 60 °C。用户可以运行自己的神经网络，也可以出租算力，开发者预计每月收益可达 600 美元。",
-  "title": "Superheat 推出内置两块 RTX 4090 显卡的热水器，可运行神经网络"
+  "evolution_summary": "更多：该设备还提供每月 800 美元的出租服务。",
+  "summary": "Superheat 推出了一款热水器，内置两块 RTX 4090 显卡、一颗 Ryzen 9 9950X3D 处理器、128GB DDR5 内存和 6.5TB SSD。液冷系统将 GPU 产生的热量传递到 189 升的水箱中，最高可将水加热至 60°C。用户可以运行自己的神经网络，也可以出租算力；开发者估计每月收入最高可达 600 美元。",
+  "title": "Superheat 推出搭载两块 RTX 4090 GPU 的热水器，可运行神经网络"
  },
  "n-42e50a85ea": {
   "summary": "LlamaIndex 发布了 OCRia-nano-1，这是一款可在 CPU 上运行的文档解析器，拥有 8.1M 参数，输出 Markdown、带块坐标的 JSON 或纯文本。它在单核上处理一页需 426 ms，在 16 核上达到每秒 27.8 页，速度是 Tesseract 的两倍。权重采用修改版 Open RAIL-M 许可证，配套工具 LiteParse 采用 Apache 2.0 许可证，该模型由较大的 OCRia-1 蒸馏而来。",
@@ -5030,8 +5066,9 @@
   "title": "Google 让 AI Ultra 订阅无需 API 密钥即可接入外部编程工具"
  },
  "n-45588f492f": {
-  "summary": "Anthropic 发布了 Rattle，一种专为 LLM 编写的软件设计的编程语言，其编译器本身也用 Rattle 编写。该公司称，调试构建速度比 Rust 快最多 10 倍，从代码编辑到生成新可执行文件的时间不到 100 毫秒。Anthropic 还构建了一个用于代码验证的 x86 处理器数学模型，并借助它在 Linux 中运行 Linux，随后又运行了 DOOM。",
-  "title": "Anthropic 推出 Rattle，一种为 LLM 编写代码而设计的编程语言"
+  "evolution_summary": "更新 2026-12-19：该演示包括一个经过验证、速度快于 libdeflate 的解压库，以及一个经过验证的简单语言编译器；该项目是研究原型，已不再积极开发，也未经过安全审计。Anthropic 于 12 月 17 日在 GitHub 上以 Apache 2.0 许可证发布了 Rattle 仓库，作为不受支持的研究预览，只有一次名为 Initial release 的提交，没有正式公告。更新 2026-12-20：该开源项目目前处于研究预览阶段，不建议用于生产环境。该语言为每个函数附上计算机可验证的数学证明：人类阅读简短的承诺，而 AI 智能体借助提供的技能生成证明。",
+  "summary": "Anthropic 推出了 Rattle，这是一门为 LLM 编写的软件设计的编程语言，其编译器本身也用 Rattle 编写。该公司称，调试版本的构建速度比 Rust 快 10 倍，从修改代码到生成新可执行文件的时间不到 100 毫秒。Anthropic 还构建了一个 x86 处理器的数学模型来验证代码，并借助它在 Linux 中运行 Linux，随后又运行了 DOOM。",
+  "title": "Anthropic 发布 Rattle，一门面向 LLM 编写代码的编程语言"
  },
  "n-4565f6aa2c": {
   "summary": "由于服务器容量不足，DeepSeek 限制了其应用和网页版中的长对话。超过 7 天未活动的对话无法继续，单次输入上限为 40,000 个字符，并新增每日配额，配额用完时会显示服务器负载限制的提示。官方未发布任何公告或恢复时间表；官方状态页面列出了 10 月以来的 8 次故障，其中部分也影响了 API。",
@@ -5297,7 +5334,8 @@
   "title": "Yandex 在 Alice 音箱更新中封锁又一批 eMudhra 证书"
  },
  "n-492f4fcea5": {
-  "summary": "Anthropic 为 Mac、Windows 和 Linux 版 Claude 桌面应用新增 Quick Write 功能，用户可通过键盘快捷键在几乎任何桌面应用中进行语音听写，AI 会自动整理转录后的文本。此次更新还新增了 60 种语言的听写功能、智能手机上的实时翻译，以及一种语音模式，可在用户持续说话的同时生成演示文稿或文档。",
+  "evolution_summary": "更新 2026-12-18：Claude 桌面应用的新功能 Quick Write 允许用户通过快捷键在几乎任何应用中听写，或让 Claude 代为撰写回复；该功能以测试版形式面向 Free、Pro、Max 和 Ultra 套餐提供。iOS 和 Android 应用新增同声传译功能，可朗读对话双方的内容，最初仅限 Pro、Max 和 Ultra 套餐。",
+  "summary": "Anthropic 为 Mac、Windows 和 Linux 版 Claude 桌面应用新增 Quick Write 功能，用户可通过键盘快捷键在几乎任何桌面应用中听写，AI 会自动整理转写文本。此次更新还新增 60 种语言的听写、智能手机实时翻译，以及一种语音模式，可在用户继续说话时生成演示文稿或文档。",
   "title": "Anthropic 为 Claude 桌面应用新增 Quick Write 听写功能"
  },
  "n-492f7ebf1e": {
@@ -5455,6 +5493,10 @@
  "n-4aa029af73": {
   "summary": "截至 2026-06-12，该记录已关联 LMX-Omni-52B-Halo 的 Hugging Face 仓库。这表明该仓库在该日期前已是项目产物，但并不能确定其发布状态、能力、许可或预期用途。",
   "title": "LMX-Omni-52B-Halo 已关联到其 Hugging Face 模型仓库"
+ },
+ "n-4aa20522ea": {
+  "summary": "Anthropic 发布研究称，基于 Claude 构建的简单 AI 智能体在发现软件逻辑错误方面优于传统分析工具。研究团队在 macOS、Linux 内核、Rust 编译器以及 Caliptra 芯片安全模块中发现了此前未知的漏洞。",
+  "title": "Anthropic 研究：简单的 AI 智能体在发现逻辑错误方面优于传统工具"
  },
  "n-4ab5a9527d": {
   "summary": "Gemini Live Duplex 1 可以同时收听、说话并分析视频流，还能在对话过程中打断并调整回复；该模型仍处于实验阶段，主要针对英语进行了优化。Gemini Live 1 面向语音智能体，支持 70 多种语言和 2000 种声音，并将其 Tau-Bench 3.0 Voice 任务成功率从 79.2% 提升至 88%。两款模型均已在 Google AI Studio 和 API 中提供，其中 Gemini Live 1 正在 Gemini 移动应用中逐步推出。",
@@ -5626,6 +5668,10 @@
  "n-4daa4e1db6": {
   "summary": "Long Phan、Dan Hendrycks 及合著者提出 Adaptive Subspace Anchoring（自适应子空间锚定）：在语言模型的中间层找出情绪和注意力方向，并训练一个小型适配器，把激活值拉向中性均值。作者报告称，测得的意识和情绪范围指标降低约一半，而基础基准保留了原有性能的至少 97.7%。更强的抑制会降低文本和推理质量，竞争的权重编辑方法未被测试。",
   "title": "Sentience Engineering 论文提出自适应子空间锚定，以削弱 AI 意识指标"
+ },
+ "n-4dbab88c31": {
+  "summary": "Brandon Library v3（可编辑版）已作为独立的离线 HTML 文件发布，用于构建可兼容任何图像生成器的提示词。该工具内置 113 个现成角色，支持类似 ComfyUI 的节点拖拽、预设编辑器，并支持俄语、英语和中文，无需安装。",
+  "title": "Brandon Library v3 发布，离线提示词构建器内置 113 个角色"
  },
  "n-4dbd211280": {
   "summary": "Anthropic 的使用政策现已禁止利用 Claude 开发用于破解广泛使用的加密技术或解决其安全性所依赖的数学问题的新方法或改进方法。该限制自公告之日起生效，作为加密分析相关网络安全保障措施更新的一部分。",
@@ -6963,8 +7009,9 @@
   "title": "GRAFT 提出面向 LLM 智能体设计的执行引导式遗传重组"
  },
  "n-6179c4fea1": {
-  "summary": "一款新模型 Gemini 4 Helium 已出现在 Gemini 网页应用和 Antigravity 中，显然正在取代 Gemini 4 Hydrogen，成为日常任务的基础 Flash 模型。Google Cloud 的定价显示，其输入为每百万 token 1.50 美元、输出为每百万 token 7.50 美元，与 Gemini 4 Hydrogen 和 3.8 Flash 相同；它支持文本、图像、音频和视频输入，仅输出文本。早期反馈称，Antigravity 中的高推理模式经常出现智能体执行错误。",
-  "title": "Gemini 4 Helium 出现在 Gemini 网页版与 Antigravity 中，成为新的基础 Flash 模型"
+  "evolution_summary": "更多：Google Cloud 公布 Helium 的价格为每百万输入 token 1.50 美元、每百万输出 token 7.50 美元（批处理/flex 为 0.75 美元和 3.75 美元，优先级为 2.70 美元和 13.50 美元），与 Gemini 4 Hydrogen 和 3.8 Flash 相同；该模型接受文本、图像、音频和视频输入，仅输出文本。",
+  "summary": "一个名为 Gemini 4 Helium 的新模型出现在 Gemini 网页应用和 Antigravity 中，似乎将取代 Gemini 4 Hydrogen，成为日常任务的基础 Flash 模型。Google Cloud 标示其价格为每百万输入 token 1.50 美元、每百万输出 token 7.50 美元，与 Gemini 4 Hydrogen 和 3.8 Flash 相同；该模型接受文本、图像、音频和视频输入，仅输出文本。早期反馈称，Antigravity 中的高推理模式经常因智能体执行错误而失败。",
+  "title": "Gemini 4 Helium 出现在 Gemini 网页版和 Antigravity 中，成为新的基础 Flash 模型"
  },
  "n-619c49bef7": {
   "summary": "NVIDIA 发布了 Nemotron-Labs Cascade-3，这是一款 300 亿参数的混合专家模型，激活参数为 30 亿，上下文窗口超过一百万个 token。该模型针对智能体编程和终端任务进行了优化，在 Terminal-Bench 2.1 上得分 85.3%，在 SWE-bench Verified 上得分 75.7%，在 NL2Repo 上得分 55.6%。权重以 BF16 格式提供，采用 OpenMDW 1.1 许可证，并支持 vLLM。",
@@ -7214,8 +7261,9 @@
   "title": "CRAM：经典能量模型解决了 99.996% 的 Sudoku-Extreme 任务，训练速度比循环模型快 1000 倍"
  },
  "n-65481553be": {
-  "summary": "Meta 发布了 GSLM2 语音语言模型（6.48B 参数，直接处理语音声音而不依赖文本）及其 SpidR 2.0 语音编码器（可将语音转换为多层离散单元）。公司称，在 sWuggy、sBLIMP 和 tSC 上，与文本模型的差距缩小了约两个数量级，并称 GSLM2 在这三项任务上均优于竞争的语音转文本系统。代码和权重以 CC-BY-NC 4.0 许可开放，该许可仅允许非商业用途。",
-  "title": "Meta 发布 GSLM2 语音语言模型和 SpidR 2.0 编码器"
+  "evolution_summary": "更多：GSLM2 使用多达 600 万小时的语音进行训练，并在 sWuggy、sBLIMP 和 tSC 上将与文本模型的差距缩小了约两个数量级。",
+  "summary": "Meta 发布了 GSLM2，这是一个 64.8 亿参数的语音语言模型，无需文本即可直接处理语音声音；同时发布了语音编码器 SpidR 2.0，可将语音转换为多层离散单元。该公司称，在 sWuggy、sBLIMP 和 tSC 上，它与文本模型之间的差距缩小了约两个数量级，并表示 GSLM2 在这三项任务上都优于竞争的语音转文本系统。代码和权重以 CC-BY-NC 4.0 开放，该许可证仅允许非商业用途。",
+  "title": "Meta 发布语音语言模型 GSLM2 和 SpidR 2.0 编码器"
  },
  "n-6562acabdd": {
   "evolution_summary": "该模型于 2026 年 4 月以匿名身份作为全球排行榜上的顶尖模型首次亮相，随后被揭示为阿里巴巴项目，并于 2026 年 5 月全面商业化上线。",
@@ -7720,6 +7768,10 @@
   "summary": "2026年6月29日，Fast-FoundationStereo 开发线记录了指向 NVlabs 源代码仓库和 NVIDIA Hugging Face 模型页面的链接。这为该项目及其相关模型资源确立了一个带日期的公开参考节点，但并未声明具体的发布版本或技术变更。",
   "title": "Fast-FoundationStereo 源代码与模型参考已记录"
  },
+ "n-6bf7f9dc7f": {
+  "summary": "Anthropic 为 Claude 新增 Quick Write 功能，用户可以在 macOS、Windows 和 Linux 上直接把语音转为文字，输入到电子邮件、文档和聊天中。语音输入支持的语言扩展到 60 种，智能手机上的双向语音翻译适用于从 Free 到 Ultra 的所有套餐。",
+  "title": "Claude 新增 Quick Write：跨应用语音输入，支持 60 种语言"
+ },
  "n-6c02800d2b": {
   "summary": "美团以 MIT 许可证开放了 LongCat-Video-Avatar 1.6 的权重，该模型可将照片和音频转为说话或唱歌的角色。1.6 版本的目标是更自然的口型同步、超过 10 分钟视频中的身份保持，以及在 8 个去噪步下更快的推理，并提供 INT8 量化检查点，默认启用 FlashAttention-2。在一次涵盖六个系统、共 33,051 张选票的盲测 Arena 对比中，它以 1068.1 Elo 排名第二，仅次于闭源的 OmniHuman-2.0。",
   "title": "美团以 MIT 许可证开源 LongCat-Video-Avatar 1.6，用于说话与唱歌的数字人"
@@ -7762,8 +7814,9 @@
   "title": "Sber 直播 GigaChat 4 训练过程，指标同步发布在其博客上"
  },
  "n-6c5874d6cf": {
-  "summary": "Google 发布了 Gemini Helium，它是 Hydrogen 的更快、更便宜的替代品，Hydrogen 于 11 月中旬推出。其定价为每 100 万输入 token 1.50 美元、每 100 万输出 token 7.50 美元，支持 1M token 上下文，批量处理享 50% 折扣，并提供从 minimal 到 xhigh 的五个思考级别。在 Artificial Analysis Index v5.1 上，该模型得分为 55，而 Hydrogen 为 50。用户可通过 API、Antigravity 和 AI Studio 使用该模型。",
-  "title": "Google 发布 Gemini Helium，作为 Hydrogen 的更快、更便宜的后继产品"
+  "evolution_summary": "更新 2026-12-21：内部测试显示，Helium 读取文件的频率比 Gemini Hydrogen 低 54%，因此开发者中断或撤销智能体工作的次数减少了 40%。",
+  "summary": "Google 发布了 Gemini Helium，作为 11 月中旬推出的 Hydrogen 的更快、更便宜的替代品。其价格为每百万输入 token 1.50 美元、每百万输出 token 7.50 美元，上下文窗口为 100 万 token，批处理享有 50% 折扣，并提供从 minimal 到 xhigh 的五档推理等级。在 Artificial Analysis Index v5.1 中，它得分 55，高于 Hydrogen 的 50；可通过 API、Antigravity 和 AI Studio 使用。",
+  "title": "Google 发布 Gemini Helium，作为 Hydrogen 更快、更便宜的继任者"
  },
  "n-6c5e22fee1": {
   "research_notes": "`ideogram-v4-instant` 是一个 8 步 BF16 的 pre-QAD 检查点，而 `ideogram-v4-fast` 是一个 20 步 FP4/QAD 检查点。两者均由 fal 开发，基于 Ideogram 的 FP8 基础模型，并移除了运行时 CFG。",
@@ -8272,6 +8325,10 @@
  "n-734dd00542": {
   "summary": "Anthropic 发布了 Rattle，一种实验性的研究型编程语言，采用类 Rust 语法，用于证明程序直至机器字节级别的正确性。其编译器本身用 Rattle 编写，并内置名为 AnTT 的数学证明系统。据称，其调试构建速度比 Rust 快 10 倍，代码修改可在 100 毫秒内生效。在一个测试用的 x86 处理器模型中，一项演示运行了 Linux，该 Linux 启动至控制台后又启动了第二个 Linux，并运行了 GCC、Python、Java、nginx 和 Doom。该项目已开源，但并未积极开发，也未经过安全审查。",
   "title": "Anthropic 发布 Rattle：面向证明导向编程的实验性研究语言"
+ },
+ "n-7366adf344": {
+  "summary": "Windows 平台的新免费应用 Mattewing 可以借助 MIT 许可的开源模型 BEN3，在本地去除图像、文件夹和视频的背景。这款便携工具支持批量处理和 PNG、WebP 等多种输出格式，提供 512 到 1024 像素的三种模型尺寸，无需用户账户或 Python。",
+  "title": "Mattewing：基于 BEN3 在本地去除背景的 Windows 免费应用"
  },
  "n-738a4935af": {
   "research_notes": "安装 Python 3.10+ 和 FFmpeg，然后安装列出的 Python 依赖项，并确保 FFmpeg 可通过 PATH 访问。\n\n将该技能克隆到 Antigravity 的全局 skills 目录，或工作区本地的 .agents/skills 目录中。\n\n在 Antigravity 中附加一张平面图像，并让该技能将其转换为 2.5D 视差视频。\n\n在使用 MP4 之前，检查生成的 RGBA 图层合成结果和视频 QA 帧，然后调整 scene_config.json 中的相机、深度、微动或特效设置。\n\n让工作流根据场景结构决定图层数量，而不是强制指定图层数。文档特别指出，边框、水印、反射、雨丝和前景遮挡等情况需要重点检查。\n\n将图层生成请求分批处理，并发调用不超过三个。保留生成的提示词，以便在配额限制中断运行时，能够重新生成单个图层。\n\n在交付前，将合成图和四帧 QA 图表作为把关检查，尤其是在修改深度、相机运动或大气特效之后。",
@@ -8901,6 +8958,10 @@
   "summary": "2026年7月23日，该开发动态记录了一条指向 Baseten 在 Hugging Face 上的 GLM-5.2-Vision-NVFP4 页面的链接。该链接表明，这一具名模型制品于当日已在该动态中公开曝光，构成一次具有实质意义的可用性与发现事件。",
   "title": "Baseten GLM-5.2-Vision-NVFP4 模型页面曝光"
  },
+ "n-7c134f7e95": {
+  "summary": "Google Antigravity 的一项新修改新增了对第三方模型的支持，包括带 37 个预设的 OpenAI 兼容 API、Anthropic、通过密钥接入的 Gemini，以及通过 Ollama 或 LM Studio 运行的本地实例。更新后，用户可以在会话中切换原生模型和外部模型，并可将子智能体指向自定义端点。技术细节包括通过本地代理重定向流量、针对不同提供商转换 API 格式以及回退机制。",
+  "title": "Google Antigravity 本地代理新增第三方模型与子智能体路由"
+ },
  "n-7c1c23a9d1": {
   "summary": "2026年6月7日，PyPI Wheel Downloader 开发分支与其 GitHub 仓库建立了链接。此记录仅表示一次公开项目引用步骤，并不确定任何发布、版本或功能集。",
   "title": "PyPI Wheel Downloader 仓库引用"
@@ -9285,6 +9346,10 @@
  "n-820a3e35e5": {
   "summary": "OpenAI 已为 ChatGPT 添加实时视频聊天功能。该功能由新模型 GPT-Live-1.2 提供支持。",
   "title": "OpenAI 为 ChatGPT 添加实时视频聊天功能"
+ },
+ "n-820f8ee238": {
+  "summary": "AtomicChat 已在 Hugging Face 上发布 Muse-Glimmer-1.5-30B-Uncensored-GGUF 模型版本，即该模型的 GGUF 格式版本，可在 Hugging Face 上直接下载。",
+  "title": "AtomicChat 发布 Muse Glimmer 1.5 无审查版 GGUF 模型"
  },
  "n-82146e4b3d": {
   "summary": "腾讯发布了 Hy4-base，这是一个开放权重的 770B-parameter MoE 基础模型，每个 token 激活 49B 参数，可处理文本、图像和视频输入，上下文窗口为 1M-token。它是预训练的基础模型，而非指令微调模型；发布内容包括权重、微调指南，以及 vLLM、SGLang、量化和 GGUF 的部署方案。在少样本测试中，它在知识、数学和多语言任务上超过 Hy4 flash 与 DeepSeek-V4 Base Pro，但在代码上落后。",
@@ -10390,6 +10455,10 @@
   "summary": "AnyStitch 通过估计相机位姿和深度，将从不同视角拍摄的照片放入同一个点云中，然后使用扩散 Transformer 填补视差造成的空缺。模型使用 2,192 组场景对训练，其权重和数据集均已开放；该成果已列入 SIGGRAPH Asia 2026。项目页面展示了一张由 23 张图像拼成的 104 百万像素全景图。",
   "title": "AnyStitch：开放权重扩散 Transformer 将多视角照片拼接为全景图"
  },
+ "n-92a095f1bb": {
+  "summary": "Anthropic 在 GitHub 上发布了一门名为 Rattle 的新编程语言。每个函数都附有一份可由计算机验证的数学证明，以确保函数按承诺运行；代码和证明均由 AI 智能体生成。",
+  "title": "Anthropic 发布 Rattle 编程语言，支持形式化验证"
+ },
  "n-92aedf6bb2": {
   "research_notes": "请在 Windows 11 上使用仓库提供的安装程序，并配备最新的 NVIDIA RTX 驱动程序，同时至少预留 35 GB 的可用空间。安装程序会针对该 GPU 和运行时在本地构建 TensorRT 引擎；请勿在不同 GPU 型号或 TensorRT 版本之间复制 plan 文件。\n\n加载一个源视频，选择渲染目标，设置较短的预览范围，并在完整渲染前检查 Original、Restored、Compare（可拖动的擦除对比）或 Side by side 视图。创作者文档还建议用户在预览中确认人脸、雀斑、痣以及其他永久性标记是否保留。\n\n对于较长的单个视频，创作者文档称，可断点续传渲染可以自动选择分块长度，也可以在 30 秒至 30 分钟之间手动设置，并从第一个未完成的分块重新尝试。我们在交付时的建议是检查完成文件的时长、音频时长、分块拼接处以及完整解码情况：Issue #30 报告了两个可播放的分块，但拼接后的视频存在故障。\n\n请将 TensorRT 引擎的创建视为与具体机器相关的设置环节。安装程序提供的是导出器和构建器，而非可移植的引擎文件；若设置中断，请继续完成设置，而不是迁移其他机器上的 plan 文件。\n\n请使用 outputs 下的每个任务文件夹，将渲染媒体、清单和日志统一保存在一起，需要时可在当前工作区中重新打开选定的输出。\n\n请将文档中列出的 TensorRT 时序批大小选项 5 或 21 作为应用程序选项使用，而非通用的 SeedVR2 取值范围。当前源码不支持通用的批大小推荐。\n\n不要将时序批处理描述为多文件批处理。问题列表中显示，2026-09-02 有一个未关闭的请求，希望按顺序处理多个文件；但未找到已完成的多文件队列相关证据。\n\n如果 TensorRT 解码在恢复之后失败，文档中的路径会通过内部 Stable 解码器重新尝试已保存的 latent。应将其视为具有不同速度特性的回退方案，并检查输出结果，而不是假定加速结果完全相同。\n\n应将创作者给出的约八分钟 RTX 5090 示例视为一次单独报告的运行：将 360p 的 8 秒源视频使用 7B Sharp FP16 放大到 2K。该示例缺乏足够的运行时和媒体细节，无法用于估算吞吐量或选择硬件。\n\n可选的额外滤镜应保守使用，并先在预览中检查。一位 Reddit 评论者表示，添加额外滤镜后其结果出现闪烁；这只是一则社区反馈，不能确认为原因，也不代表通用预设。",
   "summary": "该公开 Studio 仓库围绕兼容的 SeedVR2 集成，提供本地预览、对比、TensorRT VAE 解码以及可断点续传的长视频渲染。其 GitHub Releases 页面目前没有任何发布版本，多文件批处理功能尚未经过验证，早期公开的问题包括安装时出现显存不足（OOM）以及一则有关分块拼接失败的报告。",
@@ -10572,6 +10641,10 @@
   "summary": "Paintress 是一款基于代码构建几何结构并将外观以 3D 高斯形式独立存储的 3D 世界生成器，因此重访区域会保留其墙壁和家具，而无需重新构建。在针对 10 个系统、1,650 个视频进行的自定义 Expedition-33 基准测试（包含 11 个静态场景、5 种路线类型，每个系统运行 165 次）中，Paintress 在一分钟后保留了 52.12% 的细节，而 CWM 仅为 10.91%。源代码尚未发布。",
   "title": "Paintress 推出基于代码的 3D 世界生成器，能够记住重访区域"
  },
+ "n-94952b2129": {
+  "summary": "用户 OBLITERATUS 在 Hugging Face 上以 OBLITERATED 之名发布了 300 亿参数的 Muse-Glimmer-1.5 模型。这是 Muse-Glimmer 项目的新变体，现已可供下载。",
+  "title": "OBLITERATUS 发布 Muse-Glimmer-1.5-30B-OBLITERATED"
+ },
  "n-94bec6c59b": {
   "research_notes": "安装受支持的 AMD GPU 驱动程序，并使用 vLLM 文档中的 Docker 部署方式，或在兼容的 pip 环境中为 ROCm 进行安装。\n\n请使用与 MI350 兼容的 vLLM 构建版本和 ROCm 7.0 或更高版本；在 vLLM 硬件要求中，MI350 对应 gfx950。\n\n使用 vLLM 部署模型，为该模型设置显存利用率和并发数，然后在目标精度和批处理形态下验证延迟与吞吐量。\n\n条件允许时，优先采用文档中的 Docker 部署方式；AMD 推荐在受支持的 GPU 上使用该方式进行 vLLM 服务部署。\n\n请让 MI350 保持在 ROCm 7.0 或更高版本，并使用专为 ROCm 构建的 vLLM 版本；通用的 PyPI 安装可能会选中不兼容的 CUDA wheel。\n\n在投入算力资源之前，请先在该显卡上对目标 checkpoint 和精度进行基准测试：有一位 MI350P 用户发现，在其测试配置中，MXFP4 路径明显快于 INT4 W4A16 路径。",
   "summary": "AMD 官方文档显示，MI350P 是一款 PCIe 5.0 x16 加速器，配备 144 GB HBM3E 显存、128 个计算单元，峰值理论显存带宽最高可达 4 TB/s。",
@@ -10741,8 +10814,9 @@
   "title": "PixVerse 发布 V7 动画模型，支持 60 秒视频片段"
  },
  "n-969430a1e9": {
-  "summary": "Hermes Agent 移动端应用新增聊天、语音模式、定时例程，以及连接自托管 Hermes 实例的功能。新注册的移动端账户可免费使用云端智能体 7 天，包括 GPT-6.3 Astra 和 Claude Fable 5.2；试用期结束后，Plus 套餐在门户网站上售价 20 美元，通过 App Store 购买则为 29.99 美元。该应用要求 iOS 26 或更高版本。",
-  "title": "Nous Research 推出 Hermes Agent 移动客户端，提供 7 天试用"
+  "evolution_summary": "更新 2026-12-18：该应用可连接邮件、Slack、Discord 和 Shopify，并允许在每个聊天中切换模型提供商（Nous Portal、ChatGPT、Anthropic、Google 或 OpenRouter）；连接用户自己电脑上的智能体免费，而云端智能体需要付费的 Nous Portal 套餐。",
+  "summary": "Hermes Agent 移动应用新增了聊天、语音模式、定时任务，以及与自托管 Hermes 实例的连接功能。新的移动账户可免费使用 7 天云端智能体，其中包括 GPT-6.3 Astra 和 Claude Fable 5.2；之后，Plus 在门户网站的价格为每月 20 美元，通过 App Store 购买则为 29.99 美元。该应用需要 iOS 26 或更高版本。",
+  "title": "Nous Research 推出 Hermes Agent 移动客户端，提供 7 天免费试用"
  },
  "n-969e5271ff": {
   "summary": "2026-03-23，MonoArt 开发线记录了该项目网站与 GitHub 代码仓库的链接。这为该项目及其源代码位置提供了一个带日期的公开参考点，但仅凭所提供的链接，尚不能确定具体的发布版本、成果或技术能力。",
@@ -11795,8 +11869,9 @@
   "title": "复古游戏诱饵借金丝雀密钥干扰 AI 攻击智能体"
  },
  "n-a36c9cdec7": {
-  "summary": "在与 Cleo Abram 的访谈中，Anthropic 首席执行官 Dario Amodei 表示，公司禁止在新创建的模型问世后14天内用它来开发其后继模型。Anthropic 宣布了 Genome Gazing 项目，即 Claude 分析基因数据以生成假设；Amodei 提到实验成功率为 75–80%，并计划投入 1 亿美元资助来验证这些假设。此外，出于风险考虑，Anthropic 还限制了其 Mythos 模型的更广泛分发。",
-  "title": "Dario Amodei 访谈：Anthropic 的14天规则、Genome Gazing 与 Mythos 的克制"
+  "evolution_summary": "更多：他还表示，Anthropic 出于风险考虑限制了 Mythos 模型的更广泛分发；Anthropic 和 OpenAI 发现了一些结果，指向某些密码系统可能存在的弱点。",
+  "summary": "在接受 Cleo Abram 采访时，Anthropic CEO Dario Amodei 表示，公司禁止在新建模型的 14 天内用它来开发继任者。Anthropic 宣布了 Genome Gazing：Claude 分析基因数据以生成假设；Amodei 提到实验成功率为 75–80%，并计划投入 1 亿美元资助来验证这些假设。出于风险考虑，Anthropic 还限制了其 Mythos 模型的更广泛分发。",
+  "title": "Dario Amodei 访谈：Anthropic 的 14 天规则、Genome Gazing 与对 Mythos 的克制"
  },
  "n-a38742d6ad": {
   "research_notes": "将软件工程团队重组为小型团队，由其指导和验证自主智能体，而不是扩充人工编程人力。\n\n将开发者的职责从逐行编写实现代码转向管理、编排和评估人工智能智能体的输出。",
@@ -12841,6 +12916,11 @@
   "summary": "Gemini 4 Helium 已出现在 Gemini 网页应用和 Antigravity 中，似乎正在取代 Gemini 4 Hydrogen，成为日常任务的基础 Flash 模型。Google Cloud 定价为每百万输入 token 1.50 美元、每百万输出 token 7.50 美元，与 Gemini 4 Hydrogen 和 3.8 Flash 相同；batch/flex 价格为 0.75 美元和 3.75 美元，priority 价格为 2.70 美元和 13.50 美元。该模型支持文本、图像、音频和视频输入，仅输出文本。早期用户反馈称，Antigravity 中的额外高推理模式经常出现智能体执行错误。",
   "title": "Gemini 4 Helium 出现在 Gemini 网页版和 Antigravity 中，似乎正在取代 Hydrogen 成为基础 Flash 模型"
  },
+ "n-b333d0e542": {
+  "evolution_summary": "更新 2026-12-20：目前已提供五个检查点以及 JevAgent-SFT 数据集。",
+  "summary": "JevAgent 研究项目提出了一种决策模型，它利用 Android 屏幕等环境状态，在一次前向传播中选择动作，而无需思维链推理。该智能体在专家步骤上训练，并因完成任务获得奖励，在 AndroidControl 和 AndroidWorld 基准上超过了主流移动 GUI 智能体。在测试的大多数 BALROG 游戏中它排名第一，但未量化延迟方面的改进。",
+  "title": "JevAgent：无需显式推理即可选择动作的决策模型智能体"
+ },
  "n-b347948b96": {
   "summary": "2026年3月24日，Clarity-OMR 开发项目链接了其 GitHub 代码仓库、Hugging Face 模型页面以及 Hugging Face Spaces 演示。这是一个重要的项目进展，因为它在同一次带日期的更新中，将项目的实现、模型访问和交互式演示连接在了一起。",
   "title": "Clarity-OMR 已链接其代码、模型和演示资源"
@@ -13187,6 +13267,11 @@
  "n-b78209bd1a": {
   "summary": "Google 发布了 MedGemma 2，这是一系列面向医疗应用的开放 AI 模型。其中紧凑版 E4B 可在手机、平板和笔记本电脑上完全离线运行，26B 模型则面向本地电脑和服务器。在测试中，它在四项医疗基准上超过了基础版 Gemma 4 模型，紧凑版的临床计算准确率从 37.9% 提升至 59.1%。Google 将其定位为开发者工具，而非医生的替代品，基于它构建的应用仍须通过监管审查。",
   "title": "Google 发布开放医疗 AI 模型 MedGemma 2"
+ },
+ "n-b7935761d4": {
+  "evolution_summary": "更新 2026-12-20：该工作室以 MIT 许可证发布。",
+  "summary": "Cinetic v3 智能体技能作为面向 Claude Code 和 Codex 的免费工具发布，可根据创意或参考资料生成宣传视频。它可在本地渲染出 1080p、60 FPS 的视频，并附带脚本、动画、转场以及与音乐同步的剪辑，同时提供可编辑的源文件。",
+  "title": "面向 Claude Code 和 Codex 的动态设计技能 Cinetic v3 免费发布"
  },
  "n-b79dee5163": {
   "summary": "2026 年 5 月 29 日，NVIDIA 的 LocateAnything 研究页面以及相链接的 NVIDIA LocateAnything-3B Hugging Face 模型页面相继公开分享。这标志着 LocateAnything 发展历程中一个项目与模型公开可用的阶段。",
@@ -14777,8 +14862,9 @@
   "title": "ComfyUI-OpenPose-Studio 仓库被引用"
  },
  "n-cf11fa891d": {
-  "summary": "blender-anything 是一款 Claude Code 插件，两天内获得约 800 个 GitHub 星标。智能体根据手机视频估算每一帧的相机位置，利用地砖或门高设定比例尺，通过 Python 脚本构建几何体，并匹配曝光与色彩，最终生成普通的 Blender 对象。目前它尚不支持树木、水面、镜面和玻璃，并且需要 Blender 5、ffmpeg 和 Python，另需在 Claude Code 中执行两条安装命令。",
-  "title": "blender-anything 插件可从手机视频还原房间，生成可编辑的 Blender 场景"
+  "evolution_summary": "更多：智能体会逐帧估算相机位置，依据地砖或门高度设定场景比例，用 Python 生成几何体，并匹配曝光与颜色，生成可编辑的普通对象；一个细致的房间需要一小时以上。",
+  "summary": "blender-anything 是一款 Claude Code 插件，两天内在 GitHub 上获得约 800 颗星。智能体会从手机视频中估算每一帧的相机位置，依据地砖或门的高度设定比例，用 Python 脚本生成几何体，并匹配曝光与色彩，输出普通的 Blender 对象。它暂不支持树木、水、镜子和玻璃；使用时需要 Blender 5、ffmpeg 和 Python，并需在 Claude Code 中执行两条安装命令。",
+  "title": "blender-anything 插件可将手机视频还原为可编辑的 Blender 场景"
  },
  "n-cf19d00e70": {
   "summary": "2026年7月7日，ResearchStudio 开发线记录了对 Microsoft ResearchStudio 项目网站及其 GitHub 代码仓库的公开引用。这些带日期的引用证明该项目已具备公开存在，但并不能确立其发布版本、功能集或上线状态。",
@@ -15030,8 +15116,9 @@
   "title": "MiniMax M3 的公开项目、模型与 API 资源已上线"
  },
  "n-d2ce3514cc": {
-  "summary": "Seedance 2.6 现已通过 API 提供，视频时长最长可达 30 秒。以 4K 分辨率计，每 10 秒的价格在 fal.ai 上为 19.44 美元，在 BytePlus 上为 10.11 美元，在 Higgsfield Ultra 上为 4.80 美元；标准版相比 Seedance 2.5 的价格，根据服务商不同，高出约 6%–11%。Higgsfield 的最低价仅适用于年付 Ultra 订阅并充分使用积分的情况。",
-  "title": "Seedance 2.6 通过 API 上线，支持 30 秒视频片段；三家服务商价格对比"
+  "evolution_summary": "更新 2026-12-21：该工具允许在一次请求中上传最多 50 个参考输入，包括图像、视频和音频文件。",
+  "summary": "Seedance 2.6 现已可通过 API 使用，单段视频最长可达 30 秒。以 4K 计，每 10 秒的价格在 fal.ai 为 19.44 美元，在 BytePlus 为 10.11 美元，在 Higgsfield Ultra 为 4.80 美元；标准版比 Seedance 2.5 贵约 6–11%，具体取决于供应商。Higgsfield 的最低价仅适用于年度 Ultra 订阅且完全使用积分的情况。",
+  "title": "Seedance 2.6 上线 API，支持 30 秒片段，并比较三家供应商价格"
  },
  "n-d2d1faf45a": {
   "summary": "Perplexity 通过 Perplexity Computer 将其代理平台从云端扩展至本地机器，该平台基于 NVIDIA 加速计算和 NVIDIA Nemotron 开源模型运行。NVIDIA 也在内部使用该平台，将内部知识与外部研究相结合，以支持现场运营、高管战略、Cookie 合规及运营自动化。",
@@ -16550,8 +16637,9 @@
   "title": "SANA-Video：高效的720p视频合成与超分辨率"
  },
  "n-e77eb95caa": {
-  "summary": "OpenAI 推出了 Skydive，通过让 AI 处理屏幕的实时视频流而非逐张截图，为 ChatGPT macOS 和 Windows 应用提供更快的电脑控制。发布时，欧洲的 Pro 用户不在范围内。",
-  "title": "OpenAI 推出 Skydive，在 ChatGPT 中以实时视频控制电脑"
+  "evolution_summary": "更新 2026-12-20：该工具完成 OSWorld 2.1 任务约需两分钟，此前需要 11 分钟，人工则需要 96 分钟；每个操作都带有视觉标注。",
+  "summary": "OpenAI 推出了 Skydive，让 ChatGPT 的 macOS 和 Windows 应用能够更快地控制电脑：AI 处理的是屏幕的实时视频流，而不是单独的截图。上线时，欧洲的 Pro 用户暂不在支持范围内。",
+  "title": "OpenAI 推出 Skydive，借助实时视频在 ChatGPT 中控制电脑"
  },
  "n-e789db0a5f": {
   "summary": "MiniMax 发布了其 M4 模型的技术报告，该模型拥有 2.74 万亿参数，其中 660 亿个为活跃参数。报告包含在 Ascend 950DT 和 GB300 等多种芯片上的吞吐量与延迟测量数据，并指出 M4 在 Ascend 950DT 上实现的吞吐量更高、延迟更低，优于许多较小模型在 GB300 上的表现。模型权重即将发布。",
