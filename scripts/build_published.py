@@ -24,6 +24,7 @@ Exit 0 = written / current, 1 = stale (--check), 2 = could not build (no git, sh
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -39,6 +40,7 @@ ITEM_PATH = re.compile(r"^news/items/(n-[0-9a-f]{10})\.json$")
 TRANSLATION_PATH = re.compile(r"^news/translations/([A-Za-z-]+)/(n-[0-9a-f]{10})\.json$")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 TEXT_FIELDS = ("title", "summary", "research_notes")
+BLOBS_AT_ONCE = 500  # 2026-12-26: the whole history in one reply took 8.8 GB and stalled a 32 GB PC
 
 
 class BuildError(Exception):
@@ -57,33 +59,34 @@ def git(root: Path, *args: str) -> str:
     return done.stdout
 
 
-def page_text(raw: bytes) -> tuple:
-    """What a reader of the page reads; tags, links between items and service fields are not in it."""
+def page_text(raw: bytes) -> bytes:
+    """Digest of what a reader of the page reads; tags, links between items and service fields are not in it."""
     try:
         record = json.loads(raw)
     except ValueError as exc:
         raise BuildError(f"a news file in history is not JSON: {exc}") from exc
-    return tuple(record.get(key) or "" for key in TEXT_FIELDS)
+    read = json.dumps([record.get(key) or "" for key in TEXT_FIELDS], sort_keys=True)
+    return hashlib.sha256(read.encode()).digest()
 
 
-def read_texts(root: Path, blobs: list[str]) -> dict[str, tuple]:
-    """blob id -> page_text, through one `git cat-file --batch`."""
-    if not blobs:
-        return {}
-    done = subprocess.run(["git", "-C", str(root), "cat-file", "--batch"], input="\n".join(blobs).encode() + b"\n",
-                          capture_output=True, timeout=600)
-    if done.returncode != 0:
-        raise BuildError(f"git cat-file: {done.stderr.decode(errors='replace').strip()}")
-    texts: dict[str, tuple] = {}
-    out, at = done.stdout, 0
-    for blob in blobs:
-        line_end = out.index(b"\n", at)
-        head = out[at:line_end].split()
-        if len(head) != 3 or head[0].decode() != blob:
-            raise BuildError(f"git cat-file: no blob {blob}")
-        size = int(head[2])
-        texts[blob] = page_text(out[line_end + 1:line_end + 1 + size])
-        at = line_end + size + 2
+def read_texts(root: Path, blobs: list[str]) -> dict[str, bytes]:
+    """blob id -> page_text, BLOBS_AT_ONCE blobs per `git cat-file --batch`."""
+    texts: dict[str, bytes] = {}
+    for first in range(0, len(blobs), BLOBS_AT_ONCE):
+        part = blobs[first:first + BLOBS_AT_ONCE]
+        done = subprocess.run(["git", "-C", str(root), "cat-file", "--batch"], input="\n".join(part).encode() + b"\n",
+                              capture_output=True, timeout=600)
+        if done.returncode != 0:
+            raise BuildError(f"git cat-file: {done.stderr.decode(errors='replace').strip()}")
+        out, at = done.stdout, 0
+        for blob in part:
+            line_end = out.index(b"\n", at)
+            head = out[at:line_end].split()
+            if len(head) != 3 or head[0].decode() != blob:
+                raise BuildError(f"git cat-file: no blob {blob}")
+            size = int(head[2])
+            texts[blob] = page_text(out[line_end + 1:line_end + 1 + size])
+            at = line_end + size + 2
     return texts
 
 
@@ -105,6 +108,8 @@ def history(root: Path) -> tuple[dict[str, str], dict[str, str], dict[str, str]]
         if not line.startswith(":") or day is None:
             continue
         meta, path = line.split("\t", 1)
+        if not (ITEM_PATH.match(path) or TRANSLATION_PATH.match(path)):
+            continue  # the language indexes: megabytes a version, and no day is asked of them
         blob = meta.split()[3]
         if blob.strip("0"):  # all zeros = the commit deleted the file
             versions.setdefault(path, []).append((day, blob))
