@@ -1,11 +1,12 @@
 {
+ "evolution_summary": "更多信息：在 RTX 4090 上处理 Mip-NeRF 360 场景时，Ultrafast 预设平均训练耗时 10.51 秒，PSNR 为 27.13 dB；Quality 预设平均耗时 22.68 秒，PSNR 为 27.90 dB。原生运行也已在 NVIDIA RTX 4080 和 AMD Radeon RX 7900 XT 上验证。",
  "id": "n-0125ed8be5",
  "lang": "zh-CN",
  "model": "claude-haiku-5-5",
- "research_notes": "克隆 PERF-GS 代码仓库，并安装 Python 前端以及 SlangPy 运行时依赖。\n\n准备输入的相机位姿和点云，可来自 COLMAP 重建结果，也可使用合成相机集。\n\n根据可用的 NVIDIA 或 AMD GPU 硬件，将执行目标配置为 Vulkan 或 Direct3D 12。\n\n通过选择预设启动训练，例如 Ultrafast、Balanced、Quality 或 Quality+，以在重建时间与视觉保真度之间取得平衡。\n\n在进行更高保真度配置之前，使用 Ultrafast 预设并结合蓝噪声像素采样，完成初始场景对齐和快速几何检查。\n\n加载稀疏 COLMAP 点云时，在初始化阶段启用立体三角化，将初始高斯溅射数量扩充至最多 256,000 个。\n\n在训练高分辨率场景时，依靠 bfloat16 的 Adam 优化器动量以及系统内存图像流式传输，以尽量降低显存压力。",
- "source_sha256": "161accf34e57394bea62e2c34e2b40fefe45ecfbf7f46bd4bed93b47467a41ec",
- "summary": "Electronic Arts 记录了 PERF-GS 的架构，其特点包括 Python 前端、SlangPy 执行后端、从 Ultrafast 到 Quality+ 的训练预设、PyTorch 互操作，以及对自定义 3D 图元的支持。",
- "title": "Electronic Arts 详解 PERF-GS 多后端渲染与预设架构",
- "translated_at": "2026-12-02",
+ "research_notes": "克隆 PERF-GS 仓库，并安装 Python 前端以及 SlangPy 运行时依赖。\n\n根据 COLMAP 重建结果或合成相机集准备输入相机位姿和点云。\n\n根据可用的 NVIDIA 或 AMD GPU 硬件，为 Vulkan 或 Direct3D 12 配置执行目标。\n\n选择 Ultrafast、Balanced、Quality 或 Quality+ 等预设启动训练，以平衡重建时间与视觉保真度。\n\n在确定更高保真度配置之前，先用 Ultrafast 预设和蓝噪声像素采样进行初始场景对齐和快速几何检查。\n\n加载稀疏 COLMAP 点云时，在初始化阶段启用立体三角化，以将初始集合扩充至最多 256,000 个高斯溅射点。\n\n依靠 Adam 优化器的 bfloat16 动量以及从系统内存流式读取图像，以在训练高分辨率场景时减轻显存压力。",
+ "source_sha256": "2ea8df016735585fdb3c7ec3b20b8f5061209ba5ca417b4d848dcf9d5a4df35b",
+ "summary": "Electronic Arts 记录了 PERF-GS 的架构：包括 Python 前端、SlangPy 执行后端、从 Ultrafast 到 Quality+ 的训练预设、PyTorch 互操作以及自定义 3D 图元支持。",
+ "title": "Electronic Arts 详解 PERF-GS 的多后端渲染与预设架构",
+ "translated_at": "2026-12-26",
  "translation": "machine"
 }
