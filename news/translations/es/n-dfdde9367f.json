@@ -1,0 +1,11 @@
+{
+ "id": "n-dfdde9367f",
+ "lang": "es",
+ "model": "claude-haiku-5-5",
+ "research_notes": "Inventaría cada ID de modelo GPT-4 desplegado y comprueba su `shutdown_date` mediante la API de Models o la página de deprecaciones; GPT-4 está retirado y no puede seleccionarse para un nuevo despliegue de API.\n\nMigra la integración al reemplazo indicado en la entrada de deprecación de GPT-4 y luego ejecuta comprobaciones de regresión específicas de la aplicación antes de eliminar la ruta heredada.\n\nPara cualquier flujo migrado que afecte a decisiones de alto riesgo, añade fundamentación y revisión humana adecuadas al caso de uso, porque la salida de la familia GPT puede ser fácticamente errónea o cometer errores de razonamiento.\n\nEn CI, recupera cada ID de modelo exacto o lista los modelos y comprueba `shutdown_date` tanto para el modelo actual como para el reemplazo propuesto.\n\nTrata la migración como un cambio de comportamiento: evalúa las salidas en tareas representativas de la aplicación en lugar de suponer que un reemplazo conserva el comportamiento de GPT-4.\n\nUsa revisión humana, contexto fundamentado o evita el caso de uso cuando una respuesta inexacta pueda causar daño grave.",
+ "source_sha256": "7724a527516af95e71fb4a046422197c02996d57e383b30226ff103f8a244a37",
+ "summary": "GPT-4 se lanzó como un modelo multimodal que acepta entradas de imagen y texto y devuelve texto. El acceso a ChatGPT empezó para los suscriptores de Plus con un límite de uso ajustado a la demanda, mientras que el acceso inicial a la API se abrió mediante lista de espera para entrada de texto y mantuvo la entrada de imagen en alfa limitada.",
+ "title": "GPT-4 se lanza con acceso limitado a ChatGPT y a la API",
+ "translated_at": "2026-12-23",
+ "translation": "machine"
+}
