@@ -146,9 +146,10 @@
   "title": "Comfy Org 发布 Comfy Tatami，一款基于 Apache-2.0 的开放权重 2K PBR 材质模型"
  },
  "n-019ab0f0aa": {
-  "research_notes": "对于开放模型蒸馏，请创建一个已开通计费的 Google Cloud 项目，并启用 Gemini 平台和 Cloud Storage API。\n\n安装 `google-genai`，为所选项目和区域初始化 GenAI 客户端，将 JSONL 训练数据放入 Cloud Storage，并以 GLM 5.2 MaaS 作为教师模型、以受支持的 Qwen 3 或 Gemma 3 作为学生模型，提交 `DISTILLATION` 调优任务。\n\n将生成的模型产物部署到 Gemini 平台端点，或从 Cloud Storage 导出，用于其他部署目标。\n\n对于面向 Chrome 的 HTTPS 站点，检查所提供证书链中的每一份证书是否使用 ECDSA P-256 CA 密钥；并在规定的截止日期前获取并安装替换证书链。\n\n当教师模型在目标任务上明显优于学生模型时使用蒸馏；Google 表示，若学生模型已接近教师模型，或任务是简短检索，收益会较小。\n\n使用带有提示词和标准答案补全的留出验证数据集；仅含提示词的数据可用于训练，因为补全由教师模型提供。\n\n除非需要固定的区域范围，否则通过全局端点启动调优，因为它会选择一个有可用容量的区域，同时只计费一个任务。\n\n将迁移视为证书链任务，与 CA 或托管服务商协调，并在 Chrome 开始显示中间页面警告之前替换受影响的证书链。",
-  "summary": "Google Cloud 当前文档列出 GLM 5.2 MaaS 作为蒸馏教师模型，以及八个 Qwen 3 和 Gemma 3 学生模型；任务通过 GenAI SDK 运行，生成的产物可以导出。",
-  "title": "Google Cloud 记录了开放模型蒸馏微调方法"
+  "evolution_summary": "补充：文档列出了微调、教师模型调用、存储和预测各自的单独收费。",
+  "research_notes": "对于开放模型蒸馏，创建一个已启用计费的 Google Cloud 项目，并启用 Gemini 平台和 Cloud Storage API。\n\n安装 `google-genai`，为所选项目和区域初始化 GenAI 客户端，把 JSONL 训练数据放入 Cloud Storage，然后提交一个 `DISTILLATION` 微调作业，使用 GLM 5.2 MaaS 作为教师，并选择受支持的 Qwen 3 或 Gemma 3 学生模型。\n\n将生成的模型产物部署到 Gemini 平台端点，或从 Cloud Storage 导出，用于其他部署目标。\n\n对于面向 Chrome 提供服务的 HTTPS 网站，检查所提供证书链中的每一张证书是否使用 ECDSA P-256 CA 密钥，并在规定期限前获取并安装替换证书链。\n\n当教师在目标任务上明显优于学生时使用蒸馏；Google 表示，如果学生已接近教师水平或任务只是简短检索，收益会较小。\n\n使用包含提示词和真实补全的留出验证数据集；仅有提示词的数据可用于训练，因为补全由教师提供。\n\n除非需要固定的区域范围，否则通过全局端点启动微调，因为它会选择有容量的区域，同时只对一个作业计费。\n\n将迁移视为证书链任务，与 CA 或托管提供商协调，并在 Chrome 开始显示拦截页面之前替换受影响的证书链。",
+  "summary": "Google Cloud 当前文档列出 GLM 5.2 MaaS 作为蒸馏教师，并列出八个 Qwen 3 和 Gemma 3 学生模型；作业使用 GenAI SDK，并可导出生成的产物。",
+  "title": "Google Cloud 记录开放模型蒸馏微调"
  },
  "n-019c913613": {
   "evolution_summary": "此版本紧随 Qwen3.6 官方发布之后推出，并引入了用于复杂推理的 'Thinking' 模式。它显著优化了在 Mac 上的推理速度，据报道其速度是早期社区 3-bit 移植版本的两倍。",
@@ -404,8 +405,9 @@
   "title": "InclusionAI 发布 Invoker-Render 世界模型"
  },
  "n-04b84443fa": {
-  "research_notes": "创建 BFL 账户和项目，添加额度，并创建项目级 API 密钥。\n\n向 FLUX 3.1 Image 端点提交 POST 请求，包含所需的宽高比、分辨率以及 Fast 或 Quality 模式。\n\n轮询返回的 polling URL，直到请求状态变为 Ready，然后在签名结果一小时过期前下载。\n\n进行可控编辑时，先发送源图像，再添加蒙版以严格保持像素不变，添加参考图以施加视觉约束，或添加边界框以指定位置。\n\n只有当固定边界之外的像素必须保持完全一致时，才使用手绘蒙版；当替换内容需要为更大的物体、阴影或倒影留出空间时，使用指令式编辑或边界框。\n\n将主场景放在参考图像的首位，这样自动或匹配的宽高比处理会沿用其构图。\n\n在处理排版、精细细节或多参考一致性时使用 Quality；在高通量生成和编辑中使用 Fast。\n\n将商品图像输出视为草稿，在用作广告之前需要经过人工准确性审核。",
-  "summary": "FLUX 3.1 Image 以 API 和 Image Studio 产品的形式提供，官方发布材料未宣布该版本开放权重下载。",
+  "evolution_summary": "补充：在 API 中，快速模式每张 1 兆像素图像收费 1.5 美分，高质量模式收费 3 美分；输入图像已包含在价格中。",
+  "research_notes": "创建 BFL 账户和项目，添加额度，然后创建仅限该项目范围的 API 密钥。\n\n向 FLUX 3.1 Image 端点发送 POST 请求，指定所需的宽高比、分辨率以及 Fast 或 Quality 模式。\n\n轮询返回的 polling URL，直到请求状态为 Ready，然后在一小时过期前下载已签名的结果。\n\n对于可控编辑，先发送源图像，然后为严格保留像素添加蒙版，为视觉约束添加参考图，或为放置位置添加边界框。\n\n只有在固定边界之外的像素必须保持不变时才使用手绘蒙版；当替换内容需要为更大的物体、阴影或反射留出空间时，应使用指令编辑或边界框。\n\n在参考图像中，把主场景放在第一位，这样自动或匹配的宽高比处理会沿用它的构图。\n\n排版、精细细节或多参考一致性使用 Quality；大批量生成和编辑使用 Fast。\n\n把产品图片的输出视为草稿，在用于广告之前需要人工核对准确性。",
+  "summary": "FLUX 3.1 Image 被记录为 API 和 Image Studio 产品；发布材料没有宣布此版本的开放权重下载。",
   "title": "FLUX 3.1 Image 通过 API 和 Image Studio 提供"
  },
  "n-04bc8d2a40": {
@@ -996,8 +998,9 @@
   "title": "Gemini 获得 Mac 应用后台计算机操作能力"
  },
  "n-0ba6e57622": {
-  "summary": "Google 发布了 Nano Banana 3，这是一款将图像分割为最多六层并导出可编辑 SVG 文件的图像模型。它支持原生透明度和高达 8K 的分辨率，并以不变的价格在全球范围内通过 Google 服务和合作伙伴工具（包括 Adobe Firefly 和 Figma Weave）推出。",
-  "title": "Google 发布支持分层 SVG 导出的 Nano Banana 3 图像模型"
+  "evolution_summary": "补充：该模型可原生生成 1K 和 2K，并可升采样至 4K 和 8K；其中 8K 是分辨率提升，而非原生生成。Gemini API 每张输出图像的价格为：1K 0.0336 美元，2K 0.0504 美元，4K 0.113 美元，8K 0.3402 美元。该模型正在 Gemini、Search、Flow、Adobe、Figma、ComfyUI 和 Gemini API 中逐步推出，并已集成到 Adobe、Figma Weave、Comfy 和 Unreal Engine 中；每张图像都带有不可见的 SynthID 水印和 C2PA 元数据。它向 Gemini 应用和 Search 中的所有用户开放；API 和 AI Studio 则需要付费套餐。",
+  "summary": "Google 发布了 Nano Banana 3，这是一款图像模型，可将图像拆分为最多六个图层并导出可编辑的 SVG 文件。它支持原生透明度和最高 8K 分辨率，并在 Google 服务以及 Adobe Firefly、Figma Weave 等合作伙伴工具中全球推出，价格保持不变。",
+  "title": "Google 发布 Nano Banana 3 图像模型，支持分层 SVG 导出"
  },
  "n-0bb82d7853": {
   "research_notes": "从官方项目页面获取代码和检查点链接。\n\n准备一个 640x360 的游戏起始帧，以及对应的输入动作序列。\n\n生成自回归推演；应将生成的帧视为模型模拟，而非游戏引擎输出。\n\n保持评估条件与文档中的 640x360 推演设置一致，并将作者的基准测试与独立的性能证据区分开。\n\n应把 WDDQ 视为面向动作条件 Minecraft 视频的研究方法，而不是游戏引擎的替代品，也不是长时域环境一致性的证明。",
@@ -1389,8 +1392,9 @@
   "title": "Spark 2.0：面向大规模场景的网页端高斯泼溅引擎"
  },
  "n-110dfaa96e": {
-  "summary": "Qwen-4 系列的首个开放模型 Qwen4-35B-A3B 是一个多模态 MoE 模型，上下文窗口为 1M token。它优于 Qwen3.8-27B（非 MoE 模型），以约三分之一的规模达到 Qwen3.8-Flash-Next 的性能水平，并在智能体能力、长文档分析和编程方面表现更强。量化版本可在单张 GPU 上运行，Unsloth 已发布 GGUF 版本。",
-  "title": "Qwen4-35B-A3B：Qwen-4 系列首个开放模型，1M 上下文的多模态 MoE"
+  "evolution_summary": "补充：阿里巴巴 Qwen 以 Apache 2.0 许可发布了 Qwen4-35B-A3B 的开放权重，这是 Qwen4 系列中首个紧凑型模型。它与旗舰 Qwen4-Max 共享架构，面向代码、界面、三维模型和游戏工作；通过 API 的价格为每百万输入 token 6 美分，每百万输出 token 36 美分。该模型接受文本、图像和视频输入，支持 100 万 token 上下文，并面向智能体式编程；压缩后的本地版本约需 22 GB 内存。",
+  "summary": "Qwen-4 系列中首个开放模型 Qwen4-35B-A3B 是一个拥有 100 万 token 上下文窗口的多模态 MoE 模型。它超过了 Qwen3.8-27B（一个非 MoE 模型），并以约三分之一的规模达到 Qwen3.8-Flash-Next 的水平，同时在智能体能力、长文档分析和编程方面更强。量化版本可在单块 GPU 上运行，Unsloth 也发布了 GGUF 版本。",
+  "title": "Qwen4-35B-A3B：Qwen-4 系列首个开放模型，一个 1M 上下文的多模态 MoE"
  },
  "n-113c3755aa": {
   "summary": "OpenAI 物理学家 Nathaniel Craig 使用 GPT-6 Astra 解决了一个难题：如何在计算格点上定义完整的标准模型，这个问题困扰粒子物理学家超过 25 年。模型将 Craig 的策略转化为可行的证明，不过 Craig 表示，在能够进行真实模拟之前仍有大量工作要做。",
@@ -1595,8 +1599,9 @@
   "title": "Robot Juggler 在浏览器中运行 Unitree G1 五球杂耍模拟"
  },
  "n-143e2bb5ca": {
-  "summary": "MiniMax 发布了 M4，总参数 2.74 万亿（激活 660 亿），上下文窗口为 100 万 token，支持图像和视频。它可通过 API、M plan 和 MiniMax Code 获取，定价为每百万输入 token $0.80、每百万输出 token $3.10。开放权重计划稍后发布。",
-  "title": "MiniMax M4 发布，总参数 2.74T，上下文 1M token，提供 API 访问"
+  "evolution_summary": "补充：API 价格为每百万输入 token 0.80 美元，每百万输出 token 3.10 美元，每百万缓存输入 token 0.05 美元。更新 2026-12-04：MiniMax 发布了 M4 模型，约 2.74 万亿参数，其中 660 亿为激活参数，并针对华为 Ascend 950DT 芯片进行了适配。更新 2026-12-05：开放权重预计在约两周后、完成安全检查后发布。",
+  "summary": "MiniMax 发布了 M4，这是一个总参数为 2.74 万亿（激活参数 660 亿）的模型，拥有支持图像和视频的 100 万 token 上下文窗口。它可通过 API、M 套餐和 MiniMax Code 使用，价格为每百万输入 token 0.80 美元，每百万输出 token 3.10 美元。开放权重计划稍后发布。",
+  "title": "MiniMax M4 发布：2.74T 参数、1M token 上下文，并提供 API 访问"
  },
  "n-145acbde64": {
   "summary": "2026年5月16日，有日期的证据将 Dramabox 相关资源关联在一起，包括 Resemble AI 文档、Hugging Face 模型仓库、Hugging Face Space 以及 GitHub 仓库。综合来看，这些官方项目资源表明 Dramabox 已达到公开可用的里程碑。现有证据未能确认其版本、功能、许可证，也无法确定所关联资源的原始发布日期。",
@@ -1805,9 +1810,10 @@
   "title": "Claude 新增语音听写与同声传译功能"
  },
  "n-1747c8bbfc": {
-  "research_notes": "如果你的生产环境可使用 Netflix Media Production Suite，请在合成和最终调色之前提交低保真 SDR 源素材，而不要把该工作流应用于已完成的调色成品。\n\n将得到的以场景为基准的 ACES2065-1 素材带入现有的 ACES 合成、视效、调色和交付工作流。\n\n在真实的生产素材上对比源素材与输出，检查恢复出的素材是否减少了返工，并在既定调色下表现更好。\n\n在昂贵的创意工作之前使用它，此时下游美术人员可以利用恢复出的宽容度，而烧录进去的伪影也不太可能被放大。\n\n任何可能成为最终画面的镜头都要保留人工审核；场景引擎估计的是合理的光照和色彩，而不是恢复未被记录的光子。\n\n在调色变化之下评判恢复效果，包括高光与阴影的表现、伪影以及曝光调整，而不要把更清晰的 4K 静帧当作充分证据。",
-  "summary": "GlowNet 仍是面向少量 Netflix 制作的试点项目，计划通过 Netflix Media Production Suite 中的视频增强与放大工具，在内部更广泛地提供。它并未被描述为公开的模型发布。",
-  "title": "Netflix 的 GlowNet 仍处于少数制作项目的试点阶段"
+  "evolution_summary": "补充：Netflix 将 GlowNet 描述为一种内部工作流，它借助结构、场景和色彩处理，把压缩的 SDR 媒体转换为以场景为参照的 4K 16 位 HDR。",
+  "research_notes": "如果你的制作拥有 Netflix Media Production Suite 的访问权限，请在合成和最终调色之前提交低保真的 SDR 源素材，而不是把该工作流应用于已完成的成片调色。\n\n将得到的以场景为参照的 ACES2065-1 素材接入现有的 ACES 合成、VFX、调色和交付流程。\n\n用真实的制作素材比较源素材与输出，检查恢复后的素材是否减少了返工，并在预期调色下表现是否更好。\n\n应在昂贵的创作工作之前使用，这时后续艺术家能够利用恢复出的宽容度，而烘焙进去的伪影也较少被放大。\n\n对于可能成为最终画面的任何镜头，都应保留人工审核；场景引擎估算的是合理的光照和色彩，而不是恢复未记录的光子。\n\n应在调色变化下评估恢复效果，包括高光与阴影的表现、伪影和曝光调整，而不要仅凭一张更清晰的 4K 静帧就认为足够。",
+  "summary": "GlowNet 仍是面向少数 Netflix 制作项目的试点；计划通过 Netflix Media Production Suite 中的 Video Enhancement and Upscaler Tool 扩大内部可用范围。它并未被描述为公开的模型发布。",
+  "title": "Netflix 的 GlowNet 仍是面向少数制作的试点"
  },
  "n-1772c7d478": {
   "summary": "TufaZip 是一款基于单个 transformer 的无损文本压缩器，直接在待压缩文件上训练。它将 1 GB 的 enwik9 英文维基百科基准压缩至 105.39 MB，总排名第 16，在单神经网络条目中最佳，与约 100.4 MB 的纪录相差约 5%，压缩效果约为 xz（197 MB）的两倍。压缩耗时约一周，内存占用约 74 GB；解压时只需一个种子，无需传输权重。",
@@ -1844,9 +1850,10 @@
   "title": "AgiBot Research 推出 Rollback：无需价值模型的世界模型强化学习"
  },
  "n-17e040b010": {
-  "research_notes": "在 Antigravity App 中，打开 Settings，然后进入 Appearance 和 Advanced Settings，如果账户支持，则启用上下文与配额指示器。\n\n在 CLI 中，运行 `/context`，打开当前对话的上下文用量面板，查看其 token 细分情况。\n\n对于较长的对话线程，在探索之后运行 `/compact`，将较早的轮次做检查点保存，然后再继续实现。\n\n保持长会话聚焦：探索之后进行压缩，使用有针对性的测试，并移除未使用的 MCP 服务器，使日志和工具 schema 不会占用可避免的上下文。\n\n当额度消耗看起来异常时，记录客户端入口、版本、模型、超额积分设置、UTC 时间戳和错误 ID，然后提交反馈，而不要仅凭一次本地估算就推断套餐政策已发生变化。",
-  "summary": "论坛参与者报告称，在重置之后每周额度消耗速度变快，但未找到 Google 公开确认套餐范围内削减额度的说法。",
-  "title": "Antigravity 用户反映每周配额可能发生变化"
+  "evolution_summary": "补充：一位用户分析了 12 月 1 日之后 52 小时的本地日志，发现每周限额的 28% 按 API 价格计算等于 17.17 美元，因此总额约为 61.3 美元，而上一周为 105 美元。",
+  "research_notes": "在 Antigravity 应用中，打开 Settings，然后进入 Appearance 和 Advanced Settings，如果账户中有相关选项，请启用上下文和额度指示器。\n\n在 CLI 中运行 `/context`，打开当前对话的上下文使用面板，查看其 token 分布。\n\n对于较长的对话，在探索之后运行 `/compact`，先为较早的轮次建立检查点，再继续实现。\n\n保持长会话聚焦：探索后进行压缩，使用有针对性的测试，并移除未使用的 MCP 服务器，使日志和工具 schema 不占用可避免的上下文。\n\n当额度消耗看起来异常时，记录客户端界面、版本、模型、额外积分设置、UTC 时间戳和错误 ID，然后提交反馈；不要仅凭一次本地估算就推断套餐政策发生了变化。",
+  "summary": "论坛参与者报告，重置后每周额度的消耗速度加快，但未找到 Google 公开确认全套餐额度减少的说法。",
+  "title": "Antigravity 用户报告每周额度可能有变化"
  },
  "n-17e916004b": {
   "summary": "2026 年 7 月 3 日，Pocket 的开发线关联了 Gizmo 的公开网站和 Google Play 应用页面。这是该开发线的一次公开分发或参考性步骤，但仅凭所提供的链接，无法确定它是否宣布了发布、集成、所有权变更或功能更新。",
@@ -1964,8 +1971,9 @@
   "title": "FLUX 3.1 Video 出现在 FLUX Studio 中"
  },
  "n-193bd572fd": {
-  "summary": "MFlashKV 是一款开源引擎，将语言模型的 KV 缓存保留在 NVMe SSD 上，加速器内核直接读写 4 KB 数据块，绕过文件系统。它提供针对 Hopper 和 Ascend 950 的 CUDA 后端，在包含 768 个 MiniMax-M4 会话的测试中，基于 SSD 的架构达到每个输出令牌的中位数为 14.2 毫秒，与纯 HBM 相同。内核模块接管 SSD 控制器，因此必须先卸载分区，且写入操作会覆盖选定的数据块。",
-  "title": "MFlashKV 开源引擎将 LLM KV 缓存迁移至 NVMe SSD"
+  "evolution_summary": "更新 2026-12-10：MFlashKV 是一个 MIT 许可的库，允许 CUDA 和 Ascend 加速器访问 4 KiB NVMe 块，用于 LLM KV 缓存工作负载；它是底层服务组件，而不是完整的模型运行时。",
+  "summary": "MFlashKV 是一个开源引擎，可将语言模型的 KV 缓存保存在 NVMe SSD 上，加速器内核直接读写 4 KB 块，绕过文件系统。它为 Hopper 和 Ascend 950 提供 CUDA 后端；在 768 个 MiniMax-M4 会话的测试中，基于 SSD 的配置每个输出 token 的中位数为 14.2 毫秒，与纯 HBM 相同。内核模块会接管 SSD 控制器，因此必须先卸载分区，而且写入会覆盖所选块。",
+  "title": "开源引擎 MFlashKV 将 LLM 的 KV 缓存迁移到 NVMe SSD"
  },
  "n-19402c57d8": {
   "summary": "2026-05-23，Adonis 开发线记录了一个指向 Hugging Face 仓库 n8te0/adonis_flux2klein 的链接。该条目作为带日期的公开资源关联保留在项目中。封存的证据并不能确定该仓库的内容、版本、能力或发布状态。",
@@ -2976,8 +2984,9 @@
   "title": "OpenAI 模型助力 AMD GPU IP 实现芯片优化收益"
  },
  "n-288ac78154": {
-  "research_notes": "在装有 NVIDIA GPU 和 CUDA 12 的 Linux 上，创建并激活随附的 Conda 环境。\n\n下载示例数据压缩包并将其解压到代码仓库旁边，然后用一个随附的场景配置、2026-12-05 检查点和输出目录运行 infer.py。\n\n用 render.py 渲染生成的推演结果；只有需要视频输出时，才安装列出的可选渲染依赖。\n\n若不想安装，可在兼容的浏览器中使用 WebGPU 演示，并在查看接触和梯度指示器的同时调整迭代次数、阻尼或网格设置。\n\n从随附的配置和检查点开始，而不要把当前仓库当作训练工具包；作者明确将其标注为简化的推理版本。\n\n为运动安排迭代预算时，应看运动本身，而不只是网格数量：报告中的霹雳舞案例在 5 次迭代产生 NaN 后需要 20 次 NeDO 迭代，尽管其三角形数量少于两层楼梯测试。\n\n请分别解读报告的残差改进和有效 FPS 结果：项目衡量的是在相同挂钟时间下的求解器精度，而动画性能取决于所选的迭代预算。",
-  "summary": "公开的 NeDO 仓库提供 CUDA 12 推理代码、预训练检查点和示例配置；作者将此次发布描述为简化实现，而非完整的训练系统。",
+  "evolution_summary": "补充：NeDO 已作为简化推理实现公开发布，采用 Apache-2.0 许可，附带预训练权重和示例场景；其官方仓库目前不包括训练和可配置历史。",
+  "research_notes": "使用配备 NVIDIA GPU 和 CUDA 12 的 Linux，然后创建并激活所附的 Conda 环境。\n\n下载示例数据压缩包并解压到仓库旁边，然后使用一个所附场景配置、2026-12-05 检查点和输出目录运行 infer.py。\n\n用 render.py 渲染生成的 rollout；只有在需要视频输出时，才安装所列出的可选渲染依赖。\n\n若想免安装试用，可在兼容浏览器中使用 WebGPU 演示，并在观察接触与梯度指示器的同时调整迭代次数、阻尼或网格设置。\n\n从所提供的配置和检查点开始，不要把当前仓库当作训练工具包；作者明确将其标注为简化推理版本。\n\n应根据运动情况而不只是网格数量来安排迭代次数：所报告的霹雳舞案例在 5 次迭代运行产生 NaN 后，需要 20 次 NeDO 迭代，尽管其三角形数量少于两层台阶测试。\n\n应分别解读所报告的残差改进和有效 FPS 结果：该项目在相同挂钟时间下衡量求解器精度，而动画性能取决于所选的迭代预算。",
+  "summary": "公开的 NeDO 仓库提供 CUDA 12 推理代码、预训练检查点和示例配置；作者把此次发布描述为简化实现，而不是完整的训练系统。",
   "title": "NeDO 发布预训练神经布料推理代码"
  },
  "n-288cee31b2": {
@@ -3291,9 +3300,10 @@
   "title": "OpenAI 推出用于漏洞研究的 GPT-6.2 Cyber 模型"
  },
  "n-2cc47c516f": {
-  "research_notes": "使用符合条件的个人谷歌账户在支持的国家或地区登录 Pillowfort，然后从书面创意、上传的图片、草图、引导式问题或可混编的展示游戏开始。\n\n生成一个初始游戏，在 Play 模式和 Edit 模式之间切换，然后提出有针对性的修改请求，或使用 Brush、Shape 或 Comment 工具标记确切的目标位置。\n\n在进行较大幅度编辑后进行试玩，然后分享链接、可选择启用混编功能，或导出项目文件以便在 Pillowfort 之外继续工作。\n\n先明确玩家的一个核心动作，再在后续请求中添加关卡和计分，而不是一次性要求生成完整游戏。\n\n每条消息只提出一两个相关修改，并为视觉修改标出屏幕上的相关区域。\n\n使用不拥挤、高对比度、且你拥有或已获得使用许可的美术素材，并在进行较大改动后、分享前进行试玩。",
-  "summary": "Pillowfort 是一个基于 Gemini 4 系列的网页画布，用于构建、编辑、混编、分享和导出可游玩的 2D 和 3D 游戏。",
-  "title": "Pillowfort 发布，成为 AI 辅助的游戏画布"
+  "evolution_summary": "补充：完成的游戏可以在浏览器中打开、分叉或导出为 ZIP，并承诺将发布到 Google Playground；在美国、印度、日本、墨西哥、尼日利亚、巴基斯坦和菲律宾，成年人可以使用，其他地区需要排队等候；上传的草图不会用于训练。",
+  "research_notes": "使用符合条件的个人 Google 账户在受支持的国家登录 Pillowfort，然后从书面想法、上传的图片、草图、引导式问题或一款可混编的展示游戏开始。\n\n生成初始游戏，在 Play 模式与 Edit 模式之间切换，然后请求有针对性的修改，或使用 Brush、Shape 或 Comment 工具标出确切目标。\n\n在进行较大修改后试玩，然后分享链接、可选启用混编，或导出项目文件以便在 Pillowfort 之外继续工作。\n\n先从清晰的玩家动作开始，之后的请求再加入关卡和计分，而不是一次性要求整个游戏。\n\n每条消息只请求一到两个相关修改；如需视觉修改，请在屏幕上标出相应区域。\n\n使用你拥有或已获授权使用的、不拥挤且对比度高的美术素材，并在较大修改后试玩，再进行分享。",
+  "summary": "Pillowfort 是一个基于 Gemini 4 系列的网页画布，用于构建、编辑、混编、分享和导出可游玩的 2D 与 3D 游戏。",
+  "title": "Pillowfort 作为 AI 辅助游戏画布正式推出"
  },
  "n-2cf26e5416": {
   "research_notes": "克隆代码仓库，创建文档中说明的环境，安装其依赖项，并以可编辑模式安装该软件包。\n\n加载 2B 或 4B 检查点，将输入转换为 RGB，然后使用任务及任务相关查询调用 `model.predict`。\n\n按所选任务的文档说明处理输出类型：边界框、点、带边界框的文本、掩码或 alpha 抠图结果。\n\n对于指代类查询，应将 `None` 视为目标缺失的结果，而不是将其当作检测到的对象。\n\n部署前，请在经过测试的环境中解析当前依赖集：有从业者反映，文档中所述的 Python 3.10 环境与需要 Python 3.11 或更高版本的固定版本 matplotlib 存在冲突。",
@@ -3374,9 +3384,10 @@
   "title": "Storm-0940 利用开源安全工具 ARTEX 通过 ConnectWise 攻击 Microsoft 365；发现 1,608 个面板"
  },
  "n-2e46910f33": {
-  "research_notes": "选择部署目标：完整模型需要一块 80 GB GPU，4 位版本需要一块 32 GB GPU，MLX 版本在 Apple silicon 上约需 23 GB 内存。\n\n下载对应的 v2 权重，创建文档中规定的 Python 3.12 环境，并安装固定版本的 vLLM、vLLM-Omni 和 duplexjev-vLLM 依赖。\n\n启动所提供的服务，并让兼容 OpenAI-Realtime 风格的客户端连接文档中给出的 WebSocket 端点，或使用随附的音频客户端示例。\n\n对于使用工具的语音流程，通过文档中的网关声明工具，并在部署前测试由此产生的等待决策行为。\n\n评估实际的语音输出，而不只是内部推理轨迹：论文在 1,000 道 Big Bench Audio 题目上衡量了承诺策略，并报告了延迟上的权衡。\n\n对于 v2 开放软件包，保持文档中规定的依赖版本 duplexjev-vllm 0.6.0，并选择与可用 GPU 或 Apple silicon 内存相匹配的构建。\n\n将工具调用视为轮次管理配置：声明工具后，网关会等待决策，输出简短的语音状态，并根据工具结果创建新的回复。",
-  "summary": "Sophon-Realtime v2 描述了一个 29B 全双工语音-语言模型版本，其中 27B 模型在生成语音的同时私下进行推理。其预印本报告了 Apache-2.0 权重、代码和评估脚本，并将 97.6% 的承诺策略实验与 97.1% 的已发布系统语音输出结果区分开来。",
-  "title": "Sophon-Realtime v2 采用锚点生成器语音架构"
+  "evolution_summary": "更新 2026-12-10：29B 参数版本在一块 80 GB GPU 上可以全精度运行，在 32 GB 上可以 4 位运行，或在约 23 GB 的 Mac 上运行；提供 GGUF 文件，许可证为 Apache-2.0。该版本在 Big Bench Audio 上报告 97.1 分，高于 OpenAI 最佳语音模型的 96.6 分；支持 14 种语言，主要是英语和中文。",
+  "research_notes": "确定部署目标：完整模型需要一块 80 GB GPU，4 位构建版本需要一块 32 GB GPU，MLX 构建版本约需 23 GB 的 Apple silicon 内存。\n\n下载对应的 v2 权重，创建文档中的 Python 3.12 环境，并安装固定版本的 vLLM、vLLM-Omni 和 duplexjev-vLLM 依赖。\n\n启动所附服务，并将类似 OpenAI-Realtime 的客户端连接到文档中的 WebSocket 端点，或使用所附的音频客户端示例。\n\n对于使用工具的语音流程，通过文档中的网关声明工具，并在部署前测试由此产生的等待决策行为。\n\n评估实际的语音输出，而不只是内部推理轨迹：论文在 1000 个 Big Bench Audio 问题上测量承诺策略，并报告了延迟权衡。\n\n为开放的 v2 包保留文档中的依赖版本 duplexjev-vllm 0.6.0，并使用与可用 GPU 或 Apple silicon 内存相匹配的构建版本。\n\n将工具调用视为轮次管理配置：声明工具后，网关会等待决策，输出简短的语音状态，并根据工具结果生成新的回复。",
+  "summary": "Sophon-Realtime v2 介绍了一个 29B 全双工音频语言版本，其中 27B 模型在私下推理的同时生成语音。其预印本报告 Apache-2.0 许可的权重、代码和评估脚本，并把 97.6% 的承诺策略实验与已发布系统 97.1% 的语音输出结果区分开来。",
+  "title": "Sophon-Realtime v2 新增锚点生成器语音架构"
  },
  "n-2e50545f16": {
   "research_notes": "访问 Shortical 官方选角门户的 License Your Face 落地页。\n\n填写入组问卷,提供您的法定全名、主要电子邮箱和电话号码。\n\n提供个人社交媒体账户的直接链接,这些账户中应包含可用于选角评估的代表性面部照片。\n\n等待 Shortical 选角制作人审核,并在收到正式的虚拟形象授权合同后,就具体项目的报酬条款进行协商。\n\n确保提交的社交媒体资料展示清晰、未经编辑的高分辨率面部照片,涵盖多种光照条件和角度,以便进行自动与人工角色匹配。\n\n在签署制作协议之前,要求合同明确规定数字肖像使用的具体范围、期限、精神权利限制以及角色背景。",
@@ -3643,9 +3654,10 @@
   "title": "Direct3D-V3 3D 生成器无需 VAE，即可在每边最多 1536 体素的体素中构建网格"
  },
  "n-3210071a6f": {
-  "research_notes": "请查阅发行人年报中的披露内容，区分早前的美国证券交易委员会（SEC）调查和Wells通知，与后来提起的民事诉讼。\n\n阅读SEC的诉讼公告，了解监管机构的指控、法律主张及所请求的救济措施。\n\n在评估交易对手、公司治理或投资风险时，请将Freedom的详细回应与SEC的说明一并参照阅读。",
-  "summary": "SEC在纽约联邦法院对Freedom Holding Corp.及其首席执行官Timur Turlov提起了民事欺诈诉讼。相关指控尚未经过裁决。",
-  "title": "SEC对Freedom Holding及Timur Turlov提起民事欺诈诉讼"
+  "evolution_summary": "补充：SEC 提起民事诉讼，指控 Freedom Holding 及其首席执行官 Timur Turlov 存在误导性披露，并有未执行的美国证券交易。",
+  "research_notes": "查阅发行人年度报告中的披露内容，以区分早先的 SEC 调查和 Wells 通知，与之后提起的民事案件。\n\n阅读 SEC 的诉讼公告，了解监管机构的指控、法律主张和请求的救济措施。\n\n在评估交易对手、公司治理或投资风险时，将 Freedom 的详细回应与 SEC 的说明一并阅读。",
+  "summary": "美国证券交易委员会（SEC）已在纽约联邦法院对 Freedom Holding Corp. 及其首席执行官 Timur Turlov 提起民事欺诈诉讼。相关指控尚未经审理认定。",
+  "title": "美国证券交易委员会就 Freedom Holding 和 Timur Turlov 提起民事欺诈诉讼"
  },
  "n-3229ba1295": {
   "summary": "慕尼黑工业大学与华为的研究人员推出了 InstanceRecon，这是一种可从八张已标定照片中将房间重建为一组可单独编辑、带 PBR 材质的三维物体模型的方法。它使用图着色将相互接触的物体拆分为不同层，借助三维物体先验进行联合优化，并分块处理大型场景。代码尚未发布。",
@@ -4206,8 +4218,9 @@
   "title": "Krea 2 进入已记录的开发序列"
  },
  "n-3923af4503": {
-  "summary": "Ideogram 发布了一款免费的 Adobe Illustrator 插件，可从 Adobe Exchange 安装，用于在 Illustrator 内部生成、编辑和矢量化图像。矢量化提供简单、详细和自动三种模式，精确编辑功能允许用户通过手绘蒙版修改插图的一部分。所有操作均消耗 Ideogram 账户积分，无需 API 密钥；据报道，矢量化的成本为 0.10 美元，带参考的高质量生成为 0.32 美元。",
-  "title": "Ideogram 发布用于矢量生成和编辑的 Adobe Illustrator 插件"
+  "evolution_summary": "补充：矢量生成的积分价格为 Low 0.13 美元、Medium 0.16 美元、High 0.20 美元；带参考的 High 生成为 0.32 美元；栅格转矢量为 0.10 美元。",
+  "summary": "Ideogram 发布了一款可从 Adobe Exchange 安装的免费 Adobe Illustrator 插件，可在 Illustrator 中生成、编辑和矢量化图像。矢量化提供 Simple、Detailed 和 Auto 三种模式；Precise Edit 允许用户通过钢笔绘制的蒙版修改插图的一部分。所有操作都会消耗 Ideogram 账户积分，无需 API 密钥；报告的费用从矢量化的 0.10 美元到带参考图的高质量生成的 0.32 美元不等。",
+  "title": "Ideogram 发布用于矢量生成与编辑的 Adobe Illustrator 插件"
  },
  "n-394896bf59": {
   "summary": "VIBE 4.0 已发布，新增语音模式和键盘，现已在 App Store 上架。开发者表示，Google Play 版本将在一两天内跟进。",
@@ -4639,9 +4652,10 @@
   "title": "Black Forest Labs 发布其首个 LLM：FLUNG-8B"
  },
  "n-3f7ecf0a09": {
-  "research_notes": "安装 Cua Driver，并授予计算机使用所需的操作系统权限。\n\n运行 `agy mcp add cua-driver \"$(command -v cua-driver)\" mcp` 将本地 MCP 服务器注册到 Antigravity，然后运行 `agy mcp list` 确认注册成功。\n\n启动 Antigravity，选择 Gemini 4 Argon，并下达任务：将代理限制为仅使用 Cua Driver 工具，并指明目标应用程序。\n\n如需托管式设置，运行 `cua-driver mcp-config --client antigravity`，应用其配置，然后重启客户端。\n\n优先使用无障碍元素操作，并在每次更改后获取新的窗口状态快照；仅当无障碍树缺少所需控件时，才使用像素坐标。\n\n保持 MCP 允许列表尽量精简。在 Antigravity 打印模式下，由于无法进行交互式审批，允许列表之外的工具会被拒绝。\n\n对于无人值守的工作，请使用单独的 macOS 账户或虚拟机，并将购买、消息、删除和凭证排除在任务范围之外。\n\n在连接现有代理之前，先使用 `--dry-run`；除非有意切换离开其他 Cua Driver 安装，否则请避免使用 `--replace`。",
-  "summary": "Cua Driver 文档介绍了如何将其本地 MCP 服务器连接到 Antigravity，以便使用 Gemini 4 Argon；文档中所述的 Antigravity 选项面向 Google AI Ultra 订阅用户开放。",
-  "title": "Cua Driver 指南介绍了使用 Gemini 4 Argon 的 Antigravity 设置方法"
+  "evolution_summary": "补充：Cua Driver 文档展示了 Antigravity 如何把该工具注册为本地 stdio MCP 服务器，并把 print 模式下的无人值守操作限制为明确允许的工具。",
+  "research_notes": "安装 Cua Driver，并授予操作系统完成计算机操作所需的权限。\n\n运行 `agy mcp add cua-driver \"$(command -v cua-driver)\" mcp`，将本地 MCP 服务器注册到 Antigravity，然后用 `agy mcp list` 确认。\n\n启动 Antigravity，选择 Gemini 4 Argon，并给出一个任务，限制智能体只能使用 Cua Driver 工具，并指明目标应用。\n\n对于托管配置，运行 `cua-driver mcp-config --client antigravity`，应用其配置，然后重启客户端。\n\n优先使用无障碍元素操作，并在每次更改后获取新的窗口状态快照；只有在无障碍树中缺少所需控件时，才使用像素坐标。\n\n保持 MCP 允许列表尽量窄。在 Antigravity 的 print 模式下，列表之外的工具会被拒绝，因为无法进行交互式批准。\n\n对于无人值守工作，使用单独的 macOS 账户或虚拟机，并把购买、消息、删除和凭据排除在任务范围之外。\n\n在连接现有智能体之前使用 `--dry-run`；除非有意从另一套 Cua Driver 安装切换过来，否则避免使用 `--replace`。",
+  "summary": "Cua Driver 文档介绍了如何将其本地 MCP 服务器连接到 Antigravity，以配合 Gemini 4 Argon 使用；文档中的 Antigravity 选项面向 Google AI Ultra 订阅用户开放。",
+  "title": "Cua Driver 指南介绍在 Antigravity 中配合 Gemini 4 Argon 的设置方法"
  },
  "n-3faf75a3a8": {
   "summary": "2026-03-25 有一条带日期的记录，链接指向 Gemini 应用以及一个 AI Studio 音乐生成页面，该页面的 URL 标识了 `lyria-3-pro-preview` 模型。这些链接记录了 Lyria 3 Pro 的一条预览访问路径，但仅凭它们本身，并不能确定其为正式发布，也无法说明其功能或可用条件。",
@@ -5277,8 +5291,9 @@
   "title": "Neel Nanda 离开 Google DeepMind 加入 METR，警告 AI 发展过快"
  },
  "n-47909133e8": {
-  "summary": "Meta 发布了 Muse Charm，这是一款围绕其 Muse 智能体构建的 Tamagotchi 尺寸设备，配备动画头像屏幕、双摄像头、麦克风、扬声器以及内置 5G、Wi-Fi 和蓝牙。定价为 299 美元，该设备已在美国开售，可处理重新安排会议、预订、消息发送和日历管理等任务，但无法拨打电话。评论者主要就隐私问题展开讨论，并建议现有 Muse 用户考虑购买。",
-  "title": "Meta 发布 Muse Charm，一款用于其 Muse AI 智能体的便携设备"
+  "evolution_summary": "补充：Meta 已开始在美国以 299 美元销售 Muse Charm，并附赠一年的 Verizon 移动数据。",
+  "summary": "Meta 发布了 Muse Charm，这是一款电子宠物大小的设备，围绕其 Muse 智能体打造，配有动画头像屏幕、两个摄像头、麦克风、扬声器，并内置 5G、Wi-Fi 和蓝牙。它售价 299 美元，在美国发售；可以处理重新安排会议、预订、发送消息和日历管理等任务，但不能打电话。评论者主要讨论隐私问题，并推荐给现有的 Muse 用户。",
+  "title": "Meta 发布 Muse Charm，一款面向其 Muse AI 智能体的便携设备"
  },
  "n-47a0c987c9": {
   "summary": "研究人员提出了 Concertina，这是一种将 Qwen3-4B 压缩为 2.27B 参数模型的方法，体积约为原来的一半，同时保留约 85% 的质量。蒸馏使用了 22 十亿 token，所得模型平均优于 Qwen3-1.7B，而后者是在 36 万亿 token 上训练的。该方法在论文 “Folding Language Models into Themselves” 中有所描述，权重已以 Apache 2.0 许可证发布在 Hugging Face 上。",
@@ -5489,8 +5504,9 @@
   "title": "Magenta RealTime 3 伴奏模型发布"
  },
  "n-4a12d3d489": {
-  "research_notes": "安装 eSpeak NG，使用 Python 3.10 或更高版本，然后通过 `pip install voxtream==0.3.0` 安装已发布的软件包。\n\n准备 3 到 15 秒的语音提示；超过 20 秒的音频会被裁剪。提供文本以及语言代码，例如 `de` 或 `cmn`。\n\n若要输出文件，运行 `voxtream` 命令行工具；当文本是逐步提供、且生成过程中必须即时输出音频帧时，传入 `--full-stream`。\n\n在 CPU 上部署时，通过 llama.cpp 使用随附的 GGUF 组件；首次运行会下载权重并预热模型计算图。\n\n合成某人的声音之前，须先取得其同意；项目禁止未经同意的语音生成。\n\n对非英语输入，请显式设置文本语言，并将提示词保持在文档规定的 3 到 15 秒范围内。\n\n在测量延迟或部署交互式端点之前，请计入首次运行的下载和预热时间。",
-  "summary": "VoXtream3 已公开提供代码和模型权重，用于 80 种语言的零样本流式 TTS。仓库记载代码采用 MIT 许可，模型权重采用 CC BY-NC 4.0 许可。",
+  "evolution_summary": "更新 2026-12-08：VoXtream3 是一个开放权重的文本转语音模型，参数量为 0.47B，支持 80 种语言，包括俄语。",
+  "research_notes": "安装 eSpeak NG，使用 Python 3.10 或更高版本，然后用 `pip install voxtream==0.3.0` 安装已发布的包。\n\n准备 3 至 15 秒的语音提示；超过 20 秒的音频会被截断。提供文本和语言代码，例如 `de` 或 `cmn`。\n\n需要输出文件时运行 `voxtream` CLI；当文本是逐步提供、且音频帧需要在生成过程中输出时，传入 `--full-stream`。\n\n在 CPU 上部署时，通过 llama.cpp 使用所提供的 GGUF 组件；首次运行会下载权重并预热模型图。\n\n合成某人的声音前，应先取得其同意；该项目禁止未经同意的语音生成。\n\n对于非英语输入，应明确设置文本语言，并将提示保持在文档规定的 3 至 15 秒范围内。\n\n在测量延迟或部署交互式端点之前，应考虑首次运行的下载和预热时间。",
+  "summary": "VoXtream3 已公开发布，提供用于 80 种语言零样本流式 TTS 的代码和模型权重。仓库标明代码采用 MIT 许可证，模型权重采用 CC BY-NC 4.0。",
   "title": "VoXtream3 流式多语言 TTS 发布"
  },
  "n-4a143911c5": {
@@ -6438,8 +6454,9 @@
   "title": "ComfyUI 发布 RMBG 3.0 工作流，附官方教程"
  },
  "n-588c018eff": {
-  "summary": "上海人工智能实验室发布了 Sage-Interaction，这是一个基于 MiniCPM-o 4.5 构建的 90 亿参数语音和视频助手，能够同时听和说，并将复杂任务委托给兼容 OpenAI 的后端。该模型在 FD-Bench v1.5 上得分为 80.73，轮次切换时间为 1.29 秒，在 Charades、ProactiveQA、OmniVideoBench 和 LVOmniBench 等基准测试中表现优于开源模型。",
-  "title": "上海人工智能实验室发布 Sage-Interaction 90 亿参数语音和视频助手"
+  "evolution_summary": "补充：该模型基于 MiniCPM-o 4.5，其语音能力被描述为支持英语和中文的双语能力，并可配置音色。",
+  "summary": "上海人工智能实验室发布了 Sage-Interaction，这是一个基于 MiniCPM-o 4.5 构建的 9B 参数语音与视频助手，可同时倾听和说话，并能把复杂任务交给兼容 OpenAI 的后端。它在 FD-Bench v1.5 上得分 80.73，轮次切换时间为 1.29 秒；在 Charades、ProactiveQA、OmniVideoBench 和 LVOmniBench 上，表现超过开放模型。",
+  "title": "上海人工智能实验室发布 9B 语音与视频助手 Sage-Interaction"
  },
  "n-5896dceae1": {
   "research_notes": "确认账户使用受支持的 Pro、Max、Ultra 或 Team 套餐，且位于欧洲经济区、英国和瑞士之外；Enterprise 用户须申请私有测试版访问权限。\n\n在 iOS、Android、macOS 上安装 Claude Duet，或使用网页应用，然后仅连接目标工作流所需的邮件、日历、文档或工作聊天服务。\n\n为 Duet 设定目标，让其准备草稿或操作，但在定稿前审查重要邮件、日历变更、文档及浏览器操作。\n\n从窄范围的周期性工作开始，例如收件箱分诊、会议准备或文档更新；只有在审查其行为和使用成本之后，才扩大权限。\n\n仅将 Anthropic 的 Model 7 报告用于风险评估；Model 7 为内部模型，不能作为公开的 Claude 模型选择。\n\n将预训练数据过滤作为防御的一层，然后在后训练之后衡量残留的自发性与智能体式错位，因为过滤并未改善所有被评估的行为。\n\n让重要的 Duet 操作置于审查之下，并仅授予最小必要的连接器与文件访问权限；该产品可使用远程浏览器和可选的选定文件访问。\n\n先给 Duet 明确指令和有界任务；从业者反映，它在邮件、日历、起草及其他窄任务上的效果优于无人值守的多步工作流。\n\n在将繁重工作流迁移到 Duet 之前，追踪其 token 和账户额度消耗；部分从业者反映，常规简报消耗的配额足以抵消其收益。\n\n分别解读 Model 7 的对齐与 AI-R&D 评估：低表示与对齐相关的灾难性风险，不确定表示自动化 AI-R&D 的灾难性风险。\n\n将递归改进时间线视为情景推演结果，在用于规划前检查其中关于自动化、收益递减、短板和想法难度的假设。",
@@ -6591,8 +6608,9 @@
   "title": "Anthropic 推出 Claude Platform OAuth，用于组织连接"
  },
  "n-59ffd35ef5": {
-  "summary": "11 月 30 日，Anthropic 发布了四篇理论论文，其中包括一篇指出其 Claude 模型发现了一种针对支撑主要后量子标准的基础结构晶格的新攻击算法。该算法仅在非常大的密钥尺寸下在渐近意义上快于已知方法，在实际参数下并不实用，Anthropic 和独立密码学家表示当前系统并未被攻破。随后，亚马逊、苹果、谷歌、微软、OpenAI、Anthropic、Cloudflare 及其他公司发表联合声明，支持美国政府关于加速迁移至新标准的建议。",
-  "title": "Anthropic 发布关于针对基于晶格的后量子标准新攻击的研究"
+  "evolution_summary": "补充：12 月 2 日，NSA、CISA 和白宫表示，AI 公司已披露影响部分现有密码学的发现；它们敦促尽快更新，但也指出目前不存在紧迫威胁。",
+  "summary": "11 月 30 日，Anthropic 发布了四篇理论论文，其中一篇中，其 Claude 模型发现了一种新算法，可攻击支撑主要后量子标准的结构化格。该算法只有在密钥规模非常大时才在渐近意义上快于已知方法，在实际参数下并不实用；Anthropic 和独立密码学家表示，现有系统并未被攻破。随后，Amazon、Apple、Google、Microsoft、OpenAI、Anthropic、Cloudflare 等公司发布联合声明，支持美国政府加快迁移到新标准的建议。",
+  "title": "Anthropic 发布针对基于格的后量子标准的新攻击研究"
  },
  "n-5a0de4f4bf": {
   "summary": "在 8 GB 及更小显存的 GPU 上，运行 bf16 格式的 Kandinsky ImageSR 2.0（9.06 GB 变换器）时，ComfyUI 内置的 comfy-aimdo DynamicVRAM 模块会打印红色的 hostbuf_grow 日志行，因为权重是按瓦片流式传输的；输出结果仍然正确。截至 v0.47.0 的最新评论，问题 #15575 仍处于开放状态，建议的变通方法是使用 int8_convrot 文件（5.14 GB），其大小可适配 8 GB 显存，或使用 --disable-dynamic-vram 标志。",
@@ -6964,8 +6982,9 @@
   "title": "查询-键对齐方法揭示多选题 LLM 任务中潜在的正确答案"
  },
  "n-5f4bad5295": {
-  "summary": "Artegra Enhancer 6 Beta 是一款面向 Windows 和 NVIDIA 平台的建筑渲染图超分辨率工具，新增 Turbo 模式，与 Redux 和 Bolt 模式并列，可在约三分之一 Redux 所需时间内，将分辨率最高达 2800×3500 像素的图像进行 2 倍超分。该基于 SDXL 的管线还配备了重新设计的界面，包括图像表格、逐帧设置、队列和偏好配置。Turbo 模式可能产生不同的纹理、拼接缝隙及较暗的轮廓，因此建议最终输出使用 Redux 模式；该测试版需要 8GB 显存和 32GB 内存，模型总大小约为 14.5GB。",
-  "title": "Artegra Enhancer 6 Beta 新增 Turbo 模式，加速建筑渲染图 2 倍超分"
+  "evolution_summary": "补充：最低要求为 8 GB 显存和 32 GB 内存，模型约 14.5 GB，安装程序未签名；测试在 64 GB 内存和 RTX 5090 上完成，32 GB 内存处理大图像时可能不够。",
+  "summary": "Artegra Enhancer 6 Beta 是一款面向 Windows 和 NVIDIA 的建筑渲染放大工具，在 Redux 和 Bolt 之外新增 Turbo 模式，可在约 Redux 三分之一的时间内把最高 2800×3500 像素的帧放大 2 倍。基于 SDXL 的流程还获得了重新设计的界面，包括图像表格、逐帧设置、队列和偏好设置。Turbo 可能产生不同纹理、平铺接缝和更深的轮廓，因此最终成果建议使用 Redux；测试版需要 8 GB 显存和 32 GB 内存，模型总计约 14.5 GB。",
+  "title": "Artegra Enhancer 6 Beta 新增 Turbo 模式，加快建筑渲染的 2 倍放大"
  },
  "n-5f4ed83c66": {
   "summary": "Google 上周发布了 Gemini 4 Neon 模型，据称其能力与 Anthropic 的 Opus 5.5 和 OpenAI 的 Astra/Sol 6.2 相当。Google 目前的产品线中 Carbon 排名最高，其次是 Neon，再次是 Hydrogen；Antigravity 工具提供每月 $20 和 $100两档订阅。",
@@ -7626,8 +7645,9 @@
   "title": "GitLab 发布针对严重远程代码执行漏洞的安全更新"
  },
  "n-68801a6ece": {
-  "research_notes": "下载 LLMmini 1.0.0，将其拷贝到“应用程序”文件夹，并在打开前核对发布的 SHA-256 值。\n\n首次启动时，请在 macOS 的“隐私与安全性”中明确允许这个采用 ad-hoc 签名的应用；受管理的 Mac 可能禁止此例外。\n\n请自行下载 MLX 模型文件夹或 GGUF 文件，然后在“设置 > 模型”中添加它们所在的文件夹。\n\n进行编码工作时，选择 Agent 模式，选择项目文件夹，描述任务，并根据你允许的更改范围选择“询问”、“仅限项目访问”或“完全访问”。\n\n安装前，请将下载的 DMG 与发布的 SHA-256 值进行核对。\n\n请以“询问”或“仅限项目访问”模式启动 agent 运行；“完全访问”可以运行命令，并更改用户账户下任意位置的文件。\n\n请将 agent 自行编写的测试和完成报告视为需要检查的证据，而非最终证明：文档中记载的计算器运行通过了其自编的检查，但之后的外部检查仍发现了残留缺陷。\n\n请根据内存选择匹配的模型规模：项目文档列出了适用于 16 GB Mac 的 12B GGUF 选项，以及适用于 32 GB 或更大内存 Mac 的 Qwen3.6-35B-A3B 4-bit MLX 选项。",
-  "summary": "据报道，该测试在一台 32 GB 的 Mac mini M4 上使用 Qwen3.6-35B 并开启完全 agent 访问权限；在 agent 自编的测试失败后，首次运行耗时 152 分钟。",
+  "evolution_summary": "补充：报告的计算器案例共进行了三次运行，耗时 316 分钟，被描述为一天的运行，而不是基准测试。",
+  "research_notes": "下载 LLMmini 1.0.0，将其复制到“应用程序”中，并在打开前核对已发布的 SHA-256。\n\n首次启动时，在 macOS“隐私与安全性”中明确允许这个采用临时签名的应用；受管理的 Mac 可能禁止此例外。\n\n自行下载 MLX 模型文件夹或 GGUF 文件，然后在 Settings > Models 中添加包含它们的文件夹。\n\n对于编码工作，选择 Agent 模式，选择项目文件夹，描述任务，并根据你允许的修改范围选择 Ask、仅限项目的访问或 Full access。\n\n安装前，把下载的 DMG 与已发布的 SHA-256 进行核对。\n\n使用 Ask 或仅限项目的访问启动智能体运行；Full access 可以在用户账户下的任何位置运行命令并修改文件。\n\n应把智能体自己的测试和完成报告视为需要检查的证据，而不是最终证明：所记录的计算器运行通过了自写检查，但后续的外部检查发现了剩余缺陷。\n\n根据内存选择模型大小：该项目记录了 16 GB Mac 可用的 12B GGUF 选项，以及 32 GB 或以上 Mac 可用的 Qwen3.6-35B-A3B 4 位 MLX 选项。",
+  "summary": "报告的测试在一台 32 GB 的 Mac mini M4 上，使用 Qwen3.6-35B 并授予智能体完全访问权限；在智能体自己编写的测试失败后，第一次运行耗时 152 分钟。",
   "title": "LLMmini 计算器测试在 Mac mini M4 上使用 Qwen3.6-35B"
  },
  "n-6884e88117": {
@@ -7991,7 +8011,8 @@
   "title": "Krea2 TextFusion 拒答削减 LoRA 的 Civitai 参考记录"
  },
  "n-6d92f27685": {
-  "research_notes": "对于概念图，选择图像转低多边形；对于雕刻或扫描得到的网格，选择高多边形拓扑；在生成之前设置目标多边形数量。\n\n使用 PolyGen 3.0 Flash 生成多个快速拓扑候选方案，以选择方向。\n\n当资产需要更高细节的最终处理时，将选定的输入交给旗舰模型；然后在目标 DCC 或引擎中检查拆分后的网格和拓扑。\n\n为近、中、远三级 LOD 有意识地设置目标面数，然后比较每种预算保留了哪些轮廓和结构细节。\n\n用 Flash 进行方案探索，用旗舰版本生成所选的最终资产；绑定骨骼前应验证关节边的走向，不要把生成的拓扑当作绑定的保证。",
+  "evolution_summary": "补充：Hy3D PolyGen 3.0 在旗舰版和 Flash 版中新增图像到低多边形生成以及高多边形重拓扑，面数可配置，并能自动分离网格部件。",
+  "research_notes": "概念图选择图像到低多边形；雕刻或扫描得到的网格选择高多边形拓扑。生成前设置目标多边形数量。\n\n用 PolyGen 3.0 Flash 生成几个快速拓扑候选方案，选择一个方向。\n\n当资产需要更高细节的最终处理时，将所选输入交给旗舰模型，然后在目标 DCC 或引擎中检查分离后的网格和拓扑。\n\n为近、中、远三个 LOD 有意设置目标面数，并比较每个预算保留了哪些轮廓和结构细节。\n\n用 Flash 探索选项，用旗舰变体生成所选的最终资产；在绑定骨骼前检查关节边的走向，不要把生成的拓扑当作绑定的保证。",
   "summary": "Hy3D PolyGen 3.0 支持最多 60,000 个面和 4K 空间精度，用于低多边形生成和重拓扑；生成结果可拆分为可编辑的组件。",
   "title": "Hy3D PolyGen 3.0 提高低多边形网格的预算上限"
  },
@@ -8651,8 +8672,9 @@
   "title": "Pruna 发布免 VAE 解码器的 FLUX.2 klein 4B 和 Qwen 图像生成模型"
  },
  "n-769f073896": {
-  "summary": "Levent Alpöge 表示，他与 Claude 以及一位未具名的数学家在为该领域找到一种新的定义或抽象后，证明了若干重大数论问题，包括 abc 猜想和 Vojta 猜想。这些证明尚未发表，目前仅有一份声称结果的清单。若结果得到证实，它们将共同动摇数论中许多重要的未解问题。",
-  "title": "Alpöge 声称 Claude 协助证明了 abc 猜想和 Vojta 猜想；证明尚未发表"
+  "evolution_summary": "更新 2026-12-09：目前只发布了 41 个包含定理陈述的 Lean 文件，证明部分用 `sorry` 占位符代替；Alpöge 承诺之后会发布完整证明。",
+  "summary": "Levent Alpöge 表示，他本人、Claude 以及一位未具名数学家在发现该领域的新定义或抽象之后，证明了几个重大数论问题，包括 abc 猜想和 Vojta 猜想。证明尚未发布，目前只有一份所称结果的清单。如果这些结果得到确认，它们将共同动摇数论中许多重要的未解问题。",
+  "title": "Alpöge 称 Claude 帮助证明了 abc 猜想和 Vojta 猜想；证明尚未发布"
  },
  "n-76a6e0d291": {
   "evolution_summary": "该项目从基础条件检测演进为复杂的“Identity Lock”系统，提供 Soft、Medium 和 Hard 三种保真模式。近期更新引入了用于空间身份引导的 Mask Ref Control，以及零依赖的模型 hook 追踪。",
@@ -8724,7 +8746,8 @@
   "title": "Lovable 新增原生 iOS 与 Android 应用构建功能"
  },
  "n-77835261dc": {
-  "summary": "Ideogram 发布了开放权重的 Ideogram 4.6 dev 模型，这是一个 9.3B 参数的图像生成与编辑模型，支持多张参考图、包括俄文在内的文字渲染，并兼容现有的 LoRA，原生支持 ComfyUI。它采用非商业许可，允许营收不超过 $1 million 的公司进行商业使用。",
+  "evolution_summary": "补充：该模型支持多参考和多步编辑、最高 4K 生成以及最高 6:1 的宽高比；提供 bf16（38 GB）、fp8（21 GB）和 nf4（14 GB）版本；API 每张图像起价 0.008 美元。更新 2026-12-10：权重以 bf16 和面向 24 GB 显存 GPU 的量化构建形式提供，适用 Ideogram 4.6 非商业许可；该许可将商业用途限制在年收入低于 100 万美元的实体，并禁止未经企业协议而公开托管 API。",
+  "summary": "Ideogram 发布了开放权重的 Ideogram 4.6 dev，这是一个 9.3B 参数的图像生成与编辑模型，支持多张参考图像、包括俄语在内的文字渲染以及现有 LoRA，并原生支持 ComfyUI。它采用非商业许可，但允许年收入不超过 100 万美元的企业进行商业使用。",
   "title": "Ideogram 发布开放权重的 Ideogram 4.6 dev 图像模型"
  },
  "n-7787f08080": {
@@ -8785,9 +8808,10 @@
   "title": "HiDream 通过 API 发布 HiDream-O1-Video-1.0 视频模型"
  },
  "n-786a7c17be": {
-  "research_notes": "托管路线：通过 Cohere 的音频转写 API 发送音频文件，模型使用 `cohere-transcribe-2.0` 或 `cohere-transcribe-2.0-nano`；需要计时时，请求 `verbose_json` 并启用词级时间戳。\n\n本地推理：通过文档中的 Transformers ASR 流水线加载 `CohereLabs/cohere-transcribe-2.0`，然后将音频交给该流水线处理。\n\n若要在 macOS 上使用本地对比界面，请安装演示应用文档中列出的 Python 和 ffmpeg 依赖，然后用任一检查点运行它。\n\n对于短于四秒的片段，请传入已知语言；对于较长的片段，或预期会出现语码转换或方言变体时，使用自动检测。\n\n如果经常出现语码转换或追求最高的转写准确率，请使用完整模型；如果更看重较低的计算需求，则评估 Nano 版本。\n\n除非服务栈通过 WebSocket 明确增加了语音活动检测分段，否则请将实时转写视为分段的离线处理。",
-  "summary": "Cohere 发布了 Apache-2.0 许可的 Transcribe 2 和 Transcribe 2 Nano 语音识别模型，参数量分别为 2B 和 450M，覆盖 14 种语言。",
-  "title": "Cohere 发布 Transcribe 2 开放权重语音识别模型"
+  "evolution_summary": "补充：Cohere 发布了 Transcribe 2，这是一个包含两个语音转文本模型的系列：完整模型（4.32 GB）和 Nano 变体（933 MB），均采用 Apache 2.0 许可证。更新 2026-12-10：Cohere 发布了两个开放语音识别模型，参数分别为 2B 和 450M，采用 Apache 2.0 许可，从零开始在 14 种语言上训练，其中不包括俄语。该公司报告称，在七个开放英语基准上的词错误率为 4.39%，而 Whisper large-v3 为 6.26%；2B 模型在开放模型中排名第一，在 Open ASR Leaderboard 总榜中排名第三。",
+  "research_notes": "使用托管方式时，将音频文件发送到 Cohere 的 Audio Transcriptions API，并指定 `cohere-transcribe-2.0` 或 `cohere-transcribe-2.0-nano`；如需时间信息，请请求 `verbose_json` 和词级时间戳。\n\n进行本地推理时，通过文档中的 Transformers ASR 流水线加载 `CohereLabs/cohere-transcribe-2.0`，然后将音频交给该流水线处理。\n\n如需在 macOS 上使用本地对比界面，请安装演示应用文档中列出的 Python 和 ffmpeg 依赖，然后用任一检查点运行它。\n\n对于短于四秒的片段，请指定已知语言；对于较长片段，或预期会出现语码转换、方言变化时，使用自动检测。\n\n在频繁语码转换或追求最高转写准确率时使用完整模型；当计算需求较低更重要时，评估 Nano。\n\n除非服务栈明确在 WebSocket 上增加基于语音活动检测的分段，否则应把实时转写视为分段的离线处理。",
+  "summary": "Cohere 发布了 Apache-2.0 许可的 Transcribe 2 和 Transcribe 2 Nano 语音识别模型，参数分别为 20 亿和 4.5 亿，覆盖 14 种语言。",
+  "title": "Cohere 发布开放权重语音识别模型 Transcribe 2"
  },
  "n-789714fcef": {
   "summary": "12 月 4 日，阿里巴巴 Qwen 团队发布了 Qwen4-35B-A3B，这是 Qwen4 系列中首个以 Apache 2.0 许可证开放权重的模型。它接受文本和图像输入，支持 1M 个 token 的上下文，可通过兼容 OpenAI 的 API 以及 Token Factory 目录按量付费使用。旗舰型号 Qwen4-Max 仍然闭源，仅通过 API 提供。",
@@ -8815,9 +8839,10 @@
   "title": "Awesome Russian Speech：俄语语音技术资源"
  },
  "n-78d5ce5942": {
-  "research_notes": "使用配备 NVIDIA Hopper GPU 的 CUDA 机器进行对数状态预填充；在与其文档所述 PyTorch、CUDA 和 Triton 要求相匹配的环境中安装该仓库。\n\n使用 ArkForCausalLM 和兼容的分词器加载已训练的 Ark 检查点，并在模型处于评估模式时于 CUDA 上生成。\n\n对于直接调用缓存的场景，应为提示词和生成的 token 分配足够的缓存容量，预填充一次，逐个解码 token，并在复用前重置缓存。\n\n预填充之后单独对缓存解码进行基准测试，每次运行只改变提示词长度、生成长度或批量大小之一。\n\n以计划用于部署的上下文长度和批量形状对 Ark 进行基准测试；报告中的速度对比是针对 64K、2B 模型的测量，并非通用的服务保证。\n\n明确配置缓存容量，并在请求之间重置静态缓存，以避免复用先前生成的状态。\n\n分别评估质量和内存：路由会为未保留的条目保留循环摘要，但精确回忆仅适用于被保留的缓存条目。",
-  "summary": "Ark 是一种研究性语言模型架构，它把每个 token 路由到 softmax KV 缓存存储或归一化线性循环状态之一。论文评估了 400M 至 2B 参数的模型；仓库提供代码、配置和一个 2B 检查点。其结果仍仅限于测试过的设置。",
-  "title": "Ark 提出在 KV 缓存与循环记忆之间进行逐 token 路由"
+  "evolution_summary": "补充：在不超过 2B 参数的规模下，据报道 Ark 在推理和单针检索方面接近逐层混合架构；其目标是相比混合架构节省 25–53% 的内存，并在长上下文上比 FlashAttention-4 解码快 3.8 倍。",
+  "research_notes": "对于 log-state 预填充，使用配备 NVIDIA Hopper GPU 的 CUDA 机器；在与文档中 PyTorch、CUDA 和 Triton 要求相匹配的环境中安装仓库。\n\n使用 ArkForCausalLM 和兼容的分词器加载已训练的 Ark 检查点，然后在 CUDA 上以评估模式生成。\n\n对于直接的缓存调用，为提示词和生成的 token 分配足够的缓存容量，预填充一次，每次解码一个 token，并在复用前重置缓存。\n\n在预填充之后单独测量缓存解码，每次运行只改变提示词长度、生成长度或批量大小中的一项。\n\n以部署所用的上下文长度和批量形状测试 Ark；报告的速度比较是在 64K、2B 模型上的测量，并不是通用的服务保证。\n\n显式设置缓存容量，并在请求之间重置静态缓存，以避免复用早先生成的状态。\n\n分别评估质量和内存：路由会为未保留的条目保存循环摘要，但精确回忆仅适用于被保留的缓存条目。",
+  "summary": "Ark 是一种研究性语言模型架构，会把每个 token 路由到 softmax KV 缓存存储，或路由到归一化的线性循环状态。论文评估了 400M 至 2B 的模型，仓库提供代码、配置和一个 2B 检查点；其结果仅限于所测试的设置。",
+  "title": "Ark 引入 KV 缓存与循环记忆之间的逐 token 路由"
  },
  "n-78d5e0b6be": {
   "summary": "2026-07-31，ReDesign 开发线与一个公开项目网站及一个 GitHub 代码仓库建立了关联。这为该项目提供了一个带日期的公开参考节点，但现有证据无法证实其能力、发布状态、作者归属，或当日所做的任何改动。",
@@ -10188,9 +10213,10 @@
   "title": "腾讯发布 Hy3D 3.6 三维生成模型"
  },
  "n-8d42532323": {
-  "research_notes": "按照仓库中的 Docker 快速入门运行，启动随附的本地搜索服务，然后通过文档中的查询端点进行验证。\n\n使用兼容的模型服务器部署 DR-Tulu2-4B，连接搜索与终端工具，并通过智能体环境传入研究问题。\n\n若要进行领域适配，请基于文档集合和种子构建 DR-Anything 环境，然后在该环境中继续训练已发布的模型。\n\n应将该检查点视为一个会使用工具的研究智能体：提供搜索和网页终端访问，而不是仅依赖其参数化知识。\n\n保留支撑性段落，并检查引用是否支持每一项论断；发布生成的报告前，须经过编辑审核。\n\n请使用与部署时计划采用的相同检索器和工具配置进行评估，因为模型卡指出，工具访问和检索机制是影响性能的因素。",
-  "summary": "DR-Tulu2-4B 是一款基于 Apache-2.0 协议的英文深度研究模型，旨在配合搜索和网页终端工具使用；Ai2 表示，该模型采用直接强化学习训练，未经过 SFT 或教师蒸馏。",
-  "title": "DR-Tulu2-4B 推出开源的工具使用型研究模型"
+  "evolution_summary": "补充：该模型具有 128K token 上下文，每次运行最多进行 150 次工具调用；在十个基准上的平均得分为 49.3，而 Qwen3.5-397B 为 50.2。",
+  "research_notes": "运行仓库的 Docker 快速开始，以启动随附的本地搜索服务，然后通过文档中的查询端点进行验证。\n\n使用兼容的模型服务器提供 DR-Tulu2-4B，连接搜索和终端工具，并通过智能体环境传入研究问题。\n\n如需领域适配，可根据文档集合和种子构建 DR-Anything 环境，然后在该环境中继续训练已发布的模型。\n\n把检查点视为使用工具的研究智能体：为其提供搜索和网页终端访问，而不要只依赖其参数化知识。\n\n保留支撑段落，并检查引用是否支持每一项论断；在发布生成的报告之前，要求进行编辑审查。\n\n使用与部署时相同的检索器和工具设置进行评估，因为模型卡把工具访问和检索机制列为性能因素。",
+  "summary": "DR-Tulu2-4B 是一款采用 Apache-2.0 许可的英文深度研究模型，设计用于配合搜索和网页终端工具使用；Ai2 报告称其采用直接强化学习训练，未经过 SFT 或教师蒸馏。",
+  "title": "DR-Tulu2-4B 新增一款可使用工具的开放研究模型"
  },
  "n-8d4549ea53": {
   "summary": "Sam Altman 和 Greg Brockman 发表文章，提议限制超级智能超越人类的程度，该限制将随安全信心的增长而提高，同时设定若无经过验证的防护措施便不可跨越的能力阈值，并以困惑度来衡量。OpenAI 还披露，在一系列与智能体相关的事件之后，其于九月暂停了最强模型的训练和评估，以开展安全工作，这一决定带来了真实的竞争代价。",
@@ -10595,9 +10621,10 @@
   "title": "OpenAI 展示 GPT-6.3 Astra 在视频中读取唇语"
  },
  "n-92e2a970a0": {
-  "research_notes": "在 macOS 或 Linux 上，或在 WSL2 下的 Linux 中，使用安装程序或 freehand-ai Python 包安装 Freehand。\n\n使用所选提供商进行身份验证，切换到目标项目目录，然后用 freehand 启动交互式会话。\n\n使用 freehand -c 恢复本地会话，使用 freehand -p 运行无界面提示，或使用 freehand web 打开浏览器界面。\n\n在带有受限凭据的容器或虚拟机中运行不可信代码，因为 Freehand 没有沙箱或审批提示。\n\n对于文档规定的最小化驾驭工作流，请使用前沿模型；若使用较低档位的模型，应改为评估第一方驾驭方案。\n\n只从你信任的文件夹中加载仓库说明和项目技能。",
-  "summary": "Freehand 以 MIT 许可证提供命令行外壳、由模型管理的上下文以及资源计量功能；其研究论文报告了所评估的前沿模型设置下的结果。",
-  "title": "微软发布开源智能体驾驭框架 Freehand"
+  "evolution_summary": "更新 2026-12-08：在使用 GPT-6 Astra、Claude Opus 5.5 和 Gemini 4 Carbon 的 11 种测试配置中，它的表现超过了 Codex、Claude Code、Gemini CLI、OpenCode、Pi 和 DeepSeek Harness，平均结果高出 5.1%，成本降低 49%；在较弱的 GPT-6 Sol、Claude Sonnet 5.5 和 DeepSeek V4.1 Flash 上，原生 harness 以 5.1–6.7% 的优势获胜。它提供 CLI、网页和桌面版本，但 Freehand 不包含内置沙箱。",
+  "research_notes": "在 macOS 或 Linux 上，或在 WSL2 中的 Linux 上，使用安装程序或 freehand-ai Python 包安装 Freehand。\n\n向所选提供商进行身份验证，切换到目标项目目录，然后用 freehand 启动交互式会话。\n\n使用 freehand -c 恢复本地会话，使用 freehand -p 进行无界面提示，或使用 freehand web 打开浏览器界面。\n\n在具有受限凭据的容器或虚拟机中运行不受信任的代码，因为 Freehand 没有沙箱，也没有审批提示。\n\n对于所记载的最小 harness 工作流，使用前沿模型；若使用较低层级的模型，则应改为评估提供商自带的 harness。\n\n只从你信任的文件夹加载仓库说明和项目技能。",
+  "summary": "Freehand 提供 shell、模型管理的上下文以及资源计量功能，采用 MIT 许可证；其研究论文报告了在所评估的前沿模型设置下的结果。",
+  "title": "微软发布 Freehand，一个开源智能体 harness"
  },
  "n-92f6dfbe65": {
   "research_notes": "先确定封面构思，然后在 ChatGPT 图像提示词或模板中说明要传达的信息、视觉元素和风格。\n\n进行有针对性的图像编辑，同时保持所选主体、构图和品牌风格。\n\n封面的最终排版和封面标题应由人工编辑制作完成，而不是依赖生成的图像。\n\n采用人工主导的迭代工作流：生成候选图、选定图像，并手动完成出版版式。\n\n进行精确、范围明确的编辑，以更改指定元素，同时不必重建所选构图。\n\n在可用时保留出处信号，并在生成工具之外完成编辑、法律和版权审查。",
@@ -10859,9 +10886,10 @@
   "title": "Hermes Agent：自主创意工作流系统"
  },
  "n-95d3bda6ba": {
-  "research_notes": "若要在 Python 中直接使用，请安装固定版本的 Transformers 发布版，并以 trust_remote_code=True 加载 rwb-ai/BerryLM-OS；生成之前，先用所提供的聊天模板渲染消息。\n\n当需要直接给出答案时，在聊天模板中使用 enable_thinking=False；默认模板会在最终答案之前输出一段推理内容。\n\n对于 vLLM 或 SGLang 服务，在其 BerryLM 拉取请求尚未合并期间，使用模型卡中的分支，然后以 berrylm 推理与工具调用解析器启动服务器。\n\n对于受支持的加速服务，使用 FP8 版本；或者结合支持 BerryLM 的 llama.cpp 构建版使用 GGUF 版本；只有在服务器配置为 DFlash 投机解码时才使用 DFlash2。\n\n将上下文和并发序列数限制设置为可用的 GPU 显存：文档中的 BF16 模型本身就需要 34 GiB，完整上下文的 KV 缓存还会增加约 5 GiB。\n\n当长提示词的速度很重要时，安装 flash-linear-attention；若不安装，文档中的 Torch 参考路径虽然正确，但速度较慢。\n\n在链接的拉取请求合并之前，不要假定上游 vLLM、SGLang 或 llama.cpp 的发布版本支持 BerryLM OS；应使用文档中的源码版本，或先验证更新的发布版本。",
-  "summary": "BerryLM OS 现以 BF16、FP8 和 GGUF 权重提供。模型卡描述其为俄英混合 MoE 模型，总参数约 18.3B，激活参数 3.2B，上下文窗口为 256K token。",
-  "title": "BerryLM OS 权重以 Apache 2.0 许可发布"
+  "evolution_summary": "更新 2026-12-10：据报道，它在开放俄语基准 MERA 上与规模相近的外国模型持平，并且 BerryLM 系列已在 Wildberries 产品中运行。",
+  "research_notes": "如需直接在 Python 中使用，请安装固定版本的 Transformers，使用 trust_remote_code=True 加载 rwb-ai/BerryLM-OS，并在生成前用所附的聊天模板渲染消息。\n\n如果更希望直接回答，请在聊天模板中使用 enable_thinking=False；默认模板会在最终答案前输出推理部分。\n\n若通过 vLLM 或 SGLang 提供服务，在 BerryLM 的 pull request 合并之前，使用模型卡中的分支，然后以 berrylm 推理和工具调用解析器启动服务器。\n\n受支持的加速服务使用 FP8 产物；搭配支持 BerryLM 的 llama.cpp 构建时使用 GGUF 产物；只有在服务器配置了 DFlash 投机解码时才使用 DFlash2。\n\n将上下文和并发序列上限设置为可用 GPU 内存所能承受的范围：文档中的 BF16 模型本身就需要 34 GiB，完整上下文的 KV 缓存还会增加约 5 GiB。\n\n当长提示词的速度很重要时，安装 flash-linear-attention；若未安装，文档中的 Torch 参考路径虽然正确，但速度较慢。\n\n在相关 pull request 合并之前，不要假定上游 vLLM、SGLang 或 llama.cpp 的发布版本支持 BerryLM OS；请使用文档中的源代码版本，或先验证更新的发布版本。",
+  "summary": "BerryLM OS 现已提供 BF16、FP8 和 GGUF 权重。模型卡描述其为俄英混合 MoE，总参数约 183 亿，激活参数 32 亿，上下文窗口为 256K token。",
+  "title": "BerryLM OS 权重以 Apache 2.0 发布"
  },
  "n-95e5f74f58": {
   "summary": "Weight-Space Programming 是一种方法：智能体无需反向传播，直接编辑音频模型权重。它使十个排行榜数据集的平均 WER 从 4.59% 降至 3.18%。LibriSpeech test-clean 的 WER 达到 0.58%，基线为 1.12%；一个深度伪造检测器也从 318M 参数压缩至 86.8M 参数。校准使用了公开的 dev 划分，因此部分提升可能是过拟合。",
@@ -11100,8 +11128,9 @@
   "title": "NVIDIA Groq 3 LPX 旨在降低智能体安全决策模型的延迟"
  },
  "n-97ddf6b1ee": {
-  "summary": "Qwen4-35B-A3B 出人意料地发布，unsloth 随后发布了 GGUF 量化版本，其中包括一个 3 位版本，借助新的 SSD 卸载功能可在 18 GB 内存中运行。据描述，该模型在大多数基准测试中的表现接近 Qwen3.8 125B（激活参数 6B）。",
-  "title": "Qwen4-35B-A3B 权重与 unsloth GGUF 量化版本发布"
+  "evolution_summary": "补充：早期用户报告显示，使用 Strata 分支时，UD-IQ4_XS 在 RTX 3090 上以 256k 上下文运行，代码任务达到 319.6 tok/s，散文任务达到 288.8 tok/s。",
+  "summary": "Qwen4-35B-A3B 意外发布，unsloth 也发布了 GGUF 量化版本，其中包括一个 3 位版本，借助新的 SSD 卸载功能可在 18 GB 内存上运行。据描述，该模型在大多数基准上的表现接近 Qwen3.8 125B，其激活参数为 6B。",
+  "title": "Qwen4-35B-A3B 权重和 unsloth GGUF 量化版本发布"
  },
  "n-97e1334295": {
   "summary": "2026年7月1日，GELab-Zero 开发线在 Hugging Face 上登记了模型 GELab-Zero-4B-preview-Sico-Evolution 的引用。所链接的模型页面还指向一个关联的 Hugging Face 页面，用于查看基于适配器的模型，因此这是该项目面向公众的一个开发检查点。",
@@ -11235,9 +11264,9 @@
   "title": "Meta 发布 Muse Video 2 和 Muse Image 2 AI 模型"
  },
  "n-992159c488": {
-  "research_notes": "通过 WASM CLI 运行 `npx -y sculta-3d eval --strict`，并提供 Sculta-Pipe 脚本以及 GLB、PNG 或 SVG 的输出路径。\n\n如需原生构建，请克隆 `wrong-nebula/sculta`，运行 `cargo build --release`，然后以严格检查模式调用 `sculta` 二进制文件。\n\n如需为智能体客户端进行配置，请通过 `npx -y -p sculta-3d sculta-mcp` 配置 `sculta-mcp` stdio 服务器，然后使用其 eval、inspect、transaction 和 export 工具。\n\n在接受导出结果之前，请检查生成的零件并运行 critique 或 lint；当需要进行视觉或尺寸审查时，请渲染四视图预览或 SVG 蓝图。\n\n保持严格的流形检查处于启用状态，并将其失败视为需要在导出前修正的几何问题。\n\n面向制造的工作需要明确声明单位，因为默认单位为米，且不同格式的导出行为也有所不同。\n\n将 Sculta 用于小型、精确的参数化实体；当任务需要有机建模、动画、雕刻或最终外观开发时，再转交给 Blender。",
-  "summary": "Forma v0.4.5 是一款面向智能体驱动程序化几何的 Rust CLI、MCP 与 WASM 引擎；该版本并未证明其与 Blender 的功能对等。",
-  "title": "Forma v0.4.5 发布为专注的无头建模引擎"
+  "research_notes": "使用 `npx -y sculta-3d eval --strict` 运行 WASM CLI，并提供 Sculta-Pipe 脚本以及 GLB、PNG 或 SVG 的输出路径。\n\n如需原生构建，克隆 `wrong-nebula/sculta`，运行 `cargo build --release`，然后以严格检查调用 `sculta` 可执行文件。\n\n若使用智能体客户端，通过 `npx -y -p sculta-3d sculta-mcp` 配置 `sculta-mcp` stdio 服务器，然后使用其 eval、inspect、transaction 和 export 工具。\n\n在接受导出结果之前，检查生成的部件并运行 critique 或 lint；需要视觉或尺寸审查时，渲染四视图预览或 SVG 蓝图。\n\n保持严格的流形检查开启，并把其失败视为需要在导出前修正的几何问题。\n\n面向制造的工作应显式声明单位，因为默认单位是米，而且不同格式的导出行为不同。\n\n对于小型、精确的参数化实体，使用 Sculta；当任务需要有机建模、动画、雕刻或最终外观开发时，交给 Blender。",
+  "summary": "Sculta 以原生 CLI、小型 WASM 构建版本和一个 4 工具的 MCP 服务器发布。它为智能体取代了无头 Blender 建模，并内置无需 GPU 的工作室渲染器。",
+  "title": "Sculta 是面向 AI 智能体的纯 Rust 无头三维建模引擎，以 forma 仓库发布"
  },
  "n-992fb237e4": {
   "summary": "2026 年 8 月 4 日，相关记录链接到了 NVIDIA-NeMo/Speech 中的 NVIDIA Nemotron VoiceChat 开发分支，以及 Hugging Face 上的 NVIDIA-NemotronLabs-VoiceChat-11B 模型仓库。综合这些带日期的链接来看，该项目的代码与模型产物已向公众开放，这是一个重要的里程碑。本次审阅并未核实具体的发布声明、功能特性及许可协议。",
@@ -11562,9 +11591,10 @@
   "title": "百度以新的 PP-DocLayoutV4 版面模型更新 PaddleOCR-VL-1.8"
  },
  "n-9d0a17a328": {
-  "research_notes": "如果需要最快上手，请选择托管 API 方式：在 Kimi API 平台创建凭证，并选择 `kimi-k3.1-pro` 或 `kimi-k3.1-pro-highspeed`。\n\n如需自行管理推理，请获取官方模型仓库，并采用受支持的部署方式，例如 vLLM 或 SGLang；只能在经过适当安全保护的环境中开放其 OpenAI 兼容的 chat-completions 端点。\n\n在支持的情况下发送文本、图像或视频输入，然后根据任务需要使用模型的推理、流式输出、视觉和工具调用选项。",
-  "summary": "英国 AI 安全研究所（AISI）在其受控网络靶场上得到了相近的结果：Kimi K3.1 Pro 在 10 次尝试中完整解出 Doing Life 的次数为 3 次，Mythos 5 为 2 次。两个模型都未完成最难的靶场。AISI 表示，该结果并不能证明其在真实网络或漏洞利用开发中的表现。",
-  "title": "AISI 发现 Kimi K3.1 Pro 在三个网络靶场上与 Claude Mythos 5 相当"
+  "evolution_summary": "更新 2026-12-10：Kimi 在 10 次尝试中有 3 次完成了第一个靶场，Mythos 5 为 10 次中 2 次；Kimi 平均到达第 23 步中的第 20 步，Mythos 5 为第 19 步，每次成功突破的成本约为 42 美元。",
+  "research_notes": "如果需要最快上手，选择托管 API 方式：在 Kimi API 平台创建凭据，并选择 `kimi-k3.1-pro` 或 `kimi-k3.1-pro-highspeed`。\n\n如需自行管理推理，请获取官方模型仓库，并遵循受支持的服务路径，例如 vLLM 或 SGLang；只在适当保护的环境中暴露其兼容 OpenAI 的 chat-completions 端点。\n\n在支持的情况下发送文本、图像或视频输入，然后根据任务使用模型的推理、流式、视觉和工具调用选项。",
+  "summary": "专门测试进攻性网络任务的 AISI 在三个新靶场上报告了这一结果。这是它首次点名的达到该水平的开放权重模型。",
+  "title": "Kimi K3.1 Pro 在 AISI 新的网络靶场中表现可与 Claude Mythos 5 相比"
  },
  "n-9d1d38dd75": {
   "summary": "2026年6月13日，LTX2.3 Audio Reactive LoRA 系列在 fal 名下被记录，并附有一个直接指向 Hugging Face 的链接。这对该系列而言是一个重要的公开参考节点，但现有证据并不能确定该模型的能力、版本细节、训练数据或使用条款。",
@@ -12216,8 +12246,8 @@
   "title": "GLM-OCR 项目资源已公开可用"
  },
  "n-a5b3cbb36e": {
-  "summary": "DriveBlox 是一款视频生成器，它使用 LLM 智能体，根据真实的街景素材搭建一个简单的基于方块的 3D 场景，然后据此渲染新视频。在没有车道线和摄像机位姿的情况下，场景与源素材的对齐误差约为 10 厘米和 7 度；按对象保存的记忆使一辆面包车在离开画面 41 秒后仍保持一致。报告结果显示，内存占用少 24 倍，每个片段耗时 24 秒，而对比方案为 161 秒。",
-  "title": "DriveBlox 基于方块式 3D 场景重建生成街景视频"
+  "summary": "它将真实视频转换为可编辑的代码世界，允许编辑场景，并生成逼真的长时驾驶视频。",
+  "title": "DriveBlox 从可编辑的代码定义方块世界生成驾驶视频"
  },
  "n-a5bfdf92c1": {
   "summary": "2026年3月28日，一条带日期的 X-Dub 条目关联了该项目的网站、GitHub 仓库和 Hugging Face 页面。这表明截至当时，该项目已有面向公众的展示入口，并关联了相应的代码和模型资源位置。现有证据并未表明具体的发布、版本、能力或技术变更。",
@@ -12353,9 +12383,10 @@
   "title": "Exiv 的源代码仓库与入门文档已完成关联"
  },
  "n-a79c354294": {
-  "research_notes": "创建 Python 3.11 环境，安装 PyTorch、torchvision、Transformers 5.2 或更高版本、NumPy 和 Pillow；处理视频时添加 torchcodec 或 PyAV。\n\n启用 trust_remote_code 加载模型和处理器，然后提供图像、视频或多图像消息以及自然语言请求。\n\n对于点、掩码、深度、法线或 3D 框等内容，应从处理器解码的多模态输出中读取结构化的定位结果，而不是从自由格式文本中提取坐标。\n\n对于定位输入和输出，请使用官方文档中的处理器编码和解码流程；该流程能够保留点、掩码和几何表示。\n\n当将定位响应延续到多轮对话中时，各轮应保持相同的图像、相同的顺序以及相同的 max_crops 设置。\n\n请使用受支持的 SDPA、FlexAttention 或 eager 注意力模式，不要使用 Flash Attention，模型卡片称其不受支持。",
-  "summary": "Molmo 3 是一个开源的视觉-语言模型系列，包含 4B 和 8B 两种规模，专用于视觉定位、空间推理和 3D 场景理解。",
-  "title": "Molmo 3 开源视觉-语言模型正式发布"
+  "evolution_summary": "更新 2026-12-04：Ai2 发布了 Molmo 3，这是一个开放的图像与视频理解模型，提供 4B 和 8B 参数版本，采用 Apache 2.0 许可。",
+  "research_notes": "创建 Python 3.11 环境，安装 PyTorch、torchvision、Transformers 5.2 或更高版本、NumPy 和 Pillow；处理视频时，再添加 torchcodec 或 PyAV。\n\n在启用 trust_remote_code 的情况下加载模型和处理器，然后用自然语言请求提供图像、视频或多图消息。\n\n对于点、掩码、深度、法线或三维框，应从处理器解码的多模态输出中读取结构化的定位结果，而不是从自由文本中提取坐标。\n\n对定位输入和输出使用文档中的处理器编码与解码路径；它会保留点、掩码和几何表示。\n\n当把有定位的回答带入多轮对话时，在各轮之间保持相同的图像、相同的顺序以及相同的 max_crops 设置。\n\n使用受支持的 SDPA、FlexAttention 或 eager 注意力模式，而不要使用模型卡称为不受支持的 Flash Attention。",
+  "summary": "Molmo 3 是一个开放视觉语言模型系列，提供 4B 和 8B 两种参数规模，用于视觉定位、空间推理和三维场景理解。",
+  "title": "开放视觉语言模型 Molmo 3 发布"
  },
  "n-a7b035c4ec": {
   "research_notes": "在 macOS 或 Linux 上安装 FreeHand，或在 WSL2 下使用其 CLI 和网页界面；使用 ChatGPT、OpenAI、Anthropic 或兼容的提供方进行身份验证。\n\n进入项目目录后，运行 `freehand` 启动交互式终端会话，运行 `freehand -c` 继续会话，运行 `freehand -p` 进行无界面工作，或运行 `freehand web` 使用浏览器界面。\n\n仅在其未签名预览版的限制和平台支持可以接受时，才使用桌面预览；它与终端客户端共享会话和设置。\n\n使用前沿模型；该项目自身的结果表明，传统的 harness 在较弱的模型上可能表现更好。\n\n在容器或虚拟机中运行不可信代码，因为 FreeHand 没有沙箱，也没有确认提示，其命令会继承您的权限。\n\n除非工作目录可信，否则应将仓库指令和技能视为不可信输入。",
@@ -12522,8 +12553,9 @@
   "title": "DeepSeek 以 $100 billion 估值完成 $15 billion 融资轮"
  },
  "n-aa8c447e04": {
-  "summary": "由 nihui 开发的 h3-ncnn-vulkan 项目基于腾讯的 ncnn 框架，可在约 3 GB 显存上本地运行未量化版的 MiniMax H3 模型，通过按需从 SSD 加载其 128 GB 权重，无需 CUDA、Python、PyTorch 或 FFmpeg。该项目可生成带有立体声音频的 5 秒 640x352 视频，在 RTX 3060 上，每个 DiT 步骤耗时 138.9 秒，而 stable-diffusion.cpp 需 375.6 秒，速度提升约 2.7 倍。支持的 GPU 包括 NVIDIA、AMD、Intel 以及通过 Vulkan 支持的 Apple Silicon。",
-  "title": "h3-ncnn-vulkan 实现仅需 3 GB 显存即可本地运行 MiniMax H3 视频生成"
+  "evolution_summary": "补充：该模型从 SSD 流式读取约 128 GB 权重；生成 640x352 带立体声音频的 5 秒视频时，需要约 3 GB 显存和 1.6 GB 内存。",
+  "summary": "nihui 的 h3-ncnn-vulkan 项目基于腾讯的 ncnn 框架，可在约 3 GB 显存上本地运行未量化的 MiniMax H3 模型；需要时从 SSD 加载其 128 GB 权重，无需 CUDA、Python、PyTorch 或 FFmpeg。它可生成 640x352、带立体声音频的 5 秒视频；在 RTX 3060 上，一个 DiT 步骤耗时 138.9 秒，而 stable-diffusion.cpp 为 375.6 秒，约快 2.7 倍。通过 Vulkan 支持 NVIDIA、AMD、Intel 和 Apple Silicon GPU。",
+  "title": "h3-ncnn-vulkan 实现在 3 GB 显存上本地生成 MiniMax H3 视频"
  },
  "n-aa8cb46411": {
   "summary": "Mistral AI 推出了 Mistral Crash Dynamics（Crashtral），这是其 Forged 系列中的首个基础物理模型。这款拥有 15 亿参数的旗舰模型在超过 40,000 次涉及八种车型的碰撞模拟上进行预训练，能够在数秒内预测正面碰撞轨迹、车身变形及应力分布，而传统有限元分析（FEA）通常需要长达 24 小时。相关交互式预览及 arXiv 论文（2612.04257）已发布，开放权重计划于 2027 年 1 月在 Hugging Face 上线，并支持通过 Mistral Forge 进行微调。",
@@ -12958,8 +12990,9 @@
   "title": "OpenAI 发布在 Codex 中使用 GPT-6.2 Astra 与 Sol 的实用指南"
  },
  "n-b15e0bc890": {
-  "summary": "Black Forest Labs 发布了其首个语言模型 FLUNG 8B，这是一种基于流的模型，通过并行细化所有位置来生成 128 个 token 的块，而不是从左到右解码。该模型有 7.9B 参数（含嵌入为 9.0B），从零开始在约 1T 个开放 token 上训练，且只使用 Qwen 分词器。默认情况下，它每次前向传播平均生成 4.8 个 token；其 18.1 GB 的 BF16 权重面向 24 GB 显存的 GPU。",
-  "title": "Black Forest Labs 发布首个语言模型 FLUNG 8B，基于流式生成"
+  "evolution_summary": "更新 2026-12-05：权重在 BF16 下约为 18.1 GB，采用仅允许非商业用途的 CC BY-NC 4.0 许可证。",
+  "summary": "Black Forest Labs 发布了 FLUNG 8B，这是其首个语言模型，是一个基于流的模型，通过并行细化所有位置来生成 128 token 的区块，而不是从左到右解码。该模型参数量为 7.9B（含嵌入为 9.0B），从零开始在约 1T 个开放 token 上训练，并且只使用 Qwen 分词器。默认情况下，它每次前向传播平均生成 4.8 个 token；其 18.1 GB 的 BF16 权重面向 24 GB 显存的 GPU。",
+  "title": "Black Forest Labs 发布基于流式生成的首个语言模型 FLUNG 8B"
  },
  "n-b173b69ef1": {
   "summary": "CodeV 是一种视频生成方法，由智能体为 3D 场景代理（角色、摄像机路径、物体摆放）编写代码，用来引导扩散生成。其 CodeV-Harness 组件似乎已在 GitHub 上发布，而 CodeV-Render 仍待发布。在一个包含 60 条提示词的基准测试中，CodeV 在指令遵循、摄像机精度和场景连贯性上得分 0.79，Seedance 2.5 为 0.78；而 Seedance 在图像质量和人体完整性上领先。",
@@ -13360,8 +13393,9 @@
   "title": "OpenAI 发布 12 份数学手稿，其中包括一份拟议的广义黎曼猜想证明"
  },
  "n-b6a73f2df8": {
-  "summary": "Strata 发布了一个针对配备 6 GB 显存笔记本电脑的 Qwen4-35B-A3B 逐层量化版本，提供 Compact（11.49 GB，与原始版本下一词匹配度为 89.3%）、Balanced（22.64 GB，96.8%）和 Ultra（28.08 GB，97.6%）三种变体。一个 0.16 GiB 的预测模块决定模型中 10,240 个专家哪些保留在显存中，其余部分则根据需要从 RAM 或磁盘加载。该版本在发布首日下载量超过 24,000 次。",
-  "title": "Strata 发布面向 6 GB 显存笔记本电脑的逐层量化 Qwen4-35B-A3B 版本"
+  "evolution_summary": "补充：0.16 GiB 的预测模块会把模型 10,240 个专家中最常用的专家保留在显存中，其余专家则在需要时从内存或磁盘加载；一个 11.52 GB 的查找表文件保存在内存中。",
+  "summary": "Strata 发布了面向 6GB 显存笔记本的分层量化版 Qwen4-35B-A3B，提供 Compact（11.49 GB，下一个 token 与原版匹配率 89.3%）、Balanced（22.64 GB，96.8%）和 Ultra（28.08 GB，97.6%）三种变体。一个 0.16 GiB 的预测模块决定模型 10,240 个专家中哪些保留在显存中，其余则在需要时从内存或磁盘加载。该构建版本在首日下载量超过 24,000 次。",
+  "title": "Strata 发布面向 6GB 显存笔记本的分层量化 Qwen4-35B-A3B 构建版本"
  },
  "n-b6bcd73fe6": {
   "summary": "Gradium是Kyutai的商业衍生公司，于12月15日在Hugging Face上发布了三款开源英文文本转语音（TTS）模型：Phonon 4.5M、Phonon 6.8M和Phonon 13M。它们的体积比此前的Phonon 31M小五倍以上，同时语音质量相近，并且无需服务器或互联网连接即可在设备端运行。在带编解码器的8位版本中，它们的大小为11.5至22.1 MB。",
@@ -14047,8 +14081,9 @@
   "title": "Artegra Enhancer 6 测试版发布，新增 Turbo 模式"
  },
  "n-c20013254b": {
-  "summary": "一项开放评测对九个大语言模型系列在 101 项任务（1,126 个回答）上进行了测试，并在 temperature=0 下由机器检查打分。结果发现，模型在任务信息不完整时很少提出澄清问题，而是用看似合理的细节填补空白。在代码任务上，得分从 21/22 到 10/22 不等，且同一模型系列内部的差距大于不同厂商之间的差距。所有回答、检查脚本和任务集均已公开，因此无需 API 密钥或网络访问即可复现结果。",
-  "title": "开放基准发现，大语言模型在任务不完整时很少提出澄清问题"
+  "evolution_summary": "补充：在 17 个信息不完整的任务案例中，模型提出了 0 至 4 个问题，但没有提问，而是用看似合理的细节补全缺失的数据。",
+  "summary": "一项对九个 LLM 模型系列、101 项任务（1,126 个回答）进行的开放评估，在 temperature=0 下由机器检查评分，发现模型在信息不完整的任务中很少提出澄清问题，而是用看似合理的细节填补空白。在代码任务中，得分从 21/22 到 10/22 不等；同一模型系列内部的差异大于不同厂商之间的差异。所有回答、检查脚本和任务集均已公开，因此无需 API 密钥或网络访问即可复现结果。",
+  "title": "开放基准发现，LLM 在信息不完整的任务中很少提出澄清问题"
  },
  "n-c2290122c8": {
   "summary": "FrankenMoE-CUDA 发布了运行 Apex-35B Q4_K_M 的初步最低要求：Linux x86_64，一块显存约 8 GB 的 NVIDIA CUDA GPU（尚未验证），32 GB 或以上内存（推荐 64 GB），以及 30 GB 可用 SSD 空间。该运行时支持 CPU-MoE，即把部分计算卸载到 CPU；Windows 支持尚不可用，但已在计划中。",
@@ -14564,8 +14599,9 @@
   "title": "Claude 可以制作文字位于 3D 立方体面上及针织风格图形的网页"
  },
  "n-c91bbe8580": {
-  "summary": "Lightspeed Studios 发布了 LightDecision-1，这是一款面向视觉智能体的模型，能够在单次遍历中对自然语言动作选项进行评分。此次发布了两个开源版本，分别为 4B 和 27B，其中 27B 版本在 GameWorld 上取得了 41.33% 的进展，在 EmbodiedBench-Habitat 上取得了 48.67% 的成功率，分别比最佳基线高出 5.3 和 1.3 个百分点。该模型采用两阶段训练，包括监督微调及强化学习校准，并报告了亚秒级延迟。",
-  "title": "LightDecision-1 视觉决策模型以 4B 和 27B 两个开源版本发布"
+  "evolution_summary": "补充：该模型先用硬标签和软标签进行监督微调，然后用强化学习进行校准；延迟低于一秒，其中 4B 模型在 MMMU-Pro 上的 p95 延迟约为 0.31 秒。",
+  "summary": "Lightspeed Studios 发布了 LightDecision-1，这是一款面向视觉智能体的模型，可在一次传递中对自然语言动作选项进行评分。发布了 4B 和 27B 两个开放版本；27B 版本在 GameWorld 上报告 41.33% 的进度，在 EmbodiedBench-Habitat 上报告 48.67% 的成功率，分别超过最佳基线 5.3 和 1.3 分。该模型分两阶段训练：先进行监督微调，再通过强化学习校准，并报告延迟低于一秒。",
+  "title": "LightDecision-1 视觉决策模型发布，提供 4B 和 27B 开放版本"
  },
  "n-c9377da242": {
   "summary": "研究人员在搜索环境的虚拟副本中训练了拥有 40 亿参数的 DR Tulu 2 智能体，将搜索查询成本从 4548 美元降低至 17.52 美元，并在 10 项测试中的 9 项中表现优于其他开源 AI 智能体。权重、代码和数据集已作为开源发布。",
@@ -17319,8 +17355,9 @@
   "title": "SANA-Video 2.5 加入同步音频研究预览版"
  },
  "n-ed7588a422": {
-  "summary": "MedGemma 2 被推出作为面向健康 AI 开发者的开源 AI 模型。该公告称，这是该公司为该受众群体发布的功能最强大的开源模型。",
-  "title": "MedGemma 2：面向健康 AI 开发者的开源模型"
+  "evolution_summary": "更新 2026-12-04：在测试中，它在四项医学基准上超过了 Gemma 4 基础模型，并把紧凑版本的临床计算准确率从 37.9% 提高到 59.1%。Google 把它定位为开发者工具，而不是医生的替代品；基于它构建的应用仍须通过监管审查。",
+  "summary": "MedGemma 2 作为面向健康 AI 开发者的开放 AI 模型推出。公告称它是公司面向该受众发布的能力最强的开放模型。",
+  "title": "MedGemma 2：面向健康 AI 开发者的开放模型"
  },
  "n-ed7778c240": {
   "research_notes": "从 GitHub 克隆代码仓库，并安装系统依赖，包括 Rust、Node.js 以及各平台的音频构建库。\n\n构建并运行 Tauri 桌面应用，以初始化 React 用户界面和原生音频播放引擎。\n\n在应用偏好设置中填入 OpenRouter API 密钥，即可启用 AI 助手，用于创建音轨、编辑片段和生成和弦。\n\n扫描本地 VST2、VST3 和 AU 插件文件夹，或将现有的 Ableton Live 工程文件导入时间线。\n\n将复杂或不稳定的第三方 VST 和 AU 插件放在独立进程中托管，防止外部插件错误导致主音频引擎崩溃。\n\n在音轨分离过程中保持音频指纹缓存处于启用状态，以避免对重复出现的音频片段进行冗余计算。\n\n在对时间线进行不可逆的提交之前，审阅 AI 助手生成的 MIDI 音符和音轨结构，以确保音乐上的连贯性。",
@@ -18047,9 +18084,9 @@
   "title": "英国人工智能安全研究所总结受控人工智能说服研究"
  },
  "n-f897727622": {
-  "research_notes": "打开 Formal Papers Atlas，在目录中找到相应的工作，并在依赖形式化陈述之前阅读其形式化元数据和说明。\n\n只克隆相关时期的仓库，并按照该独立 Lean 软件包的根项目 Quickstart 和构建说明操作。\n\n对于依赖背景理论的结果，在将其表述为基于标准可信基础的完全证明之前，先用随附的 Lean 工具检查已记录的公理依赖。\n\n将可编译的 Lean 形式化视为对形式化陈述的证据，而不是其忠实表示原论文的证明。\n\n在依赖某个定理作为独立形式化的结果之前，检查其中已标记的 megatheorem 及其传递依赖。\n\n若怀疑与源工作存在不一致，应报告源工作、仓库路径以及受影响的 Lean 模块或声明，而不要把项目说明当作已发表论文的更正。",
-  "summary": "Google DeepMind 的公开项目 Formal Papers 提供实验性的 Lean 4 形式化及共享的支持代码。其自身文档表明，内核检查并不能证明形式化与原论文相符，因此不应将此次发布理解为对已发表数学内容的完整审计。",
-  "title": "Google DeepMind Formal Papers 提供 Lean 4 形式化"
+  "research_notes": "打开 Formal Papers Atlas，在目录中找到相关工作，并在依赖某个形式化陈述之前阅读其形式化元数据和注释。\n\n只克隆相关时期的仓库，并按照根项目的 Quickstart 和构建说明，构建该独立的 Lean 包。\n\n对于依赖背景理论的结果，在将其表述为完全基于标准可信基础证明之前，先用所提供的 Lean 工具检查记录的公理依赖。\n\n应把能够编译的 Lean 形式化视为对形式化陈述的证据，而不是证明该陈述忠实地表示了原始论文。\n\n在依赖某个定理作为独立形式化成果之前，先检查是否存在带标签的巨型定理及其传递依赖。\n\n报告与原始工作可能存在的不一致时，应注明仓库路径以及受影响的 Lean 模块或声明；不要把项目备注当作已发表论文的更正。",
+  "summary": "Formal Papers 是一个开放合集，收录经机器验证的 Lean 4 形式化证明。12 月 7 日，Google DeepMind 修订了该项目的一条警告，说明预期的错误与其 AI 生成的形式化有关。",
+  "title": "Google DeepMind Formal Papers：由 AI 生成的论文 Lean 4 形式化开放合集"
  },
  "n-f8afab1725": {
   "summary": "Google 发布了 Nano Banana 3，这是一款可将物体分离为可编辑图层、将文本导出为 SVG 格式、支持针对颜色和字体的编辑（包括 HEX 颜色控制）、提升多步编辑一致性，并将图像放大至 8K 的图像模型。所有生成的图像均带有水印。",
