@@ -5,6 +5,7 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("build_published", ROOT / "scripts" / "build_published.py")
@@ -62,6 +63,30 @@ class BuildPublishedTest(unittest.TestCase):
             self.assertEqual(bp.build(root, today="2026-07-09")["items"]["n-aaaaaaaaaa"], want)
             item.write_text('{"title": "A", "summary": "It is out.", "tags": ["x", "y"]}')
             self.assertEqual(bp.build(root, today="2026-07-09")["items"]["n-aaaaaaaaaa"]["modified"], "2026-07-09")
+
+    def test_history_is_read_in_parts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            subprocess.run(["git", "-C", tmp, "init", "-q"], check=True)
+            items = root / "news" / "items"
+            items.mkdir(parents=True)
+            names = [f"n-{i:010x}" for i in range(5)]
+            for day, title in (("2026-07-01", "first"), ("2026-07-04", "second")):
+                for name in names:
+                    (items / f"{name}.json").write_text(json.dumps({"title": f"{title} {name}"}))
+                commit(root, day, title)
+            calls, run = [], subprocess.run
+
+            def counted(args, **kw):
+                if "cat-file" in args:
+                    calls.append(len(kw["input"].split()))
+                return run(args, **kw)
+
+            with mock.patch.object(bp, "BLOBS_AT_ONCE", 3), mock.patch.object(bp.subprocess, "run", counted):
+                data = bp.build(root, today="2026-07-09")["items"]
+            self.assertEqual(calls, [3, 3, 3, 1])
+            self.assertEqual({row["modified"] for row in data.values()}, {"2026-07-04"})
+            self.assertEqual({row["published"] for row in data.values()}, {"2026-07-01"})
 
     def test_shallow_clone_is_not_checked(self):
         with tempfile.TemporaryDirectory() as tmp:
