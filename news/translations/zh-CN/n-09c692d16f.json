@@ -1,11 +1,12 @@
 {
+ "evolution_summary": "更多信息：Sber 的 Experimental ML Systems Management 团队发布了 FRIDA V2，其中包括 FRIDA-Embeddings V2，这是一个 20 亿参数模型，用于对代码、长文本和视觉文档进行语义搜索，支持稠密、延迟交互和混合检索模式。FRIDA-Decisions V2 提供 1.8B 和 28B-A2.5B 两种版本，每次请求可处理最多 32K token 的文本和图像上下文。文中引用的基准：FRIDA-Embeddings 在代码、文本和视觉文档上的 nDCG@10 平均为 73.5，而 Nemotron-3.5-Embed 为 72.1，pplx-embed-v2-late 为 75.3；高端 FRIDA-Decisions 在 razvilka 上得分 82.0%（Jev 1.14 为 79.5%），在 Decision Index v0.3 公开部分得分 62.7（Jev 1.14 为 62.2）。",
  "id": "n-09c692d16f",
  "lang": "zh-CN",
  "model": "claude-haiku-5-5",
- "research_notes": "使用图像扩展功能安装 Sentence Transformers，加载 FRIDA-Embeddings-V2-2B，然后使用文档规定的查询路径和文档路径对查询与文档进行编码。\n\n将文本、页面图像或图文混合文档放入同一批次中发送；若使用传统向量索引，可采用仅稠密向量，若用于重排序，则保留词元向量。\n\n对于决策任务，需提供共享的文档状态、问题以及允许的候选项，然后使用返回的候选项分数，而非期望模型生成文字说明。\n\n当索引规模和延迟至关重要时使用稠密检索；当能够承担词元级匹配的开销时使用后期交互；当稠密的第一轮检索可将重排序限制在候选子集上时，使用两阶段检索。\n\n将决策问题和候选选项保留在共享的请求上下文之内，并对后续关键操作进行验证，因为该模型只对所提供的选项进行排序。",
- "source_sha256": "1a65c7033b806b5df6d2eb54314ebc531004b931022406b359756359ef55e6a2",
- "summary": "FRIDA V2 推出了用于多模态检索和结构化候选项评分的独立模型。",
+ "research_notes": "安装带图像扩展的 Sentence Transformers，加载 FRIDA-Embeddings-V2-2B，然后使用文档中规定的查询和文档路径对查询和文档进行编码。\n\n在一个批次中发送文本、页面图像或图文混合文档；常规向量索引仅使用稠密向量，若需重排序则保留 token 向量。\n\n对于决策任务，提供共享的文档状态、问题和允许的候选项；读取返回的候选得分，而不是期望生成的文字。\n\n在索引大小和延迟重要时使用稠密检索；在可以承担 token 级匹配成本时使用延迟交互；当稠密的第一轮可以将重排序限制在候选子集上时，使用两阶段检索。\n\n将决策问题和候选选项保持在共享请求上下文内，并验证后续有重大影响的操作，因为模型只对提供的选项进行排序。",
+ "source_sha256": "fb94bd167e12db41375a6e242f64e72f9f91562c02709292b0bdd74ad7ed0a19",
+ "summary": "FRIDA V2 为多模态检索和结构化候选项评分引入了独立的模型线。",
  "title": "FRIDA V2 新增检索与决策模型系列",
- "translated_at": "2026-12-02",
+ "translated_at": "2026-12-26",
  "translation": "machine"
 }
