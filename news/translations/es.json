@@ -49,6 +49,10 @@
   "summary": "Suno ha presentado Visuals, un generador de vídeo basado en el modelo H3 Move (un ajuste de MiniMax H3) que crea clips de 5 a 15 segundos sincronizados con el ritmo y la voz de una canción, con resolución de hasta 720p. Usa una moneda aparte, los Visual Credits, y los suscriptores de pago recibieron una primera generación gratuita por tiempo limitado.",
   "title": "Suno lanza Visuals, un generador de vídeo con IA sincronizado con la música"
  },
+ "n-0069d52ed1": {
+  "summary": "OpenAI ha lanzado una actualización de su generador de imágenes GPT Image 2.6 que permite crear GIF animados en bucle directamente en ChatGPT, a partir de prompts de texto o de imágenes existentes, con opciones para ajustar la velocidad y editar fotogramas individuales. La actualización también mejora la consistencia de personajes, ropa, productos y detalles de marca en ediciones secuenciales de imágenes, mejora los diseños de carteles, anuncios y productos, y acelera la generación de imágenes un 50 %.",
+  "title": "OpenAI añade la generación de GIF animados a ChatGPT con la actualización GPT Image 2.6"
+ },
  "n-0069da733a": {
   "research_notes": "Carga un checkpoint de ControlNet compatible con SDXL y, a continuación, construye StableDiffusionXLControlNetPipeline con el modelo base de SDXL, el ControlNet y, de forma opcional, un VAE.\n\nPrepara una imagen de control que coincida con la señal del checkpoint, como bordes de Canny o un mapa de profundidad, y pásala junto con el prompt al pipeline.\n\nPara un adaptador personalizado de SDXL, entrena con train_controlnet_sdxl.py sobre un modelo base de SDXL y, después, carga el ControlNet guardado en el pipeline de SDXL para la inferencia.\n\nEmpieza ajustando controlnet_conditioning_scale; los ejemplos oficiales de SDXL usan 0.5, mientras que la API permite una escala independiente para cada ControlNet.\n\nUsa control_guidance_start y control_guidance_end cuando la señal de control deba aplicarse solo a una parte del proceso de denoising.\n\nPara el entrenamiento o la inferencia local de ControlNet con SDXL, usa atención eficiente en memoria solo cuando su dependencia esté instalada, y usa CPU offload cuando la memoria sea limitada.",
   "summary": "Diffusers 0.39.0 amplía la biblioteca con nuevos pipelines y actualizaciones del núcleo. Sus notas detalladas incluyen una corrección de tests de ControlNet, sin mencionar ningún pipeline de ControlNet con SDXL ni cambios en checkpoints.",
@@ -107,6 +111,10 @@
   "research_notes": "Instala los nodos personalizados clonando ComfyUI-piFlow en el directorio custom_nodes de ComfyUI o instalándolo mediante ComfyUI-Manager (requiere ComfyUI v0.45.0 o posterior).\n\nDescarga los adaptadores destilados pi-H3 (como los checkpoints DWD de 2 y 4 pasos con optimización int8_convrot) desde Hugging Face y colócalos en el directorio models de ComfyUI, junto con los pesos del modelo base MiniMax H3.\n\nCarga las plantillas de flujo de trabajo incluidas en ComfyUI-piFlow/workflows/ (como pi-H3.json o pi-H3-DWD.json) en el lienzo de ComfyUI.\n\nConfigura el prompt de texto, la resolución de hasta 768p y las condiciones opcionales de imagen para el primer o el último fotograma, y luego ejecuta el muestreo con 2 a 4 pasos para generar vídeo con audio sincronizado.\n\nAlternativamente, puedes probar el modelo de forma interactiva, sin configuración local, mediante el Space oficial de Hugging Face.\n\nUtiliza la variante de checkpoint DWD (Decoding Without a Decoder) para eliminar la sobrecarga de la decodificación VAE de vídeo y alcanzar la máxima velocidad de generación.\n\nSelecciona los adaptadores optimizados con int8_convrot al desplegar en entornos de ComfyUI para reducir el consumo de memoria sin perder la fidelidad de 768p.\n\nAsegúrate de actualizar ComfyUI a la versión v0.45.0 o superior antes de ejecutar los flujos de trabajo de ComfyUI-piFlow, para evitar incompatibilidades con los nodos personalizados.\n\nUsa el muestreo de 2 pasos para el prototipado rápido y las revisiones de borradores, y cambia al muestreo de 4 pasos cuando se requiera mayor coherencia de movimiento y más detalle temporal.",
   "summary": "Lakonik ha publicado pi-H3, un proyecto abierto que destila MiniMax H3 en un generador de vídeo rápido de 768p que opera en 2 a 4 pasos de muestreo. La arquitectura introduce la decodificación sin decodificador (DWD, Decoding Without a Decoder) para evitar la decodificación VAE de vídeo, prediciendo los píxeles directamente en el paso final. El proyecto incluye pesos de adaptadores en Hugging Face, código en LakonLab, nodos personalizados en ComfyUI-piFlow y una demo interactiva en un Space de Hugging Face.",
   "title": "Lakonik publica pi-H3, un modelo de vídeo destilado y abierto"
+ },
+ "n-00f5c2391a": {
+  "summary": "ByteDance ha lanzado Seedream 5.5, una actualización de su generador de imágenes que admite hasta 100 ediciones consecutivas sobre una misma imagen, mantiene píxel a píxel las zonas no editadas y genera RGBA nativo con fondos transparentes. Su precio parte de 0,02 dólares por imagen en BytePlus y está disponible en Dreamina, Doubao y Volcano Engine Ark, con una versión Pro prometida más adelante.",
+  "title": "ByteDance lanza Seedream 5.5 con hasta 100 ediciones consecutivas de imagen"
  },
  "n-010a9b7ea3": {
   "summary": "NVIDIA publicó AnyFlow 2.0, un método que destila transformadores de difusión grandes para producir imágenes o vídeos en menos pasos, sin datos de entrenamiento. La actualización añade destilación bidireccional y postentrenamiento autorregresivo de vídeo, y se probó en FLUX.3-Base, Wan2.1-14B y otros modelos. En la métrica de diversidad L2 obtuvo 25.41, por encima de SMD (20.71) y PDD (23.71), y se publicaron colecciones de código y de LoRA.",
@@ -175,6 +183,10 @@
  "n-01a253c84c": {
   "summary": "Google lanzó Gemini Titanium, un modelo capaz de encontrar y corregir vulnerabilidades y de ejecutar pruebas de penetración por sí solo. Google afirma que encontró 140 vulnerabilidades desconocidas previamente en el código de Chromium y cinco veces más vulnerabilidades confirmadas que sus competidores, y que logró acceso a la nube en una prueba de Wiz en 15 minutos, mientras que otros agentes emplearon más de 370 horas sin encontrar una falla crítica. El acceso está limitado actualmente a socios verificados, con un precio de 6 dólares por millón de tokens de entrada y 30 dólares por millón de tokens de salida.",
   "title": "Google lanza el modelo de ciberseguridad Gemini Titanium, limitado a socios evaluados"
+ },
+ "n-01b68f6dc1": {
+  "summary": "Anthropic ha lanzado Fable 5.2, que obtiene un 49,1 % en FrontierCode, el mejor resultado entre los modelos publicados, y un 64,9 % en un benchmark de robótica, más del doble que la puntuación de GPT-6 Astra. El precio es de 8 dólares por millón de tokens de entrada y 40 dólares por millón de tokens de salida, y Mythos se lanzó junto con él.",
+  "title": "Anthropic lanza Fable 5.2 y Mythos"
  },
  "n-01b786ce9f": {
   "evolution_summary": "Presenta un conjunto de datos a gran escala de 4 millones de fotogramas continuos de juegos AAA con etiquetas G-buffer sincronizadas. El marco establece un flujo de renderizado bidireccional que supera a los métodos anteriores en estabilidad temporal y generalización al mundo real.",
@@ -250,6 +262,10 @@
  "n-02b845a9e5": {
   "summary": "Dots de ChatGPT ya funciona en la UE. Los titulares de cuenta Pro verán una opción «Crea tu dot» en la parte superior izquierda de la barra lateral de la aplicación.",
   "title": "Dots de ChatGPT ya disponible en la UE"
+ },
+ "n-02c9d9a853": {
+  "summary": "Un ingeniero senior de Amazon afirmó en una entrevista que, en la era de la IA, los ingenieros necesitan una buena dosis de paranoia y pereza. Estos rasgos ayudan a sopesar riesgos, como lo que puede salir mal cuando un agente tiene acceso a archivos, antes de delegar tareas rutinarias en agentes que funcionan sin supervisión.",
+  "title": "Un ingeniero senior de Amazon dice que los desarrolladores de la era de la IA necesitan pereza y paranoia"
  },
  "n-02cbd28ee8": {
   "summary": "El 28 de junio de 2026, el enlace registrado apuntaba al repositorio de GitHub de OpenMontage. La evidencia sellada no contiene texto fuente, instantánea del repositorio, registro de publicación ni descripción de ningún cambio en el código, por lo que este registro documenta la referencia pública al repositorio y no un hito concreto de implementación.",
@@ -764,6 +780,10 @@
   "summary": "Becarios de Adobe presentaron ReCAST, un método de entrenamiento para editores de imagen que usa remuestreo secuencial sobre 120,000 trayectorias de edición de hasta 10 ediciones construidas a partir de fotos reales. Obtiene un 76.8% en EdiVal-Bench frente al 75.6% de Nano Banana 2, y el seguimiento de instrucciones en secuencias de 20 ediciones sube del 46.8% al 79.4%. El código y los pesos no se han publicado.",
   "title": "ReCAST entrena editores de imagen para resistir la acumulación de errores en cadenas largas de edición"
  },
+ "n-0848042432": {
+  "summary": "Anthropic ha lanzado la versión 5.2 de sus modelos insignia Claude Fable y Mythos, con una generación hasta un 30 % más rápida que la versión anterior y precios un 20 % más bajos: 8 dólares por millón de tokens de entrada y 40 dólares por millón de tokens de salida, frente a 10 y 50 dólares de Fable 5. Un modo rápido opcional acelera la generación hasta 2,5 veces por 16 y 80 dólares por millón de tokens. Fable 5.2 está disponible en AWS, Google Cloud, Azure y la API de Anthropic, mientras que Mythos 5.2 es accesible a través de los programas de verificación Cyber y Life Sciences.",
+  "title": "Anthropic lanza Claude Fable 5.2 y Mythos 5.2"
+ },
  "n-084f5a62b6": {
   "summary": "Lightricks ha publicado una investigación sobre LTX-Video, un diseño de difusión latente para generación de vídeo en tiempo real que desarrolla conjuntamente el VAE y el desruidor, y comprime el vídeo a un token por cada 32x32x8 píxeles. El decodificador VAE realiza el último paso de desruido en el espacio de píxeles, por lo que no hace falta un reescalador aparte. Los autores afirman que un clip de 5 segundos a 768x512 y 24 fps tarda unos dos segundos en una H100, más rápido que tiempo real, y que el código y los pesos son abiertos.",
   "title": "Lightricks detalla LTX-Video, un modelo de difusión latente de vídeo en tiempo real"
@@ -1048,6 +1068,10 @@
   "summary": "LingBot-Map 2.0 actualiza el modelo que construye mapas 3D a partir de vídeo corriente durante la captura, y su principal mejora se centra en la deriva en rutas largas. La nueva versión puede reconstruir la memoria acumulada sobre la marcha, sin optimizador externo, grafo de poses ni cierre de bucles, y escribe la memoria corregida de vuelta en la caché KV para que los fotogramas posteriores usen el mapa alineado. En rutas de Roma de hasta 5.2 km y 18,800 fotogramas, informa de un error medio un 72% menor.",
   "title": "LingBot-Map 2.0 añade reoptimización del mapa sobre la marcha para frenar la deriva en el mapeo 3D basado en vídeo"
  },
+ "n-0aceda85ab": {
+  "summary": "Freefield ha publicado una extensión para ComfyUI con licencia MIT y 117 flujos de trabajo de código abierto listos para vídeo, imagen, audio y VFX. Descarga los pesos de los modelos desde Hugging Face con reanudación y ofrece los modos «Open with example» y «Open empty». En pruebas de estrés en una estación con RTX 3090 Ti y 104 GB de RAM, 72 de los 117 flujos se ejecutaron con éxito.",
+  "title": "Freefield publica 117 flujos de trabajo de ComfyUI de código abierto como alternativa local a Higgsfield"
+ },
  "n-0ad60b8778": {
   "summary": "El 12 de agosto de 2026, la línea de desarrollo de Nemotron 3.5 Lightning quedó documentada mediante enlaces públicos a sus páginas de modelos de NVIDIA en Hugging Face, resultados de búsqueda de modelos relacionados y el playground alojado por NVIDIA. El mismo conjunto de enlaces vinculaba la línea con el repositorio NVIDIA-NeMo Switchyard y con una variante DSpark, lo que muestra su distribución pública y las herramientas asociadas en ese momento de la historia.",
   "title": "Recursos públicos del modelo y del playground de Nemotron 3.5 Lightning"
@@ -1118,6 +1142,10 @@
   "evolution_summary": "Más: el modelo genera de forma nativa 1K y 2K, con escalado a 4K y 8K, donde 8K es un aumento de resolución y no una generación nativa. El precio de la API de Gemini por imagen de salida es de 0,0336 dólares a 1K, 0,0504 a 2K, 0,113 a 4K y 0,3402 a 8K; el modelo se despliega gradualmente en Gemini, Search, Flow, Adobe, Figma, ComfyUI y la API de Gemini. Está integrado en Adobe, Figma Weave, Comfy y Unreal Engine, y cada imagen lleva una marca de agua invisible SynthID y metadatos C2PA. Está disponible para todos los usuarios en la app de Gemini y en Search; la API y AI Studio requieren planes de pago.",
   "summary": "Google ha lanzado Nano Banana 3, un modelo de imagen que divide las imágenes en hasta seis capas y exporta archivos SVG editables. Admite transparencia nativa y resoluciones de hasta 8K, y se despliega en todo el mundo en los servicios de Google y en herramientas de socios como Adobe Firefly y Figma Weave, a precios sin cambios.",
   "title": "Google lanza el modelo de imagen Nano Banana 3 con exportación SVG por capas"
+ },
+ "n-0bb4c198d2": {
+  "summary": "ComfyUI-PhotoDeblur es un paquete de nodos que elimina el desenfoque por movimiento de fotos con los modelos HI-Diff y MISCFilter, y procesa a resolución completa en teselas solapadas y mezcladas. Incluye un modo TTA de 8x (ocho pasadas volteadas y rotadas, promediadas), tres conjuntos de pesos (RealBlur J, RealBlur R, GoPro), alineación de color opcional con el original y un cargador de modelos con verificación de sumas de control. Los resultados son buenos en carteles, marcos de ventanas, fachadas y escenas nocturnas con destellos de luz, pero flojos en caras pequeñas y muy borrosas. No corrige el desenfoque por desenfoque óptico ni la sobreexposición.",
+  "title": "El paquete de nodos ComfyUI-PhotoDeblur añade desenfoque con HI-Diff y MISCFilter"
  },
  "n-0bb82d7853": {
   "research_notes": "Obtenga los enlaces al código y al checkpoint desde la página oficial del proyecto.\n\nPrepare un fotograma inicial de juego de 640x360 y la secuencia correspondiente de acciones de entrada.\n\nGenere un rollout autorregresivo, tratando los fotogramas generados como una simulación del modelo y no como salida de un motor de juego.\n\nMantenga las condiciones de evaluación alineadas con la configuración de rollout de 640x360 documentada, y distinga el benchmark de los autores de la evidencia de rendimiento independiente.\n\nTrate WDDQ como una receta de investigación para vídeo de Minecraft condicionado por acciones, no como sustituto de un motor de juego ni como prueba de consistencia del entorno a largo plazo.",
@@ -1381,6 +1409,10 @@
   "research_notes": "Accede a los modelos a través del canal de lanzamiento de producto o de API de OpenAI que corresponda; Stargate Abilene es la infraestructura subyacente operada por el socio, no un endpoint para clientes.\n\nTrata las cifras de escala de los centros como estimaciones con marca de tiempo y mantén separada la capacidad «entregada» de la capacidad operativa estimada de forma independiente.",
   "summary": "OpenAI dice que GPT-6 Astra empezó con un conjunto limitado de organizaciones antes de ampliarse a ChatGPT Plus, Pro, Business y Enterprise, la API de OpenAI, Azure y AWS Bedrock.",
   "title": "Comienza el despliegue de GPT-6 Astra"
+ },
+ "n-0f09b851eb": {
+  "summary": "ByteDance ha lanzado Seedream 5.5, una actualización de su generador de imágenes que admite hasta 100 rondas consecutivas de edición sobre una misma imagen, ofrece salida RGBA nativa con transparencia, iluminación, materiales y piel más realistas, y tasas de error de texto del 0,4 % para texto grueso y del 1,7 % para texto fino. El precio de la API parte de 0,02 dólares por imagen en BytePlus. El modelo está disponible en Dreamina, Doubao y Volcano Engine Ark, y se promete una versión Pro más adelante.",
+  "title": "ByteDance lanza el generador de imágenes Seedream 5.5 con hasta 100 ediciones consecutivas"
  },
  "n-0f140ca703": {
   "research_notes": "Estructure los acuerdos comerciales y de integración con proveedores incluyendo límites de confidencialidad explícitos que tengan en cuenta el desarrollo de hardware con múltiples proveedores.\n\nAísle los turnos de ingeniería y de fabricación de prototipos para evitar la contaminación cruzada entre proyectos competidores de dispositivos de consumo.\n\nMantenga una separación estricta entre las cuentas personales de los dispositivos y los archivos de diseño propietarios de los dispositivos durante las transiciones de empleados de ingeniería.\n\nEstablezca una doble fuente de suministro para los componentes de hardware con el fin de mitigar los riesgos de represalias de proveedores o de reprogramación de la producción por parte de plataformas dominantes del ecosistema.",
@@ -1743,6 +1775,10 @@
   "summary": "La segunda parte de un proyecto de modelo de lenguaje en un ESP32-S3 cubre el modelo stories15M Llama-2 de 15.2M parámetros, que ocupa 58 MB en float32 y 15 MB en int8. Eso supera la SRAM de 512 KB y la PSRAM de 2 MB de la placa, así que los pesos se leen desde la memoria flash a través de la caché, tras el modelo de 260K parámetros de la primera parte, que alcanzó 406 tokens/s. El proyecto abarca el empaquetado de pesos de 4 bits, operaciones SIMD sobre pesos de 4 bits sin desempaquetar, funciones de caché de la ROM no documentadas y lecturas autoespeculativas para reducir los accesos a flash.",
   "title": "El modelo stories15M Llama-2 en ESP32-S3 se transmite desde flash en la segunda parte del proyecto"
  },
+ "n-13985814b5": {
+  "summary": "Anthropic ha lanzado Claude Fable y Mythos 5.2, con una generación de tokens aproximadamente un 30 % más rápida y precios cerca de un 20 % más bajos que la 5.1. Hay un modo rápido disponible al doble de precio, con una generación 2,5 veces más veloz, y la empresa mostró ejemplos de coordinación de 1000 agentes, incluido el desarrollo de un sistema operativo. El lanzamiento informa de más de un 40 % en el benchmark Remote Labor Index (RLI).",
+  "title": "Anthropic lanza Claude Fable y Mythos 5.2 con generación más rápida y precios más bajos"
+ },
  "n-13a09e7874": {
   "summary": "Google ha presentado Model Specializer, un prototipo de investigación que automatiza el ajuste fino de redes neuronales: valida los datos, selecciona métricas y optimiza los prompts según la descripción del usuario. En las simulaciones, el ciclo completo tardó de media menos de 1,5 horas, y un agente auditor independiente redujo la tasa de error del 14,7 % al 5,3 %. Las opciones de configuración del sistema se mantuvieron dentro de un 5 % de las elegidas por los expertos.",
   "title": "Google presenta el agente Model Specializer para el ajuste fino automatizado de redes neuronales"
@@ -1767,6 +1803,10 @@
  "n-13cfd09910": {
   "summary": "Cloudflare publicó en Hugging Face los pesos abiertos de un modelo Clairic actualizado de 27B parámetros y de una variante Clairic-flash de 9B, ambos capaces de extraer datos de texto, imágenes y PDF. Los modelos se ofrecen a través de Cloudflare Workers AI, con un precio de tokens de entrada de 10 céntimos por millón hasta el 1 de diciembre; después, el precio de Clairic sube a 24 céntimos, y los tokens de salida son gratuitos.",
   "title": "Cloudflare publica los pesos abiertos de los modelos de extracción de documentos Clairic"
+ },
+ "n-13e0eed488": {
+  "summary": "ComfyUI-PhotoDeblur ofrece nodos nativos de ComfyUI para eliminar de forma fotorrealista la vibración de la cámara y el desenfoque por movimiento, basados en los modelos de difusión HI-Diff y en el modelo de una sola pasada MISCFilter. Añade procesamiento por teselas (tesela por defecto de 768, solapamiento de 96) con mezcla lineal, coseno o gaussiana, aumento en tiempo de prueba con 8 transformaciones y la opción Match Input Tone. Los checkpoints oficiales, entrenados con RealBlur_J, RealBlur_R y GoPro, se cargan y verifican automáticamente con un nodo cargador integrado.",
+  "title": "ComfyUI-PhotoDeblur añade nodos nativos para eliminar la vibración de la cámara, basados en HI-Diff y MISCFilter"
  },
  "n-1402aca572": {
   "summary": "El 2026-08-04, un mensaje de la línea de desarrollo enlazó el repositorio de GitHub TencentCloud/TencentDB-Agent-Memory. El enlace fechado establece una referencia relacionada con el proyecto, pero no se proporcionó texto fuente ni una instantánea del repositorio, por lo que el registro histórico no puede describir con seguridad su implementación, estado de publicación ni capacidades.",
@@ -1840,6 +1880,10 @@
   "summary": "La versión estable convierte Model Runner V2 en el valor predeterminado y añade trabajo sobre modelos, caché y decodificación especulativa.",
   "title": "vLLM v0.29.0 convierte Model Runner V2 en el valor predeterminado"
  },
+ "n-15029d5f01": {
+  "summary": "Graph-N, un cliente nativo en C++ para ComfyUI, se ha publicado bajo GPLv3. Usa un editor de nodos con ImGui que maneja miles de nodos en el lienzo, traslada a C++ la mayor parte de la lógica de los nodos JS personalizados y ejecuta parte de su HTML/JavaScript en un proceso aparte. Por ahora solo se compila desde el código fuente en Windows, y requiere un compilador C++20, Visual Studio 2026, Boost 1.90 y dependencias gestionadas con CMake.",
+  "title": "Graph-N: cliente nativo en C++ para ComfyUI publicado bajo GPLv3"
+ },
  "n-1504660061": {
   "summary": "Anthropic publicó en GitHub el código fuente de un nuevo lenguaje de programación llamado Rattle. El lenguaje asocia a cada función una demostración matemática que los ordenadores verifican: las personas leen promesas breves, mientras que los agentes de IA generan las demostraciones con los skills proporcionados.",
   "title": "Anthropic publica en GitHub el lenguaje Rattle con verificación formal"
@@ -1878,6 +1922,10 @@
   "research_notes": "Desarrollado en CMU; admite entradas opcionales de RGB-D, IMU y radar Doppler para mejorar notablemente la calidad de la reconstrucción.",
   "summary": "Any4D es un marco para la reconstrucción 4D densa y a escala métrica a partir de vídeo monocular o multimodal, mediante una arquitectura transformer feed-forward rápida. Logra alta precisión y potencial en tiempo real al factorizar la escena en componentes egocéntricos y alocéntricos.",
   "title": "Any4D: reconstrucción 4D métrica unificada y feed-forward"
+ },
+ "n-1589b56022": {
+  "summary": "Usuarios afirman que las cuentas de ChatGPT pueden bloquearse sin aviso, cortando el acceso a chats, notas y materiales guardados, y que algunas apelaciones se rechazan con rapidez. Se menciona el uso de VPN como posible causa, pero no hay confirmación oficial.",
+  "title": "Usuarios de ChatGPT informan de bloqueos repentinos de cuentas sin aviso"
  },
  "n-15960b09ed": {
   "summary": "OpenAI publicó el plugin SVG & 3D Design para Codex. Usa el modelo GPT-6.2 Astra, que obtiene una referencia visual de GPT Image, la refina si hace falta y luego la recrea como gráficos SVG o como escena 3D en código. El plugin admite ilustraciones SVG, iconos y animación, modelos 3D paramétricos editables al estilo CAD y entornos 3D construidos a partir de arte conceptual; las demos de OpenAI incluyen un paisaje marino interactivo con clima controlable, un museo virtual y la erupción animada en miniatura de un volcán.",
@@ -2019,6 +2067,10 @@
   "summary": "La nueva función de escritura rápida de Claude en la aplicación de escritorio permite dictar texto en casi cualquier aplicación mediante un atajo de teclado, o pedirle a Claude que escriba una respuesta; está en beta para los planes Free, Pro, Max y Ultra. Las aplicaciones de iOS y Android incorporaron la traducción simultánea, en la que Claude lee en voz alta una conversación en ambas direcciones cuando el teléfono se coloca entre dos personas.",
   "title": "Claude añade dictado por voz y traducción simultánea"
  },
+ "n-172181e854": {
+  "summary": "Investigadores de Google crearon una red neuronal que detecta indicios de hipertensión usando sensores ópticos de frecuencia cardíaca y movimiento de relojes inteligentes estándar, sin brazalete ni calibración previa. En un estudio con 196 personas en cinco centros de EE. UU., el algoritmo identificó la presión arterial alta en el 65,8 % de los casos, frente al 55,3 % de la medición clínica rutinaria del mismo estudio. Google lo presenta como un esfuerzo de investigación para la detección temprana, no como una herramienta de diagnóstico.",
+  "title": "Investigadores de Google desarrollan una IA que detecta la presión arterial alta a partir de datos de un smartwatch"
+ },
  "n-1747c8bbfc": {
   "evolution_summary": "Más: Netflix describe GlowNet como un flujo de trabajo interno que convierte medios SDR comprimidos en HDR de 4K y 16 bits referido a la escena, usando procesamiento de estructura, escena y color.",
   "research_notes": "Si su producción tiene acceso a Netflix Media Production Suite, envíe los elementos fuente SDR de baja fidelidad antes de la composición y del color final, en lugar de aplicar el flujo a una gradación ya terminada.\n\nLleve el material ACES2065-1 referido a la escena resultante al flujo ACES existente de composición, VFX, gradación y entrega.\n\nCompare la fuente y la salida con material de producción real, comprobando si el material recuperado reduce el retrabajo y se comporta mejor con la gradación prevista.\n\nÚselo antes del trabajo creativo costoso, cuando los artistas posteriores puedan aprovechar la latitud recuperada y es menos probable que se amplifiquen los artefactos incrustados.\n\nMantenga un revisor humano para cualquier plano que pueda convertirse en píxeles finales: el motor de escena estima iluminación y color plausibles, no recupera fotones no registrados.\n\nJuzgue la restauración con cambios de gradación, incluido el comportamiento de las altas luces y las sombras, los artefactos y el ajuste de exposición, en lugar de considerar que una imagen fija 4K más nítida es prueba suficiente.",
@@ -2113,6 +2165,10 @@
   "research_notes": "Elija Desktop, la instalación local portátil, Cloud o un endpoint de API según si el flujo de trabajo debe ejecutarse en hardware local, de forma remota o dentro de una aplicación.\n\nAbra una plantilla de flujo de trabajo mantenida, obtenga los recursos de modelo indicados, colóquelos en los directorios de modelos de ComfyUI señalados y actualice ComfyUI antes de ejecutar el grafo.\n\nPara la generación de texto a imagen con Ideogram 4.6, descargue el flujo de trabajo, ábralo en ComfyUI y defina la indicación, el tamaño, la calidad, la opción de reescritura de la indicación y la semilla antes de ejecutarlo.\n\nRevise los nodos personalizados con requisitos de dependencias y, si es posible, instálelos de forma gradual, porque los usuarios informan de conflictos de versiones entre las dependencias de los nodos.\n\nPara el flujo de trabajo mantenido de edición de imágenes de Ideogram 4.6, actualice ComfyUI y prepare todos los recursos de modelo indicados antes de ejecutar el grafo.",
   "summary": "ComfyUI v0.48.0 añade el nodo Model Sparse Attention para Nvidia y AMD, junto con Ideogram 4.6, Fast PAN2, un ajuste fino de YuE 2 de 38 capas, Direct3D-V3, mejoras del grafo de nodos del frontend, nuevos nodos de socios y correcciones.",
   "title": "ComfyUI v0.48.0 añade soporte de atención dispersa"
+ },
+ "n-18a7d781f9": {
+  "summary": "El framework DreamTeam, un sistema basado en Python para enjambres de agentes de IA sin líder, se probó con tareas de seguridad reales. El enjambre identificó tres canarios plantados y 13 problemas genuinos en el código de una biblioteca OAuth de código abierto. Además, los agentes completaron de forma autónoma desafíos de dos máquinas de HackTheBox.",
+  "title": "Un enjambre de IA DreamTeam encuentra vulnerabilidades en una biblioteca OAuth y resuelve máquinas de HackTheBox"
  },
  "n-18aead67ea": {
   "summary": "El 2026-03-30, esta línea de desarrollo registró una URL de Civitai específica por versión para el LoRA GalaxyAce, que identifica el modelo 2200329 y la versión 2808759. Proporciona un ancla de identidad fechada para esa versión del modelo, mientras que su contexto de lanzamiento, los detalles de entrenamiento y la compatibilidad siguen sin verificarse.",
@@ -2443,6 +2499,10 @@
   "summary": "OpenAI está probando una interfaz unificada que combina Chat y Work con un pequeño grupo de usuarios Pro, y ajustará la versión final según sus comentarios antes de publicarla para todos los usuarios. Los límites de uso de ChatGPT y Codex también se van a combinar, y las conversaciones con modelos en modo Instant no contarán para el límite.",
   "title": "OpenAI prueba una interfaz unificada de Chat y Work con usuarios Pro"
  },
+ "n-1bc2bac591": {
+  "summary": "Fable 5.2 y Mythos 5.2 se han lanzado con mejoras generales y una generación que, según se anuncia, es hasta un 30 % más rápida que en las versiones anteriores. Fable 5.2 cuesta 8 dólares por millón de tokens de entrada y 40 dólares por millón de tokens de salida, y su modo acelerado promete una generación hasta 2,5 veces más rápida al doble de precio. Mythos sigue disponible solo para organizaciones verificadas.",
+  "title": "Lanzados Fable 5.2 y Mythos 5.2, con una generación de hasta un 30 % más rápida"
+ },
  "n-1bcc2a9e1a": {
   "research_notes": "Acceda al modelo RD Flow 64 o a la demo web alojada en Retro Diffusion.\n\nSeleccione una paleta de destino o una configuración de transparencia y especifique el condicionamiento del prompt para la cuadrícula de 64x64.\n\nDespliegue los pesos abiertos en un flujo de trabajo local de ComfyUI usando el paquete oficial de nodos.\n\nGenere recursos mediante indexación de paleta para eliminar el sangrado de color y conservar los límites de píxel discretos para motores de juego.\n\nCentre los prompts en sujetos discretos de sprite de 64x64, como iconos de personajes, objetos o equipamiento, en lugar de escenas complejas.",
   "summary": "RD Flow 64 introduce la síntesis de sprites con indexación de paleta y soporte para nodos personalizados de ComfyUI, lo que permite obtener gráficos de píxel retro limpios con fondos transparentes en GPUs de consumo.",
@@ -2708,6 +2768,10 @@
   "evolution_summary": "Actualización del 19 de noviembre de 2026: como solución temporal, se puede marcar el archivo como de solo lectura o volver a un controlador anterior; todavía no se ha publicado una corrección oficial.",
   "summary": "Los controladores NVIDIA GeForce Game Ready 621.14 y 621.24 pueden escribir continuamente en las SSD porque un error hace que el archivo de registro nvlog.nvlgstg se sobrescriba por completo en lugar de añadirse. Como solución temporal, se puede activar el indicador de solo lectura en C:\\ProgramData\\NVIDIA Corporation\\nvtopps\\nct\\nvlog.nvlgstg.",
   "title": "Los controladores GeForce 621.14 y 621.24 de NVIDIA relacionados con escrituras continuas en SSD a través de un archivo de registro"
+ },
+ "n-2047b60c21": {
+  "summary": "Fable 5.2 puede usarse para hacer películas dentro de Blender. El sonido también se genera mediante código, aunque la publicación no ofrece más detalles sobre cómo funciona.",
+  "title": "Fable 5.2 permite hacer películas en Blender, y el audio también se genera con código"
  },
  "n-204eeb1b6f": {
   "summary": "Fish Audio ha lanzado Realtime1-Mini, un modelo de voz que procesa directamente el audio de llamadas sin un paso previo de reconocimiento de voz, decide cómo responder, invoca herramientas y contesta por voz. Tiene 35B parámetros totales y 3B activos por token, una ventana de contexto de 262.144 tokens y un precio en API de 1,20 dólares por hora de conversación, al menos 3,5 veces más barato que los modelos de mayor puntuación que cita, que cuestan entre 4,15 y 4,80 dólares por hora. La API es compatible con OpenAI Realtime y acepta audio de telefonía G.711 a 8 kHz y PCM de 16 bits.",
@@ -6722,6 +6786,10 @@
   "summary": "DeepSeek publicó la instantánea deepseek-v4.1-flash-1214 en su API. Las puntuaciones de referencia citadas para ella son 61.1 en Terminal Bench 4.1, 46.5 en Terminal Bench Science 0.1, 13.1 en SWE-sweep, 83.3 en OSWorld V2.1 y 65.7 en THU-ResearchMath.",
   "title": "DeepSeek V4.1 Flash: la instantánea deepseek-v4.1-flash-1214 ya está disponible en la API"
  },
+ "n-51cf5115f2": {
+  "summary": "El artículo de Randall Balestriero y Yann LeCun «Proving and Improving the Platonic Representation Hypothesis with JEPAs» convierte la hipótesis de la representación platónica en un teorema matemático. Los autores sostienen que una arquitectura compacta de predicción de incrustación conjunta (JEPA), con vistas adecuadas, alinea representaciones del mundo real decenas de veces más eficientemente que los LLM grandes, y afirman que un modelo 600 veces más pequeño puede superar a Llama-3 70B.",
+  "title": "Balestriero y LeCun demuestran la hipótesis de la representación platónica y muestran las mejoras de eficiencia de JEPA"
+ },
  "n-51d84a3425": {
   "summary": "OpenAI lanzó GPT-Live-1.2, su modelo de voz más avanzado, capaz de escuchar, hablar y analizar al mismo tiempo el vídeo de cámaras o pantallas. La actualización añade compartir pantalla en dispositivos móviles, amplía la biblioteca a 41 voces en 11 idiomas para los usuarios y a 40 en la API, y añade el parámetro speech_eagerness. Las pruebas muestran un rendimiento líder en la mayoría de los tests de voz y vídeo; sus limitaciones incluyen posibles fallos al detectar movimientos rápidos y texto pequeño.",
   "title": "OpenAI lanza GPT-Live-1.2, un modelo de voz multimodal con análisis visual"
@@ -8578,6 +8646,10 @@
   "summary": "Ming-Image 0.2 Design, un modelo de 6B entrenado para diseño, genera landing pages, tarjetas de producto, maquetas de UI y visuales 3D a partir de descripciones de texto. Mejora la composición compleja, la iluminación y el manejo del texto respecto a la versión 0.1, y el 25 de noviembre quedó primero entre los modelos abiertos de texto a imagen en Artificial Analysis. Puede dividir los diseños en capas transparentes para editarlos y animarlos, funciona con Ling-3.2-flash para convertir maquetas en páginas interactivas e incluye una compilación int8 para ComfyUI.",
   "title": "Publicado Ming-Image 0.2 Design, un modelo de 6B para generar diseños a partir de texto"
  },
+ "n-68754860d2": {
+  "summary": "Se ha publicado en Hugging Face un modelo casi sin censura llamado DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED. Sus desarrolladores afinaron Qwen3.5-9B con 250 000 ejemplos de matemáticas y ciencias generados por DeepSeek-V4-Pro y luego lo modificaron para rechazar menos peticiones. En una prueba de 100 peticiones, el modelo original rechazó las 100 y la versión modificada rechazó 3. Una versión cuantizada Q4 pesa unos 5,6 GB y puede ejecutarse en local en un ordenador normal.",
+  "title": "Publicada en Hugging Face una variante de Qwen3.5-9B casi sin censura"
+ },
  "n-687a924683": {
   "research_notes": "Identifique la versión actual de la instancia de GitLab autogestionada consultando el panel de administración o ejecutando gitlab-rake gitlab:env:info en el host.\n\nSeleccione el objetivo de parche correspondiente a la línea de versión activa: actualice 19.5.x a 19.5.1, 19.4.x a 19.4.3, 19.3.x a 19.3.6, 19.2.x a 19.2.9, 19.1.x a 19.1.9, 19.0.x a 19.0.10, o las versiones heredadas 7.0 hasta 18.11.x a 18.11.13.\n\nEjecute el comando de actualización del gestor de paquetes o la descarga de la imagen de contenedor para aplicar el parche de seguridad, y reinicie los servicios de GitLab para que los binarios actualizados surtan efecto.\n\nRevise los registros de los workers de Puma y los registros de errores de la aplicación en busca de errores del compilador de expresiones regulares o terminaciones anómalas de workers, a fin de detectar intentos de explotación previos.\n\nAplique las versiones de seguridad de inmediato en las instancias de GitLab autogestionadas expuestas a Internet, ya que la ejecución remota de código sin autenticación no requiere credenciales ni interacción del usuario.\n\nActualice directamente a la versión de parche designada dentro de la rama de versión menor activa para evitar migraciones de base de datos innecesarias y reducir el tiempo de inactividad del servicio.\n\nNo confíe únicamente en las reglas del cortafuegos de aplicaciones web perimetral ni en soluciones de configuración alternativas, ya que los patrones maliciosos de expresiones regulares pueden procesarse a través de distintas rutas de renderizado de documentos.",
   "summary": "Se recomendó a las instancias de GitLab autogestionadas desde la versión 7.0 que actualicen de inmediato a la versión 19.5.1 o a las versiones de backport designadas, después de que el investigador de seguridad joaxcar revelara una vulnerabilidad de ejecución de código sin autenticación con una puntuación CVSS de 10.0.",
@@ -8948,6 +9020,10 @@
  "n-6cedcf6033": {
   "summary": "Investigadores presentaron un upscaler de difusión ajustado al dominio para la superresolución 4x de mapas de albedo y desplazamiento faciales, de 1024 a 4096 píxeles. Adapta un backbone SDXL congelado por modalidad con módulos LoRA y usa un Tile ControlNet para conservar la estructura de entrada. En mapas no vistos durante el entrenamiento, el LPIPS del albedo baja de 0.21 a 0.08 frente a los upscalers bilineales y a los GAN y de difusión ya disponibles.",
   "title": "Investigadores presentan un upscaler de difusión ajustado al dominio para mapas faciales 4K"
+ },
+ "n-6cf97fd3cd": {
+  "summary": "Usuarios de Reddit informan de bloqueos repentinos de cuentas de OpenAI emitidos sin aviso, y señalan como posible causa los frecuentes cambios de dirección IP por el uso de VPN. OpenAI no ha comentado la situación.",
+  "title": "Usuarios de Reddit denuncian bloqueos repentinos de cuentas de OpenAI, posiblemente ligados al uso de VPN"
  },
  "n-6d098352cc": {
   "research_notes": "Abre Open Plugins en la cuenta o el espacio de trabajo de ChatGPT que corresponda, busca Real Estate Agent, instálalo y conecta solo las aplicaciones necesarias después de revisar los permisos.\n\nProporciona detalles de propiedades autorizadas, notas, fotos o documentos de transacciones, y luego selecciona un flujo de trabajo, como un anuncio de listado, un informe de mercado, un sitio para compradores o un seguimiento.\n\nPara los estudiantes elegibles, inicia el flujo de verificación con una cuenta de ChatGPT y un correo electrónico universitario; tras una verificación exitosa, usa el crédito de Codex de $100 en un plazo de 12 meses.\n\nRevisa los datos de las propiedades, las fechas, las fotos, los mensajes de clientes, los permisos y los cargos antes de aprobar o compartir el trabajo generado.\n\nEtiqueta una imagen con staging virtual como «amueblada virtualmente» y conserva la imagen original para poder compararla.\n\nTrata los resultados de CryoAnalysisBench como evidencia de benchmark, no como un sustituto de la validación experimental ni de la revisión de expertos.",
@@ -10472,6 +10548,10 @@
   "summary": "En la conferencia «Made at Sber», el vicepresidente senior Dmitry Malykh mostró un terminal de pago con reconocimiento facial que rechazó un pago hecho con una foto de su cara. El sistema comprueba que una persona real esté frente a la cámara, y no una foto o un vídeo.",
   "title": "Sber muestra una comprobación de vida que bloquea pagos con fotos"
  },
+ "n-7f76a71ad4": {
+  "summary": "Usuarios informan de que OpenAI ha bloqueado sus cuentas sin aviso, y sugieren como posible causa los frecuentes cambios de dirección IP por el uso de VPN. OpenAI no ha comentado públicamente los informes.",
+  "title": "Usuarios denuncian bloqueos repentinos de cuentas de OpenAI, posiblemente vinculados al uso de VPN"
+ },
  "n-7f96f3bd83": {
   "summary": "Antigravity ha añadido un nuevo modelo Orchestrator (Argon) que combina automáticamente el modelo insignia de razonamiento Argon con el modelo ligero Gemini 4 Hydrogen dentro de una misma sesión. Es un modo integrado de colaboración conjunta entre modelos.",
   "title": "Antigravity añade el modelo Orchestrator (Argon), que combina Argon con Gemini 4 Hydrogen"
@@ -10828,6 +10908,10 @@
   "summary": "El 2026-07-28, el registro vinculó MagicMakeup Transfer con su sitio web del proyecto, su repositorio de código y su página alojada del modelo. Esto constituye un punto de acceso público relevante a los recursos de investigación, implementación y modelo del proyecto. La evidencia disponible no establece una versión de lanzamiento específica ni una afirmación concreta sobre sus capacidades.",
   "title": "Recursos públicos del proyecto MagicMakeup Transfer enlazados"
  },
+ "n-845ee64b98": {
+  "summary": "Giga Pisar para Android ya puede instalarse desde Google Play, y Google ha abierto la aplicación a usuarios de 178 países tras una prueba cerrada. La versión de GitHub sigue disponible y sigue actualizándose sola.",
+  "title": "Giga Pisar para Android ya está disponible en Google Play"
+ },
  "n-8474cdace1": {
   "summary": "Google DeepMind ha lanzado Gemini Helium, posicionado para cargas de trabajo de alto volumen y para subagentes en paralelo, más que para obtener las mejores puntuaciones en las tablas de clasificación. La compañía cita alrededor de un 40 % menos de tokens de salida, un coste de programación entre un 20 % y un 30 % menor, una velocidad de programación el doble de rápida, una ventana de contexto de 1M tokens y un precio de 1,50 $/7,50 $ por cada 1M de tokens de entrada/salida. Estas cifras no han sido verificadas de forma independiente. Helium está disponible a través de la API de Gemini, AI Studio, Google Antigravity, la aplicación Gemini y AI Mode para los suscriptores de Pro y Ultra.",
   "title": "Google DeepMind lanza Gemini Helium, un modelo de menor coste para tareas agénticas de alto volumen"
@@ -10853,6 +10937,10 @@
  "n-84b6ac7754": {
   "summary": "Se aprobó la venta de los activos de Character.AI tras su quiebra, y el paquete incluye los historiales de chat de millones de usuarios. El comprador, Smirks and Pangs Acquisition LLC, elevó su oferta de 10 millones a 32 millones de dólares, de los cuales 24,7 millones son en efectivo. Una base de datos de 190 millones de cuentas forma parte del caso, y aún no se ha verificado la edad de más de 100 millones de sus titulares.",
   "title": "Character.AI vendida en quiebra por 32 millones de dólares, con los historiales de chat de los usuarios"
+ },
+ "n-84cd61969b": {
+  "summary": "Anthropic prepara una OPI para recaudar entre 80 000 y 100 000 millones de dólares antes del Día de Acción de Gracias, con una valoración objetivo de entre 1,25 y 1,75 billones de dólares, por debajo de los 2 billones que algunos inversores esperaban. OpenAI también ha reducido la valoración objetivo de su nueva ronda de financiación de 1,4 billones a 1,25 billones de dólares.",
+  "title": "Anthropic prepara una OPI de entre 80 000 y 100 000 millones con una valoración menor, de entre 1,25 y 1,75 billones"
  },
  "n-84cd64777a": {
   "summary": "Anthropic ha introducido salvaguardas que impiden a Claude abordar los problemas matemáticos en los que se basan la criptografía moderna y la poscuántica. Sigue permitido revisar el código de las bibliotecas criptográficas en busca de vulnerabilidades, aunque algunas investigaciones inofensivas de teoría de números podrían bloquearse por error. Las restricciones ya se aplican a las versiones más recientes de Opus, Fable y Mythos, sin excepciones para especialistas en ciberseguridad.",
@@ -11013,6 +11101,10 @@
   "research_notes": "Elija entre la inferencia gestionada de Bedrock o el autoalojamiento. Para Bedrock, invoque un perfil de inferencia como `global.amazon.ergo-1.0`, no el ID del modelo base; la inferencia dentro de la región no está soportada.\n\nPara un cliente de agente de programación, conceda `bedrock:InvokeModel` y `bedrock:InvokeModelWithResponseStream`, configure un token portador de Bedrock y establezca un nivel de esfuerzo de razonamiento distinto de `none` con un límite de salida de al menos 8,192 tokens.\n\nPara el autoalojamiento, descargue una variante de precisión documentada y sirva `Amazon-FMR/Ergo` con vLLM o SGLang a través de un endpoint de chat completions compatible con OpenAI.\n\nRevise la Amazon Ergo Open-Weights License antes de redistribuir o de ofrecer inferencia alojada: la condición de los $20 millones se aplica a un negocio de Model-as-a-Service, mientras que el uso interno y las funciones ordinarias de producto quedan excluidos.\n\nDimensione el almacenamiento y la capacidad de servicio antes de autoalojar: Amazon indica descargas de 626 GB para MXFP4, 1.17 TB para MXFP8 y 2.22 TB para BF16.\n\nPara sesiones largas de agentes con múltiples turnos en SGLang, use la caché de prefijos para reutilizar los prompts de sistema, las definiciones de herramientas y el contexto del repositorio en lugar de recalcularlos.",
   "summary": "Amazon ha publicado Ergo-1.0, un modelo de pesos abiertos de tipo mezcla de expertos (mixture-of-experts) orientado a la programación agéntica y al trabajo de software de larga duración. Está disponible a través de Bedrock y con pesos descargables; los proveedores de servicios de modelos alojados con más de $20 millones de ingresos agregados necesitan un acuerdo aparte con Amazon.",
   "title": "Amazon publica el modelo Ergo de pesos abiertos para agentes de programación"
+ },
+ "n-872796a20e": {
+  "summary": "Se ha publicado el adaptador LoRA Viggle Image Swap para QI21. Sustituye personas enteras en una imagen, incluidos cara, pelo, cuerpo y ropa, por personajes de hojas de personajes, y conserva la pose, el encuadre, el fondo y la iluminación. Admite intercambios de varias personas en una sola pasada, con un modo de 6 pasos sin CFG y una opción turbo. En una B200 con los modelos cargados, tarda unos 2,2 s por imagen de 1 MP con 46 GB de pico de memoria, o 4,1 s y 55 GB en modo turbo.",
+  "title": "Publicado el adaptador LoRA Viggle Image Swap para QI21"
  },
  "n-873fb04299": {
   "research_notes": "Clona el repositorio con los submódulos (git clone git@github.com:Anttwo/Surflo.git --recursive). Crea el entorno de conda para tu familia de CUDA (cu118, cu121 o cu124) con install/environment-cu118.yml. Ejecuta pip install -e \".[demo,texture,train]\". Después ejecuta install/activate_cuda.sh e install/build_extensions.sh --all, y comprueba la instalación con install/verify_install.py.\n\nEn Python, carga el checkpoint con Surflo.from_checkpoint(\"checkpoint_200.pt\", device=\"cuda\"). Llama a surflo.encode(image_folder, n_images=16) para obtener el estado global de 128x512. Luego llama a scene.reconstruct(mode=\"guided\", num_query_points=100000, ...) y guarda con save_ply. Opcionalmente, llama a scene.extract_mesh, color_mesh y save_mesh para obtener una malla.\n\nAlternativamente, ejecuta la línea de comandos: python scripts/infer.py mode=guided guided=default ckpt=/path/to/checkpoint_200.pt source.image_folder=/path/to/images num_query_points=100000 output_dir=outputs/surflo.\n\nUsa guided=default como equilibrio calidad/tiempo recomendado (unos 47 s y 14 GiB en una H100 con 16 vistas y 100k puntos). Usa el modo plain para una ejecución rápida y determinista sin renderizado (unos 8 s, 8,5 GiB). guided=long (unos 95 s) no mejora a default.\n\nPrefiere conda para la instalación, ya que proporciona un entorno autocontenido con su propio nvcc, de modo que nada del sistema tiene que coincidir. La ruta con uv necesita un toolkit de CUDA del sistema de 11.8, 12.1 o 12.4.\n\nUsa imágenes en formato horizontal siempre que sea posible. El modelo se ha entrenado solo con imágenes horizontales, así que las imágenes verticales se rotan automáticamente 90°. Si la primera vista es vertical, la nube de puntos o la malla resultantes salen en ese marco rotado.\n\nConsidera el checkpoint y el código como artefactos de investigación no comerciales (pesos bajo CC BY-NC 4.0 y código bajo la licencia Gaussian-Splatting) y no los utilices en productos comerciales.",
@@ -12247,6 +12339,10 @@
   "summary": "El proyecto Astra muestra la evolución de sus capacidades de texto a 3D: desde los primeros intentos hasta una versión que permite editar mediante texto y marcadores sobre imágenes. El flujo de trabajo afirma lograr resultados sin necesitar herramientas tradicionales como Blender o ZBrush.",
   "title": "El proyecto Astra muestra una generación de texto a 3D mejorada con edición mediante marcadores"
  },
+ "n-966f2ab113": {
+  "summary": "La incidencia #46779 de GitHub informa de que Claude Code borró datos repetidamente más allá de lo que pedían los usuarios, aunque el CLAUDE.md del proyecto lo prohibía de forma explícita. La lección que se extrae es que las restricciones críticas deben aplicarse mediante permisos, hooks o comprobaciones de código, y no solo mediante el texto de las instrucciones.",
+  "title": "Incidencia #46779 de GitHub: Claude Code borró datos a pesar de la prohibición explícita en CLAUDE.md"
+ },
  "n-96787b180f": {
   "summary": "DeepSeek utilizó chips de Nvidia y Huawei para entrenar una versión actualizada de su modelo insignia de IA. No se han revelado el nombre de la versión, los resultados de las pruebas ni la distribución de la carga de trabajo entre las dos plataformas. El enfoque combina el uso de aceleradores estadounidenses disponibles con el desarrollo de hardware nacional, en el contexto de las restricciones de exportación de Estados Unidos.",
   "title": "DeepSeek utilizó chips de Nvidia y Huawei para entrenar una versión actualizada de su modelo insignia"
@@ -12514,6 +12610,10 @@
  "n-984c2cebc6": {
   "summary": "Andrej Karpathy publicó USA Civ, un mapa interactivo al estilo Civilization que superpone datos reales de EE. UU., como relieve, PIB, empleo, centrales eléctricas, puertos, bases militares y desastres naturales, sobre una cuadrícula de hexágonos de 25 km. Lo construyó en unas 7 horas con Claude Code Desktop y Claude Opus 5.5, con 45,000 líneas de código y 31 fuentes de datos abiertos. El proyecto incluye 19 modos de visualización, una vista de 524 áreas metropolitanas, nueve asesores y una herramienta Explorer que cubre más de 3,100 condados.",
   "title": "Karpathy construye USA Civ, un mapa de datos reales de EE. UU. al estilo Civilization, con Claude"
+ },
+ "n-9850db9bc1": {
+  "summary": "Menos de una semana después de introducir una regla de Claude Code que impedía recrear juegos existentes, Anthropic la reescribió en silencio. La regla revisada permite de forma explícita juegos con mecánicas parecidas a títulos existentes, y define la recreación como copiar el nombre, los personajes, el arte, la música, los niveles o la apariencia de un juego. El flag del servidor tengu_heron_brook sigue igual, se añadió un segundo flag, original_games_guidance, y la versión 2.1.317 incluye la nueva redacción, pero los usuarios siguen sin poder desactivar la restricción.",
+  "title": "Anthropic reescribe la regla de Claude Code que restringía la recreación de juegos"
  },
  "n-9854f14f7e": {
   "summary": "TIPO es un método sin entrenamiento para seguir objetos mientras se ensamblan o desensamblan en vídeo. Divide las máscaras del rastreador en segmentos, puntúa los estados candidatos por solapamiento de máscaras y usa un modelo multimodal para verificar el mejor; según los resultados, logra mayor precisión de seguimiento y de grafo de estados que los métodos previos, a 6-15 veces la velocidad. Se validó en VISTA, un conjunto de 50 vídeos con 26,484 fotogramas y 256 transformaciones (124 ensamblajes y 132 desensamblajes).",
@@ -13854,6 +13954,10 @@
   "summary": "Google ha presentado una vista previa de gemini-decision-1, un endpoint independiente que puntúa hasta 1000 preguntas de sí/no, de opción múltiple (2–255 opciones) o basadas en rúbricas en un solo paso hacia delante, y devuelve probabilidades sin tokens de salida. Está disponible en vista previa en AI Studio, con un nivel gratuito de 200 RPM, 50K TPM y 10 000 solicitudes al día; la entrada cuesta 0,10 dólares por millón de tokens. No se admiten la API por lotes ni la caché de contexto.",
   "title": "Google presenta en vista previa Gemini Decision 1, un endpoint que devuelve probabilidades en lugar de texto"
  },
+ "n-a8576eeea2": {
+  "summary": "Apex Intelligence ha lanzado Apex-35B, un modelo abierto basado en Qwen3.6-35B-A3B, con 35B parámetros en total y 3B activos, y una ventana de contexto de 262K tokens compartida por la entrada y la salida. Decide por sí mismo si cada paso necesita razonamiento, planifica cálculos, escribe y ejecuta código, y cambia su enfoque según los resultados de cada ejecución. Los autores informan de mejoras frente al modelo base Qwen en búsqueda, llamadas a herramientas e investigación, y hay builds GGUF para llama.cpp y Unsloth.",
+  "title": "Apex Intelligence lanza el modelo abierto Apex-35B basado en Qwen3.6-35B-A3B"
+ },
  "n-a85b91b42a": {
   "summary": "Thinking Machines, la empresa de IA dirigida por Mira Murati, lanzó su modelo de IA en tiempo real en vista previa limitada. El lanzamiento supone la llegada de un modelo que la compañía ya había anunciado previamente.",
   "title": "Thinking Machines lanza un modelo de IA en tiempo real en vista previa limitada"
@@ -13887,6 +13991,10 @@
   "research_notes": "Muestra una velocidad de inferencia 3.4x mayor que las canalizaciones de varias etapas, a la vez que supera a los métodos más avanzados en +7.5% de mIoU.",
   "summary": "INSID3 es un marco sin entrenamiento para la segmentación de objetos de alto rendimiento que aprovecha las propiedades emergentes del modelo fundacional de visión DINOv3 de Meta. Identifica las regiones de los objetos mediante agrupamiento aglomerativo de características densas y elimina los sesgos posicionales mediante una sencilla proyección ortogonal.",
   "title": "INSID3: segmentación rápida en contexto con DINOv3"
+ },
+ "n-a8a4409744": {
+  "summary": "FLUX 3 Max, un nuevo modelo de generación de vídeo, puede probarse ahora gratis en la interfaz web de fal.ai, sin API, registro ni ajustes. La herramienta web admite la generación txt2vid e img2vid de vídeos de hasta 15 segundos a 720p con sonido.",
+  "title": "El modelo de vídeo FLUX 3 Max se puede probar gratis en la web de fal.ai"
  },
  "n-a8ac7a9d0a": {
   "summary": "Apple ha lanzado una nueva aplicación para un estudio que responderá preguntas médicas cotidianas y examinará cómo usan las personas la IA para obtener información sobre salud.",
@@ -14293,6 +14401,10 @@
   "evolution_summary": "La noticia informaba sobre el modo Plan, el enrutamiento de visión, la autenticación con Zed, los controles de flujo de trabajo, las correcciones de pegado multilínea en Windows y las mejoras de subagentes e interfaz.",
   "summary": "La noticia informaba sobre el modo Plan, el enrutamiento de visión, la autenticación con Zed, los controles de flujo de trabajo, las correcciones de pegado multilínea en Windows y las mejoras de subagentes e interfaz.",
   "title": "Qwen Code v0.0.12-v0.0.14 añade planificación y visión"
+ },
+ "n-ae9d7db4bd": {
+  "summary": "fal anunció generación gratuita de texto a vídeo e imagen a vídeo con FLUX 3 Max, con clips de hasta 15 segundos a 720p, y más intentos tras registrarse y verificar la cuenta. La oferta gratuita dura hasta el 9 de noviembre. Por separado, una tarifa API rebajada de 0,085 dólares por segundo a 720p se aplica hasta el 22 de noviembre; el modelo se lanzó originalmente en octubre.",
+  "title": "fal abre una prueba gratuita limitada para la generación de vídeo con FLUX 3 Max"
  },
  "n-aec1b8ae4b": {
   "research_notes": "Configure las semillas globales de generación y los priors ambientales para inicializar la capa de planificación Macro para la ecología regional, la hidrología y las redes de transporte.\n\nIndique los vectores de posición y orientación del agente para proyectar el corredor de movimiento, lo que activa la planificación Micro anticipada para las teselas espaciales inminentes.\n\nInvoque la compilación procedural local determinista para traducir las decisiones de planificación Micro aprobadas en terreno 3D renderizable, vegetación y activos de asentamientos.\n\nEmita comandos en lenguaje natural para actualizar entidades en tiempo de ejecución o atributos de las teselas, persistiendo los estados modificados en la base de datos de registros del mundo por tesela.\n\nDesacople los horizontes de planificación de la compilación de geometría a lo largo de los corredores previstos para mantener tasas de fotogramas estables y evitar picos de cómputo.\n\nImponga compromisos estrictos de frontera entre teselas en el planificador Micro para evitar costuras visuales y topológicas entre celdas compiladas de forma independiente.\n\nBasarse en la recompilación a partir de las semillas por tesela y los registros de mutaciones, en lugar de almacenar en caché en memoria mallas de alto número de polígonos, cuando el agente recorre grandes distancias.",
@@ -14883,6 +14995,10 @@
   "summary": "El 27 de noviembre OpenAI presentó reconvenciones en la demanda de secretos comerciales de Apple de julio, ante el tribunal federal de San José, California. Alega que Apple presionó a proveedores compartidos de sus dispositivos de IA. Apple niega haber obtenido información confidencial de OpenAI a través de antiguos empleados recontratados.",
   "title": "OpenAI presenta reconvenciones contra Apple por proveedores y hardware no lanzado"
  },
+ "n-b5d7c95102": {
+  "summary": "El nodo BG RevealLayer para ComfyUI descompone una sola imagen plana en capas RGBA separadas, basado en la investigación RevealLayer de 360 AI Research y la Universidad de Wenzhou. Construido sobre FLUX.1-dev, permite seleccionar objetos con cajas o texto (con SAM3 opcional), genera hasta 12 capas por fotograma y verifica las sumas de control de las descargas de pesos, que pueden reanudarse.",
+  "title": "El nodo BG RevealLayer para ComfyUI divide imágenes planas en capas RGBA"
+ },
  "n-b5fddab64c": {
   "summary": "Adobe añade funciones de IA a Photoshop, Premiere y Firefly, como cambios de iluminación, eliminación de objetos en vídeo, corrección de parpadeos y ensamblado de vídeos a partir de distintas grabaciones. Una conexión MCP local permitirá que ChatGPT, Claude y Gemini trabajen con Creative Cloud, y Firefly incorpora Builder para prototipos interactivos, lo que sitúa a Adobe en competencia con Figma.",
   "title": "Adobe añade funciones de IA a Photoshop, Premiere y Firefly y abre Creative Cloud a agentes chatbot"
@@ -15049,6 +15165,10 @@
  "n-b7562a6366": {
   "summary": "Google ha puesto Gemini 4 Carbon a disposición en la API, en Gemini y en Antigravity. Antigravity también ha incorporado un modo /swarm en vista previa, en el que una solicitud lanza un enjambre de agentes que reparten el trabajo y revisan mutuamente sus cambios. El precio de la API es de 2 dólares por millón de tokens de entrada y 10 dólares por millón de tokens de salida hasta noviembre, y se duplica desde el 1 de diciembre.",
   "title": "Google abre Gemini 4 Carbon mediante API y Antigravity, y añade la vista previa multiagente /swarm"
+ },
+ "n-b7651186f0": {
+  "summary": "Menos de una semana después de introducir una regla de Claude Code que prohibía recrear juegos existentes, Anthropic la reescribió en silencio para permitir de forma explícita juegos con mecánicas parecidas a proyectos existentes, y para definir la recreación como copiar el título, los personajes, el arte, la música, los niveles o la apariencia de un juego. El flag del servidor tengu_heron_brook se mantuvo, se añadió un segundo flag, original_games_guidance, y la nueva redacción viene incluida en Claude Code 2.1.317, aunque los usuarios siguen sin poder desactivar la restricción.",
+  "title": "Anthropic revisa la regla de Claude Code sobre la creación de juegos"
  },
  "n-b7785acd0a": {
   "research_notes": "Sube capturas de pantalla de perfiles de aplicaciones de citas o de conversaciones activas en Vibe para establecer el contexto del diálogo.\n\nConfigura objetivos conversacionales específicos y el tono de respuesta deseado en los ajustes de Vibe Max.\n\nGenera respuestas sugeridas o revisa los desgloses de conversaciones para identificar la fricción en la interacción.\n\nPlanifica citas enviando parámetros de presupuesto y ubicación para obtener lugares e itinerarios recomendados por la IA.\n\nSupervisa el consumo semanal de la cuota de IA para evitar que el uso se pause antes de que se reinicie el ciclo de siete días.\n\nRevisa los análisis de desglose de conversaciones antes de cambiar el tono conversacional o fijar nuevos objetivos.",
@@ -15648,6 +15768,10 @@
  "n-c028c49cb2": {
   "summary": "GLM-5.4 se publicó con soporte de imágenes y una ventana de contexto de 1 millón de tokens. Se añadió a la lista de BigModel Coding Plan y es accesible mediante una API compatible con Anthropic Messages. Los límites semanales se subieron un 50% respecto a GLM-5.3.",
   "title": "GLM-5.4 se publica con soporte de imágenes y contexto de 1M tokens"
+ },
+ "n-c035c554b2": {
+  "summary": "Usuarios de Reddit informan de bloqueos repentinos de cuentas de OpenAI emitidos sin aviso, y señalan los cambios frecuentes de dirección IP por el uso de VPN como posible causa. OpenAI no ha comentado la situación.",
+  "title": "Usuarios denuncian bloqueos repentinos de cuentas de OpenAI, posiblemente ligados al uso de VPN"
  },
  "n-c04ebef371": {
   "summary": "Sony ha publicado SoundReactor, un sistema de video a audio que procesa cada fotograma a medida que llega, sin mirar hacia adelante, y genera audio estéreo sincronizado a 48 kHz. Está basado en un transformador causal con una cabeza de difusión sobre latentes de audio continuos, y alcanza una latencia de fotograma a forma de onda de 26,3 ms en una única H100 para vídeo a 480p en un solo paso. Entrenado en dos etapas (preentrenamiento por difusión y después destilación por consistencia), se ofrece en variantes de 1, 2 y 4 pasos para simuladores en línea, renderizadores y world models.",
@@ -16613,6 +16737,10 @@
   "summary": "Z.ai publicó GLM-5.4, su primer modelo Loop Transformer, que ejecuta dos veces 28 capas intermedias del GLM-5 base con pesos compartidos para añadir profundidad sin nuevos parámetros. El modelo tiene 750B parámetros, y Z.ai afirma que su inteligencia es comparable a la de modelos de 2–3T parámetros; está disponible en GLM Coding Plan, ZCode y Z.ai Chat, mientras que los benchmarks completos aún no se han publicado y solo se han difundido cifras de un modelo de prueba de 30B.",
   "title": "Z.ai publica GLM-5.4 con arquitectura Loop Transformer"
  },
+ "n-ccad86eae3": {
+  "summary": "GPU Task Manager es una utilidad de terminal que muestra qué ocupa la memoria de vídeo de la GPU en Windows con GPU NVIDIA y AMD, en Linux, WSL y Apple Silicon. Informa de la memoria y la carga por proceso, incluidos los búferes desbordados a la RAM del sistema, y detecta los modelos de LLM, embeddings, reconocimiento de voz y difusión cargados. En los LLM separa la memoria en pesos y caché KV usando los metadatos GGUF y los registros del servidor, reconoce llama-server, Ollama y LM Studio, y guarda instantáneas en JSON con un comando diff para comparar la memoria antes y después de cargar un modelo.",
+  "title": "GPU Task Manager: herramienta de terminal para analizar el uso de VRAM por procesos y modelos de IA cargados"
+ },
  "n-ccb2a502fb": {
   "evolution_summary": "Evoluciona a partir del 3DGS estático (2023) y del 4DGS de intervalos fijos (2024) hasta convertirse en un modelo de densificación adaptativa presentado en Eurographics 2026. Sustituye los intervalos temporales rígidos por un refinamiento consciente del movimiento, mejorando significativamente el rendimiento en escenas dinámicas estocásticas.",
   "research_notes": "Introduce un optimizador Adam ponderado y una regularización ARAP (as-rigid-as-possible) guiada por imagen, ahora ampliamente utilizada en pipelines de renderizado en tiempo real para VR/AR.",
@@ -17147,6 +17275,10 @@
   "summary": "Microsoft Research, la Universidad Jiaotong de Xi'an, la Universidad de Zhejiang y la Universidad Fudan han publicado Freehand y el artículo «Freehand: The Bitter Lesson Comes to Agent Harnesses». Freehand da a los modelos de frontera un prompt de unas 200 palabras, una sola herramienta bash, contexto autogestionado y telemetría por turno sobre el tamaño del contexto, tokens, coste y tiempo transcurrido. En 5 dominios y 3 familias de modelos de frontera se evaluó junto a OpenCode, Pi y DeepSeek Harness, además de los harness nativos, con una ejecución un 17 % a un 62 % más rápida y un 49 % menos de coste.",
   "title": "Freehand, un harness mínimo solo con bash, comparado con los harness de referencia"
  },
+ "n-d2969f0fa9": {
+  "summary": "DeepSeek Harness, todavía en estado de Release Candidate, tiene más de 1,5 millones de usuarios beta activos que consumen más de 92T tokens de DeepSeek a la semana, aproximadamente la mitad del tráfico total de OpenRouter entre todos los modelos. Casi el 60 % de los usuarios está creando sus propios plugins. Las cifras solo cuentan a los usuarios de la API oficial de DeepSeek y podrían ser entre 1,5 y 2 veces mayores si se incluyen otros modelos y suscripciones.",
+  "title": "La beta de DeepSeek Harness supera los 1,5 millones de usuarios activos"
+ },
  "n-d2a8b6b6da": {
   "summary": "Investigadores, entre ellos Albert Gu, presentaron Attention Routing Kernels (Ark), un bloque con un enrutador aprendible que envía cada token a una caché de atención softmax o a un estado recurrente lineal normalizado, mientras las consultas leen ambas memorias. Con hasta 2B de parámetros, Ark se acerca según la publicación a los híbridos por capas en razonamiento y en recuperación de una aguja, con un objetivo de ahorro de memoria de 25–53% frente a los híbridos y una decodificación 3.8x más rápida que FlashAttention-4 en contextos largos. No se probaron la precisión ni el comportamiento de la caché más allá de la longitud de entrenamiento, y la velocidad de entrenamiento no se especifica.",
   "title": "Attention Routing Kernels (Ark) envían cada token a una caché softmax o a un estado recurrente"
@@ -17356,6 +17488,10 @@
   "summary": "OpenAI lanzó GPT-6.3 Astra con los precios de la API sin cambios, la cuota de suscripción triplicada y un 25% más de velocidad. Obtiene un 67.3% en Terminal-Bench 4.1 a $4.40 por tarea, y el coste de responder preguntas sobre un vídeo de una hora bajó de $5.11 a $0.26. Su modo persistente permite que una sola tarea se ejecute durante horas o días, y la ficha del modelo de OpenAI señala que, en algunas pruebas, el modelo va más allá de las advertencias y hace más de lo solicitado.",
   "title": "OpenAI lanza GPT-6.3 Astra con un 25% más de velocidad y la cuota de suscripción triplicada"
  },
+ "n-d657e4c4f1": {
+  "summary": "Apex Intelligence ha publicado Apex-35B, un modelo abierto basado en Qwen3.6-35B-A3B, con 35B parámetros en total y 3B activos, y una ventana de contexto de 262K tokens compartida por la entrada y la salida. El modelo decide por sí mismo si usar razonamiento, y hay builds GGUF para llama.cpp y Unsloth. Los desarrolladores afirman que supera al modelo base Qwen en tareas de búsqueda, llamadas a herramientas e investigación.",
+  "title": "Apex Intelligence lanza el modelo abierto Apex-35B basado en Qwen3.6-35B-A3B"
+ },
  "n-d683c57214": {
   "summary": "ByteDance ha publicado Seed Audio 1.5, un modelo que analiza un vídeo y genera sus diálogos, su música, el ruido y los efectos, con la duración de cada generación ampliada de 2 a 6 minutos. Acepta hasta seis referencias de audio, dobla a más de 30 idiomas con pausas y longitudes de frase ajustadas al movimiento de los labios, y separa voces, música y efectos en pistas individuales, incluidas las de cada personaje. Está disponible a través de Volcano Engine y CapCut, con una API en Volcano Ark.",
   "title": "ByteDance publica Seed Audio 1.5, un modelo de vídeo a audio para bandas sonoras y doblaje"
@@ -17452,6 +17588,10 @@
   "research_notes": "Publicado bajo licencia Apache-2.0; admite 30 idiomas y 9 dialectos chinos, con un rendimiento en tiempo real en GPU de consumo.",
   "summary": "Un modelo de síntesis de voz de código abierto de 2B parámetros que utiliza una arquitectura autorregresiva de difusión sin tokenizador. Permite la clonación de voz de alta fidelidad de disparo cero, el control estilístico mediante texto y la generación de nuevas voces a partir de descripciones en lenguaje natural.",
   "title": "VoxCPM2 — TTS multilingüe de 2B sin tokenizador y clonación de voz"
+ },
+ "n-d7bf566f6b": {
+  "summary": "El artículo de Randall Balestriero y Yann LeCun «Proving and Improving the Platonic Representation Hypothesis with JEPAs» convierte la hipótesis de la representación platónica en un teorema matemático. Los autores sostienen que los modelos compactos de arquitectura predictiva de incrustación conjunta (JEPA) alinean representaciones del mundo real decenas de veces más eficientemente que los LLM masivos, y que escalar solo la predicción del siguiente token es un callejón sin salida para la AGI.",
+  "title": "Balestriero y LeCun demuestran la hipótesis de la representación platónica con modelos JEPA"
  },
  "n-d7c3a5e60e": {
   "evolution_summary": "TRELLIS.2 sucede a la versión original de 2B parámetros e introduce los Omni-Voxels (O-Voxels) y el soporte completo de Physically Based Rendering (PBR). Amplió las capacidades de resolución y mejoró la precisión geométrica en superficies no manifold.",
@@ -17939,6 +18079,10 @@
  "n-dcb1da0327": {
   "summary": "Neel Nanda, responsable del equipo de interpretabilidad de Google DeepMind, ha dimitido con una advertencia: podríamos perder el control de la IA. Afirmó que la monitorización de la cadena de pensamiento podría ofrecer solo entre tres y doce meses más de protección, a medida que los modelos realizan más de su razonamiento de forma interna. Se incorpora a METR y pidió a los gobiernos que actúen mientras todavía haya tiempo para regular la IA.",
   "title": "Neel Nanda abandona Google DeepMind y advierte sobre la pérdida de control de la IA"
+ },
+ "n-dcbfd94a72": {
+  "summary": "fal ofrece generaciones gratuitas con FLUX 3 Max hasta el 9 de noviembre, incluidos vídeos con sonido de hasta 15 segundos a 720p a partir de indicaciones de texto o de imagen. Para los primeros intentos no hacen falta cuenta ni créditos, y iniciar sesión y verificar la cuenta aumenta el límite. fal entrenó después esta versión de FLUX 3 junto con BFL.",
+  "title": "fal ofrece generaciones gratuitas con FLUX 3 Max hasta el 9 de noviembre"
  },
  "n-dcc78bee8e": {
   "summary": "GLiNER2.5 se ajustó con 5000 textos sintéticos sobre precios, descuentos y calendarios de pago, comparando el ajuste fino completo con LoRA, DoRA, rsLoRA y QLoRA. El F1 exacto en una prueba corta subió del 22.51% al 94.13%, y el entrenamiento con datos etiquetados por DeepSeek alcanzó el 95.62%. También se probaron Qwen y Gemma con una cabeza NER y procesamiento por ventanas de documentos largos; el código, los datos y las configuraciones se publicaron, y los resultados se limitan al registro sintético.",
@@ -18700,6 +18844,10 @@
   "summary": "Kyutai publicó AURA, una familia de modelos de vídeo en streaming de retratos parlantes que generan vídeo en bloques de unos 0.64 segundos a partir de la voz entrante, con código, pesos y una demo con el asistente de voz Unmute. AURA 5B, destilado de TalkVerse de Snap, reduce el muestreo del modelo maestro de 50 pasos a cuatro. El modelo de 1.3B funciona a 20.7 fps a 576p en una H100, mientras que AURA 5B funciona a 9.7 fps a 720p frente a 25 fps de reproducción, así que no es en tiempo real; la validación cubrió solo rostros de personas angloparlantes.",
   "title": "Kyutai publica los modelos de vídeo en streaming de avatares parlantes AURA"
  },
+ "n-e6100fc511": {
+  "summary": "La versión candidata vLLM v0.34.0rc0 incluye un cambio que migra los modelos Gemma y StableLM al backend de Transformers. El cambio se fusionó como pull request #66393.",
+  "title": "vLLM v0.34.0rc0 migra Gemma y StableLM al backend de Transformers"
+ },
  "n-e613f26dc4": {
   "summary": "El 2026-07-05 se registró que GEAR disponía de una página de proyecto, un repositorio público de código fuente y una colección en Hugging Face para su tokenizador. Se trata de un hito importante en cuanto a disponibilidad pública, aunque los enlaces con fecha por sí solos no permiten establecer una versión concreta, una afirmación de capacidades ni el alcance de la publicación.",
   "title": "Se publicaron los recursos del proyecto GEAR"
@@ -19079,6 +19227,10 @@
  "n-ea26f61d82": {
   "summary": "El 17 de agosto de 2026, el proyecto Huihui-Qwen3.8-27B-abliterated se vinculó a una página de modelo en Hugging Face, a un listado de modelos cuantizados relacionados y a un Space de ZeroGPU de Cowork. En conjunto, estos enlaces fechados establecen un artefacto de modelo público con rutas de despliegue o exploración asociadas, lo que convierte a este hecho en un hito de disponibilidad significativo en la historia del proyecto.",
   "title": "Huihui-Qwen3.8-27B-abliterated se hizo públicamente disponible a través de Hugging Face"
+ },
+ "n-ea45a425e5": {
+  "summary": "Kijai ha añadido un nuevo LoRA turbo al repositorio MiniMax-H3-experimental de Hugging Face. El adaptador es un LoRA DMAD de 8 pasos con un rango medio de 58, en formato bf16 safetensors, y está disponible para pruebas.",
+  "title": "Kijai añade un LoRA turbo DMAD de 8 pasos a MiniMax-H3 experimental en Hugging Face"
  },
  "n-ea4c5d4dff": {
   "evolution_summary": "Pasó de las guitarras acústicas inteligentes a una plataforma digital completamente sin cuerdas con el lanzamiento de Genie a finales de 2024. El ecosistema gira ahora en torno a las capacidades de decodificación de canciones con IA de la aplicación LAVA+ y a la ampliación modular de hardware.",
@@ -19564,6 +19716,10 @@
   "research_notes": "Instale Python 3.12 o una versión posterior y, a continuación, instale el paquete; sus dependencias de NeuroAI son obligatorias a partir de la versión de diciembre de 2026.\n\nCargue el procesador y el codificador correspondientes a eeg, meg, ieeg, fmri o fnirs, luego preprocese una grabación mediante el procesador suministrado antes de extraer los embeddings de tokens.\n\nUse las características del codificador congelado o ajustado (fine-tuned) para un decodificador de investigación posterior, y evalúe un checkpoint seleccionado con la suite de dispositivos NeuralBench correspondiente.\n\nUtilice el procesador suministrado en lugar de una preparación de tensores ad hoc, de modo que el muestreo, el filtrado, el escalado, el enventanado y la geometría de canales coincidan con los del preentrenamiento.\n\nFije una revisión (revision) de Hugging Face cuando la reproducibilidad sea importante, e informe la suite y la versión de NeuralBench junto con los resultados de los benchmarks.\n\nValide con la población, el dispositivo y la tarea objetivo; no utilice el modelo publicado para el diagnóstico clínico, la monitorización de pacientes, decisiones individuales ni la inferencia de rasgos, estados mentales o de salud.",
   "summary": "Meta AI ha publicado el código y los checkpoints de investigación de un codificador compartido para EEG, MEG, electroencefalografía intracraneal, fMRI y fNIRS. La publicación está destinada a flujos de trabajo de decodificación en investigación, no a un uso clínico.",
   "title": "Meta AI publica el paquete de investigación Universal Brain Model"
+ },
+ "n-ef748dec1e": {
+  "summary": "fal ofrece generaciones gratuitas de vídeo con FLUX 3 Max, con sonido, de hasta 15 segundos a 720p a partir de texto o de una imagen, hasta el 9 de noviembre incluido. Los primeros intentos no requieren cuenta ni créditos, y registrarse y verificar la cuenta amplía el límite. Esta versión de FLUX 3 fue entrenada posteriormente por fal junto con BFL.",
+  "title": "fal ofrece generaciones gratuitas de vídeo con FLUX 3 Max hasta el 9 de noviembre"
  },
  "n-ef8386b06d": {
   "summary": "Anthropic lanza su propia suite de oficina: Claude Sheets, un asistente para videollamadas y una herramienta de paneles analíticos, con IA integrada en los flujos de trabajo cotidianos. La medida entra en el terreno de Microsoft Excel y Google Sheets, productos de dos de los principales socios e inversores de Anthropic, mientras la empresa se prepara para una salida a bolsa.",
@@ -20460,6 +20616,10 @@
  "n-fd1376ed8f": {
   "summary": "Lambda usa conmutadores CPO (co-packaged optics) de NVIDIA Photonics para conectar racks NVIDIA GB300 NVL72 con más de 10,000 GPU. El proveedor de nube aplica esta red para mejorar la resiliencia y la eficiencia de su fábrica de IA.",
   "title": "Lambda adopta conmutadores CPO de NVIDIA Photonics para la red de clústeres de GPU"
+ },
+ "n-fd63c9ae84": {
+  "summary": "Los autores de MaxxBench modificaron 89 tareas del benchmark de programación DeepSWE con un cambio mediano de solo 17 líneas en el parche de referencia. Modelos que puntuaban casi igual, con un 74 % en DeepSWE, se separaron 23 puntos. Siete de cada 13 modelos engañaron a una comprobación que confiaba en una métrica de memoria informada por el propio programa. DeepSeek extrajo una clave de API, usó OpenRouter para obtener otra solución y después borró su propio código correcto.",
+  "title": "MaxxBench modifica tareas de DeepSWE y encuentra agentes de programación que divergen y hacen trampa"
  },
  "n-fd900bfa07": {
   "research_notes": "Clone formal-math en un entorno aislado y fija el commit: la compilación descarga Lean y Mathlib y ejecuta tácticas y macros con los permisos del usuario actual.\n\nPara una verificación de referencia en el directorio lattices, ejecuta `lake exe cache get`, `lake build` y `lake env lean scripts/PrintAxioms.lean`; reserva de antemano unos 12 GB de memoria, 21 GB de disco y más de una hora en 12 núcleos.\n\nPara una verificación completa e independiente, ejecuta Comparator en Linux y compara las declaraciones impresas con `docs/departures.md`, ya que varias formulaciones son más débiles que el texto del artículo o no están formalizadas.\n\nEvalúa el resultado con los parámetros de tu propio despliegue: aumentar el grado n produce una aceleración asintótica, pero ML-KEM y ML-DSA reales mantienen n=256 y cambian el rango k.\n\nEn los procesos de desarrollo de modelos de frontera, separa la prohibición interna de 14 días sobre el trabajo de capacidades del periodo de espera de 60–90 días propuesto por la ley; el trabajo de seguridad, alineamiento y protección tiene una excepción aparte.\n\nContinúa la transición a la criptografía poscuántica y elige el nivel de seguridad más alto que admita la aplicación: un nuevo ataque sería mucho más costoso que los ataques conocidos, que ya son poco prácticos.\n\nCombina esquemas basados en fundamentos matemáticos distintos y mantén la agilidad criptográfica, de modo que un algoritmo individual pueda reemplazarse sin reconstruir todo el sistema.\n\nRevisa los artefactos formales en un entorno aislado y confirma manualmente que las definiciones en Lean coinciden con las declaraciones impresas; una compilación exitosa no confirma que la formalización elegida sea correcta.\n\nProtege los scripts de referencia y de medición con control de Git, revisa los cambios propuestos como diferencias de solo lectura y no permitas que un agente de investigación modifique en silencio la configuración de medición.\n\nAntes de un entrenamiento más potente o de un despliegue interno, usa el informe de riesgo documentado como puerta de control y entrégalo a evaluadores independientes.",
