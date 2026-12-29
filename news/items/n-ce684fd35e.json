@@ -61,16 +61,7 @@
    "lang": "en",
    "is_primary": true,
    "status": "unverified",
-   "verified_at": "2026-12-27T12:12:43Z"
-  },
-  {
-   "kind": "weights",
-   "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/main/DeepSeek_V41_Tech_Report.pdf",
-   "host": "huggingface.co",
-   "lang": "en",
-   "is_primary": false,
-   "status": "unverified",
-   "verified_at": "2026-12-27T12:12:43Z"
+   "verified_at": "2026-12-29T07:54:23Z"
   },
   {
    "kind": "weights",
@@ -79,30 +70,48 @@
    "lang": "en",
    "is_primary": false,
    "status": "unverified",
-   "verified_at": "2026-12-27T12:12:43Z"
+   "verified_at": "2026-12-29T07:54:23Z"
   },
   {
    "kind": "reference",
-   "url": "https://andlukyane.com/blog/paper-review-deepseek-v41-flash",
-   "host": "andlukyane.com",
+   "url": "https://vk.ru/greenneuralrobots",
+   "host": "vk.ru",
    "lang": "en",
    "is_primary": false,
    "status": "unverified",
+   "verified_at": "2026-12-29T07:54:23Z"
+  },
+  {
+   "host": "huggingface.co",
+   "is_primary": false,
+   "kind": "weights",
+   "lang": "en",
+   "status": "unverified",
+   "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/main/DeepSeek_V41_Tech_Report.pdf",
+   "verified_at": "2026-12-27T12:12:43Z"
+  },
+  {
+   "host": "andlukyane.com",
+   "is_primary": false,
+   "kind": "reference",
+   "lang": "en",
+   "status": "unverified",
+   "url": "https://andlukyane.com/blog/paper-review-deepseek-v41-flash",
    "verified_at": "2026-12-27T12:12:43Z"
   }
  ],
  "evolution": {
-  "summary": "More: DeepSeek-V4.1-Flash is a 552-billion-parameter MoE model with a 1-million-token context, native vision, and 45 trillion multimodal pretraining tokens. It adds three mechanisms: Causal Encoder-Decoder (CED), Compressed Sparse Attention 2 (CSA2), and SWA Bounded Replay.",
+  "summary": "More: DeepSeek merged its Instant, Expert and Vision modes into one multimodal model, DeepSeek-V4.1 Flash, which handles fast answers, deeper reasoning and vision without a mode choice. In the API, old Flash and Vision models are routed to V4.1 Flash, and DeepSeek claims it outperforms the previous V4 Pro in combined quality, speed and price. DeepSeek says V4.1 Flash beats V4 Pro in quality, cost and speed, and until V4.1 Pro arrives it will handle the requests that previously went to V4 Pro. V4 Pro is disabled on September 14, after which V4 queries are automatically routed to V4.1 Flash at Flash pricing until V4.1 Pro is released. DeepSeek-V4.1-Flash is a multimodal model for agentic tasks that handles text and images with up to 1 million tokens of context, compressing the KV cache and activating only part of its parameters per token. It scored 90.6% on Terminal-Bench 2.1, against 89.1% for Opus-5.0 and 88.8% for GPT-5.6 Sol, and costs $0.30 per million input and $1.20 per million output tokens, half that outside peak hours. DeepSeek V4.1 Flash reduces the KV cache to 890 bytes per token, a quarter of the DeepSeek-V4-Flash size, which cuts VRAM use about 4x. The changes include a Causal Encoder-Decoder design that reuses KV cache across layers and Compressed Sparse Attention 2 with a Hierarchical Sparse Indexer that lowers GPU compute demand. DeepSeek-V4.1-Flash is a 552-billion-parameter MoE model with a 1-million-token context, native vision, and 45 trillion multimodal pretraining tokens. It adds three mechanisms: Causal Encoder-Decoder (CED), Compressed Sparse Attention 2 (CSA2), and SWA Bounded Replay.",
   "latest_version": null,
   "related_ids": [
    "n-175c6258d1",
+   "n-623def3f16",
+   "n-18916b0818",
+   "n-833bc9c401",
    "n-8bde0df920",
    "n-89fe7cea0c",
    "n-483019d62b",
-   "n-eb645695fa",
-   "n-192461706c",
-   "n-51c28ce350",
-   "n-63c9344274"
+   "n-eb645695fa"
   ],
   "is_latest_in_family": false
  },
@@ -115,16 +124,76 @@
   "excerpt": "Part 1 of the DeepSeek-V4.1-Flash technical report covers its architecture: a 552-billion-parameter MoE model with 196 billion Engram parameters, 8 billion active during prefill and 16 billion during decode. It uses an encoder-decoder design with 20 layers each and reaches 890 bytes of global KV cache per token at a one-million-token context. It also describes three modes of Compressed Sparse Attention 2 (CSA2): Full, Reindex and Reuse."
  },
  "_meta": {
-  "extracted_at": "2026-12-27T12:12:43Z",
-  "classified_at": "2026-12-27T12:12:43Z",
-  "enriched_at": "2026-12-27T12:12:43Z",
-  "verified_at": "2026-12-27T12:12:43Z",
+  "extracted_at": "2026-12-29T07:54:23Z",
+  "classified_at": "2026-12-29T07:54:23Z",
+  "enriched_at": "2026-12-29T07:54:23Z",
+  "verified_at": "2026-12-29T07:54:23Z",
   "models_used": {
    "brief": "outside/claude-haiku-5-5"
   },
   "schema_validated": true
  },
  "claims": [
+  {
+   "id": "update-051e26ef1c",
+   "statement": "DeepSeek merged its Instant, Expert and Vision modes into one multimodal model, DeepSeek-V4.1 Flash, which handles fast answers, deeper reasoning and vision without a mode choice.",
+   "kind": "event-update",
+   "status": "reported",
+   "evidence": [
+    {
+     "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+     "published_at": "2026-09-10"
+    }
+   ]
+  },
+  {
+   "id": "update-5736437242",
+   "statement": "In the API, old Flash and Vision models are routed to V4.1 Flash, and DeepSeek claims it outperforms the previous V4 Pro in combined quality, speed and price.",
+   "kind": "event-update",
+   "status": "reported",
+   "evidence": [
+    {
+     "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+     "published_at": "2026-09-10"
+    }
+   ]
+  },
+  {
+   "id": "update-d91895a5b6",
+   "statement": "V4 Pro is disabled on September 14, after which V4 queries are automatically routed to V4.1 Flash at Flash pricing until V4.1 Pro is released.",
+   "kind": "event-update",
+   "status": "reported",
+   "evidence": [
+    {
+     "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+     "published_at": "2026-09-10"
+    }
+   ]
+  },
+  {
+   "id": "update-87e1dd1627",
+   "statement": "DeepSeek-V4.1-Flash is a multimodal model for agentic tasks that handles text and images with up to 1 million tokens of context, compressing the KV cache and activating only part of its parameters per token.",
+   "kind": "event-update",
+   "status": "reported",
+   "evidence": [
+    {
+     "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+     "published_at": "2026-09-10"
+    }
+   ]
+  },
+  {
+   "id": "update-05d17a9326",
+   "statement": "It scored 90.6% on Terminal-Bench 2.1, against 89.1% for Opus-5.0 and 88.8% for GPT-5.6 Sol, and costs $0.30 per million input and $1.20 per million output tokens, half that outside peak hours.",
+   "kind": "event-update",
+   "status": "reported",
+   "evidence": [
+    {
+     "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+     "published_at": "2026-09-10"
+    }
+   ]
+  },
   {
    "id": "update-c2464fde01",
    "statement": "DeepSeek-V4.1-Flash is a 552-billion-parameter MoE model with a 1-million-token context, native vision, and 45 trillion multimodal pretraining tokens.",
